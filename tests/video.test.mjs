@@ -48,13 +48,17 @@ test('vidéo : découpage des plans et sous-titres tirés du texte de la voix', 
   const { lireDecoupage, decouperTexte, sousTitresDuPlan, webVTT, dureesDesPlans, debitVideo, LONGUEUR_LIGNE } = await import('../outils/video-commun.mjs');
   const D = lireDecoupage();
   assert.ok(D.plans.length >= 4);
-  assert.equal(D.plans.length, 9, 'neuf plans : plan-1 à plan-9 (version 0.72.0)');
+  assert.equal(D.plans.length, 10, 'dix plans : plan-1 à plan-10 (version 0.72.1, voix de l’auteur)');
   const ids = new Set();
-  const actions = ['aller', 'aller_page', 'attendre', 'survoler', 'cliquer', 'defiler', 'saisir', 'curseur', 'choisir', 'carton'];
+  const actions = ['aller', 'aller_page', 'attendre', 'survoler', 'cliquer', 'defiler', 'saisir', 'curseur', 'choisir', 'carton', 'jusqua', 'cliquer_fond'];
   for (const p of D.plans) {
     assert.ok(p.id && !ids.has(p.id), `identifiant unique : ${p.id}`); ids.add(p.id);
     assert.ok(p.texte.trim() && p.duree_cible > 0, p.id);
     for (const a of p.actions) assert.equal(Object.keys(a).filter(k => actions.includes(k)).length, 1, `${p.id} : ${JSON.stringify(a)}`);
+    // instants des actions : croissants, dans la durée de la voix
+    const instants = p.actions.filter(a => 'jusqua' in a).map(a => a.jusqua);
+    for (let i = 1; i < instants.length; i++) assert.ok(instants[i] > instants[i - 1], `${p.id} : instants croissants`);
+    assert.ok(instants.every(t => t >= 0 && t < p.duree_cible), `${p.id} : instants dans la voix`);
     // typographie française du texte dit et sous-titré
     assert.doesNotMatch(p.texte, /'| [?!:;»]|« /, `${p.id} : apostrophe courbe et espaces insécables`);
     // aucun montant ni pourcentage dans la voix (version 0.71.1) : les chiffres se lisent à l'écran
