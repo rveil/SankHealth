@@ -200,11 +200,23 @@ test('page « Glossaire » : générée depuis les données, trois chapitres, or
   assert.equal(new Set(ancres).size, ancres.length, 'ancres uniques');
   for (const a of ['csbm', 'reste-a-charge', 'statut-estime']) assert.ok(ancres.includes(a), a);
   assert.doesNotMatch(h, /Cnam/);
-  // onglet entre « Limites générales » et « Écarts et incohérences », partout
+  // onglet après « Écarts et incohérences » (version 0.74.2, décision de l'auteur), partout
   for (const p of ['lisez-moi', 'guide', 'sources-et-methodes', 'limites', 'glossaire', 'ecarts', 'versions', 'retours', 'a-propos']) {
-    assert.match(lireTexte(p + '.html'), /Limites générales<\/a><\/li><li><a href="glossaire\.html"( aria-current="page")?>Glossaire<\/a><\/li><li><a href="ecarts\.html"/, p);
+    assert.match(lireTexte(p + '.html'), /Limites générales<\/a><\/li><li><a href="ecarts\.html"( aria-current="page")?>Écarts et incohérences<\/a><\/li><li><a href="glossaire\.html"( aria-current="page")?>Glossaire<\/a><\/li><li><a href="versions\.html"/, p);
   }
-  assert.match(lireTexte('src/interface/pied.js'), /<a href="limites\.html">Limites générales<\/a><a href="glossaire\.html">Glossaire<\/a><a href="ecarts\.html">/);
+  assert.match(lireTexte('src/interface/pied.js'), /<a href="ecarts\.html">Écarts et incohérences<\/a><a href="glossaire\.html">Glossaire<\/a><a href="versions\.html">/);
+});
+
+test('entrée « amont » (version 0.74.2) : vocabulaire de l’outil, renvois croisés avec « aval »', () => {
+  const e = id => G.entrees.find(x => x.id === id);
+  assert.equal(e('amont').categorie, 'outil');
+  assert.match(e('amont').definition, /^Partie du diagramme qui va des financeurs aux offreurs/);
+  assert.equal(e('amont').a_valider, undefined);
+  assert.ok(e('amont').renvois.includes('#aval'));
+  assert.ok(e('aval').renvois.includes('#amont'));
+  const h = lireTexte('glossaire.html');
+  assert.match(h, /<section class="entree" id="amont"[\s\S]*?<a href="#aval">aval<\/a>[\s\S]*?<\/section>/);
+  assert.match(h, /<section class="entree" id="aval"[\s\S]*?<a href="#amont">amont<\/a>[\s\S]*?<\/section>/);
 });
 
 test('sigles : première occurrence par bloc, variantes, bornes de mot', () => {
@@ -240,7 +252,7 @@ test('page « Glossaire » dans un navigateur : sommaire, recherche, accessibili
       await page.waitForSelector('html[data-charge="oui"]');
       // sommaire : les trois chapitres, puis les entrées
       assert.deepEqual(await page.locator('.doc-sommaire-niveau1 > li > a').allTextContents(), ['Sigles', 'Termes du financement', 'Vocabulaire de l’outil'], nom);
-      assert.equal(await page.locator('.doc-sommaire-niveau2 a').count(), G.entrees.length, nom);
+      assert.equal(await page.locator('.doc-sommaire-niveau2 a, .doc-sommaire-niveau3 a').count(), G.entrees.length, nom);
       // recherche à la frappe
       const champ = page.getByLabel('Rechercher dans le glossaire');
       await champ.fill('dépassement');
@@ -334,3 +346,61 @@ test('infobulles des sigles : guide (survol et clavier) et fiche du diagramme', 
     await c2.close();
   } finally { await env.fermer(); }
 });
+
+// Version 0.74.2 (demande de l'auteur) : recherche collée sous le bandeau ; sommaire
+// du glossaire en catégories toujours visibles, entrées regroupées par lettre.
+test('glossaire : recherche collante, catégories toujours visibles, entrées par lettre', { skip: SAUT, timeout: 180000 }, async t => {
+  const env = await demarrer(t);
+  if (!env) return;
+  try {
+    for (const [nom, opts] of [['ordinateur', { viewport: { width: 1440, height: 900 } }], ['téléphone', TELEPHONE]]) {
+      const contexte = await env.navigateur.newContext(opts);
+      const page = await contexte.newPage();
+      await page.goto(env.adresse + 'glossaire.html');
+      await page.waitForSelector('html[data-charge="oui"]');
+      // regroupement par lettre : une rangée de lettres par catégorie, chaque entrée dans le groupe de son initiale
+      const groupes = await page.locator('.doc-sommaire-lettre').evaluateAll(ls => ls.map(l => [l.dataset.lettre, [...l.querySelectorAll('a')].map(a => a.textContent)]));
+      for (const [lettre, termes] of groupes) for (const terme of termes) assert.equal(terme.normalize('NFD').replace(/[\u0300-\u036f]/g, '').charAt(0).toUpperCase(), lettre, `${nom} : ${terme}`);
+      assert.equal(groupes.flatMap(g => g[1]).length, G.entrees.length);
+      assert.equal(await page.locator('.doc-sommaire-niveau1 > li').count(), 3);
+      for (const li of await page.locator('.doc-sommaire-niveau1 > li').all()) assert.ok(await li.locator('.doc-sommaire-lettre-bouton').count() >= 5, nom);
+      // à l'arrivée : aucune lettre dépliée
+      assert.equal(await page.locator('.doc-sommaire-lettre:not([hidden])').count(), 0);
+      // la recherche reste collée sous le bandeau (et la ligne du sommaire au téléphone) après défilement
+      for (const id of ['ondam', 'reste-a-charge', 'zoom']) {
+        await page.locator('#' + id).evaluate(e => e.scrollIntoView());
+        await page.waitForFunction(i => document.querySelector('.doc-sommaire a[aria-current]')?.getAttribute('href') === '#' + i, id);
+        const [entete, sommaire, recherche, cible] = await page.evaluate(i => [document.querySelector('.doc-entete'), document.querySelector('.doc-sommaire'), document.querySelector('.glossaire-recherche'), document.getElementById(i)].map(e => e.getBoundingClientRect()).map(r => [Math.round(r.top), Math.round(r.bottom), Math.round(r.height)]), id);
+        assert.ok(Math.abs(entete[0]) <= 1, `${nom} : bandeau figé`);
+        if (nom === 'téléphone') assert.ok(entete[2] <= 64, `${nom} : bandeau de ${entete[2]} px`);
+        const dessous = nom === 'téléphone' ? sommaire[1] : entete[1];
+        assert.ok(Math.abs(recherche[0] - dessous) <= 2, `${nom} : recherche collée (${recherche[0]} / ${dessous})`);
+        assert.ok(cible[0] >= recherche[1] - 1, `${nom} : entrée ${id} visible sous la recherche`);
+        // l'entrée en cours : sa catégorie et sa lettre dépliées, les autres lettres repliées
+        const ouvertes = await page.locator('.doc-sommaire-lettre:not([hidden])').evaluateAll(ls => ls.map(l => [...l.querySelectorAll('a')].map(a => a.getAttribute('href'))));
+        assert.equal(ouvertes.length, 1, `${nom} : une seule lettre dépliée`);
+        assert.ok(ouvertes[0].includes('#' + id), `${nom} : lettre de ${id}`);
+        // sur ordinateur, les trois catégories restent visibles dans la colonne
+        if (nom === 'ordinateur') {
+          const hauts = await page.locator('.doc-sommaire-niveau1 > li > a').evaluateAll(as => as.map(a => a.getBoundingClientRect().bottom));
+          assert.ok(hauts.every(h => h > 0 && h < 900), `${nom} : catégories visibles (${hauts})`);
+        }
+      }
+      // une lettre ouverte à la main
+      if (nom === 'ordinateur') {
+        const c = page.locator('.doc-sommaire-niveau1 > li').first().locator('.doc-sommaire-lettre-bouton[data-lettre="C"]');
+        await page.locator('.doc-sommaire-niveau1 > li').first().locator('.doc-sommaire-bascule').click();
+        await c.click();
+        assert.equal(await c.getAttribute('aria-expanded'), 'true');
+        assert.equal(await page.locator('#' + await c.getAttribute('aria-controls')).isVisible(), true);
+        assert.ok(await page.locator('#' + await c.getAttribute('aria-controls') + ' a', { hasText: 'CSBM' }).count() === 1);
+      }
+      // la recherche filtre aussi le sommaire : seules les lettres retenues restent
+      await page.getByLabel('Rechercher dans le glossaire').fill('hôpital');
+      const lettres = await page.locator('.doc-sommaire-lettre-bouton').evaluateAll(bs => bs.filter(b => !b.hidden).length);
+      assert.ok(lettres >= 1 && lettres < 15, `${nom} : ${lettres} lettres`);
+      await contexte.close();
+    }
+  } finally { await env.fermer(); }
+});
+

@@ -38,6 +38,8 @@ export function installerRecherche(zone, glossaire) {
       const cible = document.getElementById(a.getAttribute('href').slice(1));
       if (cible) a.closest('li').hidden = !!cible.hidden;
     }
+    // le sommaire déplie les lettres qui ont des entrées retenues (sommaire.js)
+    document.dispatchEvent(new CustomEvent('sommaire:recherche', { detail: { active: mots.length > 0 } }));
   }
   champ.addEventListener('input', filtrer);
   champ.addEventListener('keydown', e => { if (e.key === 'Escape' && champ.value) { champ.value = ''; filtrer(); } });

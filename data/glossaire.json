@@ -1423,12 +1423,26 @@
       ]
     },
     {
+      "id": "amont",
+      "terme": "amont",
+      "categorie": "outil",
+      "definition": "Partie du diagramme qui va des financeurs aux offreurs, c’est-à-dire le financement de la dépense.",
+      "developpee": "Le réglage « Couleur des flux : Amont » donne à chaque flux la couleur de son bloc d’origine.",
+      "origine": "site",
+      "renvois": [
+        "#aval",
+        "#financeur",
+        "guide.html#couleurs"
+      ]
+    },
+    {
       "id": "aval",
       "terme": "aval",
       "categorie": "outil",
       "definition": "Partie du diagramme qui va des offreurs aux destinations, c’est-à-dire l’emploi des ressources ; seule la CSBM la détaille.",
       "origine": "site",
       "renvois": [
+        "#amont",
         "#emploi-des-ressources",
         "lisez-moi.html#deux-blocs"
       ]
