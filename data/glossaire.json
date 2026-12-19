@@ -34,7 +34,7 @@
       "terme": "ALD",
       "forme": "affection de longue durée",
       "categorie": "sigle",
-      "definition": "Maladie longue ou grave reconnue par l’Assurance Maladie, dont les soins liés sont pris en charge sans ticket modérateur.",
+      "definition": "Maladie longue ou grave reconnue par l’assurance maladie, dont les soins liés sont pris en charge sans ticket modérateur.",
       "origine": "site"
     },
     {
@@ -657,11 +657,11 @@
     {
       "id": "mep",
       "terme": "MEP",
-      "forme": "médecins à exercice particulier",
+      "forme": "médecins à expertise particulière",
       "categorie": "sigle",
       "definition": "Médecins dont l’activité est centrée sur une pratique particulière (homéopathie, acupuncture, angiologie…), comptés à part dans les statistiques.",
       "origine": "site",
-      "developpee": "Les tableaux de la DREES et de l’Assurance Maladie que le site cite écrivent « médecins à expertise particulière » ; leurs libellés sont repris tels quels dans les références."
+      "developpee": "Dénomination de la DREES et de l’Assurance Maladie ; on disait auparavant « médecins à exercice particulier »."
     },
     {
       "id": "merri",
@@ -963,7 +963,7 @@
       "terme": "SNDS",
       "forme": "système national des données de santé",
       "categorie": "sigle",
-      "definition": "Base nationale qui réunit les remboursements de l’Assurance Maladie et les séjours hospitaliers.",
+      "definition": "Base nationale qui réunit les remboursements de l’assurance maladie, tous régimes, et les séjours hospitaliers.",
       "origine": "site"
     },
     {
@@ -1022,7 +1022,7 @@
       "terme": "Open DAMIR",
       "forme": "dépenses d’assurance maladie interrégimes, en données ouvertes",
       "categorie": "sigle",
-      "definition": "Base ouverte des remboursements de l’Assurance Maladie, mois par mois, par profession et par nature de prestation.",
+      "definition": "Base ouverte des remboursements de l’assurance maladie, tous régimes, mois par mois, par profession et par nature de prestation.",
       "origine": "site",
       "renvois": [
         "guide.html#secteurs"

@@ -1393,7 +1393,7 @@
       "id": "pathologies-couteuses",
       "type": "question",
       "theme": "pathologies",
-      "titre": "Quelles pathologies coûtent le plus à l’Assurance Maladie ?",
+      "titre": "Quelles pathologies coûtent le plus à l’assurance maladie, tous régimes ?",
       "resume": "Les groupes de pathologies de la cartographie de l’Assurance Maladie.",
       "formulations": [
         "pathologies les plus coûteuses",
@@ -1413,7 +1413,7 @@
           "etat": {
             "perimetre": "pathologies"
           },
-          "texte": "La vue Pathologies répartit {patho_total} de dépenses remboursées en {annee_patho} entre groupes, grands postes et postes : les cancers comptent {patho_cancers}. Elle ne se raccorde ni à la CSBM ni à l’ONDAM, car son champ est différent : elle ne compte que les dépenses remboursées par l’Assurance Maladie, tous régimes, qui peuvent être rattachées à une personne, prestations en espèces comprises (indemnités journalières notamment), sans la part des complémentaires ni celle des ménages, et sa dernière année publiée est {annee_patho}. Le bandeau de champ affiche l’écart."
+          "texte": "La vue Pathologies répartit {patho_total} de dépenses remboursées en {annee_patho} entre groupes, grands postes et postes : les cancers comptent {patho_cancers}. Elle ne se raccorde ni à la CSBM ni à l’ONDAM, car son champ est différent : elle ne compte que les dépenses remboursées par l’assurance maladie, tous régimes, qui peuvent être rattachées à une personne, prestations en espèces comprises (indemnités journalières notamment), sans la part des complémentaires ni celle des ménages, et sa dernière année publiée est {annee_patho}. Le bandeau de champ affiche l’écart."
         }
       ]
     },

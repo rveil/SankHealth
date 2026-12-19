@@ -596,7 +596,7 @@
       "libelle_source": "Médecins généralistes (hors médecins à expertise particulière - MEP)"
     },
     "generalistes_mep": {
-      "libelle": "généralistes à exercice particulier (MEP)",
+      "libelle": "généralistes à expertise particulière (MEP)",
       "groupe": "generaliste",
       "technique": false,
       "libelle_source": "Médecins généralistes à expertise particulière (MEP)"
@@ -818,7 +818,7 @@
         "cles": [
           "generalistes_mep"
         ],
-        "libelle": "généralistes libéraux à exercice particulier"
+        "libelle": "généralistes libéraux à expertise particulière"
       }
     ],
     "ms": [

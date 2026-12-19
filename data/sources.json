@@ -623,7 +623,7 @@
       "edition": "Les dépenses de santé en 2025, édition 2026 (septembre 2026)",
       "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-09/CNS2026%20-%20Fiche%2011%20-%20Les%20soins%20des%20m%C3%A9decins%20g%C3%A9n%C3%A9ralistes.pdf",
       "date_consultation": "2026-12-12",
-      "note": "Tableau 1 (soins courants des médecins généralistes, 2015 à 2025) et tableau 4 (décomposition par type de médecin généraliste en 2025, dont médecins à exercice particulier) : pages 1 et 4 du PDF de la fiche, extraits conservés dans sources/drees-fiches/ (voir LISEZMOI) ; consultation du 12 décembre 2026 (médecins par secteur conventionnel) : colonnes par secteur du tableau 4, graphique 2 et textes des pages 2 et 4 (parts des secteurs en 2024, dépassements). Licence Ouverte 2.0 (Etalab).",
+      "note": "Tableau 1 (soins courants des médecins généralistes, 2015 à 2025) et tableau 4 (décomposition par type de médecin généraliste en 2025, dont médecins à expertise particulière) : pages 1 et 4 du PDF de la fiche, extraits conservés dans sources/drees-fiches/ (voir LISEZMOI) ; consultation du 12 décembre 2026 (médecins par secteur conventionnel) : colonnes par secteur du tableau 4, graphique 2 et textes des pages 2 et 4 (parts des secteurs en 2024, dépassements). Licence Ouverte 2.0 (Etalab).",
       "consultations": ["2026-12-07", "2026-12-12"]
     },
     "drees_cns2025_f04": {
@@ -633,7 +633,7 @@
       "edition": "Les dépenses de santé en 2024, édition 2025 (septembre 2025)",
       "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2025-09/CNS%20-%20Fiche%2004%20-%20Les%20soins%20des%20m%C3%A9decins%20g%C3%A9n%C3%A9ralistes.pdf",
       "date_consultation": "2026-12-07",
-      "note": "Tableau 4 (décomposition par type de médecin généraliste en 2024, dont médecins à exercice particulier), page 5 du PDF de la fiche ; extrait conservé dans sources/drees-fiches/ (voir LISEZMOI). Édition antérieure à celle du jeu cns_financement : le total en ville de 2024 (11 283 M€) y diffère de celui de l’édition 2026 (11 391 M€). Licence Ouverte 2.0 (Etalab)."
+      "note": "Tableau 4 (décomposition par type de médecin généraliste en 2024, dont médecins à expertise particulière), page 5 du PDF de la fiche ; extrait conservé dans sources/drees-fiches/ (voir LISEZMOI). Édition antérieure à celle du jeu cns_financement : le total en ville de 2024 (11 283 M€) y diffère de celui de l’édition 2026 (11 391 M€). Licence Ouverte 2.0 (Etalab)."
     },
     "drees_cns2025_f05": {
       "libelle": "DREES — Comptes de la santé 2025, fiche 5 « Les soins des médecins spécialistes »",

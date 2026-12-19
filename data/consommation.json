@@ -2109,14 +2109,14 @@
       "membres": [
         {
           "id": "mg_hors_mep",
-          "libelle": "Médecins généralistes hors médecins à exercice particulier (MEP)",
+          "libelle": "Médecins généralistes hors médecins à expertise particulière (MEP)",
           "court": "MG hors MEP",
           "organisme": "mg_hors_mep"
         },
         {
           "id": "mg_mep",
-          "libelle": "Médecins généralistes à exercice particulier (MEP, exclusifs ou non)",
-          "court": "MG à exercice particulier (MEP)",
+          "libelle": "Médecins généralistes à expertise particulière (MEP, exclusifs ou non)",
+          "court": "MG à expertise particulière (MEP)",
           "organisme": "mg_mep"
         }
       ],

@@ -38,7 +38,7 @@ export function glossaireEnHtml(g, sources, titres) {
   const parId = new Map(g.entrees.map(x => [x.id, x]));
   const entree = e => {
     // variantes reconnues à la recherche : ajoutées par le script de la page (recherche-glossaire.js), pas écrites ici
-    const recherche = normaliser([e.terme, e.forme, e.definition].filter(Boolean).join(' '));
+    const recherche = normaliser([e.terme, e.forme, e.definition, e.developpee].filter(Boolean).join(' '));
     const cible = e.voir ? parId.get(e.voir) : null;
     if (e.voir && !cible) throw new Error(`glossaire : ${e.id} renvoie à ${e.voir}, absente`);
     const src = e.citation ? sources[e.citation.source] : null;

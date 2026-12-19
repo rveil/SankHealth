@@ -52,7 +52,8 @@ test('glossaire : forme des entrées, catégories, ancres uniques, entrées vali
 
 test('glossaire : corrections de l’auteur (19 décembre 2026)', () => {
   const e = id => G.entrees.find(x => x.id === id);
-  assert.equal(e('mep').forme, 'médecins à exercice particulier');
+  assert.equal(e('mep').forme, 'médecins à expertise particulière');
+  assert.match(e('mep').developpee, /médecins à exercice particulier/);
   assert.equal(e('assurance-maladie').terme, 'Assurance Maladie, assurance maladie');
   assert.match(e('assurance-maladie').definition, /^Avec des majuscules, l’Assurance Maladie désigne l’organisme du régime général.*Sans majuscules, l’assurance maladie désigne la branche maladie/);
   assert.deepEqual(e('assurance-maladie').variantes, ['CNAM', 'CNAM-Maladie']);
@@ -64,14 +65,49 @@ test('glossaire : corrections de l’auteur (19 décembre 2026)', () => {
   assert.match(e('puma').definition, /stable et régulière à la prise en charge de ses frais de santé\.$/);
   const h = lireTexte('glossaire.html');
   assert.doesNotMatch(h, /Définition provisoire|à valider par l’auteur/);
-  // MEP : le site écrit « exercice particulier » ; les libellés cités des sources (entre guillemets) restent tels quels
-  for (const f of ['guide.html', 'data/textes.json', 'data/ecarts.json', 'data/secteurs.json', 'data/organismes.json', 'data/perspective.json', 'data/consommation.json', 'data/recherche.json', 'data/sources.json']) {
-    // libellés des sources (libelle_source) et synonymes de recherche : repris tels quels
-    for (const ligne of lireTexte(f).split('\n').filter(l => !/"libelle_source"|"termes"/.test(l))) for (const m of ligne.matchAll(/expertise particulière/g)) {
-      const avant = ligne.slice(Math.max(ligne.lastIndexOf('"', m.index), 0), m.index);
-      assert.ok((avant.match(/«/g) || []).length > (avant.match(/»/g) || []).length, `${f} : « expertise particulière » hors citation`);
-    }
+  // MEP (décision de l'auteur du 19 décembre 2026) : le site suit la DREES et data.ameli, « médecins à expertise
+  // particulière » ; l'ancienne dénomination ne figure que dans le glossaire (définition développée) et la recherche
+  for (const f of ['guide.html', 'lisez-moi.html', 'limites.html', 'data/textes.json', 'data/ecarts.json', 'data/secteurs.json', 'data/organismes.json', 'data/perspective.json', 'data/consommation.json', 'data/sources.json', 'data/parcours.json', 'outils/importer-organismes.mjs', 'outils/importer-secteurs.mjs']) {
+    assert.doesNotMatch(lireTexte(f), /exercice particulier/, f);
   }
+  assert.match(lireTexte('data/recherche.json'), /"exercice particulier", "expertise particulière"/);
+});
+
+// Version 0.74 (décision de l'auteur) : « l'assurance maladie », en minuscules, quand il s'agit de la branche,
+// tous régimes ; « l'Assurance Maladie », avec majuscules, pour l'organisme (producteur des données, signataire).
+const PASSAGES_ASSURANCE_MALADIE = [
+  ["data/textes.json", "financés très majoritairement par l’Assurance Maladie via la tarification", "financés très majoritairement par l’assurance maladie via la tarification"],
+  ["data/textes.json", "Le taux de prise en charge par l’Assurance Maladie varie", "Le taux de prise en charge par l’assurance maladie varie"],
+  ["data/textes.json", "l’activité courante est financée majoritairement par l’Assurance Maladie", "l’activité courante est financée majoritairement par l’assurance maladie"],
+  ["data/textes.json", "Financés très majoritairement par l’Assurance Maladie.", "Financés très majoritairement par l’assurance maladie."],
+  ["data/textes.json", "faible reste à l’Assurance Maladie", "faible reste à l’assurance maladie"],
+  ["data/textes.json", "celle de l’Assurance Maladie restant stable", "celle de l’assurance maladie restant stable"],
+  ["data/textes.json", "Financement partagé entre l’Assurance Maladie, les complémentaires", "Financement partagé entre l’assurance maladie, les complémentaires"],
+  ["data/textes.json", "Indemnités journalières versées par l’Assurance Maladie", "Indemnités journalières versées par l’assurance maladie"],
+  ["data/textes.json", "Financement partagé entre l’Assurance Maladie (soins)", "Financement partagé entre l’assurance maladie (soins)"],
+  ["data/textes.json", "L’Assurance Maladie prend en charge l’essentiel des tarifs conventionnels", "L’assurance maladie prend en charge l’essentiel des tarifs conventionnels"],
+  ["data/textes.json", "l’ONDAM les seuls versements de l’Assurance Maladie", "l’ONDAM les seuls versements de l’assurance maladie"],
+  ["data/textes.json", "sont attribués à l’Assurance Maladie", "sont attribués à l’assurance maladie"],
+  ["data/textes.json", "des financements de l’Assurance Maladie au secteur ex-DG", "des financements de l’assurance maladie au secteur ex-DG"],
+  ["data/parcours.json", "Quelles pathologies coûtent le plus à l’Assurance Maladie ?", "Quelles pathologies coûtent le plus à l’assurance maladie, tous régimes ?"],
+  ["data/parcours.json", "remboursées par l’Assurance Maladie, tous régimes", "remboursées par l’assurance maladie, tous régimes"],
+  ["src/interface/filtres-barre.js", "un seul financeur, l’Assurance Maladie", "un seul financeur, l’assurance maladie obligatoire"],
+  ["data/glossaire.json", "reconnue par l’Assurance Maladie", "reconnue par l’assurance maladie"],
+  ["data/glossaire.json", "Base ouverte des remboursements de l’Assurance Maladie, mois par mois", "Base ouverte des remboursements de l’assurance maladie, tous régimes, mois par mois"],
+  ["data/glossaire.json", "réunit les remboursements de l’Assurance Maladie et les séjours hospitaliers", "réunit les remboursements de l’assurance maladie, tous régimes, et les séjours hospitaliers"],
+];
+test('assurance maladie : les dix-neuf passages au sens de la branche, tous régimes, en minuscules', () => {
+  const R = PASSAGES_ASSURANCE_MALADIE;
+  assert.equal(R.length, 19);
+  for (const [f, avant, apres] of R) {
+    const t = lireTexte(f).replace(/ \?/g, '\u00a0?');
+    assert.ok(t.includes(apres.replace(/ \?/g, '\u00a0?')), `${f} : « ${apres} » absent`);
+    assert.ok(!t.includes(avant.replace(/ \?/g, '\u00a0?')), `${f} : « ${avant} » encore présent`);
+  }
+  // les sens « organisme » gardent leurs majuscules
+  assert.match(lireTexte('data/parcours.json'), /cartographie de l’Assurance Maladie/);
+  assert.match(lireTexte('data/textes.json'), /honoraires recensés par l’Assurance Maladie/);
+  assert.match(lireTexte('data/textes.json'), /accords avec l’Assurance Maladie/);
 });
 
 test('glossaire : citations tirées du registre des sources et retrouvées dans les extraits conservés', () => {

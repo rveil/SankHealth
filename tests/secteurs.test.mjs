@@ -372,7 +372,7 @@ test('comparaison d’années et export : les nœuds des secteurs y figurent, so
   const noeuds = lignes.filter(l => l[0] === 'Nœud');
   const l = noeuds.find(x => x[1] === 'mg_mep@s2o');
   assert.ok(l, 'export : nœud d’un secteur');
-  assert.ok(l.includes('Médecins généralistes à exercice particulier (MEP, exclusifs ou non) — Secteur 2 Optam'), 'libellé : bloc et secteur');
+  assert.ok(l.includes('Médecins généralistes à expertise particulière (MEP, exclusifs ou non) — Secteur 2 Optam'), 'libellé : bloc et secteur');
   assert.ok(!noeuds.some(x => x[1] === 'mg_mep' || x[1] === 'mg_mep@s1'), 'seulement le secteur zoomé');
 });
 
