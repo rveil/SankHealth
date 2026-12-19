@@ -2,6 +2,27 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.72.0 — 19 décembre 2026
+
+En-tête, comparaison d’années, documentation et styles (décisions de l’auteur).
+
+- **Titre** : « Les flux financiers du système de santé français : d’où vient l’argent, et où va-t-il ? » dans l’en-tête ; forme courte « Les flux financiers du système de santé français » dans l’onglet du navigateur, les pages de documentation, les exports et la citation. Nouveau sous-titre sur ordinateur.
+- **En-tête** : les tuiles sont rangées en trois groupes, « Par agrégats de dépenses » (CSBM, ONDAM, DCSi, avec le lien « Pourquoi 3 agrégats ? »), « Par finalités » (Pathologies) et « Autres indicateurs clés » (reste à charge, importations).
+- **Fenêtres « i »** : une seule fenêtre à onglets, regroupés de la même façon, de « Pourquoi 3 agrégats ? » à « Importations » ; la comparaison des trois agrégats n’apparaît plus que dans son onglet. Les anciennes adresses restent valides.
+- **Fiches** : le titre, le montant et les onglets restent figés en haut ; seul le contenu défile.
+- **Démo et Thématiques** : la bulle de lecture est ancrée en bas de la colonne, avec « Précédent » et « Suivant » toujours au même endroit ; une fiche ouverte se place au-dessus.
+- **Comparaison d’années** :
+  - la couleur des flux passe de 3 à 7 classes, selon l’écart de croissance annuelle moyenne à la référence (seuils de 1, 3 et 6 points par an) ;
+  - la légende devient une échelle horizontale ;
+  - la référence est l’inflation ou l’agrégat sélectionné (« la CSBM »), même après un zoom, et, avec un filtre actif, l’agrégat filtré (« la CSBM filtrée ») ;
+  - les exports donnent l’écart sur la période et l’écart annuel moyen.
+- **Barre d’outils** : toujours sur une ligne sur ordinateur, avec des libellés courts quand la place manque (nom complet au survol). Le bouton ☰ masque désormais aussi la rangée des tuiles, en rappelant le périmètre et l’année dans le fil d’Ariane ; l’adresse retient ce choix.
+- **Styles** : menu « Style » à quatre choix, Sobre, Éditorial, Contraste élevé (contraste renforcé du texte) et Daltonisme (palette d’Okabe et Ito, vérifiée en simulation) ; le style est retenu par l’adresse et repris par les exports en image.
+- **Documentation** : « Guide d’utilisation » et « Limites générales » ; sommaire fixe à gauche sur chaque page (sauf Retours), section en cours surlignée, et bouton « Sommaire » au téléphone ; page Versions regroupée en huit étapes, datées d’après ce journal.
+- **Vidéo** : découpage et script en neuf plans préparés (bouton toujours masqué).
+- **Tests** : fenêtre à onglets, en-tête par groupes, en-tête figé de la fiche, bulle de lecture, classes et référence de la comparaison, barre sur une ligne, commandes masquées, quatre styles, sommaire et étapes des versions.
+- **À valider par l’auteur** : libellés courts de la barre entre 1 024 et 1 200 px (« Offreurs », « Couleurs ») ; oranges assombris des styles Contraste élevé et Daltonisme pour tenir le contraste.
+
 ## 0.71.1 — 15 décembre 2026
 
 - **Textes** : les fiches « Médecins généralistes » et « Médecins spécialistes » sont validées par l’auteur et ne portent plus la mention « à valider ».
