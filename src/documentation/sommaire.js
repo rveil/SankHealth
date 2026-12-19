@@ -1,6 +1,6 @@
 // Sommaire des pages de documentation (version 0.72) : généré depuis les
-// titres de la page (h2, h3, et les blocs marqués data-sommaire), jamais écrit
-// à la main.
+// titres de la page, jamais écrit à la main. Deux niveaux (version 0.73) :
+// chapitres (h2) et sections (h3).
 // - Ordinateur (fenêtre de 1080 px et plus) : colonne collante à gauche, sous
 //   le bandeau figé ; sections repliables ; la section lue est surlignée
 //   (aria-current) et sa branche dépliée.
@@ -14,7 +14,6 @@ const LARGE = '(min-width: 1080px)';
 
 // Texte d'un titre, sans les pastilles de statut (« version en ligne »…).
 function texteTitre(e) {
-  if (e.dataset.sommaire) return e.dataset.sommaire;
   const c = e.cloneNode(true);
   for (const x of c.querySelectorAll('.statut, .sommaire-exclu')) x.remove();
   return c.textContent.replace(/\s+/g, ' ').trim();
@@ -33,7 +32,7 @@ export function identifiant(texte, pris = new Set()) {
 // historiques du guide et des écarts), sinon le titre lui-même.
 function cible(titre, pris) {
   const s = titre.closest('section[id]');
-  if (s && s.querySelector('h2, h3, [data-sommaire]') === titre) return s;
+  if (s && s.querySelector('h2, h3') === titre) return s;
   if (!titre.id) titre.id = identifiant(texteTitre(titre), pris);
   return titre;
 }
@@ -41,7 +40,7 @@ function cible(titre, pris) {
 // Titres retenus : dans <main>, hors h1, hors sommaires écrits à la main et
 // hors contenu repliable (le détail des versions, par exemple).
 export function titresDeLaPage(main) {
-  return [...main.querySelectorAll('h2, h3, [data-sommaire]')].filter(e =>
+  return [...main.querySelectorAll('h2, h3')].filter(e =>
     !e.closest('.sommaire, .doc-sommaire, details, [hidden], noscript'));
 }
 
@@ -51,7 +50,7 @@ export function arbre(titres, pris = new Set()) {
   let parent = null;
   for (const t of titres) {
     const noeud = { titre: t, texte: texteTitre(t), cible: cible(t, pris), enfants: [] };
-    const niveau = t.tagName === 'H3' || (t.dataset.sommaireNiveau === '2') ? 2 : 1;
+    const niveau = t.tagName === 'H3' ? 2 : 1;
     if (niveau === 2 && parent) parent.enfants.push(noeud);
     else { racine.push(noeud); parent = noeud; }
   }
@@ -153,6 +152,11 @@ export function construireSommaire() {
     const ligne = hauteurEntete() + Math.min(160, innerHeight / 4);
     let choisi = liens[0];
     for (const l of liens) if (l.noeud.cible.getBoundingClientRect().top <= ligne) choisi = l;
+    // la cible de l'ancre (lien suivi), encore en haut de l'écran, l'emporte :
+    // un chapitre choisi reste surligné même si sa première section suit de près
+    const h = decodeURIComponent(location.hash.slice(1));
+    const vise = h && liens.find(l => l.noeud.cible.id === h);
+    if (vise) { const t = vise.noeud.cible.getBoundingClientRect().top; if (t >= -2 && t <= ligne) choisi = vise; }
     // en bas de page, le dernier titre visible l'emporte
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) {
       const visibles = liens.filter(l => l.noeud.cible.getBoundingClientRect().top < innerHeight);
@@ -165,7 +169,10 @@ export function construireSommaire() {
     // branche de la section en cours dépliée, les autres repliées
     const liRacine = choisi.a.closest('.doc-sommaire-niveau1 > li');
     for (const li of liste.querySelectorAll(':scope > li.a-enfants')) deplier(li, li === liRacine);
-    courantTexte.textContent = liRacine.querySelector(':scope > a').textContent;
+    // chapitre de la section en cours signalé ; au téléphone, « Chapitre › Section »
+    for (const li of liste.querySelectorAll(':scope > li')) li.classList.toggle('chapitre-courant', li === liRacine);
+    const chapitre = liRacine.querySelector(':scope > a').textContent;
+    courantTexte.textContent = choisi.a.closest('.doc-sommaire-niveau2') ? `${chapitre} › ${choisi.a.textContent}` : chapitre;
     // la ligne surlignée reste visible dans la colonne
     if (large.matches) {
       const r = choisi.a.getBoundingClientRect(), n2 = nav.getBoundingClientRect();

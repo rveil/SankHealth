@@ -88,9 +88,13 @@ test('le guide : chaque fonctionnalité a la même structure et figure au sommai
     assert.ok(sommaire.has(id), `${id} absent du sommaire`);
     assert.match(bloc, /À quoi ça sert/, id);
     assert.match(bloc, /À savoir/, id);
-    assert.match(bloc, /<h2 id="[^"]+-titre">/, id);
+    // version 0.73 : une section est un h3 de son chapitre, ou le h2 d'un chapitre qui n'a qu'elle
+    assert.match(bloc, /<h[23] id="[^"]+-titre">/, id);
   }
-  assert.equal(sommaire.size, sections.length);
+  // le sommaire écrit (lecture sans JavaScript) : les sections, et les chapitres qui en ont plusieurs
+  const chapitres = [...h.matchAll(/<section class="chapitre" id="([^"]+)" aria-labelledby=/g)].map(m => m[1]);
+  for (const c of chapitres) assert.ok(sommaire.has(c), `${c} absent du sommaire`);
+  assert.equal(sommaire.size, sections.length + chapitres.length);
 });
 
 test('autonomie : aucune ressource d’un domaine tiers', () => {
@@ -380,8 +384,8 @@ test('pages dans un navigateur : chargement, aucune requête externe, pas de dé
             assert.ok(await page.locator('#registre tbody tr').count() >= 10);
             assert.ok(await page.locator('#derivees tbody tr').count() >= 10);
           }
-          if (p === 'limites.html') assert.ok(await page.locator('#limites-texte li').count() >= 5);
-          if (p === 'limites.html') assert.equal(await page.locator('#limites-texte > ul > li > ul.limites-puces > li').count(), lireJson('data/textes.json').limites.points.reduce((n, x) => n + (x.puces || []).length, 0), 'puces des points');
+          if (p === 'limites.html') assert.equal(await page.locator('#limites-texte section.limite-point h3').count(), lireJson('data/textes.json').limites.points.length);
+          if (p === 'limites.html') assert.equal(await page.locator('#limites-texte section.limite-point > ul.limites-puces > li').count(), lireJson('data/textes.json').limites.points.reduce((n, x) => n + (x.puces || []).length, 0), 'puces des points');
           if (p === 'limites.html') assert.ok(await page.locator('#limites-texte a[href^="ecarts.html#"]').count() >= 1, 'renvoi vers les écarts');
           if (p === 'ecarts.html') assert.ok(await page.locator('#ecarts-texte section.ecart-point').count() >= 10);
           if (p === 'sources-et-methodes.html') assert.ok(await page.locator('#verifications-liste tbody tr').count() >= 10);
