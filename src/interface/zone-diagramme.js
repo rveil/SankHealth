@@ -218,9 +218,14 @@ export function Scene({ app, diagramme, fiche, filtreFiche, ficheRepliee, dePeri
       </div>` : null}
     </div>
     ${!S.integre && !S.impression ? html`<div class="hf-zoom-flottant" role="group" aria-label="Barre d’outils et zoom" hidden=${tableau}>
-      <button type="button" class="hf-icone hf-bascule-barre" aria-controls="hf-barre-outils" aria-expanded=${S.barreMasquee ? 'false' : 'true'}
-        aria-label=${S.barreMasquee ? 'Afficher les commandes' : 'Masquer les commandes'} title=${S.barreMasquee ? 'Afficher les commandes' : 'Masquer les commandes'}
-        onClick=${() => app.setState({ barreMasquee: !S.barreMasquee })}><span aria-hidden="true">\u2630</span></button>
+      ${(() => {
+        // plein écran (version 0.72.2) : les commandes, masquées par défaut, s'affichent sans quitter le plein écran
+        const masquees = S.presentation ? !S.commandesPresentation : !!S.barreMasquee;
+        const libelle = masquees ? 'Afficher les commandes' : 'Masquer les commandes';
+        return html`<button type="button" class="hf-icone hf-bascule-barre" aria-controls="hf-barre-outils" aria-expanded=${masquees ? 'false' : 'true'}
+          aria-label=${libelle} title=${libelle}
+          onClick=${() => app.setState(S.presentation ? { commandesPresentation: !S.commandesPresentation } : { barreMasquee: !S.barreMasquee })}><span aria-hidden="true">\u2630</span></button>`;
+      })()}
       <button type="button" class="hf-icone" aria-label="Zoom avant" title="Zoom avant" onClick=${() => app.zoomer(1.25)}><span aria-hidden="true">+</span></button>
       <button type="button" class="hf-icone" aria-label="Zoom arrière" title="Zoom arrière" onClick=${() => app.zoomer(1 / 1.25)}><span aria-hidden="true">−</span></button>
       <button type="button" class="hf-icone" aria-label="Recentrer le diagramme" title="Recentrer le diagramme" onClick=${app.recentrer}><span aria-hidden="true">⟲</span></button>
