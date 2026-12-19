@@ -2,6 +2,16 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.72.1 — 19 décembre 2026
+
+Vue Pathologies (remarques de l’auteur).
+
+- **Comparaison d’années** : les flux de la vue Pathologies sont désormais colorés selon leur croissance. Ils étaient tous grisés comme « aval », alors qu’ils sont publiés par la cartographie.
+- **Année** : la vue s’ouvre sur la dernière année publiée par la cartographie (2024). Les années non publiées sont grisées et non cliquables, dans la barre des années comme dans « Comparer à ». En revenant vers la CSBM, l’ONDAM ou la DCSi, l’année choisie avant revient. Un lien ancien vers une année non publiée s’ouvre sur 2024.
+- **Légende** : en vue Pathologies, la rubrique s’intitule « Grands postes », sans mention de la couleur des flux, qui ne vaut pas pendant une comparaison.
+- **Tests** : comparaison colorée, année par défaut, années désactivées, retour à l’année d’avant, anciennes adresses.
+- **À valider par l’auteur** : rien de particulier.
+
 ## 0.72.0 — 19 décembre 2026
 
 En-tête, comparaison d’années, documentation et styles (décisions de l’auteur).
