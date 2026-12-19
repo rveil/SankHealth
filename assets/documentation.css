@@ -222,3 +222,13 @@ code { overflow-wrap: anywhere; }
 .etape-detail .version { border-left: 3px solid var(--line); padding-left: 14px; margin: .4rem 0 1rem; }
 .etape-detail .version h3 { margin-top: .8rem; }
 #versions-sommaire ol { padding-left: 1.3rem; margin: 0; }
+
+/* Chapitres et sections (version 0.73) */
+.chapitre-intro { color: var(--muted); font-style: italic; margin: .2rem 0 .8rem; }
+.chapitre > h2 + .chapitre-intro + section > h3:first-child, .chapitre > h2 + .chapitre-intro + h3 { margin-top: .8rem; }
+.doc-sommaire li.chapitre-courant > a:not([aria-current]) { color: var(--accent-fort); font-weight: 600; }
+.registre-resume { color: var(--muted); margin: .2rem 0 .4rem; }
+.limite-point h3 { font-size: 1.1rem; }
+.limites-chapitre > h2 { margin-top: 2.2rem; }
+/* impression : chapitres resserrés (la note de lecture tient sur deux pages) */
+@media print { .chapitre h3 { margin: 6pt 0 0; } .chapitre > h2 { margin-top: 8pt; padding-top: 2pt; } .chapitre-intro { margin: 0 0 2pt; } .chapitre p { margin: 3pt 0; } .doc-pied-interieur { padding: 2pt 0 0; } }

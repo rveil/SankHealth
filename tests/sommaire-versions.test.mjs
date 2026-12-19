@@ -137,21 +137,45 @@ test('sommaire des pages de documentation (ordinateur) : colonne collante, secti
     await page.goto(`${env.adresse}guide.html`);
     await page.waitForSelector('html[data-charge="oui"]');
     const courant = () => page.locator('.doc-sommaire a[aria-current="location"]').textContent();
-    assert.equal(await courant(), 'Année');
+    assert.equal(await courant(), 'Lire et naviguer', 'premier chapitre en cours à l’arrivée');
+    // une section (h3) en cours : surlignée, son chapitre déplié et signalé, les autres chapitres repliés
     await page.locator('#filtres').evaluate(e => e.scrollIntoView());
     await page.waitForFunction(() => document.querySelector('.doc-sommaire a[aria-current]')?.textContent === 'Filtres');
-    await page.locator('.doc-sommaire a', { hasText: 'Comparaison d’années' }).click();
+    const chapitreCourant = page.locator('.doc-sommaire-niveau1 > li.chapitre-courant');
+    assert.equal(await chapitreCourant.locator(':scope > a').textContent(), 'Détailler et filtrer');
+    assert.equal(await chapitreCourant.locator(':scope > .doc-sommaire-bascule').getAttribute('aria-expanded'), 'true');
+    assert.equal(await page.locator('.doc-sommaire-niveau1 > li.a-enfants > .doc-sommaire-bascule[aria-expanded="true"]').count(), 1);
+    assert.equal(await page.locator('.doc-sommaire a[href="#comparaison"]').isVisible(), false, 'section d’un chapitre replié masquée');
+    // déplier un autre chapitre à la main, puis suivre une de ses sections
+    await page.locator('.doc-sommaire-niveau1 > li', { has: page.locator(':scope > a[href="#chapitre-choisir"]') }).locator(':scope > .doc-sommaire-bascule').click();
+    // un chapitre ouvert à la main reste ouvert quand la lecture passe ailleurs
+    const basculeDe = id => page.locator('.doc-sommaire-niveau1 > li', { has: page.locator(`:scope > a[href="#${id}"]`) }).locator(':scope > .doc-sommaire-bascule');
+    await page.locator('#exports').evaluate(e => e.scrollIntoView());
+    await page.waitForFunction(() => document.querySelector('.doc-sommaire a[aria-current]')?.textContent === 'Exports, impression et intégration');
+    assert.equal(await basculeDe('chapitre-choisir').getAttribute('aria-expanded'), 'true', 'chapitre ouvert à la main resté ouvert');
+    assert.equal(await basculeDe('chapitre-detailler-et-filtrer').getAttribute('aria-expanded'), 'false', 'chapitre ouvert automatiquement refermé');
+    assert.equal(await basculeDe('chapitre-partager-et-reutiliser').getAttribute('aria-expanded'), 'true', 'chapitre en cours déplié');
+    // refermé à la main, il le reste
+    await basculeDe('chapitre-choisir').click();
+    await page.locator('#filtres').evaluate(e => e.scrollIntoView());
+    await page.waitForFunction(() => document.querySelector('.doc-sommaire a[aria-current]')?.textContent === 'Filtres');
+    assert.equal(await basculeDe('chapitre-choisir').getAttribute('aria-expanded'), 'false');
+    await basculeDe('chapitre-choisir').click();
+    await page.locator('.doc-sommaire a[href="#comparaison"]').click();
     await page.waitForFunction(() => location.hash === '#comparaison' && document.querySelector('.doc-sommaire a[aria-current]')?.textContent === 'Comparaison d’années');
+    // un chapitre est une ancre propre
+    await page.locator('.doc-sommaire a[href="#chapitre-partager-et-reutiliser"]').click();
+    await page.waitForFunction(() => location.hash === '#chapitre-partager-et-reutiliser' && document.querySelector('.doc-sommaire a[aria-current]')?.textContent === 'Partager et réutiliser');
     // la colonne reste en place après défilement
     const haut = await page.locator('nav.doc-sommaire').evaluate(e => e.getBoundingClientRect().top);
     const entete = await page.locator('.doc-entete').evaluate(e => e.getBoundingClientRect().bottom);
     assert.ok(haut >= entete - 9 && haut <= entete + 20, `sommaire sous le bandeau (${haut} / ${entete})`);
-    // clavier : les liens du sommaire sont atteints par Tab et suivis par Entrée
-    await page.locator('.doc-sommaire a[href="#annee"]').focus();
+    // clavier : chapitre, bouton de dépli, puis sections ; Entrée suit le lien
+    await page.locator('.doc-sommaire a[href="#chapitre-partager-et-reutiliser"]').focus();
     await page.keyboard.press('Tab');
-    assert.equal(await page.evaluate(() => document.activeElement.textContent), 'Périmètre');
+    assert.equal(await page.evaluate(() => document.activeElement.getAttribute('href')), '#liens');
     await page.keyboard.press('Enter');
-    await page.waitForFunction(() => location.hash === '#perimetre');
+    await page.waitForFunction(() => location.hash === '#liens');
     // sous-sections repliables (h3 des écarts sous leur rubrique) : la branche courante est dépliée
     await page.goto(`${env.adresse}ecarts.html`);
     await page.waitForSelector('html[data-charge="oui"]');
@@ -197,7 +221,7 @@ test('sommaire au téléphone : bouton « Sommaire » sous le bandeau figé, sec
     await page.goto(`${env.adresse}guide.html`);
     await page.waitForSelector('html[data-charge="oui"]');
     await page.locator('#exports').evaluate(e => e.scrollIntoView());
-    await page.waitForFunction(() => document.querySelector('.doc-sommaire-courant').textContent === 'Exports, impression et intégration');
+    await page.waitForFunction(() => document.querySelector('.doc-sommaire-courant').textContent === 'Partager et réutiliser › Exports, impression et intégration');
     const bouton = page.locator('.doc-sommaire-bouton');
     // toucher à l'endroit affiché (locator.tap ferait défiler vers la place d'origine de l'élément collant)
     const toucher = async loc => { const r = await loc.boundingBox(); await page.touchscreen.tap(r.x + r.width / 2, r.y + r.height / 2); };
@@ -205,7 +229,10 @@ test('sommaire au téléphone : bouton « Sommaire » sous le bandeau figé, sec
     assert.equal(await bouton.getAttribute('aria-expanded'), 'true');
     assert.equal(await page.locator('#doc-sommaire-liste').isVisible(), true);
     assert.equal(await page.locator('#doc-sommaire-liste a[aria-current="location"]').textContent(), 'Exports, impression et intégration');
-    await page.locator('#doc-sommaire-liste a[href="#annee"]').scrollIntoViewIfNeeded();
+    // le chapitre de la section en cours est déplié dans la liste ; un autre se déplie au toucher
+    assert.equal(await page.locator('#doc-sommaire-liste a[href="#tableau"]').isVisible(), true);
+    await toucher(page.locator('#doc-sommaire-liste > li', { has: page.locator(':scope > a[href="#chapitre-choisir"]') }).locator(':scope > .doc-sommaire-bascule'));
+    await page.locator('#doc-sommaire-liste a[href="#annee"]').evaluate(e => e.scrollIntoView({ block: 'nearest' }));
     await toucher(page.locator('#doc-sommaire-liste a[href="#annee"]'));
     await page.waitForFunction(() => location.hash === '#annee');
     assert.equal(await bouton.getAttribute('aria-expanded'), 'false');

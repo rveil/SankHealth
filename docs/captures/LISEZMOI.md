@@ -208,3 +208,16 @@ Dossier `documentation-0.72/` : sommaire généré des pages de documentation et
 | `versions-1440`, `versions-1440-etapes` | Versions : étapes avec période tirée du journal, résumé et détail repliable ; l’étape en cours est ouverte. |
 | `versions-390` | Versions au téléphone. |
 | `ecarts-1440` | Écarts et incohérences : rubriques et points (sous-sections repliables) dans le sommaire. |
+
+# Documentation — version 0.73
+
+Dossier `documentation-0.73/` : pages en chapitres et sections, sommaire à deux niveaux. Ordinateur 1440 × 900 ; téléphone 390 × 844.
+
+| Capture | Ce qu'elle montre |
+|---|---|
+| `guide-1440` | Guide d’utilisation : chapitre « Détailler et filtrer » déplié, section « Filtres » en cours. |
+| `limites-generales-1440` | Limites générales : quatre chapitres, un titre par point. |
+| `sources-et-methodes-1440` | Registre des sources par organisme. |
+| `ecarts-1440` | Écarts et incohérences : rubriques en chapitres, points en sections. |
+| `lisez-moi-1440` | Lisez-moi en trois chapitres. |
+| `guide-390-sommaire-ouvert` | Téléphone : bouton « Sommaire · Chapitre › Section », liste déroulée. |

@@ -3,6 +3,7 @@
 
 import { dateLongue } from '../format.js';
 import { LIBELLES_STATUT, STATUTS } from '../statut.js';
+import { limitesParChapitre, ancreLimite } from '../limites-chapitres.js';
 
 export function el(nom, attributs = {}, ...enfants) {
   const e = document.createElement(nom);
@@ -42,6 +43,27 @@ export function rendreDecompte(d) {
   ];
 }
 
+// Registre par organisme (version 0.73) : un organisme dont dépendent au moins
+// SEUIL_ORGANISME chiffres du diagramme a sa sous-section (nom court de
+// data/sources.json), de celui qui en porte le plus à celui qui en porte le
+// moins ; les autres sont réunis dans « Autres organismes ». Rien n'est écrit
+// à la main : la liste suit le registre.
+export const SEUIL_ORGANISME = 20;
+const ancre = t => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+export function grouperParOrganisme(utilisees, seuil = SEUIL_ORGANISME) {
+  const parOrg = new Map();
+  for (const s of utilisees) {
+    const g = parOrg.get(s.organisme) || { nom: s.organisme, titre: s.organismeCourt || s.organisme, sources: [], chiffres: 0 };
+    g.sources.push(s); g.chiffres += s.enregistrements;
+    parOrg.set(s.organisme, g);
+  }
+  const tous = [...parOrg.values()].sort((a, b) => b.chiffres - a.chiffres || a.titre.localeCompare(b.titre, 'fr'));
+  const principaux = tous.filter(g => g.chiffres >= seuil).map(g => ({ ...g, id: 'sources-' + ancre(g.titre) }));
+  const reste = tous.filter(g => g.chiffres < seuil);
+  if (reste.length) principaux.push({ id: 'sources-autres-organismes', titre: 'Autres organismes', autres: true, sources: reste.flatMap(g => g.sources), chiffres: reste.reduce((n, g) => n + g.chiffres, 0) });
+  return principaux;
+}
+
 export function rendreRegistre(sources) {
   const utilisees = sources.filter(s => s.enregistrements > 0);
   const autres = sources.filter(s => s.enregistrements === 0);
@@ -61,8 +83,15 @@ export function rendreRegistre(sources) {
       chiffres,
     ];
   };
+  const entetes = ['Source', 'Édition', 'Consultée le', 'Source initiale de', 'Vérifie', 'Écarts', 'Chiffres qui en dépendent'];
+  // une sous-section par organisme principal, puis les autres organismes (version 0.73)
   return [
-    tableau('Sources dont dépendent des chiffres du diagramme', ['Source', 'Édition', 'Consultée le', 'Source initiale de', 'Vérifie', 'Écarts', 'Chiffres qui en dépendent'], utilisees.map(ligne), ['', '', '', '', 'nombre', 'nombre', '']),
+    ...grouperParOrganisme(utilisees).map(g => el('section', { class: 'registre-organisme', id: g.id, 'aria-labelledby': g.id + '-titre' },
+      el('h3', { id: g.id + '-titre' }, g.titre),
+      el('p', { class: 'registre-resume' }, g.autres
+        ? `Organismes dont dépendent moins de ${SEUIL_ORGANISME}\u00a0chiffres du diagramme\u00a0: ${pluriel(g.sources.length, 'source', 'sources')}, ${pluriel(g.chiffres, 'chiffre', 'chiffres')}.`
+        : `${pluriel(g.sources.length, 'source', 'sources')}, ${pluriel(g.chiffres, 'chiffre', 'chiffres')} du diagramme.`),
+      tableau(`Sources dont dépendent des chiffres du diagramme : ${g.titre}`, entetes, g.sources.map(ligne), ['', '', '', '', 'nombre', 'nombre', '']))),
     el('h3', { id: 'sources-citees' }, 'Autres sources\u00a0: vérifications, écarts et textes des fiches'),
     el('p', {}, 'Aucun chiffre du diagramme n’y est lu : elles servent à vérifier des chiffres lus ailleurs, à établir un écart, ou à étayer les textes des fiches. Plusieurs renvoient à une page d’accueil ou de rubrique, non à un document précis.'),
     tableau('Sources sans chiffre propre', ['Source', 'Édition', 'Consultée le', 'Vérifie', 'Écarts'],
@@ -136,14 +165,20 @@ export function rendreNonControlees(liste) {
     liste.map(v => [el('span', {}, v.libelle, v.annees.length ? ` (${annees(v.annees)})` : ''), statut(v.statut), v.source]));
 }
 
-// Ancre d'un point des limites (sommaire de la page, version 0.72) : « limite-filtres ».
-export const idLimite = titre => 'limite-' + String(titre).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-
+// Limites générales (version 0.73) : un chapitre (h2) par regroupement de
+// data/textes.json, un point par section (h3) ; ancres « limite-<id> » inchangées.
 export function rendreLimites(textes) {
   const L = textes.limites;
+  const point = p => el('section', { class: 'limite-point', id: ancreLimite(p), 'aria-labelledby': ancreLimite(p) + '-titre' },
+    el('h3', { id: ancreLimite(p) + '-titre' }, p.titre),
+    el('p', {}, p.texte, p.renvoi ? [' Voir aussi\u00a0: ', el('a', { href: p.renvoi.page }, p.renvoi.libelle), '.'] : null),
+    p.puces ? el('ul', { class: 'limites-puces' }, p.puces.map(x => el('li', {}, x))) : null);
   return [
     el('p', {}, L.introduction),
-    el('ul', {}, L.points.map(p => el('li', { id: idLimite(p.titre), 'data-sommaire': p.titre }, el('strong', {}, p.titre + '. '), p.texte, p.puces ? el('ul', { class: 'limites-puces' }, p.puces.map(x => el('li', {}, x))) : null, p.renvoi ? [' Voir aussi\u00a0: ', el('a', { href: p.renvoi.page }, p.renvoi.libelle), '.'] : null))),
+    ...limitesParChapitre(L).map(c => el('section', { class: 'limites-chapitre', id: c.id, 'aria-labelledby': c.id + '-titre' },
+      el('h2', { id: c.id + '-titre' }, c.titre),
+      c.introduction ? el('p', { class: 'chapitre-intro' }, c.introduction) : null,
+      c.points.map(point))),
     L.a_valider ? el('p', { class: 'note provisoire' }, 'Ce texte est provisoire : il attend la validation de l’auteur.') : null,
   ];
 }

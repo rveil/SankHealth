@@ -247,12 +247,40 @@
   "limites": {
     "titre": "Limites de cette version",
     "introduction": "Ce diagramme est un prototype : il donne des ordres de grandeur, et ses chiffres sont en cours de fiabilisation. Chaque fiche indique si le montant affiché est officiel, calculé ou estimé, et s’il a été contrôlé sur sa source. Les principales limites connues sont les suivantes.",
+    "chapitres": [
+      {
+        "id": "nature-des-chiffres",
+        "titre": "Nature des chiffres",
+        "introduction": "Ce que valent les chiffres affichés : leur statut, leurs sources, leurs révisions et l’usage qu’on peut en faire.",
+        "points": ["chiffres-officiels-et-estimations", "sources", "annees-et-revisions", "usage"]
+      },
+      {
+        "id": "perimetres-et-agregats",
+        "titre": "Périmètres et agrégats",
+        "introduction": "Ce que couvrent les agrégats et les vues, et ce qu’ils laissent de côté.",
+        "points": ["ondam-et-dcsi", "vue-pathologies-et-bandeau", "niveaux-des-financeurs"]
+      },
+      {
+        "id": "methodes-de-repartition",
+        "titre": "Méthodes de répartition",
+        "introduction": "Comment les montants sont répartis entre blocs quand aucune source ne les publie à ce niveau.",
+        "points": ["emploi-des-ressources", "filtres", "modes-de-remuneration", "medecins-par-secteur-conventionnel", "structures-d-exercice-coordonne", "lecture-par-organisme"]
+      },
+      {
+        "id": "evolutions-et-comparaisons",
+        "titre": "Évolutions et comparaisons",
+        "introduction": "Ce qu’il faut garder en tête avant de comparer deux années ou de lire une évolution.",
+        "points": ["comparaison-d-annees", "evolution-des-montants", "mise-en-perspective", "revalorisations-tarifaires"]
+      }
+    ],
     "points": [
       {
+        "id": "chiffres-officiels-et-estimations",
         "titre": "Chiffres officiels et estimations",
         "texte": "Sont repris des publications, pour chaque année : la CSBM, la DCSi et leur financement par poste et par financeur (DREES, comptes de la santé, édition 2026), l’ONDAM réalisé et ses sous-objectifs (Commission des comptes de la sécurité sociale). Restent estimés : la répartition du poste « soins hospitaliers publics » entre les hôpitaux publics (CHU et CHR, centres hospitaliers) et les ESPIC, deux familles du diagramme dont seule la somme est publiée (parts des produits d’assurance maladie de la note de l’ATIH 2022, appliquées à toutes les années, la note sur 2023 ne détaillant plus les catégories d’établissements), et, au niveau de détail le plus fin, le partage des centres hospitaliers par tranche de produits et des ESPIC entre CLCC et autres établissements (mêmes notes de l’ATIH, rapportées à la dépense de la CSBM), celui des CHU et CHR entre l’AP-HP et les autres CHR (poids dans les recettes des hôpitaux publics, DREES), celui des généralistes de 2021 à 2023 (honoraires recensés par l’Assurance Maladie) et la part des groupes de cliniques (chiffre d’affaires publié par chaque groupe), ainsi que la répartition à l’intérieur des sous-objectifs de l’ONDAM. La répartition des recettes des offreurs (aval) est calculée à partir de comptes publiés, en partie complétés d’hypothèses."
       },
       {
+        "id": "annees-et-revisions",
         "titre": "Années et révisions",
         "texte": "Toutes les années viennent de l’édition 2026 des comptes de la santé, qui révise les années antérieures : les niveaux diffèrent donc de ceux des éditions précédentes, y compris pour des années déjà publiées (révisions de méthode et de champ, voir l’annexe sur les révisions du panorama de la DREES). Les données 2025 sont provisoires, pour la DREES comme pour l’ONDAM. L’ampleur des révisions n’est pas encore décomposée poste par poste.",
         "renvoi": {
@@ -261,30 +289,37 @@
         }
       },
       {
+        "id": "emploi-des-ressources",
         "titre": "Emploi des ressources",
         "texte": "Les profils d’emploi des offreurs reposent sur les comptes de l’année 2023, appliqués aux autres années. Les comptes Ésane couvrent les entreprises du secteur et non les seules dépenses de la CSBM ; certaines branches ne sont pas isolées (infirmiers et sages-femmes, kinésithérapeutes et autres auxiliaires, audioprothésistes et autres distributeurs de dispositifs). Restent des hypothèses, affichées avec leur fourchette : coût des salariés des cabinets, cotisations personnelles des libéraux, cotisations patronales hospitalières, impôts et taxes des hôpitaux publics et des ESPIC (taxe sur les salaires surtout ; poids estimé d’après les comptes de l’année 2023 des hôpitaux publics, appliqué aussi aux ESPIC), salaire des internes, application du barème de marge à toutes les ventes des grossistes, application à tous les établissements de la structure des achats de biens médicaux des hôpitaux publics, parts importées (médicaments : tableau des entrées-sorties de l’Insee ; dispositifs et consommables : avis du CESE de 2015, sur des données de la fin des années 2000). Les charges externes des officines sont probablement surestimées, faute de détail propre au secteur."
       },
       {
+        "id": "filtres",
         "titre": "Filtres",
-        "texte": "Un filtre (financeur, destination, profession) n’affiche que les flux qui le concernent, avec leur total. L’emploi des ressources n’est pas traçable par financeur : en aval d’un financeur, les montants sont calculés au prorata de sa part dans les recettes de chaque offreur, en supposant qu’un euro est employé de la même façon quel que soit son financeur (statut « calculé »). Le filtre profession ne couvre que l’exercice libéral et les centres de santé ; il détaille d’office la colonne des offreurs. Le financeur « Entreprises », présent dans la seule DCSi, n’a pas de filtre."
+        "texte": "Un filtre porte sur un bloc d’une colonne (financeurs, offreurs de soins ou postes, destinations), à n’importe quel niveau : il n’affiche que les flux qui passent par ce bloc, avec leur total ; les filtres de colonnes différentes se cumulent. L’emploi des ressources n’est pas traçable par financeur : en aval d’un financeur, les montants sont calculés au prorata de sa part dans les recettes de chaque offreur, en supposant qu’un euro est employé de la même façon quel que soit son financeur (statut « calculé »). Les anciennes adresses qui filtraient une profession restent valides : elles ouvrent le bloc de l’offreur correspondant. Le financeur « Entreprises », présent dans la seule DCSi, n’a pas de filtre."
       },
       {
+        "id": "ondam-et-dcsi",
         "titre": "ONDAM et DCSi",
         "texte": "L’ONDAM affiché est le réalisé, non l’objectif voté ; 2021 et 2022 comprennent les dépenses liées à la crise sanitaire. Pour 2021 à 2023, le montant retenu est le constat publié à l’automne de l’année suivante, seul disponible par sous-objectif ; la série révisée ultérieurement par la Commission des comptes diffère de quelques dixièmes de milliard d’euros des montants affichés (les deux valeurs sont dans la note de chaque année de l’ONDAM). À l’intérieur d’un sous-objectif, les postes sont mesurés par le financement de la CSBM par la Sécurité sociale, et non par les données de l’assurance maladie (estimation) ; les indemnités journalières prennent leur montant publié (pour 2021, celui du seul régime général, borne basse), et les accords des maisons de santé et des CPTS leur montant dû au titre de l’exercice (dernier exercice estimé). Les honoraires des praticiens libéraux exerçant en clinique, comptés avec les cliniques dans la CSBM, sont rangés avec les médecins libéraux, en soins de ville, comme l’ONDAM le fait vraisemblablement (deux indices concordants, aucun texte : estimation). Ce qui reste du sous-objectif n’est pas réparti : il est affiché à part (« Soins de ville hors CSBM » : soins infirmiers et de kinésithérapie aux personnes dépendantes, que la DREES compte en soins de longue durée, actes de prévention, dont les dépistages et vaccinations de la crise sanitaire de 2021 et 2022, nets d’éléments en sens inverse). Quand les montants de la CSBM dépassent le sous-objectif (établissements de santé, depuis 2023), les postes en reçoivent leur part au prorata et le dépassement est dessiné comme un écart venu de la colonne des financeurs (« Déficit hospitalier et autres écarts ») : la CSBM compte les soins financés par le déficit des hôpitaux publics, l’ONDAM les seuls versements de l’Assurance Maladie ; les unités de soins de longue durée jouent en sens inverse. Quand les sous-objectifs publiés, arrondis, ne totalisent pas exactement l’ONDAM publié (2024), l’écart d’arrondi est affiché. L’objectif voté (loi de financement de l’année) et l’objectif rectifié (loi de financement suivante) sont comparés au réalisé au champ de l’année, tel que la Commission des comptes les présente : la base de l’objectif et le découpage des sous-objectifs changent d’une année à l’autre, si bien que les objectifs de deux années ne se comparent pas directement ; en 2021 et 2022, l’essentiel de l’écart à l’objectif initial tient aux dépenses de la crise sanitaire. Un poste plus fin qu’un sous-objectif n’a pas d’objectif voté propre. La DCSi comprend la CSBM, les soins de longue durée, la prévention et la gouvernance, mais pas les indemnités journalières."
       },
       {
+        "id": "sources",
         "titre": "Sources",
         "texte": "Les chiffres de la CSBM, de la DCSi et de l’ONDAM renvoient au jeu de données ou au rapport utilisé, avec le tableau et la page. Les sources citées pour l’aval (revenus libéraux, charges, importations) renvoient encore souvent à la page d’accueil d’un organisme."
       },
       {
+        "id": "usage",
         "titre": "Usage",
         "texte": "Sur téléphone, le diagramme est dessiné à la largeur minimale de l’écran d’ordinateur puis réduit : ses textes ne se lisent qu’après un zoom à deux doigts. Le tableau des flux en donne le contenu lisible à toute taille d’écran. Au clavier, les nœuds se parcourent dans l’ordre des colonnes ; ils ne se déplacent qu’à la souris."
       },
       {
+        "id": "mise-en-perspective",
         "titre": "Mise en perspective",
         "texte": "Les ratios des fiches sont calculés : euros par habitant (population au 1er janvier, INSEE, provisoire pour 2024 et 2025), part du PIB pour les agrégats (INSEE, comptes nationaux, 2025 provisoire), euros par professionnel (DREES, RPPS, praticiens ayant une activité libérale, exclusive ou mixte). Un montant par professionnel est une dépense rapportée à un effectif, et non un revenu : il couvre aussi les charges, les prélèvements et les achats. Faute d’effectif publié au 1er janvier, aucun ratio n’est donné pour les infirmiers ni pour les pharmacies. La décomposition par financeur d’un intermédiaire ou d’une destination est calculée au prorata."
       },
       {
+        "id": "modes-de-remuneration",
         "titre": "Modes de rémunération",
         "texte": "Les modes de rémunération (en-tête « Modes de rémunération » du diagramme, pour un offreur sélectionné ou zoomé) viennent des fiches des comptes de la santé, dans le même champ que le montant de l’offreur ; leur somme l’égale, financeur par financeur. Leur financement est une reconstitution : contrats et prise en charge des cotisations sont attribués à l’Assurance Maladie, le reste aux honoraires ou aux autres modes calculés par différence, au prorata quand ils sont plusieurs (estimation). Les protocoles de coopération (dont Asalée) et les expérimentations de l’article 51 n’apparaissent que pour la part que les comptes de la santé rattachent aux médecins ; les accords des maisons de santé et des CPTS et les soins en centre de santé forment la famille « Structures d’exercice coordonné » : ils sont retirés des modes des offreurs d’origine, mode par mode : forfaits des centres (rémunération spécifique, forfait patientèle, ROSP, expérimentations) de leur mode, prise en charge des cotisations des centres du mode « cotisations », actes des honoraires (estimation). Pour les hôpitaux publics et les ESPIC, que les comptes de la santé valorisent au coût de production, les modes sont estimés : structure 2024 des financements de l’Assurance Maladie au secteur ex-DG (annexe 6 du PLFSS 2026, part des cliniques déduite ; MIGAC, dotations des urgences, IFAQ et consultations externes supposés entièrement publics), appliquée à toutes les années et aux CHU comme aux centres hospitaliers ; l’écart de champ avec les comptes de la santé est affiché. Les modes des centres de santé sont estimés d’après Open DAMIR (actes, forfaits, rémunération spécifique, expérimentations) et la DREES (prise en charge des cotisations, publiée jusqu’en 2024). Les accords des maisons de santé et des CPTS ne sont retirés que des modes « Structures territoriales de santé » et « ROSP et contrats » des médecins (version prudente). Les autres auxiliaires médicaux, les maisons de santé, les CPTS et les biens médicaux n’ont pas de décomposition par mode.",
         "renvoi": {
@@ -293,10 +328,12 @@
         }
       },
       {
+        "id": "medecins-par-secteur-conventionnel",
         "titre": "Médecins par secteur conventionnel",
         "texte": "La ventilation des médecins libéraux en secteur 1, secteur 2 Optam et secteur 2 hors Optam est une estimation. Seule la dernière année des comptes de la santé publie les montants par secteur et par spécialité ; les années précédentes sont interpolées à partir des parts globales publiées pour la première année de la série. L’imagerie et le partage Optam / hors Optam des généralistes reposent sur les honoraires recensés par l’Assurance Maladie (autre champ : honoraires perçus aussi en clinique). Le partage des dépassements entre complémentaires et ménages n’est pas publié : il suit leur financement du bloc. Le financement de chaque spécialité par financeur n’est pas publié : il est estimé à partir de ses dépassements, le reste suivant la répartition de l’ensemble des spécialistes (page « Écarts et incohérences »). Les médecins non conventionnés (secteur 3) ne sont pas isolés dans les montants. Une spécialité dans un secteur a le même montant par les deux chemins de navigation (par spécialité, par secteur) : seul l’ordre du découpage change."
       },
       {
+        "id": "structures-d-exercice-coordonne",
         "titre": "Structures d’exercice coordonné",
         "texte": "Les centres de santé, les maisons de santé et les CPTS sont retirés, financeur par financeur, des offreurs où les comptes de la santé les rangent ; le total des centres est publié par la DREES. Pour les maisons de santé et les CPTS, le site ne compte que la ligne « Structures territoriales de santé » des généralistes et des spécialistes, plus au plus l’écart que leur ligne « ROSP et contrats » laisse inexpliqué face à Open DAMIR, après retrait des forfaits des centres, plafonné aux montants dus (version prudente) ; partagé entre les deux au prorata des montants dus au titre de l’exercice de l’année (dernier exercice estimé). Les montants dus au titre des accords sont des repères hors champ : où les comptes de la santé comptent le reste n’est pas publié. Le partage entre les cinq membres est estimé : Open DAMIR compte les remboursements traités dans l’année, non les soins de l’année, et ne donne ni le type de centre ni la part des complémentaires et des ménages ; la part des centres médicaux et polyvalents vient de l’IGAS (deux années, centres qui déclarent leurs données) ; la part de l’État des centres est celle publiée pour leur ensemble en 2024. L’emploi de l’accord des maisons de santé n’est pas publié : il est montré vers « Autres » ; celui des CPTS suit l’enquête de l’IGAS (indemnisations des professionnels), le reste vers « Autres ».",
         "renvoi": {
@@ -305,10 +342,12 @@
         }
       },
       {
+        "id": "lecture-par-organisme",
         "titre": "Lecture par organisme",
         "texte": "Les montants par organisme (régimes, caisses, familles d’organismes complémentaires, catégories d’établissements) sont donnés dans le champ de leur source, qui diffère de la CSBM : branche maladie de la Commission des comptes de la sécurité sociale, comptes des organismes complémentaires de la DREES, produits d’assurance maladie des établissements (ATIH), crédits de l’AME. Pour les rapporter à un nœud, on applique une part (clé de répartition) : le montant rapporté est une estimation, et l’écart entre le total de la source et le montant du nœud est affiché sous le tableau, sans être réparti. Le reste du régime général est obtenu par soustraction : il contient aussi les transferts aux fonds de l’ONDAM et les frais de gestion de la Cnam. Au niveau de détail le plus fin, les parts viennent de sources dont le champ change selon l’année : spécialités médicales des éditions 2024, 2025 et 2026 des comptes de la santé (nomenclature propre à chaque édition, structure ramenée au total de l’édition 2026) ; médecins à expertise particulière d’après les honoraires recensés par l’Assurance Maladie (data.ameli.fr) de 2021 à 2023, puis d’après les comptes de la santé, d’où une rupture de série en 2024 ; groupes de cliniques d’après le chiffre d’affaires qu’ils publient (France, exercice clos au 30 juin pour Ramsay Santé ; France, arrondi au dixième de milliard d’euros pour Elsan et Vivalto Santé ; groupe, Canada compris, pour Almaviva Santé), rapporté au chiffre d’affaires des cliniques publié par la DREES, d’un champ plus étroit que les soins hospitaliers privés de la CSBM (sans les honoraires des praticiens libéraux) : l’écart est affiché ; CHU isolés d’après le total des produits de leur compte ou rapport financier (AP-HM, CHU de Lille, de Bordeaux, de Nice et de Dijon) ou les recettes de leur plaquette annuelle (Hospices civils de Lyon, périmètre non précisé ; CHU de Montpellier, recettes d’exploitation présentées comme le compte principal), rapporté aux recettes de l’ensemble des hôpitaux publics publiées par la DREES (le total des produits d’un compte financier est un peu plus large : pour l’AP-HP, l’écart est d’environ un dixième de point ; voir sa fiche). Ne sont pas publiés ou pas consultés : les comptes des autres CHU (compris dans « Autres CHU et CHR » ; ceux de Toulouse, Strasbourg, Nantes, Rennes, Nancy, Rouen, Grenoble et Tours ne sont pas en ligne), les groupes Vivalto Santé et Almaviva Santé avant 2023, les produits des établissements après 2022, les comptes des organismes complémentaires en 2025, la complémentaire santé solidaire par famille, la discipline (MCO, psychiatrie, SMR, HAD) et l’AME facturée (seuls les crédits exécutés sont repris)."
       },
       {
+        "id": "niveaux-des-financeurs",
         "titre": "Niveaux des financeurs",
         "texte": "Zoomés, les financeurs se décomposent, en CSBM seulement, à totaux inchangés ; la plupart des composantes sont des estimations.",
         "puces": [
@@ -319,18 +358,22 @@
         ]
       },
       {
+        "id": "comparaison-d-annees",
         "titre": "Comparaison d’années",
         "texte": "Les écarts sont en euros courants, sans correction de l’inflation, entre deux années de l’édition 2026 des comptes de la santé ; la dernière année est provisoire. L’emploi des ressources reposant sur des profils d’une seule année, les écarts en aval ne reflètent que ceux des montants des offreurs : les flux de l’aval sont grisés, seuls ceux des financeurs, des modes de rémunération et des offreurs sont colorés, selon qu’ils croissent plus vite, moins vite ou comme le total de la vue entre les deux années."
       },
       {
+        "id": "evolution-des-montants",
         "titre": "Évolution des montants",
         "texte": "Les séries (infobulle de survol, fiche) et le taux de croissance annuel moyen ne portent que sur les financeurs, les modes de rémunération, les offreurs et les agrégats : en aval, le profil d’emploi d’une seule année est appliqué à toutes, toute évolution y serait mécanique. Euros courants, sans correction de l’inflation ; la période par défaut part de 2023, pour laisser de côté la crise de 2021 et 2022 ; la dernière année est provisoire et chaque édition des comptes de la santé révise les années antérieures. Le partage prix et volume est celui de la DREES, publié pour une partie seulement des postes : il vaut pour le poste de la DREES, qu’un nœud peut ne couvrir qu’en partie ; ailleurs, rien n’est estimé. Le repère « si la dépense avait suivi l’inflation », tracé en pointillés à côté des courbes, et l’inflation de la période affichée dans la comparaison d’années ne corrigent rien : la dépense reste en euros courants. L’indice retenu, celui des prix à la consommation de l’ensemble des ménages (Insee), mesure les prix de ce que consomment les ménages, pas ceux des soins ; un écart avec le repère n’est donc pas un écart de volume."
       },
       {
+        "id": "revalorisations-tarifaires",
         "titre": "Revalorisations tarifaires",
         "texte": "Les fiches des offreurs libéraux, des transporteurs sanitaires et des pharmacies signalent les principales revalorisations de tarifs conventionnels de 2021 à 2025 (lettres-clés, consultations, forfaits), datées par leur date d’effet et sourcées par le texte publié au Journal officiel. Un repère situe une mesure dans le temps ; il n’explique pas à lui seul l’évolution d’une courbe annuelle, qui dépend aussi des volumes, des autres actes et de la date d’effet dans l’année. Les tarifs sont ceux de la métropole (ceux des départements d’outre-mer peuvent différer) ; la liste retient les mesures principales et n’est pas exhaustive ; un coût n’est cité que s’il est publié."
       },
       {
+        "id": "vue-pathologies-et-bandeau",
         "titre": "Vue Pathologies et bandeau",
         "texte": "La vue Pathologies repose sur la cartographie des pathologies et des dépenses de l’Assurance Maladie : elle ne couvre que les années publiées par celle-ci, en général moins que les comptes de la santé, et seulement les dépenses remboursées rattachables à une personne. Elle ne se raccorde ni aux financeurs, ni à la CSBM, ni à l’ONDAM ; l’écart avec ces deux agrégats est affiché, jamais réparti. La dépense d’une personne qui a plusieurs pathologies est partagée entre elles selon la méthode de l’Assurance Maladie ; les montants de la psychiatrie et des soins de suite et de réadaptation, financés par dotation, sont valorisés à partir de ces dotations et ne sont pas des montants facturés. Les patients ne s’additionnent pas : une personne compte dans chacun de ses groupes. Les graphiques des fenêtres « i » du bandeau viennent de sources et de champs différents du diagramme : le reste à charge par décile est lu dans une microsimulation de la DREES, d’une seule année et d’un champ plus étroit que la CSBM ; la comparaison internationale est lue sur un graphique publié par la DREES ; le solde commercial des produits de santé n’est pas l’estimation des importations du site ; les dépenses publiques par fonction sont consolidées, et les hôpitaux publics y sont comptés à leur coût : elles ne se raccordent pas à l’ONDAM. Chaque fenêtre rappelle son champ, sa source et son statut."
       }
