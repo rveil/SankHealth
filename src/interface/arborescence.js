@@ -46,7 +46,7 @@ export function Arbre({ noeuds, ouvrir, libelle, arbre = true }) {
 }
 
 // Titre d'une colonne : « Postes de dépenses » pour les offreurs hors CSBM.
-export const titreColonne = (c, perimetre) => (c.id === 'offreurs' && perimetre !== 'csbm' ? 'Postes de dépenses' : c.titre);
+export const titreColonne = (c, perimetre) => (c.id === 'offreurs' && perimetre !== 'csbm' && perimetre !== 'professions' ? 'Postes de dépenses' : c.id === 'destinations' && perimetre === 'professions' ? 'Professions' : c.titre);
 // Phrase des niveaux de zoom d'une arborescence de colonne.
 export function phraseNiveaux(contenu) {
   const n = contenu.niveaux.length;

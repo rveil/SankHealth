@@ -13,6 +13,7 @@
 import { combiner, provenance } from './statut.js';
 import { filtrerGraphe } from './filtres.js';
 import { optionsDeLaVue } from './vue.js';
+import { montantPerimetre, PERIMETRE as PERIMETRE_PROFESSIONS } from './professions-vue.js';
 
 export const PREFIXE_PERIMETRE = 'perimetre.';
 export const estPerimetre = id => typeof id === 'string' && id.startsWith(PREFIXE_PERIMETRE);
@@ -108,6 +109,8 @@ export function montantEntite(modele, e, id, annee) {
   if (estPerimetre(id)) {
     const p = id.slice(PREFIXE_PERIMETRE.length), Y = modele.YEARS[annee];
     if (!Y) return null;
+    // vue « Professions » (version 0.75.0) : rémunération de l'année, en partie estimée
+    if (p === PERIMETRE_PROFESSIONS) return modele.METIERS ? { valeur: montantPerimetre(modele, annee), prov: { statut: 'estime', controle: null } } : null;
     const enr = Y.enr[p];
     return { valeur: Y[p], prov: provenance(enr) };
   }

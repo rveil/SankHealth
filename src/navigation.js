@@ -30,7 +30,7 @@
 // dépendance au navigateur (testé par node --test).
 
 import { filtreDe } from './niveaux-colonnes.js';
-import { estMembre, estMode, estIntermediaire, estSousFinanceur, detaillable, modesPossibles, estBandeSecteur, secteursPossibles, secteursActifs } from './etat.js';
+import { estMembre, estMode, estIntermediaire, estSousFinanceur, detaillable, modesPossibles, estBandeSecteur, secteursPossibles, secteursActifs, amontCsbm } from './etat.js';
 import { intermediairesPossibles } from './vue.js';
 
 // Retour à la vue d'ensemble : ni zoom ni sélection (filtres, année et
@@ -105,7 +105,7 @@ export const modesAffiches = etat => !!(etat.isoler && etat.entite && etat.modes
 
 // Intermédiaires affichés : dans un zoom qui les demande, ou quand le bloc
 // choisi en est un (CSBM seulement).
-export const intermediairesAffiches = (modele, etat) => etat.perimetre === 'csbm'
+export const intermediairesAffiches = (modele, etat) => amontCsbm(etat.perimetre)
   && (estIntermediaire(modele, etat.entite) || !!(etat.isoler && etat.entite && etat.intermediaires));
 
 // En-tête « Intermédiaires » : les afficher, ou les masquer (une sélection
@@ -121,7 +121,7 @@ export function etatIntermediaires(modele, etat) {
 // affiché). graphe : graphe affiché, dont le bloc sélectionné doit être un
 // nœud (un organisme sélectionné dans un zoom n'en est pas un).
 export function cibleIntermediaires(modele, etat, graphe = null) {
-  if (etat.perimetre !== 'csbm') return null;
+  if (!amontCsbm(etat.perimetre)) return null;
   if (etat.isoler && etat.entite && !estIntermediaire(modele, etat.entite) && intermediairesPossibles(modele, etat)) return etat.entite;
   const sel = blocSelectionne(etat);
   if (!sel || estIntermediaire(modele, sel) || (graphe && !graphe.nodes[sel])) return null;
@@ -216,6 +216,8 @@ export function cheminDe(modele, id) {
   }
   // vue « Pathologies » (version 0.46.0) : groupe › sous-groupe ; grand poste › poste
   if (modele.PATHOLOGIES && modele.PATHOLOGIES.estNoeud(id)) return modele.PATHOLOGIES.chemin(id);
+  // vue « Professions » (version 0.75.0) : profession › exercice › sous-profession
+  if (modele.METIERS && modele.METIERS.estNoeud(id)) return modele.METIERS.chemin(id);
   if (modele.MODES) return modele.MODES.chemin(id);
   if (modele.NIVEAUX) return modele.NIVEAUX.chemin(id);
   return [{ id, libelle: id }];

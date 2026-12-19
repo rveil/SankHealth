@@ -33,7 +33,7 @@ import { avecSigles } from './sigles.js';
 // Bandeau de périmètre (hors CSBM) ; vue « Pathologies » : champ, année affichée et rapprochement.
 export function BandeauPerimetre({ bandeau, pathos }) {
   if (!bandeau) return null;
-  return html`<div class=${'hf-bandeau' + (pathos ? ' hf-champ' : '')} data-bandeau=${pathos ? 'pathologies' : null}><strong>${bandeau.titre}</strong> · ${bandeau.note}
+  return html`<div class=${'hf-bandeau' + (pathos ? ' hf-champ' : '')} data-bandeau=${pathos ? 'pathologies' : bandeau.perimetre || null}><strong>${bandeau.titre}</strong> · ${bandeau.note}
     ${bandeau.decalage ? html` <strong class="hf-decalage" role="status">${bandeau.decalage}</strong>` : null}
     ${bandeau.rapprochement ? html`<span class="hf-rapprochement"> ${bandeau.rapprochement} <span class="hf-statut calcule">Calculé</span></span>` : null}</div>`;
 }

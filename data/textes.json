@@ -499,6 +499,27 @@
           "mise_en_garde": "Champs différents : la cartographie ne compte que les dépenses rattachables à un patient ; l’écart est affiché, jamais absorbé."
         }
       },
+      "professions": {
+        "a_valider": true,
+        "nature": "Salaires et revenus libéraux par profession · consommation de soins et de biens médicaux",
+        "definition": "Rémunération versée par les offreurs de la consommation de soins et de biens médicaux (CSBM) : salaires bruts de leurs salariés et revenus de leurs praticiens libéraux, avant cotisations personnelles, répartis par profession. Ce sont les destinations « Salaires » et « Revenus libéraux » du diagramme, regroupées par métier.",
+        "usages": "Voir à quelles professions va l’argent des soins, et sous quelle forme (salaire ou revenu libéral) ; comparer le poids des métiers et suivre leur évolution ; situer une profession entre l’hôpital, les cliniques et la ville.",
+        "comprend": [
+          "les salaires des établissements de santé, des cliniques, des officines, des laboratoires, des transports sanitaires, de la distribution et des cabinets libéraux",
+          "les revenus des médecins, chirurgiens-dentistes, pharmaciens titulaires, infirmiers, masseurs-kinésithérapeutes, sages-femmes et autres professionnels libéraux, au titre de la CSBM",
+          "une part estimée : la répartition par profession des salaires du privé et du personnel médical hospitalier (hachures)"
+        ],
+        "ne_comprend_pas": [
+          "les cotisations patronales et personnelles, comptées dans « Prélèvements obligatoires »",
+          "le médico-social (EHPAD, services de soins infirmiers à domicile) et les autres dépenses hors CSBM",
+          "les salariés des centres de santé, que les sources ne répartissent pas par profession : ils restent « non répartis »"
+        ],
+        "graphique": {
+          "titre": "{groupe} : {part} de la rémunération en {annee}",
+          "lecture": "Chaque barre est une profession, de longueur proportionnelle à sa rémunération dans la consommation de soins et de biens médicaux : salaires, puis revenus libéraux.",
+          "mise_en_garde": "Une part est estimée : la répartition par profession des salaires des cliniques, des officines, des laboratoires et du personnel médical hospitalier. Les salariés des centres de santé restent « non répartis ». Les montants sont ceux du diagramme : même année, mêmes offreurs."
+        }
+      },
       "reste_a_charge": {
         "titre": "Reste à charge des ménages",
         "nature": "Part de la CSBM · comptes de la santé (DREES)",

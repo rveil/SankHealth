@@ -13,6 +13,7 @@
 // de la croix.
 
 import { html } from './html.js';
+import { amontCsbm } from '../etat.js';
 import { fmt, fmtPrecis, fmtFourchette, pct, pctFourchette, fmtEuros, fmtEcart, pctEcart } from '../format.js';
 import { estPerimetre, PREFIXE_PERIMETRE, evolution, evolutionMontree, rang, parFinanceur, financementAgregat, ratios, montantEntite } from '../perspective.js';
 import { LIBELLES_STATUT } from '../statut.js';
@@ -30,6 +31,7 @@ import { evolutionDeLaFiche, statutDeLaSerie } from '../evolution.js';
 import { reperesDuNoeud, sourcesDesReperes } from '../exercice-coordonne.js';
 import { questionsDuNoeud } from '../questions-noeud.js';
 import { contenuFichePathologie, fichePerimetrePathologies, PERIMETRE as PATHOLOGIES } from '../pathologies-vue.js';
+import { montantPerimetre } from '../professions-vue.js';
 import { OndamVote, voteDuNoeud } from './ondam-vote.js';
 import { Revalorisations } from './revalorisations.js';
 import { revalorisationsDe, parAnnee, entreAnnees, libelleMesure, dateCourte } from '../revalorisations.js';
@@ -39,6 +41,8 @@ import { LienSignaler } from './signaler.js';
 
 // « de la CSBM », « de l'ONDAM », « de la DCSi »
 export function dePerimetre(libelle) {
+  // vue « Professions » (version 0.75.0) : la part se rapporte au total du diagramme, la CSBM
+  if (libelle === 'Professions') return 'de la CSBM';
   return /^[AEIOUYÉ]/i.test(libelle) ? `de l'${libelle}` : `de la ${libelle}`;
 }
 
@@ -131,11 +135,11 @@ export function contenuFiche(app, id) {
     fourchette: n.fourchette ? 'Estimation : ' + fmtFourchette(n.fourchette) : null,
     part: pct(n.value, g.totalPerimetre != null ? g.totalPerimetre : g.total), partLibelle,
     perspective: perspectiveDuNoeud(app, id, base),
-    ecarts: S.perimetre === 'csbm' && !niveau2 ? ecartsDuNoeud(app, n) : null,
+    ecarts: amontCsbm(S.perimetre) && !niveau2 ? ecartsDuNoeud(app, n) : null,
     flux, fluxTitre, couleur: app.nodeColor(n),
     // structures d'exercice coordonné : totaux publiés et repères hors champ (version 0.31.0)
-    reperes: S.perimetre === 'csbm' && !niveau2 ? reperesDuNoeud(donnees, id, S.year, n.value) : null,
-    sources: [...new Set([...(secteurs ? secteurs.sources : []), ...(niveau2 ? niveau2.sources : []), ...(S.perimetre === 'csbm' ? sourcesDesReperes(donnees, id) : []), ...(finInfo ? finInfo.sources : []), ...(modes && modes.source ? [modes.source] : []), ...sourcesFiche(modele, n, texte, S.perimetre), ...sourcesOrganismes])].map(s => ({ id: s, ...donnees.sources.sources[s] })).filter(s => s.libelle),
+    reperes: amontCsbm(S.perimetre) && !niveau2 ? reperesDuNoeud(donnees, id, S.year, n.value) : null,
+    sources: [...new Set([...(secteurs ? secteurs.sources : []), ...(niveau2 ? niveau2.sources : []), ...(amontCsbm(S.perimetre) ? sourcesDesReperes(donnees, id) : []), ...(finInfo ? finInfo.sources : []), ...(modes && modes.source ? [modes.source] : []), ...sourcesFiche(modele, n, texte, S.perimetre), ...sourcesOrganismes])].map(s => ({ id: s, ...donnees.sources.sources[s] })).filter(s => s.libelle),
     // sources de vérification (version 0.28.0) et écarts signalés sur la page « Écarts et incohérences »
     verifications: verificationsDuBloc(donnees, id, S.year),
     ecartsSignales: ecartsDuBloc(donnees, id),
@@ -160,7 +164,7 @@ function grapheSansSecteurs(app) {
 // et les écarts. null pour un autre nœud, en ONDAM et dans la vue Pathologies.
 function secteursDuNoeud(app, n) {
   const { modele, donnees } = app.props, S = app.state, SE = modele.SECTEURS;
-  if (!SE || (S.perimetre !== 'csbm' && S.perimetre !== 'dcsi')) return null;
+  if (!SE || (!amontCsbm(S.perimetre) && S.perimetre !== 'dcsi')) return null;
   const b = SE.bande(n.id);
   const bloc = b ? b.base : n.id;
   if (!SE.zoomPossible(bloc)) return null;
@@ -319,7 +323,7 @@ function ficheDuPerimetre(app, p) {
   const ra = ratios(donnees, p, m, S.year, { agregat: true });
   const fin = financementAgregat(modele, p, S.year);
   const textes = donnees.textes;
-  const texte = gabaritPerimetre(perim, Y, S.year);
+  const texte = gabaritPerimetre(perim, Y, S.year, modele);
   const lignesFin = fin ? fin.lignes.map(l => ({ label: '← ' + l.label, value: fmt(l.valeur), couleur: ([...modele.FIN_DETAIL, ...modele.FINANCEURS].find(f => f.id === l.id) || {}).color || '#999' })) : [];
   return {
     titre: perim.nom_complet + ' (' + perim.libelle + ')', nature: 'Périmètre', role: texte, aValider: false, methode: null,
@@ -349,8 +353,10 @@ function fichePathologie(app, id) {
   return { ...f, flux: f.flux.map(l => ({ ...l, couleur: couleurDe(l.id) })) };
 }
 
-function gabaritPerimetre(perim, Y, annee) {
-  return perim.nom_complet + '. ' + perim.note.replace('{montant}', fmt(Y[perim.id])).replace('{annee}', annee);
+function gabaritPerimetre(perim, Y, annee, modele) {
+  // vue « Professions » : le montant du gabarit est la rémunération de l'année
+  const montant = perim.id === 'professions' && modele && modele.METIERS ? montantPerimetre(modele, annee) : Y[perim.id];
+  return perim.nom_complet + '. ' + perim.note.replace('{montant}', fmt(montant)).replace('{annee}', annee);
 }
 
 function sourcesContexte(donnees, ra) {
@@ -378,14 +384,14 @@ function mettreEnForme(app, x) {
       // repère d'inflation (version 0.64.0) : la série est en euros courants
       indices: indicesPrix(app.props.donnees),
       // revalorisations tarifaires datées (version 0.67.0)
-      reperes: S.perimetre === 'csbm' || S.perimetre === 'dcsi' ? parAnnee(revalorisationsDe(app.props.donnees, modele, x.idEntite)) : null,
+      reperes: amontCsbm(S.perimetre) || S.perimetre === 'dcsi' ? parAnnee(revalorisationsDe(app.props.donnees, modele, x.idEntite)) : null,
     });
   }
   const c = app.comparaison, ref = S.comparer;
   if (c && x.idEntite && c.noeuds[x.idEntite]) {
     const e = c.noeuds[x.idEntite];
     // revalorisations intervenues entre les deux années comparées (version 0.67.0)
-    const rv = S.perimetre === 'csbm' || S.perimetre === 'dcsi' ? entreAnnees(revalorisationsDe(app.props.donnees, modele, x.idEntite), +ref, +S.year) : [];
+    const rv = amontCsbm(S.perimetre) || S.perimetre === 'dcsi' ? entreAnnees(revalorisationsDe(app.props.donnees, modele, x.idEntite), +ref, +S.year) : [];
     lignes.push({ id: 'comparaison', libelle: `Écart à ${ref}`, texte: `${fmtEcart(e.ecart)}${e.pct != null ? ' (' + pctEcart(e.pct) + ')' : ''} par rapport à ${ref}, vue affichée, euros courants`, statut: e.prov ? e.prov.statut : 'calcule',
       note: rv.length ? `Revalorisations de ${Math.min(+ref, +S.year)} à ${Math.max(+ref, +S.year)} : ${rv.map(m => `${libelleMesure(m)} (${dateCourte(m.date_effet)})`).join(' ; ')}.` : null });
   }
@@ -431,7 +437,7 @@ const HONORAIRES_TECHNIQUE = 'Spécialité à plateau technique : les honoraires
 // d'emploi de l'offreur ou de l'intermédiaire (ou des offreurs regroupés).
 function sourcesFiche(modele, n, texte, perimetre) {
   const liste = [...texte.sources];
-  if (perimetre === 'csbm' && (n.kind === 'acteur' || n.kind === 'interm')) {
+  if (amontCsbm(perimetre) && (n.kind === 'acteur' || n.kind === 'interm')) {
     const ids = modele.AGG_ACTEURS.some(a => a.id === n.id)
       ? Object.keys(modele.AGG_ACTEUR_MAP).filter(id => modele.AGG_ACTEUR_MAP[id] === n.id)
       : [n.id];

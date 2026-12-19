@@ -21,6 +21,7 @@
 
 import { estIntermediaire, PANNEAUX_COLONNES } from './etat.js';
 import { etatZoom, aDesComposantes, modesProposes } from './navigation.js';
+import { amontCsbm } from './etat.js';
 import { intermediairesPossibles } from './vue.js';
 
 // Colonnes qui ont un bouton « i » : identifiant de la fenêtre (panneau,
@@ -75,7 +76,7 @@ export function contenuColonne(modele, etat, colonne) {
 }
 
 const grapheAgrege = (modele, b) => modele.buildGraph(b.year, { perimetre: b.perimetre });
-const grapheDetaille = (modele, b) => modele.buildGraph(b.year, { perimetre: b.perimetre, detailFin: b.perimetre === 'csbm', detailOff: b.perimetre !== 'ondam', detailDest: b.perimetre === 'csbm' });
+const grapheDetaille = (modele, b) => modele.buildGraph(b.year, { perimetre: b.perimetre, detailFin: amontCsbm(b.perimetre), detailOff: b.perimetre !== 'ondam', detailDest: b.perimetre === 'csbm' });
 
 // ----- Financeurs : financeur › composante › … (CSBM) -----
 // Depuis la version 0.26.0, les composantes des financeurs détaillés
@@ -85,7 +86,7 @@ const grapheDetaille = (modele, b) => modele.buildGraph(b.year, { perimetre: b.p
 // s'il n'a pas de fiche propre.
 function financeurs(modele, b) {
   const agr = grapheAgrege(modele, b), det = grapheDetaille(modele, b);
-  const F = b.perimetre === 'csbm' ? modele.FINANCEURS_NIV : null;
+  const F = amontCsbm(b.perimetre) ? modele.FINANCEURS_NIV : null;
   const sousNiveaux = id => {
     const d = F && F.membresAnnee(id, b.year);
     if (!d) return { enfants: [], decoupage: null };
@@ -100,7 +101,7 @@ function financeurs(modele, b) {
     const n = agr.nodes[f.id];
     if (!n) continue;
     let enfants = [], decoupage = null;
-    if (b.perimetre === 'csbm' && f.composantes.length > 1) {
+    if (amontCsbm(b.perimetre) && f.composantes.length > 1) {
       // un financeur détaillé masqué (Sécurité sociale, version 0.29.0) cède la place à ses composantes
       enfants = f.composantes.filter(c => det.nodes[c]).flatMap(c => {
         const s = sousNiveaux(c);
@@ -114,7 +115,7 @@ function financeurs(modele, b) {
   return {
     colonne: 'financeurs', niveaux: F ? F.nomsNiveaux(b.year) : ['financeur'],
     intro: b.perimetre === 'ondam' ? 'En ONDAM, un seul financeur : les régimes obligatoires d’assurance maladie.'
-      : b.perimetre === 'csbm' ? 'Un financeur qui a des composantes se décompose au zoom : Sécurité sociale, État et collectivités en groupes de régimes (puis branches ou régimes) et en État et collectivités (aide médicale de l’État, hôpitaux militaires et autres), organismes complémentaires par famille.'
+      : amontCsbm(b.perimetre) ? 'Un financeur qui a des composantes se décompose au zoom : Sécurité sociale, État et collectivités en groupes de régimes (puis branches ou régimes) et en État et collectivités (aide médicale de l’État, hôpitaux militaires et autres), organismes complémentaires par famille.'
         : 'En DCSi, les financeurs ne se décomposent pas.',
     groupes: [{ titre: null, note: attendus.length ? `Niveaux en attente de données : ${attendus.map(x => x.attendus).join(' ; ')}.` : null, noeuds }], vide: null,
   };
@@ -177,6 +178,8 @@ function offreurs(modele, b) {
 
 // ----- Destinations : famille › destination (CSBM) -----
 function destinations(modele, b) {
+  // vue « Professions » (version 0.75.0) : professions › exercice (salariés, libéraux) › sous-professions
+  if (b.perimetre === 'professions' && modele.METIERS) return professions(modele, b);
   if (b.perimetre !== 'csbm') {
     return { colonne: 'destinations', niveaux: [], intro: null, groupes: [], vide: 'Les destinations (emploi des ressources des offreurs) ne sont estimées que pour la CSBM.' };
   }
@@ -193,6 +196,33 @@ function destinations(modele, b) {
     colonne: 'destinations', niveaux: ['famille', 'destination'],
     intro: 'Estimées à partir des profils d’emploi des offreurs.',
     groupes: [{ titre: null, note: null, noeuds }], vide: null,
+  };
+}
+
+// ----- Professions (version 0.75.0) : la colonne de la vue « Professions » -----
+function professions(modele, b) {
+  const M = modele.METIERS;
+  const g = id => modele.buildGraph(b.year, { perimetre: 'professions', zoomMetier: id });
+  const racine = modele.buildGraph(b.year, { perimetre: 'professions' });
+  const noeuds = [];
+  for (const p of M.PROFESSIONS) {
+    const id = M.PREFIXE + p.id, n = racine.nodes[id];
+    if (!n) continue;
+    const zp = g(id);
+    const enfants = M.enfantsDe(id).filter(x => zp.nodes[x]).map(x => {
+      const ze = g(x);
+      const sous = M.enfantsDe(x).filter(y => ze.nodes[y]).map(y => noeud(y, M.libelle(y), ze.nodes[y].value, etatBloc(modele, b, y, x)));
+      return noeud(x, M.libelle(x), zp.nodes[x].value, etatBloc(modele, b, x, id), sous.length > 1 ? sous : []);
+    });
+    // une profession d'un seul exercice : ses sous-professions directement
+    const directs = enfants.length === 1 ? enfants[0].enfants : enfants;
+    noeuds.push(noeud(id, n.label, n.value, etatBloc(modele, b, id, null), directs));
+  }
+  const autres = racine.nodes[M.AUTRES_EMPLOIS || 'met_autres_emplois'];
+  return {
+    colonne: 'destinations', niveaux: ['profession', 'exercice', 'sous-profession'],
+    intro: 'Salaires et revenus libéraux de la CSBM, par profession ; une part est estimée (hachures).',
+    groupes: [{ titre: null, note: autres ? `Hors professions : ${autres.label.toLowerCase()} (charges, biens, prélèvements, résultat).` : null, noeuds }], vide: null,
   };
 }
 
@@ -229,7 +259,7 @@ function modes(modele, b) {
 
 // ----- Intermédiaires : blocs dont les flux passent par eux, par colonne -----
 function intermediaires(modele, b) {
-  if (b.perimetre !== 'csbm') {
+  if (!amontCsbm(b.perimetre)) {
     return { colonne: 'intermediaires', niveaux: [], intro: null, groupes: [], vide: 'Les intermédiaires ne figurent que dans la CSBM.' };
   }
   const agr = grapheAgrege(modele, b), det = grapheDetaille(modele, b);

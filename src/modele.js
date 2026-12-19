@@ -33,6 +33,7 @@ import { creerModes } from './remunerations.js';
 import { creerSecteurs } from './secteurs.js';
 import { creerNiveauxFinanceurs } from './financeurs.js';
 import { creerPathologies, PERIMETRE as PERIMETRE_PATHOLOGIES } from './pathologies.js';
+import { creerMetiers, PERIMETRE as PERIMETRE_PROFESSIONS } from './professions.js';
 
 export const ID_NON_REPARTI = 'ecart_non_reparti';
 export const ID_EXCEDENT = 'ecart_excedent';
@@ -126,7 +127,8 @@ export function creerModele(donnees) {
   for (const [y, a] of Object.entries(agregats.annees)) {
     const f = a.financement_csbm;
     const fin = f.unite === 'part' ? { ...f.valeurs } : Object.fromEntries(Object.entries(agreger(f.valeurs)).map(([k, v]) => [k, v / a.csbm.valeur]));
-    YEARS[y] = { csbm: a.csbm.valeur, dcsi: a.dcsi.valeur, ondam: a.ondam.valeur, fin, provisoire: !!a.donnees_provisoires, enr: a };
+    // « professions » (version 0.75.0) : total du diagramme de la vue, celui de la CSBM
+    YEARS[y] = { csbm: a.csbm.valeur, dcsi: a.dcsi.valeur, ondam: a.ondam.valeur, professions: a.csbm.valeur, fin, provisoire: !!a.donnees_provisoires, enr: a };
   }
   const DEFAULT_YEAR = agregats.annee_par_defaut;
   const CATS = Object.fromEntries(N.categories.map(c => [c.id, { label: c.libelle, color: c.couleur, ordre: c.ordre }]));
@@ -696,10 +698,16 @@ export function creerModele(donnees) {
       if (!PATHOLOGIES) throw new Error('Données des pathologies absentes');
       return PATHOLOGIES.graphe(year, { zoom: opts.zoom || null });
     }
-    const base = buildDetailed(year, perimetre, opts);
+    // professions (version 0.75.0) : graphe de la CSBM dont la colonne des
+    // destinations cède la place aux professions (src/professions.js), avant
+    // le contournement des intermédiaires et le regroupement des offreurs
+    const metiers = perimetre === PERIMETRE_PROFESSIONS;
+    if (metiers && !METIERS) throw new Error('Données des professions absentes');
+    const base = buildDetailed(year, metiers ? 'csbm' : perimetre, opts);
+    if (metiers) METIERS.transformerGraphe(base, { zoom: opts.zoomMetier || null });
     if (opts.intermediaires === false) contournerIntermediaires(base);
     if (!opts.detailOff && !opts.detailMembres) collapseActors(base);
-    if (!opts.detailDest) collapseDest(base);
+    if (!opts.detailDest && !metiers) collapseDest(base);
     // niveau 2 : l'offreur detailMembres cède la place à ses membres (avant la
     // ventilation des financeurs, qui lit le détail de chaque flux)
     if (opts.detailMembres) for (const o of [].concat(opts.detailMembres)) NIVEAUX.detaillerGraphe(base, o, year);
@@ -712,7 +720,7 @@ export function creerModele(donnees) {
     if (opts.detailFin) splitFinanceurs(base);
     // niveaux des financeurs (CSBM) : le financeur detailFinanceur cède la
     // place à ses composantes, ses ancêtres aussi (voir financeurs.js)
-    if (opts.detailFinanceur && perimetre === 'csbm') for (const c of [].concat(opts.detailFinanceur)) FINANCEURS_NIV.detaillerGraphe(base, c, year);
+    if (opts.detailFinanceur && (perimetre === 'csbm' || metiers)) for (const c of [].concat(opts.detailFinanceur)) FINANCEURS_NIV.detaillerGraphe(base, c, year);
     return attribuerProvenance(base);
   }
 
@@ -795,9 +803,10 @@ export function creerModele(donnees) {
 
   // Dépenses par pathologie (lot 5) : vue à part, si les données sont chargées.
   const PATHOLOGIES = donnees.pathologies ? creerPathologies(donnees.pathologies) : null;
+  const METIERS = donnees.professions ? creerMetiers(donnees, combiner) : null;
 
   return {
-    YEARS, DEFAULT_YEAR, PATHOLOGIES, NIVEAUX, MODES, SECTEURS, FINANCEURS_NIV, FINANCEURS, FIN_IDS, FIN_DETAIL, SECU_SET, CATS, GROUPS, DESTINATIONS, ACTEURS, PERIMETRES, PROFESSIONS,
+    YEARS, DEFAULT_YEAR, PATHOLOGIES, METIERS, NIVEAUX, MODES, SECTEURS, FINANCEURS_NIV, FINANCEURS, FIN_IDS, FIN_DETAIL, SECU_SET, CATS, GROUPS, DESTINATIONS, ACTEURS, PERIMETRES, PROFESSIONS,
     AGG_ACTEURS, AGG_DEST, AGG_ACTEUR_MAP, ANCIENNES_DEST, SO, ID_NON_REPARTI, ID_EXCEDENT, ID_ECART_ONDAM, estEcartOndam,
     IMPORTS, IMPORTS_F, PROFILS, ONDAM_FINANCEUR, TOTAL_REGROUPEMENT,
     buildGraph, buildBase, buildOndam, importations, importationsFourchette, ecartsProfils, sourcesEmploi,

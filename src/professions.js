@@ -9,6 +9,7 @@
 // CSBM : la somme des professions égale, année par année, celle des
 // destinations « Salaires » et « Revenus libéraux ».
 
+export const PERIMETRE = 'professions';
 export const FAMILLES_REMUNERATION = ['salaires', 'revenus'];
 
 export function creerProfessions(donnees) {
@@ -50,4 +51,148 @@ export function creerProfessions(donnees) {
   const totaux = (liste, cle = 'profession') => liste.reduce((t, f) => ({ ...t, [f[cle]]: (t[f[cle]] || 0) + f.value }), {});
 
   return { PROFESSIONS, SOUS, sousParId, professionParId, affecter, flux, totaux, estRemuneration, reperes: P.reperes || {}, cles: P.cles };
+}
+
+// ---- Graphe du périmètre « Professions » (version 0.75.0, lot 2) ----
+// Identifiants des nœuds de la colonne : « met_<profession> », zoom en
+// « met_<profession>@salarie » / « @liberal », puis « met_<sous-profession> » ;
+// les autres emplois des ressources (charges, biens, prélèvements, résultat)
+// forment un seul nœud, pour que le total reste celui de la CSBM.
+export const PREFIXE = 'met_';
+export const AUTRES_EMPLOIS = 'met_autres_emplois';
+export const EXERCICES = ['salarie', 'liberal'];
+const LIB_EXERCICE = { salarie: 'salariés', liberal: 'libéraux' };
+
+export function creerMetiers(donnees, combiner) {
+  const M = creerProfessions(donnees);
+  if (!M) return null;
+  const { PROFESSIONS, SOUS, sousParId, professionParId, affecter, estRemuneration } = M;
+  const parseId = id => {
+    if (typeof id !== 'string' || !id.startsWith(PREFIXE)) return null;
+    if (id === AUTRES_EMPLOIS) return { type: 'autres' };
+    const nu = id.slice(PREFIXE.length);
+    const [p, ex] = nu.split('@');
+    if (ex && professionParId[p] && EXERCICES.includes(ex) && SOUS.some(s => s.profession === p && s.exercice === ex)) return { type: 'exercice', profession: p, exercice: ex };
+    if (professionParId[nu]) return { type: 'profession', profession: nu };
+    if (sousParId[nu]) return { type: 'sous', profession: sousParId[nu].profession, exercice: sousParId[nu].exercice, sous: nu };
+    return null;
+  };
+  const estNoeud = id => !!parseId(id);
+  const libelle = id => {
+    const x = parseId(id);
+    if (!x) return id;
+    if (x.type === 'autres') return 'Autres emplois des ressources';
+    if (x.type === 'profession') return professionParId[x.profession].libelle;
+    if (x.type === 'exercice') return `${professionParId[x.profession].libelle} : ${LIB_EXERCICE[x.exercice]}`;
+    return sousParId[x.sous].libelle;
+  };
+  const court = id => {
+    const x = parseId(id);
+    if (x && x.type === 'autres') return 'Autres emplois';
+    if (x && x.type === 'profession') return professionParId[x.profession].court;
+    if (x && x.type === 'exercice') return `${professionParId[x.profession].court} : ${LIB_EXERCICE[x.exercice]}`;
+    return libelle(id);
+  };
+  // Exercices d'une profession (salarié, libéral) qui ont des sous-professions.
+  const exercicesDe = p => EXERCICES.filter(ex => SOUS.some(s => s.profession === p && s.exercice === ex));
+  const sousDe = (p, ex) => SOUS.filter(s => s.profession === p && s.exercice === ex).map(s => PREFIXE + s.id);
+  // Parent d'un nœud de la colonne (zoom inverse) : sous → exercice → profession ;
+  // une profession d'un seul exercice n'a pas de niveau « exercice ».
+  const parentDe = id => {
+    const x = parseId(id);
+    if (!x) return null;
+    if (x.type === 'sous') return exercicesDe(x.profession).length > 1 ? `${PREFIXE}${x.profession}@${x.exercice}` : PREFIXE + x.profession;
+    if (x.type === 'exercice') return PREFIXE + x.profession;
+    return null;
+  };
+  // Enfants (zoom) : profession → ses exercices (ou, s'il n'y en a qu'un, ses
+  // sous-professions) ; exercice → ses sous-professions.
+  const enfantsDe = id => {
+    const x = parseId(id);
+    if (!x) return [];
+    if (x.type === 'profession') {
+      const ex = exercicesDe(x.profession);
+      return ex.length > 1 ? ex.map(e => `${PREFIXE}${x.profession}@${e}`) : sousDe(x.profession, ex[0]);
+    }
+    if (x.type === 'exercice') return sousDe(x.profession, x.exercice);
+    return [];
+  };
+  const decomposable = id => enfantsDe(id).length > 1;
+  // Nœud affiché pour une sous-profession, selon le zoom.
+  function cible(sousId, zoom) {
+    const s = sousParId[sousId], z = zoom ? parseId(zoom) : null;
+    if (z && z.profession === s.profession) {
+      if (z.type === 'profession') return exercicesDe(s.profession).length > 1 ? `${PREFIXE}${s.profession}@${s.exercice}` : PREFIXE + s.id;
+      if ((z.type === 'exercice' || z.type === 'sous') && z.exercice === s.exercice) return PREFIXE + s.id;
+      return `${PREFIXE}${s.profession}@${s.exercice}`;
+    }
+    return PREFIXE + s.profession;
+  }
+  const ordreProf = Object.fromEntries(PROFESSIONS.map(p => [p.id, p.ordre]));
+  const ordreSous = Object.fromEntries(SOUS.map((s, i) => [s.id, i]));
+  function noeud(id) {
+    const x = parseId(id);
+    const base = { id, label: libelle(id), court: court(id), kind: 'dest', col: 3, value: 0, metier: x };
+    if (x.type === 'autres') return { ...base, group: 'autres', order: 100000 };
+    const o = ordreProf[x.profession] * 100;
+    if (x.type === 'profession') return { ...base, group: 'metiers', order: o };
+    if (x.type === 'exercice') return { ...base, group: x.exercice === 'salarie' ? 'salaires' : 'revenus', order: o + (x.exercice === 'salarie' ? 1 : 50) };
+    return { ...base, group: x.exercice === 'salarie' ? 'salaires' : 'revenus', order: o + (x.exercice === 'salarie' ? 1 : 50) + ordreSous[x.sous] / 100 };
+  }
+
+  // Remplace, dans un graphe aux destinations détaillées, les destinations par
+  // les nœuds de la colonne des professions. Les flux sont agrégés par couple
+  // (source, nœud) ; la provenance d'un flux réparti par une clé estimée est
+  // estimée ; les fourchettes des flux suivent la part affectée.
+  function transformerGraphe(base, { zoom = null } = {}) {
+    const z = zoom && estNoeud(zoom) ? zoom : null;
+    const liens = new Map();
+    const nodes = Object.fromEntries(Object.entries(base.nodes).filter(([, n]) => n.kind !== 'dest'));
+    const ajouter = (l, vers, part, prov) => {
+      if (!nodes[vers]) nodes[vers] = noeud(vers);
+      const k = l.a + '→' + vers;
+      const v = l.value * part;
+      const x = liens.get(k);
+      if (x) {
+        x.value += v;
+        if (l.bas != null && x.bas != null) { x.bas += l.bas * part; x.haut += l.haut * part; } else { delete x.bas; delete x.haut; }
+        x.prov = combiner(x.prov, prov);
+      } else {
+        const n = { ...l, b: vers, value: v, group: nodes[vers].group, prov };
+        delete n.detail;
+        if (l.bas != null) { n.bas = l.bas * part; n.haut = l.haut * part; }
+        liens.set(k, n);
+      }
+    };
+    const autres = [];
+    for (const l of base.links) {
+      const d = base.nodes[l.b];
+      if (!d || d.kind !== 'dest') { autres.push(l); continue; }
+      if (!estRemuneration(l.b)) { ajouter(l, AUTRES_EMPLOIS, 1, l.prov); continue; }
+      const parts = affecter(l.a, l.b);
+      if (!parts) throw new Error(`Flux de rémunération sans règle : ${l.a} → ${l.b}`);
+      const r = donnees.professions.regles.find(x => x.destination === l.b && (!x.offreurs || x.offreurs.includes(l.a)));
+      const prov = r.cle ? combiner(l.prov, { statut: donnees.professions.cles[r.cle].statut, controle: donnees.professions.cles[r.cle].date_controle }) : l.prov;
+      for (const { sous, part } of parts) ajouter(l, cible(sous, z), part, prov);
+    }
+    base.links = [...autres, ...liens.values()];
+    for (const n of Object.values(nodes)) if (n.kind === 'dest') n.value = 0;
+    for (const l of liens.values()) nodes[l.b].value += l.value;
+    // provenance d'un nœud : celle de ses flux
+    for (const n of Object.values(nodes)) if (n.kind === 'dest') n.prov = combiner(...[...liens.values()].filter(l => l.b === n.id).map(l => l.prov));
+    base.nodes = nodes;
+    return base;
+  }
+
+  // Tous les blocs de la colonne (adresses valides).
+  const ids = () => [AUTRES_EMPLOIS, ...PROFESSIONS.map(p => PREFIXE + p.id), ...PROFESSIONS.filter(p => exercicesDe(p.id).length > 1).flatMap(p => exercicesDe(p.id).map(ex => `${PREFIXE}${p.id}@${ex}`)), ...SOUS.map(s => PREFIXE + s.id)];
+  // Bloc affiché qui représente un bloc absent d'un graphe (zoom) : ses descendants présents.
+  const descendants = (id, g) => {
+    if (g.nodes[id]) return [id];
+    const r = enfantsDe(id).flatMap(x => descendants(x, g));
+    return r;
+  };
+  // Chemin dans la colonne : profession › exercice › sous-profession.
+  const chemin = id => { const ch = []; for (let x = id; x; x = parentDe(x)) ch.unshift({ id: x, libelle: libelle(x) }); return ch; };
+  return { ...M, PREFIXE, chemin, parseId, estNoeud, libelle, court, parentDe, enfantsDe, decomposable, transformerGraphe, ids, descendants };
 }

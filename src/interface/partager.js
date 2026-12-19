@@ -5,6 +5,7 @@
 // de l'impression).
 
 import { html } from './html.js';
+import { amontCsbm } from '../etat.js';
 import { svgAutonome, pngDepuisSvg, telecharger } from './export-image.js';
 import { construireClasseur } from './export-classeur.js';
 import { adresseVue } from './adresse.js';
@@ -53,7 +54,7 @@ function reglagesLisibles(app) {
   const S = app.state, M = app.props.modele;
   // colonnes détaillées d'un niveau (titres-bascules, version 0.70.0)
   const b = app.basculesColonnes ? app.basculesColonnes() : null;
-  const noms = { fin: 'financeurs', off: S.perimetre === 'csbm' ? 'offreurs de soins' : 'postes', dest: 'destinations' };
+  const noms = { fin: 'financeurs', off: amontCsbm(S.perimetre) ? 'offreurs de soins' : 'postes', dest: S.perimetre === 'professions' ? 'professions' : 'destinations' };
   const details = b ? Object.keys(noms).filter(k => b[k] && b[k].detaille).map(k => noms[k]) : [];
   const mode = modesCouleur(S.perimetre).find(m => m.id === S.colorMode);
   const lignes = [['Niveau de détail', details.length ? 'détaillé d’un niveau : ' + details.join(', ') : 'niveau de la vue'], ['Couleurs', app.comparaison ? `croissance comparée à ${typeReference(app.comparaison) === 'inflation' ? 'l’inflation' : 'celle ' + app.comparaison.reference.nom.de} depuis ${app.comparaison.annee} (${legendeTexte(app.habillageEcart(), app.comparaison.reference || typeReference(app.comparaison))})` : mode ? mode.desc : S.colorMode]];

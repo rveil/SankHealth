@@ -48,7 +48,7 @@
 
 import { filtrerGraphe, contraintesDeLaVue } from './filtres.js';
 import { combiner } from './statut.js';
-import { estIntermediaire, secteursActifs, secteursDuMembre } from './etat.js';
+import { estIntermediaire, secteursActifs, secteursDuMembre, PERIMETRE_PROFESSIONS, estBlocMetier } from './etat.js';
 import { niveauAffiche, filtreDe, noeudsDuFiltre, parentDansColonne, COLONNES_NIVEAUX } from './niveaux-colonnes.js';
 
 // Secteurs conventionnels : graphe à construire pour la vue (version 0.54.0).
@@ -68,7 +68,20 @@ function vueDesSecteurs(modele, e) {
   return { e, secteurs: secteursDuMembre(modele, e) };
 }
 
+// Vue « Professions » (version 0.75.0) : options de la CSBM pour l'amont
+// (sans filtre de destination ; une profession zoomée ne filtre pas l'amont
+// par les règles des niveaux), puis le graphe des professions, zoomé sur le
+// bloc isolé (décomposé) ou sur son parent (bloc isolé non décomposé).
+function optionsDesProfessions(modele, e) {
+  const metier = e.entite && estBlocMetier(modele, e.entite);
+  const r = optionsDeLaVue(modele, { ...e, perimetre: 'csbm', activeGroup: null, ...(metier ? { entite: null, isoler: false, detailler: false, selection: null } : {}) });
+  const zoomMetier = metier && e.isoler ? (e.detailler ? e.entite : modele.METIERS.parentDe(e.entite)) : null;
+  const { detailDest, ...opts } = r.opts;
+  return { ...r, opts: { ...opts, perimetre: PERIMETRE_PROFESSIONS, ...(zoomMetier ? { zoomMetier } : {}) }, detail: { ...r.detail, dest: false } };
+}
+
 export function optionsDeLaVue(modele, e) {
+  if (e.perimetre === PERIMETRE_PROFESSIONS) return optionsDesProfessions(modele, e);
   const vs = vueDesSecteurs(modele, e);
   e = vs.e;
   const csbm = e.perimetre === 'csbm';
@@ -204,6 +217,8 @@ function contraintesDesFiltres(modele, e, g, f) {
 // membre sans montant cette année est représenté par les membres de son offreur.
 export function noeudsDeLEntite(modele, g, id) {
   if (g.nodes[id] || !modele.NIVEAUX) return [id];
+  // bloc décomposé de la colonne des professions : ses descendants affichés
+  if (estBlocMetier(modele, id)) { const d = modele.METIERS.descendants(id, g); return d.length ? d : [id]; }
   const N = modele.NIVEAUX;
   // bloc ventilé par secteur (version 0.53.0) : ses bandes ; bande du chemin
   // par secteur (version 0.54.0) : ses composantes dans le même secteur
@@ -242,6 +257,13 @@ function noeudEntite(modele, base, baseEntite, id) {
     const label = SE && SE.estBande(id) ? SE.libelleComplet(id) : b.libelleBloc, court = SE && SE.estBande(id) ? SE.libelleChemin(id) : b.courtBloc;
     return { id, label, court, kind: b.kind, col: b.col, cat: b.cat, group: b.group, value: bandes.reduce((s, x) => s + x.value, 0), prov: combiner(...bandes.map(x => x.prov)), synthese: true };
   }
+  // bloc décomposé de la colonne des professions : somme de ses descendants
+  if (estBlocMetier(modele, id)) {
+    const ns = noeudsDeLEntite(modele, base, id).map(x => base.nodes[x]).filter(Boolean);
+    if (!ns.length) return null;
+    const M = modele.METIERS;
+    return { id, label: M.libelle(id), court: M.court(id), kind: 'dest', col: 3, group: ns[0].group, metier: M.parseId(id), value: ns.reduce((t, x) => t + x.value, 0), prov: combiner(...ns.map(x => x.prov)), synthese: true };
+  }
   if (!modele.NIVEAUX || modele.NIVEAUX.estMembre(id) || (modele.MODES && modele.MODES.estMode(id))) return null;
   if (modele.FINANCEURS_NIV && modele.FINANCEURS_NIV.estNoeud(id) && !noeudsDeLEntite(modele, base, id).some(x => base.nodes[x] && base.nodes[x].id !== modele.FINANCEURS_NIV.parentDe(id))) return null;
   const ns = noeudsDeLEntite(modele, base, id).map(x => base.nodes[x]).filter(Boolean);
@@ -256,7 +278,7 @@ function noeudEntite(modele, base, baseEntite, id) {
 // (en-tête « Intermédiaires » du diagramme). Mémorisé par modèle et par vue.
 const memoIntermediaires = new WeakMap();
 export function intermediairesPossibles(modele, e, annee = e.year) {
-  if (e.perimetre !== 'csbm' || !e.isoler || !e.entite) return false;
+  if ((e.perimetre !== 'csbm' && e.perimetre !== PERIMETRE_PROFESSIONS) || !e.isoler || !e.entite) return false;
   if (estIntermediaire(modele, e.entite)) return true;
   const cle = JSON.stringify([annee, e.entite, e.detailler, e.modes, e.detail, e.activeFin, e.activeOff, e.activeGroup]);
   if (!memoIntermediaires.has(modele)) memoIntermediaires.set(modele, new Map());
@@ -339,6 +361,8 @@ export function libelleNoeudFiltre(modele, id) {
   if (x) return x.label;
   if (modele.FINANCEURS_NIV && modele.FINANCEURS_NIV.estNoeud(id)) return modele.FINANCEURS_NIV.libelleDe(id);
   if (modele.NIVEAUX && modele.NIVEAUX.estMembre(id)) return modele.NIVEAUX.libelleDe(id);
+  // bloc de la colonne des professions (version 0.75.0)
+  if (modele.METIERS && modele.METIERS.estNoeud(id)) return modele.METIERS.libelle(id);
   return id;
 }
 
@@ -353,6 +377,8 @@ export const ARTICLES_PERIMETRES = {
   dcsi: { le: 'la DCSi', de: 'de la DCSi', a: 'à la DCSi', court: 'DCSi', accord: 'e', filtre: { le: 'la DCSi filtrée', de: 'de la DCSi filtrée', a: 'à la DCSi filtrée', court: 'DCSi filtrée' } },
   pathologies: { le: 'les dépenses remboursées par pathologie', de: 'des dépenses remboursées par pathologie', a: 'aux dépenses remboursées par pathologie', court: 'Dépenses remboursées par pathologie', accord: 'es',
     filtre: { le: 'les dépenses remboursées par pathologie filtrées', de: 'des dépenses remboursées par pathologie filtrées', a: 'aux dépenses remboursées par pathologie filtrées', court: 'Dépenses remboursées par pathologie filtrées' } },
+  // vue « Professions » (version 0.75.0) : le total du diagramme est celui de la CSBM
+  professions: { le: 'la CSBM', de: 'de la CSBM', a: 'à la CSBM', court: 'CSBM', accord: 'e', filtre: { le: 'la CSBM filtrée', de: 'de la CSBM filtrée', a: 'à la CSBM filtrée', court: 'CSBM filtrée' } },
 };
 export function nomsReferences(modele, e) {
   const t = ARTICLES_PERIMETRES[e.perimetre] || ARTICLES_PERIMETRES.csbm;

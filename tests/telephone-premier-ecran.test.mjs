@@ -15,12 +15,12 @@ test('téléphone : ruban des tuiles, listes de l’année, dessin dans le premi
     const { page, journal, contexte } = await ouvrir(env, { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, volet: 'replie' });
     await page.goto(env.adresse);
     await page.waitForSelector('[data-noeud]');
-    // ruban : une ligne, six tuiles, défilement horizontal interne, sans débordement de la page
+    // ruban : une ligne, sept tuiles (case « Professions », version 0.75.0), défilement horizontal interne, sans débordement de la page
     const ruban = await page.evaluate(() => {
       const r = document.querySelector('.hf-ruban'), tuiles = [...r.querySelectorAll('.hf-indicateur')];
       return { n: tuiles.length, lignes: new Set(tuiles.map(x => Math.round(x.getBoundingClientRect().bottom))).size, defile: r.scrollWidth > r.clientWidth, dernier: tuiles.at(-1).textContent };
     });
-    assert.equal(ruban.n, 6);
+    assert.equal(ruban.n, 7);
     assert.equal(ruban.lignes, 1, 'une seule ligne');
     assert.ok(ruban.defile, 'le ruban défile');
     assert.match(ruban.dernier, /Importations/, 'reste à charge et importations au bout du ruban');

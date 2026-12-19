@@ -223,7 +223,7 @@ export class Explorer extends Component {
     const parIndex = n => app.ouvrirEtat(n.etat);
     const parType = id => index.filter(e => e.type === id);
     const choisi = this.arbreChoisi();
-    const libellePuce = a => (a.id === 'offreurs' && S.perimetre !== 'csbm' ? 'Postes' : a.libelle);
+    const libellePuce = a => (a.id === 'offreurs' && S.perimetre !== 'csbm' && S.perimetre !== 'professions' ? 'Postes' : a.libelle);
     const titre = a => (a.colonne ? titreColonne(COLONNES.find(c => c.id === a.id), S.perimetre) : (TYPES.find(t => t.id === a.id) || {}).libelle);
     const a = ARBRES.find(x => x.id === choisi) || ARBRES[1];
     let corps;
