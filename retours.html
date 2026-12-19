@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Retours — Les flux financiers du système de santé français</title>
-  <meta name="description" content="Signaler une erreur, un problème de données ou un bug, poser une question, proposer une évolution : formulaire de retour à l’auteur.">
+  <title>Contacter l’auteur — Les flux financiers du système de santé français</title>
+  <meta name="description" content="Contacter l’auteur du diagramme des flux financiers de la santé : signaler une erreur, soumettre une idée, poser une question. Le site prépare un courriel que votre messagerie envoie.">
   <meta name="author" content="Raphaël Veil">
   <link rel="icon" href="assets/icone.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/polices.css">
@@ -12,7 +12,7 @@
   <script type="module" src="src/documentation/page.js"></script>
   <script type="module" src="src/documentation/retours.js"></script>
 </head>
-<body data-sommaire="non">
+<body>
   <a class="evitement" href="#contenu">Aller au contenu</a>
   <header class="doc-entete">
     <div class="doc-entete-interieur">
@@ -20,73 +20,135 @@
         <span class="surtitre">Les flux financiers du système de santé français · Documentation</span>
         <a class="doc-retour" href="index.html">← <span class="doc-retour-long">Retour au diagramme</span><span class="doc-retour-court">Diagramme</span></a>
       </div>
-      <nav class="doc-nav" aria-label="Documentation"><ul><li><a href="lisez-moi.html">Lisez-moi</a></li><li><a href="guide.html">Guide d’utilisation</a></li><li><a href="sources-et-methodes.html">Sources et méthodes</a></li><li><a href="limites.html">Limites générales</a></li><li><a href="glossaire.html">Glossaire</a></li><li><a href="ecarts.html">Écarts et incohérences</a></li><li><a href="versions.html">Versions</a></li><li><a href="retours.html" aria-current="page">Retours</a></li><li><a href="a-propos.html">À propos</a></li></ul></nav>
+      <nav class="doc-nav" aria-label="Documentation"><ul><li><a href="lisez-moi.html">Lisez-moi</a></li><li><a href="guide.html">Guide d’utilisation</a></li><li><a href="sources-et-methodes.html">Sources et méthodes</a></li><li><a href="limites.html">Limites générales</a></li><li><a href="glossaire.html">Glossaire</a></li><li><a href="ecarts.html">Écarts et incohérences</a></li><li><a href="versions.html">Versions</a></li><li><a href="retours.html" aria-current="page">Contacter l’auteur</a></li><li><a href="a-propos.html">À propos</a></li></ul></nav>
     </div>
   </header>
   <main id="contenu">
-    <h1>Retours</h1>
-    <p class="chapo">Une erreur dans un chiffre, un problème de données, un bug, une question, une idée d’évolution : ce formulaire prépare un courriel à l’auteur, que votre messagerie envoie.</p>
-
-    <form id="retour" class="formulaire" novalidate>
-      <fieldset>
-        <legend>Type de retour</legend>
-        <label><input type="radio" name="type" value="Erreur ou problème de données" required> Erreur ou problème de données</label>
-        <label><input type="radio" name="type" value="Bug ou affichage"> Bug ou affichage</label>
-        <label><input type="radio" name="type" value="Demande d’évolution"> Demande d’évolution</label>
-        <label><input type="radio" name="type" value="Question"> Question</label>
-        <label><input type="radio" name="type" value="Remarque"> Remarque</label>
-      </fieldset>
-
-      <div class="champ">
-        <label for="priorite">Importance pour vous</label>
-        <select id="priorite" name="priorite">
-          <option value="">Non précisée</option>
-          <option>Bloquante (chiffre faux, page inutilisable)</option>
-          <option>Importante</option>
-          <option>Mineure</option>
-        </select>
-      </div>
-
-      <div class="champ">
-        <label for="profil">Vous êtes</label>
-        <select id="profil" name="profil">
-          <option value="">Non précisé</option>
-          <option>Assurance Maladie</option>
-          <option>Autre organisme de protection sociale</option>
-          <option>Administration ou agence publique</option>
-          <option>Professionnel de santé ou établissement</option>
-          <option>Recherche, enseignement ou presse</option>
-          <option>Autre</option>
-        </select>
-      </div>
-
-      <div class="champ">
-        <label for="message">Votre message <span class="requis">(obligatoire)</span></label>
-        <textarea id="message" name="message" rows="7" required aria-describedby="message-aide"></textarea>
-        <p id="message-aide" class="aide">Pour un chiffre : la vue, l’année et le nœud concernés, et la source qui vous paraît juste.</p>
-      </div>
-
-      <div class="champ">
-        <label for="vue">Vue concernée</label>
-        <input id="vue" name="vue" type="text" readonly aria-describedby="vue-aide">
-        <p id="vue-aide" class="aide">Remplie automatiquement quand vous venez du diagramme ; vous pouvez la laisser vide.</p>
-      </div>
-
-      <p class="erreur-formulaire" id="erreur" role="alert" hidden></p>
-      <p><button type="submit" class="bouton">Préparer le courriel</button></p>
-      <div id="repli" class="note" hidden>
-        <p>Si votre messagerie ne s’est pas ouverte, copiez ce texte et envoyez-le à l’adresse <strong id="repli-adresse"></strong> :</p>
-        <pre id="repli-texte" tabindex="0"></pre>
-        <p><button type="button" class="bouton secondaire" id="copier">Copier le texte</button> <span id="copie-etat" role="status"></span></p>
-      </div>
-    </form>
-
-    <h2 id="suite">Ce que deviennent les retours</h2>
-    <p>Les courriels arrivent dans la boîte de l’auteur. Chaque semaine, ils sont relus et reportés sous forme de synthèse anonymisée (type, importance, profil, résumé reformulé, suite donnée) dans le fichier <a href="https://github.com/rveil/SankHealth/blob/main/docs/retours.md">docs/retours.md</a> du dépôt, qui est public ; le courriel est ensuite supprimé. Les corrections qui en découlent figurent dans les <a href="versions.html">Versions</a>.</p>
+    <h1>Contacter l’auteur</h1>
+    <p class="chapo">Une erreur dans un chiffre, une idée d’évolution, une question : chaque formulaire ci-dessous prépare un courriel à l’auteur, que votre messagerie envoie. Le site n’envoie rien et ne garde rien.</p>
     <div class="note">
-      <p>N’indiquez ni information confidentielle, ni donnée concernant un patient. Votre nom et votre adresse ne sont jamais publiés ; ils servent seulement à vous répondre si besoin. Pour faire supprimer un retour, écrivez à la même adresse.</p>
+      <p>N’indiquez ni information confidentielle, ni donnée concernant un patient. Les courriels sont relus chaque semaine et reportés sous forme de synthèse anonymisée (type, importance, profil, résumé reformulé, suite donnée) dans le fichier <a href="https://github.com/rveil/SankHealth/blob/main/docs/retours.md">docs/retours.md</a> du dépôt, qui est public, puis supprimés ; les corrections qui en découlent figurent dans les <a href="versions.html">Versions</a>. Votre nom et votre adresse ne sont jamais publiés. Avec un compte GitHub, vous pouvez aussi ouvrir une « issue » publique dans le <a href="https://github.com/rveil/SankHealth/issues">dépôt du site</a>.</p>
     </div>
-    <p>Avec un compte GitHub, vous pouvez aussi ouvrir une « issue » publique dans le <a href="https://github.com/rveil/SankHealth/issues">dépôt du site</a>.</p>
+    <div class="champ profil-commun">
+      <label for="profil">Vous êtes (facultatif, pour tous les messages)</label>
+      <select id="profil" name="profil">
+        <option value="">Non précisé</option>
+        <option>Assurance Maladie</option>
+        <option>Autre organisme de protection sociale</option>
+        <option>Administration ou agence publique</option>
+        <option>Professionnel de santé ou établissement</option>
+        <option>Recherche, enseignement ou presse</option>
+        <option>Autre</option>
+      </select>
+    </div>
+
+    <section class="chapitre" id="signaler-une-erreur" aria-labelledby="signaler-une-erreur-titre">
+      <h2 id="signaler-une-erreur-titre">Signaler une erreur</h2>
+      <p class="chapitre-intro">Un chiffre faux, un libellé trompeur, une source mal citée. Le plus utile : la vue concernée, le bloc ou le chiffre, l’année, la valeur attendue et sa source. Chaque fiche du diagramme a aussi un lien « Signaler une erreur » qui remplit ces champs.</p>
+      <form id="form-erreur" class="formulaire" data-courriel="erreur" novalidate>
+        <div class="champ">
+          <label for="erreur-vue">Vue concernée</label>
+          <input id="erreur-vue" name="vue" type="text" readonly aria-describedby="erreur-vue-aide">
+          <p id="erreur-vue-aide" class="aide">Remplie automatiquement quand vous venez du diagramme ; le lien exact de la vue est joint au courriel.</p>
+        </div>
+        <div class="champ">
+          <label for="erreur-bloc">Bloc ou chiffre concerné <span class="requis">(obligatoire)</span></label>
+          <input id="erreur-bloc" name="bloc" type="text" required>
+        </div>
+        <div class="champ">
+          <label for="erreur-annee">Année et périmètre</label>
+          <input id="erreur-annee" name="annee" type="text" aria-describedby="erreur-annee-aide">
+          <p id="erreur-annee-aide" class="aide">Par exemple : 2024, CSBM.</p>
+        </div>
+        <div class="champ">
+          <label for="erreur-montant">Montant affiché</label>
+          <input id="erreur-montant" name="montant" type="text">
+        </div>
+        <div class="champ">
+          <label for="erreur-attendu">Valeur attendue</label>
+          <input id="erreur-attendu" name="attendu" type="text">
+        </div>
+        <div class="champ">
+          <label for="erreur-source">Source de cette valeur</label>
+          <input id="erreur-source" name="source" type="text" aria-describedby="erreur-source-aide">
+          <p id="erreur-source-aide" class="aide">Document, édition, page ou tableau.</p>
+        </div>
+        <div class="champ">
+          <label for="erreur-importance">Importance pour vous</label>
+          <select id="erreur-importance" name="importance">
+            <option value="">Non précisée</option>
+            <option>Bloquante (chiffre faux, page inutilisable)</option>
+            <option>Importante</option>
+            <option>Mineure</option>
+          </select>
+        </div>
+        <div class="champ">
+          <label for="erreur-commentaire">Commentaire</label>
+          <textarea id="erreur-commentaire" name="commentaire" rows="4"></textarea>
+        </div>
+        <p class="erreur-formulaire" role="alert" hidden></p>
+        <div class="repli note" hidden>
+          <p>Si votre messagerie ne s’est pas ouverte, copiez ce texte et envoyez-le à l’adresse <strong class="repli-adresse"></strong> :</p>
+          <pre class="repli-texte" tabindex="0"></pre>
+          <p><button type="button" class="bouton secondaire copier">Copier le texte</button> <span class="copie-etat" role="status"></span></p>
+        </div>
+        <p><button type="submit" class="bouton">Préparer le courriel « Erreur »</button></p>
+      </form>
+    </section>
+
+    <section class="chapitre" id="soumettre-une-idee" aria-labelledby="soumettre-une-idee-titre">
+      <h2 id="soumettre-une-idee-titre">Soumettre une idée</h2>
+      <p class="chapitre-intro">Une fonction qui manque, une vue utile à votre travail, une source à ajouter : dites ce que vous voudriez faire et à quoi cela vous servirait.</p>
+      <form id="form-idee" class="formulaire" data-courriel="idee" novalidate>
+        <div class="champ">
+          <label for="idee-faire">Ce que je voudrais faire <span class="requis">(obligatoire)</span></label>
+          <textarea id="idee-faire" name="faire" rows="4" required></textarea>
+        </div>
+        <div class="champ">
+          <label for="idee-servir">À quoi ça me servirait</label>
+          <textarea id="idee-servir" name="servir" rows="4"></textarea>
+        </div>
+        <div class="champ">
+          <label for="idee-vue">Vue concernée</label>
+          <input id="idee-vue" name="vue" type="text" readonly aria-describedby="idee-vue-aide">
+          <p id="idee-vue-aide" class="aide">Remplie automatiquement quand vous venez du diagramme ; le lien exact de la vue est joint au courriel.</p>
+        </div>
+        <p class="erreur-formulaire" role="alert" hidden></p>
+        <div class="repli note" hidden>
+          <p>Si votre messagerie ne s’est pas ouverte, copiez ce texte et envoyez-le à l’adresse <strong class="repli-adresse"></strong> :</p>
+          <pre class="repli-texte" tabindex="0"></pre>
+          <p><button type="button" class="bouton secondaire copier">Copier le texte</button> <span class="copie-etat" role="status"></span></p>
+        </div>
+        <p><button type="submit" class="bouton">Préparer le courriel « Idée »</button></p>
+      </form>
+    </section>
+
+    <section class="chapitre" id="autres-demandes" aria-labelledby="autres-demandes-titre">
+      <h2 id="autres-demandes-titre">Autres demandes</h2>
+      <p class="chapitre-intro">Une question sur un chiffre ou une méthode, une demande de réutilisation, une remarque.</p>
+      <form id="form-question" class="formulaire" data-courriel="question" novalidate>
+        <div class="champ">
+          <label for="question-objet">Objet</label>
+          <input id="question-objet" name="objet" type="text">
+        </div>
+        <div class="champ">
+          <label for="question-message">Votre message <span class="requis">(obligatoire)</span></label>
+          <textarea id="question-message" name="message" rows="6" required></textarea>
+        </div>
+        <div class="champ">
+          <label for="question-vue">Vue concernée</label>
+          <input id="question-vue" name="vue" type="text" readonly aria-describedby="question-vue-aide">
+          <p id="question-vue-aide" class="aide">Remplie automatiquement quand vous venez du diagramme ; le lien exact de la vue est joint au courriel.</p>
+        </div>
+        <p class="erreur-formulaire" role="alert" hidden></p>
+        <div class="repli note" hidden>
+          <p>Si votre messagerie ne s’est pas ouverte, copiez ce texte et envoyez-le à l’adresse <strong class="repli-adresse"></strong> :</p>
+          <pre class="repli-texte" tabindex="0"></pre>
+          <p><button type="button" class="bouton secondaire copier">Copier le texte</button> <span class="copie-etat" role="status"></span></p>
+        </div>
+        <p><button type="submit" class="bouton">Préparer le courriel « Question »</button></p>
+      </form>
+    </section>
 
   </main>
   <footer class="doc-pied">

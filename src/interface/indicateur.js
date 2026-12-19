@@ -32,6 +32,7 @@ import {
   TreemapPathologies, BullesPathologies,
 } from './graphiques-contexte.js';
 import { avecSigles } from './sigles.js';
+import { LienSignaler } from './signaler.js';
 
 const pastille = statut => statut ? html`<span class=${'hf-statut ' + statut}>${LIBELLES_STATUT[statut]}</span>` : null;
 
@@ -231,6 +232,7 @@ export function FenetreIndicateur({ app, fermer }) {
             ? html`<a key=${s.id} href=${s.url} target="_blank" rel="noopener">↗ ${s.libelle}<span class="hf-invisible"> (nouvel onglet)</span></a>`
             : html`<span key=${s.id}>${s.libelle}</span>`))}
         </div>
+        <${LienSignaler} app=${app} bloc=${c.titre} identifiant=${'indicateur ' + tuile} montant=${c.montant} statut=${c.statut ? LIBELLES_STATUT[c.statut] || '' : ''} cible="cet indicateur" />
       </div>
   <//>`;
 }

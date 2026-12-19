@@ -9,8 +9,9 @@ import { lireJson, lireTexte } from './aides.mjs';
 import { SAUT, demarrer } from './navigateur.mjs';
 import { analyserJournal, grouperEtapes, periode, lireDate, journalEnHtml } from '../src/documentation/journal.js';
 
-const AVEC_SOMMAIRE = ['lisez-moi', 'guide', 'sources-et-methodes', 'limites', 'glossaire', 'ecarts', 'versions', 'a-propos'];
-const TOUTES = [...AVEC_SOMMAIRE, 'retours'];
+// « Contacter l'auteur » (retours.html) a son sommaire depuis la version 0.74 (trois chapitres)
+const AVEC_SOMMAIRE = ['lisez-moi', 'guide', 'sources-et-methodes', 'limites', 'glossaire', 'ecarts', 'versions', 'a-propos', 'retours'];
+const TOUTES = AVEC_SOMMAIRE;
 const TELEPHONE = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 };
 const ETAPES = lireJson('data/etapes-versions.json').etapes;
 const JOURNAL = analyserJournal(lireTexte('JOURNAL.md'));
@@ -112,7 +113,6 @@ test('sommaire des pages de documentation (ordinateur) : colonne collante, secti
       await page.goto(`${env.adresse}${doc}.html`);
       await page.waitForSelector('html[data-charge]');
       const nav = page.locator('nav.doc-sommaire');
-      if (doc === 'retours') { assert.equal(await nav.count(), 0, 'pas de sommaire sur « Retours »'); continue; }
       assert.equal(await nav.count(), 1, doc);
       assert.equal(await nav.getAttribute('aria-label'), 'Sommaire de la page', doc);
       // à gauche du texte, et collant au défilement
@@ -245,9 +245,6 @@ test('sommaire au téléphone : bouton « Sommaire » sous le bandeau figé, sec
     await page.keyboard.press('Escape');
     assert.equal(await bouton.getAttribute('aria-expanded'), 'false');
     assert.equal(await page.evaluate(() => document.activeElement.classList.contains('doc-sommaire-bouton')), true);
-    // pas de sommaire sur « Retours »
-    await page.goto(`${env.adresse}retours.html`);
-    assert.equal(await page.locator('.doc-sommaire').count(), 0);
     await contexte.close();
   } finally { await env.fermer(); }
 });

@@ -233,3 +233,12 @@ Dossier `glossaire-0.74/` : page « Glossaire » et infobulles des sigles. Ordin
 | `fiche-infobulle-1440` | Fiche « Hôpitaux publics » : bulle du sigle CHU au survol. |
 | `guide-infobulle-clavier-1440` | Guide d’utilisation : bulle d’un sigle au focus clavier. |
 | `glossaire-390`, `glossaire-390-entree` | Téléphone : en-tête et recherche ; une entrée avec le sommaire « Chapitre › Entrée ». |
+
+# Contacter l'auteur — version 0.74
+
+Dossier `contact-0.74/`.
+
+| Capture | Ce qu'elle montre |
+|---|---|
+| `contacter-1440`, `contacter-390` | Page « Contacter l’auteur » : trois chapitres (signaler une erreur, soumettre une idée, autres demandes), sommaire. |
+| `fiche-signaler-1440` | Fiche « Hôpitaux publics », onglet « Sources » : lien « Signaler une erreur sur ce bloc ». |

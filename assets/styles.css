@@ -1446,3 +1446,9 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
   .hf-video-long { display: none; }
   .hf-video-court { display: inline; }
 }
+
+/* « Signaler une erreur » (version 0.74) : lien discret en bas de l'onglet « Sources » de la fiche et des fenêtres « i » */
+.hf-signaler { margin: 14px 0 4px; padding-top: 10px; border-top: 1px solid var(--line, #e4ddcf); font-size: 13px; }
+.hf-signaler a { color: var(--muted, #565f6b); }
+.hf-signaler a:hover, .hf-signaler a:focus-visible { color: inherit; }
+@media print { .hf-signaler { display: none; } }
