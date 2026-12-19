@@ -182,7 +182,9 @@ export function FenetreIndicateur({ app, fermer }) {
           <button type="button" class="hf-fermer" data-focus-initial onClick=${fermer} aria-label=${`Fermer la fenêtre « ${c.titre} »`}>×</button>
         </div>
         <${OngletsInfo} app=${app} actif=${tuile} />
-        <div class="chiffres">
+      </div>
+      <div class="corps" id="hf-info-panneau" role="tabpanel" aria-labelledby=${'hf-info-onglet-' + tuile} tabindex="0">
+        <div class="chiffres hf-info-chiffres">
           <div>
             <div class="chiffre-libelle">${c.annee}${c.provisoire ? ' (provisoire)' : ''}${c.decalee ? ' (dernière année publiée)' : ''}</div>
             <div class="chiffre montant hf-num">${c.montant}</div>
@@ -199,8 +201,6 @@ export function FenetreIndicateur({ app, fermer }) {
             <div class="chiffre-fourchette">${pastille(c.evolution.statut)} ${c.evolution.officielTexte}</div>
           </div>` : null}
         </div>
-      </div>
-      <div class="corps" id="hf-info-panneau" role="tabpanel" aria-labelledby=${'hf-info-onglet-' + tuile} tabindex="0">
         <div class="rubrique">Définition</div>
         <p class="texte">${t.definition}</p>
         <div class="rubrique">À quoi sert-il</div>

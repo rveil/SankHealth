@@ -1,68 +1,75 @@
 # Vidéo de présentation : script et consignes d’enregistrement
 
-Version 0.71.1. Voix de l’auteur, sous-titres tirés mot pour mot de ce texte (`docs/video/decoupage.json`). Aucun montant ni pourcentage n’est dit : les chiffres se lisent à l’écran. Débit visé : environ 140 mots par minute.
+Version 0.72.0 : texte validé par l’auteur, neuf plans, environ deux minutes et demie. Voix de l’auteur, sous-titres tirés mot pour mot de ce texte (`docs/video/decoupage.json`). Aucun montant ni pourcentage n’est dit : les chiffres se lisent à l’écran. Débit visé : environ 140 mots par minute.
 
 ## Plan 1 : Accroche (fichier `plan-1`)
 
-- Durée visée : 13 s ; 27 mots.
+- Durée visée : 18 s ; 39 mots.
 - À l’écran : Le site à l’arrivée (vue d’ensemble de la CSBM) ; le curseur passe sur la consigne de lecture, puis au centre du diagramme.
 
-> Qui paie la santé en France, qui soigne, et à quoi sert l’argent ? Ce site le montre sur une seule image, à partir des chiffres publics.
+> Qui paie pour la santé en France, qui soigne, et à quoi sert l’argent ? Ce site permet de visualiser l’essentiel des flux financiers du système de santé, autour d’un diagramme interactif unique, construit à partir de chiffres publics.
 
 ## Plan 2 : Lire le diagramme (fichier `plan-2`)
 
-- Durée visée : 20 s ; 44 mots.
+- Durée visée : 20 s ; 45 mots.
 - À l’écran : Survol de la Sécurité sociale, puis des hôpitaux publics, puis des salaires : leurs flux s’allument et leurs montants s’affichent.
 
-> Le diagramme se lit de gauche à droite. À gauche, ceux qui paient : la Sécurité sociale, les complémentaires, les ménages. Au centre, ceux qui soignent. À droite, ce que devient l’argent : salaires, revenus, achats, cotisations. L’épaisseur de chaque flux suit son montant.
+> Le diagramme se lit de gauche à droite. À gauche, ceux qui paient : la Sécurité sociale, les complémentaires, les ménages. Au centre, ceux qui soignent. À droite, ce que devient l’argent : salaires, revenus, achats, cotisations. L’épaisseur de chaque flux correspond à son montant.
 
 ## Plan 3 : La fiche d’un bloc (fichier `plan-3`)
 
-- Durée visée : 15 s ; 31 mots.
-- À l’écran : Clic sur « Médecins libéraux » : la fiche s’ouvre sur l’onglet « Essentiel » (texte, financement, secteurs) ; puis onglets « Évolution » et « Détail ».
+- Durée visée : 13 s ; 30 mots.
+- À l’écran : Clic sur « Médecins libéraux » : la fiche s’ouvre sur « Essentiel », puis passe par « Évolution », « Détail » et « Sources ».
 
-> Un clic sur un bloc ouvre sa fiche. L’essentiel d’abord : ce qu’il représente, sa part et qui le finance. Ses onglets donnent ensuite son évolution, son détail et ses sources.
+> Un clic sur un bloc ouvre sa fiche. Vous y trouverez la description du bloc, son évolution dans le temps, le détail de ce qu’il contient, et les sources utilisées.
 
-## Plan 4 : Zoomer sur un offreur (fichier `plan-4`)
+## Plan 4 : Zoomer (fichier `plan-4`)
 
-- Durée visée : 16 s ; 33 mots.
+- Durée visée : 20 s ; 46 mots.
 - À l’écran : Second clic sur les médecins libéraux (zoom : généralistes et spécialistes), clic sur les généralistes, puis sur l’en-tête « Rémunération » : la colonne des modes de rémunération apparaît.
 
-> Un second clic zoome. Les médecins libéraux se décomposent en généralistes et en spécialistes. Quand la vue s’y prête, une colonne apparaît d’elle-même : ici, la rémunération des généralistes, entre actes et forfaits.
+> Un second clic sur le même bloc permet de zoomer et de le décomposer. Les médecins libéraux se décomposent en généralistes et en spécialistes. Quand la vue s’y prête, une nouvelle colonne peut apparaître : ici, le mode de rémunération des généralistes, entre actes et forfaits.
 
-## Plan 5 : Évolution et inflation (fichier `plan-5`)
+## Plan 5 : Années et inflation (fichier `plan-5`)
 
-- Durée visée : 19 s ; 40 mots.
-- À l’écran : Comparaison 2021 → dernière année : flux colorés selon leur croissance comparée à l’inflation ; le curseur montre « Comparer à », la bascule « l’inflation | la vue », puis les pharmacies.
+- Durée visée : 19 s ; 42 mots.
+- À l’écran : Choix de l’année 2023, puis « Comparer à » 2021 : flux colorés selon leur croissance comparée à l’inflation ; le curseur montre la bascule « l’inflation | la vue », puis les pharmacies.
 
-> Pour voir ce qui change, on compare deux années. La couleur des flux dit ce qui augmente plus vite que les prix, ou moins vite. Les montants restent en euros courants : l’inflation sert de repère, pas de correction.
+> Vous pouvez sélectionner l’année souhaitée, mais aussi comparer deux années entre elles. La couleur des flux montre ce qui augmente plus vite que les prix, ou moins vite. Les montants restent en euros courants : l’inflation sert de repère, pas de correction.
 
-## Plan 6 : Officiel, calculé, estimé (fichier `plan-6`)
+## Plan 6 : Statuts (fichier `plan-6`)
 
-- Durée visée : 16 s ; 34 mots.
-- À l’écran : Ouverture du panneau « Légende » (Officiel, Calculé, Estimé, Non contrôlé ; hachures) ; survol d’un bloc estimé.
+- Durée visée : 17 s ; 39 mots.
+- À l’écran : Ouverture du panneau « Légende » (Officiel, Calculé, Estimé, Non contrôlé ; hachures) ; survol d’un bloc estimé, hachuré.
 
-> Chaque chiffre porte son statut : officiel quand la source le publie, calculé quand il en découle, estimé quand il repose sur une hypothèse, et le bloc est alors hachuré. La légende les rappelle.
+> Chaque chiffre est qualifié par un statut : officiel quand une source le publie explicitement, calculé quand il découle du croisement de plusieurs sources, estimé quand il repose sur une ou plusieurs hypothèses, et le bloc est alors hachuré.
 
 ## Plan 7 : Sources et écarts (fichier `plan-7`)
 
-- Durée visée : 16 s ; 33 mots.
-- À l’écran : Ouverture du panneau « Sources » (organismes, note de méthode), puis la page « Écarts et incohérences ».
+- Durée visée : 17 s ; 39 mots.
+- À l’écran : Onglet « Sources » de la fiche des médecins libéraux, puis le panneau « Sources » (organismes, note de méthode), puis la page « Écarts et incohérences ».
 
-> Les sources restent à portée de main : les organismes de chaque vue et la note de méthode. Ce qui ne se raccorde pas est recensé sur une page dédiée, plutôt que caché.
+> Les sources restent toujours à portée de main, via les fiches, le bouton dédié, ou la note de méthode pour plus de détails. Les écarts ou incohérences, entre plusieurs sources notamment, sont listés et explicités dans une page dédiée.
 
-## Plan 8 : Fin (fichier `plan-8`)
+## Plan 8 : Pour commencer (fichier `plan-8`)
 
-- Durée visée : 10 s ; 20 mots.
-- À l’écran : Retour à la vue d’ensemble ; le curseur montre le bouton « Démo ».
+- Durée visée : 18 s ; 38 mots.
+- À l’écran : La Démo (première étape), puis « Explorer » (recherche « kiné »), puis « Thématiques » (la liste des parcours).
 
-> Pour une première visite, la Démo enchaîne quelques vues commentées. Les flux financiers de la santé : à explorer librement.
+> Pour une première visite, la Démo enchaîne quelques vues commentées. Le bouton Explorer permet de rechercher directement un sujet pour s’y plonger d’emblée. Enfin le bouton Thématiques permet d’explorer un sujet particulier via une succession de vues pré-établies.
 
-Total : 261 mots, environ 125 s (deux minutes et quelques secondes).
+## Plan 9 : Fin (fichier `plan-9`)
+
+- Durée visée : 9 s ; 22 mots.
+- À l’écran : Carton de fin sobre sur la vue d’ensemble estompée : le titre court, l’adresse du site, la signature « Raphaël Veil ».
+
+> Les flux financiers du système de santé : un nouvel outil de data-visualisation, pour en voir plus et y voir plus clair.
+
+Total : 340 mots, environ 151 s (deux minutes et demie).
 
 ## Consignes d’enregistrement
 
-- **Un fichier par plan**, nommé `plan-1` à `plan-8`, au format WAV, FLAC, M4A, MP3 ou OGG (par exemple `plan-1.m4a`, celui du dictaphone d’un téléphone). Les déposer ensemble dans un dossier.
+- **Un fichier par plan**, nommé `plan-1` à `plan-9`, au format WAV, FLAC, M4A, MP3 ou OGG (par exemple `plan-1.m4a`, celui du dictaphone d’un téléphone). Les déposer ensemble dans un dossier.
 - **Texte** : lire le texte du plan tel qu’il est écrit, mot pour mot : il sert aussi de sous-titres. Une reprise vaut mieux qu’un mot changé ; recommencer le plan entier en cas d’erreur.
 - **Durée** : viser la durée indiquée, à quelques secondes près, sans se presser ; la vidéo s’allonge d’elle-même si un plan est plus long. Pas de silence long au début ni à la fin du fichier.
 - **Matériel** : un téléphone suffit. Le tenir à une vingtaine de centimètres de la bouche, un peu de côté, sans le toucher pendant la prise ; mode avion pour éviter les notifications.
@@ -72,7 +79,7 @@ Total : 261 mots, environ 125 s (deux minutes et quelques secondes).
 
 ## Assembler la vidéo finale
 
-À partir d’un dossier `<voix>` qui contient `plan-1` à `plan-8` (un fichier par plan, extension WAV, FLAC, M4A, MP3, OGG ou OPUS), depuis la racine du dépôt :
+À partir d’un dossier `<voix>` qui contient `plan-1` à `plan-9` (un fichier par plan, extension WAV, FLAC, M4A, MP3, OGG ou OPUS), depuis la racine du dépôt :
 
 ```bash
 node outils/enregistrer-video.mjs /tmp/video-travail <voix>

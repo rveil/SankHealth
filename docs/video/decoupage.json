@@ -1,5 +1,5 @@
 {
- "description": "Découpage de la vidéo de présentation (version 0.69.0, réécrit pour l’interface de la version 0.71) : un plan par paragraphe de la voix off. « texte » : ce que dit l’auteur (et les sous-titres, mot pour mot), sans montant ni pourcentage : les chiffres se lisent à l’écran ; « duree_cible » : durée visée en secondes, remplacée à l’enregistrement par la durée du fichier son du plan (voix/plan-<n>.<ext>) plus une marge ; « actions » : ce que fait l’enregistreur (outils/enregistrer-video.mjs), dans l’ordre : aller (adresse relative à index.html, paramètres compris), aller_page (autre page du site), attendre (secondes), survoler, cliquer, defiler (sélecteur CSS), saisir (cible, texte, lettre à lettre), curseur (position x, y). Le plan dure au moins sa durée, l’enregistreur attend la fin. Procédure : docs/mise-a-jour.md, « Vidéo de présentation ».",
+ "description": "Découpage de la vidéo de présentation (version 0.69.0, réécrit pour l’interface des versions 0.71 et 0.72 : neuf plans) : un plan par paragraphe de la voix off. « texte » : ce que dit l’auteur (et les sous-titres, mot pour mot), sans montant ni pourcentage : les chiffres se lisent à l’écran ; « duree_cible » : durée visée en secondes, remplacée à l’enregistrement par la durée du fichier son du plan (voix/plan-<n>.<ext>) plus une marge ; « actions » : ce que fait l’enregistreur (outils/enregistrer-video.mjs), dans l’ordre : aller (adresse relative à index.html, paramètres compris), aller_page (autre page du site), attendre (secondes), survoler, cliquer, defiler (sélecteur CSS), saisir (cible, texte, lettre à lettre), curseur (position x, y), choisir (cible, valeur d’une liste), carton (titre, adresse, signature : carton de fin sur la vue estompée). Le plan dure au moins sa durée, l’enregistreur attend la fin. Procédure : docs/mise-a-jour.md, « Vidéo de présentation ».",
  "ecran": {
   "largeur": 1920,
   "hauteur": 1080
@@ -9,7 +9,7 @@
   {
    "id": "accroche",
    "titre": "Accroche",
-   "duree_cible": 13,
+   "duree_cible": 18,
    "actions": [
     {
      "aller": ""
@@ -20,20 +20,23 @@
     {
      "curseur": [
       700,
-      452
+      236
      ]
     },
     {
-     "attendre": 3
+     "attendre": 4
     },
     {
      "curseur": [
       960,
       640
      ]
+    },
+    {
+     "attendre": 6
     }
    ],
-   "texte": "Qui paie la santé en France, qui soigne, et à quoi sert l’argent ? Ce site le montre sur une seule image, à partir des chiffres publics."
+   "texte": "Qui paie pour la santé en France, qui soigne, et à quoi sert l’argent ? Ce site permet de visualiser l’essentiel des flux financiers du système de santé, autour d’un diagramme interactif unique, construit à partir de chiffres publics."
   },
   {
    "id": "lire",
@@ -71,12 +74,12 @@
      ]
     }
    ],
-   "texte": "Le diagramme se lit de gauche à droite. À gauche, ceux qui paient : la Sécurité sociale, les complémentaires, les ménages. Au centre, ceux qui soignent. À droite, ce que devient l’argent : salaires, revenus, achats, cotisations. L’épaisseur de chaque flux suit son montant."
+   "texte": "Le diagramme se lit de gauche à droite. À gauche, ceux qui paient : la Sécurité sociale, les complémentaires, les ménages. Au centre, ceux qui soignent. À droite, ce que devient l’argent : salaires, revenus, achats, cotisations. L’épaisseur de chaque flux correspond à son montant."
   },
   {
    "id": "fiche",
    "titre": "La fiche d’un bloc",
-   "duree_cible": 15,
+   "duree_cible": 13,
    "actions": [
     {
      "aller": ""
@@ -88,45 +91,51 @@
      "cliquer": "[data-noeud=\"agg_med\"]"
     },
     {
-     "attendre": 6.5
+     "attendre": 3
     },
     {
      "cliquer": "[data-onglet=\"evolution\"]"
     },
     {
-     "attendre": 2.2
+     "attendre": 2
     },
     {
      "cliquer": "[data-onglet=\"detail\"]"
     },
     {
+     "attendre": 1.8
+    },
+    {
+     "cliquer": "[data-onglet=\"sources\"]"
+    },
+    {
      "attendre": 1.5
     }
    ],
-   "texte": "Un clic sur un bloc ouvre sa fiche. L’essentiel d’abord : ce qu’il représente, sa part et qui le finance. Ses onglets donnent ensuite son évolution, son détail et ses sources."
+   "texte": "Un clic sur un bloc ouvre sa fiche. Vous y trouverez la description du bloc, son évolution dans le temps, le détail de ce qu’il contient, et les sources utilisées."
   },
   {
    "id": "zoom",
-   "titre": "Zoomer sur un offreur",
-   "duree_cible": 16,
+   "titre": "Zoomer",
+   "duree_cible": 20,
    "actions": [
     {
      "aller": "?entite=agg_med"
     },
     {
-     "attendre": 1
+     "attendre": 1.5
     },
     {
      "cliquer": "[data-noeud=\"agg_med\"]"
     },
     {
-     "attendre": 3.5
+     "attendre": 5
     },
     {
      "cliquer": "[data-noeud=\"mg\"]"
     },
     {
-     "attendre": 3
+     "attendre": 3.5
     },
     {
      "cliquer": "[data-entete=\"modes\"]"
@@ -135,24 +144,33 @@
      "attendre": 5
     }
    ],
-   "texte": "Un second clic zoome. Les médecins libéraux se décomposent en généralistes et en spécialistes. Quand la vue s’y prête, une colonne apparaît d’elle-même : ici, la rémunération des généralistes, entre actes et forfaits."
+   "texte": "Un second clic sur le même bloc permet de zoomer et de le décomposer. Les médecins libéraux se décomposent en généralistes et en spécialistes. Quand la vue s’y prête, une nouvelle colonne peut apparaître : ici, le mode de rémunération des généralistes, entre actes et forfaits."
   },
   {
-   "id": "evolution",
-   "titre": "Évolution et inflation",
+   "id": "annees",
+   "titre": "Années et inflation",
    "duree_cible": 19,
    "actions": [
     {
-     "aller": "?comparer=2021"
+     "aller": ""
     },
     {
      "attendre": 1
     },
     {
-     "survoler": "#hf-comparer"
+     "cliquer": ".hf-annees .hf-puces button:has-text(\"2023\")"
     },
     {
      "attendre": 3
+    },
+    {
+     "choisir": {
+      "cible": "#hf-comparer",
+      "valeur": "2021"
+     }
+    },
+    {
+     "attendre": 4
     },
     {
      "survoler": ".hf-ref-choix[data-reference=\"inflation\"]"
@@ -164,15 +182,15 @@
      "survoler": "[data-noeud=\"agg_pharma\"]"
     },
     {
-     "attendre": 5
+     "attendre": 2
     }
    ],
-   "texte": "Pour voir ce qui change, on compare deux années. La couleur des flux dit ce qui augmente plus vite que les prix, ou moins vite. Les montants restent en euros courants : l’inflation sert de repère, pas de correction."
+   "texte": "Vous pouvez sélectionner l’année souhaitée, mais aussi comparer deux années entre elles. La couleur des flux montre ce qui augmente plus vite que les prix, ou moins vite. Les montants restent en euros courants : l’inflation sert de repère, pas de correction."
   },
   {
    "id": "statuts",
-   "titre": "Officiel, calculé, estimé",
-   "duree_cible": 16,
+   "titre": "Statuts",
+   "duree_cible": 17,
    "actions": [
     {
      "aller": ""
@@ -184,7 +202,7 @@
      "cliquer": "[data-bande=\"legende\"]"
     },
     {
-     "attendre": 5
+     "attendre": 6
     },
     {
      "survoler": "[data-noeud=\"agg_salaires\"]"
@@ -193,62 +211,122 @@
      "attendre": 5
     }
    ],
-   "texte": "Chaque chiffre porte son statut : officiel quand la source le publie, calculé quand il en découle, estimé quand il repose sur une hypothèse, et le bloc est alors hachuré. La légende les rappelle."
+   "texte": "Chaque chiffre est qualifié par un statut : officiel quand une source le publie explicitement, calculé quand il découle du croisement de plusieurs sources, estimé quand il repose sur une ou plusieurs hypothèses, et le bloc est alors hachuré."
   },
   {
    "id": "sources",
    "titre": "Sources et écarts",
-   "duree_cible": 16,
+   "duree_cible": 17,
    "actions": [
     {
-     "aller": ""
+     "aller": "?entite=agg_med"
     },
     {
      "attendre": 1
+    },
+    {
+     "cliquer": "[data-onglet=\"sources\"]"
+    },
+    {
+     "attendre": 3.5
     },
     {
      "cliquer": "[data-bande=\"sources\"]"
     },
     {
-     "attendre": 4.5
+     "attendre": 4
     },
     {
      "aller_page": "ecarts.html"
     },
     {
-     "attendre": 4.5
+     "attendre": 4
     }
    ],
-   "texte": "Les sources restent à portée de main : les organismes de chaque vue et la note de méthode. Ce qui ne se raccorde pas est recensé sur une page dédiée, plutôt que caché."
+   "texte": "Les sources restent toujours à portée de main, via les fiches, le bouton dédié, ou la note de méthode pour plus de détails. Les écarts ou incohérences, entre plusieurs sources notamment, sont listés et explicités dans une page dédiée."
   },
   {
-   "id": "fin",
-   "titre": "Fin",
-   "duree_cible": 10,
+   "id": "commencer",
+   "titre": "Pour commencer",
+   "duree_cible": 18,
    "actions": [
     {
      "aller": ""
     },
     {
-     "attendre": 1
+     "attendre": 0.5
     },
     {
-     "survoler": ".hf-demo-bouton"
+     "cliquer": ".hf-demo-bouton"
     },
     {
      "attendre": 4
     },
     {
+     "aller": ""
+    },
+    {
+     "attendre": 0.5
+    },
+    {
+     "cliquer": ".hf-explorer-bouton"
+    },
+    {
+     "attendre": 0.5
+    },
+    {
+     "saisir": {
+      "cible": "#hf-recherche-champ",
+      "texte": "kiné"
+     }
+    },
+    {
+     "attendre": 2.5
+    },
+    {
+     "aller": ""
+    },
+    {
+     "attendre": 0.5
+    },
+    {
+     "cliquer": ".hf-thematiques-bouton"
+    },
+    {
+     "attendre": 3
+    }
+   ],
+   "texte": "Pour une première visite, la Démo enchaîne quelques vues commentées. Le bouton Explorer permet de rechercher directement un sujet pour s’y plonger d’emblée. Enfin le bouton Thématiques permet d’explorer un sujet particulier via une succession de vues pré-établies."
+  },
+  {
+   "id": "fin",
+   "titre": "Fin",
+   "duree_cible": 9,
+   "actions": [
+    {
+     "aller": ""
+    },
+    {
      "curseur": [
-      960,
-      640
+      1700,
+      1000
      ]
     },
     {
-     "attendre": 2
+     "attendre": 0.8
+    },
+    {
+     "carton": {
+      "titre": "Les flux financiers du système de santé français",
+      "adresse": "rveil.github.io/SankHealth",
+      "signature": "Raphaël Veil"
+     }
+    },
+    {
+     "attendre": 6
     }
    ],
-   "texte": "Pour une première visite, la Démo enchaîne quelques vues commentées. Les flux financiers de la santé : à explorer librement."
+   "texte": "Les flux financiers du système de santé : un nouvel outil de data-visualisation, pour en voir plus et y voir plus clair."
   }
  ]
 }

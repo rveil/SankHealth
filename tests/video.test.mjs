@@ -48,9 +48,9 @@ test('vidéo : découpage des plans et sous-titres tirés du texte de la voix', 
   const { lireDecoupage, decouperTexte, sousTitresDuPlan, webVTT, dureesDesPlans, debitVideo, LONGUEUR_LIGNE } = await import('../outils/video-commun.mjs');
   const D = lireDecoupage();
   assert.ok(D.plans.length >= 4);
-  assert.deepEqual(D.plans.map(p => p.id).length, 8, 'huit plans : plan-1 à plan-8');
+  assert.equal(D.plans.length, 9, 'neuf plans : plan-1 à plan-9 (version 0.72.0)');
   const ids = new Set();
-  const actions = ['aller', 'aller_page', 'attendre', 'survoler', 'cliquer', 'defiler', 'saisir', 'curseur'];
+  const actions = ['aller', 'aller_page', 'attendre', 'survoler', 'cliquer', 'defiler', 'saisir', 'curseur', 'choisir', 'carton'];
   for (const p of D.plans) {
     assert.ok(p.id && !ids.has(p.id), `identifiant unique : ${p.id}`); ids.add(p.id);
     assert.ok(p.texte.trim() && p.duree_cible > 0, p.id);
@@ -65,7 +65,7 @@ test('vidéo : découpage des plans et sous-titres tirés du texte de la voix', 
     assert.equal(blocs.map(b => b.join(' ')).join(' '), p.texte.replace(/\s+/g, ' ').trim());
   }
   const total = D.plans.reduce((s, p) => s + p.duree_cible, 0);
-  assert.ok(total >= 100 && total <= 150, `durée cible ${total} s`);
+  assert.ok(total >= 120 && total <= 180, `durée cible ${total} s`);
   assert.deepEqual(dureesDesPlans(D), D.plans.map(p => p.duree_cible));
   assert.equal(dureesDesPlans(D, D.plans.map(() => 10))[0], 10 + D.marge_s);
   // repères : continus, dans la durée de la voix

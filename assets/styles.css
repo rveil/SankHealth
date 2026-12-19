@@ -535,6 +535,10 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-info-onglets { display: flex; gap: 0; margin: 10px 0 0; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
 .hf-info-onglets::-webkit-scrollbar { display: none; }
 .hf-info-onglets .hf-onglet { flex: none; padding-left: 12px; padding-right: 12px; }
+/* l'en-tête figé de la fenêtre ne garde que le titre et les onglets ; les chiffres ouvrent le corps */
+.hf-indicateur-fenetre .tete .hf-info-onglets { margin-bottom: -14px; border-bottom: 0; }
+.hf-info-chiffres { margin: 0 0 14px; }
+@media (max-width: 767px) { .hf-indicateur-fenetre h2 { font-size: 18px; } .hf-indicateur-fenetre .tete .hf-info-onglets { margin-bottom: -12px; } }
 .hf-fiche-indice { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
 /* En-têtes des colonnes optionnelles du diagramme (modes, intermédiaires) */
 .hf-entete-col:focus { outline: none; }
