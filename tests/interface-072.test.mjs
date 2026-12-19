@@ -184,3 +184,47 @@ test('commandes masquées : bandeau et barre d’outils repliés, contexte de la
     await contexte.close();
   } finally { await env.fermer(); }
 });
+
+test('plein écran : le bouton ☰ affiche puis masque les commandes sans quitter le plein écran (version 0.72.2)', { skip: SAUT, timeout: 120000 }, async t => {
+  const env = await demarrer(t);
+  if (!env) return;
+  try {
+    const { page, journal, contexte } = await ouvrir(env, { viewport: { width: 1440, height: 900 }, volet: 'replie' });
+    await page.goto(env.adresse + '?comparer=2021&commandes=masquees');
+    await page.waitForSelector('[data-noeud]');
+    await page.locator('.hf-bascule-barre').click(); // hors plein écran : les commandes reviennent
+    await page.locator('.hf-plein-ecran').click();
+    await page.waitForFunction(() => document.querySelector('.hf-root').classList.contains('presentation'));
+    const bouton = page.locator('.hf-bascule-barre');
+    assert.ok(await bouton.isVisible(), 'bouton présent en plein écran');
+    assert.equal(await bouton.getAttribute('aria-label'), 'Afficher les commandes', 'commandes masquées par défaut');
+    assert.equal(await page.locator('.hf-indicateurs').isVisible(), false);
+    const haut = async () => (await page.locator('.hf-diagramme').boundingBox()).height;
+    const plein = await haut();
+    await bouton.focus();
+    await page.keyboard.press('Enter');
+    await page.locator('.hf-indicateurs').waitFor({ state: 'visible' });
+    assert.ok(await page.locator('.hf-section-filtrer').isVisible() && await page.locator('#hf-comparer').isVisible(), 'barre d’outils, année et comparaison');
+    assert.equal(await bouton.getAttribute('aria-label'), 'Masquer les commandes');
+    assert.equal(await bouton.getAttribute('aria-expanded'), 'true');
+    assert.ok(await page.evaluate(() => document.activeElement.classList.contains('hf-bascule-barre')), 'le focus reste sur le bouton');
+    assert.ok(await page.evaluate(() => document.querySelector('.hf-root').classList.contains('presentation')), 'toujours en plein écran');
+    assert.ok(await haut() < plein - 50, 'commandes au-dessus du dessin');
+    // une vue changée depuis ces commandes s'applique
+    await page.locator('.hf-famille.agregats .hf-choix', { hasText: 'ONDAM' }).click();
+    await page.waitForFunction(() => new URLSearchParams(location.search).get('perimetre') === 'ondam');
+    assert.ok(await page.evaluate(() => document.querySelector('.hf-root').classList.contains('presentation')));
+    // second clic : masquées de nouveau, le dessin reprend sa hauteur ; l'adresse ne change pas
+    const avecCommandes = await haut();
+    await bouton.click();
+    await page.locator('.hf-indicateurs').waitFor({ state: 'hidden' });
+    assert.ok(await haut() > avecCommandes + 50, 'le dessin reprend la hauteur des commandes');
+    assert.doesNotMatch(page.url(), /commandes=/);
+    // Échap quitte le plein écran
+    await page.keyboard.press('Escape');
+    await page.waitForFunction(() => !document.querySelector('.hf-root').classList.contains('presentation'));
+    assert.ok(await page.locator('.hf-indicateurs').isVisible());
+    assert.deepEqual(journal.erreurs, []);
+    await contexte.close();
+  } finally { await env.fermer(); }
+});

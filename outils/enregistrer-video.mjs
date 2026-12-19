@@ -71,6 +71,15 @@ try {
       if ('aller' in a) { await page.goto(base + 'index.html' + a.aller); await page.waitForSelector('[data-noeud]'); await page.mouse.move(...souris); }
       else if ('aller_page' in a) { await page.goto(base + a.aller_page); await page.waitForLoadState('networkidle'); }
       else if ('attendre' in a) await page.waitForTimeout(a.attendre * 1000);
+      // version 0.72.1 (voix de l'auteur) : attendre jusqu'à un instant du plan, pour que l'action suivante
+      // tombe quand la voix la nomme ; clic sur le fond du diagramme (retour d'un niveau de zoom)
+      else if ('jusqua' in a) { const r = debut + a.jusqua - (Date.now() - t0) / 1000; if (r > 0) await page.waitForTimeout(r * 1000); }
+      else if ('cliquer_fond' in a) {
+        const b = await page.locator('.hf-diagramme svg').first().boundingBox();
+        const x = b.x + b.width * 0.42, y = b.y + 30;
+        await page.mouse.move(x, y, { steps: 25 }); souris = [x, y];
+        await page.mouse.down(); await page.mouse.up();
+      }
       else if ('survoler' in a) await versElement(a.survoler);
       else if ('cliquer' in a) { await versElement(a.cliquer); await page.mouse.down(); await page.mouse.up(); }
       else if ('defiler' in a) await page.locator(a.defiler).first().scrollIntoViewIfNeeded();

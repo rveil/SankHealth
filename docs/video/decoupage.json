@@ -1,21 +1,39 @@
 {
- "description": "Découpage de la vidéo de présentation (version 0.69.0, réécrit pour l’interface des versions 0.71 et 0.72 : neuf plans) : un plan par paragraphe de la voix off. « texte » : ce que dit l’auteur (et les sous-titres, mot pour mot), sans montant ni pourcentage : les chiffres se lisent à l’écran ; « duree_cible » : durée visée en secondes, remplacée à l’enregistrement par la durée du fichier son du plan (voix/plan-<n>.<ext>) plus une marge ; « actions » : ce que fait l’enregistreur (outils/enregistrer-video.mjs), dans l’ordre : aller (adresse relative à index.html, paramètres compris), aller_page (autre page du site), attendre (secondes), survoler, cliquer, defiler (sélecteur CSS), saisir (cible, texte, lettre à lettre), curseur (position x, y), choisir (cible, valeur d’une liste), carton (titre, adresse, signature : carton de fin sur la vue estompée). Le plan dure au moins sa durée, l’enregistreur attend la fin. Procédure : docs/mise-a-jour.md, « Vidéo de présentation ».",
+ "description": "Découpage de la vidéo de présentation (version 0.69.0, réécrit pour l’interface des versions 0.71 et 0.72 : dix plans (version 0.72.1, voix de l’auteur)) : un plan par paragraphe de la voix off. « texte » : ce que dit l’auteur (et les sous-titres, mot pour mot), sans montant ni pourcentage : les chiffres se lisent à l’écran ; « duree_cible » : durée de la voix enregistrée du plan, en secondes (l’image dure exactement la voix, sans marge ; à l’enregistrement, la durée du fichier son plan-<n>.<ext> la remplace) ; « actions » : ce que fait l’enregistreur (outils/enregistrer-video.mjs), dans l’ordre : aller (adresse relative à index.html, paramètres compris), aller_page (autre page du site), attendre (secondes), survoler, cliquer, defiler (sélecteur CSS), saisir (cible, texte, lettre à lettre), curseur (position x, y), choisir (cible, valeur d’une liste), carton (titre, adresse, signature : carton de fin sur la vue estompée), jusqua (attendre jusqu’à cet instant du plan, en secondes : l’action suivante tombe quand la voix la nomme), cliquer_fond (clic sur le fond du diagramme : retour d’un niveau de zoom). Le plan dure au moins sa durée, l’enregistreur attend la fin. Procédure : docs/mise-a-jour.md, « Vidéo de présentation ».",
  "ecran": {
   "largeur": 1920,
   "hauteur": 1080
  },
- "marge_s": 0.6,
+ "marge_s": 0,
  "plans": [
   {
    "id": "accroche",
    "titre": "Accroche",
-   "duree_cible": 18,
+   "duree_cible": 12.9,
    "actions": [
     {
      "aller": ""
     },
     {
-     "attendre": 1.5
+     "jusqua": 1.9
+    },
+    {
+     "curseur": [
+      700,
+      600
+     ]
+    },
+    {
+     "jusqua": 2.7
+    },
+    {
+     "curseur": [
+      1500,
+      600
+     ]
+    },
+    {
+     "jusqua": 4.0
     },
     {
      "curseur": [
@@ -24,16 +42,13 @@
      ]
     },
     {
-     "attendre": 4
+     "jusqua": 9.2
     },
     {
      "curseur": [
       960,
       640
      ]
-    },
-    {
-     "attendre": 6
     }
    ],
    "texte": "Qui paie pour la santé en France, qui soigne, et à quoi sert l’argent ? Ce site permet de visualiser l’essentiel des flux financiers du système de santé, autour d’un diagramme interactif unique, construit à partir de chiffres publics."
@@ -41,31 +56,49 @@
   {
    "id": "lire",
    "titre": "Lire le diagramme",
-   "duree_cible": 20,
+   "duree_cible": 17.6,
    "actions": [
     {
      "aller": ""
     },
     {
-     "attendre": 1
+     "jusqua": 2.5
     },
     {
      "survoler": "[data-noeud=\"secu\"]"
     },
     {
-     "attendre": 5
+     "jusqua": 5.6
+    },
+    {
+     "survoler": "[data-noeud=\"amc\"]"
+    },
+    {
+     "jusqua": 6.9
+    },
+    {
+     "survoler": "[data-noeud=\"menages\"]"
+    },
+    {
+     "jusqua": 7.7
     },
     {
      "survoler": "[data-noeud=\"agg_es_pub\"]"
     },
     {
-     "attendre": 4.5
+     "jusqua": 9.6
     },
     {
      "survoler": "[data-noeud=\"agg_salaires\"]"
     },
     {
-     "attendre": 4
+     "jusqua": 11.8
+    },
+    {
+     "survoler": "[data-noeud=\"agg_revenus\"]"
+    },
+    {
+     "jusqua": 14.3
     },
     {
      "curseur": [
@@ -79,89 +112,172 @@
   {
    "id": "fiche",
    "titre": "La fiche d’un bloc",
-   "duree_cible": 13,
+   "duree_cible": 10.2,
    "actions": [
     {
      "aller": ""
     },
     {
-     "attendre": 1
+     "jusqua": 0.4
     },
     {
      "cliquer": "[data-noeud=\"agg_med\"]"
     },
     {
-     "attendre": 3
+     "jusqua": 4.3
+    },
+    {
+     "survoler": "[data-onglet=\"essentiel\"]"
+    },
+    {
+     "jusqua": 5.6
     },
     {
      "cliquer": "[data-onglet=\"evolution\"]"
     },
     {
-     "attendre": 2
+     "jusqua": 7.1
     },
     {
      "cliquer": "[data-onglet=\"detail\"]"
     },
     {
-     "attendre": 1.8
+     "jusqua": 9.0
     },
     {
      "cliquer": "[data-onglet=\"sources\"]"
-    },
-    {
-     "attendre": 1.5
     }
    ],
-   "texte": "Un clic sur un bloc ouvre sa fiche. Vous y trouverez la description du bloc, son évolution dans le temps, le détail de ce qu’il contient, et les sources utilisées."
+   "texte": "En cliquant sur un bloc, vous ouvrez la fiche correspondante. Vous y trouverez la description du bloc, son évolution dans le temps, le détail de ce qu’il contient, et les sources utilisées."
   },
   {
    "id": "zoom",
    "titre": "Zoomer",
-   "duree_cible": 20,
+   "duree_cible": 14.9,
    "actions": [
     {
      "aller": "?entite=agg_med"
     },
     {
-     "attendre": 1.5
+     "jusqua": 0.5
     },
     {
      "cliquer": "[data-noeud=\"agg_med\"]"
     },
     {
-     "attendre": 5
+     "jusqua": 4.3
+    },
+    {
+     "survoler": "[data-noeud=\"mg\"]"
+    },
+    {
+     "jusqua": 6.0
+    },
+    {
+     "survoler": "[data-noeud=\"ms\"]"
+    },
+    {
+     "jusqua": 11.2
+    },
+    {
+     "cliquer": "[data-noeud=\"ms\"]"
+    },
+    {
+     "jusqua": 12.6
+    },
+    {
+     "cliquer": "[data-noeud=\"ms\"]"
+    }
+   ],
+   "texte": "Un second clic sur le même bloc vous permet de zoomer et de visualiser ses composantes. Pour les médecins libéraux, vous pouvez ainsi distinguer les généralistes et les spécialistes. Vous pouvez aussi aller plus loin, et par exemple distinguer chaque spécialité au sein du bloc des médecins spécialistes."
+  },
+  {
+   "id": "naviguer",
+   "titre": "Naviguer",
+   "duree_cible": 16.3,
+   "actions": [
+    {
+     "jusqua": 1.6
+    },
+    {
+     "cliquer_fond": true
+    },
+    {
+     "jusqua": 3.6
     },
     {
      "cliquer": "[data-noeud=\"mg\"]"
     },
     {
-     "attendre": 3.5
+     "jusqua": 4.4
+    },
+    {
+     "cliquer": "[data-noeud=\"mg\"]"
+    },
+    {
+     "jusqua": 5.6
+    },
+    {
+     "survoler": ".hf-ariane"
+    },
+    {
+     "jusqua": 9.5
     },
     {
      "cliquer": "[data-entete=\"modes\"]"
     },
     {
-     "attendre": 5
+     "jusqua": 13.0
+    },
+    {
+     "curseur": [
+      960,
+      640
+     ]
     }
    ],
-   "texte": "Un second clic sur le même bloc permet de zoomer et de le décomposer. Les médecins libéraux se décomposent en généralistes et en spécialistes. Quand la vue s’y prête, une nouvelle colonne peut apparaître : ici, le mode de rémunération des généralistes, entre actes et forfaits."
+   "texte": "Vous pouvez revenir en arrière en cliquant sur le fond du diagramme, puis zoomer au sein d’un autre bloc. Le fil d’Ariane en haut vous permet de vous repérer. Quand la vue s’y prête, une nouvelle colonne peut apparaître : ici, par exemple, le mode de rémunération des généralistes, entre les actes et les forfaits."
   },
   {
    "id": "annees",
-   "titre": "Années et inflation",
-   "duree_cible": 19,
+   "titre": "Agrégats, années et inflation",
+   "duree_cible": 16.8,
    "actions": [
     {
      "aller": ""
     },
     {
-     "attendre": 1
+     "jusqua": 3.2
+    },
+    {
+     "cliquer": ".hf-famille.agregats .hf-choix:has-text(\"ONDAM\")"
+    },
+    {
+     "jusqua": 4.6
+    },
+    {
+     "cliquer": ".hf-famille.finalites .hf-choix"
+    },
+    {
+     "jusqua": 5.8
+    },
+    {
+     "cliquer": ".hf-famille.agregats .hf-choix:has-text(\"CSBM\")"
+    },
+    {
+     "jusqua": 6.6
     },
     {
      "cliquer": ".hf-annees .hf-puces button:has-text(\"2023\")"
     },
     {
-     "attendre": 3
+     "jusqua": 7.8
+    },
+    {
+     "cliquer": ".hf-annees .hf-puces button:has-text(\"2025\")"
+    },
+    {
+     "jusqua": 9.0
     },
     {
      "choisir": {
@@ -170,109 +286,130 @@
      }
     },
     {
-     "attendre": 4
+     "jusqua": 11.0
     },
     {
-     "survoler": ".hf-ref-choix[data-reference=\"inflation\"]"
+     "survoler": ".hf-comparaison .hf-echelle-barre"
     },
     {
-     "attendre": 4
+     "jusqua": 14.0
     },
     {
      "survoler": "[data-noeud=\"agg_pharma\"]"
-    },
-    {
-     "attendre": 2
     }
    ],
-   "texte": "Vous pouvez sélectionner l’année souhaitée, mais aussi comparer deux années entre elles. La couleur des flux montre ce qui augmente plus vite que les prix, ou moins vite. Les montants restent en euros courants : l’inflation sert de repère, pas de correction."
+   "texte": "Le bandeau du haut vous permet d’accéder à différentes vues, comme la vision ONDAM, ou bien une décomposition par pathologie. Vous pouvez sélectionner l’année souhaitée, mais aussi comparer deux années entre elles. La couleur vous permet alors de visualiser les vitesses de progression relatives de chaque dépense, sur la période."
   },
   {
    "id": "statuts",
    "titre": "Statuts",
-   "duree_cible": 17,
+   "duree_cible": 16.7,
    "actions": [
     {
      "aller": ""
     },
     {
-     "attendre": 1
+     "jusqua": 0.8
     },
     {
      "cliquer": "[data-bande=\"legende\"]"
     },
     {
-     "attendre": 6
+     "jusqua": 2.7
     },
     {
-     "survoler": "[data-noeud=\"agg_salaires\"]"
+     "survoler": "#hf-panneau-legende .hf-statut.officiel"
     },
     {
-     "attendre": 5
+     "jusqua": 5.7
+    },
+    {
+     "survoler": "#hf-panneau-legende .hf-statut.calcule"
+    },
+    {
+     "jusqua": 11.3
+    },
+    {
+     "survoler": "#hf-panneau-legende .hf-statut.estime"
+    },
+    {
+     "jusqua": 14.3
+    },
+    {
+     "survoler": "[data-noeud=\"agg_es_pub\"]"
     }
    ],
-   "texte": "Chaque chiffre est qualifié par un statut : officiel quand une source le publie explicitement, calculé quand il découle du croisement de plusieurs sources, estimé quand il repose sur une ou plusieurs hypothèses, et le bloc est alors hachuré."
+   "texte": "Chaque chiffre est qualifié par un statut : officiel quand une source le publie explicitement, calculé quand il a nécessité de recroiser plusieurs chiffres officiels entre eux, et enfin estimé quand il repose sur au moins une hypothèse. Dans ce cas, le bloc est alors hachuré."
   },
   {
    "id": "sources",
    "titre": "Sources et écarts",
-   "duree_cible": 17,
+   "duree_cible": 15.4,
    "actions": [
     {
      "aller": "?entite=agg_med"
     },
     {
-     "attendre": 1
+     "jusqua": 3.2
     },
     {
      "cliquer": "[data-onglet=\"sources\"]"
     },
     {
-     "attendre": 3.5
+     "jusqua": 4.2
     },
     {
      "cliquer": "[data-bande=\"sources\"]"
     },
     {
-     "attendre": 4
+     "jusqua": 5.9
+    },
+    {
+     "aller_page": "sources-et-methodes.html"
+    },
+    {
+     "jusqua": 9.2
     },
     {
      "aller_page": "ecarts.html"
-    },
-    {
-     "attendre": 4
     }
    ],
-   "texte": "Les sources restent toujours à portée de main, via les fiches, le bouton dédié, ou la note de méthode pour plus de détails. Les écarts ou incohérences, entre plusieurs sources notamment, sont listés et explicités dans une page dédiée."
+   "texte": "Les sources utilisées restent toujours à portée de main, dans les fiches, via un bouton dédié, ou encore de façon très détaillée au sein de la note méthodologique. Les écarts ou incohérences, entre plusieurs sources notamment, sont listés et explicités dans une page dédiée."
   },
   {
    "id": "commencer",
    "titre": "Pour commencer",
-   "duree_cible": 18,
+   "duree_cible": 20.1,
    "actions": [
     {
      "aller": ""
     },
     {
-     "attendre": 0.5
+     "jusqua": 1.6
     },
     {
      "cliquer": ".hf-demo-bouton"
     },
     {
-     "attendre": 4
+     "jusqua": 4.8
+    },
+    {
+     "cliquer": ".hf-carte-actions .suivant"
+    },
+    {
+     "jusqua": 6.8
     },
     {
      "aller": ""
     },
     {
-     "attendre": 0.5
+     "jusqua": 7.6
     },
     {
      "cliquer": ".hf-explorer-bouton"
     },
     {
-     "attendre": 0.5
+     "jusqua": 9.7
     },
     {
      "saisir": {
@@ -281,27 +418,30 @@
      }
     },
     {
-     "attendre": 2.5
+     "jusqua": 12.6
     },
     {
      "aller": ""
     },
     {
-     "attendre": 0.5
+     "jusqua": 13.3
     },
     {
      "cliquer": ".hf-thematiques-bouton"
     },
     {
-     "attendre": 3
+     "jusqua": 17.8
+    },
+    {
+     "cliquer": "[data-parcours=\"parcours-negociation-medecins\"]"
     }
    ],
-   "texte": "Pour une première visite, la Démo enchaîne quelques vues commentées. Le bouton Explorer permet de rechercher directement un sujet pour s’y plonger d’emblée. Enfin le bouton Thématiques permet d’explorer un sujet particulier via une succession de vues pré-établies."
+   "texte": "Pour une première visite, la Démo enchaîne quelques vues commentées, et vous permet de découvrir comment naviguer sur la page. Le bouton Explorer vous permet de rechercher un sujet particulier et d’y accéder directement. Enfin le bouton Thématiques vous permet d’explorer un thème en particulier via une succession de vues prédéfinies."
   },
   {
    "id": "fin",
    "titre": "Fin",
-   "duree_cible": 9,
+   "duree_cible": 8.2,
    "actions": [
     {
      "aller": ""
@@ -313,7 +453,7 @@
      ]
     },
     {
-     "attendre": 0.8
+     "jusqua": 0.6
     },
     {
      "carton": {
@@ -321,12 +461,9 @@
       "adresse": "rveil.github.io/SankHealth",
       "signature": "Raphaël Veil"
      }
-    },
-    {
-     "attendre": 6
     }
    ],
-   "texte": "Les flux financiers du système de santé : un nouvel outil de data-visualisation, pour en voir plus et y voir plus clair."
+   "texte": "Ce nouvel outil, en libre accès, vous permet donc de visualiser très simplement et très intuitivement les flux financiers qui composent le système de santé français."
   }
  ]
 }

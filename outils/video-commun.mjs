@@ -46,7 +46,18 @@ export function decouperTexte(texte, longueur = LONGUEUR_LIGNE, lignes = LIGNES_
     // morceaux qui tiennent dans un sous-titre : coupe aux signes de ponctuation, puis aux mots
     const max = longueur * lignes;
     const morceaux = phrase.length <= max ? [phrase] : couper(phrase, max, /(?<=[,;:])\s+/);
-    for (const m of morceaux) blocs.push(...(m.length <= max ? [m] : couper(m, max, /\s+/)));
+    // un morceau qui ne se répartit pas en deux lignes est recoupé entre deux mots (version 0.72.1)
+    const tient = b => b.length <= max && enLignes(b, longueur).every(l => l.length <= longueur);
+    for (const m of morceaux) {
+      if (tient(m)) { blocs.push(m); continue; }
+      let cour = '';
+      for (const mot of m.split(/\s+/)) {
+        const essai = cour ? cour + ' ' + mot : mot;
+        if (!cour || tient(essai)) cour = essai;
+        else { blocs.push(cour); cour = mot; }
+      }
+      if (cour) blocs.push(cour);
+    }
   }
   return blocs.map(b => enLignes(b, longueur));
 }

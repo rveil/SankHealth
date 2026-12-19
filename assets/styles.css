@@ -1091,12 +1091,14 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 /* ---- Mode présentation ---- */
 .hf-root.presentation { height: 100vh; overflow: hidden; }
 .hf-root.presentation .hf-entete,
-.hf-root.presentation .hf-indicateurs,
+.hf-root.presentation:not(.commandes-visibles) .hf-indicateurs,
 .hf-root.presentation .hf-reglages,
 .hf-root.presentation .hf-sources,
 .hf-root.presentation .hf-pied,
-.hf-root.presentation .hf-outils > :not(.hf-titre-presentation):not(.hf-presentation),
-.hf-root.presentation .hf-bascule-barre { display: none; }
+.hf-root.presentation:not(.commandes-visibles) .hf-outils > :not(.hf-titre-presentation):not(.hf-presentation) { display: none; }
+/* plein écran (version 0.72.2) : le bouton ☰ affiche les commandes (tuiles, année, comparaison, barre d'outils) au-dessus du dessin */
+.hf-root.presentation.commandes-visibles .hf-titre-presentation { display: none; }
+.hf-root.presentation .hf-section-diffuser .hf-plein-ecran { display: none; }
 .hf-root.presentation .hf-titre-presentation { display: block; font-family: 'Spectral', serif; font-weight: 700; font-size: 22px; color: var(--ink); }
 .hf-root.presentation .hf-principal { flex: 1 1 auto; min-height: 0; }
 .hf-root.presentation .hf-scene { flex: 1 1 auto; height: auto; min-height: 0; }

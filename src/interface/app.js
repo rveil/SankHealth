@@ -72,7 +72,7 @@ export class App extends Component {
       Wc: 1400, Hc: 720, marge: 24,
       ...adresse,
       hoverNode: null,
-      filtresOuverts: false, reglagesOuverts: false, diffuserOuvert: false, menuPartager: false, ficheDepliee: false, ongletFiche: 'essentiel', ...ouverturesDeLEtat(props.donnees, adresse), panneauBande: null, presentation: false, exportEnCours: false, lienCopie: null, codeCopie: null, impression: null,
+      filtresOuverts: false, reglagesOuverts: false, commandesPresentation: false, diffuserOuvert: false, menuPartager: false, ficheDepliee: false, ongletFiche: 'essentiel', ...ouverturesDeLEtat(props.donnees, adresse), panneauBande: null, presentation: false, exportEnCours: false, lienCopie: null, codeCopie: null, impression: null,
       z: 1, px: 0, py: 0, yOver: {},
     };
     this.importations = {};
@@ -603,7 +603,7 @@ export class App extends Component {
   // ---- Mode présentation ----
   basculerPresentation = (actif = !this.state.presentation) => {
     if (actif === this.state.presentation) return;
-    this.setState({ presentation: actif, menuPartager: false, z: 1, px: 0, py: 0, hoverNode: null });
+    this.setState({ presentation: actif, commandesPresentation: false, menuPartager: false, z: 1, px: 0, py: 0, hoverNode: null });
     const racine = this.racine;
     if (actif && racine && racine.requestFullscreen && !document.fullscreenElement) {
       racine.requestFullscreen().catch(() => { /* plein écran refusé : la page seule passe en présentation */ });
@@ -801,7 +801,7 @@ export class App extends Component {
     // commande mise en évidence par l'étape de la démo (puis, à « Explorer », par sa suite)
     const etapeDemo = etapeDeLaDemo(this);
     const repere = etapeDemo ? (S.repereSuite && etapeDemo.puis ? etapeDemo.puis : etapeDemo.cible) || null : null;
-    const classes = 'hf-root' + (S.presentation ? ' presentation' : '') + (S.parcours && !S.integre ? ' avec-parcours' : '') + (fiche ? ' avec-fiche' : '') + (ficheRepliee ? ' fiche-repliee' : '') + (S.integre ? ' integre' : '') + (S.impression ? ' impression impression-' + S.impression : '');
+    const classes = 'hf-root' + (S.presentation ? ' presentation' + (S.commandesPresentation ? ' commandes-visibles' : '') : '') + (S.parcours && !S.integre ? ' avec-parcours' : '') + (fiche ? ' avec-fiche' : '') + (ficheRepliee ? ' fiche-repliee' : '') + (S.integre ? ' integre' : '') + (S.impression ? ' impression impression-' + S.impression : '');
 
     return html`<div class=${classes} data-style=${S.impression ? 'sobre' : S.theme} ref=${this.refRacine}>
       <a class="hf-evitement" href="#hf-diagramme" onClick=${this.allerAuDiagramme}>Aller au diagramme</a>
