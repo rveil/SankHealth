@@ -16,13 +16,13 @@ import { LIBELLES_STATUT } from '../statut.js';
 import { legendeDeLaVue } from '../legende.js';
 import { blocSelectionne, cheminAffiche, zoomUtile, secteursProposes } from '../navigation.js';
 import { secteursActifs } from '../etat.js';
-import { libelleFiltres, libelleNoeudFiltre, libelleCourtFiltre } from '../vue.js';
+import { libelleFiltres, libelleNoeudFiltre, libelleCourtFiltre, nomDuTotal } from '../vue.js';
 import { titreFiltre } from './filtres-barre.js';
 import { CHAMP_FILTRE } from '../niveaux-colonnes.js';
 import { PRORATA } from '../filtres.js';
 import { evolutionMontree } from '../perspective.js';
 import { limitesComparaison, ondamConstantCompare } from '../comparaison.js';
-import { OPACITE as OPACITE_ECART, libellesEcart, typeReference, ORDRE_LEGENDE, descriptionEcartNoeud } from '../differentiel.js';
+import { OPACITE as OPACITE_ECART, libellesEcart, typeReference, ORDRE_LEGENDE, descriptionEcartNoeud, SEUILS_POINTS } from '../differentiel.js';
 import { ligneSources } from '../sources-methodes.js';
 import { ligneSourcesPathologies } from '../pathologies-vue.js';
 
@@ -83,7 +83,9 @@ export function BandeauComparaison({ app }) {
   // repère d'inflation (version 0.64.0) : inflation de la période, à côté de la croissance du total de la vue
   const de = app.comparaison.annee, a = app.anneeVue();
   const inflation = inflationPeriode(indicesPrix(D), de, a);
-  const type = typeReference(app.comparaison), LIBELLES_ECART = libellesEcart(type);
+  const type = typeReference(app.comparaison);
+  // nom du total de la vue (version 0.72.0) : « la CSBM », « « Médecins libéraux » », « la vue filtrée »
+  const nomVue = nomDuTotal(M, S, app.vue);
   const totalPct = app.comparaison.total.pct;
   // bascule de la référence (version 0.71.0) : inflation (par défaut) ou total de la vue
   const choixRef = (val, libelle, taux) => html`<button type="button" class="hf-ref-choix" data-reference=${val} aria-pressed=${type === val ? 'true' : 'false'}
@@ -91,17 +93,41 @@ export function BandeauComparaison({ app }) {
   return html`<div class="hf-bandeau hf-comparaison" role="status">
     <div class="hf-ref" role="group" aria-label="Couleur des flux\u00a0: croissance comparée à">
       <span class="hf-ref-titre">Couleur des flux\u00a0: croissance comparée à</span>
-      ${choixRef('inflation', 'l’inflation', inflation)}${choixRef('total', 'la vue', totalPct)}
+      ${choixRef('inflation', 'l’inflation', inflation)}${choixRef('total', nomVue.le, totalPct)}
     </div>
     <strong>Comparaison ${app.comparaison.annee} → ${app.anneeVue()}</strong> : ${fmt(app.graph.total)} contre ${fmt(app.comparaison.total.ref)}${app.comparaison.total.pct != null ? html` (<span class="hf-num">${fmtEcart(app.comparaison.total.ecart)}, ${pctEcart(app.comparaison.total.pct)}</span>)` : null}
     <button type="button" class="hf-lien hf-limites-bouton" aria-expanded=${S.limitesComparaison ? 'true' : 'false'} aria-controls="hf-comparaison-limites"
       onClick=${() => app.setState({ limitesComparaison: !S.limitesComparaison })}>Limites <span aria-hidden="true">${S.limitesComparaison ? '▾' : '▸'}</span></button>
     <span class=${'hf-comparaison-limites' + (S.limitesComparaison ? ' ouvert' : '')} id="hf-comparaison-limites">${k ? html` entre constats\u00a0; <span data-ondam-constant="">à périmètre constant (taux officiels de la Commission des comptes)\u00a0: <span class="hf-num">${pctEcart(k.pct)}</span> <span class=${'hf-statut ' + k.prov.statut}>${LIBELLES_STATUT[k.prov.statut]}</span></span>` : null} ; écart de chaque nœud entre parenthèses, dans le tableau des flux, la fiche et l’export CSV.
     <span class="hf-statut calcule">Calculé</span> ${pathos ? `Écarts en euros courants (sans correction de l’inflation) entre ${app.comparaison.annee} et ${app.anneeVue()}, série d’une même version de la cartographie des pathologies.` : limitesComparaison(M, D, app.comparaison, S.year)}</span>
-    <ul class="hf-legende-ecart" aria-label=${`Couleur des flux : écart avec ${app.comparaison.annee}`}>
-      ${ORDRE_LEGENDE.map(c => html`<li data-classe=${c}><span class="hf-trait-ecart" aria-hidden="true" style=${{ background: app.couleurEcart(c), opacity: OPACITE_ECART[c] }}></span>${LIBELLES_ECART[c]}</li>`)}
-      ${totalPct != null ? html`<li data-croissance-total="">Total de la vue : <span class="hf-num">${pctEcart(totalPct)}</span></li>` : null}
-      ${inflation != null ? html`<li data-inflation="" title="Indice des prix à la consommation (Insee), moyennes annuelles : référence de couleur seulement, les montants restent en euros courants.">Inflation ${de} → ${a} : <span class="hf-num">${pctEcart(inflation)}</span> (prix à la consommation, Insee)</li>` : null}
+    <div class="hf-legende-ecart" role="group" aria-label=${`Couleur des flux : écart de croissance annuelle avec ${app.comparaison.reference.nom.le}, depuis ${app.comparaison.annee}`}>
+      <${EchelleEcart} app=${app} />
+      <span class="hf-legende-reperes">
+        ${totalPct != null ? html`<span data-croissance-total="">Total ${nomVue.de} : <span class="hf-num">${pctEcart(totalPct)}</span></span>` : null}
+        ${inflation != null ? html`<span data-inflation="" title="Indice des prix à la consommation (Insee), moyennes annuelles : référence de couleur seulement, les montants restent en euros courants.">Inflation ${de} → ${a} : <span class="hf-num">${pctEcart(inflation)}</span> (prix à la consommation, Insee)</span>` : null}
+      </span>
+    </div>
+  </div>`;
+}
+
+// Légende du dégradé en échelle horizontale (version 0.72.0) : sept cases
+// jointives, du bleu profond au rouge-orangé profond, les seuils sous les
+// jonctions, « points par an » une fois ; l'aval grisé à part. Les lecteurs
+// d'écran lisent la liste complète des classes (masquée à l'écran).
+export function EchelleEcart({ app }) {
+  const c = app.comparaison, ref = c.reference, N = ref.nom, L = libellesEcart(ref);
+  const [s1, s2, s3] = SEUILS_POINTS;
+  const seuils = [-s3, -s2, -s1, s1, s2, s3].map(v => (v > 0 ? '+' : '−') + Math.abs(v).toLocaleString('fr-FR'));
+  const cases = ['moins-3', 'moins-2', 'moins-1', 'comme', 'plus-1', 'plus-2', 'plus-3'];
+  return html`<div class="hf-echelle-ecart" data-echelle="">
+    <span class="hf-echelle-bout gauche" aria-hidden="true">Moins vite que ${N.le}</span>
+    <span class="hf-echelle-barre" aria-hidden="true">${cases.map(k => html`<span class="hf-echelle-case" data-case=${k} style=${{ background: app.couleurEcart(k), opacity: OPACITE_ECART[k] }}></span>`)}</span>
+    <span class="hf-echelle-bout droite" aria-hidden="true">Plus vite</span>
+    <span class="hf-echelle-seuils" aria-hidden="true">${seuils.map((t, i) => html`<span class="hf-num" style=${{ left: `${(100 * (i + 1)) / 7}%` }}>${t}</span>`)}</span>
+    <span class="hf-echelle-unite" aria-hidden="true">points par an</span>
+    <span class="hf-echelle-aval" aria-hidden="true"><span class="hf-trait-ecart" style=${{ background: app.couleurEcart('aval'), opacity: OPACITE_ECART.aval }}></span>Aval grisé</span>
+    <ul class="hf-invisible">
+      ${ORDRE_LEGENDE.map(k => html`<li data-classe=${k}><span class="hf-trait-ecart" style=${{ background: app.couleurEcart(k), opacity: OPACITE_ECART[k] }}></span>${L[k]}</li>`)}
     </ul>
   </div>`;
 }
@@ -180,7 +206,7 @@ export function Scene({ app, diagramme, fiche, filtreFiche, ficheRepliee, dePeri
       ${infobulle ? html`<div class="hf-infobulle">
         <div class="nom">${infobulle.nom}</div>
         <div class="hf-num"><span class="montant">${infobulle.montant}</span> <span class="part">${infobulle.part}</span></div>
-        ${infobulle.ecart ? html`<div class="part hf-infobulle-ecart" data-classe=${infobulle.ecart.classe}><span class="hf-trait-ecart" aria-hidden="true" style=${{ background: app.couleurEcart(infobulle.ecart.classe), opacity: OPACITE_ECART[infobulle.ecart.classe] }}></span>Depuis ${infobulle.ecart.annee} : <span class="hf-num">${pctEcart(infobulle.ecart.pct)}</span>, ${infobulle.ecart.texte.charAt(0).toLowerCase() + infobulle.ecart.texte.slice(1)}</div>` : null}
+        ${infobulle.ecart ? html`<div class="part hf-infobulle-ecart" data-classe=${infobulle.ecart.classe}><span class="hf-trait-ecart" aria-hidden="true" style=${{ background: app.couleurEcart(infobulle.ecart.classe), opacity: OPACITE_ECART[infobulle.ecart.classe] }}></span>Depuis ${infobulle.ecart.annee} : ${infobulle.ecart.pct != null ? html`<span class="hf-num">${pctEcart(infobulle.ecart.pct)}</span>, ` : null}${infobulle.ecart.texte.charAt(0).toLowerCase() + infobulle.ecart.texte.slice(1)}</div>` : null}
         ${infobulle.serie ? html`<${Courbe} serie=${infobulle.serie.serie} statut=${infobulle.serie.statut} indices=${indicesPrix(app.props.donnees)} />
           <div class="part" data-evolution-survol="">Évolution ${infobulle.serie.serie[0].annee}-${infobulle.serie.serie.at(-1).annee}, euros courants · ${LIBELLES_STATUT[infobulle.serie.statut]}</div>` : null}
       </div>` : null}
@@ -247,7 +273,6 @@ function ContenuLegende({ app }) {
   const mode = modesCouleur(S.perimetre).find(m => m.id === S.colorMode);
   const legende = g ? legendeDeLaVue(g, M, S.perimetre) : { sections: [], estimation: false, ecart: false };
   const c = app.comparaison, type = c ? typeReference(c) : null;
-  const L = type ? libellesEcart(type) : null;
   return html`
     <div class="section" data-legende="statuts">
       <span class="section-titre">Statut des montants${NB}:</span>
@@ -265,8 +290,8 @@ function ContenuLegende({ app }) {
     <div class="section" data-legende="flux">
       <span class="section-titre">Couleur des flux${NB}:</span>
       <span class="elements">${c ? html`
-        <span class="element">croissance de chaque flux depuis ${c.annee}, comparée ${type === 'inflation' ? `à l’inflation (${pctEcart(c.reference.pct)})` : `à celle du total de la vue (${pctEcart(c.reference.pct)})`}</span>
-        ${ORDRE_LEGENDE.map(k => html`<span class="element" data-classe=${k}><span class="hf-trait-ecart" aria-hidden="true" style=${{ background: app.couleurEcart(k), opacity: OPACITE_ECART[k] }}></span>${L[k]}</span>`)}`
+        <span class="element">croissance annuelle moyenne de chaque flux depuis ${c.annee}, comparée ${type === 'inflation' ? `à l’inflation (${pctEcart(c.reference.pct)} sur la période)` : `à celle ${c.reference.nom.de} (${pctEcart(c.reference.pct)} sur la période)`}</span>
+        <span class="element hf-element-echelle"><${EchelleEcart} app=${app} /></span>`
         : html`<span class="element">${mode ? mode.desc : 'couleur des nœuds'}</span>`}</span>
     </div>
     ${legende.sections.map(sec => html`<div class="section" key=${sec.id}>

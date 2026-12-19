@@ -15,15 +15,17 @@
 // le signe ne distinguerait presque rien. Le montant de l'écart et son
 // pourcentage restent affichés (bandeau, fiche, tableau des flux).
 //
-// Écart de croissance, en points, sous lequel un flux croît « comme
-// l'ensemble » : 1 point (0,01).
-export const SEUIL_COMME_ENSEMBLE = 0.01;
-// Dégradé (version 0.72.0, décision de l'auteur) : sept classes selon l'écart
-// de croissance à la référence, en points : moins de 1 point (comme la
-// référence), de 1 à 5, de 5 à 15, plus de 15, au-dessus ou en dessous. Seuils
-// calés sur la distribution des écarts de 2021 → 2025 et de 2024 → 2025 (vue
-// d'ensemble et zooms) : chaque classe est peuplée.
-export const SEUILS_POINTS = [1, 5, 15];
+// Dégradé (version 0.72.0, décisions de l'auteur) : sept classes selon l'écart
+// de croissance ANNUELLE MOYENNE à la référence, en points par an,
+// (1 + g_flux)^(1/n) − (1 + g_réf)^(1/n), n étant le nombre d'années : une
+// comparaison sur quatre ans se lit comme une comparaison sur un an. Moins de
+// 1 point par an : comme la référence ; de 1 à 3, de 3 à 6, plus de 6,
+// au-dessus ou en dessous. Seuils calés sur la distribution observée (1 an et
+// 4 ans, inflation et total ; vue d'ensemble, détail et zooms) : chaque classe
+// est peuplée sans qu'une seule domine.
+export const SEUILS_POINTS = [1, 3, 6];
+// Seuil de la classe « comme », en taux annuel (0,01).
+export const SEUIL_COMME_ENSEMBLE = SEUILS_POINTS[0] / 100;
 export const CLASSES = ['moins-3', 'moins-2', 'moins-1', 'comme', 'plus-1', 'plus-2', 'plus-3'];
 
 // Couleurs (trait de 72 % d'opacité sur le fond du diagramme : le contraste de
@@ -31,13 +33,15 @@ export const CLASSES = ['moins-3', 'moins-2', 'moins-1', 'comme', 'plus-1', 'plu
 // intensités voisines sont vérifiés dans tests/differentiel-degrade.test.mjs,
 // avec le fond de chaque habillage). Bleu pour une croissance plus lente,
 // brun-orangé pour une croissance plus rapide : distinguables aussi en cas de
-// daltonisme ; plus l'écart est grand, plus le trait est foncé (clair) ou
-// lumineux (sombre). L'interface les lit dans les variables CSS
+// daltonisme. Palette saturée aux extrêmes (retour de l'auteur) : orange,
+// orange vif, rouge-orangé profond ; bleu, bleu vif, bleu profond. Sur fond
+// clair, l'intensité monte vers le foncé ; sur fond sombre, de la teinte pâle
+// à la teinte profonde (la plus faible garde 3:1). L'interface les lit dans les variables CSS
 // --comp-<classe> (assets/styles.css), qu'un style peut redéfinir ; ces
 // valeurs servent de repli (impression, exports, tests).
 export const COULEURS = {
-  clair: { 'moins-3': '#07234a', 'moins-2': '#144581', 'moins-1': '#2c65a3', comme: '#555d65', 'plus-1': '#9a4a12', 'plus-2': '#6c2c05', 'plus-3': '#3a1400', aval: '#9aa3ab' },
-  sombre: { 'moins-3': '#b8dcff', 'moins-2': '#6aaef0', 'moins-1': '#4a8ccc', comme: '#a3afba', 'plus-1': '#c0702f', 'plus-2': '#f59346', 'plus-3': '#ffcb95', aval: '#6b7783' },
+  clair: { 'moins-3': '#061f58', 'moins-2': '#0f4296', 'moins-1': '#1c66b8', comme: '#555d65', 'plus-1': '#a84f06', 'plus-2': '#972a02', 'plus-3': '#640e00', aval: '#9aa3ab' },
+  sombre: { 'moins-3': '#3f82ea', 'moins-2': '#5aa6f5', 'moins-1': '#a8d2ff', comme: '#a3afba', 'plus-1': '#ffc58a', 'plus-2': '#ff8a2a', 'plus-3': '#f25722', aval: '#6b7783' },
 };
 // Opacité du trait : celle des flux du diagramme (72 %), plus faible pour le
 // grisé.
@@ -67,71 +71,102 @@ export function fluxObserve(graphe, lien) {
 // deux années (null si le total de référence est nul). Écart de croissance =
 // croissance du flux − croissance du total. Un flux absent de l'année de
 // référence croît plus vite que l'ensemble s'il apparaît.
-export function classeEcart(graphe, lien, e, tauxTotal) {
+export function classeEcart(graphe, lien, e, tauxTotal, n = 1) {
   if (!e || !fluxObserve(graphe, lien)) return 'aval';
   if (e.pct == null) return e.ecart > 1e-9 ? 'plus-3' : 'comme';
   if (tauxTotal == null) return 'comme';
-  return classeDesPoints(100 * (e.pct - tauxTotal));
+  return classeDesPoints(ecartAnnuel(e, tauxTotal, n));
 }
-// Écart à la référence, en points (null si l'écart en % manque).
+// Écart à la référence sur la période, en points (null si l'écart en % manque).
 export const ecartEnPoints = (e, taux) => (e && e.pct != null && taux != null ? 100 * (e.pct - taux) : null);
+// Écart de croissance annuelle moyenne à la référence, en points par an.
+export function ecartAnnuel(e, taux, n = 1) {
+  if (!e || e.pct == null || taux == null) return null;
+  const an = g => Math.sign(1 + g) * Math.pow(Math.abs(1 + g), 1 / Math.max(1, n)) - 1;
+  return 100 * (an(e.pct) - an(taux));
+}
+// Flux ou bloc nouveau : absent de l'année de référence.
+export const estNouveau = e => !!e && e.pct == null && e.ecart > 1e-9;
+export const nAnnees = comparaison => (comparaison && comparaison.n) || 1;
 
 // Référence de la comparaison (version 0.71.0) : l'inflation de la période
 // (indice des prix, par défaut) ou la croissance du total de la vue (adresse
 // « reference=total », comportement antérieur). Sans indice pour l'une des deux
 // années, la référence retombe sur le total.
 export const REFERENCES = ['inflation', 'total'];
-export function referenceComparaison(comparaison, choix, inflation) {
+// nomTotal : nom du total de la vue ({ le, de }, src/vue.js, nomDuTotal) ;
+// à défaut, « l'ensemble ».
+export const NOM_PRIX = { le: 'les prix', de: 'des prix', a: 'aux prix' };
+export const NOM_ENSEMBLE = { le: 'l’ensemble', de: 'de l’ensemble', a: 'à l’ensemble' };
+export function referenceComparaison(comparaison, choix, inflation, nomTotal = null) {
   if (!comparaison) return null;
-  if (choix !== 'total' && inflation != null) return { type: 'inflation', pct: inflation };
-  return { type: 'total', pct: comparaison.total.pct };
+  if (choix !== 'total' && inflation != null) return { type: 'inflation', pct: inflation, nom: NOM_PRIX };
+  return { type: 'total', pct: comparaison.total.pct, nom: nomTotal || NOM_ENSEMBLE };
+}
+// Nom de la référence : celui de la comparaison, ou celui d'un type.
+export function nomReference(ref) {
+  if (ref && typeof ref === 'object') return ref.nom || (ref.type === 'inflation' ? NOM_PRIX : NOM_ENSEMBLE);
+  return ref === 'inflation' ? NOM_PRIX : NOM_ENSEMBLE;
 }
 export const tauxReference = comparaison => (comparaison ? (comparaison.reference ? comparaison.reference.pct : comparaison.total.pct) : null);
 
-// Écart d'un flux à la référence de la comparaison, en points.
-export const pointsDuFlux = (comparaison, lien) =>
-  ecartEnPoints(comparaison && comparaison.liens[lien.a + '>' + lien.b], tauxReference(comparaison));
-// Classe et écart d'un flux, en clair (tableau, infobulle, nom accessible, exports).
-export function descriptionEcart(comparaison, graphe, lien) {
-  const classe = classeDuFlux(comparaison, graphe, lien), p = pointsDuFlux(comparaison, lien);
-  return { classe, points: p, texte: libelleClasse(classe, typeReference(comparaison)) + (classe !== 'aval' && p != null ? ` (${pointsEcart(p)})` : '') };
+// Écarts d'un flux à la référence : sur la période (points) et annuel moyen
+// (points par an).
+export function pointsDuFlux(comparaison, lien) {
+  const e = comparaison && comparaison.liens[lien.a + '>' + lien.b], t = tauxReference(comparaison);
+  return { total: ecartEnPoints(e, t), annuel: ecartAnnuel(e, t, nAnnees(comparaison)), nouveau: estNouveau(e) };
 }
-// Classe et écart d'un bloc (nom accessible, infobulle) : croissance du bloc
-// comparée à la même référence ; null hors comparaison ou sans écart en %.
+// Précision entre parenthèses : écart annuel, puis écart sur la période (ou « nouveau »).
+function precision(comparaison, x) {
+  if (x.nouveau) return ' (nouveau)';
+  if (x.annuel == null) return '';
+  return nAnnees(comparaison) > 1 ? ` (${pointsEcart(x.annuel, true)}, ${pointsEcart(x.total)} sur la période)` : ` (${pointsEcart(x.annuel, true)})`;
+}
+// Classe et écarts d'un flux, en clair (tableau, infobulle, nom accessible, exports).
+export function descriptionEcart(comparaison, graphe, lien) {
+  const classe = classeDuFlux(comparaison, graphe, lien), x = pointsDuFlux(comparaison, lien);
+  return { classe, points: x.total, annuel: x.annuel, nouveau: x.nouveau, texte: libelleClasse(classe, comparaison.reference || typeReference(comparaison)) + (classe !== 'aval' ? precision(comparaison, x) : '') };
+}
+// Classe et écarts d'un bloc (nom accessible, infobulle) : croissance du bloc
+// comparée à la même référence ; null hors comparaison ou sans écart.
 export function descriptionEcartNoeud(comparaison, noeud) {
   const e = comparaison && noeud && noeud.kind !== 'ecart' ? comparaison.noeuds[noeud.id] : null;
-  const p = ecartEnPoints(e, tauxReference(comparaison));
-  if (p == null) return null;
-  const classe = classeDesPoints(p);
-  return { classe, points: p, pct: e.pct, texte: `${libelleClasse(classe, typeReference(comparaison))} (${pointsEcart(p)})` };
+  if (!e) return null;
+  const t = tauxReference(comparaison);
+  const x = { total: ecartEnPoints(e, t), annuel: ecartAnnuel(e, t, nAnnees(comparaison)), nouveau: estNouveau(e) };
+  if (x.annuel == null && !x.nouveau) return null;
+  const classe = x.nouveau ? 'plus-3' : classeDesPoints(x.annuel);
+  return { classe, points: x.total, annuel: x.annuel, nouveau: x.nouveau, pct: e.pct, texte: libelleClasse(classe, comparaison.reference || typeReference(comparaison)) + precision(comparaison, x) };
 }
 export const classeDuFlux = (comparaison, graphe, lien) =>
-  classeEcart(graphe, lien, comparaison && comparaison.liens[lien.a + '>' + lien.b], tauxReference(comparaison));
+  classeEcart(graphe, lien, comparaison && comparaison.liens[lien.a + '>' + lien.b], tauxReference(comparaison), nAnnees(comparaison));
 
-// Libellés des classes selon la référence (légende, tableau des flux, nom accessible).
-export function libellesEcart(type) {
-  const [s1, s2, s3] = SEUILS_POINTS, ref = type === 'total' ? 'l’ensemble' : 'les prix';
+// Libellés des classes selon la référence (type, ou référence de la
+// comparaison avec son nom) : légende, tableau des flux, nom accessible.
+export function libellesEcart(ref) {
+  const [s1, s2, s3] = SEUILS_POINTS, N = nomReference(ref);
   return {
-    'plus-3': `Plus de ${s3} points au-dessus ${type === 'total' ? 'de l’ensemble' : 'des prix'}`,
-    'plus-2': `De ${s2} à ${s3} points au-dessus`,
-    'plus-1': `De ${s1} à ${s2} points au-dessus`,
-    comme: `Comme ${ref} (à moins de ${s1} point près)`,
-    'moins-1': `De ${s1} à ${s2} points en dessous`,
-    'moins-2': `De ${s2} à ${s3} points en dessous`,
-    'moins-3': `Plus de ${s3} points en dessous ${type === 'total' ? 'de l’ensemble' : 'des prix'}`,
+    'plus-3': `Plus de ${s3} points par an au-dessus ${N.de}`,
+    'plus-2': `De ${s2} à ${s3} points par an au-dessus`,
+    'plus-1': `De ${s1} à ${s2} points par an au-dessus`,
+    comme: `Comme ${N.le} (moins de ${s1} point par an d’écart)`,
+    'moins-1': `De ${s1} à ${s2} points par an en dessous`,
+    'moins-2': `De ${s2} à ${s3} points par an en dessous`,
+    'moins-3': `Plus de ${s3} points par an en dessous ${N.de}`,
     aval: 'Aval grisé : écart mécanique',
   };
 }
 // Libellé complet d'une classe (sans sous-entendu : « … au-dessus des prix »).
-export function libelleClasse(classe, type) {
-  const L = libellesEcart(type), ref = type === 'total' ? 'de l’ensemble' : 'des prix';
+export function libelleClasse(classe, ref) {
+  const L = libellesEcart(ref), de = nomReference(ref).de;
   if (classe === 'aval') return 'Aval : écart mécanique';
-  return /^(plus|moins)-[12]$/.test(classe) ? `${L[classe]} ${ref}` : L[classe];
+  return /^(plus|moins)-[12]$/.test(classe) ? `${L[classe]} ${de}` : L[classe];  return /^(plus|moins)-[12]$/.test(classe) ? `${L[classe]} ${ref}` : L[classe];
 }
-// Écart en points, écrit à la française : « +3,2 points », « −0,4 point ».
-export function pointsEcart(p) {
+// Écart en points, écrit à la française : « +3,2 points », « −0,4 point »,
+// « +1,5 point par an ».
+export function pointsEcart(p, parAn = false) {
   const a = Math.abs(p), t = a.toLocaleString('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-  return (p > 0.05 ? '+' : p < -0.05 ? '−' : '') + t + '\u00a0point' + (a >= 2 ? 's' : '');
+  return (p > 0.05 ? '+' : p < -0.05 ? '−' : '') + t + '\u00a0point' + (a >= 2 ? 's' : '') + (parAn ? ' par an' : '');
 }
 // Ordre d'affichage de la légende : du plus rapide au plus lent, puis l'aval.
 export const ORDRE_LEGENDE = ['plus-3', 'plus-2', 'plus-1', 'comme', 'moins-1', 'moins-2', 'moins-3', 'aval'];
@@ -158,10 +193,10 @@ export function compterClasses(comparaison, graphe) {
 
 // Texte de la légende dans une image exportée (pas de couleur en clair : la
 // teinte dépend de l'habillage).
-export function legendeTexte(theme, type = 'total') {
-  const t = habillage(theme) === 'sombre' ? 'orange, plus lumineux' : 'brun-orangé, plus foncé';
-  const b = habillage(theme) === 'sombre' ? 'bleus, plus lumineux' : 'bleus, plus foncés';
-  const ref = type === 'inflation' ? 'les prix' : 'l’ensemble';
+export function legendeTexte(theme, ref = 'total') {
+  const t = habillage(theme) === 'sombre' ? 'orange, de pâle à rouge-orangé' : 'orange, puis rouge-orangé foncé';
+  const b = habillage(theme) === 'sombre' ? 'bleus, de pâle à profond' : 'bleus, de plus en plus foncés';
+  const N = nomReference(ref);
   const [s1, s2, s3] = SEUILS_POINTS;
-  return `flux croissant plus vite que ${ref} ${t} quand l’écart grandit (seuils ${s1}, ${s2} et ${s3} points), moins vite ${b}, comme ${ref} gris foncé, aval grisé`;
+  return `flux croissant plus vite que ${N.le} ${t} quand l’écart grandit (seuils ${s1}, ${s2} et ${s3} points par an), moins vite ${b}, comme ${N.le} gris foncé, aval grisé`;
 }

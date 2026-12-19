@@ -341,3 +341,27 @@ export function libelleNoeudFiltre(modele, id) {
   if (modele.NIVEAUX && modele.NIVEAUX.estMembre(id)) return modele.NIVEAUX.libelleDe(id);
   return id;
 }
+
+// Nom du total de la vue, référence de la comparaison « la vue » (version
+// 0.72.0) : le périmètre en vue d'ensemble (articles écrits dans la table, non
+// déduits du nom), le bloc entre guillemets dans un zoom ou sous un seul filtre,
+// « la vue filtrée » pour un cumul de filtres. { le, de, a } : « la CSBM »,
+// « de la CSBM », « à la CSBM ».
+export const ARTICLES_PERIMETRES = {
+  csbm: { le: 'la CSBM', de: 'de la CSBM', a: 'à la CSBM' },
+  ondam: { le: 'l’ONDAM', de: 'de l’ONDAM', a: 'à l’ONDAM' },
+  dcsi: { le: 'la DCSi', de: 'de la DCSi', a: 'à la DCSi' },
+  pathologies: { le: 'les dépenses remboursées par pathologie', de: 'des dépenses remboursées par pathologie', a: 'aux dépenses remboursées par pathologie' },
+};
+export function nomDuTotal(modele, e, vue) {
+  const base = ARTICLES_PERIMETRES[e.perimetre] || ARTICLES_PERIMETRES.csbm;
+  if (!vue || !vue.filtre) return base;
+  const f = vue.filtres || {};
+  const actifs = ['financeur', 'offreur', 'destination', 'entite'].filter(k => f[k]);
+  let nom = null;
+  if (e.perimetre === 'pathologies' || (actifs.length === 1 && f.entite)) nom = vue.entite ? vue.entite.label : null;
+  else if (actifs.length === 1) nom = libelleNoeudFiltre(modele, f[actifs[0]]);
+  if (!nom) return { le: 'la vue filtrée', de: 'de la vue filtrée', a: 'à la vue filtrée' };
+  const q = `«\u00a0${nom}\u00a0»`;
+  return { le: q, de: 'de ' + q, a: 'à ' + q };
+}

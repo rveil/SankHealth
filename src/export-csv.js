@@ -6,7 +6,7 @@
 
 import { LIBELLES_STATUT } from './statut.js';
 import { sourcesDuNoeud } from './fiches.js';
-import { classeDuFlux, classeDesPoints, ecartEnPoints, libelleClasse, tauxReference, typeReference } from './differentiel.js';
+import { classeDuFlux, classeDesPoints, ecartEnPoints, ecartAnnuel, estNouveau, nAnnees, libelleClasse, tauxReference, typeReference, nomReference } from './differentiel.js';
 
 export const BOM = '﻿';
 export const SEPARATEUR = ';';
@@ -52,20 +52,20 @@ export function lignesCsv({ graphe, modele, donnees, annee, perimetre, filtre = 
   // comparaison d'années : trois colonnes de plus (montant de référence, écarts)
   const c = comparaison;
   // et (version 0.72.0) écart à la référence en points et classe du dégradé
-  const taux = tauxReference(c), type = typeReference(c);
+  const taux = tauxReference(c), type = typeReference(c), ref = c ? c.reference || type : type, n = nAnnees(c);
   const fr1 = v => (v == null ? '' : v.toFixed(1).replace('.', ','));
   // classe : celle du flux (dégradé, ou 'aval') ; pour un nœud, déduite de
   // l'écart ; '' pour un nœud d'écart (sans classe)
   const enPlus = (e, classe = null) => {
     if (!c) return [];
-    const p = ecartEnPoints(e, taux);
-    const k = classe === null ? (p != null ? classeDesPoints(p) : '') : classe;
+    const p = ecartEnPoints(e, taux), pa = ecartAnnuel(e, taux, n);
+    const k = classe === null ? (estNouveau(e) ? 'plus-3' : pa != null ? classeDesPoints(pa) : '') : classe;
     return [e ? nombreFr(e.ref) : '', e ? nombreFr(e.ecart) : '', e && e.pct != null ? (100 * e.pct).toFixed(1).replace('.', ',') : '',
-      k && k !== 'aval' ? fr1(p) : '', k ? libelleClasse(k, type) : ''];
+      k && k !== 'aval' ? fr1(p) : '', k && k !== 'aval' ? fr1(pa) : '', k ? libelleClasse(k, ref) + (estNouveau(e) && k !== 'aval' ? ' (nouveau)' : '') : ''];
   };
-  const refTexte = type === 'inflation' ? `inflation ${c ? c.annee : ''}-${annee}` : 'croissance du total de la vue';
+  const refTexte = type === 'inflation' ? `inflation ${c ? c.annee : ''}-${annee}` : 'croissance ' + nomReference(ref).de;
   const lignes = [c ? [...ENTETES, `Montant ${c.annee}`, `Écart ${c.annee}-${annee} (Md€, euros courants)`, `Écart ${c.annee}-${annee} (%)`,
-    `Écart à la référence (points, ${refTexte})`, 'Classe de couleur'] : ENTETES];
+    `Écart à la référence (points, ${refTexte})`, 'Écart annuel moyen à la référence (points par an)', 'Classe de couleur'] : ENTETES];
   for (const n of noeuds) {
     lignes.push(['Nœud', n.id, n.label, colonneDe(n.col, perimetre), '', '', nombreFr(n.value), 'Md€', annee, libPerimetre,
       statut(n.prov), controle(n.prov), sources(n).join(' ; '), donneesAnnee, ...enPlus(c && c.noeuds[n.id], n.kind === 'ecart' ? '' : null)]);

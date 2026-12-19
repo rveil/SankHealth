@@ -30,7 +30,8 @@ export function comparer(modele, g, e, ref) {
     liens[l.a + '>' + l.b] = ecart(l.value, r ? r.value : 0, combiner(l.prov, r && r.prov));
   }
   return {
-    annee: +ref, noeuds, liens, total: ecart(g.total, gr.total, null),
+    // n : nombre d'années entre les deux (écart annuel moyen, src/differentiel.js)
+    annee: +ref, n: Math.max(1, Math.abs(g.year - ref)), noeuds, liens, total: ecart(g.total, gr.total, null),
     provisoire: [g.year, +ref].filter(y => modele.YEARS[y] && modele.YEARS[y].provisoire),
   };
 }

@@ -10,7 +10,7 @@ import { assurerContraste } from './contraste.js';
 import { dePerimetre } from './fiche.js';
 import { fmt, pct, tronquer, pctEcart } from '../format.js';
 import { LIBELLES_STATUT } from '../statut.js';
-import { grapheDeLaVue } from '../vue.js';
+import { grapheDeLaVue, nomDuTotal } from '../vue.js';
 import { comparer } from '../comparaison.js';
 import { descriptionEcart, descriptionEcartNoeud, referenceComparaison } from '../differentiel.js';
 import { indicesPrix, inflationPeriode } from '../inflation.js';
@@ -76,7 +76,7 @@ export function rendreDiagramme(app) {
   // comparaison d'années (lot 4 du lot 3) : écarts par nœud et par flux
   const comp = app.comparaison = S.comparer ? comparer(modele, g, S, S.comparer) : null;
   // référence : inflation de la période (par défaut) ou croissance du total de la vue
-  if (comp) comp.reference = referenceComparaison(comp, S.reference, inflationPeriode(indicesPrix(app.props.donnees), comp.annee, app.anneeVue()));
+  if (comp) comp.reference = referenceComparaison(comp, S.reference, inflationPeriode(indicesPrix(app.props.donnees), comp.annee, app.anneeVue()), nomDuTotal(modele, S, app.vue));
   const ecartNoeud = n => (comp && comp.noeuds[n.id] && comp.noeuds[n.id].pct != null ? ' (' + pctEcart(comp.noeuds[n.id].pct) + ')' : '');
   const { z, px, py } = S;
   // nœud mis en avant : survolé, sinon l'entité choisie
@@ -189,7 +189,7 @@ export function rendreDiagramme(app) {
     const dimv = app.nodeDim(n), fill = app.nodeColor(n), ecart = n.kind === 'ecart';
     const estime = ecart || (n.prov && n.prov.statut === 'estime');
     const de = descriptionEcartNoeud(comp, n);
-    const nom = `${n.label} : ${fmt(n.value)}, ${pct(n.value, g.totalPerimetre)} ${deLaVue}, ${LIBELLES_STATUT[n.prov ? n.prov.statut : 'estime'].toLowerCase()}${de ? `, croissance depuis ${comp.annee} ${pctEcart(de.pct)}, ${de.texte.charAt(0).toLowerCase() + de.texte.slice(1)}` : ''}`;
+    const nom = `${n.label} : ${fmt(n.value)}, ${pct(n.value, g.totalPerimetre)} ${deLaVue}, ${LIBELLES_STATUT[n.prov ? n.prov.statut : 'estime'].toLowerCase()}${de ? `, croissance depuis ${comp.annee}${de.pct != null ? ' ' + pctEcart(de.pct) : ''}, ${de.texte.charAt(0).toLowerCase() + de.texte.slice(1)}` : ''}`;
     // bloc sélectionné (dans un zoom : la sélection, à défaut le bloc zoomé) : contour marqué
     const entite = (S.isoler ? S.selection || S.entite : S.entite) === n.id;
     noeuds.push(html`<g key=${'n' + n.id} class=${'hf-noeud' + (entite ? ' entite' : '')} style="cursor: pointer; transition: opacity .2s" opacity=${dimv} data-noeud=${n.id} data-col=${n.col}

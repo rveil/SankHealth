@@ -772,8 +772,8 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
    SEUILS_POINTS). Un style peut redéfinir ces variables ; le diagramme les lit
    au rendu (app.couleurEcart). Contraste et écart entre intensités voisines :
    tests/differentiel-degrade.test.mjs. */
-.hf-root { --comp-moins-3: #07234a; --comp-moins-2: #144581; --comp-moins-1: #2c65a3; --comp-comme: #555d65; --comp-plus-1: #9a4a12; --comp-plus-2: #6c2c05; --comp-plus-3: #3a1400; --comp-aval: #9aa3ab; }
-.hf-root[data-style="editorial"] { --comp-moins-3: #b8dcff; --comp-moins-2: #6aaef0; --comp-moins-1: #4a8ccc; --comp-comme: #a3afba; --comp-plus-1: #c0702f; --comp-plus-2: #f59346; --comp-plus-3: #ffcb95; --comp-aval: #6b7783; }
+.hf-root { --comp-moins-3: #061f58; --comp-moins-2: #0f4296; --comp-moins-1: #1c66b8; --comp-comme: #555d65; --comp-plus-1: #a84f06; --comp-plus-2: #972a02; --comp-plus-3: #640e00; --comp-aval: #9aa3ab; }
+.hf-root[data-style="editorial"] { --comp-moins-3: #3f82ea; --comp-moins-2: #5aa6f5; --comp-moins-1: #a8d2ff; --comp-comme: #a3afba; --comp-plus-1: #ffc58a; --comp-plus-2: #ff8a2a; --comp-plus-3: #f25722; --comp-aval: #6b7783; }
 .hf-svg text { fill: var(--ink); font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-svg .g-libelle { font-size: 12px; }
 .hf-svg .g-etiquette { font-size: 11.5px; font-weight: 700; }
@@ -1228,6 +1228,31 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 .hf-ref-choix[aria-pressed="true"] { background: var(--chipActive); border-color: var(--chipActiveBd); color: var(--chipActiveInk); font-weight: 600; }
 .hf-ref-choix:disabled { opacity: .5; cursor: default; }
 .hf-legende-ecart { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 5px 0 0; padding: 0; list-style: none; font-size: 12px; }
+/* légende du dégradé en échelle horizontale (version 0.72.0) */
+.hf-legende-ecart { align-items: center; }
+.hf-echelle-ecart { display: grid; grid-template-columns: auto minmax(168px, 280px) auto auto; grid-template-rows: auto auto; column-gap: 8px; row-gap: 2px; align-items: center; font-size: 12px; }
+.hf-echelle-bout { white-space: nowrap; }
+.hf-echelle-bout.gauche { grid-column: 1; grid-row: 1; text-align: right; }
+.hf-echelle-barre { grid-column: 2; grid-row: 1; display: grid; grid-template-columns: repeat(7, 1fr); height: 12px; border-radius: 2px; overflow: hidden; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.hf-echelle-case { display: block; }
+.hf-echelle-bout.droite { grid-column: 3; grid-row: 1; }
+.hf-echelle-seuils { grid-column: 2; grid-row: 2; position: relative; height: 14px; font-size: 11px; color: var(--muted); }
+.hf-echelle-seuils span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+.hf-echelle-unite { grid-column: 3; grid-row: 2; font-size: 11px; color: var(--muted); white-space: nowrap; }
+.hf-echelle-aval { grid-column: 4; grid-row: 1; display: inline-flex; align-items: center; gap: 6px; margin-left: 10px; white-space: nowrap; }
+.hf-legende-reperes { display: inline-flex; flex-wrap: wrap; gap: 4px 18px; }
+.hf-element-echelle { flex-basis: 100%; }
+/* téléphone : les bouts au-dessus de la barre, qui prend toute la largeur */
+@media (max-width: 767px) {
+  .hf-echelle-ecart { grid-template-columns: 1fr auto; width: 100%; }
+  .hf-echelle-bout { white-space: normal; }
+  .hf-echelle-bout.gauche { grid-column: 1; grid-row: 1; text-align: left; }
+  .hf-echelle-bout.droite { grid-column: 2; grid-row: 1; text-align: right; }
+  .hf-echelle-barre { grid-column: 1 / 3; grid-row: 2; }
+  .hf-echelle-seuils { grid-column: 1 / 3; grid-row: 3; }
+  .hf-echelle-unite { grid-column: 1; grid-row: 4; }
+  .hf-echelle-aval { grid-column: 2; grid-row: 4; margin-left: 0; }
+}
 .hf-legende-ecart li { display: inline-flex; align-items: center; gap: 6px; }
 .hf-legende-ecart li[data-inflation], .hf-legende-ecart li[data-croissance-total] { display: inline; }
 .hf-trait-ecart { display: inline-block; width: 24px; height: 7px; border-radius: 2px; flex: none; }
