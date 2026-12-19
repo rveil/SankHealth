@@ -55,6 +55,7 @@
     {"termes": ["MEP", "exercice particulier", "expertise particulière", "homéopathie", "acupuncture", "mésothérapie"], "entites": ["mg_mep"]},
     {"termes": ["radiologue", "imagerie", "radiologie", "IRM", "scanner", "échographie"], "entites": ["imagerie"]},
     {"termes": ["infirmier", "infirmière", "infirmiers", "IDE", "IDEL"], "entites": ["ide", "profession.ide"]},
+    {"termes": ["IPA", "pratique avancée", "infirmier en pratique avancée", "infirmière en pratique avancée", "infirmiers en pratique avancée"], "entites": ["ipa"]},
     {"termes": ["dentiste", "dentaire", "chirurgien-dentiste", "prothèse dentaire"], "entites": ["dentistes"]},
     {"termes": ["sage-femme", "maïeutique"], "entites": ["sage_femmes"]},
     {"termes": ["auxiliaires médicaux"], "entites": ["autres_ps"]},

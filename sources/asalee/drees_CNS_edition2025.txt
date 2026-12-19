@@ -1,0 +1,346 @@
+===== Page 46 du PDF =====
+04     Les soins des médecins généralistes
+
+
+
+     En 2024, les dépenses de consultations                           Les montants de la prise en charge des cotisations
+     repartent à la hausse                                            pour les médecins signataires de l’option pratique
+                                                                      tarifaire maîtrisée (Optam)1, après avoir atteint un
+     En 2024, la structure de la consommation de soins                pic en 2022 (507 millions d’euros), baisse pour la
+     courants dispensés par les médecins généralistes                 deuxième année consécutive, et s’établit à
+     en cabinet libéral est globalement stable par rapport            424 millions d’euros en 2024.
+     à 2023. Les honoraires versés au titre de la consul-
+     tation (hors téléconsultation) et des visites consti-            Les contrats et assimilés ralentissent (+3,3 % en
+     tuent encore la plus grande part de la consommation              2024, après +10,2 % en 2023). Depuis 2022, 61 %
+     de soins (70 % en 2024) [graphique 3]. Viennent en-              de l’augmentation s’explique par la rémunération sur
+     suite les contrats et forfaits (19 %), les actes tech-           objectifs de santé publique (ROSP) : elle s‘élève à
+     niques (6 %), les prises en charge de cotisations                693 millions d’euros en 2024 (+28 % par rapport à
+     (4 %) et les téléconsultations (1 %).                            2022). Premier poste de rémunération des méde-
+                                                                      cins généralistes, le forfait patientèle médecin
+     La croissance des soins des médecins généralistes                traitant (FPMT) s’établit à 928 millions d’euros en
+     en 2024 est ainsi soutenue par les consultations et              2024 (contre 948 millions en 2023) (tableau 2).
+     visites (+5,0 %), du fait de la revalorisation tarifaire
+     de novembre 2023.
+
+      Graphique 3 Structure de la dépense de soins courants des médecins généralistes
+     en 2024
+
+                                 Consultations et visites                    Contrats et assimilés
+                                 Actes techniques                            Prise en charge des cotisations
+                                 Téléconsultations
+
+
+       Cabinets libéraux                                    70                                       19             6   4
+
+
+       Centres de santé                            46                        14      4        7           29
+
+
+            Total en ville                                  69                                     19           6       4
+
+                             0                20                 40               60                 80                  100
+                                                                                                                        En %
+
+     Source > DREES, comptes de la santé.
+
+
+      Tableau 2 Montants des contrats et assimilés des médecins généralistes
+     en cabinet libéral
+                                                                                                          En millions d’euros
+                                                                                         2021     2022      2023            2024
+      Contrats et assimilés                                                              1 627    1 799     1 983           2 050
+      FPMT – Forfait patientèle médecin traitant                                         861      868        948            928
+      ROSP – Rémunération sur objectifs de santé publique                                513      540        638            693
+      Permanences des soins                                                              153      165        174            181
+      Aide à l'embauche d'assistants médicaux                                             21       32          67            78
+      CPTS – Communautés professionnelles territoriales de santé                          32       47          51            44
+      Protocoles de coopération entre professionnels de santé                             25       36          25            43
+      SAS - Service d'accès aux soins                                                     1        19          33            32
+      Expérimentation d'organisations innovantes en santé                                 4        19          28            31
+      Autres contrats et rémunérations assimilés                                          17       72          20            19
+     Source > DREES, comptes de la santé.
+
+     1 Un médecin autorisé à facturer des dépassements                dépassements d’honoraires. En contrepartie, le méde-
+     d’honoraires ayant souscrit à l’Optam s’engage auprès            cin peut bénéficier de rémunérations supplémentaires
+     de l’Assurance maladie à respecter des taux moyens de            (glossaire).
+
+
+
+     44                 Les dépenses de santé en 2024 > Édition 2025 > DREES
+===== Page 53 du PDF =====
+                                                                            Les soins des médecins spécialistes                     05
+
+
+
+Les dépenses liées aux contrats                                  Les spécialités de « médecine »
+et assimilés reculent                                            et « médico-chirurgicales » représentent
+En plus des dépenses liées à leurs honoraires, les               les trois quarts des soins de médecins
+médecins spécialistes en cabinet libéral reçoivent               spécialistes
+des rémunérations directes de l’Assurance maladie,
+au titre de contrats et assimilés, pour un montant de            Les spécialités de « médecine » représentent le pre-
+268 millions d’euros (tableau 3).                                mier poste de soins de médecins spécialistes en
+                                                                 ville (44 % en 2024) [graphique 4], suivies par les
+Le montant de ces rémunérations diminue de 2,0 %                 spécialités « médico-chirurgicales » (32 %), les spé-
+en 2024, porté par la baisse des financements                    cialités de « plateaux techniques » et de « chirur-
+alloués      aux   communautés        professionnelles           gie » (23 %).
+territoriales de santé (-39,6 %) et des forfaits
+patientèle médecin traitant versés à des médecins                La structure des soins en centre de santé diffère de
+spécialistes ayant la fonction de médecin traitant               celle des soins en cabinet libéral. Les soins des spé-
+(-70,6 %). À l’inverse, les autres rémunérations dont            cialités « médico-chirurgicales » y sont surreprésen-
+bénéficient les médecins spécialistes en cabinet                 tés (66 %) relativement aux cabinets libéraux, en rai-
+libéral augmentent fortement. Ainsi, l’aide financière           son de l’importance des soins d’ophtalmologie
+à l’embauche d’assistants médicaux augmente de                   dispensés en centre de santé, ainsi que, dans une
+55,1 %, et les financements aux protocoles de                    moindre mesure, des soins d’oto-rhino-laryngologie.
+coopération entre professionnels de santé de                     En effet, ces derniers représentent 4 % des soins en
+37,8 %.                                                          cabinet libéral et 6 % des soins en centre de santé.
+                                                                 Enfin, les centres de santé ne procurent pas de
+                                                                 soins de « plateaux techniques ».
+
+
+ Tableau 3 Montants des contrats et assimilés des médecins spécialistes en cabinet
+libéral (hors médecins généralistes)
+                                                                                                         En millions d’euros
+                                                                                             2021   2022      2023       2024
+ Contrats et assimilés                                                                       212     240      274        273
+ ROSP – Rémunération sur objectifs de santé publique                                          99     115      124        134
+ Aide à la souscription d’une assurance en responsabilité civile professionnelle              36     41        37         36
+ Aide à l'embauche d’assistants médicaux                                                      5          9     22         34
+ Protocoles de coopération entre professionnels de santé                                      9      15        24         33
+ CPTS – Communautés professionnelles territoriales de santé                                   15     20        27         16
+ FPMT – Forfait patientèle médecin traitant                                                   30     30        32         9
+ Autres contrats et rémunérations assimilés                                                   18     10        8          10
+
+Source > DREES, comptes de la santé.
+
+
+
+Graphique 4 Répartition par famille de spécialités des dépenses de soins courants
+de médecins spécialistes en ville en 2024 (hors médecins généralistes)
+
+                    Spécialités de « médecine »                           Spécialités « médico-chirurgicales »
+                    Spécialités de « plateaux techniques »                Spécialités de « chirurgie »
+                    Spécialités non classées ailleurs
+
+
+      Cabinets libéraux                        45                                  30               13         11     1
+
+
+      Centres de santé                   30                                             66                           4
+
+
+           Total en ville                      44                                  32                12         11    1
+
+                            0                 20               40                  60               80                100
+                                                                                                                     En %
+Lecture > En 2024, les spécialités « de médecine » représentent 44 % des dépenses de soins courants de médecins
+spécialistes en ville, hors médecins généralistes.
+Source > DREES, comptes de la santé.
+
+
+
+                    Les dépenses de santé en 2024 > Édition 2025 > DREES                                                       51
+===== Page 60 du PDF =====
+  07 Les soins infirmiers
+   07     Les soins infirmiers
+                    Fiche 07 •
+
+
+
+
+En 2024, la consommation de soins courants infirmiers en cabinet libéral s’élève à
+9,4 milliards d’euros. La croissance des soins infirmiers ralentit (+1,1 % après +2,8 %
+en 2023), sous l’effet d’une baisse du volume d’activité de 0,9 %. Les dépenses de
+soins infirmiers sont prises en charge à plus de 90 % par l’Assurance maladie. En
+2024, 1,9 % des dépenses de soins infirmiers demeurent à la charge des ménages.
+
+En 2024, les soins courants infirmiers                            suivent la formation d’infirmier en pratique avancée
+ralentissent sous l’effet d’une baisse du                         (IPA), et revalorise la prise en charge des patients à
+volume                                                            domicile et les indemnités forfaitaires de déplace-
+                                                                  ment. Cette dernière disposition a probablement favo-
+En 2024, la consommation de soins courants infir-                 risé la hausse du prix des soins infirmiers ; les frais de
+miers en ville (libéraux ou salariés en centre de santé)          déplacement augmentent en effet de 8,4 % en 2024
+s’élève à 9,6 milliards d’euros (tableau 1), soit 3,7 %           (+2,9 % en 2023).
+de la consommation de soins et de biens médicaux.
+98 % des dépenses de soins infirmiers sont réalisés               Les frais de déplacement constituent un
+en cabinet libéral.
+                                                                  quart des soins infirmiers en 2024
+Les dépenses de soins en cabinet libéral ralentis-                La structure de la consommation de soins courants
+sent, pour s’établir à +1,1 % en 2024. Ce ralentis-               infirmiers en ville évolue légèrement en 2024 : les
+sement s’explique par un repli de la consommation                 actes médicaux infirmiers (AMI) [injections,
+en volume (-0,9 % après +2,6 %), qui domine l’ac-                 pansements, etc.] représentent 49 % de la
+célération des prix (+2,0 % après +0,2 %). Les prix               dépense, les actes infirmiers de soins (AIS)
+des soins infirmiers n’avaient pas autant augmenté                [séances de soins, surveillance, etc.] 23 % et les
+depuis 2020 (graphique 1) ; en 2024, ils augmen-                  frais de déplacement 22 % (graphique 2). Dans les
+tent au même rythme que l’inflation totale (+2,0 %).              centres de santé, la part des AIS est plus élevée
+Le recul en volume est cohérent avec la baisse                    dans les soins (27 %).
+constatée du nombre de rencontres entre les pa-
+tients et les infirmiers (-2,4 % en 2024).                        Suite à l’entrée en vigueur de l’avenant n°10 les
+                                                                  revalorisant, les frais de déplacement sont le
+L’avenant n° 10 à la convention nationale des infir-              principal contributeur à la croissance des soins
+mières et infirmiers libéraux, signé en juin 2023 et en-          infirmiers en 2024.
+tré en vigueur en janvier 2024, prévoit un accompa-
+gnement financier pour les infirmières libérales qui
+
+
+Tableau 1 Consommation de soins courants infirmiers en ville
+
+                                                                  2014       2020      2021       2022      2023       2024
+ Soins en cabinet libéral (en millions d’euros)                   6 447     8 710      8 922     9 082      9 338     9 439
+ Honoraires1                                                      6 041     8 081      8 374     8 532      8 848     8 952
+ Contrats et assimilés2                                             6        156        96        106        92         73
+ Prise en charge des cotisations                                   400       473        452       444        398       414
+ Évolution (en %)                                                  6,2        8,5       2,4        1,8       2,8        1,1
+     dont volume (en %)                                            6,2        5,5       1,4        1,1       2,6       -0,9
+     dont prix (en %)                                              0,0        2,9       1,0        0,7       0,2        2,0
+ Soins en centre de santé (en millions d’euros)                    197       219        221       206        195       193
+ Soins en ville (en millions d’euros)                             6 643     8 929      9 143     9 288      9 533     9 631
+1. Les honoraires sont versés au titre des consultations, des visites, des actes techniques et des téléconsultations.
+2. Ce poste comprend les rémunérations liées aux contrats, les dépenses forfaitaires, les aides liées à la télétransmission, le
+forfait patientèle médecin traitant (FPMT) et le dispositif d’indemnisation de la perte d’activité (Dipa).
+Lecture > En 2024, la consommation de soins infirmiers en cabinet libéral s’élève à 9 439 millions d'euros, dont 414 millions
+d’euros de prise en charge des cotisations sociales par l'Assurance maladie. Elle augmente en 2024 de 1,1 % en valeur.
+Cette évolution se décompose en une baisse de 0,9 % du volume de soins et d'une hausse de 2,0 % du prix.
+Sources > DREES, comptes de la santé ; Statistique mensuelle de la CNAM pour les indices des prix.
+
+
+
+
+58                      Les dépenses de santé en 2024 > Édition 2025 > DREES
+===== Page 197 du PDF =====
+                                                        Annexe 1 > Les agrégats des comptes de la santé
+
+
+
+(sans soustraire la consommation des non-résidents sur le territoire national, ni ajouter la consommation des
+résidents hors du territoire national).
+
+La DCSi, selon les normes internationales en vigueur, se décomposent selon trois dimensions : la fonction
+de la dépense (HC – Health Care functions), le fournisseur de la dépense (HP – Health care Providers) et le
+financeur (HF – Health care Financing schemes).
+
+L’axe HC : les dépenses de santé par fonction
+L’axe HC correspond à la fonction de la dépense de santé. Il recouvre :
+• Les soins curatifs (HC.1) : cette catégorie recouvre les soins qui visent à éliminer complètement la pertur-
+   bation de l’état de santé. Il s’agit typiquement d’une consultation usuelle chez le médecin généraliste,
+   d’une hospitalisation pour une appendicectomie, etc. ;
+• Les soins de rééducation (HC.2) : cette catégorie recouvre les soins qui visent à améliorer ou à restaurer
+   l’état de santé afin de garantir au patient une qualité de vie et une participation non limitée à la vie sociale.
+   Il s’agit par exemple des soins médicaux et de réadaptation (ex-soins de suite et de réadaptation) en
+   établissement de santé, des actes de rééducation ostéo-articulaire des kinésithérapeutes, des actes des
+   orthophonistes ;
+• Les soins de longue durée (HC.3) : cette catégorie recouvre les soins à visée palliative, qui cherchent à
+   atténuer autant que possible la douleur et la dégradation de l’état de santé sans que le traitement vise à
+   la neutralisation complète de la perturbation. Ces soins concernent principalement les personnes en perte
+   d’autonomie, âgées et/ou handicapées ;
+• Les services auxiliaires (HC.4) : ce sont les activités techniques et auxiliaires de la CSBM (imagerie mé-
+   dicale, analyses et prélèvements de biologie médicale, transports sanitaires), qui, au sein d’un système
+   coordonné de soins, fournissent des services d’aide au diagnostic et de surveillance, sans avoir d’objectif
+   (curatif, de rééducation, ou palliatif) identifié ;
+• Les biens médicaux (HC.5) : ils regroupent les médicaments et les dispositifs médicaux, qui se distinguent
+   entre dispositifs médicaux consommables et dispositifs médicaux réutilisables (dont optique médicale et
+   audioprothèses). Tous les médicaments et dispositifs médicaux sont concernés par cette catégorie, peu
+   importe le lieu de dispensation ;
+• Les dépenses de prévention (HC.6) : la prévention vise à éviter ou à réduire le nombre ou la gravité des
+   blessures et maladies, leurs conséquences ou leurs complications. Cette catégorie n’inclut que les dé-
+   penses spécifiquement identifiées comme de la prévention. Elle exclut donc les dépenses de prévention
+   réalisées à l’hôpital (séjours de sevrage alcoolique, par exemple) ou en ville (visites de surveillance chez
+   le pédiatre par exemple), qui ne sont pas spécifiquement identifiées comme des actions de prévention
+   envers le patient. Elle inclut cependant les consultations chez le médecin qui sont spécifiquement identi-
+   fiées comme des examens de santé dans le cadre de bilans de routine. Cette catégorie inclut principale-
+   ment des dépenses finançant des fonds ou des campagnes, nationaux ou territoriaux, publics ou privés
+   (médecine scolaire, médecine du travail, subventions au Planning familial, etc.).
+• Les coûts de gestion du système de santé (HC.7) : cette catégorie recouvre l’ensemble des services dé-
+   diés au système de santé, en complément des services liés aux soins. En France, il s’agit des frais de
+   gestion du système de financement de la santé (les différents régimes de Sécurité sociale de l’Assurance
+   maladie et organismes complémentaires au titre de leur activité en santé) ainsi que des budgets de fonc-
+   tionnement des organismes contribuant au pilotage du système de santé. Ces derniers incluent les
+   agences sanitaires et autres opérateurs publics du champ de la santé ainsi que les programmes budgé-
+   taires du ministère chargé de la santé, y compris celui des agences régionales de santé (ARS).
+
+La CSBM est constitué de l’ensemble formé par les catégories HC.1, HC.2, HC.4 et HC.5. Regroupés en-
+semble, les soins curatifs et de rééducation forment les soins courants. Les soins courants ainsi que les soins
+de longue durée peuvent également être ventilés selon une nomenclature commune par mode de prise en
+charge : en établissement (hospitalisation/hébergement), de jour, en ambulatoire, à domicile.
+
+L’axe HP : les dépenses de santé par fournisseur
+L’axe HP correspond à la nature du fournisseur de santé. Il recouvre :
+• Les hôpitaux (HP.1) : cette catégorie désigne les établissements de santé, soumis à autorisation légale
+   d’exercice, fournissant des services médicaux, des diagnostics et des traitements. Il s’agit ici de l’ensemble
+   de l’activité des hôpitaux des secteurs public et privé, indépendamment de la nature des soins ;
+• Les établissements résidentiels pour soins de longue durée (HP.2) : ce sont les établissements sanitaires
+   hors hôpitaux fournissant des soins de longue durée, combinant une activité sanitaire avec une activité
+   médico-sociale. Il s’agit principalement des établissements d’hébergement pour personnes âgées (dépen-
+   dantes ou non) ainsi que les établissements d‘hébergement pour personnes handicapées ;
+
+
+
+
+                                 Les dépenses de santé en 2024 > Édition 2025 > DREES                          195
+===== Page 201 du PDF =====
+                                                                      Annexe 2 > Sources et méthodes
+
+
+
+Enfin, certaines dépenses non recensées dans les sources disponibles sont estimées en proportion de la
+dépense connue, par exemple les actes non remboursables des médecins.
+
+Sources pour l’estimation du financement par les organismes complémentaires
+Les comptes de la santé estiment une dépense totale, décomposée entre une prise en charge par les admi-
+nistrations publiques (Sécurité sociale et État) et un reste à charge après Assurance maladie obligatoire.
+Cette deuxième composante est ensuite décomposée entre financement assuré par les organismes complé-
+mentaires, et participation directe des ménages.
+
+L’estimation du financement par les organismes complémentaires est basée sur les états comptables et pru-
+dentiels collectés chaque année par l'Autorité de contrôle prudentiel et de résolution (ACPR) auprès des
+organismes complémentaires d’assurance maladie. Ces états sont transmis à des fins statistiques à la
+DREES, qui les intègre dans les comptes de la santé.
+
+Le reste à charge des ménages est ainsi calculé dans les comptes de la santé par différence, comme un
+reliquat.
+
+L’estimation de la DCSi
+En plus de la consommation de soins et de biens médicaux, les comptes de la santé estiment la dépense
+courante de santé au sens internationale (DCSi), qui y ajoute les dépenses de soins de longue durée, de
+prévention et les coûts de gestion du système de santé. Si ces dépenses incluent à la marge de la consom-
+mation (soins de longue durée prodigués par des kinésithérapeutes, des infirmières ou encore en unité de
+soins de longue durée à l’hôpital, dépenses de prévention réalisées en laboratoire de biologie médicale ou
+en pharmacie), elles sont essentiellement d’une nature différente impliquant des sources spécifiques pour
+les estimer.
+
+Les dépenses de prévention comprennent ainsi les dotations des administrations publiques à des pro-
+grammes de prévention institutionnelle (par exemple M’T Dents pour la prévention bucco-dentaire), les fi-
+nancements de l’Agence nationale de santé publique (Santé publique France), de l’Agence de la bioméde-
+cine, de l’Établissement français du sang et de l’Agence nationale de sécurité du médicament et des produits
+de santé, des dépenses de fonds de prévention publics comme privés, et les cotisations des entreprises au
+financement de la médecine du travail.
+
+Les dépenses dans le champ des soins de longue durée incluent : les prestations médico-sociales (en es-
+pèce ou en nature) finançant des aides à la vie quotidienne, versées aux ménages par les administrations
+publiques ; des estimations de la participation financière des ménages aux dépenses liées au handicap ou à
+la perte d’autonomie ; le financement de la Sécurité sociale aux établissements médico-sociaux (établisse-
+ments d’hébergement pour personnes âgées dépendantes, établissements spécialisés dans la lutte contre
+l’alcoolisme et les toxicomanies, etc.).
+
+Les coûts de gestion du système de santé sont estimés à partir des financements versés au ministère chargé
+de la Santé, des frais de fonctionnement des régimes de Sécurité sociale transmis par la Direction de la
+Sécurité sociale, ainsi que les frais de fonctionnement de la Haute Autorité de santé, de l’Agence technique
+de l’information hospitalière, du Centre national de gestion, de l’Agence nationale d’appui à la performance
+des établissements de santé et médico-sociaux et de l’Office national d’indemnisation des victimes d’acci-
+dents médicaux. Ils incluent également les charges de gestion des organismes complémentaires (hors sub-
+ventions d’exploitation et frais de gestion relatifs à la collecte de la taxe de solidarité additionnelle).
+
+Dates d’arrêt des données
+Les données utilisées pour les comptes de la santé sont arrêtées aux dates suivantes :
+• Mai 2025 pour les données issues du SNDS (inclusion des flux de traitement antérieurs au 31 mai 2025,
+  extraits en juin 2025) ;
+• Mars 2025 pour les données comptables des TCDC (millésime 2024 validé par la Direction de la Sécurité
+  sociale et transmis à la DREES) ;
+• Juillet 2025 pour les états comptables et prudentiels collectés par l’ACPR auprès des organismes
+  complémentaires (ce qui peut expliquer des écarts avec le rapport sur la situation financière des
+  organismes complémentaires publié par la DREES, pour lequel les données sont arrêtées à septembre
+  2025, ou avec d’autres publications de l’ACPR) ;
+• Mai 2025 pour les données du secteur hospitalier public, issues du compte provisoire de l’Insee.
+
+
+                               Les dépenses de santé en 2024 > Édition 2025 > DREES                    199
+

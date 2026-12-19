@@ -1199,6 +1199,49 @@
       "date_consultation": "2026-12-08",
       "note": "PDF fourni par l’auteur (le site assurance-maladie.ameli.fr opposait une vérification anti-robot aux requêtes automatiques) ; publié par la Cnam, rubrique des rapports « Charges et produits ». Rémunération spécifique des centres de santé au titre de 2021, 2022 et 2023 (p. 212 du PDF) et par type de centre en 2023 (tableau 22, p. 212) ; ACI des maisons de santé au titre de 2023 (tableau 25, p. 216). Extrait dans sources/assurance-maladie-rapports/ (voir LISEZMOI). Adresse : page de publication du rapport dans la rubrique « Études et données » du site de l’Assurance Maladie, adresse stable d’une édition à l’autre (même forme pour les éditions pour 2026 et pour 2027 : « 2025-rapport-propositions-pour-2026-charges-produits », « 2026-rapport-propositions-pour-2027-charges-produits »), relevée le 13 décembre 2026 dans l’index d’un moteur de recherche ; elle remplace l’adresse directe du PDF (« sites/default/files/2024-07_rapport-propositions-pour-2025_assurance-maladie.pdf », nom du fichier diffusé), que le site peut déplacer. Le site oppose toujours une vérification anti-robot aux requêtes automatiques (403 les 11 et 13 décembre 2026) : la page n’a pas été ouverte par automate. Le libellé « pour 2025 » est celui du rapport : propositions pour l’année 2025, publiées en juillet 2024."
     },
+    "cnam_charges_produits_2024": {
+      "libelle": "Assurance Maladie — Rapport « Charges et produits » pour 2024 (juillet 2023)",
+      "organisme": "Caisse nationale de l’Assurance Maladie (Cnam)",
+      "titre": "Améliorer la qualité du système de santé et maîtriser les dépenses : propositions de l’Assurance Maladie pour 2024 (rapport charges et produits)",
+      "edition": "Juillet 2023 (333 pages)",
+      "url": null,
+      "date_consultation": "2026-12-08",
+      "note": "PDF fourni par l’auteur le 8 décembre 2026 (2023-07_rapport-propositions-pour-2024_assurance-maladie.pdf ; le site assurance-maladie.ameli.fr oppose une vérification anti-robot aux requêtes automatiques : adresse de publication non vérifiée). Avenant 9 à la convention des infirmiers et infirmiers en pratique avancée : p. 183 du PDF. Extrait et empreintes dans sources/assurance-maladie-rapports/ (voir LISEZMOI)."
+    },
+    "jo_infirmiers_avenant7": {
+      "libelle": "Journal officiel — Avenant n° 7 à la convention des infirmiers",
+      "organisme": "Journal officiel de la République française (DILA)",
+      "titre": "Avenant n° 7 à la convention nationale des infirmiers libéraux",
+      "url": null,
+      "date_consultation": null,
+      "note": "Cité par son titre, à la demande de l’auteur : texte non lu (Légifrance oppose un contrôle anti-robot aux requêtes automatiques, 19 décembre 2026). Les natures de prestation de pratique avancée figurent dans Open DAMIR dès 2021."
+    },
+    "jo_infirmiers_avenant9": {
+      "libelle": "Journal officiel — Avenant n° 9 à la convention des infirmiers",
+      "organisme": "Journal officiel de la République française (DILA)",
+      "titre": "Avenant n° 9 à la convention nationale des infirmiers libéraux (rémunération des infirmiers en pratique avancée)",
+      "url": null,
+      "date_consultation": null,
+      "note": "Cité par son titre, à la demande de l’auteur : texte non lu (Légifrance oppose un contrôle anti-robot aux requêtes automatiques, 19 décembre 2026). Contenu décrit par le rapport « Charges et produits » pour 2024, p. 183 du PDF (source cnam_charges_produits_2024)."
+    },
+    "igas_2024_asalee": {
+      "libelle": "IGAS — Contrôle de la gestion et du déploiement du dispositif Asalée (rapport n° 2024-043R, 2025)",
+      "organisme": "Inspection générale des affaires sociales (IGAS)",
+      "titre": "Contrôle de la gestion et du déploiement du dispositif Asalée, rapport définitif n° 2024-043R",
+      "edition": "Publié le 24 juin 2025 (251 pages, PDF numérisé)",
+      "url": "https://www.igas.gouv.fr/sites/igas/files/2025-06/Contr%C3%B4le%20gestion%20et%20d%C3%A9ploiement%20du%20dispositif%20asal%C3%A9e%20%282025%29.pdf",
+      "date_consultation": "2026-12-19",
+      "note": "Montants versés par l’Assurance maladie à l’association de 2021 à 2023 : tableau 2, p. 39 et 40 du PDF, d’après la CPAM des Deux-Sèvres ; circuit de financement : p. 23 et 72. PDF numérisé : extrait reconnu par OCR, montants vérifiés sur l’image des pages (sources/asalee/igas_2024-043R_rapport.txt, voir LISEZMOI)."
+    },
+    "igas_2024_asalee_page": {
+      "libelle": "IGAS — Page de présentation du rapport sur le dispositif Asalée",
+      "organisme": "Inspection générale des affaires sociales (IGAS)",
+      "titre": "Contrôle de la gestion et du déploiement du dispositif Asalée (page de présentation du rapport n° 2024-043R)",
+      "edition": "Page en ligne, consultée le 19 décembre 2026",
+      "url": "https://www.igas.gouv.fr/controle-de-la-gestion-et-du-deploiement-du-dispositif-asalee",
+      "date_consultation": "2026-12-19",
+      "note": "Financement de l’association par l’assurance maladie en 2024, « soit 98 % des ressources ». Extrait : sources/asalee/igas_page-web_2024-043R.txt (voir LISEZMOI)."
+    },
     "cnam_aci_msp_2024": {
       "libelle": "Assurance Maladie — Négociations ACI MSP, séance d’ouverture (6 décembre 2024)",
       "organisme": "Caisse nationale de l’Assurance Maladie (Cnam)",

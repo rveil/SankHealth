@@ -1,0 +1,352 @@
+===== Page 92 du PDF =====
+11     Les soins des médecins généralistes
+
+
+
+
+      Graphique 2 Structure de la dépense de soins courants des médecins généralistes
+     en 2024
+                          Actes techniques                                          Consultations et visites
+                          Contrats et assimilés                                     Prise en charge des cotisations
+                          Téléconsultations
+               En %
+       100                                              2                                                      3
+                           6                                                                                   6
+          90                                            17
+                                                                                    28
+          80              19                                                                                   18
+
+          70
+                                                                                    10
+          60
+                                                                                    15
+          50                                            59
+          40              69                                                                                   67
+          30
+                                                                                    45
+          20
+          10                                            21
+          0                5                                                      3                            5
+                 Cabinets libéraux            Cabinets libéraux            Centres de santé              Ensemble
+                    secteur 1                    secteur 2
+     Note > L'année 2024 est présentée plutôt que l'année 2025 car pour la dernière année, certains contrats et assimilés ne sont
+     pas ventilables par secteur conventionnel. Les sociétés de téléconsultation sont rassemblées avec les centres de santé.
+     Source > Drees, comptes de la santé.
+
+
+
+
+     Tableau 2 Montants des contrats et assimilés des médecins généralistes
+                                                                                                             En millions d’euros
+                                                                                     2021    2022     2023         2024   2025
+      Contrats et assimilés                                                         1 693    1 823    2 010      2 078    2 208
+      Forfaits médecin traitant (dont forfait patientèle médecin traitant [FPMT])    879      889      973          958   1 014
+      Rémunérations sur objectifs, contrats et intéressement                         541      561      584          596   658
+      Permanences des soins                                                          153      165      175          184   190
+      Aide à l'embauche d'assistants médicaux                                         26      40       64           91    109
+      Structures territoriales de santé (CPTS et MSP)                                 37      61       73           95     66
+      Expérimentation d'organisations innovantes en santé                             12      32       47           52     57
+      Protocoles de coopération entre professionnels de santé                         25      37       42           47     55
+      SAS - Service d'accès aux soins                                                    1    19       33           36     39
+      Autres contrats et rémunérations assimilées                                     19      18       20           19     19
+     CPTS : Communautés professionnelles territoriales de santé. MPS : Maisons de santé pluriprofessionnelles.
+     Source > Drees, comptes de la santé.
+
+     Des effectifs de médecins généralistes                            les libéraux exclusifs (+0,2 %), les salariés exclusifs
+     stables depuis 2021                                               (hors salariés hospitaliers, c’est-à-dire des méde-
+                                                                       cins exerçant en centre de santé par exemple)
+     Au 1er janvier 2025, 83 100 médecins généralistes                 [+1,1 %] et les mixtes (qui partagent leur temps
+     (hors salariés hospitaliers exclusifs) exercent en                entre une activité libérale et une activité salariée)
+     France. L’effectif des médecins généralistes re-                  [4,2 %]. Cependant, la part des médecins généra-
+     trouve ainsi son niveau de 2021 (83 000), mais reste              listes libéraux exclusifs continue de diminuer en
+     inférieur à celui de 2015 (85 000). En 2025, pour la              2025 (67,2 % en 2025, contre 67,5 % en 2024). En
+     deuxième année consécutive, les effectifs augmen-                 effet, le nombre de médecins généralistes exerçant
+     tent, après plusieurs années de baisse.                           en mode mixte croît rapidement (+3,7 % par an en
+                                                                       moyenne depuis 2021), ce qui reflète notamment
+     Pour la première fois, en 2025, la croissance des ef-             l’attrait de ce mode d’exercice chez les jeunes diplô-
+     fectifs de médecins généralistes concerne à la fois               més.
+
+
+
+     90                 Les dépenses de santé en 2025 > Édition 2026 > Drees
+===== Page 99 du PDF =====
+                                                                             Les soins des médecins spécialistes         12
+
+
+
+
+Graphique 2 Répartition par famille de spécialités des dépenses de soins courants
+de médecins spécialistes en ville (hors médecins généralistes) en 2025
+              Spécialités de « médecine »                           Spécialités de « chirurgie »
+              Spécialités de « plateaux techniques »                Spécialités « médico-chirurgicales »
+       En %
+100
+ 90             15
+                                        35                                                              33
+ 80
+                22                                            48
+ 70
+                                                                                   67
+ 60              3                      7                                                               11
+ 50                                     16                                                              10
+                                                              13
+ 40
+ 30             59
+                                        41                                                              47
+ 20                                                           38
+                                                                                   31
+ 10
+   0
+        Cabinets libéraux Cabinets libéraux Cabinets libéraux Centres de santé                      Ensemble
+           secteur 1          secteur 2      secteur 2 hors
+                           signataires de        Optam
+                               l'Optam
+Source > Drees, comptes de la santé.
+
+
+                                                                 La part des dépenses de consultations et
+Les dépenses liées aux contrats et                               visites est plus élevée en secteur 2
+assimilés ralentissent en 2025
+                                                                 La structure des dépenses de soins courants des
+En complément de leurs honoraires, les médecins                  spécialistes diffère en fonction du mode d’exercice.
+spécialistes en cabinet libéral reçoivent des                    En cabinet libéral en secteur 2, les consultations et
+rémunérations directes de l’Assurance maladie,                   visites représentent une part plus élevée des dé-
+pour un montant de 0,4 milliard d’euros de                       penses qu’en secteur 1 (47 % contre 32 %, gra-
+rémunérations au titre de contrats et assimilés de la            phique 3), tandis qu’en secteur 1 et en centres de
+part de l’Assurance maladie en 2025 (tableau 3).                 santé les actes techniques représentent plus de la
+                                                                 moitié des dépenses.
+Le montant de ces rémunérations ralentit en 2025
+(+3,5 %, après +12,4 % en 2024) du fait du ralentis-             La prise en charge des cotisations des profession-
+sement des rémunérations sur objectifs, contrats et              nels de santé par l’Assurance maladie, dont ne bé-
+intéressement (+6,4 % en 2025, après +9,8 % en                   néficient que les professionnels conventionnés en
+2024). L’aide financière à l’embauche d’assistants               secteur 1, représente 10 % des dépenses en centre
+médicaux augmente de 32,8 %, les financements                    de santé, et 6 % en cabinet libéral. Enfin, les télé-
+aux protocoles de coopération entre professionnels               consultations sont peu pratiquées par les médecins
+de santé de 29,3 %, et le forfait structure des méde-            spécialistes (1 %), comparativement aux médecins
+cins de 13,3 %.                                                  généralistes (3 % des dépenses) [fiche 11].
+
+ Tableau 3 Montants des contrats et assimilés des médecins spécialistes en ville
+(hors médecins généralistes)
+                                                                                                   En millions d’euros
+                                                                                  2021   2022    2023    2024   2025
+Contrats et assimilés                                                             225     263     307     346    358
+Rémunérations sur objectifs, contrats et intéressement                            107     124     136     149    159
+Structures territoriales de santé (CPTS et MSP)                                    20      37      51      69     56
+Aide à l'embauche d'assistants médicaux                                             6      10      20      36     47
+Protocoles de coopération entre professionnels de santé                             9      15      24      36     47
+Aide à la souscription d'une assurance en responsabilité civile professionnelle    35      36      36      37     30
+Forfaits médecin traitant (dont forfait patientèle médecin traitant [FPMT])        30      30      32      10     10
+Autres contrats et rémunérations assimilées                                        18      11       8      9       9
+CPTS : Communautés professionnelles territoriales de santé ; MPS : Maisons de santé pluriprofessionnelles.
+Source > Drees, comptes de la santé.
+
+
+
+
+                                       Les dépenses de santé en 2025 > Édition 2026 > Drees                        97
+===== Page 117 du PDF =====
+                                                                                                    Les soins infirmiers           15
+
+
+
+
+Tableau 1 Consommation de soins infirmiers
+
+                                                                                       Évolution       Évolution
+                                                                                                                        Part
+                                2015     2021      2022    2023    2024     2025         2025          2015-2024
+                                                                                                                       (en %)
+                                                                                        (en %)           (en %)
+ Soins infirmiers
+                                4 670    6 046     6 084   5 994   5 944    5 830         -1,9            +2,7         100,0
+ (en millions d'euros)
+ Honoraires                     4 355    5 694     5 726   5 634   5 618    5 464         -2,7            +2,9          93,7
+     Soins des infirmières      4 355    4 545     4 569   4 507   4 414    4 316         -2,2            +0,2          74,0
+     Frais de déplacement        nd      1 149     1 157   1 126   1 203    1 147         -4,7                          19,7
+ Contrats et assimilés           35       70        91     145      116      146         +26,1           +14,3          2,5
+ Prise en charge des
+                                 280     282       267     215      211      220         +4,2             -3,1          3,8
+ cotisations
+ Évolution (en %)               +6,5     +2,6      +0,6    -1,5     -0,8     -1,9
+     dont volume (en %)         +6,5     +1,9      -0,1    -1,6     -2,8     -2,0
+     dont prix (en %)            0,0     +0,7      +0,7    +0,2     +2,0     +0,1
+ Soins de longue durée           nd      4 270     4 388   4 741   5 257    5 639        +7,3                          100,0
+ Dépenses de prévention          433     1 402     967     623      532      519          -2,3            +2,3         100,0
+nd : non disponible.
+1. Les soins infirmiers dans le champ de la consommation de soins et de biens médicaux n'incluent pas les soins de longue
+durée (fiche 26) fournis par des infirmières (services de soins infirmiers à domicile [SSIAD], actes infirmiers de soins, bilans
+de soins infirmiers, actes médico-infirmiers externalisés).
+2. Les soins infirmiers dans le champ de la consommation de soins et de biens médicaux n'incluent pas les dépenses de
+vaccination (fiche 27) réalisées par des infirmières.
+Note > Les frais de déplacement sont agrégés avec les soins des infirmières en rétropolation. Les soins infirmiers de longue
+durée ne sont pas isolables en rétropolation.
+Sources > Drees, comptes de la santé ; Statistique mensuelle de la Cnam pour les indices des prix.
+
+
+
+Graphique 1 Décomposition de l’évolution des soins infirmiers entre volume et prix
+
+                                                 Volume            Prix             Valeur
+       En %
+  10
+
+
+   8
+
+
+   6
+
+
+   4
+
+
+   2
+
+
+   0
+
+
+  -2
+
+
+  -4
+        2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 2025
+Note > La croissance des soins infirmiers présente une potentielle rupture de série en 2021, dans la mesure où l’éventuel
+différentiel de croissance entre soins infirmiers courants et soins infirmiers de longue durée n’est pas connu avant cette date.
+Sources > Drees, comptes de la santé ; Statistique mensuelle de la Cnam pour les indices des prix.
+
+
+
+
+                                        Les dépenses de santé en 2025 > Édition 2026 > Drees                               115
+===== Page 175 du PDF =====
+  27 Les dépenses de prévention
+                                                                         Les dépenses de prévention           27
+
+                 Fiche 27 •
+
+
+
+
+En 2025, les dépenses de prévention au sens des comptes de la santé (prévention
+institutionnelle et prévention individuelle médicalisée) s’établissent à 9,2 milliards
+d’euros. Après une année 2024 quasi-stable, les dépenses de prévention sont très
+dynamiques (+6,8 %), du fait d’une forte progression des dépenses de vaccination.
+La part des actes de prévention réalisés par les pharmaciens est en hausse de
+7 points en 2025, pour s’établir à 21 %. Les administrations publiques sont le
+principal financeur des dépenses de prévention en 2025 (71 %, dont 30 % pour
+l’Assurance maladie), les entreprises 24 % et les organismes complémentaires 5 %.
+La part des dépenses de prévention financée directement par les ménages est
+résiduelle (<1 %).
+
+Les dépenses de prévention sont très                       En 2025, les dépenses de dépistage et de
+dynamiques en 2025                                         vaccination liées au Covid-19 diminuent de nouveau
+                                                           et deviennent résiduelles (0,1 milliard d’euros)
+En 2025, les dépenses de prévention sont en forte          [tableau 1]. Les dépenses d’immunisation, hors
+hausse (+6,8 %), à 9,2 milliards d’euros, un niveau        Covid-19 et hors remises conventionnelles ou
+inédit depuis l’épidémie du Covid-19. Dans les             dérogatoires1, augmentent très fortement (+62,9 %)
+comptes de la santé, la prévention exclut la               en partie du fait de l’augmentation du recours au
+prévention tertiaire (encadré). Elle regroupe :            vaccin : arrivée du vaccin contre la varicelle et le
+• la prévention institutionnelle, à savoir la détection    zona (CCSS 2026) [2,3 millions de boîtes
+   des maladies ainsi que les campagnes d’informa-
+                                                           remboursées en 2025] et hausse du recours aux
+   tion et de prévention (dépistage des troubles vi-
+                                                           vaccins contre les méningocoques2 (+77 % sur le
+   suels en milieu scolaire, médecine du travail) ;
+• la prévention individuelle médicalisée, qui ras-         nombre de boîtes remboursées) et les
+   semble les démarches réalisées à l’initiative des       pneumocoques3 (+29 %). En 2025, les dépenses de
+   usagers (examens de santé, bilans bucco-den-            vaccins contre la grippe sont très dynamiques
+   taires, vaccins et auto-tests). Une partie de la pré-   (+18 % en volume), tandis que les dépenses
+   vention individuelle médicalisée n’est pas identi-      d’anticorps monoclonaux demeurent stables.
+   fiable directement faute de données. Par
+   conséquent, dans les comptes de la santé, une           Les dépenses relatives à la prévention au travail
+   partie de la prévention individuelle médicalisée        (médecine du travail, prévention des risques
+   est comptabilisée dans les soins de ville ou            professionnels) continuent         leur  progression
+   d’hôpital.
+                                                           (+3,1 %, après +2,1 % en 2024), alors que les
+                                                           dépenses de préparation aux situations d’urgence,
+Pendant la crise sanitaire, entre 2021 et 2022, les
+                                                           financées par les administrations centrales, se
+dépenses de dépistage et d’immunisation
+                                                           réduisent à 0,2 milliard d’euros (-39,9 %).
+représentaient plus de la moitié des dépenses de
+prévention (graphique 1). Les dépenses ont ensuite
+diminué, tout en restant supérieures aux niveaux
+d’avant-crise.
+
+
+
+
+1 Les montants de dépenses de vaccination présentés        2 Depuis le 1er janvier 2025, la vaccination est obliga-
+dans cette fiche sont bruts de remises conventionnelles    toire pour les enfants nés à compter du 1er janvier 2023.
+ou dérogatoires. Faute de données détaillées pour l’an-    3 La vaccination est étendue à toutes les personnes de
+née 2025, ces remises sont comptabilisées en déduc-        65 ans ou plus et remboursée à 65 % par l’Assurance
+tions des dépenses de médicament (fiche 21).               maladie depuis le 14 octobre 2025.
+
+
+                                   Les dépenses de santé en 2025 > Édition 2026 > Drees                        173
+===== Page 228 du PDF =====
+  Annexe 2 > Sources et méthodes
+
+
+
+complémentaire santé solidaire (C2S) ou l’Aide médicale de l’État, dont les versements sont assurés par ces
+caisses malgré leur financement particulier. Le SNDS est mobilisé par les comptes de la santé pour l’en-
+semble des régimes d’affiliation, excepté les régimes spéciaux des parlementaires qui en sont absents, et
+pour la France entière y compris les versements du régime local d’Alsace-Moselle.
+
+Les montants des dépenses de santé issues du SNDS sont ensuite calés sur les montants comptables des
+tableaux de centralisation des données comptables (TCDC) produits par les différents régimes obligatoires
+de l’Assurance maladie, pour chaque poste comptable. Les TCDC, fournis par la Direction de la Sécurité
+sociale du ministère de la Santé, permettent également de connaître certaines dépenses des régimes d’as-
+surance maladie qui n’apparaissent pas dans le SNDS, principalement leurs participations aux cotisations
+sociales de certains médecins et auxiliaires médicaux.
+
+L’estimation des dépenses de soins en clinique, de soins ambulatoires et de biens
+médicaux non remboursables
+Pour l’évaluation des dépenses de santé marchande non remboursables par l’Assurance maladie, diverses
+sources sont utilisées, fournies notamment par la Caisse nationale de l’Assurance maladie (Cnam) pour les
+soins des professionnels non conventionnés, par l’entreprise OpenHealth pour celles des médicaments et
+dispositifs médicaux non remboursés et par l’Union nationale des associations agréées pour les soins des
+auxiliaires médicaux non remboursables (psychologues, ergothérapeutes, diététiciens, psychomotriciens,
+soins non pris en charge des pédicures-podologues).
+
+Enfin, certaines dépenses non recensées dans les sources disponibles sont estimées en proportion de la
+dépense connue, par exemple les actes non remboursables (hors nomenclature) et les dépenses associées
+aux feuilles de soin papier non envoyées.
+
+L’estimation des soins de longue durée, des dépenses de prévention et des coûts de
+gestion du système de santé
+La dépense courante de santé au sens international (DCSi) inclut, outre la consommation de soins et de
+biens médicaux (CSBM) les dépenses de soins de longue durée, de prévention, et les coûts de gestion du
+système de santé.
+
+Les dépenses de prévention comprennent les dotations des administrations publiques à des programmes de
+prévention institutionnelle (par exemple M’T Dents pour la prévention bucco-dentaire), les financements de
+l’Agence nationale de santé publique (Santé publique France), de l’Agence de la biomédecine, de l’Établis-
+sement français du sang et de l’Agence nationale de sécurité du médicament et des produits de santé, des
+dépenses de fonds de prévention publics comme privés, et les cotisations des entreprises au financement
+de la médecine du travail. Les dépenses de prévention comprennent en outre les actes de prévention indivi-
+duelle médicalisée (examens de santé, bilans bucco-dentaires, vaccination). Ces dépenses sont identifiées
+à partir du SNDS.
+
+Les dépenses dans le champ des soins de longue durée incluent les prestations médico-sociales finançant
+des aides à la vie quotidienne, versées aux ménages par les administrations publiques ; des estimations de
+la participation financière des ménages aux dépenses liées au handicap ou à la perte d’autonomie et le
+financement de la Sécurité sociale aux établissements médico-sociaux (établissements d’hébergement pour
+personnes âgées dépendantes, établissements spécialisés dans la lutte contre l’alcoolisme et les toxicoma-
+nies, etc.).
+
+Les coûts de gestion du système de santé sont estimés à partir des financements versés au ministère chargé
+de la Santé, des frais de fonctionnement des régimes de Sécurité sociale transmis par la Direction de la
+Sécurité sociale, ainsi que les frais de fonctionnement de la Haute Autorité de santé, de l’Agence technique
+de l’information hospitalière, du Centre national de gestion, de l’Agence nationale d’appui à la performance
+des établissements de santé et médico-sociaux et de l’Office national d’indemnisation des victimes d’acci-
+dents médicaux. Ils incluent également les charges de gestion des organismes complémentaires (hors sub-
+ventions d’exploitation et frais de gestion, relatifs à la collecte de la taxe de solidarité additionnelle).
+
+
+
+
+226              Les dépenses de santé en 2025 > Édition 2026 > Drees
+

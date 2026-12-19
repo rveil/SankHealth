@@ -254,3 +254,12 @@ Dossier `glossaire-0.74/` (ajouts).
 | `glossaire-lettre-c-1440` | Lettre « C » des sigles dépliée. |
 | `glossaire-recherche-collee-1440` | Recherche collée sous le bandeau après défilement ; catégorie et lettre de l’entrée en cours dépliées. |
 | `glossaire-390-recherche-collee`, `glossaire-390-sommaire` | Téléphone : recherche sous la ligne du sommaire ; sommaire ouvert, lettre en cours dépliée. |
+
+Dossier `ipa-asalee/`, produit par `node outils/captures-ipa.mjs` (décembre 2026) : IPA libérales et repère Asalée, échelle 2, Chromium.
+
+| Fichier | Contenu |
+|---|---|
+| `1-zoom-infirmiers-1440`, `-1024`, `-768`, `-390` | Zoom sur « Infirmiers (IDE) » : sous-bloc « IPA libérales » et « Autres soins infirmiers », aux quatre largeurs. |
+| `2a-fiche-ipa`, `2b-fiche-ipa-evolution`, `2c-fiche-ipa-detail`, `2d-fiche-ipa-390` | Fiche du sous-bloc : texte à valider, série 2021-2025, flux ; téléphone. |
+| `3-fiche-infirmiers-renvoi` | Fiche des infirmiers, onglet « Sources » : renvoi vers le point Asalée. |
+| `4-ecarts-asalee-1440`, `4-ecarts-asalee-390` | Point Asalée de la page « Écarts et incohérences ». |
