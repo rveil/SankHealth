@@ -2,6 +2,19 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.76.0 — 19 décembre 2026
+
+Périmètre « Professions » et effectifs (demandes de l’auteur).
+
+- **Périmètre « Professions »** : nouvelle case dans un groupe « Par métier » du bandeau. Le diagramme ne montre que la rémunération des professionnels, salaires et revenus libéraux, aux mêmes montants que les destinations « Salaires » et « Revenus libéraux » de la CSBM : à gauche, la part de chaque financeur et de chaque offreur qui y va, au prorata ; à droite, douze groupes de professions. Le zoom distingue salariés et libéraux, puis les sous-professions. Les salaires des cliniques, officines, laboratoires et du personnel médical hospitalier sont répartis par profession par estimation (statut « estimé ») ; les salariés des centres de santé restent « non répartis ».
+- **Fiches des professions** : rôle, repères publiés (effectifs RPPS, revenu libéral moyen de la DREES, revenu des médecins de la CARMF, salaire hospitalier moyen), méthode des clés et sources.
+- **Carte** : dans la fenêtre « i » des professions, densité de professionnels pour 100 000 habitants par département ou par région, selon la profession, le mode d’exercice et l’année, avec un tableau équivalent ; fond de carte de l’IGN intégré au site.
+- **Onglet « Effectifs »** dans les fiches des offreurs (vue CSBM), seulement quand une source publique existe : effectifs RPPS et densités des professionnels de ville, salariés des hôpitaux publics, des ESPIC et des cliniques en équivalents temps plein (SAE 2021-2025), pharmaciens et entreprises des pharmacies, laboratoires, transports et distribution (Ésane). Effectifs seuls, sans ratio.
+- **Impression des fiches** : trois pages au plus ; l’onglet « Détail » n’y garde que les principales lignes de chaque tableau, avec un renvoi au site.
+- **Bandeau** : cases sans recouvrement de 1 024 à 1 920 px.
+- **Tests** : affectation des professions (total égal aux salaires et revenus libéraux chaque année), vue restreinte, fiches, carte, onglet Effectifs, impression des fiches les plus longues, bandeau.
+- **À valider par l’auteur** : regroupements de la SAE (cadres infirmiers et IPA avec les infirmiers, auxiliaires de puériculture avec les aides-soignants, « personnel médical » réunissant médecins, pharmaciens et chirurgiens-dentistes salariés, ESPIC = privé non lucratif CLCC compris) ; textes des professions et de la carte ; densité infirmière calculée.
+
 ## 0.75.0 — 19 décembre 2026
 
 Infirmiers en pratique avancée et dispositif Asalée (recherche demandée par l’auteur).
