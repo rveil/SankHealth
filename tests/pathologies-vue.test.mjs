@@ -193,7 +193,8 @@ test('navigateur : vue « Pathologies » à quatre largeurs, gestes, fiche, expo
           colonnes: [0, 1, 2].map(c => document.querySelectorAll(`[data-noeud][data-col="${c}"]`).length),
         }));
         assert.equal(m.debord, 0, 'débordement horizontal');
-        assert.match(m.bandeau, /Année 2025 non publiée/);
+        // version 0.72.1 : l'année affichée est la dernière publiée, plus de mention de décalage
+        assert.doesNotMatch(m.bandeau, /non publiée/);
         assert.match(m.bandeau, /Rapprochement 2024/);
         assert.match(m.tuile, /Pathologies/);
         assert.equal(m.titres[0].startsWith('GROUPES DE PATHOLOGIES') || m.titres[0] === 'PATHOLOGIES', true, m.titres.join());

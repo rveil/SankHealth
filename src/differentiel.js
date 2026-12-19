@@ -65,7 +65,10 @@ export const sensDe = classe => (classe ? classe.replace(/-\d$/, '') : null);
 // Flux observé : ses deux extrémités sont des financeurs, des modes de
 // rémunération ou des offreurs (postes), pas un intermédiaire, une
 // destination ni un nœud d'écart de répartition.
-const OBSERVES = ['financeur', 'acteur', 'mode'];
+// Vue « Pathologies » (version 0.72.1) : les flux pathologie → grand poste →
+// poste sont publiés par la cartographie de l'Assurance Maladie (statut
+// officiel), sans clé de répartition du site : ils sont observés.
+const OBSERVES = ['financeur', 'acteur', 'mode', 'pathologie', 'grand_poste', 'poste'];
 export function fluxObserve(graphe, lien) {
   const a = graphe.nodes[lien.a], b = graphe.nodes[lien.b];
   return !!a && !!b && OBSERVES.includes(a.kind) && OBSERVES.includes(b.kind);

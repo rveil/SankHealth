@@ -251,6 +251,9 @@ export function lireEtat(chaine, modele, parcours = [], organismes = []) {
   if (annee && annees.includes(annee)) e.year = +annee;
   const perimetre = p.get('perimetre');
   if (PERIMETRES.includes(perimetre)) e.perimetre = perimetre;
+  // vue « Pathologies » (version 0.72.1) : l'année est une année publiée par la cartographie
+  // (une ancienne adresse « annee=2025 » s'ouvre sur la dernière année publiée)
+  e.year = anneeDesDonnees(modele, e.perimetre, e.year);
   const detail = p.get('detail');
   if (detail) for (const d of detail.split(',')) { const k = lireNiveau(d); if (k) e.detail[k] = true; }
   const couleurs = p.get('couleurs');
@@ -357,7 +360,8 @@ export function lireEtat(chaine, modele, parcours = [], organismes = []) {
 export function ecrireEtat(e, modele) {
   const d = etatParDefaut(modele);
   const p = new URLSearchParams();
-  if (e.year !== d.year) p.set('annee', String(e.year));
+  // vue « Pathologies » (version 0.72.1) : l'année par défaut est la dernière publiée par la cartographie
+  if (e.year !== anneeDesDonnees(modele, e.perimetre, d.year)) p.set('annee', String(e.year));
   if (e.perimetre !== d.perimetre) p.set('perimetre', e.perimetre);
   const det = DETAILS.filter(k => e.detail && e.detail[k]);
   if (det.length) p.set('detail', det.join(','));

@@ -41,7 +41,7 @@ import { NEUTRE } from './couleurs.js';
 import { palette as paletteDuStyle, couleurDuStyle, neutreDuStyle, opaciteDuStyle, habillageDuStyle } from './styles-dessin.js';
 import { fmt } from '../format.js';
 import { gabarit } from '../donnees.js';
-import { estMembre, detaillable, estMode, modesPossibles, estIntermediaire, secteursPossibles, estBandeSecteur } from '../etat.js';
+import { anneeDesDonnees, estMembre, detaillable, estMode, modesPossibles, estIntermediaire, secteursPossibles, estBandeSecteur } from '../etat.js';
 import {
   VUE_ENSEMBLE, blocSelectionne, idFiche, etatSelection, etatModes, cibleModes, modesAffiches, intermediairesAffiches, etatIntermediaires,
   cibleIntermediaires, etatIntermediairesDe, etatZoom, cheminDe, etatRemonter, etatClicVide, etatOuverture, etatFermeture, blocDesFiltres, zoomUtile, etatSecteurs,
@@ -254,7 +254,17 @@ export class App extends Component {
     if ((p === 'pathologies') !== (S.perimetre === 'pathologies')) {
       if (p === S.perimetre) return;
       if (S.isoler) transitionZoom(this, null, false);
-      this.setState({ perimetre: p, ...VUE_ENSEMBLE, comparer: null, hoverNode: null, yOver: {}, z: 1, px: 0, py: 0 });
+      // année (version 0.72.1) : en vue « Pathologies », une année publiée par la cartographie ;
+      // en revenant vers un agrégat, l'année choisie avant, si elle avait été forcée (mémoire de page)
+      let year = S.year;
+      if (p === 'pathologies') {
+        year = anneeDesDonnees(M, p, S.year);
+        this.anneeAvantPathologies = year !== S.year ? { avant: S.year, forcee: year } : null;
+      } else if (this.anneeAvantPathologies) {
+        if (S.year === this.anneeAvantPathologies.forcee) year = this.anneeAvantPathologies.avant;
+        this.anneeAvantPathologies = null;
+      }
+      this.setState({ perimetre: p, year, ...VUE_ENSEMBLE, comparer: null, hoverNode: null, yOver: {}, z: 1, px: 0, py: 0 });
       return;
     }
     // bande d'un secteur (chemin par secteur) : en ONDAM, son bloc
