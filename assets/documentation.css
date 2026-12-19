@@ -23,7 +23,7 @@ a:hover { text-decoration-thickness: 2px; }
 /* Bandeau toujours visible (version 0.30.2) : il reste en haut quand la page
    défile ; les ancres s'arrêtent sous lui. */
 .doc-entete { background: var(--panel); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
-html { scroll-padding-top: var(--hauteur-entete, 120px); }
+html { scroll-padding-top: calc(var(--hauteur-entete, 120px) + var(--hauteur-recherche, 0px)); }
 .doc-entete-interieur { max-width: 60rem; margin: 0 auto; padding: 14px 16px 0; }
 .doc-marque { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; justify-content: space-between; }
 .doc-marque .surtitre { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
@@ -269,3 +269,19 @@ code { overflow-wrap: anywhere; }
 .sous-partie { margin: 1.2rem 0 1.6rem; }
 .aide-titre { font-weight: 600; margin: 0 0 4px; }
 #bug-technique { margin: 0; padding-left: 1.2rem; overflow-wrap: anywhere; }
+
+/* Glossaire (version 0.74.2) : sigles du sommaire par lettre, recherche collée sous le bandeau */
+.doc-sommaire-lettres { display: flex; flex-wrap: wrap; gap: 2px; padding: 4px 0 6px 30px; }
+.doc-sommaire-lettre-bouton {
+  min-width: 26px; height: 26px; padding: 0 4px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel);
+  font: inherit; font-size: 13px; font-weight: 600; color: var(--accent-fort); cursor: pointer;
+}
+.doc-sommaire-lettre-bouton[aria-expanded="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.doc-sommaire-lettre-bouton:hover { border-color: var(--accent); }
+.doc-sommaire-niveau3 a { padding-left: 34px; font-size: 13.5px; color: var(--muted); }
+.doc-sommaire-par-lettres { list-style: none; }
+.glossaire-recherche { position: sticky; top: calc(var(--hauteur-entete, 120px) - 8px); z-index: 12; box-shadow: 0 6px 10px -8px rgba(28, 37, 48, .35); padding: 8px 12px; }
+.glossaire-recherche label { display: inline; margin-right: 8px; }
+.glossaire-etat { display: inline; margin: 0 0 0 8px; }
+.glossaire-recherche input { margin: 4px 0 2px; }
+@media print { .glossaire-recherche { position: static; } }

@@ -22,6 +22,9 @@ function ajusterBandeau() {
   if (entete) {
     document.documentElement.style.setProperty('--hauteur-entete', entete.offsetHeight + sousBandeau + 8 + 'px');
     document.documentElement.style.setProperty('--hauteur-entete-seule', entete.offsetHeight + 'px');
+    // recherche du glossaire, collée sous le bandeau (version 0.74.2) : les ancres s'arrêtent sous elle
+    const recherche = document.querySelector('.glossaire-recherche');
+    document.documentElement.style.setProperty('--hauteur-recherche', (recherche ? recherche.offsetHeight : 0) + 'px');
   }
   const liste = document.querySelector('.doc-nav ul'), courant = document.querySelector('.doc-nav [aria-current="page"]');
   if (liste && courant && liste.scrollWidth > liste.clientWidth) {

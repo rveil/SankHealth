@@ -243,3 +243,14 @@ Dossier `contact-0.74/`.
 | `contacter-1440`, `contacter-390` | Page « Contacter l’auteur » : trois chapitres (signaler un problème, en deux formulaires ; soumettre une idée ; autres demandes), sommaire. |
 | `contacter-bug-1440` | « Quelque chose s’affiche mal » : informations techniques montrées avant l’envoi. |
 | `fiche-signaler-1440` | Fiche « Hôpitaux publics », onglet « Sources » : lien « Signaler un problème ». |
+
+# Glossaire — version 0.74.2
+
+Dossier `glossaire-0.74/` (ajouts).
+
+| Capture | Ce qu'elle montre |
+|---|---|
+| `glossaire-sommaire-replie-1440` | Sommaire : trois catégories, la première dépliée en rangée de lettres, aucune lettre ouverte. |
+| `glossaire-lettre-c-1440` | Lettre « C » des sigles dépliée. |
+| `glossaire-recherche-collee-1440` | Recherche collée sous le bandeau après défilement ; catégorie et lettre de l’entrée en cours dépliées. |
+| `glossaire-390-recherche-collee`, `glossaire-390-sommaire` | Téléphone : recherche sous la ligne du sommaire ; sommaire ouvert, lettre en cours dépliée. |

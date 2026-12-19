@@ -76,7 +76,34 @@ export function construireSommaire() {
   const liens = [];
   const ouvertsALaMain = new Set();
   let n = 0;
-  const branche = (liste, niveau) => creer('ul', { class: 'doc-sommaire-niveau' + niveau }, liste.map(x => {
+  // Longue liste de sections (les sigles du glossaire, version 0.74.2) : une rangée
+  // de lettres cliquables, puis les entrées de chaque lettre, repliées sauf la
+  // lettre en cours et celles ouvertes à la main.
+  const lettresOuvertes = new Set();
+  const lettreDe = t => { const c = String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().charAt(0).toUpperCase(); return /[A-Z]/.test(c) ? c : '#'; };
+  const parLettres = (liste) => {
+    const groupes = new Map();
+    for (const x of liste) { const l = lettreDe(x.texte); if (!groupes.has(l)) groupes.set(l, []); groupes.get(l).push(x); }
+    const ul = creer('ul', { class: 'doc-sommaire-niveau2 doc-sommaire-par-lettres' });
+    const rangee = creer('div', { class: 'doc-sommaire-lettres', role: 'group', 'aria-label': 'Lettres' });
+    ul.append(creer('li', { class: 'doc-sommaire-rangee' }, rangee));
+    for (const [l, xs] of groupes) {
+      const id = 'doc-sommaire-lettre-' + (++n);
+      const b = creer('button', { type: 'button', class: 'doc-sommaire-lettre-bouton', 'data-lettre': l, 'aria-expanded': 'false', 'aria-controls': id, 'aria-label': `Lettre ${l} (${xs.length})` }, l);
+      const li = creer('li', { class: 'doc-sommaire-lettre', id, 'data-lettre': l }, branche(xs, 3));
+      li.hidden = true;
+      b.addEventListener('click', () => {
+        const ouvrir = b.getAttribute('aria-expanded') !== 'true';
+        if (ouvrir) lettresOuvertes.add(id); else lettresOuvertes.delete(id);
+        appliquerLettres();
+      });
+      rangee.append(b);
+      ul.append(li);
+    }
+    return ul;
+  };
+  const SEUIL_LETTRES = 20;
+  const branche = (liste, niveau) => (niveau === 2 && liste.length > SEUIL_LETTRES) ? parLettres(liste) : creer('ul', { class: 'doc-sommaire-niveau' + niveau }, liste.map(x => {
     const a = creer('a', { href: '#' + x.cible.id }, x.texte);
     liens.push({ a, noeud: x });
     const li = creer('li', {}, a);
@@ -105,6 +132,23 @@ export function construireSommaire() {
     sous.hidden = !ouvrir;
   }
 
+  let lettreCourante = null;
+  // Lettres dépliées : la lettre en cours, celles ouvertes à la main ; pendant
+  // une recherche dans la page, celles qui ont des entrées retenues.
+  function appliquerLettres() {
+    const recherche = nav && nav.dataset.recherche === 'oui';
+    for (const li of liste.querySelectorAll('.doc-sommaire-lettre')) {
+      const cle = li.id;
+      const visibles = [...li.querySelectorAll('li')].some(x => !x.hidden);
+      const ouvert = recherche ? visibles : (cle === lettreCourante || lettresOuvertes.has(cle));
+      li.hidden = !ouvert;
+      const b = liste.querySelector(`.doc-sommaire-lettre-bouton[aria-controls="${cle}"]`);
+      b.setAttribute('aria-expanded', String(ouvert));
+      b.hidden = recherche && !visibles;
+      b.classList.toggle('courante', cle === lettreCourante);
+    }
+  }
+  document.addEventListener('sommaire:recherche', e => { nav.dataset.recherche = e.detail && e.detail.active ? 'oui' : 'non'; appliquerLettres(); });
   const liste = branche(noeuds, 1);
   liste.id = 'doc-sommaire-liste';
   const courantTexte = creer('span', { class: 'doc-sommaire-courant' });
@@ -153,7 +197,7 @@ export function construireSommaire() {
   // de la hauteur de lecture). Recalculée quand un titre franchit la bande
   // observée (IntersectionObserver), et à chaque changement d'ancre.
   let courant = null;
-  const hauteurEntete = () => (document.querySelector('.doc-entete')?.offsetHeight || 0) + (large.matches ? 0 : bouton.offsetHeight + 1); // la liste dépliée ne compte pas
+  const hauteurEntete = () => (document.querySelector('.doc-entete')?.offsetHeight || 0) + (large.matches ? 0 : bouton.offsetHeight + 1) + (document.querySelector('.glossaire-recherche')?.offsetHeight || 0); // la liste dépliée ne compte pas
   function majCourant() {
     const ligne = hauteurEntete() + Math.min(160, innerHeight / 4);
     let choisi = liens[0];
@@ -175,10 +219,14 @@ export function construireSommaire() {
     const liRacine = choisi.a.closest('.doc-sommaire-niveau1 > li');
     // seul le chapitre en cours se déplie de lui-même ; ceux ouverts à la main restent ouverts
     for (const li of liste.querySelectorAll(':scope > li.a-enfants')) deplier(li, li === liRacine || ouvertsALaMain.has(li));
+    // lettre de la section en cours dépliée (glossaire)
+    const liLettre = choisi.a.closest('.doc-sommaire-lettre');
+    lettreCourante = liLettre ? liLettre.id : null;
+    appliquerLettres();
     // chapitre de la section en cours signalé ; au téléphone, « Chapitre › Section »
     for (const li of liste.querySelectorAll(':scope > li')) li.classList.toggle('chapitre-courant', li === liRacine);
     const chapitre = liRacine.querySelector(':scope > a').textContent;
-    courantTexte.textContent = choisi.a.closest('.doc-sommaire-niveau2') ? `${chapitre} › ${choisi.a.textContent}` : chapitre;
+    courantTexte.textContent = choisi.a.closest('li').parentElement !== liste ? `${chapitre} › ${choisi.a.textContent}` : chapitre;
     // la ligne surlignée reste visible dans la colonne
     if (large.matches) {
       const r = choisi.a.getBoundingClientRect(), n2 = nav.getBoundingClientRect();
