@@ -11,7 +11,7 @@ import { gabarit } from './donnees.js';
 import { fmt, pct, fmtEuros, pctEcart } from './format.js';
 import { contexte, effectif, honorairesParProfessionnel } from './perspective.js';
 import { groupesPathologies, bullesPathologies, comparaisonInternationale, messageInternational, resteAChargeDeciles, messagesDeciles, balanceSante, messageBalance, evolutionOndam } from './contexte.js';
-import { etatParDefaut } from './etat.js';
+import { etatParDefaut, anneeDesDonnees } from './etat.js';
 import { grapheDeLaVue } from './vue.js';
 import { reperesDuNoeud } from './exercice-coordonne.js';
 
@@ -232,6 +232,8 @@ export function etatEtape(modele, parcours, i, etatCourant) {
   const etape = parcours.etapes[i];
   const d = etatParDefaut(modele);
   const e = { ...d, theme: etatCourant.theme, year: etatCourant.year, ...etape.etat, parcours: parcours.id, etape: i, panneau: etape.etat.panneau || null };
+  // vue « Pathologies » (version 0.72.1) : une année publiée par la cartographie
+  e.year = anneeDesDonnees(modele, e.perimetre, e.year);
   if (etape.etat.comparer === 'debut') e.comparer = +Object.keys(modele.YEARS).sort()[0];
   if (e.comparer === e.year) e.comparer = null;
   return e;

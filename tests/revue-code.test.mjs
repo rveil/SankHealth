@@ -19,7 +19,8 @@ test('Pathologies : l’année de comparaison ne peut pas être l’année affic
   // hors Pathologies, rien ne change : 2025 est publiée
   assert.equal(lireEtat('?annee=2024&comparer=2025', modele).comparer, 2025);
   assert.equal(lireEtat('?annee=2025&comparer=2024', modele).comparer, 2024);
-  assert.deepEqual(lireEtat('?perimetre=pathologies&annee=2025&comparer=2024', modele), { ...DEF, perimetre: 'pathologies' });
+  // version 0.72.1 : l'année devient la dernière publiée par la cartographie
+  assert.deepEqual(lireEtat('?perimetre=pathologies&annee=2025&comparer=2024', modele), { ...DEF, perimetre: 'pathologies', year: 2024 });
 });
 
 test('comparaisonPossible : règle partagée par l’adresse et les puces d’année', () => {

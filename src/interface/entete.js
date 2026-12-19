@@ -36,7 +36,10 @@ export function Bandeau({ app, bandeau }) {
   const pathos = S.perimetre === 'pathologies';
   const choisirAnnee = y => app.setState({ year: +y, yOver: {}, comparer: comparaisonPossible(M, S.perimetre, +y, S.comparer) ? S.comparer : null });
   // puces des années ; au téléphone, une liste (version 0.71.0)
-  const annees = Object.keys(M.YEARS).map(y => html`<${Puce} label=${y} actif=${String(S.year) === y} onClick=${() => choisirAnnee(y)} />`);
+  // vue « Pathologies » (version 0.72.1) : les années que la cartographie ne publie pas sont grisées
+  const nonPubliee = y => pathos && M.PATHOLOGIES && !M.PATHOLOGIES.annees().includes(+y);
+  const raison = y => `${y}\u00a0: pas encore publiée par la cartographie`;
+  const annees = Object.keys(M.YEARS).map(y => html`<${Puce} label=${y} actif=${String(S.year) === y} desactive=${nonPubliee(y)} titre=${nonPubliee(y) ? raison(y) : null} onClick=${() => choisirAnnee(y)} />`);
 
   // Périmètres : les trois agrégats, avec leur montant, sont le sélecteur ;
   // depuis la version 0.46.0, une quatrième tuile ouvre la vue « Pathologies »
@@ -68,7 +71,7 @@ export function Bandeau({ app, bandeau }) {
       <div class="libelle" id="hf-titre-annee">Année</div>
       <div class="hf-puces">${annees}</div>
       ${S.integre ? null : html`<select class="hf-select hf-annee-liste" id="hf-annee" aria-labelledby="hf-titre-annee" value=${String(S.year)} onChange=${e => choisirAnnee(e.target.value)}>
-        ${Object.keys(M.YEARS).map(y => html`<option value=${y}>${y}${M.YEARS[y].provisoire ? ' (prov.)' : ''}</option>`)}
+        ${Object.keys(M.YEARS).map(y => html`<option value=${y} disabled=${nonPubliee(y)} aria-label=${nonPubliee(y) ? raison(y) : null}>${y}${nonPubliee(y) ? ' (non publiée)' : M.YEARS[y].provisoire ? ' (prov.)' : ''}</option>`)}
       </select>`}
       <div class=${'reglage-note' + (pathos && bandeau.decalee ? ' decalee' : '')}>${pathos && bandeau.decalee ? `Pathologies : ${bandeau.annee}` : Y.provisoire ? `Données ${S.year} provisoires` : ESPACE}</div>
       <${Comparer} app=${app} />
@@ -117,12 +120,14 @@ export function Bandeau({ app, bandeau }) {
 function Comparer({ app }) {
   const S = app.state, M = app.props.modele;
   const pathos = S.perimetre === 'pathologies';
-  const annees = (pathos ? M.PATHOLOGIES.annees().map(String) : Object.keys(M.YEARS)).filter(y => +y !== +app.anneeVue());
+  // vue « Pathologies » : toutes les années, celles que la cartographie ne publie pas grisées (version 0.72.1)
+  const publiees = pathos ? M.PATHOLOGIES.annees().map(String) : Object.keys(M.YEARS);
+  const annees = (pathos ? Object.keys(M.YEARS) : publiees).filter(y => +y !== +app.anneeVue());
   return html`<div class="hf-comparer">
     <label for="hf-comparer">Comparer à</label>
     <select class="hf-select" id="hf-comparer" value=${S.comparer == null ? '' : String(S.comparer)} onChange=${e => app.setState({ comparer: e.target.value ? +e.target.value : null })}>
       <option value="">aucune</option>
-      ${annees.map(y => html`<option value=${y}>${y}</option>`)}
+      ${annees.map(y => publiees.includes(y) ? html`<option value=${y}>${y}</option>` : html`<option value=${y} disabled aria-label=${`${y}\u00a0: pas encore publiée par la cartographie`}>${y} (non publiée)</option>`)}
     </select>
   </div>`;
 }
