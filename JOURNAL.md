@@ -2,6 +2,17 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.74.2 — 19 décembre 2026
+
+Glossaire (demandes de l’auteur).
+
+- **Onglet** : « Glossaire » vient après « Écarts et incohérences ».
+- **Recherche** : le champ reste en haut de la page au défilement, sous le bandeau.
+- **Sommaire** : les trois catégories restent visibles, repliées sauf celle de l’entrée en cours ; dans chacune, une rangée de lettres donne accès aux entrées, et seule la lettre en cours se déplie. La recherche filtre aussi les lettres.
+- **Entrée « amont »**, en pendant d’« aval » : la partie du diagramme qui va des financeurs aux offreurs ; c’est aussi le nom du réglage « Couleur des flux : Amont ».
+- **Tests** : ordre des onglets, recherche collante, sommaire regroupé par lettre, entrée « amont » et renvois croisés.
+- **À valider par l’auteur** : rien de particulier.
+
 ## 0.74.1 — 19 décembre 2026
 
 - **Survol d’un bloc** : la vignette (nom, montant, part, mini-courbe des années, consigne de clic) disparaît, redondante avec la fiche et son onglet « Évolution » (demande de l’auteur). Le survol met toujours en avant les flux du bloc et leurs montants ; le nom accessible des blocs ne change pas.
