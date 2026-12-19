@@ -1,0 +1,86 @@
+specialites_agregees;specialites;exercice;effectif_2021;effectif_2022;effectif_2023;effectif_2024;effectif_2025;effectif_2026
+00-Ensemble;00-Ensemble;0-Ensemble;227946;228858;230143;233416;237214;242185
+00-Ensemble;00-Ensemble;1-Libéral;100428;100099;100417;100117;100739;101088
+00-Ensemble;00-Ensemble;2-Mixte;27470;27411;27710;29120;29759;32089
+00-Ensemble;00-Ensemble;3-Salarié hospitalier;67936;69060;69122;70312;72283;73887
+00-Ensemble;00-Ensemble;4-Autre Salarié;32112;32288;32894;33867;34433;35121
+1-Médecine générale;00-Ensemble;0-Ensemble;100621;99941;99457;99009;100019;100974
+1-Médecine générale;00-Ensemble;1-Libéral;57533;57033;56738;55747;55841;55281
+1-Médecine générale;00-Ensemble;2-Mixte;8365;8437;8567;9308;9696;11225
+1-Médecine générale;00-Ensemble;3-Salarié hospitalier;17652;17495;17054;16552;16885;16549
+1-Médecine générale;00-Ensemble;4-Autre Salarié;17071;16976;17098;17402;17597;17919
+1-Médecine générale;01-Médecine générale;0-Ensemble;100621;99941;99457;99009;100019;100974
+1-Médecine générale;01-Médecine générale;1-Libéral;57533;57033;56738;55747;55841;55281
+1-Médecine générale;01-Médecine générale;2-Mixte;8365;8437;8567;9308;9696;11225
+1-Médecine générale;01-Médecine générale;3-Salarié hospitalier;17652;17495;17054;16552;16885;16549
+1-Médecine générale;01-Médecine générale;4-Autre Salarié;17071;16976;17098;17402;17597;17919
+2-Autres spécialités;00-Ensemble;0-Ensemble;127325;128917;130686;134407;137195;141211
+2-Autres spécialités;00-Ensemble;1-Libéral;42895;43066;43679;44370;44898;45807
+2-Autres spécialités;00-Ensemble;2-Mixte;19105;18974;19143;19812;20063;20864
+2-Autres spécialités;00-Ensemble;3-Salarié hospitalier;50284;51565;52068;53760;55398;57338
+2-Autres spécialités;00-Ensemble;4-Autre Salarié;15041;15312;15796;16465;16836;17202
+2-Autres spécialités;02-Chirurgie;0-Ensemble;13788;13956;13952;14139;14332;14572
+2-Autres spécialités;02-Chirurgie;1-Libéral;5604;5679;5774;5939;6059;6187
+2-Autres spécialités;02-Chirurgie;2-Mixte;2873;2878;2956;3030;3076;3144
+2-Autres spécialités;02-Chirurgie;3-Salarié hospitalier;4814;4873;4688;4580;4586;4638
+2-Autres spécialités;02-Chirurgie;4-Autre Salarié;497;526;534;590;611;603
+2-Autres spécialités;03-Ophtalmologie;0-Ensemble;5826;5794;5749;5825;5981;6119
+2-Autres spécialités;03-Ophtalmologie;1-Libéral;3568;3454;3412;3390;3419;3510
+2-Autres spécialités;03-Ophtalmologie;2-Mixte;1330;1314;1316;1332;1358;1387
+2-Autres spécialités;03-Ophtalmologie;3-Salarié hospitalier;469;505;404;406;417;396
+2-Autres spécialités;03-Ophtalmologie;4-Autre Salarié;459;521;617;697;787;826
+2-Autres spécialités;04-Oto-rhino-laryngologie;0-Ensemble;2999;2996;2963;2937;2933;2962
+2-Autres spécialités;04-Oto-rhino-laryngologie;1-Libéral;1322;1302;1310;1303;1314;1333
+2-Autres spécialités;04-Oto-rhino-laryngologie;2-Mixte;860;833;814;792;786;769
+2-Autres spécialités;04-Oto-rhino-laryngologie;3-Salarié hospitalier;657;685;655;649;621;656
+2-Autres spécialités;04-Oto-rhino-laryngologie;4-Autre Salarié;160;176;184;193;212;204
+2-Autres spécialités;05-Anesthésie-Réanimation;0-Ensemble;12215;12523;12763;13273;13536;13980
+2-Autres spécialités;05-Anesthésie-Réanimation;1-Libéral;3636;3687;3693;3727;3761;3826
+2-Autres spécialités;05-Anesthésie-Réanimation;2-Mixte;959;975;1085;1202;1264;1382
+2-Autres spécialités;05-Anesthésie-Réanimation;3-Salarié hospitalier;6878;7051;7124;7443;7617;7895
+2-Autres spécialités;05-Anesthésie-Réanimation;4-Autre Salarié;742;810;861;901;894;877
+2-Autres spécialités;06-Cardiologie;0-Ensemble;7410;7335;7357;7437;7557;7704
+2-Autres spécialités;06-Cardiologie;1-Libéral;3330;3336;3435;3490;3503;3562
+2-Autres spécialités;06-Cardiologie;2-Mixte;1843;1854;1817;1850;1876;1932
+2-Autres spécialités;06-Cardiologie;3-Salarié hospitalier;1891;1808;1720;1696;1747;1760
+2-Autres spécialités;06-Cardiologie;4-Autre Salarié;346;337;385;401;431;450
+2-Autres spécialités;07-Dermatologie;0-Ensemble;3806;3752;3729;3714;3700;3698
+2-Autres spécialités;07-Dermatologie;1-Libéral;2195;2119;2100;2046;2023;2005
+2-Autres spécialités;07-Dermatologie;2-Mixte;777;762;772;798;764;797
+2-Autres spécialités;07-Dermatologie;3-Salarié hospitalier;621;646;636;633;659;633
+2-Autres spécialités;07-Dermatologie;4-Autre Salarié;213;225;221;237;254;263
+2-Autres spécialités;08-Gastro-entérologie;0-Ensemble;3902;3844;3807;3905;3927;3998
+2-Autres spécialités;08-Gastro-entérologie;1-Libéral;1390;1400;1389;1389;1412;1416
+2-Autres spécialités;08-Gastro-entérologie;2-Mixte;773;732;724;704;715;739
+2-Autres spécialités;08-Gastro-entérologie;3-Salarié hospitalier;1554;1523;1503;1596;1590;1629
+2-Autres spécialités;08-Gastro-entérologie;4-Autre Salarié;185;189;191;216;210;214
+2-Autres spécialités;09-Gynécologie;0-Ensemble;7763;7749;7709;7735;7820;8017
+2-Autres spécialités;09-Gynécologie;1-Libéral;3245;3219;3160;3144;3151;3184
+2-Autres spécialités;09-Gynécologie;2-Mixte;1679;1586;1552;1551;1530;1592
+2-Autres spécialités;09-Gynécologie;3-Salarié hospitalier;2364;2455;2476;2521;2577;2673
+2-Autres spécialités;09-Gynécologie;4-Autre Salarié;475;489;521;519;562;568
+2-Autres spécialités;10-Pédiatrie;0-Ensemble;8892;8995;9066;9284;9512;9848
+2-Autres spécialités;10-Pédiatrie;1-Libéral;2081;2099;2107;2099;2130;2136
+2-Autres spécialités;10-Pédiatrie;2-Mixte;1107;1094;1101;1168;1138;1228
+2-Autres spécialités;10-Pédiatrie;3-Salarié hospitalier;4668;4778;4804;4912;5119;5343
+2-Autres spécialités;10-Pédiatrie;4-Autre Salarié;1036;1024;1054;1105;1125;1141
+2-Autres spécialités;11-Pneumologie;0-Ensemble;3213;3200;3212;3257;3326;3445
+2-Autres spécialités;11-Pneumologie;1-Libéral;790;793;817;815;845;894
+2-Autres spécialités;11-Pneumologie;2-Mixte;490;476;472;474;480;485
+2-Autres spécialités;11-Pneumologie;3-Salarié hospitalier;1688;1685;1668;1697;1719;1776
+2-Autres spécialités;11-Pneumologie;4-Autre Salarié;245;246;255;271;282;290
+2-Autres spécialités;12-Psychiatrie;0-Ensemble;15560;15516;15582;15874;15989;16199
+2-Autres spécialités;12-Psychiatrie;1-Libéral;4515;4541;4607;4711;4705;4768
+2-Autres spécialités;12-Psychiatrie;2-Mixte;1902;1872;1862;1902;1955;1995
+2-Autres spécialités;12-Psychiatrie;3-Salarié hospitalier;7102;7086;7044;7128;7202;7241
+2-Autres spécialités;12-Psychiatrie;4-Autre Salarié;2041;2017;2069;2133;2127;2195
+2-Autres spécialités;13-Plateaux techniques;0-Ensemble;15503;15674;15829;16098;16340;16639
+2-Autres spécialités;13-Plateaux techniques;1-Libéral;7434;7437;7638;7818;7973;8147
+2-Autres spécialités;13-Plateaux techniques;2-Mixte;2231;2272;2253;2415;2441;2589
+2-Autres spécialités;13-Plateaux techniques;3-Salarié hospitalier;4792;4907;4886;4832;4899;4905
+2-Autres spécialités;13-Plateaux techniques;4-Autre Salarié;1046;1058;1052;1033;1027;998
+2-Autres spécialités;14-Autre spécialité;0-Ensemble;26448;27583;28968;30929;32242;34030
+2-Autres spécialités;14-Autre spécialité;1-Libéral;3785;4000;4237;4499;4603;4839
+2-Autres spécialités;14-Autre spécialité;2-Mixte;2281;2326;2419;2594;2680;2825
+2-Autres spécialités;14-Autre spécialité;3-Salarié hospitalier;12786;13563;14460;15667;16645;17793
+2-Autres spécialités;14-Autre spécialité;4-Autre Salarié;7596;7694;7852;8169;8314;8573
