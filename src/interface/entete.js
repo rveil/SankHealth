@@ -21,7 +21,7 @@ export function Entete({ app }) {
       <p class="chapo">Survolez un bloc pour voir les flux et les montants, cliquez dessus pour ouvrir sa fiche détaillée, cliquez à nouveau pour zoomer et explorer son contenu.</p>
     </div>
     <div class="hf-entrees">
-      ${videoDisponible() ? html`<button type="button" class="hf-outil hf-video-bouton" aria-haspopup="dialog" title="Vidéo de présentation, sous-titrée" onClick=${() => app.setState({ panneau: 'video' })}>Vidéo</button>` : null}
+      ${videoDisponible() ? html`<button type="button" class="hf-outil hf-video-bouton" aria-haspopup="dialog" aria-label="Vidéo de présentation" title="Vidéo de présentation, sous-titrée" onClick=${() => app.setState({ panneau: 'video' })}><span class="hf-video-long">Vidéo de présentation</span><span class="hf-video-court" aria-hidden="true">Vidéo</span></button>` : null}
       <button type="button" class="hf-outil hf-demo-bouton" title="Démo générale : l’outil en quelques vues commentées" onClick=${() => lancerDemo(app)}>Démo</button>
       <button type="button" class="hf-outil hf-explorer-bouton" aria-keyshortcuts="/" title="Explorer et rechercher (touche /)" onClick=${() => app.setState({ panneau: 'explorer', ongletExplorer: null })}>Explorer</button>
       <button type="button" class="hf-outil hf-thematiques-bouton" aria-haspopup="dialog" title="Parcours thématiques : ONDAM, médecins, hôpital, pathologies, destinations, fonctionnalités" onClick=${() => app.setState({ panneau: 'parcours' })}>Thématiques</button>
