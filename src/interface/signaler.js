@@ -1,7 +1,8 @@
-// Lien « Signaler une erreur » (version 0.74) : en bas de l'onglet « Sources »
+// Lien « Signaler un problème » (version 0.74) : en bas de l'onglet « Sources »
 // d'une fiche et des fenêtres « i » des tuiles. Au clic, il prépare le courriel
 // « [Erreur] » prérempli (bloc et identifiant, année et périmètre, montant et
-// statut, lien exact de la vue), adresse assemblée à ce moment-là
+// statut, lien exact de la vue, puis une ligne pour un problème d'affichage avec
+// le navigateur, la taille de la fenêtre et le style), adresse assemblée à ce moment-là
 // (../contact.js) ; rien n'est envoyé ni stocké. Sans messagerie, son adresse
 // de repli ouvre la page « Contacter l'auteur » avec les mêmes champs remplis.
 import { html } from './html.js';
@@ -17,6 +18,8 @@ export function champsErreur(app, { bloc, identifiant, montant, statut }) {
     vue: [perim ? perim.libelle : S.perimetre, app.anneeVue ? app.anneeVue() : S.year, bloc].filter(Boolean).join(' · '),
     lien: typeof location !== 'undefined' ? location.href : '',
     version: D.site ? D.site.version : '',
+    // informations techniques, sous la ligne « Si c'est un problème d'affichage, dites-le ici »
+    technique: typeof navigator !== 'undefined' ? { navigateur: navigator.userAgent, fenetre: `${innerWidth} × ${innerHeight} px`, style: S.theme } : null,
   };
 }
 
@@ -29,5 +32,5 @@ export function LienSignaler({ app, ...bloc }) {
     ev.preventDefault();
     location.href = lienMailto(destinataire(), composerErreur(champsErreur(app, bloc)));
   };
-  return html`<p class="hf-signaler"><a href=${repli} onClick=${ouvrir}>Signaler une erreur sur ${bloc.cible || 'ce bloc'}</a><span class="hf-invisible"> (ouvre votre messagerie)</span></p>`;
+  return html`<p class="hf-signaler"><a href=${repli} onClick=${ouvrir}>Signaler un problème${bloc.cible ? ' sur ' + bloc.cible : ''}</a><span class="hf-invisible"> (ouvre votre messagerie)</span></p>`;
 }

@@ -266,3 +266,6 @@ code { overflow-wrap: anywhere; }
 .chapitre .formulaire { margin-top: .6rem; }
 .profil-commun label { display: block; font-weight: 600; margin-bottom: 4px; }
 .profil-commun select { font: inherit; padding: 6px 8px; border: 1px solid #8a8f96; border-radius: 6px; background: #fff; color: var(--ink); max-width: 100%; }
+.sous-partie { margin: 1.2rem 0 1.6rem; }
+.aide-titre { font-weight: 600; margin: 0 0 4px; }
+#bug-technique { margin: 0; padding-left: 1.2rem; overflow-wrap: anywhere; }

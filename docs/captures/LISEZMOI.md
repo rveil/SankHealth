@@ -240,5 +240,6 @@ Dossier `contact-0.74/`.
 
 | Capture | Ce qu'elle montre |
 |---|---|
-| `contacter-1440`, `contacter-390` | Page « Contacter l’auteur » : trois chapitres (signaler une erreur, soumettre une idée, autres demandes), sommaire. |
-| `fiche-signaler-1440` | Fiche « Hôpitaux publics », onglet « Sources » : lien « Signaler une erreur sur ce bloc ». |
+| `contacter-1440`, `contacter-390` | Page « Contacter l’auteur » : trois chapitres (signaler un problème, en deux formulaires ; soumettre une idée ; autres demandes), sommaire. |
+| `contacter-bug-1440` | « Quelque chose s’affiche mal » : informations techniques montrées avant l’envoi. |
+| `fiche-signaler-1440` | Fiche « Hôpitaux publics », onglet « Sources » : lien « Signaler un problème ». |

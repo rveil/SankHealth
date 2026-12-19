@@ -25,7 +25,7 @@
   </header>
   <main id="contenu">
     <h1>Contacter l’auteur</h1>
-    <p class="chapo">Une erreur dans un chiffre, une idée d’évolution, une question : chaque formulaire ci-dessous prépare un courriel à l’auteur, que votre messagerie envoie. Le site n’envoie rien et ne garde rien.</p>
+    <p class="chapo">Un chiffre faux, un problème d’affichage, une idée d’évolution, une question : chaque formulaire ci-dessous prépare un courriel à l’auteur, que votre messagerie envoie. Le site n’envoie rien et ne garde rien.</p>
     <div class="note">
       <p>N’indiquez ni information confidentielle, ni donnée concernant un patient. Les courriels sont relus chaque semaine et reportés sous forme de synthèse anonymisée (type, importance, profil, résumé reformulé, suite donnée) dans le fichier <a href="https://github.com/rveil/SankHealth/blob/main/docs/retours.md">docs/retours.md</a> du dépôt, qui est public, puis supprimés ; les corrections qui en découlent figurent dans les <a href="versions.html">Versions</a>. Votre nom et votre adresse ne sont jamais publiés. Avec un compte GitHub, vous pouvez aussi ouvrir une « issue » publique dans le <a href="https://github.com/rveil/SankHealth/issues">dépôt du site</a>.</p>
     </div>
@@ -42,9 +42,12 @@
       </select>
     </div>
 
-    <section class="chapitre" id="signaler-une-erreur" aria-labelledby="signaler-une-erreur-titre">
-      <h2 id="signaler-une-erreur-titre">Signaler une erreur</h2>
-      <p class="chapitre-intro">Un chiffre faux, un libellé trompeur, une source mal citée. Le plus utile : la vue concernée, le bloc ou le chiffre, l’année, la valeur attendue et sa source. Chaque fiche du diagramme a aussi un lien « Signaler une erreur » qui remplit ces champs.</p>
+    <section class="chapitre" id="signaler-un-probleme" aria-labelledby="signaler-un-probleme-titre">
+      <h2 id="signaler-un-probleme-titre">Signaler un problème</h2>
+      <p class="chapitre-intro">Un chiffre qui vous semble faux, ou quelque chose qui s’affiche mal. Chaque fiche du diagramme a aussi un lien « Signaler un problème » qui remplit le premier formulaire.</p>
+      <div class="sous-partie" id="signaler-une-erreur">
+      <h3 id="signaler-une-erreur-titre">Un chiffre me semble faux</h3>
+      <p>Le plus utile : la vue concernée, le bloc ou le chiffre, l’année, la valeur attendue et sa source.</p>
       <form id="form-erreur" class="formulaire" data-courriel="erreur" novalidate>
         <div class="champ">
           <label for="erreur-vue">Vue concernée</label>
@@ -94,6 +97,37 @@
         </div>
         <p><button type="submit" class="bouton">Préparer le courriel « Erreur »</button></p>
       </form>
+      </div>
+      <div class="sous-partie" id="signaler-un-affichage">
+      <h3 id="signaler-un-affichage-titre">Quelque chose s’affiche mal</h3>
+      <p>Décrivez ce qui s’affiche mal et ce que vous attendiez. Les informations techniques ci-dessous sont jointes au courriel ; vous les voyez et pouvez les modifier dans votre messagerie avant de l’envoyer.</p>
+      <form id="form-bug" class="formulaire" data-courriel="bug" novalidate>
+        <div class="champ">
+          <label for="bug-probleme">Ce qui s’affiche mal <span class="requis">(obligatoire)</span></label>
+          <textarea id="bug-probleme" name="probleme" rows="4" required></textarea>
+        </div>
+        <div class="champ">
+          <label for="bug-attendu">Ce qui était attendu</label>
+          <textarea id="bug-attendu" name="attendu" rows="3"></textarea>
+        </div>
+        <div class="champ">
+          <label for="bug-vue">Vue concernée</label>
+          <input id="bug-vue" name="vue" type="text" readonly aria-describedby="bug-vue-aide">
+          <p id="bug-vue-aide" class="aide">Remplie automatiquement quand vous venez du diagramme ; le lien exact de la vue est joint au courriel.</p>
+        </div>
+        <div class="champ">
+          <p class="aide-titre" id="bug-technique-titre">Informations techniques jointes</p>
+          <ul id="bug-technique" class="aide" aria-labelledby="bug-technique-titre"><li>Navigateur, taille de la fenêtre, style du diagramme, version du site et page d’origine : affichés ici quand la page est chargée.</li></ul>
+        </div>
+        <p class="erreur-formulaire" role="alert" hidden></p>
+        <div class="repli note" hidden>
+          <p>Si votre messagerie ne s’est pas ouverte, copiez ce texte et envoyez-le à l’adresse <strong class="repli-adresse"></strong> :</p>
+          <pre class="repli-texte" tabindex="0"></pre>
+          <p><button type="button" class="bouton secondaire copier">Copier le texte</button> <span class="copie-etat" role="status"></span></p>
+        </div>
+        <p><button type="submit" class="bouton">Préparer le courriel « Bug »</button></p>
+      </form>
+      </div>
     </section>
 
     <section class="chapitre" id="soumettre-une-idee" aria-labelledby="soumettre-une-idee-titre">

@@ -23,7 +23,18 @@ const pied = ({ vue, lien, profil, version }) => [
   ligne('Version du site', version || 'inconnue'),
 ].filter(l => l != null);
 
-// « Signaler une erreur » : objet « [Erreur] … », corps structuré ; les rubriques
+// Informations techniques (version 0.74) : navigateur, taille de la fenêtre,
+// style du diagramme, version et page d'origine. Elles figurent en clair dans le
+// courriel, que le lecteur voit avant de l'envoyer ; le site ne les envoie pas.
+export function lignesTechniques(t = {}) {
+  return [
+    ligne('Navigateur', t.navigateur || 'inconnu'),
+    ligne('Taille de la fenêtre', t.fenetre || 'inconnue'),
+    ligne('Style du diagramme', t.style || 'par défaut'),
+  ];
+}
+
+// « Un chiffre me semble faux » : objet « [Erreur] … », corps structuré ; les rubriques
 // vides restent pour que le lecteur les complète dans sa messagerie.
 export function composerErreur(c) {
   const bloc = c.bloc ? `${c.bloc}${c.identifiant ? ` (identifiant ${c.identifiant})` : ''}` : '';
@@ -38,9 +49,24 @@ export function composerErreur(c) {
     '',
     'Commentaire :',
     String(c.commentaire || '').trim(),
+    // depuis une fiche : une ligne pour signaler plutôt un problème d'affichage, avec les informations techniques
+    ...(c.technique ? ['', 'Si c’est un problème d’affichage, dites-le ici :', '', ...lignesTechniques(c.technique)] : []),
     ...pied(c),
   ];
   return { objet, corps: corps.join('\n') };
+}
+
+// « Quelque chose s'affiche mal » : objet « [Bug] … », informations techniques jointes.
+export function composerBug(c) {
+  return {
+    objet: `[Bug] ${court(c.probleme || 'affichage')}`,
+    corps: [
+      'Ce qui s’affiche mal :', String(c.probleme || '').trim(), '',
+      'Ce qui était attendu :', String(c.attendu || '').trim(), '',
+      'Informations techniques :', ...lignesTechniques(c.technique),
+      ...pied(c),
+    ].join('\n'),
+  };
 }
 
 // « Soumettre une idée » : objet « [Idée] … ».
