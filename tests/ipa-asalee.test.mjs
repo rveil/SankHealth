@@ -108,6 +108,12 @@ test('onglet « Évolution » : la mention de série dit sa vraie source (Open D
   const ev = evolutionDeLaFiche(modele, donnees, etatParDefaut(modele), MEMBRE, null);
   assert.ok(ev.limites.includes('Série Open DAMIR (Assurance Maladie), année de traitement.'));
   assert.ok(!ev.limites.some(l => /Série de l’édition/.test(l)), 'pas de mention DREES seule pour IPA');
+  // année de traitement : pas de puce « année provisoire » ; reste et offreurs : puce ordinaire
+  assert.ok(ev.limites.includes('Année de traitement : les montants d’une année comprennent des soins des années précédentes.'));
+  assert.ok(!ev.limites.some(l => /année provisoire/.test(l)));
+  const evIde = evolutionDeLaFiche(modele, donnees, etatParDefaut(modele), OFFREUR, null);
+  assert.ok(!evIde.limites.some(l => /^Année de traitement/.test(l)));
+  if (modele.YEARS[ANNEES[ANNEES.length - 1]].provisoire) assert.ok(evIde.limites.some(l => /année provisoire/.test(l)));
   // reste : série de l'offreur moins les membres
   assert.match(mentionSerie(modele, donnees, PREFIXE_AUTRES + OFFREUR), /moins celle des membres détaillés.*Membres détaillés : série Open DAMIR/);
   // autres cas : parts d'autres sources, secteurs conventionnels, centres de santé (Open DAMIR), composantes de financeurs
