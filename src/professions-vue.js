@@ -43,3 +43,77 @@ export function bandeauProfessions(modele, annee) {
 
 // Montant du périmètre (fiche du périmètre, gabarits « {montant} »).
 export const montantPerimetre = (modele, annee) => remunerations(modele, annee).total;
+
+// ---- Fiche d'un bloc de la colonne des professions (version 0.75.0, lot 3) ----
+// Nature, rôle (data/textes.json, « professions »), méthode des clés de
+// répartition qui l'alimentent, repères (effectifs, revenus et salaires
+// moyens publiés) et sources. Les lignes suivent le format de la fiche.
+const SOURCES_CLES = { hospitaliers_medicaux: ['drees_es2026_effectifs', 'drees_demographie_ps'], cliniques: ['drees_effectifs_hosp_series', 'drees_es2026_effectifs'], officines: ['drees_demographie_ps', 'insee_esane_2023', 'insee_bts_series'], laboratoires: ['drees_demographie_ps', 'insee_esane_2023', 'insee_bts_series'] };
+const nf = n => Math.round(n).toLocaleString('fr-FR');
+const anneeCles = M => String(Math.max(...Object.values(M.cles).map(c => +c.annee || 0)));
+
+export function ficheMetier(modele, donnees, id) {
+  const M = modele.METIERS, T = (donnees.textes || {}).professions || {};
+  const x = M.parseId(id);
+  if (!x) return null;
+  if (x.type === 'autres') return { nature: 'Hors professions · emploi des ressources', role: (T.roles || {}).autres_emplois || '', aValider: !!T.a_valider, methode: null, lignes: [], sources: [] };
+  const prof = M.professionParId[x.profession];
+  // sous-professions couvertes par le bloc
+  const sous = M.SOUS.filter(s => s.profession === x.profession && (x.type === 'profession' || s.exercice === x.exercice) && (x.type !== 'sous' || s.id === x.sous));
+  const ids = new Set(sous.map(s => s.id));
+  const cles = Object.entries(M.cles).filter(([, c]) => Object.keys(c.valeurs).some(s => ids.has(s)));
+  const exercices = [...new Set(sous.map(s => s.exercice))];
+  const nature = x.type === 'profession' ? `Profession · ${exercices.length > 1 ? 'salariés et libéraux' : exercices[0] === 'salarie' ? 'salariés' : 'libéraux'}`
+    : x.type === 'exercice' ? `${prof.libelle} · ${x.exercice === 'salarie' ? 'salariés' : 'libéraux'}`
+      : `${prof.libelle} · ${x.exercice === 'salarie' ? 'salariés' : 'libéraux'} · sous-profession`;
+  const roleProf = (T.roles || {})[x.profession] || '';
+  const roleEx = exercices.length === 1 ? ((T.exercice || {})[exercices[0]] || '') : '';
+  const role = x.type === 'profession' ? [roleProf, roleEx].filter(Boolean).join(' ') : [`${M.libelle(id)}.`, roleEx].filter(Boolean).join(' ');
+  const methode = cles.length ? cles.map(([, c]) => c.methode).join(' ') : null;
+
+  // repères de la profession, filtrés par exercice
+  const R = M.reperes[x.profession] || {};
+  const lignes = [];
+  const sources = new Set(cles.flatMap(([k]) => SOURCES_CLES[k] || []));
+  const voit = ex => exercices.includes(ex);
+  const derniere = v => { const a = Math.max(...Object.keys(v).map(Number)); return { annee: a, valeur: v[a] }; };
+  if (R.effectifs && x.type !== 'sous') {
+    const e = R.effectifs, parts = [];
+    let texte;
+    if (e.total && x.type === 'profession') {
+      const t = derniere(e.total.valeurs);
+      if (e.liberal) parts.push(`${nf(e.liberal.valeurs[t.annee])} libéraux ou mixtes`);
+      if (e.salarie) parts.push(`${nf(e.salarie.valeurs[t.annee])} salariés`);
+      texte = `${nf(t.valeur)} en activité au 1er janvier ${t.annee}${parts.length ? ` (${parts.join(', ')})` : ''}`;
+    } else {
+      const ex = exercices.filter(z => e[z]);
+      texte = ex.map(z => { const d = derniere(e[z].valeurs); return `${nf(d.valeur)} ${z === 'salarie' ? 'salariés' : 'libéraux'} en ${d.annee}`; }).join(' ; ');
+    }
+    if (texte) {
+      const src = [e.total, e.liberal, e.salarie].filter(Boolean);
+      lignes.push({ id: 'effectifs', libelle: 'Effectifs', texte, statut: 'officiel', note: src[0].reference.replace(/ \(extrait [^)]*\)/, '') + '. Personnes et non équivalents temps plein ; un professionnel mixte compte une fois.' });
+      src.forEach(r => sources.add(r.source));
+    }
+  }
+  if (voit('liberal')) {
+    for (const [cle, r] of Object.entries(R.revenu_liberal || {})) {
+      if (x.type === 'sous' && !((cle === 'generalistes') === (x.sous === 'med_generalistes'))) continue;
+      const d = derniere(r.valeurs);
+      lignes.push({ id: 'revenu-' + cle, libelle: cle === 'generalistes' ? 'Revenu libéral moyen (généralistes)' : 'Revenu libéral moyen', texte: `${nf(d.valeur)} € par an en ${d.annee}, après charges, avant cotisations personnelles et impôt`, statut: 'officiel', note: r.reference.replace(/ \(extrait [^)]*\)/, '') + '. Professionnels conventionnés de 70 ans ou moins, installés avant l’année.' });
+      sources.add(r.source);
+    }
+    for (const [cle, r] of Object.entries(R.rnai || {})) {
+      if (x.type === 'sous' && !((cle === 'generalistes' && x.sous === 'med_generalistes') || (cle === 'specialistes' && x.sous === 'med_specialistes'))) continue;
+      if (x.type !== 'sous' && cle !== 'ensemble') continue;
+      const d = derniere(r.valeurs);
+      lignes.push({ id: 'rnai-' + cle, libelle: 'Revenu d’activité indépendante moyen', texte: `${nf(d.valeur)} € par an en ${d.annee} (CARMF)`, statut: 'officiel', note: r.reference.replace(/ \(chiffres[^)]*\)/, '').replace(/ ; extrait.*$/, '') + '. Assiette des cotisations sociales : bénéfices, rémunérations de gérance et primes Madelin.' });
+      sources.add(r.source);
+    }
+  }
+  if (voit('salarie') && R.salaire_hospitalier && (x.type !== 'sous' || /hospitali/.test(x.sous))) {
+    const r = R.salaire_hospitalier, d = derniere(r.valeurs);
+    lignes.push({ id: 'salaire', libelle: 'Salaire hospitalier moyen', texte: `${nf(d.valeur)} € net par mois en équivalent temps plein en ${d.annee}`, statut: 'officiel', note: r.reference.replace(/, p\. \d+ du PDF$/, '') + '.' });
+    sources.add(r.source);
+  }
+  return { nature, role, aValider: !!T.a_valider || !!prof.a_valider, methode, lignes, sources: [...sources], evolution: T.evolution ? T.evolution.replace('{annee}', anneeCles(M)) : null };
+}

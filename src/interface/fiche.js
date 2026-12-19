@@ -18,6 +18,7 @@ import { fmt, fmtPrecis, fmtFourchette, pct, pctFourchette, fmtEuros, fmtEcart, 
 import { estPerimetre, PREFIXE_PERIMETRE, evolution, evolutionMontree, rang, parFinanceur, financementAgregat, ratios, montantEntite } from '../perspective.js';
 import { LIBELLES_STATUT } from '../statut.js';
 import { texteDuNoeud } from '../fiches.js';
+import { ficheMetier } from '../professions-vue.js';
 import { Panneau } from './panneau.js';
 import { PRORATA } from '../filtres.js';
 import { estOrganisme, decomposerEntite, idEntiteOrganisme } from '../organismes.js';
@@ -115,9 +116,12 @@ export function contenuFiche(app, id) {
   // médecins libéraux par secteur conventionnel (version 0.53.0) : bande, ou bloc ventilable
   const secteurs = secteursDuNoeud(app, n);
   if (secteurs && secteurs.bande) { nature = secteurs.bande.nature; role = secteurs.bande.role; }
+  // bloc de la colonne des professions (version 0.75.0)
+  const metier = modele.METIERS && modele.METIERS.estNoeud(id) ? ficheMetier(modele, donnees, id) : null;
+  if (metier) { nature = metier.nature; role = metier.role; }
 
   return {
-    id, titre: n.label, nature, role, aValider: !!texte.a_valider, organismes,
+    id, titre: n.label, nature, role, aValider: metier ? metier.aValider : !!texte.a_valider, organismes, metier,
     // méthode du montant (répartition estimée, somme de postes, report d'un montant négatif…)
     modes,
     secteurs,
@@ -125,7 +129,7 @@ export function contenuFiche(app, id) {
     ondamVote: S.perimetre === 'ondam' ? voteDuNoeud(donnees, n, S.year) : null,
     // revalorisations tarifaires de l'offreur (version 0.67.0)
     revalorisations: S.perimetre === 'ondam' || S.perimetre === 'pathologies' ? [] : revalorisationsDe(donnees, modele, id),
-    methode: secteurs && secteurs.bande ? secteurs.bande.methode : niveau2 ? niveau2.methode : finInfo ? finInfo.methode : modeInfo ? modeInfo.methode : S.perimetre === 'ondam' ? n.methodeOndam || null : (n.kind === 'acteur') && modele.ACTEURS.find(a => a.id === n.id)
+    methode: metier ? metier.methode : secteurs && secteurs.bande ? secteurs.bande.methode : niveau2 ? niveau2.methode : finInfo ? finInfo.methode : modeInfo ? modeInfo.methode : S.perimetre === 'ondam' ? n.methodeOndam || null : (n.kind === 'acteur') && modele.ACTEURS.find(a => a.id === n.id)
       ? modele.ACTEURS.find(a => a.id === n.id).methodeFin : null,
     lienOrganisme: niveau2 ? niveau2.organisme : finInfo ? finInfo.organisme : null,
     liensOrganismes: finInfo ? finInfo.organismes : null,
@@ -139,7 +143,7 @@ export function contenuFiche(app, id) {
     flux, fluxTitre, couleur: app.nodeColor(n),
     // structures d'exercice coordonné : totaux publiés et repères hors champ (version 0.31.0)
     reperes: amontCsbm(S.perimetre) && !niveau2 ? reperesDuNoeud(donnees, id, S.year, n.value) : null,
-    sources: [...new Set([...(secteurs ? secteurs.sources : []), ...(niveau2 ? niveau2.sources : []), ...(amontCsbm(S.perimetre) ? sourcesDesReperes(donnees, id) : []), ...(finInfo ? finInfo.sources : []), ...(modes && modes.source ? [modes.source] : []), ...sourcesFiche(modele, n, texte, S.perimetre), ...sourcesOrganismes])].map(s => ({ id: s, ...donnees.sources.sources[s] })).filter(s => s.libelle),
+    sources: [...new Set([...(metier ? metier.sources : []), ...(secteurs ? secteurs.sources : []), ...(niveau2 ? niveau2.sources : []), ...(amontCsbm(S.perimetre) ? sourcesDesReperes(donnees, id) : []), ...(finInfo ? finInfo.sources : []), ...(modes && modes.source ? [modes.source] : []), ...sourcesFiche(modele, n, texte, S.perimetre), ...sourcesOrganismes])].map(s => ({ id: s, ...donnees.sources.sources[s] })).filter(s => s.libelle),
     // sources de vérification (version 0.28.0) et écarts signalés sur la page « Écarts et incohérences »
     verifications: verificationsDuBloc(donnees, id, S.year),
     ecartsSignales: ecartsDuBloc(donnees, id),
@@ -513,6 +517,7 @@ export function contenusOnglets(fiche, app) {
     p && p.financeurs ? html`<${Financeurs} f=${p.financeurs} />` : null,
     fluxFinance ? flux : null,
     fiche.secteurs ? html`<${ParSecteur} s=${fiche.secteurs} app=${app} />` : null,
+    fiche.metier && fiche.metier.lignes.length ? html`<${ReperesMetier} m=${fiche.metier} />` : null,
     // fiche d'un organisme : sa présentation est l'essentiel
     fiche.organisme && app ? html`<${BlocOrganisme} o=${fiche.organisme} app=${app} />` : null,
     fiche.questions && fiche.questions.length && app ? html`<div class="hf-questions-noeud">
@@ -528,6 +533,7 @@ export function contenusOnglets(fiche, app) {
   ];
   const evolution = [
     lignesEv.length ? html`<${LignesPerspective} lignes=${lignesEv} />` : null,
+    fiche.metier && fiche.metier.evolution ? html`<p class="hf-perspective-note" data-evolution-metier="">${fiche.metier.evolution}</p>` : null,
     p && p.bloc && app ? html`<${Croissance} e=${p.bloc} app=${app} /><${PrixVolume} e=${p.bloc} app=${app} />` : null,
     fiche.revalorisations && fiche.revalorisations.length && app ? html`<${Revalorisations} mesures=${fiche.revalorisations} textes=${app.props.donnees.textes.revalorisations} sources=${app.props.donnees.sources} />` : null,
     fiche.ondamVote && app ? html`<${OndamVote} b=${fiche.ondamVote} textes=${app.props.donnees.textes.ondam_vote} />` : null,
@@ -729,6 +735,19 @@ function Reperes({ r, sources, annee }) {
         ${s.comparaison ? html`<p class="ecart hf-ecart-champ"><strong>Écart de champ (${s.comparaison.annee}).</strong> ${md(s.comparaison.repere)} dus au titre de l’exercice contre ${md(s.comparaison.noeud)} pour le nœud, soit ${fmtEcart(s.comparaison.ecart)}. ${s.ecart}</p>`
           : html`<p class="hf-perspective-note"><strong>Champ.</strong> ${s.ecart}</p>`}
       </section>`)}` : null}
+  </div>`;
+}
+
+// Rubrique « Repères publiés » d'un bloc de la colonne des professions
+// (version 0.75.0) : effectifs, revenus et salaires moyens, hors montants du diagramme.
+function ReperesMetier({ m }) {
+  return html`<div class="hf-reperes-metier">
+    <div class="rubrique">Repères publiés</div>
+    <div class="flux">${m.lignes.map(l => html`<div class="flux-ligne hf-repere-metier" data-repere-metier=${l.id}>
+      <span class="flux-nom">${l.libelle}</span>
+      <span class="flux-valeur">${l.texte}</span>
+    </div>
+    <p class="hf-perspective-note">${l.note}</p>`)}</div>
   </div>`;
 }
 

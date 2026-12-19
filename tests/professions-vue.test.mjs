@@ -14,7 +14,7 @@ import { lireEtat, ecrireEtat, detaillable } from '../src/etat.js';
 import { cheminDe } from '../src/navigation.js';
 import { grapheDeLaVue } from '../src/vue.js';
 import { lignesCsv } from '../src/export-csv.js';
-import { remunerations, tuileProfessions, bandeauProfessions } from '../src/professions-vue.js';
+import { remunerations, tuileProfessions, bandeauProfessions, ficheMetier } from '../src/professions-vue.js';
 
 const { donnees, modele } = await chargerTout();
 const M = modele.METIERS;
@@ -69,6 +69,33 @@ test('export CSV de la vue : nœuds et flux, colonne « Professions »', () => {
   assert.ok(csv.filter(l => l[0] === 'Flux').length > 20);
 });
 
+test('fiche des professions (lot 3) : nature, texte, repères publiés, sources, a_valider', () => {
+  const T = donnees.textes.professions;
+  assert.ok(T.a_valider);
+  // aucun montant ni pourcentage écrit à la main
+  assert.doesNotMatch(JSON.stringify([T.roles, T.exercice, T.evolution]), /\d/);
+  assert.match(ficheMetier(modele, donnees, 'met_medecins').evolution, /celles de 20\d\d,/);
+  for (const p of M.PROFESSIONS) assert.ok(T.roles[p.id], `rôle de ${p.id}`);
+  const ids = M.ids();
+  for (const id of ids) {
+    const f = ficheMetier(modele, donnees, id);
+    assert.ok(f && f.nature && f.role, id);
+    assert.ok(f.aValider, id);
+    for (const s of f.sources) assert.ok(donnees.sources.sources[s], `${id} : source ${s}`);
+    for (const l of f.lignes) assert.doesNotMatch(l.texte + l.note, /NaN|undefined/, id);
+  }
+  const med = ficheMetier(modele, donnees, 'met_medecins');
+  assert.match(med.nature, /salariés et libéraux/);
+  assert.deepEqual(med.lignes.map(l => l.id), ['effectifs', 'revenu-generalistes', 'revenu-ensemble', 'rnai-ensemble', 'salaire'].filter(x => med.lignes.some(l => l.id === x)));
+  assert.ok(med.lignes.some(l => l.id === 'effectifs') && med.lignes.some(l => l.id.startsWith('rnai')) && med.lignes.some(l => l.id === 'salaire'));
+  assert.ok(med.sources.includes('carmf_rnai') && med.sources.includes('drees_demographie_ps'));
+  // salariés : ni revenu libéral, ni CARMF
+  const sal = ficheMetier(modele, donnees, 'met_medecins@salarie');
+  assert.ok(!sal.lignes.some(l => /revenu|rnai/.test(l.id)));
+  assert.ok(sal.methode);
+  assert.equal(ficheMetier(modele, donnees, 'met_autres_emplois').lignes.length, 0);
+});
+
 test('navigateur : case « Professions », colonne, zoom au clic, à 1440 et 390 px', { skip: SAUT, timeout: 240000 }, async t => {
   const env = await demarrer(t);
   if (!env) return;
@@ -98,6 +125,14 @@ test('navigateur : case « Professions », colonne, zoom au clic, à 1440 et 390
         const bloc = page.locator('[data-noeud="met_medecins"]').first();
         await bloc.focus();
         await page.keyboard.press('Enter');
+        // fiche du bloc sélectionné : nature et repères publiés
+        if (w === 1440) {
+          await page.waitForSelector('.hf-reperes-metier [data-repere-metier="effectifs"]');
+          const f = await page.evaluate(() => document.querySelector('.hf-fenetre').textContent);
+          assert.match(f, /Profession · salariés et libéraux/);
+          assert.match(f, /Repères publiés/);
+          assert.doesNotMatch(f, /NaN|undefined/);
+        }
         await page.locator('[data-noeud="met_medecins"]').first().focus();
         await page.keyboard.press('Enter');
         await page.waitForSelector('[data-noeud="met_medecins@salarie"]');

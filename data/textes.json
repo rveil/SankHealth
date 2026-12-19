@@ -379,6 +379,30 @@
       }
     ]
   },
+  "professions": {
+    "a_valider": true,
+    "description": "Fiches du périmètre « Professions » (version 0.75.0) : rôle de chaque profession, de ses salariés et de ses libéraux, et mise en garde sur l’évolution. Aucun montant : les chiffres viennent de data/professions.json et du modèle.",
+    "roles": {
+      "medecins": "Médecins généralistes et spécialistes : revenus des libéraux (cabinets et honoraires perçus en clinique) et salaires des médecins hospitaliers, des internes et des médecins salariés des cliniques. Les médecins salariés des centres de santé sont dans « Salariés non répartis ».",
+      "dentistes": "Chirurgiens-dentistes : revenus des libéraux et salaires des praticiens hospitaliers. Ceux des centres de santé dentaires sont dans « Salariés non répartis ».",
+      "pharmaciens": "Pharmaciens et biologistes : revenus des pharmaciens titulaires d’officine, salaires des pharmaciens hospitaliers, des pharmaciens salariés d’officine et des pharmaciens biologistes salariés des laboratoires. Les médecins biologistes salariés sont comptés avec les autres salariés des laboratoires.",
+      "sages_femmes": "Sages-femmes : revenus des libérales et salaires des sages-femmes des hôpitaux et des cliniques.",
+      "infirmiers": "Infirmiers : revenus des libéraux au titre de la CSBM et salaires des infirmiers des hôpitaux et des cliniques. Les soins infirmiers comptés en soins de longue durée, hors CSBM, et les infirmiers des centres de santé n’y sont pas.",
+      "kines": "Masseurs-kinésithérapeutes libéraux. Les kinésithérapeutes salariés des hôpitaux sont comptés avec les autres rééducateurs, dans « Autres professions de santé ».",
+      "aides_soignants": "Aides-soignants et agents de service hospitalier des hôpitaux et des cliniques.",
+      "autres_ps": "Autres professions de santé : orthophonistes, orthoptistes, pédicures-podologues et autres libéraux ; rééducateurs, personnels médico-techniques, psychologues et autres soignants des hôpitaux et des cliniques ; préparateurs et autres salariés des officines ; techniciens et autres salariés des laboratoires.",
+      "transports": "Transports sanitaires : revenus des entrepreneurs (ambulances, véhicules sanitaires légers, taxis conventionnés) et salaires des ambulanciers et des autres salariés des entreprises.",
+      "distribution": "Optique, audition et distribution de produits de santé : revenus des opticiens, audioprothésistes et distributeurs indépendants, salaires de leurs employés et de ceux de la distribution en gros des médicaments.",
+      "administratifs": "Personnels administratifs, techniques et ouvriers des hôpitaux et des cliniques, et salariés des cabinets libéraux (secrétaires, assistants médicaux et dentaires).",
+      "non_repartis": "Salariés des centres de santé (dentaires, médicaux, infirmiers) : les sources publiques ne répartissent pas leurs salaires par profession. C’est l’écart restant de la répartition.",
+      "autres_emplois": "Le reste des ressources des offreurs : charges externes, biens et importations, cotisations et impôts, amortissements et résultat. Il garde le total de la CSBM ; son détail se lit dans la vue CSBM, colonne des destinations."
+    },
+    "exercice": {
+      "salarie": "Salaires bruts versés par les offreurs de la CSBM, cotisations salariales comprises ; les cotisations patronales sont comptées en prélèvements obligatoires.",
+      "liberal": "Revenus libéraux au titre de la CSBM : recettes moins charges, avant cotisations personnelles, comptées en prélèvements obligatoires."
+    },
+    "evolution": "Les parts par profession sont celles de {annee}, appliquées à chaque année : la série suit les ressources des offreurs, non les effectifs ou les salaires de la profession."
+  },
   "bandeau": {
     "description": "Textes des fenêtres « i » des tuiles du bandeau (lot 6, version 0.47.0 ; titres-messages depuis la version 0.49.0) : nature, définition, usages, champ, schéma commun et graphiques. Aucun chiffre écrit à la main : les gabarits {…} sont remplis par src/interface/indicateur.js et src/interface/graphiques-contexte.js à partir des données (src/contexte.js).",
     "agregats": {
