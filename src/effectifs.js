@@ -3,7 +3,7 @@
 // (décision de l'auteur). Les chiffres viennent des repères de
 // data/professions.json, partagés avec les fiches du périmètre
 // « Professions » : RPPS (DREES) au 1er janvier pour les professionnels,
-// salariés du secteur hospitalier au 31 décembre (DREES, séries longues),
+// salariés des établissements de santé en ETP (DREES, SAE),
 // entreprises et salariés en ETP (Insee, Ésane). Un offreur sans source
 // publique n'a pas d'onglet (null).
 
@@ -31,7 +31,11 @@ function blocListe(titre, champ, elements) {
   const montrees = valeurUnique ? ans : [ans[ans.length - 1], ans[0]];
   return {
     type: 'liste', titre, champ, annees: montrees,
-    lignes: els.map(e => ({ libelle: e.libelle, total: !!e.total, unite: e.enr.unite, statut: e.enr.statut, valeurs: montrees.map(a => (valeurUnique ? nf(e.enr.valeur) : e.enr.valeurs[a] != null ? nf(e.enr.valeurs[a]) : '—')) })),
+    lignes: els.map(e => {
+      // ETP arrondis à l'unité à l'affichage
+      const f = v => nf(e.enr.unite === 'ETP' ? Math.round(v) : v);
+      return { libelle: e.libelle, total: !!e.total, unite: e.enr.unite, statut: e.enr.statut, valeurs: montrees.map(a => (valeurUnique ? f(e.enr.valeur) : e.enr.valeurs[a] != null ? f(e.enr.valeurs[a]) : '—')) };
+    }),
     sources: els.map(e => e.enr.source), references: els.map(e => e.enr.reference), methodes: [],
   };
 }
@@ -53,12 +57,17 @@ function blocsInfirmiers(R) {
   const e = R.infirmiers.effectifs;
   return [blocSerie('Infirmiers : effectifs', 'Personnes : infirmières libérales (SNDS agrégé, France entière) ; infirmières salariées (Base Tous salariés, France hors Mayotte). Une infirmière à la fois libérale et salariée figure dans les deux colonnes.', [{ libelle: 'Libérales', enr: e.liberal }, { libelle: 'Salariées', enr: e.salarie }])];
 }
-const GROUPES = [['medecins', 'Médecins et assimilés'], ['internes', 'Internes, docteurs juniors et FFI'], ['sages_femmes', 'Sages-femmes'], ['infirmiers', 'Infirmiers'], ['aides_soignants', 'Aides-soignants'], ['autres_soignants', 'Autres personnels soignants'], ['administratifs', 'Filière administrative'], ['autres_non_soignants', 'Autres personnels non soignants'], ['total', 'Ensemble des salariés']];
-function blocHospitalier(H, secteur, titre, champ) {
-  return blocListe(titre, champ, GROUPES.map(([k, l]) => ({ libelle: l, enr: H.salaries_hospitaliers[secteur][k], total: k === 'total' })));
+// Établissements de santé (SAE) : ETP salariés par grande catégorie, dernière et première année.
+const CATEGORIES = [['personnel_medical', 'Personnel médical salarié'], ['internes', 'Internes et docteurs juniors'], ['sages_femmes', 'Sages-femmes'], ['infirmiers', 'Infirmiers'], ['aides_soignants', 'Aides-soignants'], ['autres_soignants', 'Autres soignants et médico-techniques'], ['administratifs_techniques', 'Administratifs et techniques'], ['ensemble', 'Ensemble des salariés']];
+const CHAMP_SAE = 'Salariés en équivalent temps plein (ETP moyens annuels rémunérés), établissements répondant à la SAE, France entière. Personnel médical : médecins, pharmaciens et chirurgiens-dentistes salariés ; infirmiers : y compris spécialisés, IPA et cadres ; aides-soignants : y compris auxiliaires de puériculture et accompagnants éducatifs et sociaux.';
+function blocsEtablissements(H, statut, titre) {
+  const E = H.etablissements && H.etablissements[statut];
+  if (!E) return [];
+  return [
+    blocListe(`${titre} : salariés en ETP`, CHAMP_SAE, CATEGORIES.map(([k, l]) => ({ libelle: l, enr: E[k], total: k === 'ensemble' }))),
+    blocListe(`${titre} : établissements et praticiens libéraux`, 'Établissements : entités géographiques répondant à la SAE (tous types de soins). Praticiens libéraux : effectif au 31 décembre des praticiens non salariés qui exercent dans ces établissements.', [{ libelle: 'Établissements', enr: E.etablissements }, { libelle: 'Praticiens libéraux (personnes)', enr: E.liberaux_effectif }]),
+  ];
 }
-const CHAMP_HOSP_PUBLIC = 'Salariés du secteur hospitalier public au 31 décembre, personnes physiques (et non ETP), contrats aidés compris, France entière : l’ensemble des hôpitaux publics, sans distinction entre centres hospitaliers universitaires et autres.';
-const CHAMP_HOSP_PRIVE = 'Salariés du secteur hospitalier privé au 31 décembre, personnes physiques (et non ETP), France entière : établissements à but non lucratif (dont ESPIC) et cliniques à but lucratif ensemble, la source ne les sépare pas. Les médecins libéraux qui exercent en clinique n’y sont pas.';
 function blocEsane(E, cle, titre) {
   const x = E.esane[cle];
   return blocListe(titre, 'Entreprises de la sous-classe et leurs salariés en équivalent temps plein, moyenne de l’année (Insee, Ésane) ; les entreprises sans salarié sont comptées.', [{ libelle: 'Entreprises', enr: x.entreprises }, { libelle: 'Salariés (ETP)', enr: x.salaries_etp }]);
@@ -80,13 +89,13 @@ export function effectifsOffreur(donnees, id) {
     mk: () => blocsProfession(R.kines, 'Masseurs-kinésithérapeutes'),
     dentistes: () => blocsProfession(R.dentistes, 'Chirurgiens-dentistes'),
     sage_femmes: () => blocsProfession(R.sages_femmes, 'Sages-femmes'),
-    agg_es_pub: () => [blocHospitalier(H, 'public', 'Salariés du secteur hospitalier public', CHAMP_HOSP_PUBLIC)],
-    chu_chr: () => [blocHospitalier(H, 'public', 'Salariés du secteur hospitalier public', CHAMP_HOSP_PUBLIC)],
-    ch: () => [blocHospitalier(H, 'public', 'Salariés du secteur hospitalier public', CHAMP_HOSP_PUBLIC)],
-    agg_espic: () => [blocHospitalier(H, 'prive', 'Salariés du secteur hospitalier privé', CHAMP_HOSP_PRIVE)],
-    espic: () => [blocHospitalier(H, 'prive', 'Salariés du secteur hospitalier privé', CHAMP_HOSP_PRIVE)],
-    agg_es_priv: () => [blocHospitalier(H, 'prive', 'Salariés du secteur hospitalier privé', CHAMP_HOSP_PRIVE)],
-    cliniques: () => [blocHospitalier(H, 'prive', 'Salariés du secteur hospitalier privé', CHAMP_HOSP_PRIVE)],
+    agg_es_pub: () => blocsEtablissements(H, 'public', 'Hôpitaux publics'),
+    chu_chr: () => blocsEtablissements(H, 'public', 'Hôpitaux publics (ensemble)'),
+    ch: () => blocsEtablissements(H, 'public', 'Hôpitaux publics (ensemble)'),
+    agg_espic: () => blocsEtablissements(H, 'prive_non_lucratif', 'Établissements privés à but non lucratif (dont ESPIC)'),
+    espic: () => blocsEtablissements(H, 'prive_non_lucratif', 'Établissements privés à but non lucratif (dont ESPIC)'),
+    agg_es_priv: () => blocsEtablissements(H, 'prive_lucratif', 'Cliniques privées à but lucratif'),
+    cliniques: () => blocsEtablissements(H, 'prive_lucratif', 'Cliniques privées à but lucratif'),
     agg_pharma: () => [pharma(R.pharmaciens.secteurs.officine, 'officine'), blocEsane(H, 'pharmacies', 'Pharmacies d’officine (sous-classe 4773Z)')],
     pharmacies: () => [pharma(R.pharmaciens.secteurs.officine, 'officine'), blocEsane(H, 'pharmacies', 'Pharmacies d’officine (sous-classe 4773Z)')],
     agg_biologie: () => [pharma(R.pharmaciens.secteurs.laboratoire, 'laboratoire'), blocEsane(H, 'laboratoires', 'Laboratoires d’analyses médicales (sous-classe 8690B)')],

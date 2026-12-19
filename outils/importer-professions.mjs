@@ -275,13 +275,20 @@ function densitesRpps(prof, spec = null, libelle = null) {
     liberal: e(serie(a => Math.round((lib[a] + mix[a]) * 100) / 100), `${ref} ; exercice libéral ou mixte`, 'calcule', 'Somme des densités publiées des exercices « libéral » et « mixte » (même population de référence).'),
   };
 }
-// Salariés du secteur hospitalier par groupe de professions (DREES, séries longues), au 31 décembre.
-const GROUPES_HOSP = [['medecins', 'Médecins et assimilés'], ['internes', 'Internes'], ['sages_femmes', 'Sages-femmes'], ['infirmiers', 'Infirmiers'], ['aides_soignants', 'Aides-soignants'], ['autres_soignants', 'dont Autres soignants'], ['administratifs', 'Filière administrative'], ['autres_non_soignants', 'dont Autres non soignants']];
-function salariesHospitaliers(secteur, cle) {
-  const ans = [2019, 2020, 2021, 2022, 2023, 2024];
-  const ref = g => `DREES, effectifs salariés hospitaliers, séries longues, ${secteur}, ${g}, salariés au 31 décembre, personnes physiques, France entière (extrait sources/drees-professions/effectifs-salaries-hospitaliers-2019-2024.csv)`;
-  const g = groupe => ({ valeurs: Object.fromEntries(ans.map(a => [a, Math.round(cellule(SERIE, { secteur, groupe }, String(a)))])), unite: 'personnes', annee: 2024, statut: 'officiel', source: 'drees_effectifs_hosp_series', reference: ref(groupe), date_controle: DATE_CONTROLE });
-  return { ...Object.fromEntries(GROUPES_HOSP.map(([k, groupe]) => [k, g(groupe)])), total: g(cle) };
+// Établissements de santé (SAE, bases statistiques 2021 à 2025) : ETP salariés par statut et
+// grande catégorie, praticiens libéraux et nombre d'établissements (sources/drees-sae/).
+const SAE = 'sources/drees-sae/sae-personnel-etp-2021-2025.csv';
+const CATEGORIES_SAE = ['personnel_medical', 'internes', 'sages_femmes', 'infirmiers', 'aides_soignants', 'autres_soignants', 'administratifs_techniques', 'ensemble', 'liberaux_effectif', 'etablissements'];
+function etablissementsSae(statut, libelle) {
+  const { tete, lignes } = csv(SAE);
+  const i = k => tete.indexOf(k);
+  const unite = c => (c === 'liberaux_effectif' ? 'personnes' : c === 'etablissements' ? 'établissements' : 'ETP');
+  const quoi = c => (c === 'liberaux_effectif' ? 'praticiens libéraux, effectif au 31 décembre (table Q20, EFFLIB)' : c === 'etablissements' ? 'établissements répondants (table ID)' : `ETP moyens annuels rémunérés des salariés, ${c.replace(/_/g, ' ')}`);
+  return Object.fromEntries(CATEGORIES_SAE.map(c => {
+    const v = Object.fromEntries(lignes.filter(l => l[i('statut')] === statut && l[i('categorie')] === c).map(l => [+l[i('annee')], Number(l[i('valeur')])]));
+    if (Object.keys(v).length < 5) throw new Error(`SAE : ${statut} ${c} incomplet`);
+    return [c, { valeurs: v, unite: unite(c), annee: Math.max(...Object.keys(v).map(Number)), statut: 'officiel', source: 'drees_sae_bases', reference: `DREES, SAE, bases statistiques 2021 à 2025, ${libelle}, ${quoi(c)} (extrait sources/drees-sae/sae-personnel-etp-2021-2025.csv)`, date_controle: DATE_CONTROLE }];
+  }));
 }
 // Ésane 2023 (Insee) : nombre d'entreprises et effectifs salariés en ETP d'une sous-classe.
 function esane(ligne, libelle) {
@@ -297,7 +304,7 @@ function esane(ligne, libelle) {
 // Repères des fiches des offreurs (onglet « Effectifs », lot 5) : établissements et entreprises.
 export function reperesOffreurs() {
   return {
-    salaries_hospitaliers: { public: salariesHospitaliers('Secteur Public', 'Total Public'), prive: salariesHospitaliers('Secteur Privé', 'Total Privé') },
+    etablissements: { public: etablissementsSae('public', 'établissements publics'), prive_non_lucratif: etablissementsSae('prive_non_lucratif', 'établissements privés à but non lucratif'), prive_lucratif: etablissementsSae('prive_lucratif', 'établissements privés à but lucratif') },
     esane: {
       pharmacies: esane('1010', 'commerce de détail de produits pharmaceutiques (4773Z)'),
       laboratoires: esane('1471', 'laboratoires d’analyses médicales (8690B)'),

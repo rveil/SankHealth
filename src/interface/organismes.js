@@ -74,8 +74,9 @@ function Ecart({ e, groupe }) {
   </div>`;
 }
 
-function LigneOrganisme({ l, ouvrir }) {
-  return html`<tr class=${l.inclusDansSomme ? '' : 'hors-somme'} data-organisme=${l.id}>
+function LigneOrganisme({ l, ouvrir, rang = 0 }) {
+  // impression (version 0.75.0) : les trois premiers organismes (lignes triées par montant rapporté)
+  return html`<tr class=${(l.inclusDansSomme ? '' : 'hors-somme') + (rang >= 3 ? ' hf-impression-masque' : '')} data-organisme=${l.id}>
     <th scope="row">
       <button type="button" class="hf-lien-organisme" onClick=${() => ouvrir(l.id)}>${l.court}</button>
       <span class="champ-court">${l.champCourt}</span>
@@ -101,7 +102,7 @@ function Groupe({ g, dec, ouvrir, plusieurs }) {
     <table class="hf-organismes-table">
       <caption class="hf-invisible">Décomposition par organisme, ${dec.annee}${titre ? ' : ' + titre : ''}</caption>
       <thead><tr><th scope="col">Organisme et champ de la mesure</th><th scope="col">Montant dans son champ</th><th scope="col">Part</th><th scope="col">Rapporté au nœud</th><th scope="col">Statut</th></tr></thead>
-      <tbody>${g.lignes.map(l => html`<${LigneOrganisme} l=${l} ouvrir=${ouvrir} />`)}</tbody>
+      <tbody>${g.lignes.map((l, i) => html`<${LigneOrganisme} l=${l} ouvrir=${ouvrir} rang=${i} />`)}</tbody>
       <tfoot>
         ${sommeRapportee !== null ? html`<tr><th scope="row">Somme des montants rapportés</th><td></td><td></td><td class="hf-num">${md(sommeRapportee)}</td><td></td></tr>` : null}
         <tr><th scope="row">Montant du nœud (CSBM ${dec.annee})</th><td></td><td></td><td class="hf-num">${nm ? md(nm.valeur) : '—'}</td><td>${nm ? pastille(nm.statut) : null}</td></tr>
@@ -117,7 +118,7 @@ export function ParOrganisme({ dec, app }) {
   const ouvrir = id => app.ouvrirEntite(PREFIXE_ORGANISME + id, { perimetre: 'csbm' });
   return html`<div class="hf-organismes">
     <div class="rubrique">Par organisme · ${dec.annee}</div>
-    <p class="hf-perspective-note">Décomposition établie sur le champ de la CSBM. Chaque montant est dans le champ de sa source, nommé sous le nom de l’organisme : ce n’est pas la part du nœud. La part (clé de répartition) le rapporte au montant du nœud ; sauf mention contraire, le montant rapporté est une estimation. Les champs ne coïncident pas : l’écart est affiché, jamais réparti.</p>
+    <p class="hf-perspective-note hf-impression-masque">Décomposition établie sur le champ de la CSBM. Chaque montant est dans le champ de sa source, nommé sous le nom de l’organisme : ce n’est pas la part du nœud. La part (clé de répartition) le rapporte au montant du nœud ; sauf mention contraire, le montant rapporté est une estimation. Les champs ne coïncident pas : l’écart est affiché, jamais réparti.</p>
     ${dec.groupes.map(g => html`<${Groupe} g=${g} dec=${dec} ouvrir=${ouvrir} plusieurs=${dec.groupes.length > 1} />`)}
   </div>`;
 }

@@ -124,7 +124,7 @@ export const DESCRIPTEURS = {
     if (p[1] === 'cles') return { libelle: `Répartition par profession : ${CLES[p[2]] || humaniser(p[2])}`, annee: (P.cles || {})[p[2]]?.annee ?? null };
     // onglet « Effectifs » des offreurs (lot 5) : salariés hospitaliers et entreprises (Ésane)
     if (p[1] === 'reperes_offreurs') {
-      if (p[2] === 'salaries_hospitaliers') return { libelle: `Salariés du secteur hospitalier ${p[3] === 'public' ? 'public' : 'privé'} : ${humaniser(p[4])}`, annee: null };
+      if (p[2] === 'etablissements') return { libelle: `Établissements de santé ${{ public: 'publics', prive_non_lucratif: 'privés à but non lucratif', prive_lucratif: 'privés à but lucratif' }[p[3]] || humaniser(p[3])} (SAE) : ${humaniser(p[4])}`, annee: null };
       if (p[2] === 'esane') return { libelle: `${p[5] === 'entreprises' ? 'Entreprises' : 'Salariés en ETP'} : ${humaniser(p[3])} (Ésane)`, annee: 2023 };
       return null;
     }
