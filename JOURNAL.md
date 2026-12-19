@@ -2,6 +2,18 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.74.0 — 19 décembre 2026
+
+Glossaire et contact (demandes de l’auteur).
+
+- **Glossaire** : nouvel onglet entre « Limites générales » et « Écarts et incohérences », en trois chapitres : sigles, termes du financement, vocabulaire de l’outil. Chaque entrée a sa définition courte, parfois développée, ses renvois vers la documentation et, quand elle reprend un document public, sa citation et sa source. Une recherche dans la page filtre les entrées à la frappe. Définitions relues par l’auteur.
+- **Sigles expliqués** : dans les fiches, les fenêtres « i », les panneaux et les pages de documentation, la première occurrence d’un sigle donne sa définition au survol et au clavier, avec un lien vers le glossaire.
+- **Vocabulaire** : « médecins à expertise particulière », comme la DREES et l’Assurance Maladie ; « assurance maladie » en minuscules quand il s’agit de la branche, tous régimes, et avec majuscules quand il s’agit de l’organisme.
+- **Contacter l’auteur** : l’onglet « Retours » devient « Contacter l’auteur », en trois parties : « Signaler un problème » (un chiffre qui semble faux, ou un défaut d’affichage avec les informations techniques jointes), « Soumettre une idée », « Autres demandes ». Chaque formulaire prépare un courriel que la messagerie du lecteur envoie ; le site n’envoie et ne garde rien.
+- **Signaler un problème** : un lien dans l’onglet « Sources » de chaque fiche et dans les fenêtres « i » prépare le courriel avec le bloc, l’année, le montant, le statut et le lien exact de la vue.
+- **Tests** : glossaire (entrées, citations, renvois, couverture des sigles, recherche, infobulles, accessibilité), contact (libellés, formulaires, courriels préparés, adresse jamais présente dans les pages), liens des fiches.
+- **À valider par l’auteur** : lien « Signaler un problème » masqué à l’impression des fiches.
+
 ## 0.73.1 — 19 décembre 2026
 
 - **Vidéo de présentation** : en ligne, environ deux minutes et demie, en dix plans, avec la voix de l’auteur et les sous-titres incrustés ; le texte de la voix off reste disponible sous le lecteur. Fichiers servis par le site (WebM et MP4), sans service externe.
