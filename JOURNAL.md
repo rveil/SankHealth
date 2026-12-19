@@ -2,6 +2,11 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.74.3 — 19 décembre 2026
+
+- **Vidéo de présentation** : images refaites sur l’interface de la version 0.74.2 (plus de vignette au survol d’un bloc, bouton « Vidéo de présentation », glossaire), avec la même voix de l’auteur et les mêmes sous-titres.
+- **À valider par l’auteur** : rien de particulier.
+
 ## 0.74.2 — 19 décembre 2026
 
 Glossaire (demandes de l’auteur).
