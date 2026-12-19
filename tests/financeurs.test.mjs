@@ -432,7 +432,10 @@ test('navigateur : zoom par clics, fiche d’une composante, fenêtre « i », a
       await page.goto(env.adresse);
       await page.waitForSelector('[data-noeud="secu"]');
       await dessinAJour(page);
-      const infobulle = () => page.locator('.hf-infobulle').count();
+      // version 0.74.1 : plus de vignette ; le survol se lit à l'estompage des autres blocs
+      const estompes = () => page.$$eval('[data-noeud]', l => l.filter(x => +x.getAttribute('opacity') < 0.99).length);
+      const infobulle = async () => ((await estompes()) > 0 ? 1 : 0);
+      const attendreSurvol = () => page.waitForFunction(() => [...document.querySelectorAll('[data-noeud]')].some(x => +x.getAttribute('opacity') < 0.99));
       const centre = async id => { const r = await page.locator(`[data-noeud="${id}"] rect`).first().boundingBox(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; };
       const sous = (x, y) => page.evaluate(([x, y]) => { const g = document.elementFromPoint(x, y); const n = g && g.closest('[data-noeud]'); return n ? n.dataset.noeud : null; }, [x, y]);
       const c = await centre('secu');
@@ -453,7 +456,7 @@ test('navigateur : zoom par clics, fiche d’une composante, fenêtre « i », a
       // sortie sur le fond, puis retour sur le même bloc : survol normal
       await page.mouse.move(c.x + 400, 20);
       await page.mouse.move(c.x, c.y);
-      await page.locator('.hf-infobulle').waitFor();
+      await attendreSurvol();
       // remontée au clavier, pointeur sur le fond : survol normal dès l'entrée sur un bloc
       await page.mouse.move(c.x + 400, 20);
       await page.keyboard.press('Escape');
@@ -461,7 +464,7 @@ test('navigateur : zoom par clics, fiche d’une composante, fenêtre « i », a
       await dessinAJour(page);
       const d = await centre('amc');
       await page.mouse.move(d.x, d.y);
-      await page.locator('.hf-infobulle').waitFor();
+      await attendreSurvol();
     });
     await t.test('fiche d’une composante : nature, statut, méthode, lien vers l’organisme ; accessibilité', async () => {
       await page.goto(env.adresse + '?entite=amo_rs&isoler=1&selection=amo_rs_sncf');

@@ -537,7 +537,7 @@ test('fiche dans le navigateur : décomposition prix et volume égale à la sour
   } finally { await env.fermer(); }
 });
 
-test('aval dans le navigateur : ni évolution, ni croissance, ni prix-volume, ni sparkline au survol', { skip: SAUT, timeout: 120000 }, async t => {
+test('aval dans le navigateur : ni évolution, ni croissance, ni prix-volume ; aucune vignette au survol', { skip: SAUT, timeout: 120000 }, async t => {
   const env = await demarrer(t);
   if (!env) return;
   try {
@@ -548,13 +548,12 @@ test('aval dans le navigateur : ni évolution, ni croissance, ni prix-volume, ni
       assert.equal(await page.locator('.hf-croissance, .hf-prix-volume, [data-ratio="evolution"] .hf-courbe').count(), 0, requete);
       assert.doesNotMatch(texte, /Évolution 20|Croissance annuelle|Prix et volume/, requete);
     }
-    // survol : sparkline pour un financeur et un offreur, jamais pour une destination
+    // version 0.74.1 : aucune vignette au survol d'un bloc (ni nom, ni montant, ni courbe) ; la fiche porte la série
     await page.goto(env.adresse); await page.waitForSelector('[data-noeud]'); await dessinAJour(page);
-    for (const [id, avec] of [['secu', true], ['agg_pharma', true], ['agg_salaires', false]]) {
+    for (const id of ['secu', 'agg_pharma', 'agg_salaires']) {
       await page.locator(`[data-noeud="${id}"]`).hover();
-      await page.locator('.hf-infobulle').waitFor();
-      assert.equal(await page.locator('.hf-infobulle .hf-courbe').count(), avec ? 1 : 0, id);
-      if (avec) assert.match(await page.locator('.hf-infobulle [data-evolution-survol]').textContent(), /Évolution 2021-2025, euros courants · (Officiel|Calculé|Estimé)/);
+      await page.waitForTimeout(150);
+      assert.equal(await page.locator('.hf-infobulle, .hf-diagramme .hf-courbe, [data-evolution-survol]').count(), 0, id);
       await page.mouse.move(2, 2);
     }
     assert.deepEqual(journal.erreurs, []);
@@ -600,13 +599,9 @@ test('comparaison dans le navigateur : flux colorés selon l’écart, aval gris
       const vus = new Set(traits.map(x => hex(x.c)));
       for (const v of vus) assert.ok(attendus.has(v), `couleur inattendue ${v}`);
       assert.ok(vus.has(COULEURS[theme]['plus-3']) && vus.has(COULEURS[theme]['moins-3']) && vus.has(COULEURS[theme].aval), 'extrêmes et aval présents');
-      // nom accessible d'un bloc et infobulle : croissance, classe et écart en points
+      // nom accessible d'un bloc : croissance, classe et écart en points (version 0.74.1 : plus de vignette au survol)
       const nom = await page.locator('[data-noeud="secu"]').getAttribute('aria-label');
       assert.match(nom, /croissance depuis 2021 .*point.* par an.*sur la période/, nom);
-      await page.locator('[data-noeud="secu"]').hover();
-      await page.locator('.hf-infobulle-ecart').waitFor();
-      assert.match(await page.locator('.hf-infobulle-ecart').textContent(), /^Depuis 2021\u00a0: .*(au-dessus|en dessous|comme)/);
-      await page.mouse.move(5, 5);
       assert.ok(traits.some(x => x.o === OPACITE.aval), 'aval estompé');
       // tableau des flux : la croissance comparée au total en toutes lettres, pas seulement en couleur
       await vueTableau(page);
@@ -668,7 +663,7 @@ async function axe(page) {
   });
 }
 
-test('accessibilité : comparaison colorée, fiche avec taux et décomposition, infobulle, dans les deux styles', { skip: SAUT, timeout: 180000 }, async t => {
+test('accessibilité : comparaison colorée, fiche avec taux et décomposition, survol, dans les deux styles', { skip: SAUT, timeout: 180000 }, async t => {
   const env = await demarrer(t);
   if (!env) return;
   try {
@@ -678,11 +673,10 @@ test('accessibilité : comparaison colorée, fiche avec taux et décomposition, 
       await page.waitForSelector('.hf-comparaison'); await dessinAJour(page);
       await page.mouse.move(2, 2); await page.waitForTimeout(300);
       assert.deepEqual(await axe(page), [], `${style} : comparaison`);
-      // survol : infobulle avec sa courbe
+      // survol d'un bloc (sans vignette, version 0.74.1)
       await page.locator('[data-noeud="agg_pharma"]').hover();
-      await page.locator('.hf-infobulle .hf-courbe').waitFor();
       await page.waitForTimeout(300);
-      assert.deepEqual(await axe(page), [], `${style} : infobulle`);
+      assert.deepEqual(await axe(page), [], `${style} : survol`);
       await page.mouse.move(2, 2);
       // fiche : taux, limites et tableau prix-volume
       await page.goto(env.adresse + `?entite=pharmacies&periode=2022-${DERNIERE}&style=${style}`);

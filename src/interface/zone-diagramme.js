@@ -1,12 +1,11 @@
 // Zone du diagramme : bandeaux au-dessus du dessin (périmètre, vue filtrée,
 // comparaison d'années, fil d'Ariane), scène (dessin, indice de glissement,
-// infobulle de survol, carte de lecture et fiche), annonces aux lecteurs
+// carte de lecture et fiche), annonces aux lecteurs
 // d'écran, légende et sources.
 
 import { html } from './html.js';
 import { Fiche } from './fiche.js';
 import { CarteParcours } from './parcours.js';
-import { Courbe } from './courbe.js';
 import { indicesPrix, inflationPeriode } from '../inflation.js';
 import { modesCouleur } from './volets.js';
 import { TableauFlux } from './tableau.js';
@@ -20,9 +19,8 @@ import { libelleFiltres, libelleNoeudFiltre, libelleCourtFiltre, ARTICLES_PERIME
 import { titreFiltre } from './filtres-barre.js';
 import { CHAMP_FILTRE } from '../niveaux-colonnes.js';
 import { PRORATA } from '../filtres.js';
-import { evolutionMontree } from '../perspective.js';
 import { limitesComparaison, ondamConstantCompare } from '../comparaison.js';
-import { OPACITE as OPACITE_ECART, libellesEcart, typeReference, ORDRE_LEGENDE, descriptionEcartNoeud, SEUILS_POINTS } from '../differentiel.js';
+import { OPACITE as OPACITE_ECART, libellesEcart, typeReference, ORDRE_LEGENDE, SEUILS_POINTS } from '../differentiel.js';
 import { couleurDuStyle } from './styles-dessin.js';
 import { ligneSources } from '../sources-methodes.js';
 import { ligneSourcesPathologies } from '../pathologies-vue.js';
@@ -176,27 +174,12 @@ function FilAriane({ app, filtres, fiche }) {
   </div>`;
 }
 
-// Scène : le dessin, l'indice de glissement, l'infobulle de survol, la carte
+// Scène : le dessin, l'indice de glissement, la carte
 // de lecture et la fiche ; puis l'aide et l'annonce aux lecteurs d'écran.
 export function Scene({ app, diagramme, fiche, filtreFiche, ficheRepliee, dePerim }) {
   const S = app.state, M = app.props.modele, D = app.props.donnees, g = app.graph;
-  // Infobulle de survol
-  let infobulle = null;
-  if (S.hoverNode && g && g.nodes[S.hoverNode]) {
-    const n = g.nodes[S.hoverNode];
-    const selectionne = blocSelectionne(S) === n.id, zoom = zoomUtile(M, S, g, n.id);
-    const geste = selectionne
-      ? (zoom ? (app.survolTactile ? 'touchez à nouveau pour zoomer' : 'cliquez à nouveau pour zoomer') : 'sélectionné')
-      : (app.survolTactile ? 'touchez pour sélectionner' : 'cliquez pour sélectionner' + (zoom ? ', double-cliquez pour zoomer' : ''));
-    // série du montant au survol (financeurs, modes et offreurs seulement : jamais l'aval)
-    const ev = evolutionMontree(n) ? app.evolutionSurvol(n.id) : null;
-    const de = descriptionEcartNoeud(app.comparaison, n);
-    infobulle = {
-      nom: n.label, montant: fmt(n.value), part: '· ' + pct(n.value, g.totalPerimetre) + ' ' + dePerim + ' · ' + geste,
-      ecart: de ? { ...de, annee: app.comparaison.annee } : null,
-      serie: ev && ev.serie.length > 1 ? ev : null,
-    };
-  }
+  // version 0.74.1 (décision de l'auteur) : plus de vignette au survol d'un bloc ; la fiche et son onglet
+  // « Évolution » portent ces informations, le nom accessible du bloc les donne au clavier
   const selId = blocSelectionne(S);
   const nSel = selId && g ? g.nodes[selId] || null : null;
   const zoomSel = !!selId && zoomUtile(M, S, g, selId);
@@ -210,13 +193,6 @@ export function Scene({ app, diagramme, fiche, filtreFiche, ficheRepliee, dePeri
     <div class="hf-diagramme" id="hf-diagramme" tabindex="-1" ref=${app.refConteneur} onPointerDownCapture=${app.onPointerCapture} style=${{ '--rapport': `${app.taille().W} / ${app.taille().H}` }}>
       ${diagramme}
       ${(() => { const t = app.taille(); return t.Vw < t.W - 1 && S.px === 0 && S.py === 0 && S.z === 1 && !S.integre && !S.impression ? html`<p class="hf-indice-glisser" aria-hidden="true">Faites glisser pour voir la suite du diagramme →</p>` : null; })()}
-      ${infobulle ? html`<div class="hf-infobulle">
-        <div class="nom">${infobulle.nom}</div>
-        <div class="hf-num"><span class="montant">${infobulle.montant}</span> <span class="part">${infobulle.part}</span></div>
-        ${infobulle.ecart ? html`<div class="part hf-infobulle-ecart" data-classe=${infobulle.ecart.classe}><span class="hf-trait-ecart" aria-hidden="true" style=${{ background: app.couleurEcart(infobulle.ecart.classe), opacity: OPACITE_ECART[infobulle.ecart.classe] }}></span>Depuis ${infobulle.ecart.annee} : ${infobulle.ecart.pct != null ? html`<span class="hf-num">${pctEcart(infobulle.ecart.pct)}</span>, ` : null}${infobulle.ecart.texte.charAt(0).toLowerCase() + infobulle.ecart.texte.slice(1)}</div>` : null}
-        ${infobulle.serie ? html`<${Courbe} serie=${infobulle.serie.serie} statut=${infobulle.serie.statut} indices=${indicesPrix(app.props.donnees)} />
-          <div class="part" data-evolution-survol="">Évolution ${infobulle.serie.serie[0].annee}-${infobulle.serie.serie.at(-1).annee}, euros courants · ${LIBELLES_STATUT[infobulle.serie.statut]}</div>` : null}
-      </div>` : null}
     </div>
     ${!S.integre && !S.impression ? html`<div class="hf-zoom-flottant" role="group" aria-label="Barre d’outils et zoom" hidden=${tableau}>
       ${(() => {

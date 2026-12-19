@@ -280,7 +280,6 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       await page.keyboard.press('Enter');
       await page.waitForFunction(() => new URLSearchParams(location.search).get('entite') === 'agg_es_pub');
       assert.equal(await page.evaluate(() => document.activeElement.dataset.noeud), 'agg_es_pub', 'le focus reste sur le bloc');
-      assert.match(await page.locator('.hf-infobulle').textContent(), /cliquez à nouveau pour zoomer/);
       assert.match(await page.locator('p[role="status"].hf-invisible').textContent(), /sélectionné ; Entrée à nouveau pour zoomer/);
       await page.keyboard.press('Enter');
       await page.waitForSelector('[data-noeud="chu_chr"]');
