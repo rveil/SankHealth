@@ -341,8 +341,7 @@
     "agregats": {
       "nature": "Un même sujet, trois agrégats",
       "titre": "CSBM, ONDAM et DCSi : trois mesures de la dépense de santé",
-      "introduction": "La CSBM, l’ONDAM et la DCSi mesurent la dépense de santé sous trois angles. La consommation de soins et de biens médicaux (CSBM) retient les soins et les biens consommés, quel qu’en soit le financeur ; l’objectif national des dépenses d’assurance maladie (ONDAM) est le budget voté par le Parlement pour les régimes obligatoires, médico-social et indemnités journalières compris ; la dépense courante de santé au sens international (DCSi) ajoute à la CSBM les soins de longue durée, la prévention et la gouvernance, pour les comparaisons entre pays. Ils se recouvrent en grande partie sans se confondre : le schéma montre ce qu’ils ont en commun et ce qui les distingue.",
-      "a_valider": true
+      "introduction": "La CSBM, l’ONDAM et la DCSi mesurent la dépense de santé sous trois angles. La consommation de soins et de biens médicaux (CSBM) retient les soins et les biens consommés, quel qu’en soit le financeur ; l’objectif national des dépenses d’assurance maladie (ONDAM) est l’objectif de dépenses des régimes obligatoires voté chaque année en loi de financement de la sécurité sociale, médico-social et indemnités journalières compris ; la dépense courante de santé au sens international (DCSi) ajoute à la CSBM les soins de longue durée, la prévention et la gouvernance, pour les comparaisons entre pays. Ils se recouvrent en grande partie sans se confondre : le schéma montre ce qu’ils ont en commun et ce qui les distingue."
     },
     "schema": {
       "titre": "{commun} en commun entre la CSBM et l’ONDAM en {annee} : {part_csbm} de la CSBM, {part_ondam} de l’ONDAM",

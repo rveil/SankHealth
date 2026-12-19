@@ -139,11 +139,12 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
   padding: 0; font-size: 13.5px; line-height: 1.5; }
 /* version 0.72.0 : en-tête et pied fixes, seul le texte défile entre les deux */
 .hf-carte-parcours .hf-carte-tete { flex: none; padding: 12px 18px 0; }
-.hf-carte-texte { flex: 1 1 auto; min-height: 0; overflow: auto; padding: 0 18px 4px; }
+.hf-carte-texte { flex: 0 1 auto; min-height: 0; overflow: auto; padding: 0 18px 4px; }
 .hf-carte-texte:focus { outline: none; }
 .hf-carte-parcours .hf-carte-actions { flex: none; margin-top: auto; padding: 10px 18px 12px; border-top: 1px solid var(--line); background: var(--panel); }
 @media (max-width: 1100px) {
-  .hf-carte-parcours { position: fixed; right: 16px; bottom: 16px; z-index: 40; width: min(420px, calc(100vw - 32px)); max-height: 45vh; height: 45vh;
+  /* ancrée en bas de l'écran (pied toujours au même endroit), hauteur de son texte dans la limite de 45 vh */
+  .hf-carte-parcours { position: fixed; right: 16px; bottom: 16px; z-index: 40; width: min(420px, calc(100vw - 32px)); max-height: 45vh; height: auto;
     border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; box-shadow: 0 6px 24px rgba(0,0,0,.18); }
 }
 .hf-carte-parcours h2 { font-family: 'Spectral', serif; font-size: 17px; margin: 4px 0 6px; }
@@ -189,15 +190,19 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 
 
 /* ---- Panneau de la fiche (version 0.21.0) : non modal ---- */
-/* Écran large : colonne à droite du diagramme (carte de la démo en haut, fiche
-   dessous), le diagramme se redessine dans la place restante. Tablette et
+/* Écran large : colonne à droite du diagramme (fiche en haut, carte de la démo
+   ancrée en bas), le diagramme se redessine dans la place restante. Tablette et
    téléphone : panneau bas (en haut pendant la démo, la carte étant en bas). */
 .hf-scene { position: relative; }
 /* contain: size : la colonne ne dicte pas la hauteur de la scène, elle la prend */
 .hf-cote { flex: none; width: 360px; display: flex; flex-direction: column; min-height: 0; contain: size; background: var(--panel); border-left: 1px solid var(--line); }
-/* version 0.72.0 : hauteur fixe (52 % de la colonne), indépendante du texte et de la fiche : le pied ne bouge pas d'une étape à l'autre
-   (il ne se décale que si un bandeau s'ajoute au-dessus du diagramme : comparaison, fil d'Ariane) */
-.hf-cote .hf-carte-parcours { width: auto; flex: 0 0 52%; max-height: 52%; min-height: 0; border-bottom: 1px solid var(--line); }
+/* version 0.72.0 (choix de l'auteur) : bulle ancrée en bas de la colonne, la fiche au-dessus. Le bas de la
+   colonne est celui de l'écran : le pied (Précédent, Suivant) reste au même endroit, d'une étape à l'autre et
+   quand un bandeau s'ajoute au-dessus du diagramme. Sans fiche, la bulle prend la hauteur de son texte, dans la
+   limite de la colonne ; avec une fiche, dans la limite de 60 %. Seul le texte défile. */
+.hf-cote .hf-carte-parcours { order: 2; width: auto; flex: 0 1 auto; margin-top: auto; max-height: 100%; min-height: 0; border-top: 1px solid var(--line); }
+.hf-cote.double .hf-carte-parcours { flex-shrink: 0; max-height: 60%; }
+.hf-cote .hf-fenetre.hf-panneau { order: 1; }
 .hf-fenetre.hf-panneau { flex: 1 1 auto; min-height: 0; width: auto; max-height: none; overflow: auto; border: 0; border-radius: 0; box-shadow: none; }
 .hf-panneau .tete { padding: 14px 18px 12px; }
 /* lecture guidée : la fiche, rangée sous la carte, est courte ; son en-tête défile avec elle (version 0.56.0) */

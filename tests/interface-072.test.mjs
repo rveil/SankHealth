@@ -83,8 +83,9 @@ test('fiche : en-tête et onglets figés, seul le contenu défile ; bulle de lec
       assert.ok(tete.height <= p.height / 2, `${w} px : en-tête ${tete.height} px sur ${p.height}`);
       // bulle de la démo : le pied reste au même endroit d'une étape à l'autre, même au texte le plus long
       const pieds = [];
-      // étapes 1 et 8 : même vue d'ensemble (sans bandeau au-dessus du diagramme), texte court et texte le plus long
-      for (const e of [8, 1]) {
+      // étapes 8 (texte le plus long), 1 (court), 3 (fiche ouverte et bandeau au-dessus du diagramme) : la bulle
+      // est ancrée en bas (choix de l'auteur, 0.72.0), son pied ne bouge pas
+      for (const e of [8, 1, 3]) {
         await page.goto(env.adresse + '?demo=' + e);
         await page.locator('.hf-carte-parcours .hf-carte-actions').waitFor();
         await page.waitForTimeout(400);
@@ -93,7 +94,7 @@ test('fiche : en-tête et onglets figés, seul le contenu défile ; bulle de lec
         assert.ok(await page.getByRole('button', { name: /Précédent/ }).isVisible() && await page.getByRole('button', { name: /Suivant|Terminer/ }).isVisible());
         pieds.push(a.y + a.height);
       }
-      assert.ok(Math.abs(pieds[0] - pieds[1]) < 1, `${w} px : pied fixe (${pieds})`);
+      assert.ok(pieds.every(x => Math.abs(x - pieds[0]) < 1), `${w} px : pied fixe (${pieds})`);
       await contexte.close();
     }
   } finally { await env.fermer(); }
