@@ -820,7 +820,7 @@ export function groupesFins() {
     },
     mg: {
       offreur: 'mg', nature: 'categories', libelle: 'selon le mode d’exercice (DREES)', regle: 'parts', meme_champ: true,
-      membres: [m('mg_hors_mep', 'Médecins généralistes hors médecins à expertise particulière (MEP)', 'MG hors MEP'), m('mg_mep', 'Médecins généralistes à expertise particulière (MEP, exclusifs ou non)', 'MG à expertise particulière (MEP)')],
+      membres: [m('mg_hors_mep', 'Médecins généralistes hors médecins à exercice particulier (MEP)', 'MG hors MEP'), m('mg_mep', 'Médecins généralistes à exercice particulier (MEP, exclusifs ou non)', 'MG à exercice particulier (MEP)')],
       lacune: 'mg_mep_avant_2024',
     },
     ms: {
@@ -1227,8 +1227,8 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
 
   // Médecins généralistes : hors MEP / MEP en 2024 (édition 2025) et 2025 (édition 2026).
   const typesMg = [
-    { id: 'mg_hors_mep', cle: 'hors_mep', libelle: 'Médecins généralistes hors médecins à expertise particulière (MEP)', court: 'MG hors MEP', quoi: 'Médecine générale' },
-    { id: 'mg_mep', cle: 'mep', libelle: 'Médecins généralistes à expertise particulière (MEP, exclusifs ou non)', court: 'MG à expertise particulière (MEP)', quoi: 'Médecins à expertise particulière' },
+    { id: 'mg_hors_mep', cle: 'hors_mep', libelle: 'Médecins généralistes hors médecins à exercice particulier (MEP)', court: 'MG hors MEP', quoi: 'Médecine générale' },
+    { id: 'mg_mep', cle: 'mep', libelle: 'Médecins généralistes à exercice particulier (MEP, exclusifs ou non)', court: 'MG à exercice particulier (MEP)', quoi: 'Médecins à expertise particulière' },
   ];
   const totalAmeliMg = a => honorairesAmeli('hors_mep', a) + honorairesAmeli('mep', a);
   const refAmeli = (a, libelles) => `Assurance Maladie, jeu de données « Professionnels de santé libéraux : montants des honoraires par territoire (département, région) » (data.ameli.fr, identifiant « honoraires »), lignes « France entière » (région 99, département 999), année ${a}, ${libelles}, colonnes « hono_sans_depassement_totaux » et « depassements_totaux » (euros, convertis en Md€). Extrait conservé dans ${AMELI.fichier}.`;

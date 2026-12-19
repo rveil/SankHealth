@@ -18,19 +18,28 @@ const TELEPHONE = { viewport: { width: 390, height: 844 }, isMobile: true, hasTo
 
 // ---- Données ----
 
-test('glossaire : forme des entrées, catégories, ancres uniques, tout à valider', () => {
+test('glossaire : forme des entrées, catégories, ancres uniques, entrées validées', () => {
   assert.deepEqual(G.categories.map(c => c.id), ['sigle', 'financement', 'outil']);
   const ids = G.entrees.map(e => e.id);
   assert.equal(new Set(ids).size, ids.length, 'identifiants uniques');
   for (const e of G.entrees) {
     assert.match(e.id, /^[a-z0-9]+(-[a-z0-9]+)*$/, e.id);
     assert.ok(G.categories.some(c => c.id === e.categorie), e.id);
-    assert.ok(e.terme && e.definition, e.id);
-    assert.ok(e.definition.length <= 240 && /[.…]$/.test(e.definition), `${e.id} : définition courte d’une phrase`);
+    assert.ok(e.terme, e.id);
+    // un sigle peut renvoyer à un terme (« voir ») au lieu de répéter sa définition (version 0.74, décision de l'auteur)
+    if (e.voir) {
+      assert.equal(e.origine, 'renvoi', e.id);
+      assert.ok(G.entrees.some(x => x.id === e.voir && !x.voir), `${e.id} → ${e.voir}`);
+      assert.ok(!e.definition, `${e.id} : pas de définition répétée`);
+    } else {
+      assert.ok(e.definition && /[.…]$/.test(e.definition), e.id);
+      // une phrase ; les définitions rédigées par l'auteur peuvent être plus longues
+      assert.ok(e.definition.length <= (e.origine === 'auteur' ? 400 : 240), `${e.id} : définition courte`);
+    }
     if (e.categorie === 'sigle') assert.ok(e.forme, `${e.id} : forme développée du sigle`);
-    assert.equal(e.a_valider, true, e.id);
-    assert.ok(['site', 'citation'].includes(e.origine), e.id);
-    assert.equal(e.origine === 'citation', !!e.citation, e.id);
+    assert.equal(e.a_valider, undefined, `${e.id} : validé par l’auteur`);
+    assert.ok(['site', 'citation', 'auteur', 'renvoi'].includes(e.origine), e.id);
+    if (e.origine === 'citation') assert.ok(e.citation, e.id);
     // aucun montant ni pourcentage écrit à la main ; pas de sigle de l'institution de l'auteur affiché
     const affiche = [e.terme, e.forme, e.definition, e.developpee].filter(Boolean).join(' ');
     assert.doesNotMatch(affiche, /\d+(,\d+)?\s?(%|€|Md€|M€)|milliards?|millions?/, e.id);
@@ -39,6 +48,30 @@ test('glossaire : forme des entrées, catégories, ancres uniques, tout à valid
     assert.doesNotMatch(affiche, /'| [:;?!]/, `${e.id} : typographie`);
   }
   for (const c of ['sigle', 'financement', 'outil']) assert.ok(G.entrees.filter(e => e.categorie === c).length >= 20, c);
+});
+
+test('glossaire : corrections de l’auteur (19 décembre 2026)', () => {
+  const e = id => G.entrees.find(x => x.id === id);
+  assert.equal(e('mep').forme, 'médecins à exercice particulier');
+  assert.equal(e('assurance-maladie').terme, 'Assurance Maladie, assurance maladie');
+  assert.match(e('assurance-maladie').definition, /^Avec des majuscules, l’Assurance Maladie désigne l’organisme du régime général.*Sans majuscules, l’assurance maladie désigne la branche maladie/);
+  assert.deepEqual(e('assurance-maladie').variantes, ['CNAM', 'CNAM-Maladie']);
+  assert.equal(e('sld').voir, 'soins-de-longue-duree');
+  assert.match(e('soins-de-longue-duree').definition, /\(sauf les unités hospitalières de soins de longue durée\)\.$/);
+  assert.equal(e('soins-de-longue-duree').citation.page, 'annexe 1, p. 218 du PDF');
+  assert.equal(e('oc').voir, 'organisme-complementaire');
+  assert.match(e('optam').definition, /^Option ouverte aux médecins de secteur 2/);
+  assert.match(e('puma').definition, /stable et régulière à la prise en charge de ses frais de santé\.$/);
+  const h = lireTexte('glossaire.html');
+  assert.doesNotMatch(h, /Définition provisoire|à valider par l’auteur/);
+  // MEP : le site écrit « exercice particulier » ; les libellés cités des sources (entre guillemets) restent tels quels
+  for (const f of ['guide.html', 'data/textes.json', 'data/ecarts.json', 'data/secteurs.json', 'data/organismes.json', 'data/perspective.json', 'data/consommation.json', 'data/recherche.json', 'data/sources.json']) {
+    // libellés des sources (libelle_source) et synonymes de recherche : repris tels quels
+    for (const ligne of lireTexte(f).split('\n').filter(l => !/"libelle_source"|"termes"/.test(l))) for (const m of ligne.matchAll(/expertise particulière/g)) {
+      const avant = ligne.slice(Math.max(ligne.lastIndexOf('"', m.index), 0), m.index);
+      assert.ok((avant.match(/«/g) || []).length > (avant.match(/»/g) || []).length, `${f} : « expertise particulière » hors citation`);
+    }
+  }
 });
 
 test('glossaire : citations tirées du registre des sources et retrouvées dans les extraits conservés', () => {
@@ -125,7 +158,7 @@ test('page « Glossaire » : générée depuis les données, trois chapitres, or
     assert.deepEqual(termes, [...termes].sort((a, b) => ordre.compare(a, b)), c.id);
   }
   // ordre dans la page = ordre alphabétique de chaque chapitre
-  const idsPage = [...h.matchAll(/<section class="entree" id="([^"]+)"/g)].map(m => m[1]);
+  const idsPage = [...h.matchAll(/<section class="entree[^"]*" id="([^"]+)"/g)].map(m => m[1]);
   assert.deepEqual(idsPage, chap.flatMap(c => c.entrees.map(e => e.id)));
   const ancres = [...h.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
   assert.equal(new Set(ancres).size, ancres.length, 'ancres uniques');
@@ -148,6 +181,10 @@ test('sigles : première occurrence par bloc, variantes, bornes de mot', () => {
   const vus = new Set();
   decouperSigles('CSBM', index, vus);
   assert.equal(decouperSigles('la CSBM', index, vus).filter(s => s.entree).length, 0);
+  // un sigle qui renvoie à un terme mène à ce terme
+  const sld = decouperSigles('Les SLD et les OC.', index).filter(x => x.entree);
+  assert.deepEqual(sld.map(x => [x.texte, x.entree.id]), [['SLD', 'soins-de-longue-duree'], ['OC', 'organisme-complementaire']]);
+  assert.match(bulleSigle(sld[0].entree), /^SLD\u00a0: soins de longue durée\. Soins aux personnes âgées/);
   assert.match(bulleSigle(G.entrees.find(e => e.id === 'csbm')), /^CSBM\u00a0: consommation de soins et de biens médicaux\. /);
 });
 
@@ -177,6 +214,11 @@ test('page « Glossaire » dans un navigateur : sommaire, recherche, accessibili
       await champ.fill('cotisations recouvre');
       assert.deepEqual(await page.locator('#glossaire section.entree:visible').evaluateAll(es => es.map(e => e.id)), ['urssaf']);
       assert.equal(await page.locator('#outil').isVisible(), false, 'chapitre sans entrée masqué');
+      // les deux graphies et le sigle de la caisse nationale mènent à l'entrée « Assurance Maladie, assurance maladie »
+      for (const q of ['Assurance Maladie', 'cnam']) {
+        await champ.fill(q);
+        assert.ok((await page.locator('#glossaire section.entree:visible').evaluateAll(es => es.map(e => e.id))).includes('assurance-maladie'), `${nom} : ${q}`);
+      }
       await champ.fill('xyzxyz');
       assert.match(await page.locator('#glossaire-etat').textContent(), /^Aucune entrée/);
       await champ.press('Escape');

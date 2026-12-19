@@ -65,7 +65,7 @@ try {
   if (document.getElementById('limites-texte')) remplir('limites-texte', rendreLimites(donnees.textes));
   // sigles balisés (version 0.74) ; recherche dans la page du glossaire
   const glossaire = document.getElementById('glossaire');
-  if (glossaire) installerRecherche(document.getElementById('glossaire-recherche'));
+  if (glossaire) installerRecherche(document.getElementById('glossaire-recherche'), donnees.glossaire);
   else baliserSigles(document.querySelector('main'), donnees.glossaire);
   document.documentElement.dataset.charge = 'oui';
 } catch (erreur) {

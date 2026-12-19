@@ -893,24 +893,24 @@
     {
       "id": "generalistes-mep",
       "rubrique": "non_disponible",
-      "titre": "Médecins généralistes : rupture de série des médecins à expertise particulière en 2024",
+      "titre": "Médecins généralistes : rupture de série des médecins à exercice particulier en 2024",
       "date": "2026-12-07",
-      "constat": "Les comptes de la santé ne distinguent les médecins à expertise particulière qu’à partir des données 2024 : {part_cns_2024} des soins des généralistes en 2024. Pour 2021 à 2023, le site reprend leur part dans les honoraires publiés par l’Assurance Maladie, d’un autre champ : {part_honoraires_2023} en 2023, et {part_honoraires_2024} en 2024 selon la même source.",
+      "constat": "Les comptes de la santé ne distinguent les médecins à exercice particulier qu’à partir des données 2024 : {part_cns_2024} des soins des généralistes en 2024. Pour 2021 à 2023, le site reprend leur part dans les honoraires publiés par l’Assurance Maladie, d’un autre champ : {part_honoraires_2023} en 2023, et {part_honoraires_2024} en 2024 selon la même source.",
       "montants": {
         "part_cns_2024": {
-          "libelle": "Part des médecins à expertise particulière, comptes de la santé, 2024",
+          "libelle": "Part des médecins à exercice particulier, comptes de la santé, 2024",
           "valeur": 0.054152,
           "unite": "part",
           "annee": 2024,
           "statut": "calcule",
           "source": "drees_cns2025_f04",
-          "reference": "Fiche 4 des comptes de la santé (édition 2025), tableau 4, ligne des médecins à expertise particulière.",
+          "reference": "Fiche 4 des comptes de la santé (édition 2025), tableau 4, ligne des médecins à exercice particulier.",
           "date_controle": "2026-12-07",
           "reprend": "organismes.organismes[id=mg_mep].parts.3.valeur",
-          "methode": "Soins des médecins à expertise particulière ÷ soins de l’ensemble des généralistes."
+          "methode": "Soins des médecins à exercice particulier ÷ soins de l’ensemble des généralistes."
         },
         "part_honoraires_2023": {
-          "libelle": "Part des médecins à expertise particulière, honoraires, 2023",
+          "libelle": "Part des médecins à exercice particulier, honoraires, 2023",
           "valeur": 0.069576,
           "unite": "part",
           "annee": 2023,
@@ -919,10 +919,10 @@
           "reference": "Honoraires des médecins généralistes libéraux, lignes France entière.",
           "date_controle": "2026-12-07",
           "reprend": "organismes.organismes[id=mg_mep].parts.2.valeur",
-          "methode": "Honoraires des médecins à expertise particulière ÷ honoraires de l’ensemble des généralistes libéraux."
+          "methode": "Honoraires des médecins à exercice particulier ÷ honoraires de l’ensemble des généralistes libéraux."
         },
         "part_honoraires_2024": {
-          "libelle": "Part des médecins à expertise particulière, honoraires, 2024",
+          "libelle": "Part des médecins à exercice particulier, honoraires, 2024",
           "valeur": 0.065174,
           "unite": "part",
           "annee": 2024,
@@ -930,14 +930,14 @@
           "source": "ameli_honoraires",
           "reference": "Honoraires des médecins généralistes libéraux, lignes France entière ; part calculée.",
           "date_controle": "2026-12-07",
-          "methode": "Honoraires des médecins à expertise particulière ÷ honoraires de l’ensemble des généralistes libéraux."
+          "methode": "Honoraires des médecins à exercice particulier ÷ honoraires de l’ensemble des généralistes libéraux."
         }
       },
       "hypotheses": [
         "L’écart entre les deux sources tient au champ (honoraires seuls, contre soins des comptes de la santé avec contrats, forfaits et centres de santé) ; la série du site est rompue en 2024."
       ],
       "verification": {
-        "texte": "Rechercher, dans le champ des comptes de la santé, la part des médecins à expertise particulière pour 2021 à 2023.",
+        "texte": "Rechercher, dans le champ des comptes de la santé, la part des médecins à exercice particulier pour 2021 à 2023.",
         "aupres_de": "DREES (bureau des comptes de la santé)"
       },
       "sources": ["drees_cns2025_f04", "ameli_honoraires"],

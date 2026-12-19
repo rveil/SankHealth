@@ -1,5 +1,5 @@
 {
-  "description": "Glossaire du site (version 0.74) : sigles, termes du financement et vocabulaire de l’outil. Chaque entrée : id (ancre de glossaire.html), terme, forme développée d’un sigle, catégorie (sigle, financement, outil), définition courte (une phrase, reprise dans les infobulles des sigles), définition développée facultative, citation d’un document public (texte, source du registre, page) quand la définition le reprend, origine (« citation » ou « site » : définition écrite à partir des textes du site), renvois vers d’autres entrées ou pages, variantes d’écriture reconnues dans les textes (non affichées). La page est générée par outils/generer-glossaire.mjs.",
+  "description": "Glossaire du site (version 0.74) : sigles, termes du financement et vocabulaire de l’outil. Chaque entrée : id (ancre de glossaire.html), terme, forme développée d’un sigle, catégorie (sigle, financement, outil), définition courte (une phrase, reprise dans les infobulles des sigles), définition développée facultative, citation d’un document public (texte, source du registre, page) quand la définition le reprend ou s’y appuie, origine (« citation » : reprise d’un document public ; « auteur » : définition rédigée par l’auteur ; « site » : définition écrite à partir des textes du site ; « renvoi » : sigle qui renvoie à un terme, champ voir), renvois vers d’autres entrées ou pages, variantes d’écriture reconnues dans les textes et par la recherche (non affichées). Validé par l’auteur le 19 décembre 2026. La page est générée par outils/generer-glossaire.mjs.",
   "categories": [
     {
       "id": "sigle",
@@ -27,8 +27,7 @@
       "origine": "site",
       "renvois": [
         "guide.html#exercice-coordonne"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "ald",
@@ -36,8 +35,7 @@
       "forme": "affection de longue durée",
       "categorie": "sigle",
       "definition": "Maladie longue ou grave reconnue par l’Assurance Maladie, dont les soins liés sont pris en charge sans ticket modérateur.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "amc",
@@ -48,8 +46,7 @@
       "origine": "site",
       "renvois": [
         "#organisme-complementaire"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "ame",
@@ -57,8 +54,7 @@
       "forme": "aide médicale de l’État",
       "categorie": "sigle",
       "definition": "Prise en charge par l’État des soins des personnes étrangères résidant en France sans titre de séjour, sous condition de ressources.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "amexa",
@@ -66,8 +62,7 @@
       "forme": "assurance maladie des exploitants agricoles",
       "categorie": "sigle",
       "definition": "Régime d’assurance maladie des non-salariés agricoles, géré par la MSA.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "amo",
@@ -75,8 +70,7 @@
       "forme": "assurance maladie obligatoire",
       "categorie": "sigle",
       "definition": "Remboursement des soins par les régimes de base de la Sécurité sociale.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "anap",
@@ -84,8 +78,7 @@
       "forme": "Agence nationale de la performance sanitaire et médico-sociale",
       "categorie": "sigle",
       "definition": "Agence publique qui appuie les établissements de santé et médico-sociaux dans leur organisation.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "ansm",
@@ -93,8 +86,7 @@
       "forme": "Agence nationale de sécurité du médicament et des produits de santé",
       "categorie": "sigle",
       "definition": "Agence de l’État chargée de la sécurité des médicaments et des produits de santé.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "ap-hm",
@@ -102,8 +94,7 @@
       "forme": "Assistance publique – Hôpitaux de Marseille",
       "categorie": "sigle",
       "definition": "Centre hospitalier universitaire de Marseille.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "ap-hp",
@@ -111,8 +102,7 @@
       "forme": "Assistance publique – Hôpitaux de Paris",
       "categorie": "sigle",
       "definition": "Centre hospitalier universitaire de Paris et de sa région.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "ars",
@@ -123,8 +113,7 @@
       "origine": "site",
       "renvois": [
         "#fir"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "at-mp",
@@ -138,8 +127,7 @@
       ],
       "variantes": [
         "ATMP"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "atih",
@@ -147,8 +135,7 @@
       "forme": "Agence technique de l’information sur l’hospitalisation",
       "categorie": "sigle",
       "definition": "Agence publique qui recueille l’activité et les comptes des établissements de santé.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "caf",
@@ -159,8 +146,7 @@
       "origine": "site",
       "renvois": [
         "#importations"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "canssm",
@@ -168,8 +154,7 @@
       "forme": "Caisse autonome nationale de la sécurité sociale dans les mines",
       "categorie": "sigle",
       "definition": "Caisse du régime spécial de sécurité sociale des mines.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "carcdsf",
@@ -177,8 +162,7 @@
       "forme": "Caisse autonome de retraite des chirurgiens-dentistes et des sages-femmes",
       "categorie": "sigle",
       "definition": "Caisse de retraite des chirurgiens-dentistes et des sages-femmes libéraux.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "carmf",
@@ -186,8 +170,7 @@
       "forme": "Caisse autonome de retraite des médecins de France",
       "categorie": "sigle",
       "definition": "Caisse de retraite des médecins libéraux.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "carpimko",
@@ -195,8 +178,7 @@
       "forme": "Caisse autonome de retraite et de prévoyance des auxiliaires médicaux",
       "categorie": "sigle",
       "definition": "Caisse de retraite des infirmiers, masseurs-kinésithérapeutes, pédicures-podologues, orthophonistes et orthoptistes libéraux.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "cavimac",
@@ -204,8 +186,7 @@
       "forme": "Caisse d’assurance vieillesse, invalidité et maladie des cultes",
       "categorie": "sigle",
       "definition": "Caisse du régime de sécurité sociale des ministres des cultes.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "ccam",
@@ -216,8 +197,7 @@
       "origine": "site",
       "renvois": [
         "#tarif-conventionnel"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "ccmsa",
@@ -228,8 +208,7 @@
       "origine": "site",
       "renvois": [
         "#msa"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "ccss",
@@ -240,8 +219,7 @@
       "origine": "site",
       "renvois": [
         "#ondam"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "cds",
@@ -252,8 +230,7 @@
       "origine": "site",
       "renvois": [
         "guide.html#exercice-coordonne"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "cese",
@@ -261,8 +238,7 @@
       "forme": "Conseil économique, social et environnemental",
       "categorie": "sigle",
       "definition": "Assemblée consultative de la République.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "ch",
@@ -275,8 +251,7 @@
         "source": "drees_es2026_a02",
         "page": "annexe 2, p. 1 du PDF"
       },
-      "origine": "citation",
-      "a_valider": true
+      "origine": "citation"
     },
     {
       "id": "chr",
@@ -289,8 +264,7 @@
         "source": "drees_es2026_a02",
         "page": "annexe 2, p. 1 du PDF"
       },
-      "origine": "citation",
-      "a_valider": true
+      "origine": "citation"
     },
     {
       "id": "chu",
@@ -303,8 +277,7 @@
         "source": "drees_es2026_a02",
         "page": "annexe 2, p. 1 du PDF"
       },
-      "origine": "citation",
-      "a_valider": true
+      "origine": "citation"
     },
     {
       "id": "clcc",
@@ -315,8 +288,7 @@
       "origine": "site",
       "renvois": [
         "#espic"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "cnieg",
@@ -324,8 +296,7 @@
       "forme": "Caisse nationale des industries électriques et gazières",
       "categorie": "sigle",
       "definition": "Caisse du régime spécial des industries électriques et gazières.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "cnmss",
@@ -333,8 +304,7 @@
       "forme": "Caisse nationale militaire de sécurité sociale",
       "categorie": "sigle",
       "definition": "Caisse de sécurité sociale des militaires.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "cnracl",
@@ -342,8 +312,7 @@
       "forme": "Caisse nationale de retraites des agents des collectivités locales",
       "categorie": "sigle",
       "definition": "Caisse de retraite des agents des collectivités locales et des hôpitaux publics.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "cnsa",
@@ -351,8 +320,7 @@
       "forme": "Caisse nationale de solidarité pour l’autonomie",
       "categorie": "sigle",
       "definition": "Caisse qui gère la branche autonomie de la Sécurité sociale.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "cofog",
@@ -360,8 +328,7 @@
       "forme": "classification des fonctions des administrations publiques",
       "categorie": "sigle",
       "definition": "Nomenclature internationale qui range les dépenses publiques par fonction, dont la santé.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "cpam",
@@ -369,8 +336,7 @@
       "forme": "caisse primaire d’assurance maladie",
       "categorie": "sigle",
       "definition": "Caisse locale du régime général d’assurance maladie.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "cprp",
@@ -382,8 +348,7 @@
       "variantes": [
         "CPRP",
         "SNCF"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "cpts",
@@ -394,8 +359,7 @@
       "origine": "site",
       "renvois": [
         "guide.html#exercice-coordonne"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "crpcen",
@@ -403,8 +367,7 @@
       "forme": "Caisse de retraite et de prévoyance des clercs et employés de notaires",
       "categorie": "sigle",
       "definition": "Caisse du régime spécial des clercs et employés de notaires.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "csbm",
@@ -422,8 +385,7 @@
       "renvois": [
         "lisez-moi.html#quatre-perimetres",
         "guide.html#perimetre"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "csg",
@@ -431,8 +393,7 @@
       "forme": "contribution sociale généralisée",
       "categorie": "sigle",
       "definition": "Prélèvement sur les revenus qui finance la Sécurité sociale.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "dcsi",
@@ -449,8 +410,7 @@
       "renvois": [
         "lisez-moi.html#quatre-perimetres",
         "guide.html#perimetre"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "dgfip",
@@ -458,8 +418,7 @@
       "forme": "Direction générale des finances publiques",
       "categorie": "sigle",
       "definition": "Administration des impôts et de la comptabilité publique.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "dm",
@@ -467,8 +426,7 @@
       "forme": "dispositifs médicaux",
       "categorie": "sigle",
       "definition": "Produits de santé autres que les médicaments : optique, audioprothèses, matériel, pansements…",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "drees",
@@ -479,8 +437,7 @@
       "origine": "site",
       "renvois": [
         "sources-et-methodes.html#sources"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "ehpad",
@@ -488,8 +445,7 @@
       "forme": "établissement d’hébergement pour personnes âgées dépendantes",
       "categorie": "sigle",
       "definition": "Maison de retraite médicalisée.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "enim",
@@ -497,8 +453,7 @@
       "forme": "Établissement national des invalides de la marine",
       "categorie": "sigle",
       "definition": "Régime spécial de sécurité sociale des marins.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "espic",
@@ -511,8 +466,7 @@
         "source": "drees_es2026_a02",
         "page": "annexe 2, p. 1 du PDF"
       },
-      "origine": "citation",
-      "a_valider": true
+      "origine": "citation"
     },
     {
       "id": "fab",
@@ -523,8 +477,7 @@
       "origine": "site",
       "renvois": [
         "#importations"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "fir",
@@ -535,8 +488,7 @@
       "origine": "site",
       "renvois": [
         "#ondam"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "fiva",
@@ -544,8 +496,7 @@
       "forme": "Fonds d’indemnisation des victimes de l’amiante",
       "categorie": "sigle",
       "definition": "Fonds qui indemnise les victimes de l’amiante.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "fspoeie",
@@ -553,8 +504,7 @@
       "forme": "Fonds spécial des pensions des ouvriers des établissements industriels de l’État",
       "categorie": "sigle",
       "definition": "Régime spécial des ouvriers des établissements industriels de l’État.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "ghs",
@@ -565,8 +515,7 @@
       "origine": "site",
       "renvois": [
         "#tarification-a-l-activite"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "had",
@@ -574,8 +523,7 @@
       "forme": "hospitalisation à domicile",
       "categorie": "sigle",
       "definition": "Hospitalisation dont les soins sont donnés au domicile du patient.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "has",
@@ -583,8 +531,7 @@
       "forme": "Haute Autorité de santé",
       "categorie": "sigle",
       "definition": "Autorité publique indépendante qui évalue les soins, les produits de santé et la qualité des établissements.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "hcaam",
@@ -592,8 +539,7 @@
       "forme": "Haut Conseil pour l’avenir de l’assurance maladie",
       "categorie": "sigle",
       "definition": "Instance de réflexion placée auprès du Premier ministre sur l’assurance maladie.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "hcl",
@@ -601,8 +547,7 @@
       "forme": "Hospices civils de Lyon",
       "categorie": "sigle",
       "definition": "Centre hospitalier universitaire de Lyon.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "ide",
@@ -610,8 +555,7 @@
       "forme": "infirmier diplômé d’État",
       "categorie": "sigle",
       "definition": "Infirmier ou infirmière titulaire du diplôme d’État.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "ieg",
@@ -622,8 +566,7 @@
       "origine": "site",
       "renvois": [
         "#cnieg"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "ifaq",
@@ -631,8 +574,7 @@
       "forme": "incitation financière à l’amélioration de la qualité",
       "categorie": "sigle",
       "definition": "Dotation versée aux établissements de santé selon des indicateurs de qualité.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "ifrs",
@@ -640,8 +582,7 @@
       "forme": "normes internationales d’information financière",
       "categorie": "sigle",
       "definition": "Normes comptables internationales des comptes consolidés des groupes.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "igas",
@@ -649,8 +590,7 @@
       "forme": "Inspection générale des affaires sociales",
       "categorie": "sigle",
       "definition": "Corps d’inspection et de contrôle des ministères sociaux.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "igf",
@@ -658,8 +598,7 @@
       "forme": "Inspection générale des finances",
       "categorie": "sigle",
       "definition": "Corps d’inspection et de contrôle des ministères économiques et financiers.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "ij",
@@ -670,8 +609,7 @@
       "origine": "site",
       "renvois": [
         "#prestations-en-especes"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "insee",
@@ -682,8 +620,7 @@
       "origine": "site",
       "variantes": [
         "INSEE"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "ipc",
@@ -695,8 +632,7 @@
       "renvois": [
         "#repere-d-inflation",
         "limites.html#limite-mise-en-perspective"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "lfss",
@@ -708,8 +644,7 @@
       "renvois": [
         "#ondam",
         "#objectif-vote"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "mco",
@@ -717,17 +652,16 @@
       "forme": "médecine, chirurgie, obstétrique",
       "categorie": "sigle",
       "definition": "Activité de soins aigus des hôpitaux et cliniques.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "mep",
       "terme": "MEP",
-      "forme": "médecins à expertise particulière",
+      "forme": "médecins à exercice particulier",
       "categorie": "sigle",
       "definition": "Médecins dont l’activité est centrée sur une pratique particulière (homéopathie, acupuncture, angiologie…), comptés à part dans les statistiques.",
       "origine": "site",
-      "a_valider": true
+      "developpee": "Les tableaux de la DREES et de l’Assurance Maladie que le site cite écrivent « médecins à expertise particulière » ; leurs libellés sont repris tels quels dans les références."
     },
     {
       "id": "merri",
@@ -739,8 +673,7 @@
       "renvois": [
         "#migac",
         "guide.html#remunerations"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "mg",
@@ -748,8 +681,7 @@
       "forme": "médecine générale",
       "categorie": "sigle",
       "definition": "Spécialité de médecine générale.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "mgen",
@@ -757,8 +689,7 @@
       "forme": "Mutuelle générale de l’Éducation nationale",
       "categorie": "sigle",
       "definition": "Mutuelle des personnels de l’Éducation nationale et d’autres agents publics.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "mig",
@@ -769,8 +700,7 @@
       "origine": "site",
       "renvois": [
         "#migac"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "migac",
@@ -781,8 +711,7 @@
       "origine": "site",
       "renvois": [
         "guide.html#remunerations"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "mk",
@@ -790,8 +719,7 @@
       "forme": "masseur-kinésithérapeute",
       "categorie": "sigle",
       "definition": "Masseur-kinésithérapeute.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "msa",
@@ -799,8 +727,7 @@
       "forme": "Mutualité sociale agricole",
       "categorie": "sigle",
       "definition": "Organisme qui gère la sécurité sociale des agriculteurs et des salariés agricoles.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "msp",
@@ -811,8 +738,7 @@
       "origine": "site",
       "renvois": [
         "guide.html#exercice-coordonne"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "ngap",
@@ -823,20 +749,15 @@
       "origine": "site",
       "renvois": [
         "#tarif-conventionnel"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "oc",
       "terme": "OC",
       "forme": "organismes complémentaires",
       "categorie": "sigle",
-      "definition": "Mutuelles, institutions de prévoyance et sociétés d’assurance qui remboursent les soins en plus de l’assurance maladie obligatoire.",
-      "origine": "site",
-      "renvois": [
-        "#organisme-complementaire"
-      ],
-      "a_valider": true
+      "origine": "renvoi",
+      "voir": "organisme-complementaire"
     },
     {
       "id": "ocde",
@@ -844,8 +765,7 @@
       "forme": "Organisation de coopération et de développement économiques",
       "categorie": "sigle",
       "definition": "Organisation internationale qui publie, avec Eurostat et l’OMS, les comptes de la santé des pays.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "oms",
@@ -853,8 +773,7 @@
       "forme": "Organisation mondiale de la santé",
       "categorie": "sigle",
       "definition": "Agence des Nations unies chargée de la santé.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "ondam",
@@ -873,21 +792,19 @@
         "guide.html#perimetre",
         "#objectif-vote",
         "#sous-objectif"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "optam",
       "terme": "Optam",
       "forme": "option de pratique tarifaire maîtrisée",
       "categorie": "sigle",
-      "definition": "Engagement d’un médecin de secteur 2 à limiter ses dépassements, en échange d’un meilleur remboursement de ses patients.",
-      "origine": "site",
+      "definition": "Option ouverte aux médecins de secteur 2 : ils s’engagent à limiter leurs dépassements ; en contrepartie, leurs patients sont remboursés sur la base des tarifs du secteur 1 et le médecin perçoit une prime.",
+      "origine": "auteur",
       "renvois": [
         "guide.html#secteurs",
         "#secteur-2"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "orl",
@@ -895,8 +812,7 @@
       "forme": "oto-rhino-laryngologie",
       "categorie": "sigle",
       "definition": "Spécialité médicale de l’oreille, du nez et de la gorge.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "pdsa",
@@ -904,8 +820,7 @@
       "forme": "permanence des soins ambulatoires",
       "categorie": "sigle",
       "definition": "Organisation des gardes de médecine de ville le soir, la nuit et le week-end.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "pib",
@@ -916,8 +831,7 @@
       "origine": "site",
       "renvois": [
         "guide.html#perspective"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "plfss",
@@ -928,23 +842,21 @@
       "origine": "site",
       "renvois": [
         "#lfss"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "puma",
       "terme": "PUMa",
       "forme": "protection universelle maladie",
       "categorie": "sigle",
-      "definition": "Droit de toute personne qui travaille ou réside en France de façon stable à la prise en charge de ses soins ; nom aussi du champ de l’assurance maladie qui le finance.",
-      "origine": "site",
+      "definition": "Droit de toute personne qui travaille ou réside en France de façon stable et régulière à la prise en charge de ses frais de santé.",
+      "origine": "auteur",
       "renvois": [
         "guide.html#niveaux-financeurs"
       ],
       "variantes": [
         "PUMA"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "ratp",
@@ -952,8 +864,7 @@
       "forme": "Régie autonome des transports parisiens",
       "categorie": "sigle",
       "definition": "Entreprise de transport public dotée d’un régime spécial de sécurité sociale.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "rosp",
@@ -964,8 +875,7 @@
       "origine": "site",
       "renvois": [
         "guide.html#remunerations"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "rpps",
@@ -973,8 +883,7 @@
       "forme": "répertoire partagé des professionnels de santé",
       "categorie": "sigle",
       "definition": "Répertoire national des professionnels de santé, qui sert à compter les praticiens.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "rse",
@@ -982,8 +891,7 @@
       "forme": "responsabilité sociétale des entreprises",
       "categorie": "sigle",
       "definition": "Démarche d’une entreprise envers ses parties prenantes et l’environnement ; ses rapports publics portent ce nom.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "sae",
@@ -991,8 +899,7 @@
       "forme": "statistique annuelle des établissements de santé",
       "categorie": "sigle",
       "definition": "Enquête annuelle de la DREES auprès de tous les établissements de santé.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "sas",
@@ -1000,8 +907,7 @@
       "forme": "service d’accès aux soins",
       "categorie": "sigle",
       "definition": "Service qui oriente les patients vers un médecin de ville ou les urgences, selon le besoin.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "sfcr",
@@ -1009,8 +915,7 @@
       "forme": "rapport sur la solvabilité et la situation financière",
       "categorie": "sigle",
       "definition": "Rapport public annuel d’un assureur ou d’une mutuelle sur sa solvabilité et sa situation financière.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "sha",
@@ -1021,8 +926,7 @@
       "origine": "site",
       "renvois": [
         "#dcsi"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "sisa",
@@ -1033,20 +937,15 @@
       "origine": "site",
       "renvois": [
         "#msp"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "sld",
       "terme": "SLD",
       "forme": "soins de longue durée",
       "categorie": "sigle",
-      "definition": "Soins aux personnes âgées ou handicapées dépendantes, à l’hôpital ou en établissement médico-social.",
-      "origine": "site",
-      "renvois": [
-        "#soins-de-longue-duree"
-      ],
-      "a_valider": true
+      "origine": "renvoi",
+      "voir": "soins-de-longue-duree"
     },
     {
       "id": "smr",
@@ -1057,8 +956,7 @@
       "origine": "site",
       "renvois": [
         "#ssr"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "snds",
@@ -1066,8 +964,7 @@
       "forme": "système national des données de santé",
       "categorie": "sigle",
       "definition": "Base nationale qui réunit les remboursements de l’Assurance Maladie et les séjours hospitaliers.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "ssr",
@@ -1078,8 +975,7 @@
       "origine": "site",
       "renvois": [
         "#smr"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "ue",
@@ -1087,8 +983,7 @@
       "forme": "Union européenne",
       "categorie": "sigle",
       "definition": "Union européenne.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "ugap",
@@ -1096,8 +991,7 @@
       "forme": "Union des groupements d’achats publics",
       "categorie": "sigle",
       "definition": "Centrale d’achat public.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "urssaf",
@@ -1105,8 +999,7 @@
       "forme": "union de recouvrement des cotisations de sécurité sociale et d’allocations familiales",
       "categorie": "sigle",
       "definition": "Organisme qui recouvre les cotisations et contributions sociales.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "vih",
@@ -1114,8 +1007,7 @@
       "forme": "virus de l’immunodéficience humaine",
       "categorie": "sigle",
       "definition": "Virus responsable du sida.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "vsl",
@@ -1123,8 +1015,7 @@
       "forme": "véhicule sanitaire léger",
       "categorie": "sigle",
       "definition": "Voiture conduite par un ambulancier pour transporter un patient assis.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "open-damir",
@@ -1138,23 +1029,22 @@
       ],
       "variantes": [
         "DAMIR"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "assurance-maladie",
-      "terme": "Assurance Maladie",
+      "terme": "Assurance Maladie, assurance maladie",
       "categorie": "financement",
-      "definition": "Ensemble des régimes obligatoires qui remboursent les soins, et caisse nationale du régime général qui les pilote.",
-      "origine": "site",
+      "definition": "Avec des majuscules, l’Assurance Maladie désigne l’organisme du régime général : la caisse nationale et son réseau de caisses primaires (CPAM), qui remboursent les soins et négocient les conventions avec les professionnels. Sans majuscules, l’assurance maladie désigne la branche maladie de la Sécurité sociale dans son ensemble, tous régimes confondus.",
+      "origine": "auteur",
       "renvois": [
+        "#cpam",
         "#amo"
       ],
       "variantes": [
         "CNAM",
         "CNAM-Maladie"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "reste-a-charge",
@@ -1164,8 +1054,7 @@
       "origine": "site",
       "renvois": [
         "guide.html#perimetre"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "depassement-d-honoraires",
@@ -1176,8 +1065,7 @@
       "renvois": [
         "#secteur-2",
         "guide.html#secteurs"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "secteur-1",
@@ -1187,8 +1075,7 @@
       "origine": "site",
       "renvois": [
         "guide.html#secteurs"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "secteur-2",
@@ -1199,8 +1086,7 @@
       "renvois": [
         "#optam",
         "guide.html#secteurs"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "secteur-3",
@@ -1210,16 +1096,14 @@
       "origine": "site",
       "renvois": [
         "guide.html#secteurs"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "ticket-moderateur",
       "terme": "ticket modérateur",
       "categorie": "financement",
       "definition": "Part du tarif conventionnel qui reste à la charge du patient ou de sa complémentaire après le remboursement de l’assurance maladie obligatoire.",
-      "origine": "site",
-      "a_valider": true
+      "origine": "site"
     },
     {
       "id": "forfait",
@@ -1229,8 +1113,7 @@
       "origine": "site",
       "renvois": [
         "#modes-de-remuneration"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "tarif-conventionnel",
@@ -1240,8 +1123,7 @@
       "origine": "site",
       "renvois": [
         "#revalorisation-tarifaire"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "revalorisation-tarifaire",
@@ -1252,8 +1134,7 @@
       "renvois": [
         "guide.html#evolution",
         "limites.html#limite-revalorisations-tarifaires"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "tarification-a-l-activite",
@@ -1263,8 +1144,7 @@
       "origine": "site",
       "renvois": [
         "#ghs"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "dotation",
@@ -1274,8 +1154,7 @@
       "origine": "site",
       "renvois": [
         "#migac"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "euros-courants",
@@ -1286,8 +1165,7 @@
       "renvois": [
         "#repere-d-inflation",
         "limites.html#limite-comparaison-d-annees"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "annee-provisoire",
@@ -1297,8 +1175,7 @@
       "origine": "site",
       "renvois": [
         "lisez-moi.html#millesime"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "millesime",
@@ -1309,8 +1186,7 @@
       "renvois": [
         "lisez-moi.html#millesime",
         "limites.html#limite-annees-et-revisions"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "objectif-vote",
@@ -1322,8 +1198,7 @@
         "#ondam",
         "#objectif-rectifie",
         "#realise"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "objectif-rectifie",
@@ -1333,8 +1208,7 @@
       "origine": "site",
       "renvois": [
         "#objectif-vote"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "realise",
@@ -1345,8 +1219,7 @@
       "renvois": [
         "#objectif-vote",
         "#ccss"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "sous-objectif",
@@ -1356,20 +1229,23 @@
       "origine": "site",
       "renvois": [
         "#ondam"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "soins-de-longue-duree",
       "terme": "soins de longue durée",
       "categorie": "financement",
-      "definition": "Soins aux personnes dépendantes, à domicile ou en établissement ; ils entrent dans la DCSi mais pas dans la CSBM.",
-      "origine": "site",
+      "definition": "Soins aux personnes âgées ou handicapées dépendantes, en établissement médico-social, en unité de soins de longue durée ou à domicile ; ils entrent dans la DCSi mais pas dans la CSBM (sauf les unités hospitalières de soins de longue durée).",
+      "origine": "auteur",
       "renvois": [
         "#dcsi",
         "#csbm"
       ],
-      "a_valider": true
+      "citation": {
+        "texte": "Les unités de soins de longue durée des hôpitaux publics et privés à but non lucratif sont prises en compte dans l’ensemble des agrégats.",
+        "source": "drees_cns2026_panorama",
+        "page": "annexe 1, p. 218 du PDF"
+      }
     },
     {
       "id": "prestations-en-especes",
@@ -1379,8 +1255,7 @@
       "origine": "site",
       "renvois": [
         "#ij"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "importations",
@@ -1390,8 +1265,7 @@
       "origine": "site",
       "renvois": [
         "guide.html#perimetre"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "organisme-complementaire",
@@ -1402,8 +1276,7 @@
       "renvois": [
         "#oc",
         "guide.html#niveaux-financeurs"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "regime-de-base",
@@ -1413,8 +1286,7 @@
       "origine": "site",
       "renvois": [
         "guide.html#niveaux-financeurs"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "financeur",
@@ -1424,8 +1296,7 @@
       "origine": "site",
       "renvois": [
         "lisez-moi.html#lire-le-diagramme"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "offreur-de-soins",
@@ -1435,8 +1306,7 @@
       "origine": "site",
       "renvois": [
         "lisez-moi.html#lire-le-diagramme"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "emploi-des-ressources",
@@ -1447,8 +1317,7 @@
       "renvois": [
         "limites.html#limite-emploi-des-ressources",
         "#aval"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "prix-et-volume",
@@ -1458,8 +1327,7 @@
       "origine": "site",
       "renvois": [
         "guide.html#evolution"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "statut-officiel",
@@ -1469,8 +1337,7 @@
       "origine": "site",
       "renvois": [
         "lisez-moi.html#statuts"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "statut-calcule",
@@ -1480,8 +1347,7 @@
       "origine": "site",
       "renvois": [
         "lisez-moi.html#statuts"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "statut-estime",
@@ -1492,8 +1358,7 @@
       "renvois": [
         "lisez-moi.html#statuts",
         "limites.html#limite-chiffres-officiels-et-estimations"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "non-controle",
@@ -1504,8 +1369,7 @@
       "renvois": [
         "guide.html#fiche",
         "sources-et-methodes.html#valeurs-non-controlees"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "perimetre",
@@ -1516,8 +1380,7 @@
       "renvois": [
         "lisez-moi.html#quatre-perimetres",
         "guide.html#perimetre"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "vue",
@@ -1527,8 +1390,7 @@
       "origine": "site",
       "renvois": [
         "guide.html#liens"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "bloc",
@@ -1538,8 +1400,7 @@
       "origine": "site",
       "renvois": [
         "guide.html#entite"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "flux",
@@ -1549,8 +1410,7 @@
       "origine": "site",
       "renvois": [
         "lisez-moi.html#lire-le-diagramme"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "colonne",
@@ -1560,8 +1420,7 @@
       "origine": "site",
       "renvois": [
         "guide.html#detail"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "aval",
@@ -1572,8 +1431,7 @@
       "renvois": [
         "#emploi-des-ressources",
         "lisez-moi.html#deux-blocs"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "intermediaires",
@@ -1583,8 +1441,7 @@
       "origine": "site",
       "renvois": [
         "guide.html#entite"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "modes-de-remuneration",
@@ -1595,8 +1452,7 @@
       "renvois": [
         "guide.html#remunerations",
         "limites.html#limite-modes-de-remuneration"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "prorata",
@@ -1606,8 +1462,7 @@
       "origine": "site",
       "renvois": [
         "limites.html#limite-filtres"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "ecart-non-reparti",
@@ -1618,8 +1473,7 @@
       "renvois": [
         "lisez-moi.html#ecarts",
         "ecarts.html"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "reference-de-comparaison",
@@ -1629,8 +1483,7 @@
       "origine": "site",
       "renvois": [
         "guide.html#comparaison"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "croissance-annuelle-moyenne",
@@ -1640,8 +1493,7 @@
       "origine": "site",
       "renvois": [
         "guide.html#evolution"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "ecart-de-croissance",
@@ -1651,8 +1503,7 @@
       "origine": "site",
       "renvois": [
         "guide.html#comparaison"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "classes-de-couleur",
@@ -1662,8 +1513,7 @@
       "origine": "site",
       "renvois": [
         "guide.html#comparaison"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "repere-d-inflation",
@@ -1674,8 +1524,7 @@
       "renvois": [
         "guide.html#evolution",
         "limites.html#limite-mise-en-perspective"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "zoom",
@@ -1685,8 +1534,7 @@
       "origine": "site",
       "renvois": [
         "guide.html#entite"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "filtre",
@@ -1697,8 +1545,7 @@
       "renvois": [
         "guide.html#filtres",
         "limites.html#limite-filtres"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "fil-d-ariane",
@@ -1708,8 +1555,7 @@
       "origine": "site",
       "renvois": [
         "guide.html#entite"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "fiche",
@@ -1719,8 +1565,7 @@
       "origine": "site",
       "renvois": [
         "guide.html#fiche"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "fenetre-i",
@@ -1730,8 +1575,7 @@
       "origine": "site",
       "renvois": [
         "guide.html#perimetre"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "niveau-de-detail",
@@ -1741,8 +1585,7 @@
       "origine": "site",
       "renvois": [
         "guide.html#detail"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "comparaison-d-annees",
@@ -1753,8 +1596,7 @@
       "renvois": [
         "guide.html#comparaison",
         "limites.html#limite-comparaison-d-annees"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "tableau-des-flux",
@@ -1764,8 +1606,7 @@
       "origine": "site",
       "renvois": [
         "guide.html#tableau"
-      ],
-      "a_valider": true
+      ]
     },
     {
       "id": "lecture-par-organisme",
@@ -1776,8 +1617,7 @@
       "renvois": [
         "guide.html#organismes",
         "limites.html#limite-lecture-par-organisme"
-      ],
-      "a_valider": true
+      ]
     }
   ]
 }

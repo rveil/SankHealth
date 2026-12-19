@@ -5,9 +5,12 @@
 // stockage.
 const normaliser = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
 
-export function installerRecherche(zone) {
+export function installerRecherche(zone, glossaire) {
   const entrees = [...document.querySelectorAll('#glossaire section.entree')];
   if (!zone || !entrees.length) return null;
+  // variantes d'écriture (data/glossaire.json) reconnues sans figurer dans la page
+  const variantes = new Map(((glossaire && glossaire.entrees) || []).map(e => [e.id, normaliser((e.variantes || []).join(' '))]));
+  const texte = e => e.dataset.recherche + ' ' + (variantes.get(e.id) || '');
   const chapitres = [...document.querySelectorAll('#glossaire section.glossaire-chapitre')];
   const id = 'glossaire-champ';
   const label = document.createElement('label'); label.htmlFor = id; label.textContent = 'Rechercher dans le glossaire';
@@ -23,7 +26,8 @@ export function installerRecherche(zone) {
     const mots = normaliser(champ.value).split(' ').filter(Boolean);
     let n = 0;
     for (const e of entrees) {
-      const ok = mots.every(m => e.dataset.recherche.includes(m));
+      const t = texte(e);
+      const ok = mots.every(m => t.includes(m));
       e.hidden = !ok;
       if (ok) n++;
     }

@@ -10,9 +10,14 @@ const echapperRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 // Index des sigles : { motif (RegExp globale), entree(sigle) → entrée }.
 export function indexSigles(glossaire) {
   const parForme = new Map();
-  for (const e of (glossaire && glossaire.entrees) || []) {
+  const entrees = (glossaire && glossaire.entrees) || [];
+  const parId = new Map(entrees.map(e => [e.id, e]));
+  for (const e of entrees) {
+    // un sigle qui renvoie à un terme (« voir ») mène à ce terme, avec sa définition
+    const cible = e.voir && parId.get(e.voir);
+    const vise = cible ? { ...cible, terme: e.terme, forme: e.forme } : e;
     const formes = [...(e.categorie === 'sigle' ? [e.terme] : []), ...(e.variantes || [])];
-    for (const f of formes) if (!parForme.has(f)) parForme.set(f, e);
+    for (const f of formes) if (!parForme.has(f)) parForme.set(f, vise);
   }
   if (!parForme.size) return null;
   const formes = [...parForme.keys()].sort((a, b) => b.length - a.length).map(echapperRe);

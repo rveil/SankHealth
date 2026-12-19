@@ -35,20 +35,22 @@ export function libelleRenvoi(r, g, titres) {
 
 export function glossaireEnHtml(g, sources, titres) {
   const chapitres = chapitresGlossaire(g);
+  const parId = new Map(g.entrees.map(x => [x.id, x]));
   const entree = e => {
-    // variantes reconnues à la recherche, sauf le sigle de la caisse nationale, que la page ne cite pas
-    const recherche = normaliser([e.terme, e.forme, e.definition, ...(e.variantes || []).filter(v => !/cnam/i.test(v))].filter(Boolean).join(' '));
+    // variantes reconnues à la recherche : ajoutées par le script de la page (recherche-glossaire.js), pas écrites ici
+    const recherche = normaliser([e.terme, e.forme, e.definition].filter(Boolean).join(' '));
+    const cible = e.voir ? parId.get(e.voir) : null;
+    if (e.voir && !cible) throw new Error(`glossaire : ${e.id} renvoie à ${e.voir}, absente`);
     const src = e.citation ? sources[e.citation.source] : null;
     if (e.citation && !src) throw new Error(`glossaire : source ${e.citation.source} absente du registre`);
     return [
-      `<section class="entree" id="${e.id}" aria-labelledby="${e.id}-titre" data-recherche="${echapper(recherche)}">`,
+      `<section class="entree${cible ? ' entree-renvoi' : ''}" id="${e.id}" aria-labelledby="${e.id}-titre" data-recherche="${echapper(recherche)}">`,
       `  <h3 id="${e.id}-titre">${echapper(e.terme)}${e.forme ? ` <span class="entree-forme sommaire-exclu">(${echapper(e.forme)})</span>` : ''}</h3>`,
-      `  <p class="entree-definition">${echapper(e.definition)}</p>`,
+      cible ? `  <p class="entree-definition">Voir : <a href="#${cible.id}">${echapper(cible.terme)}</a>.</p>` : `  <p class="entree-definition">${echapper(e.definition)}</p>`,
       e.developpee ? `  <p>${echapper(e.developpee)}</p>` : null,
-      e.citation ? `  <blockquote class="entree-citation"><p>« ${echapper(e.citation.texte)} »</p><footer>Source : ${echapper(src.libelle)}, ${echapper(e.citation.page)} (voir le <a href="sources-et-methodes.html#sources">registre des sources</a>).</footer></blockquote>`
-        : `  <p class="entree-origine">Définition du site.</p>`,
+      e.citation ? `  <blockquote class="entree-citation"><p>« ${echapper(e.citation.texte)} »</p><footer>Source : ${echapper(src.libelle)}, ${echapper(e.citation.page)} (voir le <a href="sources-et-methodes.html#sources">registre des sources</a>).</footer></blockquote>` : null,
+      !cible && e.origine !== 'citation' && !e.citation ? `  <p class="entree-origine">Définition du site.</p>` : null,
       e.renvois && e.renvois.length ? `  <p class="entree-renvois">Voir aussi : ${e.renvois.map(r => `<a href="${echapper(r)}">${echapper(libelleRenvoi(r, g, titres))}</a>`).join(' ; ')}.</p>` : null,
-      e.a_valider ? `  <p class="entree-provisoire">Définition provisoire, à valider par l’auteur.</p>` : null,
       '</section>',
     ].filter(x => x != null).join('\n').replace(/ ([:;?!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
   };

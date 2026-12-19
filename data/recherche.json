@@ -52,7 +52,7 @@
     {"termes": ["dermato", "dermatologue", "peau"], "entites": ["spec_dermatologie"]},
     {"termes": ["orthopédiste", "chirurgie orthopédique", "traumatologie"], "entites": ["spec_orthopedie"]},
     {"termes": ["anesthésiste", "anesthésie", "réanimation", "réanimateur"], "entites": ["spec_anesthesie"]},
-    {"termes": ["MEP", "expertise particulière", "homéopathie", "acupuncture", "mésothérapie"], "entites": ["mg_mep"]},
+    {"termes": ["MEP", "exercice particulier", "expertise particulière", "homéopathie", "acupuncture", "mésothérapie"], "entites": ["mg_mep"]},
     {"termes": ["radiologue", "imagerie", "radiologie", "IRM", "scanner", "échographie"], "entites": ["imagerie"]},
     {"termes": ["infirmier", "infirmière", "infirmiers", "IDE", "IDEL"], "entites": ["ide", "profession.ide"]},
     {"termes": ["dentiste", "dentaire", "chirurgien-dentiste", "prothèse dentaire"], "entites": ["dentistes"]},
