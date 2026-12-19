@@ -1,0 +1,190 @@
+// Sommaire des pages de documentation (version 0.72) : généré depuis les
+// titres de la page (h2, h3, et les blocs marqués data-sommaire), jamais écrit
+// à la main.
+// - Ordinateur (fenêtre de 1080 px et plus) : colonne collante à gauche, sous
+//   le bandeau figé ; sections repliables ; la section lue est surlignée
+//   (aria-current) et sa branche dépliée.
+// - Largeurs étroites : une ligne fine sous le bandeau, bouton « Sommaire ▾ »
+//   qui affiche la section en cours et déroule la liste.
+// Rien n'est stocké dans le navigateur. Sans JavaScript, la page garde son
+// contenu (et ses sommaires écrits dans le HTML, masqués ici s'ils font
+// doublon). À l'impression, pas de sommaire (documentation.css).
+
+const LARGE = '(min-width: 1080px)';
+
+// Texte d'un titre, sans les pastilles de statut (« version en ligne »…).
+function texteTitre(e) {
+  if (e.dataset.sommaire) return e.dataset.sommaire;
+  const c = e.cloneNode(true);
+  for (const x of c.querySelectorAll('.statut, .sommaire-exclu')) x.remove();
+  return c.textContent.replace(/\s+/g, ' ').trim();
+}
+
+// Identifiant lisible tiré d'un texte, unique dans la page.
+export function identifiant(texte, pris = new Set()) {
+  const base = String(texte).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'section';
+  let id = base, n = 2;
+  while (pris.has(id) || document.getElementById(id)) id = `${base}-${n++}`;
+  pris.add(id);
+  return id;
+}
+
+// Cible d'un titre : la section qu'il ouvre si elle a un identifiant (ancres
+// historiques du guide et des écarts), sinon le titre lui-même.
+function cible(titre, pris) {
+  const s = titre.closest('section[id]');
+  if (s && s.querySelector('h2, h3, [data-sommaire]') === titre) return s;
+  if (!titre.id) titre.id = identifiant(texteTitre(titre), pris);
+  return titre;
+}
+
+// Titres retenus : dans <main>, hors h1, hors sommaires écrits à la main et
+// hors contenu repliable (le détail des versions, par exemple).
+export function titresDeLaPage(main) {
+  return [...main.querySelectorAll('h2, h3, [data-sommaire]')].filter(e =>
+    !e.closest('.sommaire, .doc-sommaire, details, [hidden], noscript'));
+}
+
+// Arbre [{ titre, cible, enfants: [...] }] : un h3 se range sous le h2 qui le précède.
+export function arbre(titres, pris = new Set()) {
+  const racine = [];
+  let parent = null;
+  for (const t of titres) {
+    const noeud = { titre: t, texte: texteTitre(t), cible: cible(t, pris), enfants: [] };
+    const niveau = t.tagName === 'H3' || (t.dataset.sommaireNiveau === '2') ? 2 : 1;
+    if (niveau === 2 && parent) parent.enfants.push(noeud);
+    else { racine.push(noeud); parent = noeud; }
+  }
+  return racine;
+}
+
+function creer(tag, attrs = {}, ...enfants) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) if (v != null) e.setAttribute(k, v);
+  e.append(...enfants.flat().filter(x => x != null));
+  return e;
+}
+
+export function construireSommaire() {
+  const main = document.querySelector('main');
+  if (!main || document.body.dataset.sommaire === 'non' || main.querySelector('.doc-sommaire')) return null;
+  const noeuds = arbre(titresDeLaPage(main));
+  if (!noeuds.length) return null;
+
+  // Les sommaires écrits dans le HTML (lisibles sans JavaScript) font doublon.
+  for (const s of main.querySelectorAll('nav.sommaire')) s.hidden = true;
+
+  const liens = [];
+  let n = 0;
+  const branche = (liste, niveau) => creer('ul', { class: 'doc-sommaire-niveau' + niveau }, liste.map(x => {
+    const a = creer('a', { href: '#' + x.cible.id }, x.texte);
+    liens.push({ a, noeud: x });
+    const li = creer('li', {}, a);
+    if (x.enfants.length) {
+      const id = 'doc-sommaire-branche-' + (++n);
+      const bascule = creer('button', { type: 'button', class: 'doc-sommaire-bascule', 'aria-expanded': 'false', 'aria-controls': id, 'aria-label': 'Déplier : ' + x.texte });
+      const sous = branche(x.enfants, 2);
+      sous.id = id; sous.hidden = true;
+      bascule.addEventListener('click', () => deplier(li, bascule.getAttribute('aria-expanded') !== 'true'));
+      li.classList.add('a-enfants');
+      li.prepend(bascule);
+      li.append(sous);
+    }
+    return li;
+  }));
+  function deplier(li, ouvrir) {
+    const b = li.querySelector(':scope > .doc-sommaire-bascule'), sous = li.querySelector(':scope > ul');
+    if (!b) return;
+    b.setAttribute('aria-expanded', String(ouvrir));
+    b.setAttribute('aria-label', (ouvrir ? 'Replier : ' : 'Déplier : ') + li.querySelector(':scope > a').textContent);
+    sous.hidden = !ouvrir;
+  }
+
+  const liste = branche(noeuds, 1);
+  liste.id = 'doc-sommaire-liste';
+  const courantTexte = creer('span', { class: 'doc-sommaire-courant' });
+  const bouton = creer('button', { type: 'button', class: 'doc-sommaire-bouton', 'aria-expanded': 'false', 'aria-controls': 'doc-sommaire-liste' },
+    creer('span', { class: 'doc-sommaire-mot' }, 'Sommaire'), courantTexte, creer('span', { class: 'doc-sommaire-fleche', 'aria-hidden': 'true' }, '▾'));
+  const titreLarge = creer('p', { class: 'doc-sommaire-titre', 'aria-hidden': 'true' }, 'Sur cette page');
+  const nav = creer('nav', { class: 'doc-sommaire', 'aria-label': 'Sommaire de la page' }, bouton, titreLarge, liste);
+
+  // Mise en page : le sommaire, puis le corps du texte, dans <main>.
+  const corps = creer('div', { class: 'doc-corps' });
+  corps.append(...main.childNodes);
+  main.append(nav, corps);
+  main.classList.add('avec-sommaire');
+
+  const large = matchMedia(LARGE);
+  const ouvrirMenu = ouvrir => {
+    nav.classList.toggle('ouvert', ouvrir);
+    bouton.setAttribute('aria-expanded', String(ouvrir));
+  };
+  const appliquerLargeur = () => {
+    if (large.matches) { liste.hidden = false; ouvrirMenu(false); }
+    else liste.hidden = !nav.classList.contains('ouvert');
+  };
+  bouton.addEventListener('click', () => { ouvrirMenu(!nav.classList.contains('ouvert')); appliquerLargeur(); if (!liste.hidden) {
+    // la section en cours, visible dans la liste, reçoit le focus sans faire défiler la page
+    const a = liste.querySelector('a[aria-current]');
+    if (a) { liste.scrollTop = a.offsetTop - liste.clientHeight / 3; a.focus({ preventScroll: true }); }
+  } });
+  nav.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !large.matches && nav.classList.contains('ouvert')) { ouvrirMenu(false); appliquerLargeur(); bouton.focus(); }
+  });
+  document.addEventListener('click', e => { if (!large.matches && nav.classList.contains('ouvert') && !nav.contains(e.target)) { ouvrirMenu(false); appliquerLargeur(); } });
+  large.addEventListener?.('change', appliquerLargeur);
+  appliquerLargeur();
+
+  // Un lien suivi : l'ancre est mise à jour par le navigateur ; un contenu
+  // replié qui contient la cible est ouvert ; au téléphone, le menu se ferme.
+  liste.addEventListener('click', e => {
+    const a = e.target.closest('a');
+    if (!a) return;
+    ouvrirDetails(document.getElementById(a.getAttribute('href').slice(1)));
+    if (!large.matches) { ouvrirMenu(false); appliquerLargeur(); }
+  });
+
+  // Section en cours : le dernier titre passé sous le bandeau (plus un tiers
+  // de la hauteur de lecture). Recalculée quand un titre franchit la bande
+  // observée (IntersectionObserver), et à chaque changement d'ancre.
+  let courant = null;
+  const hauteurEntete = () => (document.querySelector('.doc-entete')?.offsetHeight || 0) + (large.matches ? 0 : bouton.offsetHeight + 1); // la liste dépliée ne compte pas
+  function majCourant() {
+    const ligne = hauteurEntete() + Math.min(160, innerHeight / 4);
+    let choisi = liens[0];
+    for (const l of liens) if (l.noeud.cible.getBoundingClientRect().top <= ligne) choisi = l;
+    // en bas de page, le dernier titre visible l'emporte
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) {
+      const visibles = liens.filter(l => l.noeud.cible.getBoundingClientRect().top < innerHeight);
+      if (visibles.length) choisi = visibles[visibles.length - 1];
+    }
+    if (choisi === courant) return;
+    courant = choisi;
+    for (const l of liens) l.a.removeAttribute('aria-current');
+    choisi.a.setAttribute('aria-current', 'location');
+    // branche de la section en cours dépliée, les autres repliées
+    const liRacine = choisi.a.closest('.doc-sommaire-niveau1 > li');
+    for (const li of liste.querySelectorAll(':scope > li.a-enfants')) deplier(li, li === liRacine);
+    courantTexte.textContent = liRacine.querySelector(':scope > a').textContent;
+    // la ligne surlignée reste visible dans la colonne
+    if (large.matches) {
+      const r = choisi.a.getBoundingClientRect(), n2 = nav.getBoundingClientRect();
+      if (r.top < n2.top || r.bottom > n2.bottom) nav.scrollTop += r.top - n2.top - n2.height / 3;
+    }
+  }
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(majCourant, { rootMargin: `-${hauteurEntete()}px 0px -50% 0px`, threshold: [0, 1] });
+    for (const l of liens) io.observe(l.noeud.cible);
+  }
+  addEventListener('scroll', () => { if (!('IntersectionObserver' in window)) majCourant(); }, { passive: true });
+  addEventListener('hashchange', () => { ouvrirDetails(document.getElementById(decodeURIComponent(location.hash.slice(1)))); requestAnimationFrame(majCourant); });
+  addEventListener('resize', majCourant);
+  majCourant();
+  return nav;
+}
+
+// Une ancre dans un contenu replié (details) : le contenu est ouvert.
+export function ouvrirDetails(e) {
+  let d = e ? e.closest('details') : null;
+  while (d) { d.open = true; d = d.parentElement ? d.parentElement.closest('details') : null; }
+}

@@ -19,7 +19,7 @@ export function Aide({ textes, fermer }) {
         <ul class="limites">
           ${textes.aide_diagramme.split(' · ').map(g => { const [geste, ...effet] = g.split(' : '); return html`<li><strong>${geste}</strong>${effet.length ? ' : ' + effet.join(' : ') : ''}</li>`; })}
         </ul>
-        <p class="texte">Pour comprendre ce que montre le diagramme : <a href="lisez-moi.html">Lisez-moi</a> ; pour chaque fonctionnalité : <a href="guide.html">Guide</a>.</p>
+        <p class="texte">Pour comprendre ce que montre le diagramme : <a href="lisez-moi.html">Lisez-moi</a> ; pour chaque fonctionnalité : <a href="guide.html">Guide d’utilisation</a>.</p>
       </div>
   <//>`;
 }
