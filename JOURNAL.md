@@ -2,6 +2,19 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.73.0 — 19 décembre 2026
+
+Documentation réorganisée en chapitres et sections (plan validé par l’auteur).
+
+- **Guide d’utilisation** : sept chapitres (Lire et naviguer ; Choisir ce qu’on regarde ; Détailler et filtrer ; Trouver et apprendre ; Apparence ; Partager et réutiliser ; Limites), chacun introduit d’une phrase.
+- **Limites générales** : quatre chapitres (Nature des chiffres ; Périmètres et agrégats ; Méthodes de répartition ; Évolutions et comparaisons), décrits dans les données et repris par le panneau « Limites » du diagramme ; chaque point a son titre.
+- **Sources et méthodes** : registre des sources en sous-sections par organisme, générées depuis le registre (les organismes qui portent le plus de chiffres d’abord, les autres regroupés).
+- **Lisez-moi** : trois chapitres ; **Écarts et incohérences** : ses trois catégories deviennent les chapitres du sommaire.
+- **Sommaire** : deux niveaux, chapitres et sections ; le chapitre en cours se déplie de lui-même, un chapitre ouvert à la main reste ouvert ; au téléphone, le bouton affiche « Chapitre › Section ». Les ancres existantes restent valides.
+- **Textes** : les limites et le guide ne parlent plus d’un filtre par profession, supprimé en 0.70 ; les anciennes adresses restent valides.
+- **Tests** : ordre des chapitres, structure à deux niveaux, toutes les ancres citées vers la documentation, regroupement des limites, registre par organisme, sommaire.
+- **À valider par l’auteur** : rien de particulier.
+
 ## 0.72.2 — 19 décembre 2026
 
 - **Plein écran** : le bouton ☰ du groupe de zoom reste visible. Il affiche au-dessus du dessin les tuiles, l’année, « Comparer à » et la barre d’outils, sans quitter le plein écran, puis les masque de nouveau ; Échap quitte toujours le plein écran (demande de l’auteur).
