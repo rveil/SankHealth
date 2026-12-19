@@ -2,6 +2,17 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.75.0 — 19 décembre 2026
+
+Infirmiers en pratique avancée et dispositif Asalée (recherche demandée par l’auteur).
+
+- **IPA libérales** : sous-bloc de « Infirmiers (IDE) » au zoom, d’après les natures de pratique avancée d’Open DAMIR (forfaits facturés en cabinet de ville, année de traitement, statut estimé), avec un reste « Autres soins infirmiers ». Les forfaits facturés par les centres de santé et les établissements restent dans leurs blocs ; les IPA salariées ne sont pas publiées. Fiche propre, avec sa série.
+- **Asalée** : repère dans « Écarts et incohérences », rubrique « Données non disponibles en ligne » : subvention de l’Assurance Maladie, montants versés selon l’IGAS de 2021 à 2024, classement dans les comptes de la santé et dans l’ONDAM non publié ; aucun bloc dans le diagramme. Renvoi depuis les fiches des généralistes et des infirmiers.
+- **Évolution** : l’onglet indique la vraie source de chaque série (Open DAMIR, parts tirées d’autres sources, répartition par secteur) au lieu d’une mention générique ; les séries en année de traitement le signalent.
+- **Glossaire** : entrées IPA et Asalée.
+- **Tests** : sous-bloc IPA, point Asalée, mentions de source des séries.
+- **À valider par l’auteur** : rien de particulier.
+
 ## 0.74.3 — 19 décembre 2026
 
 - **Vidéo de présentation** : images refaites sur l’interface de la version 0.74.2 (plus de vignette au survol d’un bloc, bouton « Vidéo de présentation », glossaire), avec la même voix de l’auteur et les mêmes sous-titres.

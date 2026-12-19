@@ -63,9 +63,9 @@ test('IPA : sous-bloc prélevé sur IDE, « Autres soins infirmiers » égal au 
   assert.ok(Math.abs(g.total - g0.total) < 1e-9);
 });
 
-test('IPA : fiche (texte à valider, sans montant), sources du registre, glossaire et recherche', () => {
+test('IPA : fiche (texte validé, sans montant), sources du registre, glossaire et recherche', () => {
   const t = donnees.textes.fiches.noeuds[MEMBRE];
-  assert.equal(t.a_valider, true);
+  assert.equal(t.a_valider, undefined, "texte validé par l’auteur (0.75.0)");
   assert.doesNotMatch(t.texte, /\d[\d  ,.]*\s*(Md€|M€|€|%|milliards?|millions?)/);
   assert.match(t.texte, /IPA salariées/);
   for (const s of ['open_damir', 'jo_infirmiers_avenant7', 'jo_infirmiers_avenant9', 'cnam_charges_produits_2024']) {
