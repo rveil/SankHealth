@@ -318,7 +318,7 @@ test('clavier, tableau des flux, exports, présentation, légende', { skip: SAUT
       const plat = texte.replace(/<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
       assert.match(plat, /Sources.{1,8}DREES \(édition \d{4}\), CCSS, .* autres organismes \(voir «.Sources et méthodes.»\)/);
       if (PROV) assert.match(plat, /données provisoires/, 'caractère provisoire dans l’image exportée');
-      assert.match(plat, /Les flux financiers de la santé en France CSBM/, 'titre : vue, périmètre, année');
+      assert.match(plat, /Les flux financiers du système de santé français CSBM/, 'titre : vue, périmètre, année');
       assert.match(texte, /translate\(-?[\d.]+,-?[\d.]+\) scale\(1\)/);
       assert.ok(!/tabindex/.test(texte));
       const [png] = await Promise.all([page.waitForEvent('download', { timeout: 30000 }), partager(page, /Image PNG/)]);
@@ -480,7 +480,8 @@ test('page d’arrivée : un seul écran, volet replié, étiquettes, menu, lég
         // toujours visibles, trois couleurs, « Éditorial » et trois titres de colonnes-bascules
         // 36 depuis la version 0.71.0 : « Légende » et « Sources » (bande de consigne) à la place de « Légende et sources »,
         // « Télécharger » et « Partager » à la place d'« Exporter » ; les en-têtes des colonnes optionnelles, masqués, ne comptent plus
-        assert.ok(m.commandes <= 36, `${m.commandes} commandes visibles à l’arrivée`);
+        // 37 depuis la version 0.72.0 : lien « Pourquoi 3 agrégats ? »
+        assert.ok(m.commandes <= 37, `${m.commandes} commandes visibles à l’arrivée`);
         await contexte.close();
       });
     }
@@ -515,15 +516,15 @@ test('page d’arrivée : un seul écran, volet replié, étiquettes, menu, lég
     const visible = nom => page.getByRole('button', { name: nom, exact: true }).isVisible();
 
     await t.test('toujours visibles : périmètre, année, Explorer, Démo, filtres, couleurs', async () => {
-      for (const nom of ['CSBM', 'ONDAM', 'DCSi', String(DEF), 'Démo', 'Explorer', 'Thématiques', 'Télécharger', 'Partager', 'Plein écran', 'Style : Sobre', 'Masquer la barre d’outils', 'Zoom avant', 'Zoom arrière', 'Recentrer le diagramme']) assert.ok(await visible(nom), nom);
+      for (const nom of ['CSBM', 'ONDAM', 'DCSi', String(DEF), 'Démo', 'Explorer', 'Thématiques', 'Télécharger', 'Partager', 'Plein écran', 'Style : Sobre', 'Masquer les commandes', 'Zoom avant', 'Zoom arrière', 'Recentrer le diagramme']) assert.ok(await visible(nom), nom);
       for (const t of ['Filtrer', 'Apparence', 'Diffuser']) assert.ok(await page.locator('.hf-section-titre', { hasText: t }).isVisible(), 'intitulé ' + t);
       for (const nom of ['Retirer les filtres', 'Tout réinitialiser', 'Diagramme', 'Tableau']) assert.equal(await page.getByRole('button', { name: nom, exact: true }).count(), 0, nom + ' : retiré');
       // bouton en tête du groupe de zoom : masque et affiche la barre d'outils
-      const barre = page.getByRole('button', { name: 'Masquer la barre d’outils' });
+      const barre = page.getByRole('button', { name: 'Masquer les commandes' });
       assert.equal(await barre.getAttribute('aria-expanded'), 'true');
       await barre.click();
       assert.ok(await page.locator('#hf-barre-outils').isHidden(), 'barre masquée');
-      const afficher = page.getByRole('button', { name: 'Afficher la barre d’outils' });
+      const afficher = page.getByRole('button', { name: 'Afficher les commandes' });
       assert.equal(await afficher.getAttribute('aria-expanded'), 'false');
       await afficher.click();
       assert.ok(await page.locator('#hf-barre-outils').isVisible(), 'barre affichée');
@@ -564,7 +565,7 @@ test('page d’arrivée : un seul écran, volet replié, étiquettes, menu, lég
       await page.goto(env.adresse + '?financeur=menages&destination=salaires&comparer=2021&couleurs=aval');
       await page.waitForSelector('[data-noeud]');
       const valeurs = async () => (await page.locator('.hf-section-filtrer .hf-filtre-valeur').allTextContents()).map(x => x.trim());
-      assert.deepEqual(await valeurs(), ['Ménages (reste à charge)', 'Tous', 'Salaires']);
+      assert.deepEqual(await valeurs(), ['Ménages', 'Tous', 'Salaires'], 'libellés courts (version 0.72.0)');
       assert.equal(parametres().get('destination'), 'agg_salaires', 'ancienne adresse : famille de destinations');
       assert.equal(await page.locator('#hf-comparer').inputValue(), '2021');
       // bandeau de la vue : une puce par filtre actif, avec sa croix, et le montant de la vue filtrée

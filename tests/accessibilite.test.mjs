@@ -41,16 +41,18 @@ function textesSvg(page) {
   });
 }
 
-test('accessibilité : axe-core (WCAG 2.1 AA) et contrastes du diagramme', { skip: SAUT, timeout: 180000 }, async t => {
+test('accessibilité : axe-core (WCAG 2.1 AA) et contrastes du diagramme', { skip: SAUT, timeout: 600000 }, async t => {
   const env = await demarrer(t);
   if (!env) return;
   try {
     // mouvement réduit : pas de transition de couleur pendant les mesures
     const { page } = await ouvrir(env, { viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
     const puce = nom => page.getByRole('button', { name: nom, exact: true });
-    for (const style of ['Sobre', 'Éditorial']) {
+    // quatre styles de dessin (version 0.72.0) : chaque test de contraste passe dans chacun
+    const STYLES = { Sobre: 'sobre', 'Éditorial': 'editorial', 'Contraste élevé': 'contraste', Daltonisme: 'daltonisme' };
+    for (const style of Object.keys(STYLES)) {
       await t.test(`style ${style} : page`, async () => {
-        await choisirStyle(page, style === 'Éditorial' ? 'editorial' : 'sobre');
+        await choisirStyle(page, STYLES[style]);
         await page.mouse.move(2, 2);
         await page.waitForTimeout(400); // fin des transitions de couleur
         assert.deepEqual(await axe(page), []);
@@ -221,8 +223,8 @@ test('accessibilité : axe-core (WCAG 2.1 AA) et contrastes du diagramme', { ski
       assert.deepEqual(await axe(p), [], 'menu de filtre ouvert au téléphone');
     });
 
-    await t.test('ordinateur : page d’arrivée, volet replié, dans les deux styles', async () => {
-      for (const style of ['sobre', 'editorial']) {
+    await t.test('ordinateur : page d’arrivée, volet replié, dans les quatre styles', async () => {
+      for (const style of ['sobre', 'editorial', 'contraste', 'daltonisme']) {
         const { page: p, contexte } = await ouvrir(env, { volet: 'replie', viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
         await p.goto(env.adresse + '?style=' + style + '&financeur=menages&comparer=2021');
         await p.waitForSelector('[data-noeud]');

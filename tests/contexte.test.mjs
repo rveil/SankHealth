@@ -212,7 +212,8 @@ test('fenêtres « i » : panneaux de l’adresse, aller-retour par le lien', ()
     assert.match(ecrireEtat({ ...etatParDefaut(M), panneau: p }, M), new RegExp('panneau=' + p));
   }
   assert.equal(tuileDuPanneau('limites'), null);
-  assert.deepEqual(PANNEAUX_INFO.map(tuileDuPanneau), ['csbm', 'ondam', 'dcsi', 'pathologies', 'reste_a_charge', 'importations']);
+  // onglet « 3 agrégats » de la fenêtre à onglets (version 0.72.0)
+  assert.deepEqual(PANNEAUX_INFO.map(tuileDuPanneau), ['agregats', 'csbm', 'ondam', 'dcsi', 'pathologies', 'reste_a_charge', 'importations']);
 });
 
 test('textes des fenêtres : complets, sans chiffre écrit à la main, gabarits connus', () => {
@@ -232,7 +233,9 @@ test('textes des fenêtres : complets, sans chiffre écrit à la main, gabarits 
     for (const [, nom] of JSON.stringify(t).matchAll(/\{(\w+)\}/g)) assert.ok(GABARITS.has(nom), `${k} : gabarit {${nom}}`);
     for (const champ of ['bulles', 'rapprochement']) if (t[champ]) assert.ok(t[champ].titre && t[champ].mise_en_garde, `${k}.${champ}`);
   }
-  assert.deepEqual(Object.keys(T.tuiles), PANNEAUX_INFO.map(tuileDuPanneau));
+  assert.deepEqual(Object.keys(T.tuiles), PANNEAUX_INFO.map(tuileDuPanneau).filter(t => t !== 'agregats'));
+  // onglet « 3 agrégats » (version 0.72.0) : nature, titre et introduction
+  for (const champ of ['nature', 'titre', 'introduction']) assert.ok(typeof T.agregats[champ] === 'string' && T.agregats[champ].length > 10, `agregats.${champ}`);
   // CSBM : la mise en garde demandée par l'auteur ; pathologies : mention ODbL de data.ameli
   assert.match(T.tuiles.csbm.graphique.mise_en_garde, /n’est pas la consommation des ménages/);
   assert.match(T.tuiles.pathologies.licence, /data\.ameli\.fr.*ODbL/);

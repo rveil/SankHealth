@@ -6,13 +6,14 @@
 import { html } from './html.js';
 import { computeGraph, linkPath, bracePath } from '../mise-en-page.js';
 import { tableDesCouleurs } from './couleurs.js';
+import { couleurDuStyle, contourNoeud } from './styles-dessin.js';
 import { assurerContraste } from './contraste.js';
 import { dePerimetre } from './fiche.js';
 import { fmt, pct, tronquer, pctEcart } from '../format.js';
 import { LIBELLES_STATUT } from '../statut.js';
-import { grapheDeLaVue } from '../vue.js';
+import { grapheDeLaVue, nomsReferences } from '../vue.js';
 import { comparer } from '../comparaison.js';
-import { referenceComparaison } from '../differentiel.js';
+import { descriptionEcart, descriptionEcartNoeud, referenceComparaison } from '../differentiel.js';
 import { indicesPrix, inflationPeriode } from '../inflation.js';
 import { reperesOndam, md1 } from '../ondam-vote.js';
 
@@ -72,11 +73,15 @@ export function rendreDiagramme(app) {
   const g = computeGraph(vue.graphe, dims, S.yOver, modele.GROUPS);
   app.vue = vue;
   app.graph = g;
-  app.couleurs = tableDesCouleurs(g, modele);
+  const style = app.styleDessin();
+  app.couleurs = tableDesCouleurs(g, modele, c => couleurDuStyle(c, style));
   // comparaison d'années (lot 4 du lot 3) : écarts par nœud et par flux
   const comp = app.comparaison = S.comparer ? comparer(modele, g, S, S.comparer) : null;
   // référence : inflation de la période (par défaut) ou croissance du total de la vue
-  if (comp) comp.reference = referenceComparaison(comp, S.reference, inflationPeriode(indicesPrix(app.props.donnees), comp.annee, app.anneeVue()));
+  if (comp) {
+    comp.noms = nomsReferences(modele, S);
+    comp.reference = referenceComparaison(comp, S.reference, inflationPeriode(indicesPrix(app.props.donnees), comp.annee, app.anneeVue()), comp.noms);
+  }
   const ecartNoeud = n => (comp && comp.noeuds[n.id] && comp.noeuds[n.id].pct != null ? ' (' + pctEcart(comp.noeuds[n.id].pct) + ')' : '');
   const { z, px, py } = S;
   // nœud mis en avant : survolé, sinon l'entité choisie
@@ -93,7 +98,7 @@ export function rendreDiagramme(app) {
     .filter(l => fluxDessine(l))
     .sort((a, b) => app.linkOpacity(a) - app.linkOpacity(b))
     .map(l => html`<path key=${l.a + '>' + l.b} d=${linkPath(l)} fill="none" stroke=${app.linkColor(l)}
-      stroke-width=${l.width} stroke-opacity=${app.linkOpacity(l)} stroke-linecap="butt" style="transition: stroke-opacity .2s" />`);
+      stroke-width=${l.width} stroke-opacity=${app.linkOpacity(l)} stroke-linecap="butt" style="transition: stroke-opacity .2s" data-classe=${comp ? app.classeEcart(l) : null}>${comp ? html`<title>${g.nodes[l.a].label} → ${g.nodes[l.b].label} : ${descriptionEcart(comp, g, l).texte}</title>` : null}</path>`);
 
   // ----- limite droite des libellés : colonne suivante, ou accolades -----
   const xAccoladesOndam = (() => {
@@ -188,7 +193,8 @@ export function rendreDiagramme(app) {
     if (ondamMode && n.col >= 2) return;
     const dimv = app.nodeDim(n), fill = app.nodeColor(n), ecart = n.kind === 'ecart';
     const estime = ecart || (n.prov && n.prov.statut === 'estime');
-    const nom = `${n.label} : ${fmt(n.value)}, ${pct(n.value, g.totalPerimetre)} ${deLaVue}, ${LIBELLES_STATUT[n.prov ? n.prov.statut : 'estime'].toLowerCase()}`;
+    const de = descriptionEcartNoeud(comp, n);
+    const nom = `${n.label} : ${fmt(n.value)}, ${pct(n.value, g.totalPerimetre)} ${deLaVue}, ${LIBELLES_STATUT[n.prov ? n.prov.statut : 'estime'].toLowerCase()}${de ? `, croissance depuis ${comp.annee}${de.pct != null ? ' ' + pctEcart(de.pct) : ''}, ${de.texte.charAt(0).toLowerCase() + de.texte.slice(1)}` : ''}`;
     // bloc sélectionné (dans un zoom : la sélection, à défaut le bloc zoomé) : contour marqué
     const entite = (S.isoler ? S.selection || S.entite : S.entite) === n.id;
     noeuds.push(html`<g key=${'n' + n.id} class=${'hf-noeud' + (entite ? ' entite' : '')} style="cursor: pointer; transition: opacity .2s" opacity=${dimv} data-noeud=${n.id} data-col=${n.col}
@@ -196,7 +202,7 @@ export function rendreDiagramme(app) {
         onPointerEnter=${app.onNodeEnter(n.id)} onPointerLeave=${app.onNodeLeave(n.id)}
         onFocus=${app.onNodeFocus(n.id)} onBlur=${app.onNodeBlur(n.id)} onKeyDown=${app.onNodeKey(n.id)}
         onPointerDown=${app.onNodeDown(n.id)} onClick=${app.onNodeClick(n.id)}>
-      <rect x=${n.x} y=${n.y} width=${n.w} height=${n.h} rx="2" fill=${fill} stroke=${entite ? P.ink : P.halo} stroke-width=${entite ? 2 : 0.7} />
+      <rect x=${n.x} y=${n.y} width=${n.w} height=${n.h} rx="2" fill=${fill} stroke=${contourNoeud(style, entite, P).stroke} stroke-width=${contourNoeud(style, entite, P).width} />
       ${estime ? html`<rect x=${n.x} y=${n.y} width=${n.w} height=${n.h} rx="2" fill="url(#hf-hatch)" opacity="0.5" pointer-events="none" />` : null}
       ${zones[n.id] ? html`<path class="hf-zone-noeud" d=${`M${zones[n.id].x},${zones[n.id].y}h${zones[n.id].w}v${zones[n.id].h}h${-zones[n.id].w}z`} fill="transparent" />` : null}
     </g>`);

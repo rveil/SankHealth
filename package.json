@@ -1,7 +1,7 @@
 {
   "name": "sankhealth",
   "private": true,
-  "description": "Les flux financiers de la santé en France : diagramme de Sankey interactif (site statique).",
+  "description": "Les flux financiers du système de santé français : diagramme de Sankey interactif (site statique).",
   "type": "module",
   "scripts": {
     "serveur": "node outils/serveur.mjs",

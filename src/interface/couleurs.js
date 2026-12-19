@@ -14,20 +14,23 @@ export function nuancer(hex, amt) {
   return '#' + hx(r) + hx(g) + hx(b);
 }
 
-// Table identifiant → couleur pour les nœuds d'un graphe.
-export function tableDesCouleurs(graphe, modele) {
+// Table identifiant → couleur pour les nœuds d'un graphe. transformer (version
+// 0.72.0) : couleur du style de dessin (src/interface/styles-dessin.js),
+// appliquée aux couleurs de base avant leur déclinaison en dégradé.
+export function tableDesCouleurs(graphe, modele, transformer = c => c) {
+  const T = transformer;
   const table = {};
-  modele.FINANCEURS.forEach(f => { table[f.id] = f.color; });
-  modele.FIN_DETAIL.forEach(f => { table[f.id] = f.color; });
+  modele.FINANCEURS.forEach(f => { table[f.id] = T(f.color); });
+  modele.FIN_DETAIL.forEach(f => { table[f.id] = T(f.color); });
   // composantes d'un financeur : nuances de sa couleur, portées par le nœud (src/financeurs.js)
-  Object.values(graphe.nodes).forEach(n => { if (n.kind === 'financeur' && n.color && !table[n.id]) table[n.id] = n.color; });
+  Object.values(graphe.nodes).forEach(n => { if (n.kind === 'financeur' && n.color && !table[n.id]) table[n.id] = T(n.color); });
   const familles = {};
   Object.values(graphe.nodes).forEach(n => {
     if (n.kind === 'dest') (familles['g_' + n.group] = familles['g_' + n.group] || []).push(n);
     else if (n.kind === 'acteur' || n.kind === 'interm') (familles['c_' + n.cat] = familles['c_' + n.cat] || []).push(n);
     // modes de rémunération : dégradé propre, dans la couleur de la catégorie de l'offreur
     else if (n.kind === 'mode') (familles['m_' + n.cat] = familles['m_' + n.cat] || []).push(n);
-    else if (n.kind === 'ecart') table[n.id] = modele.GROUPS.ecart.color;
+    else if (n.kind === 'ecart') table[n.id] = T(modele.GROUPS.ecart.color);
   });
   // secteurs conventionnels (version 0.54.0) : les secteurs d'un même bloc
   // affichés ensemble prennent la place de leur bloc dans le dégradé, secteur
@@ -50,10 +53,10 @@ export function tableDesCouleurs(graphe, modele) {
   Object.keys(familles).forEach(cle => {
     const liste = familles[cle].sort((a, b) => a.order - b.order);
     const estFamille = cle[0] === 'g';
-    const base = estFamille ? (modele.GROUPS[cle.slice(2)] || {}).color : (modele.CATS[cle.slice(2)] || {}).color;
+    const base = T(estFamille ? (modele.GROUPS[cle.slice(2)] || {}).color : (modele.CATS[cle.slice(2)] || {}).color);
     const etendue = estFamille ? 0.34 : 0.30, bas = estFamille ? -0.16 : -0.14;
     liste.forEach((n, i) => {
-      if (n.color) { table[n.id] = n.color; return; } // couleur imposée (centrales, grossistes)
+      if (n.color) { table[n.id] = T(n.color); return; } // couleur imposée (centrales, grossistes)
       const amt = liste.length > 1 ? (bas + etendue * (i / (liste.length - 1))) : 0;
       table[n.id] = nuancer(base || '#888', amt);
     });

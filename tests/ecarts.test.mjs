@@ -247,7 +247,8 @@ test('écarts : mise en forme des montants et assemblage de la page', () => {
 test('page « Écarts et incohérences » : texte fixe sans montant, contenu lu dans les données', () => {
   const h = lireTexte('ecarts.html');
   assert.match(h, /id="ecarts-texte"/);
-  assert.match(h, /id="ecarts-sommaire"/);
+  // sommaire généré depuis les titres (0.72) : plus de bloc « Sur cette page » écrit dans la page
+  assert.doesNotMatch(h, /id="ecarts-sommaire"/);
   assert.match(h, /href="limites\.html"/);
   assert.match(h, /href="sources-et-methodes\.html#verifications"/);
   for (const p of X.points) assert.ok(!h.includes(p.titre) && !h.includes(p.constat.slice(0, 40)), `${p.id} recopié dans la page`);
@@ -280,8 +281,8 @@ test('navigateur : page des écarts, ancres, renvois des fiches, axe-core (ordin
         assert.equal(await page.locator('#ecarts-texte h2').count(), X.rubriques.length);
         assert.equal(await page.locator('#ecarts-texte section.ecart-point').count(), X.points.length);
         for (const p of X.points) assert.equal(await page.locator(`[id="${p.id}"] h3`).count(), 1, p.id);
-        // sommaire : chaque lien mène à une ancre de la page
-        const ancres = await page.locator('#ecarts-sommaire a').evaluateAll(as => as.map(a => a.getAttribute('href').slice(1)));
+        // sommaire de la page (0.72, généré depuis les titres) : chaque lien mène à une ancre de la page
+        const ancres = await page.locator('.doc-sommaire a').evaluateAll(as => as.map(a => a.getAttribute('href').slice(1)));
         assert.equal(ancres.length, X.rubriques.length + X.points.length);
         for (const a of ancres) assert.equal(await page.locator(`[id="${a}"]`).count(), 1, a);
         // l'ancre de l'adresse est atteinte après le remplissage

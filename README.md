@@ -1,6 +1,6 @@
 # SankHealth
 
-**Les flux financiers de la santé en France** : diagramme de Sankey interactif qui montre qui finance la dépense de santé, quels offreurs de soins la reçoivent et ce qu'ils en font. Chaque chiffre affiche sa source, son millésime et son statut (officiel, calculé, estimé). Les sources sont celles du registre `data/sources.json` : comptes de la santé de la DREES et rapports de la Commission des comptes de la sécurité sociale d'abord, puis ATIH, Insee, annexes du PLFSS, Assurance Maladie, Cour des comptes, comptes des CHU et des groupes de cliniques, entre autres ; la ligne « Sources » du diagramme en est tirée.
+**Les flux financiers du système de santé français** : diagramme de Sankey interactif qui montre qui finance la dépense de santé, quels offreurs de soins la reçoivent et ce qu'ils en font. Chaque chiffre affiche sa source, son millésime et son statut (officiel, calculé, estimé). Les sources sont celles du registre `data/sources.json` : comptes de la santé de la DREES et rapports de la Commission des comptes de la sécurité sociale d'abord, puis ATIH, Insee, annexes du PLFSS, Assurance Maladie, Cour des comptes, comptes des CHU et des groupes de cliniques, entre autres ; la ligne « Sources » du diagramme en est tirée.
 
 Site : <https://rveil.github.io/SankHealth/>
 

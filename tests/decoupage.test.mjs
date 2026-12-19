@@ -165,7 +165,8 @@ test('menus des filtres, filtre actif et libellé court du financeur de l’ONDA
     assert.deepEqual(options.slice(0, 2), ['Tous', 'Sécurité sociale, État et collectivités']);
     for (const o of options) assert.doesNotMatch(o, /\bAM[OC]\b/, o);
     await page.locator('[data-filtre="fin"] [data-option="amc"]').click();
-    assert.match(await page.locator('[data-filtre="fin"] .hf-filtre-bouton').textContent(), /Financeurs\s*:?\s*Organismes complémentaires/);
+    assert.match(await page.locator('[data-filtre="fin"] .hf-filtre-bouton').textContent(), /Financeurs\s*:?\s*.*Organismes complémentaires/);
+    assert.equal(await page.locator('[data-filtre="fin"] .hf-filtre-valeur').textContent(), 'Complémentaires', 'libellé court (version 0.72.0)');
     assert.equal(await page.locator('[data-filtre="fin"] .hf-filtre-retirer').getAttribute('aria-label'), 'Retirer le filtre Financeurs : Organismes complémentaires');
     // vue ONDAM, fiche ouverte (colonne étroite) : le libellé court est celui des régimes obligatoires
     await page.goto(env.adresse + '?perimetre=ondam&entite=perimetre.ondam');

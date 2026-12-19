@@ -6,6 +6,7 @@
 import { LIBELLES_STATUT } from './statut.js';
 import { sourcesDuNoeud } from './fiches.js';
 import { elementsAffiches, colonneDe } from './export-csv.js';
+import { classeDuFlux, classeDesPoints, ecartEnPoints, ecartAnnuel, estNouveau, nAnnees, libelleClasse, tauxReference, typeReference, nomReference } from './differentiel.js';
 import { assemblerEcarts } from './ecarts.js';
 import { ondamVote, sousObjectifDe, posteEgalSousObjectif, CLE_TOTAL } from './ondam-vote.js';
 import { dateLongue } from './format.js';
@@ -39,8 +40,20 @@ export function feuillesClasseur({ graphe, modele, donnees, annee, perimetre, fi
   const sources = n => sourcesDuNoeud(modele, donnees, n);
   const provisoire = a => !!(modele.YEARS[a] && modele.YEARS[a].provisoire);
   const c = comparaison;
-  const enteteCmp = c ? [`Montant ${c.annee} (Md€)`, `Écart ${c.annee}-${annee} (Md€, euros courants)`, `Écart ${c.annee}-${annee} (%)`] : [];
-  const valeursCmp = e => (c ? [e ? arrondi(e.ref) : null, e ? arrondi(e.ecart) : null, e && e.pct != null ? Math.round(1000 * e.pct) / 1000 : null] : []);
+  // écart à la référence en points et classe du dégradé (version 0.72.0)
+  const taux = tauxReference(c), type = typeReference(c), ref = c ? c.reference || type : type, n = nAnnees(c);
+  const refTexte = type === 'inflation' ? `inflation ${c ? c.annee : ''}-${annee}` : 'croissance ' + nomReference(ref).de + (nomReference(ref).filtres ? ' : ' + nomReference(ref).filtres : '');
+  const enteteCmp = c ? [`Montant ${c.annee} (Md€)`, `Écart ${c.annee}-${annee} (Md€, euros courants)`, `Écart ${c.annee}-${annee} (%)`, `Écart à la référence (points, ${refTexte})`, 'Écart annuel moyen à la référence (points par an)', 'Classe de couleur'] : [];
+  // classe : celle du flux ; null pour un nœud (déduite de l'écart) ; '' sans classe
+  const valeursCmp = (e, classe = null) => {
+    if (!c) return [];
+    const p = ecartEnPoints(e, taux), pa = ecartAnnuel(e, taux, n);
+    const k = classe === null ? (estNouveau(e) ? 'plus-3' : pa != null ? classeDesPoints(pa) : '') : classe;
+    const r1 = v => (k && k !== 'aval' && v != null ? Math.round(10 * v) / 10 : null);
+    return [e ? arrondi(e.ref) : null, e ? arrondi(e.ecart) : null, e && e.pct != null ? Math.round(1000 * e.pct) / 1000 : null,
+      r1(p), r1(pa), k ? libelleClasse(k, ref) + (estNouveau(e) && k !== 'aval' ? ' (nouveau)' : '') : null];
+  };
+
 
   // vue ONDAM (version 0.65.0) : objectif voté et rectifié du sous-objectif de
   // chaque nœud (total pour le financeur) ; un poste plus fin qu'un
@@ -56,7 +69,7 @@ export function feuillesClasseur({ graphe, modele, donnees, annee, perimetre, fi
   };
   const lignesNoeuds = [['Identifiant', 'Libellé', 'Colonne', 'Montant (Md€)', 'Année', 'Périmètre', 'Statut', 'Contrôlé le', 'Sources', ...enteteCmp, ...enteteVote]];
   for (const n of noeuds) {
-    lignesNoeuds.push([n.id, n.label, colonneDe(n.col, perimetre), arrondi(n.value), annee, libPerimetre, statutDe(n.prov), controleDe(n.prov), sources(n).join(' ; '), ...valeursCmp(c && c.noeuds[n.id]), ...valeursVote(n)]);
+    lignesNoeuds.push([n.id, n.label, colonneDe(n.col, perimetre), arrondi(n.value), annee, libPerimetre, statutDe(n.prov), controleDe(n.prov), sources(n).join(' ; '), ...valeursCmp(c && c.noeuds[n.id], n.kind === 'ecart' ? '' : null), ...valeursVote(n)]);
   }
   // onglet « ONDAM voté » (vue ONDAM) : total et sous-objectifs, toutes les années
   const lignesVote = [['Année', 'Identifiant', 'Libellé', 'ONDAM voté (Md€)', 'Loi (voté)', 'ONDAM rectifié (Md€)', 'Loi (rectifié)', 'ONDAM réalisé (Md€)', 'Écart réalisé − voté (Md€)', 'Écart réalisé − voté (%)', 'Écart réalisé − rectifié (Md€)', 'Écart réalisé − rectifié (%)', 'Précaution', 'Sources']];
@@ -70,7 +83,7 @@ export function feuillesClasseur({ graphe, modele, donnees, annee, perimetre, fi
   for (const l of flux) {
     const a = graphe.nodes[l.a], b = graphe.nodes[l.b];
     lignesFlux.push([a.label, b.label, l.a, l.b, arrondi(l.value), annee, libPerimetre, statutDe(l.prov), controleDe(l.prov),
-      [...new Set([...sources(a), ...sources(b)])].join(' ; '), ...valeursCmp(c && c.liens[l.a + '>' + l.b])]);
+      [...new Set([...sources(a), ...sources(b)])].join(' ; '), ...valeursCmp(c && c.liens[l.a + '>' + l.b], c ? classeDuFlux(c, graphe, l) : null)]);
   }
 
   // séries : nœuds de la vue affichée, une colonne de montant et de statut par année
