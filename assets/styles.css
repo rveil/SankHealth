@@ -1299,3 +1299,22 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
   background: repeating-linear-gradient(45deg, #ffffff 0 3px, #d9d9d9 3px 5px); }
 .hf-root[data-style="nb"] .hf-statut.controle { color: #3d3d3d; border: 1px dashed #3d3d3d; }
 
+
+/* Comparaison d'années en sept classes (préparé pour la version 0.72 : trois bleus
+   « moins vite », un gris, trois brun-orange « plus vite » ; 1 : écart faible,
+   3 : écart fort). Noms à aligner sur ceux de la 0.72 à la fusion. */
+.hf-root[data-style="sombre"] {
+  --comp-moins-3: #9fcdf2; --comp-moins-2: #5f97c9; --comp-moins-1: #3e5f7d; --comp-egal: #6f7984;
+  --comp-plus-1: #7a5534; --comp-plus-2: #c9803e; --comp-plus-3: #ffb468; }
+.hf-root[data-style="contraste"] {
+  --comp-moins-3: #002b57; --comp-moins-2: #2f6aa3; --comp-moins-1: #9cc3e6; --comp-egal: #7a7a7a;
+  --comp-plus-1: #e6b07a; --comp-plus-2: #a85400; --comp-plus-3: #4a2200; }
+.hf-root[data-style="daltonisme"] {
+  --comp-moins-3: #00507e; --comp-moins-2: #0072b2; --comp-moins-1: #8ccbee; --comp-egal: #8c8c8c;
+  --comp-plus-1: #f3cf7a; --comp-plus-2: #e69f00; --comp-plus-3: #7a4600; }
+/* noir et blanc : sept gris du plus foncé (plus vite, écart fort) au plus clair (moins vite, écart fort) ;
+   classes extrêmes complétées par un motif (tirets pour « moins vite » fort, trait plein pour « plus vite » fort) */
+.hf-root[data-style="nb"] {
+  --comp-plus-3: #000000; --comp-plus-2: #333333; --comp-plus-1: #5c5c5c; --comp-egal: #858585;
+  --comp-moins-1: #a6a6a6; --comp-moins-2: #c2c2c2; --comp-moins-3: #d9d9d9;
+  --comp-motif-moins-3: repeating-linear-gradient(90deg, #8c8c8c 0 6px, transparent 6px 9px); }

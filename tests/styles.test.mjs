@@ -134,6 +134,27 @@ test('daltonisme : palette d’Okabe et Ito, vérifiée en simulation de protano
   assert.equal(simuler('#ffffff', 'tritanopie'), '#ffffff');
 });
 
+test('comparaison en sept classes (préparée pour la 0.72) : chaque nouveau style définit ses sept couleurs, ordonnées et distinctes', () => {
+  const CLES = ['comp-moins-3', 'comp-moins-2', 'comp-moins-1', 'comp-egal', 'comp-plus-1', 'comp-plus-2', 'comp-plus-3'];
+  const lum = c => { const [r, g, b] = [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16) / 255).map(v => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  for (const id of ['sombre', 'contraste', 'nb', 'daltonisme']) {
+    const v = variables(id);
+    for (const k of CLES) assert.ok(v[k], `${id} : --${k}`);
+    const cs = CLES.map(k => v[k]);
+    assert.equal(new Set(cs).size, 7, `${id} : sept couleurs distinctes`);
+    // intensités séparées : deux classes voisines d'un même sens diffèrent en luminance
+    for (const [a, b] of [[0, 1], [1, 2], [4, 5], [5, 6]]) assert.ok(contraste(cs[a], cs[b]) >= 1.25, `${id} : --${CLES[a]} / --${CLES[b]}`);
+    if (id === 'nb') {
+      assert.ok(cs.every(gris), 'nb : sept gris');
+      // du plus clair (moins vite, écart fort) au plus foncé (plus vite, écart fort)
+      for (let i = 1; i < 7; i++) assert.ok(lum(cs[i]) < lum(cs[i - 1]), `nb : ${CLES[i]} plus foncé que ${CLES[i - 1]}`);
+    }
+  }
+  // daltonisme : bleu et orange d'Okabe et Ito parmi les intensités moyennes
+  const d = variables('daltonisme');
+  assert.equal(d['comp-moins-2'], '#0072b2'); assert.equal(d['comp-plus-2'], '#e69f00');
+});
+
 test('contraste élevé : flux nettement plus opaques ; autres styles inchangés', () => {
   for (const o of [0.035, 0.3, 0.72, 0.9]) assert.ok(opaciteDuStyle(o, 'contraste') > o, String(o));
   assert.ok(opaciteDuStyle(0.72, 'contraste') >= 0.8);
