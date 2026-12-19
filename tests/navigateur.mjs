@@ -44,15 +44,16 @@ export async function filtrer(page, cle, id) {
   await page.locator(`[data-filtre="${cle}"] .hf-filtre-bouton`).click();
   await page.locator(`[data-filtre="${cle}"] [role="option"][data-option="${id}"]`).click();
 }
-// Couleurs des flux (« neutre », « amont », « aval ») : menu « Flux » ; style (« sobre », « editorial ») :
-// bouton « Style », qui bascule à chaque clic (version 0.70.0).
+// Couleurs des flux (« neutre », « amont », « aval ») : menu « Flux » ; style (« sobre », « editorial »,
+// « sombre », « contraste », « nb », « daltonisme ») : menu « Style » (version 0.72.0).
 export async function couleurs(page, mode) {
   await page.locator('[data-filtre="flux"] .hf-filtre-bouton').click();
   await page.locator(`[data-filtre="flux"] [role="option"][data-option="${mode}"]`).click();
 }
 export async function style(page, nom) {
-  const b = page.locator('.hf-style-bouton');
-  if ((await b.getAttribute('data-style-bouton')) !== nom) await b.click();
+  if ((await page.locator('.hf-root').getAttribute('data-style')) === nom) return;
+  await page.locator('[data-filtre="style"] .hf-filtre-bouton').click();
+  await page.locator(`[data-filtre="style"] [role="option"][data-option="${nom}"]`).click();
 }
 // Tableau des flux (version 0.70.0) : entrée « Voir le tableau des flux » du menu « Partager ».
 export const vueTableau = page => partager(page, 'Voir le tableau des flux');

@@ -1,5 +1,8 @@
 /* Styles du site. Valeurs reprises du gabarit d'origine (styles en ligne),
-   regroupées en classes. Deux habillages : sobre (clair) et éditorial (sombre). */
+   regroupées en classes. Six habillages (version 0.72.0, attribut data-style de
+   la racine ; couleurs du diagramme : src/interface/styles-dessin.js) : sobre
+   (clair), éditorial (sombre, accent orangé), sombre, contraste élevé, noir et
+   blanc, daltonisme. */
 
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; height: 100%; }
@@ -20,6 +23,34 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
   --ink: #f3f1ea; --muted: #9aa7b3; --line: #2a3542; --accent: #e0843b; --accentSoft: #241a12;
   --chip: #222c38; --chipActive: #e0843b; --chipActiveBd: #e0843b; --chipActiveInk: #10151c;
   --officiel: #4fb176; --calcule: #7db4dc; --estime: #e0843b; --focus: #f3f1ea;
+}
+/* Sombre : fond foncé neutre, textes clairs, couleurs éclaircies (contraste du texte d'au moins 7:1) */
+.hf-root[data-style="sombre"] {
+  --bg: #121418; --bg2: #171a1f; --panel: #1d2127; --panelT: rgba(29,33,39,.88);
+  --ink: #eceff3; --muted: #aeb7c1; --line: #353c46; --accent: #8cc0ea; --accentSoft: #1c2a37;
+  --chip: #262b33; --chipActive: #8cc0ea; --chipActiveBd: #8cc0ea; --chipActiveInk: #121418;
+  --officiel: #6fcf97; --calcule: #8cc0ea; --estime: #f2a65a; --focus: #eceff3;
+}
+/* Contraste élevé : blanc et noir purs, textes d'au moins 7:1 (niveau AAA), bordures de 2 px, focus de 3 px */
+.hf-root[data-style="contraste"] {
+  --bg: #ffffff; --bg2: #ffffff; --panel: #ffffff; --panelT: rgba(255,255,255,.97);
+  --ink: #000000; --muted: #1a1a1a; --line: #000000; --accent: #003f7f; --accentSoft: #e8eef6;
+  --chip: #ffffff; --chipActive: #000000; --chipActiveBd: #000000; --chipActiveInk: #ffffff;
+  --officiel: #004d26; --calcule: #003f7f; --estime: #6b3400; --focus: #000000;
+}
+/* Noir et blanc : aucune couleur ; statuts distingués par des motifs (plein, pointillé, hachuré) */
+.hf-root[data-style="nb"] {
+  --bg: #ffffff; --bg2: #f4f4f4; --panel: #ffffff; --panelT: rgba(255,255,255,.95);
+  --ink: #000000; --muted: #3d3d3d; --line: #c4c4c4; --accent: #000000; --accentSoft: #eeeeee;
+  --chip: #f2f2f2; --chipActive: #000000; --chipActiveBd: #000000; --chipActiveInk: #ffffff;
+  --officiel: #000000; --calcule: #000000; --estime: #000000; --focus: #000000;
+}
+/* Daltonisme : palette d'Okabe et Ito, statuts sans opposition rouge-vert (bleu, gris, orange foncé) */
+.hf-root[data-style="daltonisme"] {
+  --bg: #f7f7f5; --bg2: #efefec; --panel: #ffffff; --panelT: rgba(255,255,255,.88);
+  --ink: #1c2530; --muted: #4f5862; --line: #dcdcd6; --accent: #0072b2; --accentSoft: #e6f1f8;
+  --chip: #eeeeea; --chipActive: #1c2530; --chipActiveBd: #1c2530; --chipActiveInk: #ffffff;
+  --officiel: #0072b2; --calcule: #444444; --estime: #7a4600; --focus: #1c2530;
 }
 .hf-root {
   position: relative; min-height: 100vh; height: 100vh; display: flex; flex-direction: column;
@@ -727,6 +758,15 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
    (de la plus forte à la plus proche du fond) ; le reste en gris, mêmes trois teintes */
 .hf-root { --g-accent: var(--g-secu); --g-accent-2: #6f9bbf; --g-accent-3: #b9d0e3; --g-neutre-1: #7f8b96; --g-neutre-2: #b3bcc5; --g-neutre-3: #dcd6ca; --g-sur-fort: #ffffff; }
 .hf-root[data-style="editorial"] { --g-accent-2: #3a6a90; --g-accent-3: #355d80; --g-neutre-1: #7d8995; --g-neutre-2: #56626e; --g-neutre-3: #3a4553; --g-sur-fort: #0f1720; }
+/* styles de la version 0.72.0 : marques des graphiques des fiches */
+.hf-root[data-style="sombre"] { --g-secu: #6aa6d6; --g-secu-clair: #40617d; --g-amc: #e3bd73; --g-menages: #78c39f; --g-ij: #b3a383; --g-gris: #69747f; --g-fond: #3a414b;
+  --g-accent-2: #4f7fa6; --g-accent-3: #3a5a76; --g-neutre-1: #8a949e; --g-neutre-2: #5d6670; --g-neutre-3: #3a414b; --g-sur-fort: #121418; }
+.hf-root[data-style="contraste"] { --g-secu: #003f7f; --g-secu-clair: #5f86ad; --g-amc: #8a5a00; --g-menages: #00613a; --g-ij: #5b4a2b; --g-gris: #6b6b6b; --g-fond: #d0d0d0;
+  --g-accent-2: #2f6aa3; --g-accent-3: #9bb8d6; --g-neutre-1: #4d4d4d; --g-neutre-2: #8c8c8c; --g-neutre-3: #cfcfcf; }
+.hf-root[data-style="nb"] { --g-secu: #2b2b2b; --g-secu-clair: #8c8c8c; --g-amc: #c4c4c4; --g-menages: #6e6e6e; --g-ij: #a6a6a6; --g-gris: #b3b3b3; --g-fond: #dedede;
+  --g-accent-2: #6b6b6b; --g-accent-3: #bdbdbd; --g-neutre-1: #8c8c8c; --g-neutre-2: #b8b8b8; --g-neutre-3: #e0e0e0; }
+.hf-root[data-style="daltonisme"] { --g-secu: #0072b2; --g-secu-clair: #56b4e9; --g-amc: #e69f00; --g-menages: #b84d00; --g-ij: #cc79a7; --g-gris: #a8a8a8; --g-fond: #dcdcd6;
+  --g-accent-2: #56b4e9; --g-accent-3: #b5dcf3; --g-neutre-1: #7f7f7f; --g-neutre-2: #b5b5b5; --g-neutre-3: #dcdcd6; }
 .hf-svg text { fill: var(--ink); font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-svg .g-libelle { font-size: 12px; }
 .hf-svg .g-etiquette { font-size: 11.5px; font-weight: 700; }
@@ -776,6 +816,13 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
   --g-cat-jaune: #f2a600; --g-cat-vert: #008a17; --g-cat-rose: #ee7fac; --g-cat-marine: #1f3a93; --g-cat-brun: #5d4037; }
 .hf-root[data-style="editorial"] { --g-cat-violet: #9887ef; --g-cat-rouge: #eb6263; --g-cat-bleu: #338ced; --g-cat-orange: #e76624; --g-cat-turquoise: #00a888;
   --g-cat-jaune: #d28e05; --g-cat-vert: #0aac23; --g-cat-rose: #e24d8b; --g-cat-marine: #6f86e0; --g-cat-brun: #a6826f; }
+/* cartographie : Sombre reprend les teintes de l'éditorial ; Daltonisme, Okabe et Ito ; Noir et blanc, des gris (libellés directs) */
+.hf-root[data-style="sombre"] { --g-cat-violet: #9887ef; --g-cat-rouge: #eb6263; --g-cat-bleu: #338ced; --g-cat-orange: #e76624; --g-cat-turquoise: #00a888;
+  --g-cat-jaune: #d28e05; --g-cat-vert: #0aac23; --g-cat-rose: #e24d8b; --g-cat-marine: #6f86e0; --g-cat-brun: #a6826f; }
+.hf-root[data-style="daltonisme"] { --g-cat-violet: #cc79a7; --g-cat-rouge: #d55e00; --g-cat-bleu: #0072b2; --g-cat-orange: #e69f00; --g-cat-turquoise: #009e73;
+  --g-cat-jaune: #f0e442; --g-cat-vert: #56b4e9; --g-cat-rose: #e6a6c9; --g-cat-marine: #003f63; --g-cat-brun: #7a4600; }
+.hf-root[data-style="nb"] { --g-cat-violet: #2b2b2b; --g-cat-rouge: #4a4a4a; --g-cat-bleu: #636363; --g-cat-orange: #7d7d7d; --g-cat-turquoise: #969696;
+  --g-cat-jaune: #adadad; --g-cat-vert: #c4c4c4; --g-cat-rose: #d6d6d6; --g-cat-marine: #1a1a1a; --g-cat-brun: #5a5a5a; }
 .hf-svg .g-motif-trait { stroke: var(--panel); stroke-width: 2; stroke-opacity: .7; }
 .hf-svg .g-contour-fort { fill: none; stroke: var(--ink); stroke-width: 2.5; }
 .hf-svg .g-bulle-forte { stroke: var(--ink); stroke-width: 2.5; }
@@ -852,7 +899,6 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 /* lien vers le tableau des flux, pour les lecteurs d'écran et au clavier (visible au focus) */
 .hf-evitement.hf-alternative { top: auto; bottom: 10px; left: 16px; clip-path: inset(50%); pointer-events: none; }
 .hf-evitement.hf-alternative:focus { clip-path: none; pointer-events: auto; z-index: 6; }
-.hf-style-bouton { white-space: nowrap; }
 
 /* tablette et téléphone : le groupe de zoom passe dans une bande sous le dessin, à droite */
 @media (max-width: 1100px) {
@@ -1236,3 +1282,20 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
   .hf-revalorisations { display: none; }
 }
 .hf-root.presentation .hf-plein-ecran-icone { display: none !important; }
+
+/* ---- Styles de dessin (version 0.72.0) : règles propres ---- */
+/* contraste élevé : bordures de 2 px sur les boutons et les champs, anneau de focus de 3 px */
+.hf-root[data-style="contraste"] .hf-outil, .hf-root[data-style="contraste"] .hf-puce,
+.hf-root[data-style="contraste"] .hf-filtre-bouton, .hf-root[data-style="contraste"] .hf-fermer,
+.hf-root[data-style="contraste"] .hf-deplier, .hf-root[data-style="contraste"] .hf-imprimer-fiche,
+.hf-root[data-style="contraste"] select, .hf-root[data-style="contraste"] input { border: 2px solid #000000; }
+.hf-root[data-style="contraste"] .hf-statut { border-width: 2px; }
+.hf-root[data-style="contraste"] :focus-visible { outline: 3px solid #000000; outline-offset: 2px; }
+.hf-root[data-style="contraste"] .hf-noeud:focus-visible > rect:first-child { stroke: #000000; stroke-width: 4px; outline: 3px solid #ffffff; }
+/* noir et blanc : statuts distingués par des motifs ; Officiel plein, Calculé pointillé, Estimé hachuré */
+.hf-root[data-style="nb"] .hf-statut.officiel { background: #000000; color: #ffffff; border: 1px solid #000000; }
+.hf-root[data-style="nb"] .hf-statut.calcule { background: #ffffff; color: #000000; border: 2px dotted #000000; }
+.hf-root[data-style="nb"] .hf-statut.estime { color: #000000; border: 1px solid #000000;
+  background: repeating-linear-gradient(45deg, #ffffff 0 3px, #d9d9d9 3px 5px); }
+.hf-root[data-style="nb"] .hf-statut.controle { color: #3d3d3d; border: 1px dashed #3d3d3d; }
+

@@ -6,6 +6,7 @@
 import { html } from './html.js';
 import { computeGraph, linkPath, bracePath } from '../mise-en-page.js';
 import { tableDesCouleurs } from './couleurs.js';
+import { couleurDuStyle, contourNoeud, motifCalcule, tiretsEcart } from './styles-dessin.js';
 import { assurerContraste } from './contraste.js';
 import { dePerimetre } from './fiche.js';
 import { fmt, pct, tronquer, pctEcart } from '../format.js';
@@ -72,7 +73,8 @@ export function rendreDiagramme(app) {
   const g = computeGraph(vue.graphe, dims, S.yOver, modele.GROUPS);
   app.vue = vue;
   app.graph = g;
-  app.couleurs = tableDesCouleurs(g, modele);
+  const style = app.styleDessin();
+  app.couleurs = tableDesCouleurs(g, modele, c => couleurDuStyle(c, style));
   // comparaison d'années (lot 4 du lot 3) : écarts par nœud et par flux
   const comp = app.comparaison = S.comparer ? comparer(modele, g, S, S.comparer) : null;
   // référence : inflation de la période (par défaut) ou croissance du total de la vue
@@ -93,7 +95,8 @@ export function rendreDiagramme(app) {
     .filter(l => fluxDessine(l))
     .sort((a, b) => app.linkOpacity(a) - app.linkOpacity(b))
     .map(l => html`<path key=${l.a + '>' + l.b} d=${linkPath(l)} fill="none" stroke=${app.linkColor(l)}
-      stroke-width=${l.width} stroke-opacity=${app.linkOpacity(l)} stroke-linecap="butt" style="transition: stroke-opacity .2s" />`);
+      stroke-width=${l.width} stroke-opacity=${app.linkOpacity(l)} stroke-linecap="butt" style="transition: stroke-opacity .2s"
+      stroke-dasharray=${comp ? tiretsEcart(app.classeEcart(l), style) : null} />`);
 
   // ----- limite droite des libellés : colonne suivante, ou accolades -----
   const xAccoladesOndam = (() => {
@@ -188,6 +191,8 @@ export function rendreDiagramme(app) {
     if (ondamMode && n.col >= 2) return;
     const dimv = app.nodeDim(n), fill = app.nodeColor(n), ecart = n.kind === 'ecart';
     const estime = ecart || (n.prov && n.prov.statut === 'estime');
+    // noir et blanc (version 0.72.0) : le calculé en pointillés (l'officiel reste plein)
+    const calcule = !estime && motifCalcule(style) && n.prov && n.prov.statut === 'calcule';
     const nom = `${n.label} : ${fmt(n.value)}, ${pct(n.value, g.totalPerimetre)} ${deLaVue}, ${LIBELLES_STATUT[n.prov ? n.prov.statut : 'estime'].toLowerCase()}`;
     // bloc sélectionné (dans un zoom : la sélection, à défaut le bloc zoomé) : contour marqué
     const entite = (S.isoler ? S.selection || S.entite : S.entite) === n.id;
@@ -196,8 +201,9 @@ export function rendreDiagramme(app) {
         onPointerEnter=${app.onNodeEnter(n.id)} onPointerLeave=${app.onNodeLeave(n.id)}
         onFocus=${app.onNodeFocus(n.id)} onBlur=${app.onNodeBlur(n.id)} onKeyDown=${app.onNodeKey(n.id)}
         onPointerDown=${app.onNodeDown(n.id)} onClick=${app.onNodeClick(n.id)}>
-      <rect x=${n.x} y=${n.y} width=${n.w} height=${n.h} rx="2" fill=${fill} stroke=${entite ? P.ink : P.halo} stroke-width=${entite ? 2 : 0.7} />
-      ${estime ? html`<rect x=${n.x} y=${n.y} width=${n.w} height=${n.h} rx="2" fill="url(#hf-hatch)" opacity="0.5" pointer-events="none" />` : null}
+      <rect x=${n.x} y=${n.y} width=${n.w} height=${n.h} rx="2" fill=${fill} stroke=${contourNoeud(style, entite, P).stroke} stroke-width=${contourNoeud(style, entite, P).width} />
+      ${estime ? html`<rect x=${n.x} y=${n.y} width=${n.w} height=${n.h} rx="2" fill="url(#hf-hatch)" opacity=${style === 'nb' ? 0.85 : 0.5} pointer-events="none" />` : null}
+      ${calcule ? html`<rect data-motif="calcule" x=${n.x} y=${n.y} width=${n.w} height=${n.h} rx="2" fill="url(#hf-points)" pointer-events="none" />` : null}
       ${zones[n.id] ? html`<path class="hf-zone-noeud" d=${`M${zones[n.id].x},${zones[n.id].y}h${zones[n.id].w}v${zones[n.id].h}h${-zones[n.id].w}z`} fill="transparent" />` : null}
     </g>`);
     // un libellé se clique comme son bloc (sélection, puis zoom) : il ne compte pas comme un clic dans le vide du diagramme (version 0.45.0)
@@ -465,6 +471,9 @@ export function rendreDiagramme(app) {
       <pattern id="hf-hatch" width="5" height="5" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
         <line x1="0" y1="0" x2="0" y2="5" stroke=${P.halo} stroke-width="1.4" />
       </pattern>
+      ${motifCalcule(style) ? html`<pattern id="hf-points" width="4" height="4" patternUnits="userSpaceOnUse">
+        <circle cx="2" cy="2" r="0.9" fill="#ffffff" />
+      </pattern>` : null}
     </defs>
     <rect x="0" y="0" width=${Math.max(Vw, dims.w)} height=${Math.max(Vh, dims.h)} fill=${P.bg} onPointerDown=${app.onBgDown} onClick=${app.onBgClick} />
     <g transform=${`translate(${px},${py}) scale(${z})`}>

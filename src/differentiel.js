@@ -27,6 +27,12 @@ export const SEUIL_COMME_ENSEMBLE = 0.01;
 export const COULEURS = {
   clair: { plus: '#852d00', moins: '#2468ab', comme: '#555d65', aval: '#9aa3ab' },
   sombre: { plus: '#ff9a4d', moins: '#4a9ae6', comme: '#a3afba', aval: '#6b7783' },
+  // styles de la version 0.72.0 : Daltonisme (orange et bleu d'Okabe et Ito,
+  // gris) ; Noir et blanc (noir, gris foncé en tirets, gris en pointillés :
+  // src/interface/styles-dessin.js, tiretsEcart)
+  // (orange d'Okabe et Ito assombri : 3:1 au moins sur le fond clair, à 72 % d'opacité)
+  daltonisme: { plus: '#7a4600', moins: '#0072b2', comme: '#555555', aval: '#bdbdbd' },
+  nb: { plus: '#000000', moins: '#3a3a3a', comme: '#5c5c5c', aval: '#cfcfcf' },
 };
 // Opacité du trait : celle des flux du diagramme (72 %), plus faible pour le
 // grisé.
@@ -79,7 +85,7 @@ export function libellesEcart(type) {
 }
 export const typeReference = comparaison => (comparaison && comparaison.reference ? comparaison.reference.type : 'total');
 
-export const habillage = theme => (theme === 'sombre' ? 'sombre' : 'clair');
+export const habillage = theme => (COULEURS[theme] ? theme : 'clair');
 export const couleurClasse = (classe, theme) => COULEURS[habillage(theme)][classe];
 
 // Fusion d'une couleur et du fond à une opacité : couleur vue à l'écran.
@@ -101,7 +107,8 @@ export function compterClasses(comparaison, graphe) {
 // Texte de la légende dans une image exportée (pas de couleur en clair : la
 // teinte dépend de l'habillage).
 export function legendeTexte(theme, type = 'total') {
-  const t = habillage(theme) === 'sombre' ? 'orange clair' : 'brun-orangé';
-  const ref = type === 'inflation' ? 'les prix' : 'l’ensemble';
-  return `flux croissant plus vite que ${ref} ${t}, moins vite bleus, comme ${ref} gris foncé, aval grisé`;
+  const h = habillage(theme), ref = type === 'inflation' ? 'les prix' : 'l’ensemble';
+  if (h === 'nb') return `flux croissant plus vite que ${ref} noirs, moins vite gris foncé en tirets, comme ${ref} gris en pointillés, aval grisé`;
+  const t = h === 'sombre' ? 'orange clair' : h === 'daltonisme' ? 'orange foncé' : 'brun-orangé';
+  return `flux croissant plus vite que ${ref} ${t}, moins vite bleus, comme ${ref} gris${h === 'daltonisme' ? '' : ' foncé'}, aval grisé`;
 }

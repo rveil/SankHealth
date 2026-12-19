@@ -23,8 +23,18 @@ import { PRORATA } from '../filtres.js';
 import { evolutionMontree } from '../perspective.js';
 import { limitesComparaison, ondamConstantCompare } from '../comparaison.js';
 import { couleurClasse, OPACITE as OPACITE_ECART, libellesEcart, typeReference } from '../differentiel.js';
+import { couleurDuStyle, tiretsEcart } from './styles-dessin.js';
 import { ligneSources } from '../sources-methodes.js';
 import { ligneSourcesPathologies } from '../pathologies-vue.js';
+
+// Trait d'une classe d'écart dans les légendes : couleur et opacité du
+// style ; en noir et blanc, tirets ou pointillés, comme dans le diagramme
+// (version 0.72.0).
+function traitEcart(classe, app) {
+  const c = couleurClasse(classe, app.habillageEcart()), t = tiretsEcart(classe, app.styleDessin());
+  const motif = t ? t.split(' ').map(Number) : null;
+  return { background: motif ? `repeating-linear-gradient(90deg, ${c} 0 ${motif[0]}px, transparent ${motif[0]}px ${motif[0] + motif[1]}px)` : c, opacity: OPACITE_ECART[classe] };
+}
 
 // Légende des couleurs d'écart (comparaison d'années) : libellés selon la
 // référence (src/differentiel.js, libellesEcart).
@@ -99,7 +109,7 @@ export function BandeauComparaison({ app }) {
     <span class=${'hf-comparaison-limites' + (S.limitesComparaison ? ' ouvert' : '')} id="hf-comparaison-limites">${k ? html` entre constats\u00a0; <span data-ondam-constant="">à périmètre constant (taux officiels de la Commission des comptes)\u00a0: <span class="hf-num">${pctEcart(k.pct)}</span> <span class=${'hf-statut ' + k.prov.statut}>${LIBELLES_STATUT[k.prov.statut]}</span></span>` : null} ; écart de chaque nœud entre parenthèses, dans le tableau des flux, la fiche et l’export CSV.
     <span class="hf-statut calcule">Calculé</span> ${pathos ? `Écarts en euros courants (sans correction de l’inflation) entre ${app.comparaison.annee} et ${app.anneeVue()}, série d’une même version de la cartographie des pathologies.` : limitesComparaison(M, D, app.comparaison, S.year)}</span>
     <ul class="hf-legende-ecart" aria-label=${`Couleur des flux : écart avec ${app.comparaison.annee}`}>
-      ${['plus', 'moins', 'comme', 'aval'].map(c => html`<li data-classe=${c}><span class="hf-trait-ecart" aria-hidden="true" style=${{ background: couleurClasse(c, app.habillageEcart()), opacity: OPACITE_ECART[c] }}></span>${LIBELLES_ECART[c]}</li>`)}
+      ${['plus', 'moins', 'comme', 'aval'].map(c => html`<li data-classe=${c}><span class="hf-trait-ecart" aria-hidden="true" style=${traitEcart(c, app)}></span>${LIBELLES_ECART[c]}</li>`)}
       ${totalPct != null ? html`<li data-croissance-total="">Total de la vue : <span class="hf-num">${pctEcart(totalPct)}</span></li>` : null}
       ${inflation != null ? html`<li data-inflation="" title="Indice des prix à la consommation (Insee), moyennes annuelles : référence de couleur seulement, les montants restent en euros courants.">Inflation ${de} → ${a} : <span class="hf-num">${pctEcart(inflation)}</span> (prix à la consommation, Insee)</li>` : null}
     </ul>
@@ -240,7 +250,7 @@ function texteSources(app) {
 // flux (et, en comparaison, couleurs d'écart et référence), couleurs des nœuds.
 function ContenuLegende({ app }) {
   const S = app.state, M = app.props.modele, g = app.graph;
-  const pastille = c => html`<span class="pastille" style=${{ background: c }}></span>`;
+  const pastille = c => html`<span class="pastille" style=${{ background: couleurDuStyle(c, app.styleDessin()) }}></span>`;
   const mode = modesCouleur(S.perimetre).find(m => m.id === S.colorMode);
   const legende = g ? legendeDeLaVue(g, M, S.perimetre) : { sections: [], estimation: false, ecart: false };
   const c = app.comparaison, type = c ? typeReference(c) : null;
@@ -263,7 +273,7 @@ function ContenuLegende({ app }) {
       <span class="section-titre">Couleur des flux${NB}:</span>
       <span class="elements">${c ? html`
         <span class="element">croissance de chaque flux depuis ${c.annee}, comparée ${type === 'inflation' ? `à l’inflation (${pctEcart(c.reference.pct)})` : `à celle du total de la vue (${pctEcart(c.reference.pct)})`}</span>
-        ${['plus', 'moins', 'comme', 'aval'].map(k => html`<span class="element" data-classe=${k}><span class="hf-trait-ecart" aria-hidden="true" style=${{ background: couleurClasse(k, app.habillageEcart()), opacity: OPACITE_ECART[k] }}></span>${L[k]}</span>`)}`
+        ${['plus', 'moins', 'comme', 'aval'].map(k => html`<span class="element" data-classe=${k}><span class="hf-trait-ecart" aria-hidden="true" style=${traitEcart(k, app)}></span>${L[k]}</span>`)}`
         : html`<span class="element">${mode ? mode.desc : 'couleur des nœuds'}</span>`}</span>
     </div>
     ${legende.sections.map(sec => html`<div class="section" key=${sec.id}>

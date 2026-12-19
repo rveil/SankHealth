@@ -163,6 +163,21 @@ Dossier `secteurs/`, produit par `node outils/captures-secteurs.mjs` : cinq vues
 | `specialite-1-specialistes` | Chemin par spécialité : zoom sur les spécialistes, case décochée. |
 | `specialite-2-ophtalmologie` | Zoom sur l'ophtalmologie : ses trois secteurs, sans case ; le secteur 2 Optam sélectionné, avec sa fiche. |
 
+# Styles de dessin — version 0.72.0
+
+Dossier `styles/`, produit par `node outils/captures-styles.mjs` : ordinateur 1440 × 900, échelle 1, mouvement réduit, Chromium.
+
+| Capture | Ce qu'elle montre |
+|---|---|
+| `ensemble-sobre-1440`, `ensemble-editorial-1440` | Vue d'ensemble dans les deux styles d'origine (sans changement). |
+| `ensemble-sombre-1440` | Sombre : fond foncé neutre, textes clairs, couleurs des nœuds éclaircies, flux gris foncé. |
+| `ensemble-contraste-1440` | Contraste élevé : blanc et noir purs, contours de 2 px sur les blocs et les boutons, flux plus opaques. |
+| `ensemble-nb-1440` | Noir et blanc : financeurs en gris séparés, estimé hachuré, calculé en pointillés. |
+| `ensemble-daltonisme-1440` | Daltonisme : palette d'Okabe et Ito (bleu, orange, vermillon, bleu ciel pour les financeurs). |
+| `fiche-sombre-1440` | Sombre : fiche des médecins libéraux ouverte dans le panneau latéral. |
+| `comparaison-daltonisme-1440` | Daltonisme : comparaison 2021 → 2025, légende ouverte (orange foncé : plus vite que les prix ; bleu : moins vite ; gris : comme les prix). |
+| `comparaison-nb-1440` | Noir et blanc : même comparaison ; plus vite en noir, moins vite en tirets, comme les prix en pointillés ; statuts à motifs dans la légende. |
+
 # Captures — repère d'inflation (version 0.64.0)
 
 Dossier `inflation/`, produit par `node outils/captures-inflation.mjs` (échelle 2, mouvement réduit). Ordinateur 1440 × 900 ; téléphone 390 × 844.
