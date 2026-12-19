@@ -189,7 +189,7 @@ Indicateurs possibles :
 **Option A — Regroupement des destinations existantes**
 
 - Colonnes : financeurs → offreurs → professions. Le zoom sur une profession la sépare en salariés et libéraux, puis en sous-professions quand elles existent.
-- Le reste de l'emploi des ressources (charges, biens, prélèvements, résultat) forme un nœud « Autres emplois ».
+- Le reste de l'emploi des ressources (charges, biens, prélèvements, résultat) forme un nœud « Autres emplois ». Décision de l'auteur (2026-12-19) : vue restreinte, sans ce nœud ; l'amont est réduit au prorata de la rémunération.
 - Avantages :
   - raccord exact aux financeurs et à la CSBM ;
   - aucun double compte, car c'est la même colonne d'emploi, réordonnée ;

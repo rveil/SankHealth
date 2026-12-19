@@ -127,8 +127,9 @@ export function creerModele(donnees) {
   for (const [y, a] of Object.entries(agregats.annees)) {
     const f = a.financement_csbm;
     const fin = f.unite === 'part' ? { ...f.valeurs } : Object.fromEntries(Object.entries(agreger(f.valeurs)).map(([k, v]) => [k, v / a.csbm.valeur]));
-    // « professions » (version 0.75.0) : total du diagramme de la vue, celui de la CSBM
-    YEARS[y] = { csbm: a.csbm.valeur, dcsi: a.dcsi.valeur, ondam: a.ondam.valeur, professions: a.csbm.valeur, fin, provisoire: !!a.donnees_provisoires, enr: a };
+    // « professions » (version 0.75.0) : total du diagramme de la vue, rémunérations
+    // de la CSBM (Salaires + Revenus libéraux), calculé une fois le modèle construit
+    YEARS[y] = { csbm: a.csbm.valeur, dcsi: a.dcsi.valeur, ondam: a.ondam.valeur, professions: null, fin, provisoire: !!a.donnees_provisoires, enr: a };
   }
   const DEFAULT_YEAR = agregats.annee_par_defaut;
   const CATS = Object.fromEntries(N.categories.map(c => [c.id, { label: c.libelle, color: c.couleur, ordre: c.ordre }]));
@@ -804,6 +805,11 @@ export function creerModele(donnees) {
   // Dépenses par pathologie (lot 5) : vue à part, si les données sont chargées.
   const PATHOLOGIES = donnees.pathologies ? creerPathologies(donnees.pathologies) : null;
   const METIERS = donnees.professions ? creerMetiers(donnees, combiner) : null;
+  // calcul à la demande : un jeu de données sans règle pour un flux ne bloque que cette vue
+  if (METIERS) for (const y of Object.keys(YEARS)) {
+    let total;
+    Object.defineProperty(YEARS[y], 'professions', { enumerable: true, configurable: true, get: () => (total !== undefined ? total : (total = buildGraph(+y, { perimetre: PERIMETRE_PROFESSIONS }).total)) });
+  }
 
   return {
     YEARS, DEFAULT_YEAR, PATHOLOGIES, METIERS, NIVEAUX, MODES, SECTEURS, FINANCEURS_NIV, FINANCEURS, FIN_IDS, FIN_DETAIL, SECU_SET, CATS, GROUPS, DESTINATIONS, ACTEURS, PERIMETRES, PROFESSIONS,

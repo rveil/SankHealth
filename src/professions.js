@@ -56,10 +56,10 @@ export function creerProfessions(donnees) {
 // ---- Graphe du périmètre « Professions » (version 0.75.0, lot 2) ----
 // Identifiants des nœuds de la colonne : « met_<profession> », zoom en
 // « met_<profession>@salarie » / « @liberal », puis « met_<sous-profession> » ;
-// les autres emplois des ressources (charges, biens, prélèvements, résultat)
-// forment un seul nœud, pour que le total reste celui de la CSBM.
+// vue restreinte aux rémunérations (décision de l'auteur) : les autres emplois
+// des ressources ne sont pas montrés, l'amont est réduit au prorata et le total
+// du diagramme est celui des professions (Salaires + Revenus libéraux de la CSBM).
 export const PREFIXE = 'met_';
-export const AUTRES_EMPLOIS = 'met_autres_emplois';
 export const EXERCICES = ['salarie', 'liberal'];
 const LIB_EXERCICE = { salarie: 'salariés', liberal: 'libéraux' };
 
@@ -69,7 +69,6 @@ export function creerMetiers(donnees, combiner) {
   const { PROFESSIONS, SOUS, sousParId, professionParId, affecter, estRemuneration } = M;
   const parseId = id => {
     if (typeof id !== 'string' || !id.startsWith(PREFIXE)) return null;
-    if (id === AUTRES_EMPLOIS) return { type: 'autres' };
     const nu = id.slice(PREFIXE.length);
     const [p, ex] = nu.split('@');
     if (ex && professionParId[p] && EXERCICES.includes(ex) && SOUS.some(s => s.profession === p && s.exercice === ex)) return { type: 'exercice', profession: p, exercice: ex };
@@ -81,14 +80,12 @@ export function creerMetiers(donnees, combiner) {
   const libelle = id => {
     const x = parseId(id);
     if (!x) return id;
-    if (x.type === 'autres') return 'Autres emplois des ressources';
     if (x.type === 'profession') return professionParId[x.profession].libelle;
     if (x.type === 'exercice') return `${professionParId[x.profession].libelle} : ${LIB_EXERCICE[x.exercice]}`;
     return sousParId[x.sous].libelle;
   };
   const court = id => {
     const x = parseId(id);
-    if (x && x.type === 'autres') return 'Autres emplois';
     if (x && x.type === 'profession') return professionParId[x.profession].court;
     if (x && x.type === 'exercice') return `${professionParId[x.profession].court} : ${LIB_EXERCICE[x.exercice]}`;
     return libelle(id);
@@ -133,7 +130,6 @@ export function creerMetiers(donnees, combiner) {
   function noeud(id) {
     const x = parseId(id);
     const base = { id, label: libelle(id), court: court(id), kind: 'dest', col: 3, value: 0, metier: x };
-    if (x.type === 'autres') return { ...base, group: 'autres', order: 100000 };
     const o = ordreProf[x.profession] * 100;
     if (x.type === 'profession') return { ...base, group: 'metiers', order: o };
     if (x.type === 'exercice') return { ...base, group: x.exercice === 'salarie' ? 'salaires' : 'revenus', order: o + (x.exercice === 'salarie' ? 1 : 50) };
@@ -146,6 +142,7 @@ export function creerMetiers(donnees, combiner) {
   // estimée ; les fourchettes des flux suivent la part affectée.
   function transformerGraphe(base, { zoom = null } = {}) {
     const z = zoom && estNoeud(zoom) ? zoom : null;
+    const avant = base.links.map(l => ({ a: l.a, value: l.value }));
     const liens = new Map();
     const nodes = Object.fromEntries(Object.entries(base.nodes).filter(([, n]) => n.kind !== 'dest'));
     const ajouter = (l, vers, part, prov) => {
@@ -168,7 +165,8 @@ export function creerMetiers(donnees, combiner) {
     for (const l of base.links) {
       const d = base.nodes[l.b];
       if (!d || d.kind !== 'dest') { autres.push(l); continue; }
-      if (!estRemuneration(l.b)) { ajouter(l, AUTRES_EMPLOIS, 1, l.prov); continue; }
+      // vue restreinte (décision de l'auteur, version 0.75.0) : seules les rémunérations restent
+      if (!estRemuneration(l.b)) continue;
       const parts = affecter(l.a, l.b);
       if (!parts) throw new Error(`Flux de rémunération sans règle : ${l.a} → ${l.b}`);
       const r = donnees.professions.regles.find(x => x.destination === l.b && (!x.offreurs || x.offreurs.includes(l.a)));
@@ -181,11 +179,40 @@ export function creerMetiers(donnees, combiner) {
     // provenance d'un nœud : celle de ses flux
     for (const n of Object.values(nodes)) if (n.kind === 'dest') n.prov = combiner(...[...liens.values()].filter(l => l.b === n.id).map(l => l.prov));
     base.nodes = nodes;
+    restreindreAmont(base, avant);
     return base;
   }
 
+  // Amont restreint aux rémunérations : de la colonne la plus à droite vers
+  // les financeurs, chaque flux entrant d'un nœud est multiplié par la part
+  // de ses sorties d'origine qui reste (au prorata, comme ailleurs) ; montant,
+  // bornes et détail par composante. La valeur de chaque nœud devient la somme
+  // de ses sorties ; le total du graphe, celui des professions.
+  function restreindreAmont(base, avant) {
+    const sortiesAvant = new Map();
+    for (const l of avant) sortiesAvant.set(l.a, (sortiesAvant.get(l.a) || 0) + l.value);
+    const noeuds = Object.values(base.nodes).filter(n => n.kind !== 'dest').sort((a, b) => b.col - a.col);
+    for (const n of noeuds) {
+      const sorties = base.links.filter(l => l.a === n.id).reduce((t, l) => t + l.value, 0);
+      const origine = sortiesAvant.get(n.id) || 0;
+      const k = origine > 0 ? sorties / origine : 0;
+      for (const l of base.links) if (l.b === n.id) {
+        l.value *= k;
+        if (l.bas != null) { l.bas *= k; l.haut *= k; }
+        if (l.detail) l.detail = Object.fromEntries(Object.entries(l.detail).map(([c, x]) => [c, x * k]));
+      }
+      n.value = sorties;
+      delete n.fourchette;
+    }
+    base.links = base.links.filter(l => l.value > 1e-12);
+    for (const id of Object.keys(base.nodes)) if (!(base.nodes[id].value > 1e-12)) delete base.nodes[id];
+    const total = Object.values(base.nodes).filter(n => n.kind === 'dest').reduce((t, n) => t + n.value, 0);
+    base.total = total;
+    if (base.totalPerimetre != null) base.totalPerimetre = total;
+  }
+
   // Tous les blocs de la colonne (adresses valides).
-  const ids = () => [AUTRES_EMPLOIS, ...PROFESSIONS.map(p => PREFIXE + p.id), ...PROFESSIONS.filter(p => exercicesDe(p.id).length > 1).flatMap(p => exercicesDe(p.id).map(ex => `${PREFIXE}${p.id}@${ex}`)), ...SOUS.map(s => PREFIXE + s.id)];
+  const ids = () => [...PROFESSIONS.map(p => PREFIXE + p.id), ...PROFESSIONS.filter(p => exercicesDe(p.id).length > 1).flatMap(p => exercicesDe(p.id).map(ex => `${PREFIXE}${p.id}@${ex}`)), ...SOUS.map(s => PREFIXE + s.id)];
   // Bloc affiché qui représente un bloc absent d'un graphe (zoom) : ses descendants présents.
   const descendants = (id, g) => {
     if (g.nodes[id]) return [id];

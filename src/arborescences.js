@@ -218,11 +218,10 @@ function professions(modele, b) {
     const directs = enfants.length === 1 ? enfants[0].enfants : enfants;
     noeuds.push(noeud(id, n.label, n.value, etatBloc(modele, b, id, null), directs));
   }
-  const autres = racine.nodes[M.AUTRES_EMPLOIS || 'met_autres_emplois'];
   return {
     colonne: 'destinations', niveaux: ['profession', 'exercice', 'sous-profession'],
     intro: 'Salaires et revenus libéraux de la CSBM, par profession ; une part est estimée (hachures).',
-    groupes: [{ titre: null, note: autres ? `Hors professions : ${autres.label.toLowerCase()} (charges, biens, prélèvements, résultat).` : null, noeuds }], vide: null,
+    groupes: [{ titre: null, note: null, noeuds }], vide: null,
   };
 }
 

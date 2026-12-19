@@ -398,8 +398,7 @@
       "transports": "Transports sanitaires : revenus des entrepreneurs (ambulances, véhicules sanitaires légers, taxis conventionnés) et salaires des ambulanciers et des autres salariés des entreprises.",
       "distribution": "Optique, audition et distribution de produits de santé : revenus des opticiens, audioprothésistes et distributeurs indépendants, salaires de leurs employés et de ceux de la distribution en gros des médicaments.",
       "administratifs": "Personnels administratifs, techniques et ouvriers des hôpitaux et des cliniques, et salariés des cabinets libéraux (secrétaires, assistants médicaux et dentaires).",
-      "non_repartis": "Salariés des centres de santé (dentaires, médicaux, infirmiers) : les sources publiques ne répartissent pas leurs salaires par profession. C’est l’écart restant de la répartition.",
-      "autres_emplois": "Le reste des ressources des offreurs : charges externes, biens et importations, cotisations et impôts, amortissements et résultat. Il garde le total de la CSBM ; son détail se lit dans la vue CSBM, colonne des destinations."
+      "non_repartis": "Salariés des centres de santé (dentaires, médicaux, infirmiers) : les sources publiques ne répartissent pas leurs salaires par profession. C’est l’écart restant de la répartition."
     },
     "exercice": {
       "salarie": "Salaires bruts versés par les offreurs de la CSBM, cotisations salariales comprises ; les cotisations patronales sont comptées en prélèvements obligatoires.",

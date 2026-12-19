@@ -21,20 +21,37 @@ const M = modele.METIERS;
 const colonne = g => Object.values(g.nodes).filter(n => n.col === 3);
 const somme = l => l.reduce((t, n) => t + n.value, 0);
 
-test('graphe de la vue : total de la CSBM, professions = Salaires + Revenus libéraux, chaque année', () => {
+// Vue restreinte (décision de l'auteur, 2026-12-19) : le diagramme ne montre que
+// la rémunération. L'ancien test « total de la CSBM » est retiré : la colonne
+// n'a plus de bloc « Autres emplois » et le total n'est plus celui de la CSBM.
+test('graphe de la vue (restreinte) : total = Salaires + Revenus libéraux, flux amont = ce total, chaque année', () => {
   for (const y of Object.keys(modele.YEARS).map(Number)) {
     const v = grapheDeLaVue(modele, lireEtat(`?perimetre=professions&annee=${y}`, modele));
-    const c = colonne(v.graphe);
-    assert.ok(Math.abs(somme(c) - modele.YEARS[y].csbm) < 1e-6, `${y} : colonne = CSBM`);
+    const g = v.graphe, c = colonne(g);
     const csbm = modele.buildGraph(y, { perimetre: 'csbm' }).nodes;
-    const prof = c.filter(n => n.id !== 'met_autres_emplois');
-    assert.ok(Math.abs(somme(prof) - (csbm.agg_salaires.value + csbm.agg_revenus.value)) < 1e-6, `${y} : professions`);
-    assert.equal(prof.length, M.PROFESSIONS.length);
-    assert.ok(Math.abs(remunerations(modele, y).total - somme(prof)) < 1e-9);
+    const rem = csbm.agg_salaires.value + csbm.agg_revenus.value;
+    assert.ok(Math.abs(somme(c) - rem) < 1e-6, `${y} : colonne = rémunérations`);
+    assert.ok(Math.abs(g.total - rem) < 1e-6, `${y} : total du diagramme`);
+    assert.ok(Math.abs(modele.YEARS[y].professions - rem) < 1e-6, `${y} : YEARS.professions`);
+    assert.ok(modele.YEARS[y].professions < modele.YEARS[y].csbm);
+    // flux amont : financeurs → offreurs = offreurs → professions = total
+    const depuis = col => g.links.filter(l => g.nodes[l.a] && g.nodes[l.a].col === col).reduce((t, l) => t + l.value, 0);
+    assert.ok(Math.abs(depuis(0) - rem) < 1e-6, `${y} : flux des financeurs`);
+    assert.ok(Math.abs(g.links.filter(l => g.nodes[l.b] && g.nodes[l.b].col === 3).reduce((t, l) => t + l.value, 0) - rem) < 1e-6, `${y} : flux vers les professions`);
+    // chaque nœud amont : entrées = sorties
+    for (const n of Object.values(g.nodes).filter(n => n.col === 1)) {
+      const e = g.links.filter(l => l.b === n.id).reduce((t, l) => t + l.value, 0), s = g.links.filter(l => l.a === n.id).reduce((t, l) => t + l.value, 0);
+      assert.ok(Math.abs(e - s) < 1e-6, `${y} : ${n.id} équilibré`);
+    }
+    assert.equal(c.length, M.PROFESSIONS.length);
+    assert.ok(!g.nodes.met_autres_emplois);
+    assert.ok(Math.abs(remunerations(modele, y).total - rem) < 1e-9);
   }
   const t = tuileProfessions(modele, 2024), b = bandeauProfessions(modele, 2024);
   assert.ok(t.valeur > 0 && /Par profession/.test(t.sous));
+  assert.ok(Math.abs(t.valeur - modele.YEARS[2024].professions) < 1e-9);
   assert.ok(!/\{|NaN|undefined/.test(b.note), b.note);
+  assert.match(b.note, /soit \d+(,\d)?\s%\sde la CSBM/);
 });
 
 test('zoom : profession › salariés ou libéraux › sous-professions ; entité absente des autres périmètres', () => {
@@ -108,7 +125,8 @@ test('fiche des professions (lot 3) : nature, texte, repères publiés, sources,
   const sal = ficheMetier(modele, donnees, 'met_medecins@salarie');
   assert.ok(!sal.lignes.some(l => /revenu|rnai/.test(l.id)));
   assert.ok(sal.methode);
-  assert.equal(ficheMetier(modele, donnees, 'met_autres_emplois').lignes.length, 0);
+  assert.equal(ficheMetier(modele, donnees, 'met_autres_emplois'), null);
+  assert.ok(!('autres_emplois' in T.roles));
 });
 
 test('navigateur : case « Professions », colonne, zoom au clic, à 1440 et 390 px', { skip: SAUT, timeout: 240000 }, async t => {

@@ -42,8 +42,9 @@ import { LienSignaler } from './signaler.js';
 
 // « de la CSBM », « de l'ONDAM », « de la DCSi »
 export function dePerimetre(libelle) {
-  // vue « Professions » (version 0.75.0) : la part se rapporte au total du diagramme, la CSBM
-  if (libelle === 'Professions') return 'de la CSBM';
+  // vue « Professions » (version 0.75.0, vue restreinte) : la part se rapporte au
+  // total du diagramme, celui des rémunérations ; la part de la CSBM vient en seconde ligne
+  if (libelle === 'Professions') return 'des rémunérations';
   return /^[AEIOUYÉ]/i.test(libelle) ? `de l'${libelle}` : `de la ${libelle}`;
 }
 
@@ -139,6 +140,7 @@ export function contenuFiche(app, id) {
     // Fourchette d'une estimation, quand les profils d'emploi en donnent une.
     fourchette: n.fourchette ? 'Estimation : ' + fmtFourchette(n.fourchette) : null,
     part: pct(n.value, g.totalPerimetre != null ? g.totalPerimetre : g.total), partLibelle,
+    partCsbm: S.perimetre === 'professions' && modele.YEARS[S.year] ? pct(n.value, modele.YEARS[S.year].csbm) + ' de la CSBM' : null,
     perspective: perspectiveDuNoeud(app, id, base),
     ecarts: amontCsbm(S.perimetre) && !niveau2 ? ecartsDuNoeud(app, n) : null,
     flux, fluxTitre, couleur: app.nodeColor(n),
@@ -638,7 +640,8 @@ export function Fiche({ fiche, fermer, app, filtre = null, repliee = false, depl
         <div class="chiffres">
           <div><div class="chiffre-libelle">${fiche.montantLibelle}</div><div class="chiffre montant hf-num">${fiche.montant}</div>
             ${fiche.fourchette ? html`<div class="chiffre-fourchette hf-num">${fiche.fourchette}</div>` : null}</div>
-          <div><div class="chiffre-libelle">${fiche.partLibelle}</div><div class="chiffre hf-num">${fiche.part}</div></div>
+          <div><div class="chiffre-libelle">${fiche.partLibelle}</div><div class="chiffre hf-num">${fiche.part}</div>
+            ${fiche.partCsbm ? html`<div class="chiffre-fourchette hf-num" data-part-csbm="">${fiche.partCsbm}</div>` : null}</div>
         </div>
         ${indice ? html`<p class="hf-fiche-indice">${indice}</p>` : null}
         ${presents.length > 1 ? html`<div class="hf-fiche-onglets" role="tablist" aria-label="Rubriques de la fiche" onKeyDown=${clavier}>

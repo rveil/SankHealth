@@ -24,7 +24,7 @@ export function remunerations(modele, annee) {
     return { id: p.id, noeud: M.PREFIXE + p.id, libelle: p.libelle, court: p.court, valeur: n ? n.value : 0, prov: n ? n.prov : null, ...(parts[p.id] || { salarie: 0, liberal: 0 }) };
   }).filter(p => p.valeur > 0);
   const total = profs.reduce((t, p) => t + p.valeur, 0);
-  return { annee, total, csbm: g.total, professions: profs };
+  return { annee, total, csbm: modele.YEARS[annee].csbm, professions: profs };
 }
 
 // Tuile du bandeau : rémunération totale de l'année.
@@ -37,7 +37,7 @@ export function tuileProfessions(modele, annee) {
 export function bandeauProfessions(modele, annee) {
   const perim = modele.PERIMETRES[PERIMETRE];
   const r = remunerations(modele, annee);
-  const note = perim.note.replace('{montant}', fmt(r.total)).replace('{annee}', annee);
+  const note = perim.note.replace('{montant}', fmt(r.total)).replace('{annee}', annee).replace('{part}', pct(r.total, r.csbm));
   return { perimetre: PERIMETRE, titre: perim.libelle + ' — ' + perim.nom_complet, note, part: pct(r.total, r.csbm) };
 }
 
@@ -56,7 +56,6 @@ export function ficheMetier(modele, donnees, id) {
   const M = modele.METIERS, T = (donnees.textes || {}).professions || {};
   const x = M.parseId(id);
   if (!x) return null;
-  if (x.type === 'autres') return { nature: 'Hors professions · emploi des ressources', role: (T.roles || {}).autres_emplois || '', aValider: !!T.a_valider, methode: null, lignes: [], sources: [] };
   const prof = M.professionParId[x.profession];
   // sous-professions couvertes par le bloc
   const sous = M.SOUS.filter(s => s.profession === x.profession && (x.type === 'profession' || s.exercice === x.exercice) && (x.type !== 'sous' || s.id === x.sous));

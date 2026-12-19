@@ -70,7 +70,7 @@
       "id": "professions",
       "libelle": "Professions",
       "nom_complet": "Rémunération des professions de la CSBM",
-      "note": "Salaires et revenus libéraux versés par les offreurs de la CSBM ({montant} en {annee}), par profession : mêmes montants que les destinations « Salaires » et « Revenus libéraux », répartis par profession, en partie par estimation. Le reste des ressources des offreurs (charges, biens, prélèvements, résultat) forme un seul bloc.",
+      "note": "Salaires et revenus libéraux versés par les offreurs de la CSBM ({montant} en {annee}, soit {part} de la CSBM), par profession : mêmes montants que les destinations « Salaires » et « Revenus libéraux », répartis par profession, en partie par estimation. Le diagramme ne montre que cette rémunération : à gauche, la part de chaque financeur et de chaque offreur qui y va, au prorata.",
       "indicateur": "Par profession",
       "a_valider": true
     }
