@@ -10,6 +10,13 @@
 //
 // Module sans dépendance au navigateur.
 
-export const VIDEO = null;
+export const VIDEO = {
+  webm: 'assets/video/presentation.webm',
+  mp4: 'assets/video/presentation.mp4',
+  soustitres: 'assets/video/presentation.fr.vtt',
+  incrustes: true,
+  affiche: 'assets/video/presentation.jpg',
+  duree: 'environ 2 min 30',
+};
 
 export const videoDisponible = () => !!(VIDEO && (VIDEO.webm || VIDEO.mp4));

@@ -1,0 +1,237 @@
+WEBVTT
+
+NOTE Vidéo de présentation : sous-titres tirés du texte de la voix off (docs/video/decoupage.json).
+
+1
+00:00:00.000 --> 00:00:03.936
+Qui paie pour la santé en France,
+qui soigne, et à quoi sert l’argent ?
+
+2
+00:00:03.936 --> 00:00:08.425
+Ce site permet de visualiser l’essentiel
+des flux financiers du système de santé,
+
+3
+00:00:08.425 --> 00:00:12.860
+autour d’un diagramme interactif unique,
+construit à partir de chiffres publics.
+
+4
+00:00:12.860 --> 00:00:15.337
+Le diagramme se lit de gauche à droite.
+
+5
+00:00:15.337 --> 00:00:20.544
+À gauche, ceux qui paient : la Sécurité
+sociale, les complémentaires, les ménages.
+
+6
+00:00:20.544 --> 00:00:22.386
+Au centre, ceux qui soignent.
+
+7
+00:00:22.386 --> 00:00:27.148
+À droite, ce que devient l’argent :
+salaires, revenus, achats, cotisations.
+
+8
+00:00:27.148 --> 00:00:30.450
+L’épaisseur de chaque flux
+correspond à son montant.
+
+9
+00:00:30.452 --> 00:00:33.789
+En cliquant sur un bloc, vous
+ouvrez la fiche correspondante.
+
+10
+00:00:33.789 --> 00:00:37.565
+Vous y trouverez la description du
+bloc, son évolution dans le temps,
+
+11
+00:00:37.565 --> 00:00:40.683
+le détail de ce qu’il contient,
+et les sources utilisées.
+
+12
+00:00:40.682 --> 00:00:44.370
+Un second clic sur le même bloc vous
+permet de zoomer et de visualiser ses
+
+13
+00:00:44.370 --> 00:00:44.968
+composantes.
+
+14
+00:00:44.968 --> 00:00:46.314
+Pour les médecins libéraux,
+
+15
+00:00:46.314 --> 00:00:49.603
+vous pouvez ainsi distinguer les
+généralistes et les spécialistes.
+
+16
+00:00:49.603 --> 00:00:51.297
+Vous pouvez aussi aller plus loin,
+
+17
+00:00:51.297 --> 00:00:54.886
+et par exemple distinguer chaque
+spécialité au sein du bloc des médecins
+
+18
+00:00:54.886 --> 00:00:55.534
+spécialistes.
+
+19
+00:00:55.535 --> 00:00:59.118
+Vous pouvez revenir en arrière en
+cliquant sur le fond du diagramme,
+
+20
+00:00:59.118 --> 00:01:01.015
+puis zoomer au sein d’un autre bloc.
+
+21
+00:01:01.015 --> 00:01:03.755
+Le fil d’Ariane en haut
+vous permet de vous repérer.
+
+22
+00:01:03.755 --> 00:01:07.495
+Quand la vue s’y prête, une nouvelle
+colonne peut apparaître : ici, par
+
+23
+00:01:07.495 --> 00:01:07.917
+exemple,
+
+24
+00:01:07.917 --> 00:01:11.816
+le mode de rémunération des généralistes,
+entre les actes et les forfaits.
+
+25
+00:01:11.817 --> 00:01:16.133
+Le bandeau du haut vous permet d’accéder
+à différentes vues, comme la vision ONDAM,
+
+26
+00:01:16.133 --> 00:01:18.266
+ou bien une décomposition par pathologie.
+
+27
+00:01:18.266 --> 00:01:20.502
+Vous pouvez sélectionner
+l’année souhaitée,
+
+28
+00:01:20.502 --> 00:01:22.790
+mais aussi comparer
+deux années entre elles.
+
+29
+00:01:22.790 --> 00:01:27.106
+La couleur vous permet alors de visualiser
+les vitesses de progression relatives de
+
+30
+00:01:27.106 --> 00:01:27.887
+chaque dépense,
+
+31
+00:01:27.887 --> 00:01:28.667
+sur la période.
+
+32
+00:01:28.669 --> 00:01:31.306
+Chaque chiffre est
+qualifié par un statut :
+
+33
+00:01:31.306 --> 00:01:34.373
+officiel quand une source
+le publie explicitement,
+
+34
+00:01:34.373 --> 00:01:39.341
+calculé quand il a nécessité de recroiser
+plusieurs chiffres officiels entre eux,
+
+35
+00:01:39.341 --> 00:01:42.960
+et enfin estimé quand il repose
+sur au moins une hypothèse.
+
+36
+00:01:42.960 --> 00:01:45.352
+Dans ce cas, le bloc est alors hachuré.
+
+37
+00:01:45.353 --> 00:01:49.519
+Les sources utilisées restent toujours
+à portée de main, dans les fiches,
+
+38
+00:01:49.519 --> 00:01:50.660
+via un bouton dédié,
+
+39
+00:01:50.660 --> 00:01:54.540
+ou encore de façon très détaillée
+au sein de la note méthodologique.
+
+40
+00:01:54.540 --> 00:01:58.078
+Les écarts ou incohérences, entre
+plusieurs sources notamment,
+
+41
+00:01:58.078 --> 00:02:00.760
+sont listés et explicités
+dans une page dédiée.
+
+42
+00:02:00.765 --> 00:02:04.904
+Pour une première visite, la Démo
+enchaîne quelques vues commentées,
+
+43
+00:02:04.904 --> 00:02:08.374
+et vous permet de découvrir
+comment naviguer sur la page.
+
+44
+00:02:08.374 --> 00:02:12.757
+Le bouton Explorer vous permet de
+rechercher un sujet particulier et d’y
+
+45
+00:02:12.757 --> 00:02:13.974
+accéder directement.
+
+46
+00:02:13.974 --> 00:02:18.965
+Enfin le bouton Thématiques vous permet
+d’explorer un thème en particulier via une
+
+47
+00:02:18.965 --> 00:02:20.852
+succession de vues prédéfinies.
+
+48
+00:02:20.855 --> 00:02:22.459
+Ce nouvel outil, en libre accès,
+
+49
+00:02:22.459 --> 00:02:26.319
+vous permet donc de visualiser très
+simplement et très intuitivement les flux
+
+50
+00:02:26.319 --> 00:02:29.026
+financiers qui composent le
+système de santé français.
