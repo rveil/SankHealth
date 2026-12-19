@@ -11,6 +11,7 @@
 // Textes : data/textes.json, clé « bandeau » (aucun chiffre écrit à la main ;
 // gabarits remplis ici). Chiffres : src/contexte.js et src/pathologies-vue.js.
 
+import { MAQUETTE, GROUPES_ONGLETS, LIBELLE_AGREGATS } from './entete-maquettes.js';
 import { html } from './html.js';
 import { Fenetre } from './fenetre.js';
 import { fmt, fmtFourchette } from '../format.js';
@@ -112,10 +113,13 @@ function OngletsInfo({ app, actif }) {
     const cible = onglets[j % n];
     choisir(cible.id, () => { const b = document.getElementById('hf-info-onglet-' + cible.id); if (b) b.focus(); });
   };
+  // maquettes (paramètre « maquette ») : onglets regroupés, séparés d'un filet, « Pourquoi 3 agrégats ? »
+  const groupe = id => (MAQUETTE ? GROUPES_ONGLETS.findIndex(g => g.includes(id)) : 0);
+  const libelle = o => (MAQUETTE && o.id === 'agregats' ? LIBELLE_AGREGATS : o.libelle);
   return html`<div class="hf-info-onglets" role="tablist" aria-label="Indicateurs du bandeau" onKeyDown=${clavier}>
-    ${onglets.map(o => html`<button type="button" role="tab" key=${o.id} id=${'hf-info-onglet-' + o.id} class="hf-onglet" data-info-onglet=${o.id}
+    ${onglets.map((o, i) => html`${i && groupe(o.id) !== groupe(onglets[i - 1].id) ? html`<span class="hf-onglets-sep" aria-hidden="true"></span>` : null}<button type="button" role="tab" key=${o.id} id=${'hf-info-onglet-' + o.id} class="hf-onglet" data-info-onglet=${o.id}
       aria-selected=${o.id === actif ? 'true' : 'false'} aria-controls="hf-info-panneau" tabindex=${o.id === actif ? '0' : '-1'}
-      onClick=${() => choisir(o.id)}>${o.libelle}</button>`)}
+      onClick=${() => choisir(o.id)}>${libelle(o)}</button>`)}
   </div>`;
 }
 

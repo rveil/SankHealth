@@ -5,6 +5,7 @@
 import { html } from './html.js';
 import { Puce } from './volets.js';
 import { ligneContexte } from '../contexte.js';
+import { MAQUETTE, BandeauMaquette } from './entete-maquettes.js';
 import { fmt, fmtFourchette } from '../format.js';
 import { comparaisonPossible } from '../etat.js';
 import { tuilePathologies } from '../pathologies-vue.js';
@@ -64,6 +65,19 @@ export function Bandeau({ app, bandeau }) {
     aria-haspopup="dialog" aria-label=${`À propos : ${libelle}`} title=${`À propos : ${libelle} (définition, usages, champ, contexte)`}
     onClick=${() => app.setState({ panneau: 'info-' + id })}>i</button>`;
 
+  const anneesBloc = html`<div class="hf-annees" role="group" aria-labelledby="hf-titre-annee">
+      <div class="libelle" id="hf-titre-annee">Année</div>
+      <div class="hf-puces">${annees}</div>
+      ${S.integre ? null : html`<select class="hf-select hf-annee-liste" id="hf-annee" aria-labelledby="hf-titre-annee" value=${String(S.year)} onChange=${e => choisirAnnee(e.target.value)}>
+        ${Object.keys(M.YEARS).map(y => html`<option value=${y}>${y}${M.YEARS[y].provisoire ? ' (prov.)' : ''}</option>`)}
+      </select>`}
+      <div class=${'reglage-note' + (pathos && bandeau.decalee ? ' decalee' : '')}>${pathos && bandeau.decalee ? `Pathologies : ${bandeau.annee}` : Y.provisoire ? `Données ${S.year} provisoires` : ESPACE}</div>
+      <${Comparer} app=${app} />
+    </div>`;
+  // maquettes de l'en-tête (paramètre « maquette=a|b|c », version 0.72.0, à soumettre)
+  if (MAQUETTE && !S.integre) return html`<${BandeauMaquette} app=${app} variante=${MAQUETTE} agregats=${choixPerimetre.filter(k => k.id !== 'pathologies')}
+    pathologies=${choixPerimetre.find(k => k.id === 'pathologies')} kpis=${kpis} annees=${anneesBloc} boutonInfo=${boutonInfo} />`;
+
   // ruban (version 0.71.0) : au téléphone, périmètres puis reste à charge et
   // importations sur une ligne qui défile ; ailleurs, sans effet (display: contents)
   return html`<section class="hf-indicateurs" aria-label="Périmètre, indicateurs clés et année">
@@ -86,15 +100,7 @@ export function Bandeau({ app, bandeau }) {
       <div class="detail">${k.sub}</div>
     </div>`)}
     </div>
-    <div class="hf-annees" role="group" aria-labelledby="hf-titre-annee">
-      <div class="libelle" id="hf-titre-annee">Année</div>
-      <div class="hf-puces">${annees}</div>
-      ${S.integre ? null : html`<select class="hf-select hf-annee-liste" id="hf-annee" aria-labelledby="hf-titre-annee" value=${String(S.year)} onChange=${e => choisirAnnee(e.target.value)}>
-        ${Object.keys(M.YEARS).map(y => html`<option value=${y}>${y}${M.YEARS[y].provisoire ? ' (prov.)' : ''}</option>`)}
-      </select>`}
-      <div class=${'reglage-note' + (pathos && bandeau.decalee ? ' decalee' : '')}>${pathos && bandeau.decalee ? `Pathologies : ${bandeau.annee}` : Y.provisoire ? `Données ${S.year} provisoires` : ESPACE}</div>
-      <${Comparer} app=${app} />
-    </div>
+    ${anneesBloc}
   </section>`;
 }
 

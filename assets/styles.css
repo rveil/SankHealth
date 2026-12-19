@@ -1311,3 +1311,75 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
   .hf-revalorisations { display: none; }
 }
 .hf-root.presentation .hf-plein-ecran-icone { display: none !important; }
+
+/* ---- Maquettes de l'en-tête (paramètre « maquette=a|b|c », version 0.72.0, à soumettre) ---- */
+.hf-maq-pourquoi { border: 0; background: none; padding: 0; font: inherit; font-weight: 600; color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; text-transform: none; letter-spacing: 0; }
+.hf-maq-pourquoi:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.hf-maq-intitule { padding: 5px 16px 0; font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.hf-maq-intitule .hf-maq-pourquoi { font-size: 11.5px; }
+/* A : trois groupes, intitulés discrets, séparateurs fins */
+.hf-maq-a .hf-maq-groupe { display: flex; flex-direction: column; min-width: 0; border-right: 1px solid var(--line); }
+.hf-maq-a .hf-maq-groupe.agregats { flex: 3 1 0; }
+.hf-maq-a .hf-maq-groupe.pathos { flex: 1 1 0; background: var(--bg2); }
+.hf-maq-a .hf-maq-groupe.indicateurs { flex: 2 1 0; }
+.hf-maq-a .hf-maq-tuiles { display: flex; flex: 1; min-width: 0; }
+.hf-maq-a .hf-maq-tuiles .hf-indicateur { border-right: 0; }
+.hf-maq-a .hf-maq-tuiles .hf-indicateur + .hf-indicateur { border-left: 1px dotted var(--line); }
+/* B : contrôle segmenté, bascule, petites cartes */
+.hf-maq-b { align-items: center; gap: 0; }
+.hf-maq-perimetre { flex: 3 1 0; padding: 10px 16px 8px 24px; min-width: 0; }
+.hf-maq-segment { display: inline-flex; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; background: var(--chip); }
+.hf-maq-seg { display: flex; flex-direction: column; align-items: flex-start; gap: 0; padding: 5px 16px; border: 0; border-right: 1px solid var(--line); background: none; color: var(--ink); cursor: pointer; font: inherit; }
+.hf-maq-seg:last-child { border-right: 0; }
+.hf-maq-seg .nom { font-size: 12px; font-weight: 700; letter-spacing: .03em; }
+.hf-maq-seg .montant { font-family: 'Spectral', serif; font-size: 18px; font-weight: 600; line-height: 22px; }
+.hf-maq-seg[aria-pressed="true"] { background: var(--chipActive); color: var(--chipActiveInk); }
+.hf-maq-seg:focus-visible, .hf-maq-bascule:focus-visible, .hf-maq-voir-choix:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.hf-maq-sous { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 5px; font-size: 11.5px; color: var(--muted); }
+.hf-maq-pathos { flex: 1 1 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 10px 16px; border-left: 1px solid var(--line); min-width: 0; }
+.hf-maq-bascule { padding: 5px 12px; border: 1px dashed var(--line); border-radius: 18px; background: var(--panel); color: var(--ink); font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.hf-maq-bascule[aria-pressed="true"] { border-style: solid; background: var(--chipActive); color: var(--chipActiveInk); }
+.hf-maq-pathos .detail { font-size: 11px; color: var(--muted); }
+.hf-maq-cartes { flex: 2 1 0; display: flex; gap: 8px; padding: 8px 12px; border-left: 1px solid var(--line); align-self: stretch; align-items: center; }
+.hf-maq-cartes .hf-indicateur { flex: 1 1 0; border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; }
+.hf-maq-cartes .hf-indicateur .valeur { font-size: 16px; line-height: 22px; }
+/* C : chiffres clés de la vue ; choix du périmètre au-dessus du diagramme */
+.hf-maq-chiffres { display: flex; flex: 5 1 0; min-width: 0; }
+.hf-maq-chiffres .hf-indicateur:first-child { padding-left: 24px; }
+.hf-maq-voir { flex: 1 1 100%; width: 100%; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; padding: 6px 24px; background: var(--bg2); border-bottom: 1px solid var(--line); font-size: 13px; }
+.hf-maq-voir-titre { font-weight: 700; color: var(--muted); margin-right: 4px; }
+.hf-maq-voir-choix { padding: 3px 10px; border: 1px solid transparent; border-radius: 7px; background: none; color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
+.hf-maq-voir-choix:hover { border-color: var(--line); }
+.hf-maq-voir-choix[aria-pressed="true"] { background: var(--chipActive); color: var(--chipActiveInk); }
+.hf-maq-voir .point { color: var(--muted); }
+.hf-maq-voir .barre { width: 1px; height: 18px; background: var(--line); margin: 0 6px; }
+.hf-maq-voir .dans-voir { margin-left: auto; font-size: 12px; }
+.hf-maq-voir.telephone { display: none; }
+/* onglets de la fenêtre « i » regroupés */
+.hf-onglets-sep { flex: none; width: 1px; align-self: stretch; margin: 8px 6px; background: var(--line); }
+@media (max-width: 1100px) {
+  .hf-maq-a .hf-maq-groupe.agregats { flex-basis: 100%; border-right: 0; border-bottom: 1px solid var(--line); }
+  .hf-maq-b .hf-maq-perimetre { flex-basis: 100%; padding-left: 16px; }
+  .hf-maq-b .hf-maq-pathos { border-left: 0; }
+  .hf-maq-chiffres { flex-basis: 100%; flex-wrap: wrap; }
+  .hf-maq-voir { padding-left: 16px; padding-right: 16px; }
+}
+@media (max-width: 767px) {
+  .hf-maq .hf-indicateur .detail:not(.hf-vote) { display: none; }
+  .hf-maq .hf-indicateur .valeur { font-size: 16px; }
+  .hf-maq .hf-indicateur { padding: 4px 10px 3px; }
+  .hf-maq-a .hf-maq-intitule { padding: 4px 10px 0; }
+  .hf-maq-a .hf-maq-groupe.pathos { flex: 1 1 0; }
+  .hf-maq-a .hf-maq-groupe.indicateurs { flex: 2 1 0; border-right: 0; }
+  .hf-maq-b .hf-maq-segment { display: flex; }
+  .hf-maq-b .hf-maq-seg { flex: 1 1 0; padding: 4px 8px; }
+  .hf-maq-b .hf-maq-seg .montant { font-size: 15px; }
+  .hf-maq-b .hf-maq-pathos { flex: 1 1 100%; flex-direction: row; align-items: center; padding: 4px 16px; }
+  .hf-maq-b .hf-maq-cartes { flex: 1 1 100%; border-left: 0; padding: 4px 16px; border-top: 1px solid var(--line); }
+  .hf-maq-c .hf-maq-chiffres .hf-indicateur { flex: 1 1 33%; }
+  .hf-maq-c .hf-maq-chiffres .hf-indicateur:first-child { padding-left: 16px; }
+  .hf-maq-voir { padding: 5px 12px; font-size: 12.5px; }
+  .hf-maq-voir.bureau { display: none; }
+  .hf-maq-voir.telephone { display: flex; border-top: 1px solid var(--line); border-bottom: 0; }
+  .hf-maq-voir .dans-voir { margin-left: 0; flex-basis: 100%; }
+}
