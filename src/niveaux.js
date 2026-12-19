@@ -299,7 +299,7 @@ export function creerNiveaux(donnees, M) {
   // libelle } pour un financeur qui a des composantes dans les données.
   function detailDe(id, perimetre = 'csbm') {
     if (perimetre === 'ondam') return null;
-    if (FIN && FIN.aEnfants(id)) return perimetre === 'csbm' ? { financeur: id, libelle: FIN.GROUPES[id].libelle } : null;
+    if (FIN && FIN.aEnfants(id)) return perimetre === 'csbm' || perimetre === 'professions' ? { financeur: id, libelle: FIN.GROUPES[id].libelle } : null;
     if (estFamille(id)) {
       const os = offreursDe(id);
       if (os.length > 1) return { ids: os, libelle: 'par type' };

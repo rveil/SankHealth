@@ -25,7 +25,8 @@
     {"id": "biens", "libelle": "Biens et importations", "couleur": "#d98a3c", "ordre": 3},
     {"id": "prelevements", "libelle": "Prélèvements", "couleur": "#6b7480", "ordre": 4},
     {"id": "autres", "libelle": "Autres", "couleur": "#b8bdc4", "ordre": 5},
-    {"id": "ecart", "libelle": "Écarts de répartition", "couleur": "#8d8f93", "ordre": 6}
+    {"id": "ecart", "libelle": "Écarts de répartition", "couleur": "#8d8f93", "ordre": 6},
+    {"id": "metiers", "libelle": "Professions", "couleur": "#5a5fa8", "ordre": 7}
   ],
   "noeuds_ecart": [
     {"id": "ecart_excedent", "libelle": "Excédent de répartition (profils > 100 %)", "colonne": 0},
@@ -64,6 +65,14 @@
       "nom_complet": "Dépenses remboursées par pathologie",
       "note": "Cartographie des pathologies et des dépenses de l’Assurance Maladie ({montant} en {annee}) : dépenses remboursées par tous les régimes et rattachables à une personne, prestations en espèces comprises. Ni CSBM ni ONDAM : la vue ne se raccorde pas aux financeurs.",
       "indicateur": "Par pathologie"
+    },
+    {
+      "id": "professions",
+      "libelle": "Professions",
+      "nom_complet": "Rémunération des professions de la CSBM",
+      "note": "Salaires et revenus libéraux versés par les offreurs de la CSBM ({montant} en {annee}, soit {part} de la CSBM), par profession : mêmes montants que les destinations « Salaires » et « Revenus libéraux », répartis par profession, en partie par estimation. Le diagramme ne montre que cette rémunération : à gauche, la part de chaque financeur et de chaque offreur qui y va, au prorata.",
+      "indicateur": "Par profession",
+      "a_valider": true
     }
   ],
   "professions": [

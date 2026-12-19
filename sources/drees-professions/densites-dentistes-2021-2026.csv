@@ -1,0 +1,619 @@
+territoire;region;departement;exercice;densite_2021;densite_2022;densite_2023;densite_2024;densite_2025;densite_2026
+0-France entière;00-Ensemble;000-Ensemble;0-Ensemble;63.72;64.87;66.15;66.7;69.19;70.48
+0-France entière;00-Ensemble;000-Ensemble;1-Libéral;50.24;50.32;50.47;50.19;51.51;52.49
+0-France entière;00-Ensemble;000-Ensemble;2-Mixte;4.26;4.39;4.56;4.67;5.33;5.54
+0-France entière;00-Ensemble;000-Ensemble;3-Salarié hospitalier;0.61;0.62;0.7;0.74;0.81;0.79
+0-France entière;00-Ensemble;000-Ensemble;4-Autre Salarié;8.61;9.54;10.41;11.1;11.54;11.67
+1-France métropolitaine;00-Ensemble;000-Ensemble;0-Ensemble;64.24;65.32;66.61;67.21;69.71;70.97
+1-France métropolitaine;00-Ensemble;000-Ensemble;1-Libéral;50.44;50.4;50.54;50.28;51.59;52.52
+1-France métropolitaine;00-Ensemble;000-Ensemble;2-Mixte;4.38;4.51;4.68;4.79;5.48;5.68
+1-France métropolitaine;00-Ensemble;000-Ensemble;3-Salarié hospitalier;0.6;0.62;0.7;0.74;0.81;0.78
+1-France métropolitaine;00-Ensemble;000-Ensemble;4-Autre Salarié;8.82;9.78;10.68;11.4;11.84;11.98
+1-France métropolitaine;11-Ile de France;000-Ensemble;0-Ensemble;74.96;77.27;79.86;81.33;84.08;84.57
+1-France métropolitaine;11-Ile de France;000-Ensemble;1-Libéral;46.38;45.88;45.41;44.41;45.11;45.57
+1-France métropolitaine;11-Ile de France;000-Ensemble;2-Mixte;9.15;9.51;10.15;10.63;12.34;13.1
+1-France métropolitaine;11-Ile de France;000-Ensemble;3-Salarié hospitalier;0.57;0.57;0.62;0.6;0.61;0.61
+1-France métropolitaine;11-Ile de France;000-Ensemble;4-Autre Salarié;18.86;21.32;23.69;25.69;26.03;25.29
+1-France métropolitaine;11-Ile de France;075 -Paris;0-Ensemble;147.16;149.12;152.73;154.59;161.55;164.83
+1-France métropolitaine;11-Ile de France;075 -Paris;1-Libéral;81.62;81.09;83.33;81.78;84.19;84.44
+1-France métropolitaine;11-Ile de France;075 -Paris;2-Mixte;19.36;19.3;19.35;19.81;22.9;26.18
+1-France métropolitaine;11-Ile de France;075 -Paris;3-Salarié hospitalier;1.59;1.47;1.71;1.58;1.65;1.51
+1-France métropolitaine;11-Ile de France;075 -Paris;4-Autre Salarié;44.58;47.26;48.34;51.42;52.82;52.7
+1-France métropolitaine;11-Ile de France;077 -Seine-et-Marne;0-Ensemble;46.73;49.71;51.09;52.78;53.66;53.26
+1-France métropolitaine;11-Ile de France;077 -Seine-et-Marne;1-Libéral;37.06;36.77;36.17;35.48;34.74;35.15
+1-France métropolitaine;11-Ile de France;077 -Seine-et-Marne;2-Mixte;4.8;5.65;5.59;5.81;6.91;7.06
+1-France métropolitaine;11-Ile de France;077 -Seine-et-Marne;3-Salarié hospitalier;0.28;0.21;0.2;0.2;0.2;0.2
+1-France métropolitaine;11-Ile de France;077 -Seine-et-Marne;4-Autre Salarié;4.59;7.09;9.13;11.29;11.8;10.85
+1-France métropolitaine;11-Ile de France;078 -Yvelines;0-Ensemble;56.99;60.31;62.08;64.68;67.66;69.4
+1-France métropolitaine;11-Ile de France;078 -Yvelines;1-Libéral;46.62;46.1;45.25;45.28;47.19;49.26
+1-France métropolitaine;11-Ile de France;078 -Yvelines;2-Mixte;5.56;6.94;7.95;8.29;9.77;10.04
+1-France métropolitaine;11-Ile de France;078 -Yvelines;3-Salarié hospitalier;0.14;0.14;0.13;0.2;0.2;0.2
+1-France métropolitaine;11-Ile de France;078 -Yvelines;4-Autre Salarié;4.67;7.14;8.75;10.9;10.5;9.9
+1-France métropolitaine;11-Ile de France;091 -Essonne;0-Ensemble;49.55;52.47;57.08;58.03;61.43;62.35
+1-France métropolitaine;11-Ile de France;091 -Essonne;1-Libéral;37.75;36.54;35.79;33.4;33.7;35.32
+1-France métropolitaine;11-Ile de France;091 -Essonne;2-Mixte;4.34;5.59;7.17;7.64;9.22;8.79
+1-France métropolitaine;11-Ile de France;091 -Essonne;3-Salarié hospitalier;0.69;0.6;0.75;0.52;0.52;0.66
+1-France métropolitaine;11-Ile de France;091 -Essonne;4-Autre Salarié;6.77;9.74;13.37;16.48;17.99;17.58
+1-France métropolitaine;11-Ile de France;092 -Hauts-de-Seine;0-Ensemble;89.22;91.6;97.24;94.98;98.07;96.37
+1-France métropolitaine;11-Ile de France;092 -Hauts-de-Seine;1-Libéral;55.22;55.12;53.73;52.72;53.29;51.61
+1-France métropolitaine;11-Ile de France;092 -Hauts-de-Seine;2-Mixte;10.7;10.74;12.03;12.64;14.99;16.17
+1-France métropolitaine;11-Ile de France;092 -Hauts-de-Seine;3-Salarié hospitalier;0.31;0.55;0.54;0.54;0.48;0.66
+1-France métropolitaine;11-Ile de France;092 -Hauts-de-Seine;4-Autre Salarié;22.99;25.19;30.94;29.07;29.31;27.93
+1-France métropolitaine;11-Ile de France;093 -Seine-Saint-Denis;0-Ensemble;51.36;53.4;54.33;55.35;57.46;57
+1-France métropolitaine;11-Ile de France;093 -Seine-Saint-Denis;1-Libéral;22.59;22.36;21.59;19.79;21.19;21.31
+1-France métropolitaine;11-Ile de France;093 -Seine-Saint-Denis;2-Mixte;7.43;7.31;7.04;7.74;8.32;8.88
+1-France métropolitaine;11-Ile de France;093 -Seine-Saint-Denis;3-Salarié hospitalier;0.06;0.06;0.06;0.23;0.23;0.17
+1-France métropolitaine;11-Ile de France;093 -Seine-Saint-Denis;4-Autre Salarié;21.27;23.67;25.64;27.59;27.72;26.64
+1-France métropolitaine;11-Ile de France;094 -Val-de-Marne;0-Ensemble;67.05;70.23;72.18;76.59;78.26;77.97
+1-France métropolitaine;11-Ile de France;094 -Val-de-Marne;1-Libéral;37.94;38.11;37.42;38.44;38.05;38.78
+1-France métropolitaine;11-Ile de France;094 -Val-de-Marne;2-Mixte;8.34;8.66;9.88;11.11;12.75;12.79
+1-France métropolitaine;11-Ile de France;094 -Val-de-Marne;3-Salarié hospitalier;0.85;0.92;0.77;0.91;0.91;0.9
+1-France métropolitaine;11-Ile de France;094 -Val-de-Marne;4-Autre Salarié;19.92;22.54;24.11;26.14;26.55;25.5
+1-France métropolitaine;11-Ile de France;095 -Val-d Oise;0-Ensemble;53.8;55.63;57.66;61.65;62.36;64.52
+1-France métropolitaine;11-Ile de France;095 -Val-d Oise;1-Libéral;35.57;35.02;33.78;33.5;33.53;35.17
+1-France métropolitaine;11-Ile de France;095 -Val-d Oise;2-Mixte;7.16;6.92;7.96;7.91;9.48;9.66
+1-France métropolitaine;11-Ile de France;095 -Val-d Oise;3-Salarié hospitalier;0.24;0.24;0.39;0.23;0.31;0.31
+1-France métropolitaine;11-Ile de France;095 -Val-d Oise;4-Autre Salarié;10.82;13.46;15.53;20.01;19.04;19.39
+1-France métropolitaine;24-Centre Val de Loire;000-Ensemble;0-Ensemble;44.18;45.36;44.88;44.86;48.29;50.01
+1-France métropolitaine;24-Centre Val de Loire;000-Ensemble;1-Libéral;36.14;36.72;35.99;35.43;36.94;37.85
+1-France métropolitaine;24-Centre Val de Loire;000-Ensemble;2-Mixte;2.14;2.25;2.24;2.36;2.55;2.9
+1-France métropolitaine;24-Centre Val de Loire;000-Ensemble;3-Salarié hospitalier;0.39;0.35;0.43;0.43;0.7;0.89
+1-France métropolitaine;24-Centre Val de Loire;000-Ensemble;4-Autre Salarié;5.52;6.04;6.22;6.65;8.11;8.38
+1-France métropolitaine;24-Centre Val de Loire;018 -Cher;0-Ensemble;45.4;46.08;42.19;43.38;45.23;45.72
+1-France métropolitaine;24-Centre Val de Loire;018 -Cher;1-Libéral;39.06;40.07;36.5;36.65;36.79;38.27
+1-France métropolitaine;24-Centre Val de Loire;018 -Cher;2-Mixte;1;0.67;0.67;1.01;1.69;1.35
+1-France métropolitaine;24-Centre Val de Loire;018 -Cher;3-Salarié hospitalier;0.67;0.67;0.67;0.34;0.68;0.34
+1-France métropolitaine;24-Centre Val de Loire;018 -Cher;4-Autre Salarié;4.67;4.67;4.35;5.38;6.08;5.76
+1-France métropolitaine;24-Centre Val de Loire;028 -Eure-et-Loir;0-Ensemble;38.95;39.27;41.1;40.16;45.95;50.32
+1-France métropolitaine;24-Centre Val de Loire;028 -Eure-et-Loir;1-Libéral;30.61;30.95;32.09;30.93;32.09;33.01
+1-France métropolitaine;24-Centre Val de Loire;028 -Eure-et-Loir;2-Mixte;3.25;3;3;3;3.69;5.08
+1-France métropolitaine;24-Centre Val de Loire;028 -Eure-et-Loir;3-Salarié hospitalier;0;0;0;0.23;0.46;0.69
+1-France métropolitaine;24-Centre Val de Loire;028 -Eure-et-Loir;4-Autre Salarié;5.1;5.31;6;6;9.7;11.54
+1-France métropolitaine;24-Centre Val de Loire;036 -Indre;0-Ensemble;34.99;37.82;35.17;38.14;42.08;37.14
+1-France métropolitaine;24-Centre Val de Loire;036 -Indre;1-Libéral;27.62;28.6;29.16;31.16;32.73;28.68
+1-France métropolitaine;24-Centre Val de Loire;036 -Indre;2-Mixte;2.3;2.31;2.78;2.33;2.34;2.35
+1-France métropolitaine;24-Centre Val de Loire;036 -Indre;3-Salarié hospitalier;0.92;1.38;0;0.47;1.4;0.47
+1-France métropolitaine;24-Centre Val de Loire;036 -Indre;4-Autre Salarié;4.14;5.53;3.24;4.19;5.61;5.64
+1-France métropolitaine;24-Centre Val de Loire;037 -Indre-et-Loire;0-Ensemble;48.84;49.49;49.41;48.62;51.87;54.46
+1-France métropolitaine;24-Centre Val de Loire;037 -Indre-et-Loire;1-Libéral;41.17;42.35;42.46;40.41;41.91;42.61
+1-France métropolitaine;24-Centre Val de Loire;037 -Indre-et-Loire;2-Mixte;2.29;1.78;1.78;1.93;1.77;2.4
+1-France métropolitaine;24-Centre Val de Loire;037 -Indre-et-Loire;3-Salarié hospitalier;0;0;0.32;0.64;0.96;1.44
+1-France métropolitaine;24-Centre Val de Loire;037 -Indre-et-Loire;4-Autre Salarié;5.39;5.35;4.84;5.64;7.23;8.01
+1-France métropolitaine;24-Centre Val de Loire;041 -Loir-et-Cher;0-Ensemble;45.66;46.21;46.57;47.55;47.95;49.25
+1-France métropolitaine;24-Centre Val de Loire;041 -Loir-et-Cher;1-Libéral;34.7;36.18;35.31;35.36;36.65;38.24
+1-France métropolitaine;24-Centre Val de Loire;041 -Loir-et-Cher;2-Mixte;0.91;1.52;1.52;1.83;1.53;1.53
+1-France métropolitaine;24-Centre Val de Loire;041 -Loir-et-Cher;3-Salarié hospitalier;0;0;0.3;0.3;0;0.61
+1-France métropolitaine;24-Centre Val de Loire;041 -Loir-et-Cher;4-Autre Salarié;10.05;8.51;9.44;10.06;9.77;8.87
+1-France métropolitaine;24-Centre Val de Loire;045 -Loiret;0-Ensemble;44.99;47.16;46.58;45.87;49.93;51.94
+1-France métropolitaine;24-Centre Val de Loire;045 -Loiret;1-Libéral;37.25;36.68;34.86;34.62;36.98;39.03
+1-France métropolitaine;24-Centre Val de Loire;045 -Loiret;2-Mixte;2.34;3.2;3.04;3.17;3.45;3.44
+1-France métropolitaine;24-Centre Val de Loire;045 -Loiret;3-Salarié hospitalier;0.88;0.58;0.87;0.43;0.72;1
+1-France métropolitaine;24-Centre Val de Loire;045 -Loiret;4-Autre Salarié;4.53;6.7;7.81;7.65;8.78;8.47
+1-France métropolitaine;27-Bourgogne Franche Comté;000-Ensemble;0-Ensemble;48.78;48.79;48.56;49.6;51.09;53.69
+1-France métropolitaine;27-Bourgogne Franche Comté;000-Ensemble;1-Libéral;40.93;40.73;40.78;41.07;42.26;44.81
+1-France métropolitaine;27-Bourgogne Franche Comté;000-Ensemble;2-Mixte;2.04;2.03;1.89;1.68;2.04;1.79
+1-France métropolitaine;27-Bourgogne Franche Comté;000-Ensemble;3-Salarié hospitalier;0.36;0.39;0.46;0.32;0.46;0.61
+1-France métropolitaine;27-Bourgogne Franche Comté;000-Ensemble;4-Autre Salarié;5.46;5.63;5.42;6.54;6.33;6.48
+1-France métropolitaine;27-Bourgogne Franche Comté;021 -Côte-d Or;0-Ensemble;54.15;55.81;55.36;55.46;56.31;58.07
+1-France métropolitaine;27-Bourgogne Franche Comté;021 -Côte-d Or;1-Libéral;45;46.69;46.66;47.88;48.19;49.77
+1-France métropolitaine;27-Bourgogne Franche Comté;021 -Côte-d Or;2-Mixte;2.05;2.6;2.59;2.03;2.22;2.03
+1-France métropolitaine;27-Bourgogne Franche Comté;021 -Côte-d Or;3-Salarié hospitalier;0.93;1.3;1.11;0.74;0.92;0.92
+1-France métropolitaine;27-Bourgogne Franche Comté;021 -Côte-d Or;4-Autre Salarié;6.16;5.21;5;4.81;4.98;5.35
+1-France métropolitaine;27-Bourgogne Franche Comté;025 -Doubs;0-Ensemble;53.92;53.58;55.38;56.49;59.26;63.3
+1-France métropolitaine;27-Bourgogne Franche Comté;025 -Doubs;1-Libéral;48.25;47.93;48.98;48.81;51.21;54.33
+1-France métropolitaine;27-Bourgogne Franche Comté;025 -Doubs;2-Mixte;1.46;1.46;1.46;2.01;2.74;2.74
+1-France métropolitaine;27-Bourgogne Franche Comté;025 -Doubs;3-Salarié hospitalier;0.37;0.18;0.91;0.55;1.1;1.28
+1-France métropolitaine;27-Bourgogne Franche Comté;025 -Doubs;4-Autre Salarié;3.84;4.01;4.02;5.12;4.21;4.94
+1-France métropolitaine;27-Bourgogne Franche Comté;039 -Jura;0-Ensemble;52.99;50.31;47.29;53.96;51.77;54.59
+1-France métropolitaine;27-Bourgogne Franche Comté;039 -Jura;1-Libéral;41;38.7;35.66;38.82;40.09;42.5
+1-France métropolitaine;27-Bourgogne Franche Comté;039 -Jura;2-Mixte;2.32;1.55;1.16;0.78;0.78;0.78
+1-France métropolitaine;27-Bourgogne Franche Comté;039 -Jura;3-Salarié hospitalier;0.77;0.77;0.78;0.39;0.39;0
+1-France métropolitaine;27-Bourgogne Franche Comté;039 -Jura;4-Autre Salarié;8.9;9.29;9.69;13.98;10.51;11.31
+1-France métropolitaine;27-Bourgogne Franche Comté;058 -Nièvre;0-Ensemble;46.44;45.97;44.19;45.81;47.46;46.62
+1-France métropolitaine;27-Bourgogne Franche Comté;058 -Nièvre;1-Libéral;42.98;43.01;41.21;42.82;43.46;43.61
+1-France métropolitaine;27-Bourgogne Franche Comté;058 -Nièvre;2-Mixte;0.99;1.48;1.49;1;1;1
+1-France métropolitaine;27-Bourgogne Franche Comté;058 -Nièvre;3-Salarié hospitalier;0;0;0;0;0.5;0.5
+1-France métropolitaine;27-Bourgogne Franche Comté;058 -Nièvre;4-Autre Salarié;2.47;1.48;1.49;1.99;2.5;1.5
+1-France métropolitaine;27-Bourgogne Franche Comté;070 -Haute-Saône;0-Ensemble;34.14;34.63;34.31;33.55;34.51;36.78
+1-France métropolitaine;27-Bourgogne Franche Comté;070 -Haute-Saône;1-Libéral;28.17;28.21;27.87;26.67;26.75;29.85
+1-France métropolitaine;27-Bourgogne Franche Comté;070 -Haute-Saône;2-Mixte;2.13;1.71;1.29;1.72;1.73;0.87
+1-France métropolitaine;27-Bourgogne Franche Comté;070 -Haute-Saône;3-Salarié hospitalier;0;0;0;0;0;0.43
+1-France métropolitaine;27-Bourgogne Franche Comté;070 -Haute-Saône;4-Autre Salarié;3.84;4.7;5.15;5.16;6.04;5.62
+1-France métropolitaine;27-Bourgogne Franche Comté;071 -Saône-et-Loire;0-Ensemble;48.79;49.53;50.34;49.12;51.02;52.19
+1-France métropolitaine;27-Bourgogne Franche Comté;071 -Saône-et-Loire;1-Libéral;39.69;39.7;41.25;39.66;41.36;44.16
+1-France métropolitaine;27-Bourgogne Franche Comté;071 -Saône-et-Loire;2-Mixte;2.55;2.73;2;1.46;1.82;1.46
+1-France métropolitaine;27-Bourgogne Franche Comté;071 -Saône-et-Loire;3-Salarié hospitalier;0;0;0;0;0;0.18
+1-France métropolitaine;27-Bourgogne Franche Comté;071 -Saône-et-Loire;4-Autre Salarié;6.55;7.1;7.09;8;7.83;6.39
+1-France métropolitaine;27-Bourgogne Franche Comté;089 -Yonne;0-Ensemble;38.09;34.44;33.71;36.21;39.32;43.96
+1-France métropolitaine;27-Bourgogne Franche Comté;089 -Yonne;1-Libéral;33.29;30.55;30.4;31.08;32.36;33.96
+1-France métropolitaine;27-Bourgogne Franche Comté;089 -Yonne;2-Mixte;2.1;1.2;1.5;1.21;1.51;1.82
+1-France métropolitaine;27-Bourgogne Franche Comté;089 -Yonne;3-Salarié hospitalier;0;0;0;0;0;0.3
+1-France métropolitaine;27-Bourgogne Franche Comté;089 -Yonne;4-Autre Salarié;2.7;2.7;1.81;3.92;5.44;7.88
+1-France métropolitaine;27-Bourgogne Franche Comté;090 -Territoire de Belfort;0-Ensemble;53.7;59.25;56.33;57.79;58.53;64.25
+1-France métropolitaine;27-Bourgogne Franche Comté;090 -Territoire de Belfort;1-Libéral;37.95;39.26;39.21;39.24;39.25;47.11
+1-France métropolitaine;27-Bourgogne Franche Comté;090 -Territoire de Belfort;2-Mixte;2.86;3.57;4.28;3.57;5;2.86
+1-France métropolitaine;27-Bourgogne Franche Comté;090 -Territoire de Belfort;3-Salarié hospitalier;0.72;0.71;0;0.71;0;0.71
+1-France métropolitaine;27-Bourgogne Franche Comté;090 -Territoire de Belfort;4-Autre Salarié;12.17;15.71;12.83;14.27;14.27;13.56
+1-France métropolitaine;28-Normandie;000-Ensemble;0-Ensemble;42.76;43.84;44.41;45.72;46.76;49.97
+1-France métropolitaine;28-Normandie;000-Ensemble;1-Libéral;34.32;34.62;34.49;34.67;35.06;36.65
+1-France métropolitaine;28-Normandie;000-Ensemble;2-Mixte;2.64;2.7;2.6;2.51;2.86;3.19
+1-France métropolitaine;28-Normandie;000-Ensemble;3-Salarié hospitalier;0.66;0.66;1.02;1.16;1.19;1.28
+1-France métropolitaine;28-Normandie;000-Ensemble;4-Autre Salarié;5.14;5.87;6.31;7.38;7.64;8.86
+1-France métropolitaine;28-Normandie;014 -Calvados;0-Ensemble;47.81;49.39;51.59;53.45;56.19;59.43
+1-France métropolitaine;28-Normandie;014 -Calvados;1-Libéral;36.82;36.47;38.48;39.42;41.23;41.61
+1-France métropolitaine;28-Normandie;014 -Calvados;2-Mixte;2.71;2.41;2.4;2.53;3.63;3.48
+1-France métropolitaine;28-Normandie;014 -Calvados;3-Salarié hospitalier;1.28;1.42;1.69;1.68;1.54;1.81
+1-France métropolitaine;28-Normandie;014 -Calvados;4-Autre Salarié;6.99;9.08;9.02;9.82;9.78;12.53
+1-France métropolitaine;28-Normandie;027 -Eure;0-Ensemble;34.39;34.43;36.83;38.13;37.62;43.57
+1-France métropolitaine;28-Normandie;027 -Eure;1-Libéral;29.55;29.27;30.86;30.01;28.84;32.63
+1-France métropolitaine;28-Normandie;027 -Eure;2-Mixte;1.84;1.66;1.83;1.82;2.15;4.14
+1-France métropolitaine;28-Normandie;027 -Eure;3-Salarié hospitalier;0;0.17;0.83;0.99;0.83;0.83
+1-France métropolitaine;28-Normandie;027 -Eure;4-Autre Salarié;3.01;3.33;3.32;5.3;5.8;5.96
+1-France métropolitaine;28-Normandie;050 -Manche;0-Ensemble;37.94;39.05;37.79;39.99;40.17;41.95
+1-France métropolitaine;28-Normandie;050 -Manche;1-Libéral;34.51;35.83;33.77;34.96;34.54;37.34
+1-France métropolitaine;28-Normandie;050 -Manche;2-Mixte;1.01;1.01;1.21;1.41;1.2;1
+1-France métropolitaine;28-Normandie;050 -Manche;3-Salarié hospitalier;0.61;0.6;0.6;0.8;0.6;0.6
+1-France métropolitaine;28-Normandie;050 -Manche;4-Autre Salarié;1.82;1.61;2.21;2.81;3.82;3.01
+1-France métropolitaine;28-Normandie;061 -Orne;0-Ensemble;37.55;38.02;33.43;33.22;35.21;36.83
+1-France métropolitaine;28-Normandie;061 -Orne;1-Libéral;30.69;31.51;27.98;28.11;29.34;31.3
+1-France métropolitaine;28-Normandie;061 -Orne;2-Mixte;2.89;2.9;2.18;0.73;0.73;1.1
+1-France métropolitaine;28-Normandie;061 -Orne;3-Salarié hospitalier;1.44;1.45;1.45;1.83;2.57;2.58
+1-France métropolitaine;28-Normandie;061 -Orne;4-Autre Salarié;2.53;2.17;1.82;2.56;2.57;1.84
+1-France métropolitaine;28-Normandie;076 -Seine-Maritime;0-Ensemble;46.98;48.4;49.01;49.95;50.89;53.65
+1-France métropolitaine;28-Normandie;076 -Seine-Maritime;1-Libéral;35.91;36.34;35.69;35.52;35.99;36.61
+1-France métropolitaine;28-Normandie;076 -Seine-Maritime;2-Mixte;3.58;3.97;3.73;3.65;3.88;3.88
+1-France métropolitaine;28-Normandie;076 -Seine-Maritime;3-Salarié hospitalier;0.48;0.32;0.79;0.95;1.11;1.19
+1-France métropolitaine;28-Normandie;076 -Seine-Maritime;4-Autre Salarié;7.01;7.78;8.8;9.83;9.91;11.97
+1-France métropolitaine;32-Hauts de France;000-Ensemble;0-Ensemble;48.82;50.51;52.5;52.84;55.99;57.24
+1-France métropolitaine;32-Hauts de France;000-Ensemble;1-Libéral;41.22;42.22;42.96;43.03;44.37;44.67
+1-France métropolitaine;32-Hauts de France;000-Ensemble;2-Mixte;2.5;2.77;2.92;2.74;3.48;3.81
+1-France métropolitaine;32-Hauts de France;000-Ensemble;3-Salarié hospitalier;0.58;0.53;0.6;0.58;0.65;0.69
+1-France métropolitaine;32-Hauts de France;000-Ensemble;4-Autre Salarié;4.52;4.98;6.02;6.48;7.48;8.08
+1-France métropolitaine;32-Hauts de France;002 -Aisne;0-Ensemble;42.85;44.71;44.9;44.33;46.47;44.96
+1-France métropolitaine;32-Hauts de France;002 -Aisne;1-Libéral;36.97;38.25;37.45;38;39.92;38.37
+1-France métropolitaine;32-Hauts de France;002 -Aisne;2-Mixte;3.03;3.23;3.44;3.26;3.28;3.1
+1-France métropolitaine;32-Hauts de France;002 -Aisne;3-Salarié hospitalier;0.57;0.57;0.57;0.19;0.39;0.78
+1-France métropolitaine;32-Hauts de France;002 -Aisne;4-Autre Salarié;2.28;2.66;3.44;2.88;2.89;2.71
+1-France métropolitaine;32-Hauts de France;059 -Nord;0-Ensemble;58.17;59.31;61.09;60.69;64.47;65.78
+1-France métropolitaine;32-Hauts de France;059 -Nord;1-Libéral;49.02;49.64;50.35;50.06;51.42;51.39
+1-France métropolitaine;32-Hauts de France;059 -Nord;2-Mixte;2.76;2.52;2.56;2.45;3.48;3.98
+1-France métropolitaine;32-Hauts de France;059 -Nord;3-Salarié hospitalier;0.77;0.76;0.84;0.8;0.96;0.96
+1-France métropolitaine;32-Hauts de France;059 -Nord;4-Autre Salarié;5.63;6.38;7.34;7.38;8.61;9.45
+1-France métropolitaine;32-Hauts de France;060 -Oise;0-Ensemble;39.69;41.77;45.43;47.89;50.61;55.03
+1-France métropolitaine;32-Hauts de France;060 -Oise;1-Libéral;31.13;31.06;32.17;33.18;33.22;35.56
+1-France métropolitaine;32-Hauts de France;060 -Oise;2-Mixte;2.77;4.82;5.3;5.07;5.56;6.53
+1-France métropolitaine;32-Hauts de France;060 -Oise;3-Salarié hospitalier;0.12;0;0;0;0;0
+1-France métropolitaine;32-Hauts de France;060 -Oise;4-Autre Salarié;5.67;5.9;7.95;9.65;11.84;12.94
+1-France métropolitaine;32-Hauts de France;062 -Nord-Pas-de-Calais;0-Ensemble;45.85;47.25;48.43;47.84;50.69;50.73
+1-France métropolitaine;32-Hauts de France;062 -Nord-Pas-de-Calais;1-Libéral;39.69;41.36;42.6;42.61;44.49;44.93
+1-France métropolitaine;32-Hauts de France;062 -Nord-Pas-de-Calais;2-Mixte;2.12;2.19;2.26;1.92;2.75;2.42
+1-France métropolitaine;32-Hauts de France;062 -Nord-Pas-de-Calais;3-Salarié hospitalier;0.55;0.48;0.62;0.69;0.76;0.69
+1-France métropolitaine;32-Hauts de France;062 -Nord-Pas-de-Calais;4-Autre Salarié;3.49;3.22;2.95;2.61;2.69;2.69
+1-France métropolitaine;32-Hauts de France;080 -Somme;0-Ensemble;32.32;36.43;40.68;44.51;46.96;48.86
+1-France métropolitaine;32-Hauts de France;080 -Somme;1-Libéral;27.9;30.24;30.6;30.68;31.84;31.92
+1-France métropolitaine;32-Hauts de France;080 -Somme;2-Mixte;1.41;1.95;2.3;2.31;2.49;3.21
+1-France métropolitaine;32-Hauts de France;080 -Somme;3-Salarié hospitalier;0.53;0.35;0.35;0.53;0.18;0.36
+1-France métropolitaine;32-Hauts de France;080 -Somme;4-Autre Salarié;2.47;3.89;7.43;11;12.45;13.37
+1-France métropolitaine;44-Grand Est;000-Ensemble;0-Ensemble;66.19;66.94;67.87;67.69;68.86;69.98
+1-France métropolitaine;44-Grand Est;000-Ensemble;1-Libéral;52.63;52.57;53.19;52.79;53.44;54.04
+1-France métropolitaine;44-Grand Est;000-Ensemble;2-Mixte;5.39;5.58;5.39;5.49;6.07;5.88
+1-France métropolitaine;44-Grand Est;000-Ensemble;3-Salarié hospitalier;1.1;1.15;1.42;1.62;1.64;1.37
+1-France métropolitaine;44-Grand Est;000-Ensemble;4-Autre Salarié;7.07;7.64;7.87;7.79;7.71;8.69
+1-France métropolitaine;44-Grand Est;008 -Ardennes;0-Ensemble;43.15;44.16;42.5;42.36;44.87;43.61
+1-France métropolitaine;44-Grand Est;008 -Ardennes;1-Libéral;36.08;36.3;34.98;36.31;37.26;37.11
+1-France métropolitaine;44-Grand Est;008 -Ardennes;2-Mixte;2.98;2.62;3.01;1.51;1.9;2.3
+1-France métropolitaine;44-Grand Est;008 -Ardennes;3-Salarié hospitalier;0.74;1.12;1.13;1.13;1.52;1.15
+1-France métropolitaine;44-Grand Est;008 -Ardennes;4-Autre Salarié;3.35;4.12;3.38;3.4;4.18;3.06
+1-France métropolitaine;44-Grand Est;010 -Aube;0-Ensemble;49.14;50.47;48;47.14;48.91;48.39
+1-France métropolitaine;44-Grand Est;010 -Aube;1-Libéral;42.72;43.4;42.84;44.23;44.05;42.86
+1-France métropolitaine;44-Grand Est;010 -Aube;2-Mixte;1.61;1.29;0.64;0.32;0.32;0.32
+1-France métropolitaine;44-Grand Est;010 -Aube;3-Salarié hospitalier;0.32;0.32;0.32;0;0.32;0.32
+1-France métropolitaine;44-Grand Est;010 -Aube;4-Autre Salarié;4.5;5.46;4.19;2.58;4.21;4.87
+1-France métropolitaine;44-Grand Est;051 -Marne;0-Ensemble;67.04;69.84;72.81;73.63;73.2;79
+1-France métropolitaine;44-Grand Est;051 -Marne;1-Libéral;52.19;52.65;53.63;53.66;54.05;58.35
+1-France métropolitaine;44-Grand Est;051 -Marne;2-Mixte;4.78;5.32;4.97;4.99;6.09;6.82
+1-France métropolitaine;44-Grand Est;051 -Marne;3-Salarié hospitalier;4.25;3.9;5.33;5.35;5.01;1.62
+1-France métropolitaine;44-Grand Est;051 -Marne;4-Autre Salarié;5.84;7.98;8.88;9.63;8.05;12.21
+1-France métropolitaine;44-Grand Est;052 -Haute-Marne;0-Ensemble;40.93;44.74;42.18;46.65;45.82;48.57
+1-France métropolitaine;44-Grand Est;052 -Haute-Marne;1-Libéral;32.74;35.91;36.24;42.47;41.6;43.1
+1-France métropolitaine;44-Grand Est;052 -Haute-Marne;2-Mixte;2.92;2.94;2.38;0.6;0.6;1.21
+1-France métropolitaine;44-Grand Est;052 -Haute-Marne;3-Salarié hospitalier;0;0;0.59;0.6;0.6;0.61
+1-France métropolitaine;44-Grand Est;052 -Haute-Marne;4-Autre Salarié;5.26;5.89;2.97;2.99;3.01;3.64
+1-France métropolitaine;44-Grand Est;054 -Meurthe-et-Moselle;0-Ensemble;71.26;72.32;74.16;72.9;73.41;72.83
+1-France métropolitaine;44-Grand Est;054 -Meurthe-et-Moselle;1-Libéral;55.84;56.62;57.77;55.8;56.84;54.87
+1-France métropolitaine;44-Grand Est;054 -Meurthe-et-Moselle;2-Mixte;5.6;6;5.74;6.02;6.44;7
+1-France métropolitaine;44-Grand Est;054 -Meurthe-et-Moselle;3-Salarié hospitalier;0.96;1.36;1.64;2.05;2.33;2.47
+1-France métropolitaine;44-Grand Est;054 -Meurthe-et-Moselle;4-Autre Salarié;8.87;8.32;9.01;9.03;7.81;8.5
+1-France métropolitaine;44-Grand Est;055 -Meuse;0-Ensemble;42.88;41.49;42.15;44.07;48.26;47.43
+1-France métropolitaine;44-Grand Est;055 -Meuse;1-Libéral;34.08;31.54;34.39;35.14;37.04;38.4
+1-France métropolitaine;44-Grand Est;055 -Meuse;2-Mixte;1.65;1.66;1.66;2.23;2.24;2.26
+1-France métropolitaine;44-Grand Est;055 -Meuse;3-Salarié hospitalier;1.1;1.11;1.11;1.12;0.56;0.56
+1-France métropolitaine;44-Grand Est;055 -Meuse;4-Autre Salarié;6.05;7.19;4.99;5.58;8.42;6.21
+1-France métropolitaine;44-Grand Est;057 -Moselle;0-Ensemble;63.15;63.19;63.73;61.47;63.32;63.92
+1-France métropolitaine;44-Grand Est;057 -Moselle;1-Libéral;54.96;55.11;54.6;52.14;53.13;53.82
+1-France métropolitaine;44-Grand Est;057 -Moselle;2-Mixte;2.57;2.57;2.85;2.95;3.24;3.05
+1-France métropolitaine;44-Grand Est;057 -Moselle;3-Salarié hospitalier;0.48;0.38;0.57;0.57;0.86;0.76
+1-France métropolitaine;44-Grand Est;057 -Moselle;4-Autre Salarié;5.14;5.14;5.71;5.8;6.09;6.29
+1-France métropolitaine;44-Grand Est;067 -Bas-Rhin;0-Ensemble;88.32;88.77;91.08;91.47;91.81;91.96
+1-France métropolitaine;44-Grand Est;067 -Bas-Rhin;1-Libéral;63.94;63.61;65.04;63.98;64.82;63.95
+1-France métropolitaine;44-Grand Est;067 -Bas-Rhin;2-Mixte;11.71;12.1;11.77;12.33;13.92;12.69
+1-France métropolitaine;44-Grand Est;067 -Bas-Rhin;3-Salarié hospitalier;0.95;1.04;1.29;2.14;1.79;2.21
+1-France métropolitaine;44-Grand Est;067 -Bas-Rhin;4-Autre Salarié;11.71;12.01;12.97;13.02;11.27;13.11
+1-France métropolitaine;44-Grand Est;068 -Haut-Rhin;0-Ensemble;63.1;63.3;63.06;63.7;64.61;67.82
+1-France métropolitaine;44-Grand Est;068 -Haut-Rhin;1-Libéral;50.58;48.97;49.69;51.11;51.25;53.69
+1-France métropolitaine;44-Grand Est;068 -Haut-Rhin;2-Mixte;5.08;5.21;4.54;4.67;4.67;4.41
+1-France métropolitaine;44-Grand Est;068 -Haut-Rhin;3-Salarié hospitalier;0.91;1.04;0.91;0.78;0.78;0.78
+1-France métropolitaine;44-Grand Est;068 -Haut-Rhin;4-Autre Salarié;6.52;8.08;7.91;7.14;7.91;8.95
+1-France métropolitaine;44-Grand Est;088 -Vosges;0-Ensemble;54.9;54.36;55.42;55.14;58.84;59.13
+1-France métropolitaine;44-Grand Est;088 -Vosges;1-Libéral;47.97;47.39;47.87;47.54;47.52;49.18
+1-France métropolitaine;44-Grand Est;088 -Vosges;2-Mixte;2.77;2.79;3.08;3.38;3.39;2.56
+1-France métropolitaine;44-Grand Est;088 -Vosges;3-Salarié hospitalier;0.55;0.56;0.56;0.56;0.85;0.85
+1-France métropolitaine;44-Grand Est;088 -Vosges;4-Autre Salarié;3.6;3.62;3.92;3.66;7.07;6.54
+1-France métropolitaine;52-Pays de la Loire;000-Ensemble;0-Ensemble;53.53;53;54.29;53.73;54.29;55.33
+1-France métropolitaine;52-Pays de la Loire;000-Ensemble;1-Libéral;46.96;46.14;46.45;45.33;45.6;46.35
+1-France métropolitaine;52-Pays de la Loire;000-Ensemble;2-Mixte;1.4;1.55;1.74;2.04;1.88;1.79
+1-France métropolitaine;52-Pays de la Loire;000-Ensemble;3-Salarié hospitalier;0.54;0.52;0.72;0.81;1.06;1.08
+1-France métropolitaine;52-Pays de la Loire;000-Ensemble;4-Autre Salarié;4.62;4.79;5.37;5.55;5.75;6.1
+1-France métropolitaine;52-Pays de la Loire;044 -Loire-Atlantique;0-Ensemble;66.74;67.27;68.1;66.9;67.26;67.72
+1-France métropolitaine;52-Pays de la Loire;044 -Loire-Atlantique;1-Libéral;57.14;56.88;56.74;55.22;56.47;56.81
+1-France métropolitaine;52-Pays de la Loire;044 -Loire-Atlantique;2-Mixte;2.47;2.65;2.69;3.07;2.71;2.23
+1-France métropolitaine;52-Pays de la Loire;044 -Loire-Atlantique;3-Salarié hospitalier;0.89;0.81;1.14;1.2;1.65;1.9
+1-France métropolitaine;52-Pays de la Loire;044 -Loire-Atlantique;4-Autre Salarié;6.24;6.92;7.53;7.4;6.42;6.76
+1-France métropolitaine;52-Pays de la Loire;049 -Maine-et-Loire;0-Ensemble;47.17;45.89;49.29;49.22;52.24;51.92
+1-France métropolitaine;52-Pays de la Loire;049 -Maine-et-Loire;1-Libéral;43.89;42.38;43.78;42.53;42.49;41.85
+1-France métropolitaine;52-Pays de la Loire;049 -Maine-et-Loire;2-Mixte;0.97;0.85;0.96;1.19;1.43;1.78
+1-France métropolitaine;52-Pays de la Loire;049 -Maine-et-Loire;3-Salarié hospitalier;0.48;0.48;0.48;0.48;0.48;0.36
+1-France métropolitaine;52-Pays de la Loire;049 -Maine-et-Loire;4-Autre Salarié;1.82;2.17;4.08;5.02;7.85;7.94
+1-France métropolitaine;52-Pays de la Loire;053 -Mayenne;0-Ensemble;33.67;33.39;32.74;33.47;30.25;30.96
+1-France métropolitaine;52-Pays de la Loire;053 -Mayenne;1-Libéral;28.76;28.48;27.5;28.54;26.3;27.66
+1-France métropolitaine;52-Pays de la Loire;053 -Mayenne;2-Mixte;0.33;0.65;0.65;0.98;0.33;0
+1-France métropolitaine;52-Pays de la Loire;053 -Mayenne;3-Salarié hospitalier;0.65;0.98;1.64;2.3;2.63;2.31
+1-France métropolitaine;52-Pays de la Loire;053 -Mayenne;4-Autre Salarié;3.92;3.27;2.95;1.64;0.99;0.99
+1-France métropolitaine;52-Pays de la Loire;072 -Sarthe;0-Ensemble;40.99;38.33;38.47;37.79;38.38;40.17
+1-France métropolitaine;52-Pays de la Loire;072 -Sarthe;1-Libéral;34.63;32.5;32.29;31.08;29.89;30.79
+1-France métropolitaine;52-Pays de la Loire;072 -Sarthe;2-Mixte;1.06;1.41;2.12;2.65;2.65;2.83
+1-France métropolitaine;52-Pays de la Loire;072 -Sarthe;3-Salarié hospitalier;0.18;0;0.18;0.18;0.53;0.35
+1-France métropolitaine;52-Pays de la Loire;072 -Sarthe;4-Autre Salarié;5.12;4.42;3.88;3.89;5.31;6.19
+1-France métropolitaine;52-Pays de la Loire;085 -Vendée;0-Ensemble;52.33;51.82;53.11;52.68;52.15;55.31
+1-France métropolitaine;52-Pays de la Loire;085 -Vendée;1-Libéral;47.32;46.72;47.51;46.29;46.9;49.56
+1-France métropolitaine;52-Pays de la Loire;085 -Vendée;2-Mixte;0.43;0.57;0.84;0.83;0.69;0.82
+1-France métropolitaine;52-Pays de la Loire;085 -Vendée;3-Salarié hospitalier;0.14;0.14;0.14;0.28;0.28;0.27
+1-France métropolitaine;52-Pays de la Loire;085 -Vendée;4-Autre Salarié;4.43;4.39;4.62;5.28;4.28;4.65
+1-France métropolitaine;53-Bretagne;000-Ensemble;0-Ensemble;62.01;62.29;62.39;63.75;66.4;67.43
+1-France métropolitaine;53-Bretagne;000-Ensemble;1-Libéral;54.23;53.87;53.52;53.87;55.4;56.84
+1-France métropolitaine;53-Bretagne;000-Ensemble;2-Mixte;2.56;2.51;2.44;2.62;2.92;2.82
+1-France métropolitaine;53-Bretagne;000-Ensemble;3-Salarié hospitalier;0.74;0.79;1.07;1.1;1.32;1.11
+1-France métropolitaine;53-Bretagne;000-Ensemble;4-Autre Salarié;4.48;5.11;5.36;6.17;6.76;6.67
+1-France métropolitaine;53-Bretagne;022 -Côtes-d Armor;0-Ensemble;57.6;55.77;53.77;54.92;56.7;56.03
+1-France métropolitaine;53-Bretagne;022 -Côtes-d Armor;1-Libéral;53.14;50.85;47.72;48.72;49.71;49.55
+1-France métropolitaine;53-Bretagne;022 -Côtes-d Armor;2-Mixte;1.32;1.31;1.31;1.79;1.79;1.3
+1-France métropolitaine;53-Bretagne;022 -Côtes-d Armor;3-Salarié hospitalier;0;0;0;0.16;0.49;0.32
+1-France métropolitaine;53-Bretagne;022 -Côtes-d Armor;4-Autre Salarié;3.14;3.61;4.74;4.24;4.71;4.86
+1-France métropolitaine;53-Bretagne;029 -Finistère;0-Ensemble;62.82;63.37;63.53;64.75;68.22;69.92
+1-France métropolitaine;53-Bretagne;029 -Finistère;1-Libéral;55.12;54.42;54.53;54.09;55.15;57.55
+1-France métropolitaine;53-Bretagne;029 -Finistère;2-Mixte;1.95;1.94;1.82;1.92;2.44;2.43
+1-France métropolitaine;53-Bretagne;029 -Finistère;3-Salarié hospitalier;1.84;1.83;2.79;2.88;3.19;2.64
+1-France métropolitaine;53-Bretagne;029 -Finistère;4-Autre Salarié;3.91;5.17;4.39;5.87;7.44;7.3
+1-France métropolitaine;53-Bretagne;035 -Ille-et-Vilaine;0-Ensemble;65.37;65.54;66.75;68.68;69.89;71.5
+1-France métropolitaine;53-Bretagne;035 -Ille-et-Vilaine;1-Libéral;53.72;53.91;55.15;56.38;56.99;58.61
+1-France métropolitaine;53-Bretagne;035 -Ille-et-Vilaine;2-Mixte;3.92;3.88;3.57;3.81;3.86;3.83
+1-France métropolitaine;53-Bretagne;035 -Ille-et-Vilaine;3-Salarié hospitalier;0.55;0.45;0.54;0.35;0.53;0.52
+1-France métropolitaine;53-Bretagne;035 -Ille-et-Vilaine;4-Autre Salarié;7.19;7.3;7.5;8.14;8.52;8.54
+1-France métropolitaine;53-Bretagne;056 -Morbihan;0-Ensemble;59.71;61.46;61.53;62.38;66.77;67.46
+1-France métropolitaine;53-Bretagne;056 -Morbihan;1-Libéral;54.77;55.53;54.51;54.01;57.83;59.08
+1-France métropolitaine;53-Bretagne;056 -Morbihan;2-Mixte;2.34;2.19;2.43;2.41;3.02;3
+1-France métropolitaine;53-Bretagne;056 -Morbihan;3-Salarié hospitalier;0.26;0.64;0.64;0.76;0.88;0.75
+1-France métropolitaine;53-Bretagne;056 -Morbihan;4-Autre Salarié;2.34;3.09;3.96;5.2;5.04;4.63
+1-France métropolitaine;75-Nouvelle Aquitaine ;000-Ensemble;0-Ensemble;62.41;62.49;63.26;63.39;65.16;65.4
+1-France métropolitaine;75-Nouvelle Aquitaine ;000-Ensemble;1-Libéral;54.82;54.34;54.21;53.54;54.47;55.1
+1-France métropolitaine;75-Nouvelle Aquitaine ;000-Ensemble;2-Mixte;1.6;1.65;1.74;1.78;2.01;2.07
+1-France métropolitaine;75-Nouvelle Aquitaine ;000-Ensemble;3-Salarié hospitalier;0.66;0.7;0.7;0.81;0.84;0.72
+1-France métropolitaine;75-Nouvelle Aquitaine ;000-Ensemble;4-Autre Salarié;5.34;5.79;6.62;7.26;7.84;7.51
+1-France métropolitaine;75-Nouvelle Aquitaine ;016 -Charente;0-Ensemble;47.31;44.94;45.37;46.5;47.35;45.65
+1-France métropolitaine;75-Nouvelle Aquitaine ;016 -Charente;1-Libéral;40.47;38.96;37.99;36.29;36.01;33.74
+1-France métropolitaine;75-Nouvelle Aquitaine ;016 -Charente;2-Mixte;1.14;0.57;1.13;1.13;1.13;1.42
+1-France métropolitaine;75-Nouvelle Aquitaine ;016 -Charente;3-Salarié hospitalier;0.57;0.57;0.57;0.57;0.57;0.57
+1-France métropolitaine;75-Nouvelle Aquitaine ;016 -Charente;4-Autre Salarié;5.13;4.83;5.67;8.51;9.64;9.92
+1-France métropolitaine;75-Nouvelle Aquitaine ;017 -Charente-Maritime;0-Ensemble;59.42;60.61;60.84;62.18;63.52;64.1
+1-France métropolitaine;75-Nouvelle Aquitaine ;017 -Charente-Maritime;1-Libéral;54.88;56.42;56.23;57.6;59.27;59.29
+1-France métropolitaine;75-Nouvelle Aquitaine ;017 -Charente-Maritime;2-Mixte;1.06;1.2;1.49;1.77;1.61;1.6
+1-France métropolitaine;75-Nouvelle Aquitaine ;017 -Charente-Maritime;3-Salarié hospitalier;0.6;0.6;0.45;0.44;0.44;0.44
+1-France métropolitaine;75-Nouvelle Aquitaine ;017 -Charente-Maritime;4-Autre Salarié;2.87;2.39;2.68;2.36;2.2;2.77
+1-France métropolitaine;75-Nouvelle Aquitaine ;019 -Corrèze;0-Ensemble;57.13;60.39;58.13;52.69;50.98;50.47
+1-France métropolitaine;75-Nouvelle Aquitaine ;019 -Corrèze;1-Libéral;51.71;53.31;50.66;46.05;45.18;45.51
+1-France métropolitaine;75-Nouvelle Aquitaine ;019 -Corrèze;2-Mixte;0.83;0.83;1.25;1.66;1.24;0.83
+1-France métropolitaine;75-Nouvelle Aquitaine ;019 -Corrèze;3-Salarié hospitalier;0.42;2.08;2.08;1.24;0.83;0.83
+1-France métropolitaine;75-Nouvelle Aquitaine ;019 -Corrèze;4-Autre Salarié;4.17;4.16;4.15;3.73;3.73;3.31
+1-France métropolitaine;75-Nouvelle Aquitaine ;023 -Creuse;0-Ensemble;37.16;34.62;32.89;34.66;30.39;33.93
+1-France métropolitaine;75-Nouvelle Aquitaine ;023 -Creuse;1-Libéral;31.98;30.3;28.56;29.46;25.18;26.97
+1-France métropolitaine;75-Nouvelle Aquitaine ;023 -Creuse;2-Mixte;0;0;0;0;0;0.87
+1-France métropolitaine;75-Nouvelle Aquitaine ;023 -Creuse;3-Salarié hospitalier;1.73;1.73;1.73;2.6;2.61;2.61
+1-France métropolitaine;75-Nouvelle Aquitaine ;023 -Creuse;4-Autre Salarié;3.46;2.6;2.6;2.6;2.61;3.48
+1-France métropolitaine;75-Nouvelle Aquitaine ;024 -Dordogne;0-Ensemble;49.55;49;49.81;48.46;47.14;47.71
+1-France métropolitaine;75-Nouvelle Aquitaine ;024 -Dordogne;1-Libéral;44.23;44.2;44.54;41.3;39.28;39.16
+1-France métropolitaine;75-Nouvelle Aquitaine ;024 -Dordogne;2-Mixte;2.18;2.16;2.16;2.15;1.9;2.37
+1-France métropolitaine;75-Nouvelle Aquitaine ;024 -Dordogne;3-Salarié hospitalier;0.48;0.24;0.24;0.24;0.24;0.24
+1-France métropolitaine;75-Nouvelle Aquitaine ;024 -Dordogne;4-Autre Salarié;2.66;2.4;2.87;4.77;5.71;5.93
+1-France métropolitaine;75-Nouvelle Aquitaine ;033 -Gironde;0-Ensemble;76.62;78.33;80.39;80.31;84.16;84.97
+1-France métropolitaine;75-Nouvelle Aquitaine ;033 -Gironde;1-Libéral;65.62;64.78;64.89;63.49;66.02;67.17
+1-France métropolitaine;75-Nouvelle Aquitaine ;033 -Gironde;2-Mixte;3.02;3.1;3.19;3.22;4.01;3.8
+1-France métropolitaine;75-Nouvelle Aquitaine ;033 -Gironde;3-Salarié hospitalier;0.73;0.84;0.77;1.06;1.16;0.98
+1-France métropolitaine;75-Nouvelle Aquitaine ;033 -Gironde;4-Autre Salarié;7.25;9.61;11.54;12.55;12.96;13.02
+1-France métropolitaine;75-Nouvelle Aquitaine ;040 -Landes;0-Ensemble;63.36;63.02;64.81;65.53;66.04;67.64
+1-France métropolitaine;75-Nouvelle Aquitaine ;040 -Landes;1-Libéral;58.87;59.05;60.2;61.65;60.62;62.27
+1-France métropolitaine;75-Nouvelle Aquitaine ;040 -Landes;2-Mixte;0.47;0.93;0.69;0.69;0.68;0.9
+1-France métropolitaine;75-Nouvelle Aquitaine ;040 -Landes;3-Salarié hospitalier;0.47;0.23;0.46;0.46;0.45;0.45
+1-France métropolitaine;75-Nouvelle Aquitaine ;040 -Landes;4-Autre Salarié;3.55;2.8;3.46;2.74;4.3;4.03
+1-France métropolitaine;75-Nouvelle Aquitaine ;047 -Lot-et-Garonne;0-Ensemble;50.72;49.36;46.16;48.14;50.75;49.17
+1-France métropolitaine;75-Nouvelle Aquitaine ;047 -Lot-et-Garonne;1-Libéral;41.36;40.94;37.47;37.97;39.7;38.74
+1-France métropolitaine;75-Nouvelle Aquitaine ;047 -Lot-et-Garonne;2-Mixte;0.3;0.9;0.9;1.2;0.9;0.89
+1-France métropolitaine;75-Nouvelle Aquitaine ;047 -Lot-et-Garonne;3-Salarié hospitalier;0.91;0.9;1.2;1.2;1.19;1.19
+1-France métropolitaine;75-Nouvelle Aquitaine ;047 -Lot-et-Garonne;4-Autre Salarié;8.15;6.62;6.59;7.77;8.96;8.34
+1-France métropolitaine;75-Nouvelle Aquitaine ;064 -Pyrénées-Atlantiques;0-Ensemble;87.01;83.63;87.47;89.75;92.97;91.41
+1-France métropolitaine;75-Nouvelle Aquitaine ;064 -Pyrénées-Atlantiques;1-Libéral;79.22;75.06;77.28;77.53;79.73;80.07
+1-France métropolitaine;75-Nouvelle Aquitaine ;064 -Pyrénées-Atlantiques;2-Mixte;1.01;1.14;0.99;0.7;1.12;1.38
+1-France métropolitaine;75-Nouvelle Aquitaine ;064 -Pyrénées-Atlantiques;3-Salarié hospitalier;0.87;0.71;0.71;0.7;0.7;0.55
+1-France métropolitaine;75-Nouvelle Aquitaine ;064 -Pyrénées-Atlantiques;4-Autre Salarié;5.92;6.72;8.49;10.81;11.43;9.4
+1-France métropolitaine;75-Nouvelle Aquitaine ;079 -Deux-Sèvres;0-Ensemble;40.58;41.02;39.71;40.24;41.35;40.29
+1-France métropolitaine;75-Nouvelle Aquitaine ;079 -Deux-Sèvres;1-Libéral;35.24;36.49;36.51;35.71;37.08;36.02
+1-France métropolitaine;75-Nouvelle Aquitaine ;079 -Deux-Sèvres;2-Mixte;0.53;0;0;0.53;0.8;0.8
+1-France métropolitaine;75-Nouvelle Aquitaine ;079 -Deux-Sèvres;3-Salarié hospitalier;0.27;0.27;0.27;0.53;0.53;0.53
+1-France métropolitaine;75-Nouvelle Aquitaine ;079 -Deux-Sèvres;4-Autre Salarié;4.54;4.26;2.93;3.46;2.93;2.93
+1-France métropolitaine;75-Nouvelle Aquitaine ;086 -Vienne;0-Ensemble;44.15;44.68;43.06;40.62;42.31;43.75
+1-France métropolitaine;75-Nouvelle Aquitaine ;086 -Vienne;1-Libéral;40.97;41.49;39.64;37.89;37.73;40.09
+1-France métropolitaine;75-Nouvelle Aquitaine ;086 -Vienne;2-Mixte;1.14;1.14;1.14;0.91;1.14;1.37
+1-France métropolitaine;75-Nouvelle Aquitaine ;086 -Vienne;3-Salarié hospitalier;0.23;0.23;0;0.23;0.46;0.23
+1-France métropolitaine;75-Nouvelle Aquitaine ;086 -Vienne;4-Autre Salarié;1.82;1.82;2.28;1.6;2.97;2.06
+1-France métropolitaine;75-Nouvelle Aquitaine ;087 -Haute-Vienne;0-Ensemble;51.39;50.21;49.84;47.7;46.67;46.73
+1-France métropolitaine;75-Nouvelle Aquitaine ;087 -Haute-Vienne;1-Libéral;39.01;38.4;37.78;38.06;36.48;38.67
+1-France métropolitaine;75-Nouvelle Aquitaine ;087 -Haute-Vienne;2-Mixte;2.15;2.15;2.41;2.14;2.15;2.15
+1-France métropolitaine;75-Nouvelle Aquitaine ;087 -Haute-Vienne;3-Salarié hospitalier;1.08;1.07;1.34;1.61;1.61;1.07
+1-France métropolitaine;75-Nouvelle Aquitaine ;087 -Haute-Vienne;4-Autre Salarié;9.15;8.59;8.31;5.9;6.44;4.83
+1-France métropolitaine;76-Occitanie;000-Ensemble;0-Ensemble;74.09;74.1;75.58;75.72;79.3;81.93
+1-France métropolitaine;76-Occitanie;000-Ensemble;1-Libéral;63.38;62.64;63.35;62.98;65.07;66.83
+1-France métropolitaine;76-Occitanie;000-Ensemble;2-Mixte;3.25;3.19;3.3;3.36;3.61;3.91
+1-France métropolitaine;76-Occitanie;000-Ensemble;3-Salarié hospitalier;0.33;0.43;0.46;0.52;0.52;0.5
+1-France métropolitaine;76-Occitanie;000-Ensemble;4-Autre Salarié;7.12;7.84;8.47;8.87;10.1;10.69
+1-France métropolitaine;76-Occitanie;009 -Ariège;0-Ensemble;59.51;62.44;59.72;51.87;57.48;63
+1-France métropolitaine;76-Occitanie;009 -Ariège;1-Libéral;55.63;57.29;54.58;48.03;51.09;57.91
+1-France métropolitaine;76-Occitanie;009 -Ariège;2-Mixte;1.29;1.29;1.28;1.28;2.55;3.18
+1-France métropolitaine;76-Occitanie;009 -Ariège;3-Salarié hospitalier;0;1.29;0.64;0.64;1.28;0.64
+1-France métropolitaine;76-Occitanie;009 -Ariège;4-Autre Salarié;2.59;2.58;3.21;1.92;2.55;1.27
+1-France métropolitaine;76-Occitanie;011 -Aude;0-Ensemble;63.29;60.88;62.69;64.1;66.61;68.36
+1-France métropolitaine;76-Occitanie;011 -Aude;1-Libéral;58.51;56.91;60.06;59.11;60.31;60.5
+1-France métropolitaine;76-Occitanie;011 -Aude;2-Mixte;0.53;0.53;0.53;1.05;0.79;1.05
+1-France métropolitaine;76-Occitanie;011 -Aude;4-Autre Salarié;4.26;3.44;2.11;3.94;5.51;6.81
+1-France métropolitaine;76-Occitanie;012 -Aveyron;0-Ensemble;55.07;57.2;57.22;54.8;58.85;58.19
+1-France métropolitaine;76-Occitanie;012 -Aveyron;1-Libéral;48.99;52.19;52.93;50.15;52.75;52.09
+1-France métropolitaine;76-Occitanie;012 -Aveyron;2-Mixte;1.79;1.07;0.72;1.07;2.51;2.87
+1-France métropolitaine;76-Occitanie;012 -Aveyron;3-Salarié hospitalier;0;0;0;0;0.36;0.36
+1-France métropolitaine;76-Occitanie;012 -Aveyron;4-Autre Salarié;4.29;3.93;3.58;3.58;3.23;2.87
+1-France métropolitaine;76-Occitanie;030 -Gard;0-Ensemble;71.11;67.8;69.01;69.95;72.43;73.86
+1-France métropolitaine;76-Occitanie;030 -Gard;1-Libéral;58.82;55.37;55;55.52;58.23;58.22
+1-France métropolitaine;76-Occitanie;030 -Gard;2-Mixte;4.23;4.06;4.93;4.9;4.73;4.96
+1-France métropolitaine;76-Occitanie;030 -Gard;3-Salarié hospitalier;0.4;0.52;0.52;0.52;0.51;0.38
+1-France métropolitaine;76-Occitanie;030 -Gard;4-Autre Salarié;7.67;7.85;8.56;9.02;8.96;10.3
+1-France métropolitaine;76-Occitanie;031 -Haute-Garonne;0-Ensemble;91.61;91.26;92.22;91.58;96.66;99.43
+1-France métropolitaine;76-Occitanie;031 -Haute-Garonne;1-Libéral;79.27;77.87;78.56;78.2;80.83;82.85
+1-France métropolitaine;76-Occitanie;031 -Haute-Garonne;2-Mixte;3.63;3.71;3.13;3.23;3.46;3.82
+1-France métropolitaine;76-Occitanie;031 -Haute-Garonne;3-Salarié hospitalier;0.42;0.48;0.48;0.4;0.53;0.59
+1-France métropolitaine;76-Occitanie;031 -Haute-Garonne;4-Autre Salarié;8.3;9.2;10.06;9.75;11.84;12.17
+1-France métropolitaine;76-Occitanie;032 -Gers;0-Ensemble;60.8;56.58;59.7;63.36;65.99;63.9
+1-France métropolitaine;76-Occitanie;032 -Gers;1-Libéral;53.52;51.39;52.95;56.09;57.68;56.11
+1-France métropolitaine;76-Occitanie;032 -Gers;2-Mixte;1.56;1.04;1.04;1.56;1.56;1.56
+1-France métropolitaine;76-Occitanie;032 -Gers;3-Salarié hospitalier;1.04;1.04;1.04;1.56;1.04;1.04
+1-France métropolitaine;76-Occitanie;032 -Gers;4-Autre Salarié;4.68;3.11;4.67;4.15;5.72;5.2
+1-France métropolitaine;76-Occitanie;034 -Hérault;0-Ensemble;83.95;84.04;86.48;88.49;92.25;96.38
+1-France métropolitaine;76-Occitanie;034 -Hérault;1-Libéral;67.31;66.29;67.38;67.8;69.51;71.71
+1-France métropolitaine;76-Occitanie;034 -Hérault;2-Mixte;6.32;5.83;6.18;6.44;7.1;7.35
+1-France métropolitaine;76-Occitanie;034 -Hérault;3-Salarié hospitalier;0.17;0.25;0.33;0.56;0.48;0.4
+1-France métropolitaine;76-Occitanie;034 -Hérault;4-Autre Salarié;10.15;11.66;12.6;13.69;15.16;16.92
+1-France métropolitaine;76-Occitanie;046 -Lot;0-Ensemble;57.73;56.94;59.5;54.87;54.78;55.76
+1-France métropolitaine;76-Occitanie;046 -Lot;1-Libéral;53.16;51.25;53.27;47.52;48;49.57
+1-France métropolitaine;76-Occitanie;046 -Lot;2-Mixte;2.29;2.85;3.4;3.96;2.82;2.82
+1-France métropolitaine;76-Occitanie;046 -Lot;4-Autre Salarié;2.29;2.85;2.83;3.39;3.95;3.38
+1-France métropolitaine;76-Occitanie;048 -Lozère;0-Ensemble;47.05;40.52;39.22;40.54;47.11;40.55
+1-France métropolitaine;76-Occitanie;048 -Lozère;1-Libéral;39.21;32.68;31.38;37.92;44.5;37.94
+1-France métropolitaine;76-Occitanie;048 -Lozère;2-Mixte;5.23;6.54;5.23;1.31;1.31;1.31
+1-France métropolitaine;76-Occitanie;048 -Lozère;3-Salarié hospitalier;1.31;0;1.31;0;0;1.31
+1-France métropolitaine;76-Occitanie;048 -Lozère;4-Autre Salarié;1.31;1.31;1.31;1.31;1.31;0
+1-France métropolitaine;76-Occitanie;065 -Hautes-Pyrénées;0-Ensemble;72.31;73.45;75.64;76.36;77.13;83.07
+1-France métropolitaine;76-Occitanie;065 -Hautes-Pyrénées;1-Libéral;67.55;68.26;70.02;71.62;70.24;75.33
+1-France métropolitaine;76-Occitanie;065 -Hautes-Pyrénées;2-Mixte;0.43;0.43;0.43;0.43;0.86;0.43
+1-France métropolitaine;76-Occitanie;065 -Hautes-Pyrénées;3-Salarié hospitalier;0.43;0.43;1.3;1.29;1.29;1.29
+1-France métropolitaine;76-Occitanie;065 -Hautes-Pyrénées;4-Autre Salarié;3.9;4.32;3.89;3.02;4.74;6.03
+1-France métropolitaine;76-Occitanie;066 -Pyrénées-Orientales;0-Ensemble;67.31;72.42;75.68;74.44;78.17;82.26
+1-France métropolitaine;76-Occitanie;066 -Pyrénées-Orientales;1-Libéral;58.9;60.04;60.38;58.27;59.96;63.22
+1-France métropolitaine;76-Occitanie;066 -Pyrénées-Orientales;2-Mixte;1.44;1.62;2.01;2;1.98;2.95
+1-France métropolitaine;76-Occitanie;066 -Pyrénées-Orientales;3-Salarié hospitalier;0.41;1.01;0.81;1;0.79;0.79
+1-France métropolitaine;76-Occitanie;066 -Pyrénées-Orientales;4-Autre Salarié;6.57;9.74;12.48;13.17;15.44;15.31
+1-France métropolitaine;76-Occitanie;081 -Tarn;0-Ensemble;58.95;62.35;62.41;61.13;63.63;67.57
+1-France métropolitaine;76-Occitanie;081 -Tarn;1-Libéral;48.78;51.75;51.84;50.11;52.4;57.14
+1-France métropolitaine;76-Occitanie;081 -Tarn;2-Mixte;1.02;1.77;1.76;1.25;1.25;1.24
+1-France métropolitaine;76-Occitanie;081 -Tarn;3-Salarié hospitalier;0.51;0.25;0.25;0.5;0.5;0.5
+1-France métropolitaine;76-Occitanie;081 -Tarn;4-Autre Salarié;8.64;8.58;8.56;9.27;9.48;8.7
+1-France métropolitaine;76-Occitanie;082 -Tarn-et-Garonne;0-Ensemble;51.64;50.96;51.16;53.63;55.77;55.24
+1-France métropolitaine;76-Occitanie;082 -Tarn-et-Garonne;1-Libéral;46.32;46.05;45.9;48.01;50.16;49.27
+1-France métropolitaine;76-Occitanie;082 -Tarn-et-Garonne;2-Mixte;1.52;1.13;2.26;1.88;2.25;2.61
+1-France métropolitaine;76-Occitanie;082 -Tarn-et-Garonne;3-Salarié hospitalier;0.38;0.38;0.38;0.38;0;0
+1-France métropolitaine;76-Occitanie;082 -Tarn-et-Garonne;4-Autre Salarié;3.42;3.4;2.63;3.38;3.37;3.36
+1-France métropolitaine;84-Auvergne Rhône-Alpes;000-Ensemble;0-Ensemble;63.22;64.48;65.18;65.28;67.91;69.24
+1-France métropolitaine;84-Auvergne Rhône-Alpes;000-Ensemble;1-Libéral;52.03;52.7;53.13;53.21;55.11;56.32
+1-France métropolitaine;84-Auvergne Rhône-Alpes;000-Ensemble;2-Mixte;3.35;3.37;3.24;3.3;3.58;3.64
+1-France métropolitaine;84-Auvergne Rhône-Alpes;000-Ensemble;3-Salarié hospitalier;0.58;0.66;0.58;0.51;0.64;0.6
+1-France métropolitaine;84-Auvergne Rhône-Alpes;000-Ensemble;4-Autre Salarié;7.26;7.75;8.21;8.25;8.57;8.68
+1-France métropolitaine;84-Auvergne Rhône-Alpes;001 -Ain;0-Ensemble;51.72;51.24;52.26;51.32;52.16;51.95
+1-France métropolitaine;84-Auvergne Rhône-Alpes;001 -Ain;1-Libéral;45.08;44.24;44.45;43.59;43.34;42.36
+1-France métropolitaine;84-Auvergne Rhône-Alpes;001 -Ain;2-Mixte;2.11;2.09;2.06;1.9;1.44;2.72
+1-France métropolitaine;84-Auvergne Rhône-Alpes;001 -Ain;3-Salarié hospitalier;0.3;0.3;0.29;0.29;0.58;0.57
+1-France métropolitaine;84-Auvergne Rhône-Alpes;001 -Ain;4-Autre Salarié;4.22;4.62;5.45;5.54;6.79;6.3
+1-France métropolitaine;84-Auvergne Rhône-Alpes;003 -Allier;0-Ensemble;53.45;52.28;50.71;53.58;51.93;52.99
+1-France métropolitaine;84-Auvergne Rhône-Alpes;003 -Allier;1-Libéral;48.08;46.61;47.41;51.17;48.31;50.26
+1-France métropolitaine;84-Auvergne Rhône-Alpes;003 -Allier;2-Mixte;1.19;1.2;0.3;0.6;0.91;0.61
+1-France métropolitaine;84-Auvergne Rhône-Alpes;003 -Allier;3-Salarié hospitalier;0;0;0;0;0.6;0.61
+1-France métropolitaine;84-Auvergne Rhône-Alpes;003 -Allier;4-Autre Salarié;4.18;4.48;3;1.81;2.11;1.51
+1-France métropolitaine;84-Auvergne Rhône-Alpes;007 -Ardèche;0-Ensemble;49.48;49.82;47.57;43.8;46.03;49.68
+1-France métropolitaine;84-Auvergne Rhône-Alpes;007 -Ardèche;1-Libéral;43.15;42.31;41.59;39.33;41.28;45.25
+1-France métropolitaine;84-Auvergne Rhône-Alpes;007 -Ardèche;2-Mixte;3.32;3.6;2.99;3.28;3.56;3.55
+1-France métropolitaine;84-Auvergne Rhône-Alpes;007 -Ardèche;3-Salarié hospitalier;0.3;0.6;0.9;0.6;0.59;0.59
+1-France métropolitaine;84-Auvergne Rhône-Alpes;007 -Ardèche;4-Autre Salarié;2.72;3.3;2.09;0.6;0.59;0.3
+1-France métropolitaine;84-Auvergne Rhône-Alpes;015 -Cantal;0-Ensemble;51.31;49.86;43.69;45.84;50.05;51.46
+1-France métropolitaine;84-Auvergne Rhône-Alpes;015 -Cantal;1-Libéral;45.76;46.4;40.92;42.37;45.88;48.68
+1-France métropolitaine;84-Auvergne Rhône-Alpes;015 -Cantal;2-Mixte;2.77;2.08;1.39;0.69;1.39;0.7
+1-France métropolitaine;84-Auvergne Rhône-Alpes;015 -Cantal;3-Salarié hospitalier;0;0;0;0.69;0.7;1.39
+1-France métropolitaine;84-Auvergne Rhône-Alpes;015 -Cantal;4-Autre Salarié;2.77;1.39;1.39;2.08;2.09;0.7
+1-France métropolitaine;84-Auvergne Rhône-Alpes;026 -Drôme;0-Ensemble;58.52;60.99;61.43;60.49;64.31;66.8
+1-France métropolitaine;84-Auvergne Rhône-Alpes;026 -Drôme;1-Libéral;53.32;56.38;55.7;54.97;56.91;58.67
+1-France métropolitaine;84-Auvergne Rhône-Alpes;026 -Drôme;2-Mixte;1.16;1.15;0.95;0.95;2.09;1.89
+1-France métropolitaine;84-Auvergne Rhône-Alpes;026 -Drôme;3-Salarié hospitalier;0.19;0.19;0.19;0.19;0.19;0.38
+1-France métropolitaine;84-Auvergne Rhône-Alpes;026 -Drôme;4-Autre Salarié;3.85;3.26;4.58;4.37;5.12;5.87
+1-France métropolitaine;84-Auvergne Rhône-Alpes;038 -Isère;0-Ensemble;57.2;57.23;57.66;56.4;58.83;60.85
+1-France métropolitaine;84-Auvergne Rhône-Alpes;038 -Isère;1-Libéral;49.89;49.95;50.58;49.04;50.13;52.42
+1-France métropolitaine;84-Auvergne Rhône-Alpes;038 -Isère;2-Mixte;2.1;2.17;2;1.76;2.21;1.82
+1-France métropolitaine;84-Auvergne Rhône-Alpes;038 -Isère;3-Salarié hospitalier;0.16;0.15;0.15;0.31;0.38;0.15
+1-France métropolitaine;84-Auvergne Rhône-Alpes;038 -Isère;4-Autre Salarié;5.06;4.96;4.93;5.29;6.1;6.46
+1-France métropolitaine;84-Auvergne Rhône-Alpes;042 -Loire;0-Ensemble;53.96;54.27;53.48;53.01;55.39;56.08
+1-France métropolitaine;84-Auvergne Rhône-Alpes;042 -Loire;1-Libéral;40.83;41.32;40.04;39.34;40.19;40.91
+1-France métropolitaine;84-Auvergne Rhône-Alpes;042 -Loire;2-Mixte;2.08;2.2;2.33;2.97;3.22;2.57
+1-France métropolitaine;84-Auvergne Rhône-Alpes;042 -Loire;3-Salarié hospitalier;0.52;0.52;0.26;0.39;0.52;0.51
+1-France métropolitaine;84-Auvergne Rhône-Alpes;042 -Loire;4-Autre Salarié;10.53;10.23;10.85;10.32;11.46;12.09
+1-France métropolitaine;84-Auvergne Rhône-Alpes;043 -Haute-Loire;0-Ensemble;49.72;49.53;48.98;52.44;51.95;52.75
+1-France métropolitaine;84-Auvergne Rhône-Alpes;043 -Haute-Loire;1-Libéral;44.88;44.27;44.17;48.5;48.89;49.7
+1-France métropolitaine;84-Auvergne Rhône-Alpes;043 -Haute-Loire;2-Mixte;1.32;1.75;1.31;0.87;1.31;1.31
+1-France métropolitaine;84-Auvergne Rhône-Alpes;043 -Haute-Loire;4-Autre Salarié;3.52;3.51;3.5;3.06;1.75;1.74
+1-France métropolitaine;84-Auvergne Rhône-Alpes;063 -Puy-de-Dôme;0-Ensemble;75.19;76.01;74.5;76.46;79.33;81.44
+1-France métropolitaine;84-Auvergne Rhône-Alpes;063 -Puy-de-Dôme;1-Libéral;60.7;60.51;59.15;60.36;62.47;63.38
+1-France métropolitaine;84-Auvergne Rhône-Alpes;063 -Puy-de-Dôme;2-Mixte;5.59;5.42;5.27;4.67;5.42;6.17
+1-France métropolitaine;84-Auvergne Rhône-Alpes;063 -Puy-de-Dôme;3-Salarié hospitalier;1.06;1.35;1.35;1.2;1.2;1.51
+1-France métropolitaine;84-Auvergne Rhône-Alpes;063 -Puy-de-Dôme;4-Autre Salarié;7.85;8.73;8.73;10.24;10.24;10.39
+1-France métropolitaine;84-Auvergne Rhône-Alpes;069 -Rhône;0-Ensemble;75.62;78.67;81.42;81.99;86.08;85.96
+1-France métropolitaine;84-Auvergne Rhône-Alpes;069 -Rhône;1-Libéral;56.24;57.55;59.02;59.77;63.8;63.6
+1-France métropolitaine;84-Auvergne Rhône-Alpes;069 -Rhône;2-Mixte;6.02;5.82;5.95;5.93;5.8;6.09
+1-France métropolitaine;84-Auvergne Rhône-Alpes;069 -Rhône;3-Salarié hospitalier;1.37;1.57;1.41;1.04;1.24;1.08
+1-France métropolitaine;84-Auvergne Rhône-Alpes;069 -Rhône;4-Autre Salarié;11.99;13.73;15.04;15.24;15.24;15.18
+1-France métropolitaine;84-Auvergne Rhône-Alpes;073 -Savoie;0-Ensemble;63.73;69.84;69.83;71.93;74.2;74.7
+1-France métropolitaine;84-Auvergne Rhône-Alpes;073 -Savoie;1-Libéral;54.92;59.96;60.24;61.72;64.7;65.47
+1-France métropolitaine;84-Auvergne Rhône-Alpes;073 -Savoie;2-Mixte;2.71;2.92;2.45;3.77;3.53;3.08
+1-France métropolitaine;84-Auvergne Rhône-Alpes;073 -Savoie;3-Salarié hospitalier;0.9;0.67;0.45;0.22;0.44;0.22
+1-France métropolitaine;84-Auvergne Rhône-Alpes;073 -Savoie;4-Autre Salarié;5.2;6.29;6.69;6.22;5.52;5.93
+1-France métropolitaine;84-Auvergne Rhône-Alpes;074 -Haute-Savoie;0-Ensemble;70.23;70.74;74.09;73.9;76.81;80.53
+1-France métropolitaine;84-Auvergne Rhône-Alpes;074 -Haute-Savoie;1-Libéral;60.49;60.62;63.75;63.2;65.39;68.76
+1-France métropolitaine;84-Auvergne Rhône-Alpes;074 -Haute-Savoie;2-Mixte;2.85;3.18;3.14;3.45;4.22;4.3
+1-France métropolitaine;84-Auvergne Rhône-Alpes;074 -Haute-Savoie;3-Salarié hospitalier;0;0.12;0;0;0;0
+1-France métropolitaine;84-Auvergne Rhône-Alpes;074 -Haute-Savoie;4-Autre Salarié;6.89;6.83;7.2;7.25;7.19;7.46
+1-France métropolitaine;93-Provence Alpes-Côte d Azur;000-Ensemble;0-Ensemble;88.17;90.17;91.99;93.27;97.5;98.17
+1-France métropolitaine;93-Provence Alpes-Côte d Azur;000-Ensemble;1-Libéral;68.06;68.33;68.52;69.42;72.35;72.82
+1-France métropolitaine;93-Provence Alpes-Côte d Azur;000-Ensemble;2-Mixte;7.25;7.39;8.07;8.09;9.57;9.59
+1-France métropolitaine;93-Provence Alpes-Côte d Azur;000-Ensemble;3-Salarié hospitalier;0.59;0.54;0.57;0.69;0.62;0.7
+1-France métropolitaine;93-Provence Alpes-Côte d Azur;000-Ensemble;4-Autre Salarié;12.27;13.91;14.83;15.08;14.95;15.06
+1-France métropolitaine;93-Provence Alpes-Côte d Azur;004 -Alpes-de-Haute-Provence;0-Ensemble;59.61;57.42;53.55;54.49;56.03;59.26
+1-France métropolitaine;93-Provence Alpes-Côte d Azur;004 -Alpes-de-Haute-Provence;1-Libéral;49.37;48.45;45.82;47.98;50.13;51.63
+1-France métropolitaine;93-Provence Alpes-Côte d Azur;004 -Alpes-de-Haute-Provence;2-Mixte;4.21;3.59;3.57;2.37;3.54;5.28
+1-France métropolitaine;93-Provence Alpes-Côte d Azur;004 -Alpes-de-Haute-Provence;3-Salarié hospitalier;0;0;0;0;0;0.59
+1-France métropolitaine;93-Provence Alpes-Côte d Azur;004 -Alpes-de-Haute-Provence;4-Autre Salarié;6.02;5.38;4.17;4.15;2.36;1.76
+1-France métropolitaine;93-Provence Alpes-Côte d Azur;005 -Hautes-Alpes;0-Ensemble;72.35;69.17;70.4;73.48;77.19;74.03
+1-France métropolitaine;93-Provence Alpes-Côte d Azur;005 -Hautes-Alpes;1-Libéral;58.17;56.47;58.55;61;66.17;62.38
+1-France métropolitaine;93-Provence Alpes-Côte d Azur;005 -Hautes-Alpes;2-Mixte;5.67;4.94;5.58;6.93;6.2;6.17
+1-France métropolitaine;93-Provence Alpes-Côte d Azur;005 -Hautes-Alpes;3-Salarié hospitalier;0;0;0.7;0;0;0
+1-France métropolitaine;93-Provence Alpes-Côte d Azur;005 -Hautes-Alpes;4-Autre Salarié;8.51;7.76;5.58;5.55;4.82;5.48
+1-France métropolitaine;93-Provence Alpes-Côte d Azur;006 -Alpes-Maritimes;0-Ensemble;114.5;118.43;120.26;119.69;126.23;124.02
+1-France métropolitaine;93-Provence Alpes-Côte d Azur;006 -Alpes-Maritimes;1-Libéral;86.06;85.05;84.72;84.87;87.82;86.96
+1-France métropolitaine;93-Provence Alpes-Côte d Azur;006 -Alpes-Maritimes;2-Mixte;10.87;11.84;12.5;12.14;14.75;14.55
+1-France métropolitaine;93-Provence Alpes-Côte d Azur;006 -Alpes-Maritimes;3-Salarié hospitalier;1.09;0.9;0.97;0.97;1.05;0.87
+1-France métropolitaine;93-Provence Alpes-Côte d Azur;006 -Alpes-Maritimes;4-Autre Salarié;16.49;20.64;22.07;21.72;22.61;21.65
+1-France métropolitaine;93-Provence Alpes-Côte d Azur;013 -Bouches-du-Rhône;0-Ensemble;89.16;91.22;94.6;95.55;100.33;102.25
+1-France métropolitaine;93-Provence Alpes-Côte d Azur;013 -Bouches-du-Rhône;1-Libéral;65.68;66.48;67.92;69.53;72.69;74.46
+1-France métropolitaine;93-Provence Alpes-Côte d Azur;013 -Bouches-du-Rhône;2-Mixte;8.85;8.89;10.2;9.91;11.52;11.04
+1-France métropolitaine;93-Provence Alpes-Côte d Azur;013 -Bouches-du-Rhône;3-Salarié hospitalier;0.68;0.68;0.67;0.76;0.66;0.9
+1-France métropolitaine;93-Provence Alpes-Côte d Azur;013 -Bouches-du-Rhône;4-Autre Salarié;13.95;15.17;15.81;15.34;15.46;15.85
+1-France métropolitaine;93-Provence Alpes-Côte d Azur;083 -Var;0-Ensemble;76.23;78.49;79.51;82.71;86.56;87.76
+1-France métropolitaine;93-Provence Alpes-Côte d Azur;083 -Var;1-Libéral;65.73;66.77;66.38;67.13;70.67;69.91
+1-France métropolitaine;93-Provence Alpes-Côte d Azur;083 -Var;2-Mixte;2.83;3.25;3.39;3.99;5.27;5.66
+1-France métropolitaine;93-Provence Alpes-Côte d Azur;083 -Var;3-Salarié hospitalier;0.27;0.27;0.27;0.53;0.35;0.35
+1-France métropolitaine;93-Provence Alpes-Côte d Azur;083 -Var;4-Autre Salarié;7.39;8.21;9.47;11.07;10.27;11.84
+1-France métropolitaine;93-Provence Alpes-Côte d Azur;084 -Vaucluse;0-Ensemble;68.55;68.58;67.83;69.8;68.98;69.9
+1-France métropolitaine;93-Provence Alpes-Côte d Azur;084 -Vaucluse;1-Libéral;54.02;54.16;52.09;51.35;51.82;53.33
+1-France métropolitaine;93-Provence Alpes-Côte d Azur;084 -Vaucluse;2-Mixte;4.25;2.99;2.62;3.48;3.29;4.31
+1-France métropolitaine;93-Provence Alpes-Côte d Azur;084 -Vaucluse;3-Salarié hospitalier;0.18;0.18;0.17;0.52;0.52;0.52
+1-France métropolitaine;93-Provence Alpes-Côte d Azur;084 -Vaucluse;4-Autre Salarié;10.1;11.25;12.94;14.45;13.35;11.74
+1-France métropolitaine;94-Corse;000-Ensemble;0-Ensemble;69.91;70.32;70.04;69.95;70.12;70.56
+1-France métropolitaine;94-Corse;000-Ensemble;1-Libéral;58.4;58.93;59.07;59.64;60.45;60.99
+1-France métropolitaine;94-Corse;000-Ensemble;2-Mixte;4.32;3.99;3.66;1.67;2.21;1.91
+1-France métropolitaine;94-Corse;000-Ensemble;3-Salarié hospitalier;0.29;0.28;0.28;0.56;0.55;0.55
+1-France métropolitaine;94-Corse;000-Ensemble;4-Autre Salarié;6.9;7.12;7.03;8.08;6.9;7.11
+1-France métropolitaine;94-Corse;02A -Corse-du-Sud;0-Ensemble;79.78;78.29;80.81;76.81;77.52;77.08
+1-France métropolitaine;94-Corse;02A -Corse-du-Sud;1-Libéral;69.35;68.66;70.7;68.6;68.84;69.66
+1-France métropolitaine;94-Corse;02A -Corse-du-Sud;2-Mixte;3.68;4.22;4.16;1.17;2.31;1.14
+1-France métropolitaine;94-Corse;02A -Corse-du-Sud;4-Autre Salarié;6.75;5.42;5.94;7.04;6.36;6.28
+1-France métropolitaine;94-Corse;02B -Haute-Corse;0-Ensemble;61.2;63.16;60.37;63.73;63.36;64.57
+1-France métropolitaine;94-Corse;02B -Haute-Corse;1-Libéral;48.74;50.21;48.62;51.52;52.8;53.02
+1-France métropolitaine;94-Corse;02B -Haute-Corse;2-Mixte;4.87;3.78;3.21;2.12;2.11;2.62
+1-France métropolitaine;94-Corse;02B -Haute-Corse;3-Salarié hospitalier;0.54;0.54;0.53;1.06;1.06;1.05
+1-France métropolitaine;94-Corse;02B -Haute-Corse;4-Autre Salarié;7.04;8.64;8.01;9.03;7.39;7.87
+2-DROM;00-Ensemble;000-Ensemble;0-Ensemble;48;51.58;52.25;51.41;53.62;56
+2-DROM;00-Ensemble;000-Ensemble;1-Libéral;44.21;47.7;48.24;47.24;49.18;51.42
+2-DROM;00-Ensemble;000-Ensemble;2-Mixte;0.64;0.77;0.98;1.02;1.01;1.18
+2-DROM;00-Ensemble;000-Ensemble;3-Salarié hospitalier;0.91;0.81;0.71;0.8;0.88;1
+2-DROM;00-Ensemble;000-Ensemble;4-Autre Salarié;2.24;2.3;2.32;2.35;2.55;2.4
+2-DROM;01-Guadeloupe;000-Ensemble;0-Ensemble;52.82;57.1;60.91;61.74;69.42;71.88
+2-DROM;01-Guadeloupe;000-Ensemble;1-Libéral;47.62;53.71;56.75;56.53;63.94;66.13
+2-DROM;01-Guadeloupe;000-Ensemble;2-Mixte;1.3;0.78;1.3;1.04;0.78;1.31
+2-DROM;01-Guadeloupe;000-Ensemble;3-Salarié hospitalier;0;0;0;0;0.26;0.26
+2-DROM;01-Guadeloupe;000-Ensemble;4-Autre Salarié;3.9;2.61;2.86;4.17;4.44;4.18
+2-DROM;01-Guadeloupe;971 -Guadeloupe;0-Ensemble;52.82;57.1;60.91;61.74;69.42;71.88
+2-DROM;01-Guadeloupe;971 -Guadeloupe;1-Libéral;47.62;53.71;56.75;56.53;63.94;66.13
+2-DROM;01-Guadeloupe;971 -Guadeloupe;2-Mixte;1.3;0.78;1.3;1.04;0.78;1.31
+2-DROM;01-Guadeloupe;971 -Guadeloupe;3-Salarié hospitalier;0;0;0;0;0.26;0.26
+2-DROM;01-Guadeloupe;971 -Guadeloupe;4-Autre Salarié;3.9;2.61;2.86;4.17;4.44;4.18
+2-DROM;02-Martinique;000-Ensemble;0-Ensemble;59.88;65.37;66;65.24;70.11;72.18
+2-DROM;02-Martinique;000-Ensemble;1-Libéral;51.28;58.17;57.95;56.91;59.82;60.76
+2-DROM;02-Martinique;000-Ensemble;2-Mixte;1.11;0.55;1.11;1.11;2.23;2.51
+2-DROM;02-Martinique;000-Ensemble;3-Salarié hospitalier;1.39;1.11;1.11;1.11;1.11;1.39
+2-DROM;02-Martinique;000-Ensemble;4-Autre Salarié;6.1;5.54;5.82;6.11;6.96;7.52
+2-DROM;02-Martinique;972 - Martinique;0-Ensemble;59.88;65.37;66;65.24;70.11;72.18
+2-DROM;02-Martinique;972 - Martinique;1-Libéral;51.28;58.17;57.95;56.91;59.82;60.76
+2-DROM;02-Martinique;972 - Martinique;2-Mixte;1.11;0.55;1.11;1.11;2.23;2.51
+2-DROM;02-Martinique;972 - Martinique;3-Salarié hospitalier;1.39;1.11;1.11;1.11;1.11;1.39
+2-DROM;02-Martinique;972 - Martinique;4-Autre Salarié;6.1;5.54;5.82;6.11;6.96;7.52
+2-DROM;03-Guyane;000-Ensemble;0-Ensemble;26.52;29.47;29.93;27.69;22.52;26.46
+2-DROM;03-Guyane;000-Ensemble;1-Libéral;24.77;27.05;26.87;24.31;19.83;23.11
+2-DROM;03-Guyane;000-Ensemble;2-Mixte;0;0;0.68;0.68;0.34;0.67
+2-DROM;03-Guyane;000-Ensemble;3-Salarié hospitalier;1.05;1.04;0.68;1.01;1.34;1.34
+2-DROM;03-Guyane;000-Ensemble;4-Autre Salarié;0.7;1.39;1.7;1.69;1.01;1.34
+2-DROM;03-Guyane;973 -Guyane;0-Ensemble;26.52;29.47;29.93;27.69;22.52;26.46
+2-DROM;03-Guyane;973 -Guyane;1-Libéral;24.77;27.05;26.87;24.31;19.83;23.11
+2-DROM;03-Guyane;973 -Guyane;2-Mixte;0;0;0.68;0.68;0.34;0.67
+2-DROM;03-Guyane;973 -Guyane;3-Salarié hospitalier;1.05;1.04;0.68;1.01;1.34;1.34
+2-DROM;03-Guyane;973 -Guyane;4-Autre Salarié;0.7;1.39;1.7;1.69;1.01;1.34
+2-DROM;04-La Reunion;000-Ensemble;0-Ensemble;61.18;65.13;65.64;65.4;67.69;70.8
+2-DROM;04-La Reunion;000-Ensemble;1-Libéral;59.35;62.52;62.94;62.5;64.81;68.39
+2-DROM;04-La Reunion;000-Ensemble;2-Mixte;0.57;1.13;1.01;1.45;1.22;1.21
+2-DROM;04-La Reunion;000-Ensemble;3-Salarié hospitalier;0.34;0.34;0.34;0.56;0.44;0.55
+2-DROM;04-La Reunion;000-Ensemble;4-Autre Salarié;0.92;1.13;1.35;0.89;1.22;0.66
+2-DROM;04-La Reunion;974 -La Réunion;0-Ensemble;61.18;65.13;65.64;65.4;67.69;70.8
+2-DROM;04-La Reunion;974 -La Réunion;1-Libéral;59.35;62.52;62.94;62.5;64.81;68.39
+2-DROM;04-La Reunion;974 -La Réunion;2-Mixte;0.57;1.13;1.01;1.45;1.22;1.21
+2-DROM;04-La Reunion;974 -La Réunion;3-Salarié hospitalier;0.34;0.34;0.34;0.56;0.44;0.55
+2-DROM;04-La Reunion;974 -La Réunion;4-Autre Salarié;0.92;1.13;1.35;0.89;1.22;0.66
+2-DROM;06-Mayotte;000-Ensemble;0-Ensemble;8.3;9.34;8.37;6.24;6.68;7.1
+2-DROM;06-Mayotte;000-Ensemble;1-Libéral;4.5;3.67;4.51;3.74;3.95;4.14
+2-DROM;06-Mayotte;000-Ensemble;2-Mixte;0;0.67;0.64;0;0;0
+2-DROM;06-Mayotte;000-Ensemble;3-Salarié hospitalier;3.11;2.67;2.25;1.87;2.13;2.37
+2-DROM;06-Mayotte;000-Ensemble;4-Autre Salarié;0.69;2.34;0.97;0.62;0.61;0.59
+2-DROM;06-Mayotte;976 -Mayotte;0-Ensemble;8.3;9.34;8.37;6.24;6.68;7.1
+2-DROM;06-Mayotte;976 -Mayotte;1-Libéral;4.5;3.67;4.51;3.74;3.95;4.14
+2-DROM;06-Mayotte;976 -Mayotte;2-Mixte;0;0.67;0.64;0;0;0
+2-DROM;06-Mayotte;976 -Mayotte;3-Salarié hospitalier;3.11;2.67;2.25;1.87;2.13;2.37
+2-DROM;06-Mayotte;976 -Mayotte;4-Autre Salarié;0.69;2.34;0.97;0.62;0.61;0.59
+3-COM ou Etranger;00-Ensemble;000-Ensemble;0-Ensemble;0;0;0;0;0;0
+3-COM ou Etranger;00-Ensemble;000-Ensemble;1-Libéral;0;0;0;0;0;0
+3-COM ou Etranger;00-Ensemble;000-Ensemble;2-Mixte;0;0;0;0;0;0
+3-COM ou Etranger;00-Ensemble;000-Ensemble;4-Autre Salarié;0;0;0;0;0;0
+3-COM ou Etranger;99-COM ou etranger;000-Ensemble;0-Ensemble;0;0;0;0;0;0
+3-COM ou Etranger;99-COM ou etranger;000-Ensemble;1-Libéral;0;0;0;0;0;0
+3-COM ou Etranger;99-COM ou etranger;000-Ensemble;2-Mixte;0;0;0;0;0;0
+3-COM ou Etranger;99-COM ou etranger;000-Ensemble;4-Autre Salarié;0;0;0;0;0;0
+3-COM ou Etranger;99-COM ou etranger;999- COM ou Etranger;0-Ensemble;0;0;0;0;0;0
+3-COM ou Etranger;99-COM ou etranger;999- COM ou Etranger;1-Libéral;0;0;0;0;0;0
+3-COM ou Etranger;99-COM ou etranger;999- COM ou Etranger;2-Mixte;0;0;0;0;0;0
+3-COM ou Etranger;99-COM ou etranger;999- COM ou Etranger;4-Autre Salarié;0;0;0;0;0;0

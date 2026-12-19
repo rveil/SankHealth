@@ -13,10 +13,13 @@
 // de la croix.
 
 import { html } from './html.js';
+import { amontCsbm } from '../etat.js';
 import { fmt, fmtPrecis, fmtFourchette, pct, pctFourchette, fmtEuros, fmtEcart, pctEcart } from '../format.js';
 import { estPerimetre, PREFIXE_PERIMETRE, evolution, evolutionMontree, rang, parFinanceur, financementAgregat, ratios, montantEntite } from '../perspective.js';
 import { LIBELLES_STATUT } from '../statut.js';
 import { texteDuNoeud } from '../fiches.js';
+import { ficheMetier } from '../professions-vue.js';
+import { effectifsOffreur } from '../effectifs.js';
 import { Panneau } from './panneau.js';
 import { PRORATA } from '../filtres.js';
 import { estOrganisme, decomposerEntite, idEntiteOrganisme } from '../organismes.js';
@@ -30,6 +33,7 @@ import { evolutionDeLaFiche, statutDeLaSerie } from '../evolution.js';
 import { reperesDuNoeud, sourcesDesReperes } from '../exercice-coordonne.js';
 import { questionsDuNoeud } from '../questions-noeud.js';
 import { contenuFichePathologie, fichePerimetrePathologies, PERIMETRE as PATHOLOGIES } from '../pathologies-vue.js';
+import { montantPerimetre } from '../professions-vue.js';
 import { OndamVote, voteDuNoeud } from './ondam-vote.js';
 import { Revalorisations } from './revalorisations.js';
 import { revalorisationsDe, parAnnee, entreAnnees, libelleMesure, dateCourte } from '../revalorisations.js';
@@ -39,6 +43,9 @@ import { LienSignaler } from './signaler.js';
 
 // « de la CSBM », « de l'ONDAM », « de la DCSi »
 export function dePerimetre(libelle) {
+  // vue « Professions » (version 0.75.0, vue restreinte) : la part se rapporte au
+  // total du diagramme, celui des rémunérations ; la part de la CSBM vient en seconde ligne
+  if (libelle === 'Professions') return 'des rémunérations';
   return /^[AEIOUYÉ]/i.test(libelle) ? `de l'${libelle}` : `de la ${libelle}`;
 }
 
@@ -112,9 +119,12 @@ export function contenuFiche(app, id) {
   // médecins libéraux par secteur conventionnel (version 0.53.0) : bande, ou bloc ventilable
   const secteurs = secteursDuNoeud(app, n);
   if (secteurs && secteurs.bande) { nature = secteurs.bande.nature; role = secteurs.bande.role; }
+  // bloc de la colonne des professions (version 0.75.0)
+  const metier = modele.METIERS && modele.METIERS.estNoeud(id) ? ficheMetier(modele, donnees, id) : null;
+  if (metier) { nature = metier.nature; role = metier.role; }
 
   return {
-    id, titre: n.label, nature, role, aValider: !!texte.a_valider, organismes,
+    id, titre: n.label, nature, role, aValider: metier ? metier.aValider : !!texte.a_valider, organismes, metier,
     // méthode du montant (répartition estimée, somme de postes, report d'un montant négatif…)
     modes,
     secteurs,
@@ -122,7 +132,7 @@ export function contenuFiche(app, id) {
     ondamVote: S.perimetre === 'ondam' ? voteDuNoeud(donnees, n, S.year) : null,
     // revalorisations tarifaires de l'offreur (version 0.67.0)
     revalorisations: S.perimetre === 'ondam' || S.perimetre === 'pathologies' ? [] : revalorisationsDe(donnees, modele, id),
-    methode: secteurs && secteurs.bande ? secteurs.bande.methode : niveau2 ? niveau2.methode : finInfo ? finInfo.methode : modeInfo ? modeInfo.methode : S.perimetre === 'ondam' ? n.methodeOndam || null : (n.kind === 'acteur') && modele.ACTEURS.find(a => a.id === n.id)
+    methode: metier ? metier.methode : secteurs && secteurs.bande ? secteurs.bande.methode : niveau2 ? niveau2.methode : finInfo ? finInfo.methode : modeInfo ? modeInfo.methode : S.perimetre === 'ondam' ? n.methodeOndam || null : (n.kind === 'acteur') && modele.ACTEURS.find(a => a.id === n.id)
       ? modele.ACTEURS.find(a => a.id === n.id).methodeFin : null,
     lienOrganisme: niveau2 ? niveau2.organisme : finInfo ? finInfo.organisme : null,
     liensOrganismes: finInfo ? finInfo.organismes : null,
@@ -131,12 +141,15 @@ export function contenuFiche(app, id) {
     // Fourchette d'une estimation, quand les profils d'emploi en donnent une.
     fourchette: n.fourchette ? 'Estimation : ' + fmtFourchette(n.fourchette) : null,
     part: pct(n.value, g.totalPerimetre != null ? g.totalPerimetre : g.total), partLibelle,
+    // onglet « Effectifs » (version 0.75.0, lot 5) : offreurs de soins, vue CSBM, là où une source publique existe
+    effectifs: S.perimetre === 'csbm' && (n.kind === 'acteur' || n.kind === 'interm') ? effectifsOffreur(donnees, id) : null,
+    partCsbm: S.perimetre === 'professions' && modele.YEARS[S.year] ? pct(n.value, modele.YEARS[S.year].csbm) + ' de la CSBM' : null,
     perspective: perspectiveDuNoeud(app, id, base),
-    ecarts: S.perimetre === 'csbm' && !niveau2 ? ecartsDuNoeud(app, n) : null,
+    ecarts: amontCsbm(S.perimetre) && !niveau2 ? ecartsDuNoeud(app, n) : null,
     flux, fluxTitre, couleur: app.nodeColor(n),
     // structures d'exercice coordonné : totaux publiés et repères hors champ (version 0.31.0)
-    reperes: S.perimetre === 'csbm' && !niveau2 ? reperesDuNoeud(donnees, id, S.year, n.value) : null,
-    sources: [...new Set([...(secteurs ? secteurs.sources : []), ...(niveau2 ? niveau2.sources : []), ...(S.perimetre === 'csbm' ? sourcesDesReperes(donnees, id) : []), ...(finInfo ? finInfo.sources : []), ...(modes && modes.source ? [modes.source] : []), ...sourcesFiche(modele, n, texte, S.perimetre), ...sourcesOrganismes])].map(s => ({ id: s, ...donnees.sources.sources[s] })).filter(s => s.libelle),
+    reperes: amontCsbm(S.perimetre) && !niveau2 ? reperesDuNoeud(donnees, id, S.year, n.value) : null,
+    sources: [...new Set([...(metier ? metier.sources : []), ...(S.perimetre === 'csbm' && (n.kind === 'acteur' || n.kind === 'interm') ? ((effectifsOffreur(donnees, id) || {}).sources || []) : []), ...(secteurs ? secteurs.sources : []), ...(niveau2 ? niveau2.sources : []), ...(amontCsbm(S.perimetre) ? sourcesDesReperes(donnees, id) : []), ...(finInfo ? finInfo.sources : []), ...(modes && modes.source ? [modes.source] : []), ...sourcesFiche(modele, n, texte, S.perimetre), ...sourcesOrganismes])].map(s => ({ id: s, ...donnees.sources.sources[s] })).filter(s => s.libelle),
     // sources de vérification (version 0.28.0) et écarts signalés sur la page « Écarts et incohérences »
     verifications: verificationsDuBloc(donnees, id, S.year),
     ecartsSignales: ecartsDuBloc(donnees, id),
@@ -161,7 +174,7 @@ function grapheSansSecteurs(app) {
 // et les écarts. null pour un autre nœud, en ONDAM et dans la vue Pathologies.
 function secteursDuNoeud(app, n) {
   const { modele, donnees } = app.props, S = app.state, SE = modele.SECTEURS;
-  if (!SE || (S.perimetre !== 'csbm' && S.perimetre !== 'dcsi')) return null;
+  if (!SE || (!amontCsbm(S.perimetre) && S.perimetre !== 'dcsi')) return null;
   const b = SE.bande(n.id);
   const bloc = b ? b.base : n.id;
   if (!SE.zoomPossible(bloc)) return null;
@@ -320,7 +333,7 @@ function ficheDuPerimetre(app, p) {
   const ra = ratios(donnees, p, m, S.year, { agregat: true });
   const fin = financementAgregat(modele, p, S.year);
   const textes = donnees.textes;
-  const texte = gabaritPerimetre(perim, Y, S.year);
+  const texte = gabaritPerimetre(perim, Y, S.year, modele);
   const lignesFin = fin ? fin.lignes.map(l => ({ label: '← ' + l.label, value: fmt(l.valeur), couleur: ([...modele.FIN_DETAIL, ...modele.FINANCEURS].find(f => f.id === l.id) || {}).color || '#999' })) : [];
   return {
     titre: perim.nom_complet + ' (' + perim.libelle + ')', nature: 'Périmètre', role: texte, aValider: false, methode: null,
@@ -350,8 +363,10 @@ function fichePathologie(app, id) {
   return { ...f, flux: f.flux.map(l => ({ ...l, couleur: couleurDe(l.id) })) };
 }
 
-function gabaritPerimetre(perim, Y, annee) {
-  return perim.nom_complet + '. ' + perim.note.replace('{montant}', fmt(Y[perim.id])).replace('{annee}', annee);
+function gabaritPerimetre(perim, Y, annee, modele) {
+  // vue « Professions » : le montant du gabarit est la rémunération de l'année
+  const montant = perim.id === 'professions' && modele && modele.METIERS ? montantPerimetre(modele, annee) : Y[perim.id];
+  return perim.nom_complet + '. ' + perim.note.replace('{montant}', fmt(montant)).replace('{annee}', annee);
 }
 
 function sourcesContexte(donnees, ra) {
@@ -379,14 +394,14 @@ function mettreEnForme(app, x) {
       // repère d'inflation (version 0.64.0) : la série est en euros courants
       indices: indicesPrix(app.props.donnees),
       // revalorisations tarifaires datées (version 0.67.0)
-      reperes: S.perimetre === 'csbm' || S.perimetre === 'dcsi' ? parAnnee(revalorisationsDe(app.props.donnees, modele, x.idEntite)) : null,
+      reperes: amontCsbm(S.perimetre) || S.perimetre === 'dcsi' ? parAnnee(revalorisationsDe(app.props.donnees, modele, x.idEntite)) : null,
     });
   }
   const c = app.comparaison, ref = S.comparer;
   if (c && x.idEntite && c.noeuds[x.idEntite]) {
     const e = c.noeuds[x.idEntite];
     // revalorisations intervenues entre les deux années comparées (version 0.67.0)
-    const rv = S.perimetre === 'csbm' || S.perimetre === 'dcsi' ? entreAnnees(revalorisationsDe(app.props.donnees, modele, x.idEntite), +ref, +S.year) : [];
+    const rv = amontCsbm(S.perimetre) || S.perimetre === 'dcsi' ? entreAnnees(revalorisationsDe(app.props.donnees, modele, x.idEntite), +ref, +S.year) : [];
     lignes.push({ id: 'comparaison', libelle: `Écart à ${ref}`, texte: `${fmtEcart(e.ecart)}${e.pct != null ? ' (' + pctEcart(e.pct) + ')' : ''} par rapport à ${ref}, vue affichée, euros courants`, statut: e.prov ? e.prov.statut : 'calcule',
       note: rv.length ? `Revalorisations de ${Math.min(+ref, +S.year)} à ${Math.max(+ref, +S.year)} : ${rv.map(m => `${libelleMesure(m)} (${dateCourte(m.date_effet)})`).join(' ; ')}.` : null });
   }
@@ -413,7 +428,7 @@ function mettreEnForme(app, x) {
   }
   const tableau = ho && ho.tableau ? {
     annee: ra.annee, statut: ho.tableau[0].prov.statut,
-    lignes: ho.tableau.map(h => ({ id: h.id, libelle: h.libelle, technique: h.technique, honoraires: fmt(h.honoraires), effectif: h.effectif.toLocaleString('fr-FR'), ratio: fmtEuros(h.valeur) })),
+    lignes: ho.tableau.map(h => ({ id: h.id, libelle: h.libelle, valeurHonoraires: h.honoraires, technique: h.technique, honoraires: fmt(h.honoraires), effectif: h.effectif.toLocaleString('fr-FR'), ratio: fmtEuros(h.valeur) })),
   } : null;
   const manques = ra.manques.length ? `Non disponible pour ${ra.annee} : ${ra.manques.join(', ')} (source non intégrée ou non publiée).` : null;
   const fin = x.financeurs && x.financeurs.lignes.length ? {
@@ -432,7 +447,7 @@ const HONORAIRES_TECHNIQUE = 'Spécialité à plateau technique : les honoraires
 // d'emploi de l'offreur ou de l'intermédiaire (ou des offreurs regroupés).
 function sourcesFiche(modele, n, texte, perimetre) {
   const liste = [...texte.sources];
-  if (perimetre === 'csbm' && (n.kind === 'acteur' || n.kind === 'interm')) {
+  if (amontCsbm(perimetre) && (n.kind === 'acteur' || n.kind === 'interm')) {
     const ids = modele.AGG_ACTEURS.some(a => a.id === n.id)
       ? Object.keys(modele.AGG_ACTEUR_MAP).filter(id => modele.AGG_ACTEUR_MAP[id] === n.id)
       : [n.id];
@@ -483,6 +498,7 @@ export const ONGLETS = [
   { id: 'essentiel', libelle: 'Essentiel' },
   { id: 'evolution', libelle: 'Évolution' },
   { id: 'detail', libelle: 'Détail' },
+  { id: 'effectifs', libelle: 'Effectifs' },
   { id: 'sources', libelle: 'Sources' },
 ];
 // Lignes de la mise en perspective rangées dans l'onglet « Évolution ».
@@ -497,7 +513,7 @@ export function contenusOnglets(fiche, app) {
   const fluxFinance = /^Financement/.test(fiche.fluxTitre || '');
   const flux = fiche.flux && fiche.flux.length ? html`${fiche.fluxTitre ? html`<div class="rubrique">${fiche.fluxTitre}</div>` : null}
     <div class="flux">
-      ${fiche.flux.map(c => html`<div class="flux-ligne">
+      ${fiche.flux.map((c, i) => html`<div class=${'flux-ligne' + (i >= 3 ? ' hf-impression-masque' : '')}>
         <span class="flux-nom"><span class="flux-point" style=${{ background: c.couleur }}></span><span>${c.label}</span></span>
         <span class="flux-valeur hf-num">${c.value}</span>
       </div>`)}
@@ -508,6 +524,7 @@ export function contenusOnglets(fiche, app) {
     p && p.financeurs ? html`<${Financeurs} f=${p.financeurs} />` : null,
     fluxFinance ? flux : null,
     fiche.secteurs ? html`<${ParSecteur} s=${fiche.secteurs} app=${app} />` : null,
+    fiche.metier && fiche.metier.lignes.length ? html`<${ReperesMetier} m=${fiche.metier} />` : null,
     // fiche d'un organisme : sa présentation est l'essentiel
     fiche.organisme && app ? html`<${BlocOrganisme} o=${fiche.organisme} app=${app} />` : null,
     fiche.questions && fiche.questions.length && app ? html`<div class="hf-questions-noeud">
@@ -523,6 +540,7 @@ export function contenusOnglets(fiche, app) {
   ];
   const evolution = [
     lignesEv.length ? html`<${LignesPerspective} lignes=${lignesEv} />` : null,
+    fiche.metier && fiche.metier.evolution ? html`<p class="hf-perspective-note" data-evolution-metier="">${fiche.metier.evolution}</p>` : null,
     p && p.bloc && app ? html`<${Croissance} e=${p.bloc} app=${app} /><${PrixVolume} e=${p.bloc} app=${app} />` : null,
     fiche.revalorisations && fiche.revalorisations.length && app ? html`<${Revalorisations} mesures=${fiche.revalorisations} textes=${app.props.donnees.textes.revalorisations} sources=${app.props.donnees.sources} />` : null,
     fiche.ondamVote && app ? html`<${OndamVote} b=${fiche.ondamVote} textes=${app.props.donnees.textes.ondam_vote} />` : null,
@@ -564,7 +582,11 @@ export function contenusOnglets(fiche, app) {
     // signaler une erreur sur ce bloc (version 0.74) : courriel prérempli
     app ? html`<${LienSignaler} app=${app} bloc=${fiche.titre} identifiant=${fiche.id} montant=${fiche.montant} statut=${fiche.statut ? LIBELLES_STATUT[fiche.statut] : ''} />` : null,
   ];
-  const r = { essentiel, evolution, detail, sources };
+  // impression (version 0.75.0, décision de l'auteur) : « Détail » ne garde que les principaux postes ; renvoi au site
+  if (detail.some(Boolean)) detail.unshift(html`<p class="hf-impression-seulement hf-perspective-note">Impression : seules les trois principales lignes de chaque tableau figurent ; le détail complet (toutes les lignes, notes et écarts de champ) est sur le site, à l’adresse de la fiche.</p>`);
+  // effectifs des offreurs (version 0.75.0, lot 5) : effectifs seuls, aucun ratio
+  const effectifs = [fiche.effectifs && app ? html`<${Effectifs} e=${fiche.effectifs} sources=${app.props.donnees.sources} />` : null];
+  const r = { essentiel, evolution, detail, effectifs, sources };
   for (const k of Object.keys(r)) r[k] = r[k].filter(Boolean);
   return r;
 }
@@ -626,7 +648,8 @@ export function Fiche({ fiche, fermer, app, filtre = null, repliee = false, depl
         <div class="chiffres">
           <div><div class="chiffre-libelle">${fiche.montantLibelle}</div><div class="chiffre montant hf-num">${fiche.montant}</div>
             ${fiche.fourchette ? html`<div class="chiffre-fourchette hf-num">${fiche.fourchette}</div>` : null}</div>
-          <div><div class="chiffre-libelle">${fiche.partLibelle}</div><div class="chiffre hf-num">${fiche.part}</div></div>
+          <div><div class="chiffre-libelle">${fiche.partLibelle}</div><div class="chiffre hf-num">${fiche.part}</div>
+            ${fiche.partCsbm ? html`<div class="chiffre-fourchette hf-num" data-part-csbm="">${fiche.partCsbm}</div>` : null}</div>
         </div>
         ${indice ? html`<p class="hf-fiche-indice">${indice}</p>` : null}
         ${presents.length > 1 ? html`<div class="hf-fiche-onglets" role="tablist" aria-label="Rubriques de la fiche" onKeyDown=${clavier}>
@@ -684,7 +707,7 @@ function Honoraires({ t }) {
     <table class="hf-reperes-table hf-honoraires-table">
       <caption class="hf-invisible">Honoraires des médecins spécialistes libéraux par spécialité en ${t.annee}</caption>
       <thead><tr><th scope="col">Spécialité</th><th scope="col">Honoraires</th><th scope="col">Libéraux</th><th scope="col">Par praticien</th></tr></thead>
-      <tbody>${t.lignes.map(l => html`<tr data-categorie=${l.id}>
+      <tbody>${[...t.lignes].map((l, i, tout) => html`<tr data-categorie=${l.id} class=${[...tout].sort((a, b) => (b.valeurHonoraires || 0) - (a.valeurHonoraires || 0)).indexOf(l) >= 3 ? 'hf-impression-masque' : ''}>
         <th scope="row">${l.libelle}${l.technique ? html`<span class="hf-etiquette-mode">plateau technique</span>` : null}</th>
         <td class="hf-num">${l.honoraires}</td>
         <td class="hf-num">${l.effectif}</td>
@@ -709,13 +732,13 @@ function Reperes({ r, sources, annee }) {
       ${r.methodeTotal ? html`<p class="hf-perspective-note">${r.methodeTotal}</p>` : null}` : null}
     ${r.series.length ? html`<div class="rubrique">Repères hors champ · montants versés</div>
       ${r.description ? html`<p class="hf-perspective-note">${r.description}</p>` : null}
-      ${r.series.map(s => html`<section class="hf-repere-serie" data-repere=${s.id} aria-label=${s.libelle}>
+      ${r.series.map((s, k) => html`<section class=${'hf-repere-serie' + (k >= 3 ? ' hf-impression-masque' : '')} data-repere=${s.id} aria-label=${s.libelle}>
         <h4>${s.libelle}</h4>
         <p class="hf-perspective-note">${s.champ}</p>
         <table class="hf-reperes-table">
           <caption class="hf-invisible">${s.libelle}</caption>
           <thead><tr><th scope="col">Année</th><th scope="col">Montant</th><th scope="col">Source</th></tr></thead>
-          <tbody>${s.valeurs.map(v => html`<tr class=${v.annee === annee ? 'annee-vue' : ''}>
+          <tbody>${s.valeurs.map((v, i) => html`<tr class=${(v.annee === annee ? 'annee-vue' : '') + (v.annee === annee || (!s.valeurs.some(x => x.annee === annee) && i === s.valeurs.length - 1) ? '' : ' hf-impression-masque')}>
             <th scope="row" class="hf-num">${v.annee}</th>
             <td class="hf-num">${md(v.valeur)} ${pastille(v.prov.statut)}</td>
             <td><span title=${(sources.sources && sources.sources[v.source] ? sources.sources[v.source].libelle + ' — ' : '') + v.reference}>${src(v.source)}</span></td>
@@ -724,6 +747,49 @@ function Reperes({ r, sources, annee }) {
         ${s.comparaison ? html`<p class="ecart hf-ecart-champ"><strong>Écart de champ (${s.comparaison.annee}).</strong> ${md(s.comparaison.repere)} dus au titre de l’exercice contre ${md(s.comparaison.noeud)} pour le nœud, soit ${fmtEcart(s.comparaison.ecart)}. ${s.ecart}</p>`
           : html`<p class="hf-perspective-note"><strong>Champ.</strong> ${s.ecart}</p>`}
       </section>`)}` : null}
+  </div>`;
+}
+
+// Rubrique « Repères publiés » d'un bloc de la colonne des professions
+// (version 0.75.0) : effectifs, revenus et salaires moyens, hors montants du diagramme.
+function ReperesMetier({ m }) {
+  return html`<div class="hf-reperes-metier">
+    <div class="rubrique">Repères publiés</div>
+    <div class="flux">${m.lignes.map(l => html`<div class="flux-ligne hf-repere-metier" data-repere-metier=${l.id}>
+      <span class="flux-nom">${l.libelle}</span>
+      <span class="flux-valeur">${l.texte}</span>
+    </div>
+    <p class="hf-perspective-note">${l.note}</p>`)}</div>
+  </div>`;
+}
+
+// Statuts d'un tableau, une fois sous le tableau : [[statut, colonnes concernées ou null]].
+function statutsDuBloc(b) {
+  const parStatut = new Map();
+  const elements = b.type === 'serie' ? b.colonnes : b.lignes;
+  for (const x of elements) parStatut.set(x.statut, [...(parStatut.get(x.statut) || []), x.libelle]);
+  if (parStatut.size === 1) return [[[...parStatut.keys()][0], null]];
+  return [...parStatut].map(([st, l]) => [st, `(${l.map(x => x.toLowerCase()).join(', ')})`]);
+}
+
+// Onglet « Effectifs » (version 0.75.0, lot 5) : tableaux par bloc, champ, statut et source.
+function Effectifs({ e, sources }) {
+  const src = id => { const x = sources.sources && sources.sources[id], o = x && sources.organismes && sources.organismes[x.organisme]; return x ? `${o ? o.court : x.organisme}, ${x.edition}` : id; };
+  return html`<div class="hf-effectifs">
+    ${e.blocs.map((b, i) => html`<section key=${i} class="hf-effectifs-bloc" data-effectifs=${b.type} aria-label=${b.titre}>
+      <h4>${b.titre}</h4>
+      <table class="hf-reperes-table hf-effectifs-table">
+        <caption class="hf-invisible">${b.titre}</caption>
+        ${b.type === 'serie' ? html`
+          <thead><tr><th scope="col">Année</th>${b.colonnes.map(c => html`<th scope="col">${c.libelle}</th>`)}</tr></thead>
+          <tbody>${b.lignes.map(l => html`<tr><th scope="row" class="hf-num">${l.annee}</th>${l.valeurs.map(v => html`<td class="hf-num">${v}</td>`)}</tr>`)}</tbody>`
+        : html`
+          <thead><tr><th scope="col"></th>${b.annees.map(a => html`<th scope="col" class="hf-num">${a}</th>`)}</tr></thead>
+          <tbody>${b.lignes.map(l => html`<tr class=${l.total ? 'hf-effectifs-total' : ''}><th scope="row">${l.libelle}</th>${l.valeurs.map(v => html`<td class="hf-num">${v}</td>`)}</tr>`)}</tbody>`}
+      </table>
+      <p class="hf-effectifs-statut">${statutsDuBloc(b).map(([st, cols], k) => html`${k ? ' ; ' : ''}${pastille(st)}${cols ? ' ' + cols : ''}`)}</p>
+      ${i && e.blocs[i - 1].champ === b.champ && e.blocs[i - 1].type === b.type ? null : html`<p class="hf-perspective-note"><strong>Champ.</strong> ${b.champ}${b.methodes.length ? ' ' + [...new Set(b.methodes)].join(' ') : ''}${' '}Source : ${[...new Set(b.sources)].map(src).join(' ; ')}.</p>`}
+    </section>`)}
   </div>`;
 }
 
@@ -737,7 +803,7 @@ function ModesRemuneration({ m, app }) {
     <div class="rubrique">Modes de rémunération · ${app.state.year}</div>
     ${m.ecart ? html`<p class="hf-perspective-note">${m.ecart}</p>` : null}
     <div class="flux">
-      ${m.lignes.map(l => html`<div class="flux-ligne" data-mode=${l.id}>
+      ${m.lignes.map((l, i) => html`<div class=${'flux-ligne' + (i >= 3 ? ' hf-impression-masque' : '')} data-mode=${l.id}>
         <span class="flux-nom"><button type="button" class="hf-lien" onClick=${() => app.ouvrirEntite(l.id)}>${l.libelle}</button>${l.coordonne ? html`<span class="hf-etiquette-mode">exercice coordonné</span>` : null}</span>
         <span class="flux-valeur hf-num">${l.valeur} · ${l.part} ${pastille(l.statut)}</span>
       </div>`)}
