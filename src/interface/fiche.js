@@ -470,6 +470,9 @@ function ecartsDuNoeud(app, n) {
   };
 }
 
+// Depuis la version 0.72.0, la rangée d'onglets est dans l'en-tête figé de la
+// fiche (avec la catégorie, le statut, le nom et le montant) : seul le contenu
+// de l'onglet défile.
 // Onglets de la fiche (version 0.71.0, motif ARIA « tablist ») : un onglet
 // n'apparaît que s'il a un contenu ; l'onglet choisi reste ouvert d'une fiche à
 // l'autre (state.ongletFiche) ; l'impression montre tous les onglets.
@@ -580,7 +583,8 @@ export function Fiche({ fiche, fermer, app, filtre = null, repliee = false, depl
   const presents = ONGLETS.filter(o => contenus[o.id].length);
   const actif = ongletAffiche(app ? app.state.ongletFiche : 'essentiel', presents.map(o => o.id));
   const tout = !!(app && app.state.impression === 'fiche');
-  const choisir = id => app && app.setState({ ongletFiche: id });
+  // changement d'onglet : le contenu repart du haut, sous l'en-tête figé
+  const choisir = id => app && app.setState({ ongletFiche: id }, () => { const p = document.getElementById('hf-panneau-fiche'); if (p) p.scrollTop = 0; });
   // flèches, Début et Fin : onglet suivant, précédent, premier, dernier (sélection automatique)
   const clavier = e => {
     const i = presents.findIndex(o => o.id === actif), n = presents.length;
@@ -620,13 +624,13 @@ export function Fiche({ fiche, fermer, app, filtre = null, repliee = false, depl
           <div><div class="chiffre-libelle">${fiche.partLibelle}</div><div class="chiffre hf-num">${fiche.part}</div></div>
         </div>
         ${indice ? html`<p class="hf-fiche-indice">${indice}</p>` : null}
-      </div>
-      <div class="corps" id="hf-fiche-corps">
         ${presents.length > 1 ? html`<div class="hf-fiche-onglets" role="tablist" aria-label="Rubriques de la fiche" onKeyDown=${clavier}>
           ${presents.map(o => html`<button type="button" role="tab" key=${o.id} id=${'hf-onglet-' + o.id} class="hf-onglet" data-onglet=${o.id}
             aria-selected=${o.id === actif ? 'true' : 'false'} aria-controls=${'hf-onglet-panneau-' + o.id} tabindex=${o.id === actif ? '0' : '-1'}
             onClick=${() => choisir(o.id)}>${o.libelle}</button>`)}
         </div>` : null}
+      </div>
+      <div class="corps" id="hf-fiche-corps">
         ${presents.map(o => html`<div key=${o.id} class="hf-onglet-panneau" id=${'hf-onglet-panneau-' + o.id} data-onglet-panneau=${o.id}
           role=${presents.length > 1 ? 'tabpanel' : null} aria-labelledby=${presents.length > 1 ? 'hf-onglet-' + o.id : null}
           tabindex=${presents.length > 1 ? '0' : null} hidden=${o.id !== actif && !tout}>

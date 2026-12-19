@@ -1,0 +1,100 @@
+// Version 0.72.0 : fenêtre « i » unique à onglets et bande « Un même sujet,
+// 3 agrégats ? » ; en-tête de la fiche figé (onglets compris) ; pied fixe de la
+// bulle de lecture (Démo, Thématiques) ; titre du site.
+
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { SAUT, demarrer, ouvrir, debordement } from './navigateur.mjs';
+
+const ONGLETS = ['agregats', 'csbm', 'ondam', 'dcsi', 'pathologies', 'reste_a_charge', 'importations'];
+
+test('fenêtre « i » à onglets, bande « 3 agrégats », titre du site, à l’ordinateur et au téléphone', { skip: SAUT, timeout: 180000 }, async t => {
+  const env = await demarrer(t);
+  if (!env) return;
+  try {
+    for (const [w, h] of [[1440, 900], [390, 844]]) {
+      const { page, journal, contexte } = await ouvrir(env, { viewport: { width: w, height: h }, volet: 'replie' });
+      await page.goto(env.adresse);
+      await page.waitForSelector('[data-noeud]');
+      // titre : forme longue dans l'en-tête, forme courte dans l'onglet du navigateur
+      assert.match(await page.locator('.hf-entete h1').textContent(), /^Les flux financiers du système de santé français\s: d’où vient l’argent, et où va-t-il\s\?$/);
+      assert.equal(await page.title(), 'Les flux financiers du système de santé français');
+      // bande : ouvre la fenêtre sur « 3 agrégats »
+      const bande = page.locator('.hf-bande-agregats');
+      assert.match(await bande.textContent(), /Un même sujet, 3 agrégats\s\?/);
+      await bande.click();
+      const fenetre = page.getByRole('dialog');
+      await fenetre.waitFor();
+      assert.equal(new URL(page.url()).searchParams.get('panneau'), 'info-agregats');
+      const onglets = fenetre.getByRole('tablist', { name: 'Indicateurs du bandeau' }).getByRole('tab');
+      assert.deepEqual(await onglets.evaluateAll(l => l.map(x => x.dataset.infoOnglet)), ONGLETS);
+      assert.equal(await fenetre.locator('[data-info-onglet="agregats"]').getAttribute('aria-selected'), 'true');
+      assert.ok(await fenetre.locator('#hf-info-panneau .g-libelle, #hf-info-panneau svg').first().isVisible(), 'schéma d’emboîtement');
+      // flèche droite : onglet suivant, sans fermer, le focus suit
+      await fenetre.locator('[data-info-onglet="agregats"]').focus();
+      await page.keyboard.press('ArrowRight');
+      await page.waitForFunction(() => new URLSearchParams(location.search).get('panneau') === 'info-csbm');
+      assert.equal(await page.evaluate(() => document.activeElement.dataset.infoOnglet), 'csbm');
+      assert.equal(await fenetre.locator('#hf-info-panneau').getAttribute('aria-labelledby'), 'hf-info-onglet-csbm');
+      // le schéma des trois agrégats n'est plus dans l'onglet d'une tuile
+      assert.equal(await fenetre.locator('[data-evolution-agregat="csbm"]').count(), 1);
+      await page.keyboard.press('End');
+      await page.waitForFunction(() => new URLSearchParams(location.search).get('panneau') === 'info-importations');
+      if (w < 768) {
+        const r = await fenetre.boundingBox();
+        assert.ok(r.width >= w - 1, 'plein écran au téléphone');
+      }
+      assert.equal(await debordement(page), 0);
+      // Échap ferme et rend le focus au déclencheur
+      await page.keyboard.press('Escape');
+      await fenetre.waitFor({ state: 'detached' });
+      await page.waitForFunction(() => document.activeElement && document.activeElement.classList.contains('hf-bande-agregats'));
+      // le « i » d'une tuile ouvre son onglet
+      await page.locator('[data-tuile="ondam"]').click();
+      await page.getByRole('dialog').waitFor();
+      assert.equal(await page.locator('[data-info-onglet="ondam"]').getAttribute('aria-selected'), 'true');
+      await page.keyboard.press('Escape');
+      assert.deepEqual(journal.erreurs, []);
+      await contexte.close();
+    }
+  } finally { await env.fermer(); }
+});
+
+test('fiche : en-tête et onglets figés, seul le contenu défile ; bulle de lecture : pied fixe', { skip: SAUT, timeout: 180000 }, async t => {
+  const env = await demarrer(t);
+  if (!env) return;
+  try {
+    for (const [w, h] of [[1440, 900], [390, 844]]) {
+      const { page, contexte } = await ouvrir(env, { viewport: { width: w, height: h }, volet: 'replie' });
+      await page.goto(env.adresse + '?entite=agg_med');
+      const panneau = page.locator('#hf-panneau-fiche');
+      await panneau.waitFor();
+      const deplier = page.locator('.hf-deplier[aria-expanded="false"]');
+      if (await deplier.count() && await deplier.isVisible()) await deplier.click();
+      const avant = await page.locator('.hf-fiche-onglets').boundingBox();
+      await panneau.evaluate(e => { e.scrollTop = 500; });
+      await page.waitForTimeout(200);
+      assert.ok(await panneau.evaluate(e => e.scrollTop) > 0, 'la fiche défile');
+      const apres = await page.locator('.hf-fiche-onglets').boundingBox();
+      assert.ok(Math.abs(apres.y - avant.y) < 1, `${w} px : onglets figés (${avant.y} → ${apres.y})`);
+      assert.ok(await page.locator('#hf-fiche-titre').isVisible(), 'nom de la fiche toujours visible');
+      // en-tête compact au téléphone : il laisse au contenu au moins la moitié du panneau
+      const tete = await page.locator('#hf-panneau-fiche .tete').boundingBox(), p = await panneau.boundingBox();
+      assert.ok(tete.height <= p.height / 2, `${w} px : en-tête ${tete.height} px sur ${p.height}`);
+      // bulle de la démo : le pied reste au même endroit d'une étape à l'autre, même au texte le plus long
+      const pieds = [];
+      // étapes 1 et 8 : même vue d'ensemble (sans bandeau au-dessus du diagramme), texte court et texte le plus long
+      for (const e of [8, 1]) {
+        await page.goto(env.adresse + '?demo=' + e);
+        await page.locator('.hf-carte-parcours .hf-carte-actions').waitFor();
+        await page.waitForTimeout(400);
+        const a = await page.locator('.hf-carte-parcours .hf-carte-actions').boundingBox();
+        assert.ok(a.y + a.height <= h + 0.5, `${w} px, étape ${e} : pied visible`);
+        assert.ok(await page.getByRole('button', { name: /Précédent/ }).isVisible() && await page.getByRole('button', { name: /Suivant|Terminer/ }).isVisible());
+        pieds.push(a.y + a.height);
+      }
+      assert.ok(Math.abs(pieds[0] - pieds[1]) < 1, `${w} px : pied fixe (${pieds})`);
+      await contexte.close();
+    }
+  } finally { await env.fermer(); }
+});

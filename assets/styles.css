@@ -43,6 +43,7 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 }
 .hf-entete h1 { font-family: 'Spectral', serif; font-weight: 700; font-size: 22px; line-height: 1.15; margin: 0; color: var(--ink); }
 .hf-entete .chapo { font-size: 12.5px; color: var(--muted); margin: 2px 0 0; }
+.hf-insecable { white-space: nowrap; }
 .hf-titre { min-width: 0; }
 .hf-entrees { display: flex; gap: 8px; flex: none; }
 .hf-entrees .hf-outil { font-size: 13px; padding: 7px 16px; font-weight: 700; }
@@ -69,12 +70,20 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 /* ---- Périmètres, indicateurs et année : une seule bande ---- */
 /* Trois lignes par case (libellé, valeur, détail), aux mêmes hauteurs partout. */
 .hf-indicateurs { display: flex; align-items: stretch; background: var(--panel); border-bottom: 1px solid var(--line); }
-.hf-perimetres { display: flex; flex: 4 1 0; min-width: 0; }
+.hf-perimetres { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto 1fr; flex: 4 1 0; min-width: 0; }
+/* bande « Un même sujet, 3 agrégats ? » (version 0.72.0) : au-dessus des tuiles CSBM, ONDAM et DCSi ; la tuile Pathologies occupe les deux rangées */
+.hf-bande-agregats { grid-column: 1 / 4; grid-row: 1; display: flex; align-items: center; gap: 6px; margin: 0; padding: 2px 12px 2px 24px; min-height: 20px;
+  border: 0; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); background: var(--bg2); color: var(--accent);
+  font: 600 11px/1.3 'Public Sans', sans-serif; text-align: left; cursor: pointer; }
+.hf-bande-agregats:hover { background: var(--accentSoft); text-decoration: underline; }
+.hf-bande-agregats:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.hf-perimetres .hf-indicateur { grid-row: 2; }
+.hf-perimetres .hf-indicateur:nth-of-type(4) { grid-row: 1 / 3; }
 .hf-indicateur { position: relative; flex: 1 1 0; min-width: 0; padding: 7px 16px 6px; border-right: 1px solid var(--line); border-bottom: 3px solid transparent; }
-.hf-perimetres .hf-indicateur:first-child { padding-left: 24px; }
+.hf-perimetres .hf-indicateur:first-of-type { padding-left: 24px; }
 /* quatre périmètres (version 0.46.0) : marges intérieures réduites, pour que leurs sous-titres tiennent sur une ligne */
 .hf-perimetres .hf-indicateur { padding-left: 12px; padding-right: 10px; }
-.hf-perimetres .hf-indicateur:first-child { padding-left: 24px; }
+.hf-perimetres .hf-indicateur:first-of-type { padding-left: 24px; }
 .hf-indicateur .libelle, .hf-annees .libelle {
   display: flex; align-items: center; min-height: 24px;
   font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 600;
@@ -125,12 +134,16 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 /* ---- Démo et questions : carte de lecture, non modale ---- */
 /* Écran large : la carte se range à droite du diagramme, qui se redessine dans
    la place restante (rien n'est recouvert). Écran étroit : carte fixée en bas. */
-.hf-carte-parcours { flex: none; width: 340px; overflow: auto; display: flex; flex-direction: column;
+.hf-carte-parcours { flex: none; width: 340px; overflow: hidden; display: flex; flex-direction: column;
   background: var(--panel); color: var(--ink); border-left: 4px solid var(--accent);
-  padding: 12px 18px 14px; font-size: 13.5px; line-height: 1.5; }
-.hf-carte-parcours .hf-carte-actions { margin-top: auto; }
+  padding: 0; font-size: 13.5px; line-height: 1.5; }
+/* version 0.72.0 : en-tête et pied fixes, seul le texte défile entre les deux */
+.hf-carte-parcours .hf-carte-tete { flex: none; padding: 12px 18px 0; }
+.hf-carte-texte { flex: 1 1 auto; min-height: 0; overflow: auto; padding: 0 18px 4px; }
+.hf-carte-texte:focus { outline: none; }
+.hf-carte-parcours .hf-carte-actions { flex: none; margin-top: auto; padding: 10px 18px 12px; border-top: 1px solid var(--line); background: var(--panel); }
 @media (max-width: 1100px) {
-  .hf-carte-parcours { position: fixed; right: 16px; bottom: 16px; z-index: 40; width: min(420px, calc(100vw - 32px)); max-height: 45vh;
+  .hf-carte-parcours { position: fixed; right: 16px; bottom: 16px; z-index: 40; width: min(420px, calc(100vw - 32px)); max-height: 45vh; height: 45vh;
     border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; box-shadow: 0 6px 24px rgba(0,0,0,.18); }
 }
 .hf-carte-parcours h2 { font-family: 'Spectral', serif; font-size: 17px; margin: 4px 0 6px; }
@@ -140,7 +153,7 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-fermer.petit { width: 28px; height: 28px; font-size: 16px; }
 .hf-carte-actions { display: flex; justify-content: space-between; gap: 8px; }
 .hf-carte-actions .suivant { border-color: var(--accent); color: var(--accent); font-weight: 700; }
-@media (max-width: 767px) { .hf-root.avec-parcours { padding-bottom: 44vh; } .hf-carte-parcours { left: 8px; right: 8px; bottom: 8px; width: auto; max-height: 42vh; } }
+@media (max-width: 767px) { .hf-root.avec-parcours { padding-bottom: 44vh; } .hf-carte-parcours { left: 8px; right: 8px; bottom: 8px; width: auto; max-height: 42vh; height: 42vh; } }
 .hf-root.presentation .hf-carte-parcours { font-size: 15px; }
 
 /* ---- Démo : commande mise en évidence, fenêtres flottantes ---- */
@@ -182,13 +195,27 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-scene { position: relative; }
 /* contain: size : la colonne ne dicte pas la hauteur de la scène, elle la prend */
 .hf-cote { flex: none; width: 360px; display: flex; flex-direction: column; min-height: 0; contain: size; background: var(--panel); border-left: 1px solid var(--line); }
-.hf-cote .hf-carte-parcours { width: auto; flex: 0 1 auto; min-height: 0; }
-.hf-cote.double .hf-carte-parcours { flex: 0 0 auto; max-height: 52%; border-bottom: 1px solid var(--line); }
+/* version 0.72.0 : hauteur fixe (52 % de la colonne), indépendante du texte et de la fiche : le pied ne bouge pas d'une étape à l'autre
+   (il ne se décale que si un bandeau s'ajoute au-dessus du diagramme : comparaison, fil d'Ariane) */
+.hf-cote .hf-carte-parcours { width: auto; flex: 0 0 52%; max-height: 52%; min-height: 0; border-bottom: 1px solid var(--line); }
 .hf-fenetre.hf-panneau { flex: 1 1 auto; min-height: 0; width: auto; max-height: none; overflow: auto; border: 0; border-radius: 0; box-shadow: none; }
 .hf-panneau .tete { padding: 14px 18px 12px; }
 /* lecture guidée : la fiche, rangée sous la carte, est courte ; son en-tête défile avec elle (version 0.56.0) */
 .hf-root.avec-parcours .hf-panneau .tete { position: static; }
 .hf-panneau .corps { padding: 14px 18px 18px; }
+/* onglets de la fiche dans l'en-tête figé (version 0.72.0), collés à son filet inférieur */
+.hf-panneau .tete .hf-fiche-onglets { margin: 10px 0 -12px; border-bottom: 0; }
+/* téléphone (version 0.72.0) : en-tête figé compact (nom, montant, part, statut, onglets), pour laisser la place au contenu */
+@media (max-width: 767px) {
+  .hf-panneau:not(.repliee) .tete { padding-top: 10px; padding-bottom: 12px; }
+  .hf-panneau:not(.repliee) .nature .type, .hf-panneau:not(.repliee) .nature .point,
+  .hf-panneau:not(.repliee) .chiffre-libelle, .hf-panneau:not(.repliee) .chiffre-fourchette { display: none; }
+  .hf-panneau:not(.repliee) h2 { font-size: 17px; margin-top: 2px; }
+  .hf-panneau:not(.repliee) .chiffres { margin-top: 4px; gap: 14px; }
+  .hf-panneau:not(.repliee) .chiffre { font-size: 17px; }
+  .hf-panneau:not(.repliee) .hf-fiche-indice { display: none; }
+  .hf-panneau .tete .hf-fiche-onglets { margin-top: 6px; }
+}
 .hf-panneau h2 { font-size: 19px; }
 .hf-panneau h2:focus:not(:focus-visible) { outline: none; }
 .hf-panneau .chiffres { gap: 18px; }
@@ -204,7 +231,7 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
   /* fiche repliée (0.22.0) : barre du titre, du montant et du statut */
   .hf-root.avec-fiche.fiche-repliee { padding-bottom: 92px; }
   .hf-root.avec-parcours.avec-fiche.fiche-repliee { padding-bottom: 0; }
-  .hf-panneau.repliee .corps, .hf-panneau.repliee .hf-imprimer-fiche, .hf-panneau.repliee .chiffres > div + div,
+  .hf-panneau.repliee .corps, .hf-panneau.repliee .hf-imprimer-fiche, .hf-panneau.repliee .hf-fiche-onglets, .hf-panneau.repliee .chiffres > div + div,
   .hf-panneau.repliee .chiffre-libelle, .hf-panneau.repliee .chiffre-fourchette, .hf-panneau.repliee .nature .type { display: none; }
   .hf-panneau.repliee { overflow: hidden; }
   .hf-panneau.repliee .tete { padding: 8px 12px 8px 16px; border-bottom: 0; cursor: pointer;
@@ -504,6 +531,10 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-onglet:hover { color: var(--ink); }
 .hf-onglet-panneau:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .hf-onglet-titre-impression { display: none; }
+/* onglets de la fenêtre « i » (version 0.72.0) : défilent horizontalement si la place manque */
+.hf-info-onglets { display: flex; gap: 0; margin: 10px 0 0; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+.hf-info-onglets::-webkit-scrollbar { display: none; }
+.hf-info-onglets .hf-onglet { flex: none; padding-left: 12px; padding-right: 12px; }
 .hf-fiche-indice { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
 /* En-têtes des colonnes optionnelles du diagramme (modes, intermédiaires) */
 .hf-entete-col:focus { outline: none; }
@@ -907,7 +938,7 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 @media (max-width: 1100px) {
   .hf-entete { padding: 10px 16px; }
   .hf-indicateurs { flex-wrap: wrap; }
-  .hf-perimetres .hf-indicateur:first-child { padding-left: 16px; }
+  .hf-perimetres .hf-indicateur:first-of-type { padding-left: 16px; }
   /* l'année passe sous les indicateurs, sur une ligne */
   .hf-annees { flex: 1 1 100%; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 5px 16px; border-top: 1px solid var(--line); border-bottom: 0; }
   .hf-barre, .hf-barre.filtres, .hf-outils, .hf-legende, .hf-pied, .hf-bandeau { padding-left: 16px; padding-right: 16px; }
@@ -919,7 +950,9 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 @media (max-width: 767px) {
   .hf-root { height: auto; min-height: 100vh; overflow: visible; }
   .hf-entete { flex-wrap: wrap; }
-  .hf-entete h1 { font-size: 20px; }
+  /* titre long (version 0.72.0) : plus petit au téléphone, pour garder le dessin dans le premier écran */
+  .hf-entete h1 { font-size: 17px; line-height: 1.15; }
+  .hf-entete { padding-top: 8px; padding-bottom: 8px; }
   /* le chapô (lien « Comment lire ce diagramme », repris en pied de page) et
      l'aide des gestes à la souris ne sont pas affichés */
   .hf-entete .chapo, .hf-aide-bouton { display: none; }
@@ -928,9 +961,10 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
      et importations, sur une ligne ; le montant seul (le contexte reste dans la fenêtre « i ») */
   .hf-ruban { position: relative; display: flex; flex: 1 1 100%; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; border-bottom: 1px solid var(--line); }
   .hf-ruban::-webkit-scrollbar { display: none; }
-  .hf-perimetres { flex: none; display: flex; }
+  .hf-perimetres { flex: none; display: grid; grid-template-columns: repeat(4, max-content); }
+  .hf-bande-agregats { padding-left: 16px; min-height: 24px; }
   .hf-ruban .hf-indicateur { flex: none; min-width: 0; padding: 6px 12px 4px; border-bottom-width: 3px; scroll-snap-align: start; }
-  .hf-ruban .hf-indicateur:first-child { padding-left: 16px; }
+  .hf-ruban .hf-indicateur:first-of-type { padding-left: 16px; }
   .hf-ruban .hf-indicateur .detail:not(.hf-vote) { display: none; }
   .hf-ruban .hf-indicateur .libelle { flex-wrap: nowrap; white-space: nowrap; }
   .hf-indicateur .valeur { font-size: 17px; white-space: nowrap; }

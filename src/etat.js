@@ -63,7 +63,8 @@ import { videoDisponible } from './video.js';
 // des titres de colonnes (bouton « i », 0.24.0) : src/arborescences.js.
 export const PANNEAUX_COLONNES = ['colonne-financeurs', 'colonne-modes', 'colonne-offreurs', 'colonne-intermediaires', 'colonne-destinations'];
 // Fenêtres « i » des tuiles du bandeau (lot 6, version 0.47.0) : src/contexte.js.
-export const PANNEAUX_INFO = ['info-csbm', 'info-ondam', 'info-dcsi', 'info-pathologies', 'info-reste_a_charge', 'info-importations'];
+// fenêtre « i » à onglets (version 0.72.0) : « info-agregats » ouvre l'onglet « 3 agrégats »
+export const PANNEAUX_INFO = ['info-agregats', 'info-csbm', 'info-ondam', 'info-dcsi', 'info-pathologies', 'info-reste_a_charge', 'info-importations'];
 export const PANNEAUX = ['tableau', 'limites', 'explorer', 'parcours', 'video', 'aide', ...PANNEAUX_COLONNES, ...PANNEAUX_INFO];
 // Lectures guidées : la démo générale (« parcours=demo », ou le raccourci
 // « ?demo »), les parcours thématiques et les questions d'« Explorer ». Les

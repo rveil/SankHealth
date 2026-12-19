@@ -68,7 +68,7 @@ test('classeur : sources, écarts, Lisez-moi et comparaison', () => {
   assert.ok(sources.slice(1).every(l => l[0] && l[1]));
   assert.equal(ecarts.length - 1, assemblerEcarts(donnees).total, 'tous les écarts');
   const texte = lm.map(l => l.join(' : ')).join('\n');
-  for (const attendu of [donnees.site.version, '2025 (données provisoires)', 'vue filtrée : Ménages', '2023 → 2025', 'Couleurs : neutre', 'http://exemple/?a=b', 'Citation recommandée : Raphaël Veil, « Les flux financiers de la santé en France », version ' + donnees.site.version, '10 décembre 2026']) {
+  for (const attendu of [donnees.site.version, '2025 (données provisoires)', 'vue filtrée : Ménages', '2023 → 2025', 'Couleurs : neutre', 'http://exemple/?a=b', 'Citation recommandée : Raphaël Veil, « Les flux financiers du système de santé français », version ' + donnees.site.version, '10 décembre 2026']) {
     assert.ok(texte.includes(attendu), 'Lisez-moi : ' + attendu);
   }
   const total = lm.find(l => l[0] === 'Total de la vue (Md€)')[1];
@@ -223,7 +223,7 @@ test('images : cadrées sur le dessin, marges régulières, pied dans l’image 
         // l'image n'est pas plus large que la fenêtre de dessin, et recadrée (pas de vide à droite)
         assert.ok(m.w <= largeurVue, `${nom} : image ${m.w} ≤ dessin ${largeurVue}`);
         assert.ok(m.marges.droite <= 130 || m.w <= 600, `${nom} : pas de vide à droite (${m.marges.droite})`);
-        assert.match(texte, /Les flux financiers de la santé en France/);
+        assert.match(texte, /Les flux financiers du système de santé français/);
         assert.ok(m.lignesPied >= 2, 'pied : sources et signature');
         largeurs[nom] = m.w;
         // PNG : même cadrage, échelle 2
@@ -300,7 +300,7 @@ test('mode intégrable : le seul diagramme, lien vers le site complet, citation,
       assert.ok(href.includes('perimetre=ondam') && href.includes('annee=2023') && !href.includes('integre'), href);
       assert.equal(await lien.getAttribute('target'), '_blank');
       assert.equal(await lien.getAttribute('rel'), 'noopener');
-      assert.match(await pied.textContent(), /Citation : Raphaël Veil, « Les flux financiers de la santé en France », version \d+\.\d+\.\d+, mise à jour le .*, https:\/\/rveil\.github\.io\/SankHealth\//);
+      assert.match(await pied.textContent(), /Citation : Raphaël Veil, « Les flux financiers du système de santé français », version \d+\.\d+\.\d+, mise à jour le .*, https:\/\/rveil\.github\.io\/SankHealth\//);
       assert.equal(await debordement(page), 0, `${w} : aucun débordement`);
       // pied entièrement visible dans la fenêtre
       const boite = await pied.boundingBox();
@@ -413,7 +413,7 @@ test('impression : feuille de style de la vue et de la fiche, sans débordement,
       assert.equal(m.diagramme, false, 'seule la fiche est imprimée');
       assert.ok(m.corps, 'texte de la fiche');
       assert.equal(m.boutons, false);
-      assert.equal(m.entete, 'Les flux financiers de la santé en France');
+      assert.equal(m.entete, 'Les flux financiers du système de santé français');
       assert.match(m.texte, /Pharmacies/);
       assert.match(m.texte, /sources/i);
       // tous les onglets à l'impression (version 0.71.0), chacun sous son titre

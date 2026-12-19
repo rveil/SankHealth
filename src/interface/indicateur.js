@@ -1,8 +1,12 @@
-// Fenêtre « i » d'une tuile du bandeau (lot 6, version 0.47.0) : nature,
+// Fenêtre « i » des tuiles du bandeau (lot 6, version 0.47.0) : nature,
 // montant et contexte de l'année, définition, usages, champ (ce que
-// l'indicateur comprend et ne comprend pas), schéma commun des trois agrégats,
-// graphique de contexte et sources. Même mécanisme que « Limites » (Fenetre :
-// focus piégé, Échap, retour au bouton « i »).
+// l'indicateur comprend et ne comprend pas), graphique de contexte et sources.
+// Même mécanisme que « Limites » (Fenetre : focus piégé, Échap, retour au
+// bouton « i »). Depuis la version 0.72.0, une seule fenêtre à onglets (motif
+// ARIA « tablist ») : « 3 agrégats » (schéma commun de la CSBM, de l'ONDAM et
+// de la DCSi, qui n'est plus qu'à cet endroit), puis une entrée par tuile ; le
+// « i » d'une tuile, ou la bande « Un même sujet, 3 agrégats ? », l'ouvre sur
+// l'onglet voulu (state.panneau « info-<onglet> », dans l'adresse).
 //
 // Textes : data/textes.json, clé « bandeau » (aucun chiffre écrit à la main ;
 // gabarits remplis ici). Chiffres : src/contexte.js et src/pathologies-vue.js.
@@ -43,8 +47,7 @@ export function contenuIndicateur(app, tuile) {
     c.montant = fmt(Y[tuile]);
     c.statut = provenance(A[tuile]).statut;
     c.contexte = ligneContexte(M, D, tuile, S.year);
-    c.emboitement = emboitement(M, D, S.year);
-    c.sources.push(A[tuile].source, ...(c.contexte ? c.contexte.sources : []), ...c.emboitement.sources);
+    c.sources.push(A[tuile].source, ...(c.contexte ? c.contexte.sources : []));
     // série du total en euros courants, pour la courbe et son repère d'inflation (version 0.66.0)
     c.serie = Object.keys(M.YEARS).sort().filter(a => D.agregats.annees[a] && D.agregats.annees[a][tuile])
       .map(a => ({ annee: +a, valeur: M.YEARS[a][tuile], provisoire: !!M.YEARS[a].provisoire, prov: provenance(D.agregats.annees[a][tuile]) }));
@@ -91,9 +94,65 @@ export function contenuIndicateur(app, tuile) {
   return c;
 }
 
+// Onglets de la fenêtre (version 0.72.0), dans l'ordre du bandeau.
+export const ONGLETS_INFO = [
+  { id: 'agregats', libelle: '3 agrégats' }, { id: 'csbm', libelle: 'CSBM' }, { id: 'ondam', libelle: 'ONDAM' }, { id: 'dcsi', libelle: 'DCSi' },
+  { id: 'pathologies', libelle: 'Pathologies' }, { id: 'reste_a_charge', libelle: 'Reste à charge' }, { id: 'importations', libelle: 'Importations' },
+];
+
+// Rangée d'onglets : flèches gauche et droite, Début et Fin (sélection automatique, le focus suit).
+function OngletsInfo({ app, actif }) {
+  const onglets = ONGLETS_INFO.filter(o => o.id !== 'pathologies' || app.props.modele.PATHOLOGIES);
+  const choisir = (id, apres) => app.setState({ panneau: 'info-' + id }, apres);
+  const clavier = e => {
+    const i = onglets.findIndex(o => o.id === actif), n = onglets.length;
+    const j = { ArrowRight: i + 1, ArrowLeft: i - 1 + n, Home: 0, End: n - 1 }[e.key];
+    if (j == null) return;
+    e.preventDefault(); e.stopPropagation();
+    const cible = onglets[j % n];
+    choisir(cible.id, () => { const b = document.getElementById('hf-info-onglet-' + cible.id); if (b) b.focus(); });
+  };
+  return html`<div class="hf-info-onglets" role="tablist" aria-label="Indicateurs du bandeau" onKeyDown=${clavier}>
+    ${onglets.map(o => html`<button type="button" role="tab" key=${o.id} id=${'hf-info-onglet-' + o.id} class="hf-onglet" data-info-onglet=${o.id}
+      aria-selected=${o.id === actif ? 'true' : 'false'} aria-controls="hf-info-panneau" tabindex=${o.id === actif ? '0' : '-1'}
+      onClick=${() => choisir(o.id)}>${o.libelle}</button>`)}
+  </div>`;
+}
+
+// Onglet « 3 agrégats » : schéma d'emboîtement de la CSBM, de l'ONDAM et de la DCSi, et sa lecture.
+function ContenuAgregats({ app, fermer }) {
+  const { modele: M, donnees: D } = app.props, S = app.state;
+  const T = D.textes.bandeau, e = emboitement(M, D, S.year), titreId = 'hf-indicateur-titre';
+  const sources = [...new Set(e.sources.filter(Boolean))].map(id => ({ id, ...(D.sources.sources[id] || {}) })).filter(x => x.libelle);
+  return html`
+      <div class="tete">
+        <div class="tete-ligne">
+          <div>
+            <div class="nature"><span class="type">${T.agregats.nature}</span></div>
+            <h2 id=${titreId}>${T.agregats.titre}</h2>
+          </div>
+          <button type="button" class="hf-fermer" data-focus-initial onClick=${fermer} aria-label=${`Fermer la fenêtre « ${T.agregats.titre} »`}>×</button>
+        </div>
+        <${OngletsInfo} app=${app} actif="agregats" />
+      </div>
+      <div class="corps" id="hf-info-panneau" role="tabpanel" aria-labelledby="hf-info-onglet-agregats" tabindex="0">
+        <p class="texte">${T.agregats.introduction}</p>
+        <${SchemaEmboitement} e=${e} textes=${T.schema} message=${messageEmboitement(e)} />
+        <div class="rubrique">Sources</div>
+        <div class="sources">
+          ${sources.map(x => (x.url
+            ? html`<a key=${x.id} href=${x.url} target="_blank" rel="noopener">↗ ${x.libelle}<span class="hf-invisible"> (nouvel onglet)</span></a>`
+            : html`<span key=${x.id}>${x.libelle}</span>`))}
+        </div>
+      </div>`;
+}
+
 export function FenetreIndicateur({ app, fermer }) {
   const S = app.state, M = app.props.modele;
   const tuile = tuileDuPanneau(S.panneau);
+  if (tuile === 'agregats') {
+    return html`<${Fenetre} titreId="hf-indicateur-titre" classe="large hf-indicateur-fenetre" fermer=${fermer}><${ContenuAgregats} app=${app} fermer=${fermer} /><//>`;
+  }
   const c = tuile ? contenuIndicateur(app, tuile) : null;
   if (!c) return null;
   const t = c.textes, titreId = 'hf-indicateur-titre';
@@ -122,6 +181,7 @@ export function FenetreIndicateur({ app, fermer }) {
           </div>
           <button type="button" class="hf-fermer" data-focus-initial onClick=${fermer} aria-label=${`Fermer la fenêtre « ${c.titre} »`}>×</button>
         </div>
+        <${OngletsInfo} app=${app} actif=${tuile} />
         <div class="chiffres">
           <div>
             <div class="chiffre-libelle">${c.annee}${c.provisoire ? ' (provisoire)' : ''}${c.decalee ? ' (dernière année publiée)' : ''}</div>
@@ -140,7 +200,7 @@ export function FenetreIndicateur({ app, fermer }) {
           </div>` : null}
         </div>
       </div>
-      <div class="corps">
+      <div class="corps" id="hf-info-panneau" role="tabpanel" aria-labelledby=${'hf-info-onglet-' + tuile} tabindex="0">
         <div class="rubrique">Définition</div>
         <p class="texte">${t.definition}</p>
         <div class="rubrique">À quoi sert-il</div>
@@ -155,7 +215,6 @@ export function FenetreIndicateur({ app, fermer }) {
         </div>` : null}
         ${c.vote && c.vote.length ? html`<${SerieOndamVote} serie=${c.vote} annee=${S.year} textes=${app.props.donnees.textes.ondam_vote} />` : null}
         ${graphique}
-        ${c.emboitement ? html`<${SchemaEmboitement} e=${c.emboitement} textes=${c.schema} message=${messageEmboitement(c.emboitement)} />` : null}
         ${t.licence ? html`<p class="hf-graphique-note hf-licence">${t.licence}</p>` : null}
         <div class="rubrique">Sources</div>
         <div class="sources">

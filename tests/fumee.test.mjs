@@ -60,7 +60,7 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       const reponse = await page.goto(origine + PREFIXE);
       assert.equal(reponse.status(), 200);
       await page.waitForSelector('[data-noeud]', { timeout: 30000 });
-      assert.equal(await page.title(), 'Les flux financiers de la santé en France');
+      assert.equal(await page.title(), 'Les flux financiers du système de santé français');
       assert.equal(await page.locator('html').getAttribute('lang'), 'fr');
       assert.ok(await liens.count() > 20);
       // trois périmètres et la vue « Pathologies » (version 0.46.0), deux indicateurs

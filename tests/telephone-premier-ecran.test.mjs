@@ -18,7 +18,7 @@ test('téléphone : ruban des tuiles, listes de l’année, dessin dans le premi
     // ruban : une ligne, six tuiles, défilement horizontal interne, sans débordement de la page
     const ruban = await page.evaluate(() => {
       const r = document.querySelector('.hf-ruban'), tuiles = [...r.querySelectorAll('.hf-indicateur')];
-      return { n: tuiles.length, lignes: new Set(tuiles.map(x => Math.round(x.getBoundingClientRect().top))).size, defile: r.scrollWidth > r.clientWidth, dernier: tuiles.at(-1).textContent };
+      return { n: tuiles.length, lignes: new Set(tuiles.map(x => Math.round(x.getBoundingClientRect().bottom))).size, defile: r.scrollWidth > r.clientWidth, dernier: tuiles.at(-1).textContent };
     });
     assert.equal(ruban.n, 6);
     assert.equal(ruban.lignes, 1, 'une seule ligne');

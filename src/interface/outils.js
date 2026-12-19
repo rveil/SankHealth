@@ -20,7 +20,7 @@ export function BarreOutils({ app, filtres }) {
   const bascule = (cle, id, libelle, compte, classe = cle) => html`<button type="button" class=${'hf-outil hf-bascule-panneau hf-bascule-' + classe} aria-expanded=${S[cle] ? 'true' : 'false'} aria-controls=${id}
     onClick=${() => app.setState({ [cle]: !S[cle] })}>${libelle}${compte ? html`<span class="hf-invisible">${compte}</span>` : null} <span aria-hidden="true">${S[cle] ? '▴' : '▾'}</span></button>`;
   return html`<div class="hf-outils" id="hf-barre-outils" hidden=${!!S.barreMasquee && !S.presentation}>
-    <span class="hf-titre-presentation">${perim.libelle} ${S.year} · Les flux financiers de la santé en France</span>
+    <span class="hf-titre-presentation">${perim.libelle} ${S.year} · Les flux financiers du système de santé français</span>
     <div class="hf-outils-telephone">
       ${bascule('filtresOuverts', 'hf-filtres', `Filtres${n ? ` (${n})` : ''}`, n ? ` : ${n} filtre${n > 1 ? 's' : ''} actif${n > 1 ? 's' : ''}` : '')}
       ${bascule('reglagesOuverts', 'hf-section-apparence', 'Apparence', '')}

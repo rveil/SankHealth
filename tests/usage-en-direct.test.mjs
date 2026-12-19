@@ -318,7 +318,7 @@ test('clavier, tableau des flux, exports, présentation, légende', { skip: SAUT
       const plat = texte.replace(/<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
       assert.match(plat, /Sources.{1,8}DREES \(édition \d{4}\), CCSS, .* autres organismes \(voir «.Sources et méthodes.»\)/);
       if (PROV) assert.match(plat, /données provisoires/, 'caractère provisoire dans l’image exportée');
-      assert.match(plat, /Les flux financiers de la santé en France CSBM/, 'titre : vue, périmètre, année');
+      assert.match(plat, /Les flux financiers du système de santé français CSBM/, 'titre : vue, périmètre, année');
       assert.match(texte, /translate\(-?[\d.]+,-?[\d.]+\) scale\(1\)/);
       assert.ok(!/tabindex/.test(texte));
       const [png] = await Promise.all([page.waitForEvent('download', { timeout: 30000 }), partager(page, /Image PNG/)]);
@@ -480,7 +480,8 @@ test('page d’arrivée : un seul écran, volet replié, étiquettes, menu, lég
         // toujours visibles, trois couleurs, « Éditorial » et trois titres de colonnes-bascules
         // 36 depuis la version 0.71.0 : « Légende » et « Sources » (bande de consigne) à la place de « Légende et sources »,
         // « Télécharger » et « Partager » à la place d'« Exporter » ; les en-têtes des colonnes optionnelles, masqués, ne comptent plus
-        assert.ok(m.commandes <= 36, `${m.commandes} commandes visibles à l’arrivée`);
+        // 37 depuis la version 0.72.0 : bande « Un même sujet, 3 agrégats ? »
+        assert.ok(m.commandes <= 37, `${m.commandes} commandes visibles à l’arrivée`);
         await contexte.close();
       });
     }

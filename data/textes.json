@@ -338,6 +338,12 @@
   },
   "bandeau": {
     "description": "Textes des fenêtres « i » des tuiles du bandeau (lot 6, version 0.47.0 ; titres-messages depuis la version 0.49.0) : nature, définition, usages, champ, schéma commun et graphiques. Aucun chiffre écrit à la main : les gabarits {…} sont remplis par src/interface/indicateur.js et src/interface/graphiques-contexte.js à partir des données (src/contexte.js).",
+    "agregats": {
+      "nature": "Un même sujet, trois agrégats",
+      "titre": "CSBM, ONDAM et DCSi : trois mesures de la dépense de santé",
+      "introduction": "La CSBM, l’ONDAM et la DCSi mesurent la dépense de santé sous trois angles. La consommation de soins et de biens médicaux (CSBM) retient les soins et les biens consommés, quel qu’en soit le financeur ; l’objectif national des dépenses d’assurance maladie (ONDAM) est le budget voté par le Parlement pour les régimes obligatoires, médico-social et indemnités journalières compris ; la dépense courante de santé au sens international (DCSi) ajoute à la CSBM les soins de longue durée, la prévention et la gouvernance, pour les comparaisons entre pays. Ils se recouvrent en grande partie sans se confondre : le schéma montre ce qu’ils ont en commun et ce qui les distingue.",
+      "a_valider": true
+    },
     "schema": {
       "titre": "{commun} en commun entre la CSBM et l’ONDAM en {annee} : {part_csbm} de la CSBM, {part_ondam} de l’ONDAM",
       "lecture": "Trois barres à la même échelle, en milliards d’euros, alignées sur leur partie commune (en bleu) : la CSBM financée par l’ONDAM. Chaque barre égale son agrégat publié ; aucun écart n’est réparti.",

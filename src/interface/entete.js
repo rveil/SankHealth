@@ -17,8 +17,8 @@ const ESPACE = '\u00a0';
 export function Entete({ app }) {
   return html`<header class="hf-entete">
     <div class="hf-titre">
-      <h1>Les flux financiers de la santé en France</h1>
-      <p class="chapo">Survolez un bloc pour ses montants, cliquez pour sa fiche, à nouveau pour zoomer.</p>
+      <h1>Les flux financiers du système de santé français : d’où vient l’argent, et <span class="hf-insecable">où va-t-il ?</span></h1>
+      <p class="chapo">Survolez un bloc pour voir les flux et les montants, cliquez dessus pour ouvrir sa fiche détaillée, cliquez à nouveau pour zoomer et explorer son contenu.</p>
     </div>
     <div class="hf-entrees">
       ${videoDisponible() ? html`<button type="button" class="hf-outil hf-video-bouton" aria-haspopup="dialog" title="Vidéo de présentation, sous-titrée" onClick=${() => app.setState({ panneau: 'video' })}>Vidéo</button>` : null}
@@ -69,6 +69,8 @@ export function Bandeau({ app, bandeau }) {
   return html`<section class="hf-indicateurs" aria-label="Périmètre, indicateurs clés et année">
     <div class="hf-ruban">
     <div class="hf-perimetres" role="group" aria-label="Périmètre">
+      ${S.integre ? null : html`<button type="button" class="hf-bande-agregats" data-tuile="agregats" aria-haspopup="dialog"
+        title="CSBM, ONDAM et DCSi : ce qu’ils ont en commun et ce qui les distingue" onClick=${() => app.setState({ panneau: 'info-agregats' })}>Un même sujet, 3 agrégats\u00a0? <span aria-hidden="true">›</span></button>`}
       ${choixPerimetre.map(k => html`<div class=${'hf-indicateur choix' + (S.perimetre === k.id ? ' actif' : '') + (k.ctx ? ' avec-contexte' : '')} key=${k.id}>
         <div class="libelle"><button type="button" class="hf-puce hf-choix" aria-pressed=${S.perimetre === k.id ? 'true' : 'false'} aria-describedby=${'hf-ind-' + k.id} onClick=${() => app.choisirPerimetre(k.id)}>${k.libelle}</button>${boutonInfo(k.id, k.libelle)}</div>
         <div id=${'hf-ind-' + k.id}>
