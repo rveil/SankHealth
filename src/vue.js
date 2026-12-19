@@ -348,10 +348,10 @@ export function libelleNoeudFiltre(modele, id) {
 // change pas la référence. Articles et accords écrits dans la table, non
 // déduits du nom. { le, de, a } : « la CSBM », « de la CSBM », « à la CSBM ».
 export const ARTICLES_PERIMETRES = {
-  csbm: { le: 'la CSBM', de: 'de la CSBM', a: 'à la CSBM', court: 'CSBM', filtre: { le: 'la CSBM filtrée', de: 'de la CSBM filtrée', a: 'à la CSBM filtrée', court: 'CSBM filtrée' } },
+  csbm: { le: 'la CSBM', de: 'de la CSBM', a: 'à la CSBM', court: 'CSBM', accord: 'e', filtre: { le: 'la CSBM filtrée', de: 'de la CSBM filtrée', a: 'à la CSBM filtrée', court: 'CSBM filtrée' } },
   ondam: { le: 'l’ONDAM', de: 'de l’ONDAM', a: 'à l’ONDAM', court: 'ONDAM', filtre: { le: 'l’ONDAM filtré', de: 'de l’ONDAM filtré', a: 'à l’ONDAM filtré', court: 'ONDAM filtré' } },
-  dcsi: { le: 'la DCSi', de: 'de la DCSi', a: 'à la DCSi', court: 'DCSi', filtre: { le: 'la DCSi filtrée', de: 'de la DCSi filtrée', a: 'à la DCSi filtrée', court: 'DCSi filtrée' } },
-  pathologies: { le: 'les dépenses remboursées par pathologie', de: 'des dépenses remboursées par pathologie', a: 'aux dépenses remboursées par pathologie', court: 'Dépenses remboursées par pathologie',
+  dcsi: { le: 'la DCSi', de: 'de la DCSi', a: 'à la DCSi', court: 'DCSi', accord: 'e', filtre: { le: 'la DCSi filtrée', de: 'de la DCSi filtrée', a: 'à la DCSi filtrée', court: 'DCSi filtrée' } },
+  pathologies: { le: 'les dépenses remboursées par pathologie', de: 'des dépenses remboursées par pathologie', a: 'aux dépenses remboursées par pathologie', court: 'Dépenses remboursées par pathologie', accord: 'es',
     filtre: { le: 'les dépenses remboursées par pathologie filtrées', de: 'des dépenses remboursées par pathologie filtrées', a: 'aux dépenses remboursées par pathologie filtrées', court: 'Dépenses remboursées par pathologie filtrées' } },
 };
 export function nomsReferences(modele, e) {

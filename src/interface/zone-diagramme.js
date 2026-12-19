@@ -16,7 +16,7 @@ import { LIBELLES_STATUT } from '../statut.js';
 import { legendeDeLaVue } from '../legende.js';
 import { blocSelectionne, cheminAffiche, zoomUtile, secteursProposes } from '../navigation.js';
 import { secteursActifs } from '../etat.js';
-import { libelleFiltres, libelleNoeudFiltre, libelleCourtFiltre } from '../vue.js';
+import { libelleFiltres, libelleNoeudFiltre, libelleCourtFiltre, ARTICLES_PERIMETRES } from '../vue.js';
 import { titreFiltre } from './filtres-barre.js';
 import { CHAMP_FILTRE } from '../niveaux-colonnes.js';
 import { PRORATA } from '../filtres.js';
@@ -70,7 +70,9 @@ export function BandeauVue({ app, filtres, fiche, dePerim }) {
   // sur un bloc ne déplace pas le dessin (le second, au même endroit, zoome)
   if (!ariane && !actifs) return null;
   const isole = !!(filtres && filtres.entite);
-  return html`<div class=${'hf-bandeau hf-bandeau-vue' + (ariane ? ' hf-entite' : '') + (isole ? ' isole' : '')}>${ariane}${actifs}</div>`;
+  // commandes masquées : le fil d'Ariane rappelle en tête le périmètre et l'année
+  const ctx = ariane && app.commandesMasquees() ? html`<span class="hf-contexte-vue">${contexteVue(app)}</span>` : null;
+  return html`<div class=${'hf-bandeau hf-bandeau-vue' + (ariane ? ' hf-entite' : '') + (isole ? ' isole' : '')}>${ctx}${ariane}${actifs}</div>`;
 }
 
 // Bandeau de la comparaison d'années : écart total, limites, légende des couleurs.
@@ -215,7 +217,7 @@ export function Scene({ app, diagramme, fiche, filtreFiche, ficheRepliee, dePeri
     </div>
     ${!S.integre && !S.impression ? html`<div class="hf-zoom-flottant" role="group" aria-label="Barre d’outils et zoom" hidden=${tableau}>
       <button type="button" class="hf-icone hf-bascule-barre" aria-controls="hf-barre-outils" aria-expanded=${S.barreMasquee ? 'false' : 'true'}
-        aria-label=${S.barreMasquee ? 'Afficher la barre d’outils' : 'Masquer la barre d’outils'} title=${S.barreMasquee ? 'Afficher la barre d’outils' : 'Masquer la barre d’outils'}
+        aria-label=${S.barreMasquee ? 'Afficher les commandes' : 'Masquer les commandes'} title=${S.barreMasquee ? 'Afficher les commandes' : 'Masquer les commandes'}
         onClick=${() => app.setState({ barreMasquee: !S.barreMasquee })}><span aria-hidden="true">\u2630</span></button>
       <button type="button" class="hf-icone" aria-label="Zoom avant" title="Zoom avant" onClick=${() => app.zoomer(1.25)}><span aria-hidden="true">+</span></button>
       <button type="button" class="hf-icone" aria-label="Zoom arrière" title="Zoom arrière" onClick=${() => app.zoomer(1 / 1.25)}><span aria-hidden="true">−</span></button>
@@ -306,6 +308,13 @@ function ContenuLegende({ app }) {
 // lecture à gauche, les boutons « Légende » et « Sources » à droite, chacun
 // ouvrant son panneau (state.panneauBande). Elle remplace le bandeau
 // « Légende et sources » du pied.
+// Contexte de la vue quand les commandes sont masquées : « CSBM 2025 », « CSBM 2025 comparée à 2021 ».
+export function contexteVue(app) {
+  const S = app.state, M = app.props.modele;
+  const accord = (ARTICLES_PERIMETRES[S.perimetre] || {}).accord || '';
+  return `${M.PERIMETRES[S.perimetre].libelle} ${app.anneeVue()}${app.comparaison ? ` comparé${accord} à ${app.comparaison.annee}` : ''}`;
+}
+
 export function BandeConsigne({ app }) {
   const S = app.state;
   if (S.integre) return null;
@@ -314,7 +323,7 @@ export function BandeConsigne({ app }) {
     aria-expanded=${ouvert === cle ? 'true' : 'false'} aria-controls=${'hf-panneau-' + cle}
     onClick=${() => app.setState({ panneauBande: ouvert === cle ? null : cle })}>${libelle} <span aria-hidden="true">${ouvert === cle ? '▴' : '▾'}</span></button>`;
   return html`<div class="hf-consigne">
-    <p class="hf-consigne-texte"><span class="hf-consigne-long">Lire de gauche à droite${NB}: </span><span class="hf-consigne-coeur">${CONSIGNES[S.perimetre] || CONSIGNES.csbm}</span><span class="hf-consigne-long"> · <a href="lisez-moi.html">Comment lire ce diagramme</a></span></p>
+    <p class="hf-consigne-texte">${app.commandesMasquees() && !(S.entite && app.vue && app.vue.entite) ? html`<span class="hf-contexte-vue">${contexteVue(app)}</span>` : null}<span class="hf-consigne-long">Lire de gauche à droite${NB}: </span><span class="hf-consigne-coeur">${CONSIGNES[S.perimetre] || CONSIGNES.csbm}</span><span class="hf-consigne-long"> · <a href="lisez-moi.html">Comment lire ce diagramme</a></span></p>
     <div class="hf-consigne-boutons">${bouton('legende', 'Légende')}${bouton('sources', 'Sources')}</div>
     <div class="hf-bande-panneau hf-legende-panneau" id="hf-panneau-legende" role="region" aria-label="Légende de la vue" hidden=${ouvert !== 'legende'}>
       ${ouvert === 'legende' ? html`<${ContenuLegende} app=${app} />` : null}

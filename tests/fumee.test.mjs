@@ -192,7 +192,7 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       assert.equal(await montantsFlux.count(), 0);
       await filtrer(page, 'off', 'spec_orl');
       assert.ok(await montantsFlux.count() > 0, 'montants des flux du bloc filtré');
-      assert.match(await page.locator('[data-filtre="off"] .hf-filtre-valeur').textContent(), /Oto-rhino-laryngologie/);
+      assert.match(await page.locator('[data-filtre="off"] .hf-filtre-bouton').textContent(), /Oto-rhino-laryngologie/, 'nom complet dans le nom accessible');
       await page.locator('[data-filtre="off"] .hf-filtre-retirer').click();
       assert.equal(await montantsFlux.count(), 0);
     });

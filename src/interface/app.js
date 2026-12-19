@@ -71,7 +71,7 @@ export class App extends Component {
       Wc: 1400, Hc: 720, marge: 24,
       ...adresse,
       hoverNode: null,
-      filtresOuverts: false, reglagesOuverts: false, barreMasquee: false, diffuserOuvert: false, menuPartager: false, ficheDepliee: false, ongletFiche: 'essentiel', ...ouverturesDeLEtat(props.donnees, adresse), panneauBande: null, presentation: false, exportEnCours: false, lienCopie: null, codeCopie: null, impression: null,
+      filtresOuverts: false, reglagesOuverts: false, diffuserOuvert: false, menuPartager: false, ficheDepliee: false, ongletFiche: 'essentiel', ...ouverturesDeLEtat(props.donnees, adresse), panneauBande: null, presentation: false, exportEnCours: false, lienCopie: null, codeCopie: null, impression: null,
       z: 1, px: 0, py: 0, yOver: {},
     };
     this.importations = {};
@@ -675,6 +675,9 @@ export class App extends Component {
     }
     return this.cacheSurvol.par[id];
   }
+  // Commandes masquées (bouton ☰ du groupe de zoom, version 0.72.0) : bandeau
+  // des tuiles et barre d'outils repliés ; le diagramme gagne leur hauteur.
+  commandesMasquees() { const S = this.state; return !!S.barreMasquee && !S.presentation && !S.integre; }
   // Habillage des couleurs d'écart : celui de la palette du diagramme.
   habillageEcart() { return this.state.theme === 'editorial' && !this.state.impression ? 'sombre' : 'clair'; }
   // Comparaison d'années : la couleur d'un flux dit le sens de son écart, y
@@ -793,7 +796,7 @@ export class App extends Component {
       <a class="hf-evitement" href="#hf-diagramme" onClick=${this.allerAuDiagramme}>Aller au diagramme</a>
       <${Entete} app=${this} />
 
-      <${Bandeau} app=${this} bandeau=${bandeau} />
+      ${this.commandesMasquees() ? null : html`<${Bandeau} app=${this} bandeau=${bandeau} />`}
 
       <main class="hf-principal">
         <div class="hf-impression-entete" aria-hidden="true">

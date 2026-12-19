@@ -1333,3 +1333,44 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 
 /* onglets de la fenêtre « i » regroupés (version 0.72.0) : filets fins entre les groupes */
 .hf-onglets-sep { flex: none; width: 1px; align-self: stretch; margin: 8px 6px; background: var(--line); }
+/* commandes masquées (version 0.72.0) : contexte de la vue en tête du fil d'Ariane ou de la consigne */
+.hf-contexte-vue { font-weight: 700; color: var(--ink); margin-right: 10px; white-space: nowrap; }
+.hf-contexte-vue::after { content: '·'; margin-left: 10px; color: var(--muted); font-weight: 400; }
+
+/* ---- Barre d'outils sur une ligne dès 1024 px (version 0.72.0) ----
+   a) libellé court du bloc filtré (filtres-barre.js) ; b) valeurs tronquées, menus compressibles ;
+   c) intitulés de section masqués à l'écran (lus par les lecteurs d'écran) ; d) « Plein écran » en icône. */
+.hf-plein-ecran-signe { display: none; }
+@media (min-width: 1024px) {
+  .hf-outils { flex-wrap: nowrap; }
+  .hf-outils-section { flex-wrap: nowrap; min-width: 0; }
+  .hf-section-filtrer { flex: 0 1 auto; min-width: 0; }
+  .hf-section-filtrer .hf-filtre-menu { min-width: 0; flex: 0 1 auto; }
+  .hf-section-filtrer .hf-filtre-bouton { min-width: 0; max-width: 100%; }
+  .hf-filtre-valeur { min-width: 2.2em; }
+  .hf-section-apparence, .hf-section-diffuser { flex: none; }
+  .hf-section-apparence .hf-filtre-valeur { max-width: 7.5em; }
+}
+@media (min-width: 1024px) and (max-width: 1500px) {
+  .hf-filtre-valeur { max-width: 9em; }
+  .hf-outils .hf-section-titre { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+}
+@media (min-width: 1024px) and (max-width: 1280px) {
+  .hf-filtre-valeur { max-width: 6.5em; }
+  .hf-outils .hf-plein-ecran { padding-left: 9px; padding-right: 9px; }
+  .hf-outils .hf-plein-ecran-texte { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .hf-outils .hf-plein-ecran-signe { display: inline; }
+}
+.hf-titre-court { display: none; }
+@media (min-width: 1024px) { .hf-outils .hf-filtre-bouton { overflow: hidden; } }
+@media (min-width: 1024px) and (max-width: 1200px) {
+  .hf-outils .hf-titre-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .hf-outils .hf-titre-court { display: inline; }
+  .hf-outils { gap: 6px 10px; padding-left: 16px; padding-right: 16px; }
+}
+@media (min-width: 1024px) and (max-width: 1200px) {
+  .hf-outils .hf-filtre-bouton, .hf-outils .hf-outil { padding-left: 7px; padding-right: 7px; }
+  .hf-outils .hf-filtre-menu.actif .hf-filtre-bouton > [aria-hidden="true"]:last-child { display: none; }
+  .hf-outils .hf-filtre-retirer { padding: 0 6px; }
+  .hf-outils .hf-outils-section { gap: 5px; }
+}

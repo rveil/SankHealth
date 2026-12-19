@@ -146,3 +146,41 @@ test('panneau Légende : aucun élément ne dépasse, avec et sans comparaison ;
     }
   } finally { await env.fermer(); }
 });
+
+test('commandes masquées : bandeau et barre d’outils repliés, contexte de la vue, adresse', { skip: SAUT, timeout: 120000 }, async t => {
+  const env = await demarrer(t);
+  if (!env) return;
+  try {
+    const { page, journal, contexte } = await ouvrir(env, { viewport: { width: 1440, height: 900 }, volet: 'replie' });
+    await page.goto(env.adresse + '?annee=2025&comparer=2021&entite=agg_med&isoler=1');
+    await page.waitForSelector('.hf-comparaison');
+    const haut = async () => (await page.locator('.hf-diagramme').boundingBox()).height;
+    const avant = await haut();
+    const bouton = page.locator('.hf-bascule-barre');
+    assert.equal(await bouton.getAttribute('aria-label'), 'Masquer les commandes');
+    await bouton.click();
+    await page.waitForFunction(() => /commandes=masquees/.test(location.search));
+    assert.equal(await bouton.getAttribute('aria-label'), 'Afficher les commandes');
+    assert.equal(await bouton.getAttribute('title'), 'Afficher les commandes');
+    // masqués : tuiles et barre d'outils ; visibles : titre et boutons, comparaison, fil d'Ariane, consigne
+    assert.equal(await page.locator('.hf-indicateurs').count(), 0);
+    assert.ok(!(await page.locator('.hf-outils').isVisible()));
+    for (const s of ['.hf-entete h1', '.hf-entete >> text=Démo', '.hf-comparaison', '.hf-ariane', '.hf-consigne-texte', '[data-bande="legende"]']) assert.ok(await page.locator(s).first().isVisible(), s);
+    // contexte en tête du fil d'Ariane
+    assert.equal(await page.locator('.hf-bandeau-vue .hf-contexte-vue').textContent(), 'CSBM 2025 comparée à 2021');
+    await page.waitForTimeout(400);
+    const apres = await haut();
+    assert.ok(apres > avant + 100, `hauteur gagnée : ${avant} → ${apres}`);
+    // sans fil d'Ariane : le contexte passe dans la consigne ; l'adresse garde le choix
+    await page.goto(env.adresse + '?perimetre=ondam&commandes=masquees');
+    await page.waitForSelector('[data-noeud]');
+    assert.equal(await page.locator('.hf-consigne .hf-contexte-vue').textContent(), 'ONDAM 2025');
+    assert.equal(await page.locator('.hf-indicateurs').count(), 0);
+    await page.locator('.hf-bascule-barre').click();
+    await page.waitForFunction(() => !/commandes=/.test(location.search));
+    assert.equal(await page.locator('.hf-indicateurs').count(), 1);
+    assert.equal(await page.locator('.hf-contexte-vue').count(), 0);
+    assert.deepEqual(journal.erreurs, []);
+    await contexte.close();
+  } finally { await env.fermer(); }
+});
