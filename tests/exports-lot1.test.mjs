@@ -74,7 +74,14 @@ test('classeur : sources, écarts, Lisez-moi et comparaison', () => {
   const total = lm.find(l => l[0] === 'Total de la vue (Md€)')[1];
   assert.ok(Math.abs(total - graphe.total) < 1e-6);
   const noeuds = feuilleDe(feuilles, 'Nœuds');
-  assert.ok(noeuds[0].includes('Montant 2023 (Md€)') && noeuds[0].length === 12, 'colonnes de comparaison');
+  assert.ok(noeuds[0].includes('Montant 2023 (Md€)') && noeuds[0].length === 14, 'colonnes de comparaison');
+  assert.deepEqual(noeuds[0].slice(12), ['Écart à la référence (points, croissance du total de la vue)', 'Classe de couleur']);
+  const flux = feuilleDe(feuilles, 'Flux');
+  assert.ok(flux.slice(1).every(l => l.length === flux[0].length) && flux[0].at(-1) === 'Classe de couleur');
+  assert.ok(flux.slice(1).every(l => l.at(-2) === null), 'flux sans écart connu : pas de points');
+  // secu : +10 % contre +50 % pour le total, soit 40 points en dessous
+  const secu = noeuds.find(l => l[0] === 'secu');
+  assert.deepEqual(secu.slice(12), [-40, 'Plus de 15 points en dessous de l’ensemble']);
   assert.equal(noeuds.find(l => l[0] === 'secu')[9], 10);
 });
 

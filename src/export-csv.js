@@ -6,6 +6,7 @@
 
 import { LIBELLES_STATUT } from './statut.js';
 import { sourcesDuNoeud } from './fiches.js';
+import { classeDuFlux, classeDesPoints, ecartEnPoints, libelleClasse, tauxReference, typeReference } from './differentiel.js';
 
 export const BOM = '﻿';
 export const SEPARATEUR = ';';
@@ -50,17 +51,30 @@ export function lignesCsv({ graphe, modele, donnees, annee, perimetre, filtre = 
   const donneesAnnee = [modele.YEARS[annee] && modele.YEARS[annee].provisoire ? 'provisoires' : '', filtre].filter(Boolean).join(' ; ');
   // comparaison d'années : trois colonnes de plus (montant de référence, écarts)
   const c = comparaison;
-  const enPlus = e => (c ? [e ? nombreFr(e.ref) : '', e ? nombreFr(e.ecart) : '', e && e.pct != null ? (100 * e.pct).toFixed(1).replace('.', ',') : ''] : []);
-  const lignes = [c ? [...ENTETES, `Montant ${c.annee}`, `Écart ${c.annee}-${annee} (Md€, euros courants)`, `Écart ${c.annee}-${annee} (%)`] : ENTETES];
+  // et (version 0.72.0) écart à la référence en points et classe du dégradé
+  const taux = tauxReference(c), type = typeReference(c);
+  const fr1 = v => (v == null ? '' : v.toFixed(1).replace('.', ','));
+  // classe : celle du flux (dégradé, ou 'aval') ; pour un nœud, déduite de
+  // l'écart ; '' pour un nœud d'écart (sans classe)
+  const enPlus = (e, classe = null) => {
+    if (!c) return [];
+    const p = ecartEnPoints(e, taux);
+    const k = classe === null ? (p != null ? classeDesPoints(p) : '') : classe;
+    return [e ? nombreFr(e.ref) : '', e ? nombreFr(e.ecart) : '', e && e.pct != null ? (100 * e.pct).toFixed(1).replace('.', ',') : '',
+      k && k !== 'aval' ? fr1(p) : '', k ? libelleClasse(k, type) : ''];
+  };
+  const refTexte = type === 'inflation' ? `inflation ${c ? c.annee : ''}-${annee}` : 'croissance du total de la vue';
+  const lignes = [c ? [...ENTETES, `Montant ${c.annee}`, `Écart ${c.annee}-${annee} (Md€, euros courants)`, `Écart ${c.annee}-${annee} (%)`,
+    `Écart à la référence (points, ${refTexte})`, 'Classe de couleur'] : ENTETES];
   for (const n of noeuds) {
     lignes.push(['Nœud', n.id, n.label, colonneDe(n.col, perimetre), '', '', nombreFr(n.value), 'Md€', annee, libPerimetre,
-      statut(n.prov), controle(n.prov), sources(n).join(' ; '), donneesAnnee, ...enPlus(c && c.noeuds[n.id])]);
+      statut(n.prov), controle(n.prov), sources(n).join(' ; '), donneesAnnee, ...enPlus(c && c.noeuds[n.id], n.kind === 'ecart' ? '' : null)]);
   }
   for (const l of flux) {
     const a = graphe.nodes[l.a], b = graphe.nodes[l.b];
     const src = [...new Set([...sources(a), ...sources(b)])];
     lignes.push(['Flux', l.a + '>' + l.b, a.label + ' → ' + b.label, '', a.label, b.label, nombreFr(l.value), 'Md€', annee, libPerimetre,
-      statut(l.prov), controle(l.prov), src.join(' ; '), donneesAnnee, ...enPlus(c && c.liens[l.a + '>' + l.b])]);
+      statut(l.prov), controle(l.prov), src.join(' ; '), donneesAnnee, ...enPlus(c && c.liens[l.a + '>' + l.b], c ? classeDuFlux(c, graphe, l) : null)]);
   }
   return lignes;
 }

@@ -6,6 +6,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
+import fs from 'node:fs';
 import path from 'node:path';
 import { chargerTout, lireTexte, RACINE } from './aides.mjs';
 import { SAUT, demarrer, ouvrir, dessinAJour, vueTableau, onglet } from './navigateur.mjs';
@@ -19,7 +20,7 @@ import {
 import { posteDuNoeud, decomposition } from '../src/volume-prix.js';
 import {
   SEUIL_COMME_ENSEMBLE, COULEURS, OPACITE, classeEcart, classeDuFlux, fluxObserve, couleurVue, compterClasses, legendeTexte,
-  referenceComparaison, tauxReference, libellesEcart,
+  referenceComparaison, tauxReference, libellesEcart, SEUILS_POINTS, CLASSES, ORDRE_LEGENDE, classeDesPoints, libelleClasse, pointsEcart, sensDe,
 } from '../src/differentiel.js';
 import { contraste } from '../src/interface/contraste.js';
 import { pctEcart } from '../src/format.js';
@@ -137,25 +138,45 @@ test('évolution : jamais pour l’aval (destinations, intermédiaires) ni pour 
 
 // ---- différentiel visuel ----
 
-test('classes : plus vite, moins vite ou comme l’ensemble, selon l’écart de croissance au total ; flux sans référence', () => {
+test('classes : dégradé en 7 classes selon l’écart de croissance à la référence, en points ; flux sans référence', () => {
   const g = grapheDeLaVue(modele, E).graphe;
   const fin = g.links.find(l => l.kind === 'fin');
   const e = pct => ({ ref: 1, ecart: pct, pct });
-  const G = 0.06; // croissance du total
-  assert.equal(classeEcart(g, fin, e(0.10), G), 'plus');
-  assert.equal(classeEcart(g, fin, e(0.02), G), 'moins');
-  // un flux qui baisse alors que le total monte : moins vite ; un flux qui monte moins que le total : moins vite
-  assert.equal(classeEcart(g, fin, e(-0.05), G), 'moins');
+  const G = 0.06; // croissance de la référence
+  const pt = p => G + p / 100;
+  assert.equal(classeEcart(g, fin, e(pt(4)), G), 'plus-1');
+  assert.equal(classeEcart(g, fin, e(pt(-4)), G), 'moins-1');
+  assert.equal(classeEcart(g, fin, e(pt(10)), G), 'plus-2');
+  assert.equal(classeEcart(g, fin, e(pt(-30)), G), 'moins-3');
   assert.equal(classeEcart(g, fin, e(G + SEUIL_COMME_ENSEMBLE / 2), G), 'comme');
   assert.equal(classeEcart(g, fin, e(G - SEUIL_COMME_ENSEMBLE / 2), G), 'comme');
-  assert.equal(classeEcart(g, fin, e(G + SEUIL_COMME_ENSEMBLE + 1e-9), G), 'plus', 'au-delà du seuil');
-  assert.equal(classeEcart(g, fin, e(G - SEUIL_COMME_ENSEMBLE - 1e-9), G), 'moins', 'au-delà du seuil');
+  assert.equal(classeEcart(g, fin, e(G + SEUIL_COMME_ENSEMBLE + 1e-9), G), 'plus-1', 'au-delà du seuil');
+  assert.equal(classeEcart(g, fin, e(G - SEUIL_COMME_ENSEMBLE - 1e-9), G), 'moins-1', 'au-delà du seuil');
   // total en baisse : un flux stable croît plus vite que lui
-  assert.equal(classeEcart(g, fin, e(0), -0.05), 'plus');
-  assert.equal(classeEcart(g, fin, { ref: 0, ecart: 3, pct: null }, G), 'plus');
+  assert.equal(classeEcart(g, fin, e(0), -0.05), 'plus-2');
+  assert.equal(classeEcart(g, fin, { ref: 0, ecart: 3, pct: null }, G), 'plus-3', 'flux nouveau : le plus rapide');
   assert.equal(classeEcart(g, fin, { ref: 0, ecart: 0, pct: null }, G), 'comme');
   assert.equal(classeEcart(g, fin, e(0.1), null), 'comme', 'sans croissance du total, rien à comparer');
   assert.equal(classeEcart(g, fin, null, G), 'aval');
+});
+
+test('dégradé : attribution des classes aux seuils de 1, 5 et 15 points (borne basse incluse)', () => {
+  assert.deepEqual(SEUILS_POINTS, [1, 5, 15]);
+  const cas = [[0, 'comme'], [0.99, 'comme'], [-0.99, 'comme'], [1, 'plus-1'], [-1, 'moins-1'], [4.99, 'plus-1'], [5, 'plus-2'], [-5, 'moins-2'],
+    [14.99, 'plus-2'], [15, 'plus-3'], [-15, 'moins-3'], [80, 'plus-3'], [-80, 'moins-3']];
+  for (const [p, k] of cas) assert.equal(classeDesPoints(p), k, `${p} points`);
+  // libellés : seuils en toutes lettres, référence nommée aux extrémités et dans le libellé complet
+  const L = libellesEcart('inflation');
+  assert.equal(L['plus-3'], 'Plus de 15 points au-dessus des prix');
+  assert.equal(L['plus-2'], 'De 5 à 15 points au-dessus');
+  assert.equal(L['moins-1'], 'De 1 à 5 points en dessous');
+  assert.equal(L['moins-3'], 'Plus de 15 points en dessous des prix');
+  assert.equal(libelleClasse('plus-1', 'inflation'), 'De 1 à 5 points au-dessus des prix');
+  assert.equal(libelleClasse('moins-2', 'total'), 'De 5 à 15 points en dessous de l’ensemble');
+  assert.equal(libellesEcart('total')['plus-3'], 'Plus de 15 points au-dessus de l’ensemble');
+  assert.deepEqual(ORDRE_LEGENDE, ['plus-3', 'plus-2', 'plus-1', 'comme', 'moins-1', 'moins-2', 'moins-3', 'aval']);
+  assert.equal(pointsEcart(7.25), '+7,3\u00a0points');
+  assert.equal(pointsEcart(-0.4), '−0,4\u00a0point');
 });
 
 test('différentiel : seuls les flux observés sont colorés ; l’aval et les écarts sont grisés', () => {
@@ -170,7 +191,8 @@ test('différentiel : seuls les flux observés sont colorés ; l’aval et les �
       else { assert.notEqual(classe, 'aval', `${l.a}>${l.b}`); assert.ok(fluxObserve(g, l)); observes++; }
     }
     const n = compterClasses(c, g);
-    assert.equal(n.plus + n.moins + n.comme + n.aval, g.links.length);
+    assert.equal(Object.values(n).reduce((a, b) => a + b, 0), g.links.length);
+    assert.deepEqual(Object.keys(n).sort(), [...CLASSES, 'aval'].sort());
   }
   assert.ok(observes > 20 && grises > 20);
 });
@@ -186,28 +208,43 @@ test('différentiel : la classe d’un flux suit sa croissance rapportée à cel
       const x = c.liens[l.a + '>' + l.b], classe = classeDuFlux(c, g, l);
       vues.add(classe);
       if (x.pct == null) continue;
-      const d = x.pct - G;
-      assert.equal(classe, Math.abs(d) < SEUIL_COMME_ENSEMBLE ? 'comme' : d > 0 ? 'plus' : 'moins', `${l.a}>${l.b} ${ref}→${annee}`);
+      assert.equal(classe, classeDesPoints(100 * (x.pct - G)), `${l.a}>${l.b} ${ref}→${annee}`);
     }
-    assert.ok(vues.has('plus') && vues.has('moins'), `${ref}→${annee} : les deux sens présents (${[...vues]})`);
+    const sens = new Set([...vues].map(sensDe));
+    assert.ok(sens.has('plus') && sens.has('moins'), `${ref}→${annee} : les deux sens présents (${[...vues]})`);
   }
 });
 
-test('couleurs d’écart : contraste d’au moins 3:1 sur le fond de chaque habillage, teintes et luminances distinctes', () => {
+test('couleurs d’écart : contraste d’au moins 3:1 sur le fond de chaque habillage, intensités voisines distinctes', () => {
   const FONDS = { clair: '#f4f2ec', sombre: '#10151c' };
   for (const [theme, fond] of Object.entries(FONDS)) {
-    for (const classe of ['plus', 'moins', 'comme']) {
+    for (const classe of CLASSES) {
       // couleur vue à l'écran (trait à 72 % d'opacité sur le fond), non texte : 3:1 (WCAG 1.4.11)
       assert.ok(contraste(couleurVue(classe, theme, fond), fond) >= 3, `${theme} ${classe} : ${contraste(couleurVue(classe, theme, fond), fond).toFixed(2)}`);
     }
-    // plus vite et moins vite se distinguent aussi par leur luminance (daltonisme)
-    assert.ok(contraste(COULEURS[theme].plus, COULEURS[theme].moins) >= 1.4, theme + ' : plus vite contre moins vite');
-    assert.ok(contraste(COULEURS[theme].comme, COULEURS[theme].moins) >= 1.2 || contraste(COULEURS[theme].comme, COULEURS[theme].plus) >= 1.2);
+    // intensités voisines d'un même sens : luminances distinctes (au moins 1,3:1)
+    for (const sens of ['plus', 'moins']) for (const [i, j] of [[1, 2], [2, 3]]) {
+      const a = couleurVue(`${sens}-${i}`, theme, fond), b = couleurVue(`${sens}-${j}`, theme, fond);
+      assert.ok(contraste(a, b) >= 1.3, `${theme} ${sens}-${i} contre ${sens}-${j} : ${contraste(a, b).toFixed(2)}`);
+    }
+    // l'intensité la plus forte est la plus contrastée sur le fond
+    for (const sens of ['plus', 'moins']) assert.ok(contraste(COULEURS[theme][sens + '-3'], fond) > contraste(COULEURS[theme][sens + '-1'], fond), theme + ' ' + sens);
     // l'aval est grisé : plus clair que tout flux coloré
-    assert.ok(OPACITE.aval < OPACITE.plus && OPACITE.aval < OPACITE.comme);
+    for (const classe of CLASSES) assert.ok(OPACITE.aval < OPACITE[classe]);
   }
-  assert.match(legendeTexte('clair'), /plus vite.*moins vite.*comme l’ensemble.*aval grisé/);
+  assert.match(legendeTexte('clair'), /plus vite.*seuils 1, 5 et 15 points.*moins vite.*comme l’ensemble.*aval grisé/);
   assert.match(legendeTexte('clair', 'inflation'), /plus vite que les prix.*moins vite.*comme les prix.*aval grisé/);
+});
+
+test('couleurs d’écart : variables de thème --comp-* de Sobre et Éditorial égales à la palette de repli', () => {
+  const css = fs.readFileSync(path.join(RACINE, 'assets/styles.css'), 'utf8');
+  const lire = sel => {
+    const m = css.match(new RegExp(sel.replace(/[[\]".]/g, '\\$&') + ' \\{ (--comp-[^}]*)\\}'));
+    assert.ok(m, sel);
+    return Object.fromEntries([...m[1].matchAll(/--comp-([a-z0-9-]+): (#[0-9a-f]{6})/g)].map(x => [x[1], x[2]]));
+  };
+  assert.deepEqual(lire('.hf-root'), COULEURS.clair);
+  assert.deepEqual(lire('.hf-root[data-style="editorial"]'), COULEURS.sombre);
 });
 
 test('référence de la comparaison : inflation par défaut, total de la vue sur demande (adresse « reference=total »)', () => {
@@ -226,12 +263,11 @@ test('référence de la comparaison : inflation par défaut, total de la vue sur
     const x = c.liens[l.a + '>' + l.b], classe = classeDuFlux(c, g, l);
     vues.add(classe);
     if (x.pct == null) continue;
-    const d = x.pct - inflation;
-    assert.equal(classe, Math.abs(d) < SEUIL_COMME_ENSEMBLE ? 'comme' : d > 0 ? 'plus' : 'moins', `${l.a}>${l.b}`);
+    assert.equal(classe, classeDesPoints(100 * (x.pct - inflation)), `${l.a}>${l.b}`);
   }
-  assert.ok(vues.has('plus') && vues.has('moins'), [...vues].join());
+  assert.ok([...vues].some(v => sensDe(v) === 'plus') && [...vues].some(v => sensDe(v) === 'moins'), [...vues].join());
   assert.match(libellesEcart('inflation').comme, /^Comme les prix \(à moins de 1 point près\)$/);
-  assert.match(libellesEcart('total').plus, /que l’ensemble/);
+  assert.match(libellesEcart('total')['plus-3'], /de l’ensemble$/);
   // adresse : la référence n'est écrite que hors défaut et pendant une comparaison
   assert.equal(lireEtat('?comparer=2021', modele).reference, 'inflation');
   assert.equal(lireEtat('?comparer=2021&reference=total', modele).reference, 'total');
@@ -472,9 +508,12 @@ test('comparaison dans le navigateur : flux colorés selon l’écart, aval gris
       await page.goto(env.adresse + `?annee=${DERNIERE}&comparer=2021&style=${style}`);
       await page.waitForSelector('.hf-comparaison'); await dessinAJour(page);
       const theme = style === 'editorial' ? 'sombre' : 'clair';
-      // légende : quatre classes, la mention de l'aval
+      // légende : sept classes et l'aval, seuils en toutes lettres
       const legende = page.locator('.hf-comparaison .hf-legende-ecart li[data-classe]');
-      assert.deepEqual(await legende.evaluateAll(l => l.map(x => x.dataset.classe)), ['plus', 'moins', 'comme', 'aval']);
+      assert.deepEqual(await legende.evaluateAll(l => l.map(x => x.dataset.classe)), ORDRE_LEGENDE);
+      assert.match(await legende.first().textContent(), /^Plus de 15 points au-dessus des prix$/);
+      // pastilles de la légende : couleurs du thème (variables --comp-*)
+      const pastilles = await legende.evaluateAll(l => l.map(x => getComputedStyle(x.querySelector('.hf-trait-ecart')).backgroundColor));
       assert.match(await page.locator('.hf-comparaison').textContent(), /Aval grisé : écart mécanique/);
       // couleurs des flux dessinés : celles de la classe de chaque flux
       const e = { ...E, year: DERNIERE };
@@ -483,23 +522,31 @@ test('comparaison dans le navigateur : flux colorés selon l’écart, aval gris
       const attendus = new Set(g.links.map(l => COULEURS[theme][classeDuFlux(c, g, l)].toLowerCase()));
       const traits = await page.$$eval('.hf-diagramme svg > g > g[aria-hidden] > path', ps => ps.map(p => ({ c: getComputedStyle(p).stroke, o: +p.getAttribute('stroke-opacity') })));
       const hex = rvb => '#' + rvb.match(/\d+/g).slice(0, 3).map(v => (+v).toString(16).padStart(2, '0')).join('');
+      assert.deepEqual(pastilles.map(hex), ORDRE_LEGENDE.map(k => COULEURS[theme][k]));
       const vus = new Set(traits.map(x => hex(x.c)));
       for (const v of vus) assert.ok(attendus.has(v), `couleur inattendue ${v}`);
-      assert.ok(vus.has(COULEURS[theme].plus) && vus.has(COULEURS[theme].moins) && vus.has(COULEURS[theme].aval), 'plus vite, moins vite et aval présents');
+      assert.ok(vus.has(COULEURS[theme]['plus-3']) && vus.has(COULEURS[theme]['moins-3']) && vus.has(COULEURS[theme].aval), 'extrêmes et aval présents');
+      // nom accessible d'un bloc et infobulle : croissance, classe et écart en points
+      const nom = await page.locator('[data-noeud="secu"]').getAttribute('aria-label');
+      assert.match(nom, /croissance depuis 2021 .*(points?|près)/, nom);
+      await page.locator('[data-noeud="secu"]').hover();
+      await page.locator('.hf-infobulle-ecart').waitFor();
+      assert.match(await page.locator('.hf-infobulle-ecart').textContent(), /^Depuis 2021\u00a0: .*(au-dessus|en dessous|comme)/);
+      await page.mouse.move(5, 5);
       assert.ok(traits.some(x => x.o === OPACITE.aval), 'aval estompé');
       // tableau des flux : la croissance comparée au total en toutes lettres, pas seulement en couleur
       await vueTableau(page);
       await page.locator('#hf-tableau-vue').waitFor();
       const sens = await page.locator('.hf-tableau td[data-sens]').evaluateAll(l => [...new Set(l.map(x => x.dataset.sens))]);
-      assert.ok(sens.includes('plus') && sens.includes('moins') && sens.includes('aval'), sens.join());
-      assert.match(await page.locator('.hf-tableau td[data-sens="plus"]').first().textContent(), /^Plus vite que les prix$/);
+      assert.ok(sens.some(x => /^plus-/.test(x)) && sens.some(x => /^moins-/.test(x)) && sens.includes('aval'), sens.join());
+      assert.match(await page.locator('.hf-tableau td[data-sens="plus-3"]').first().textContent(), /^Plus de 15 points au-dessus des prix \(\+\d+,\d\u00a0points\)$/);
       assert.equal(await page.locator('.hf-tableau td[data-sens="aval"]').first().textContent(), 'Aval : écart mécanique');
       await page.keyboard.press('Escape');
       // bascule de la référence : le total de la vue, écrit dans l'adresse ; légende adaptée
       await page.locator('.hf-ref-choix[data-reference="total"]').click();
       await page.waitForFunction(() => /reference=total/.test(location.search));
       assert.equal(await page.locator('.hf-ref-choix[data-reference="total"]').getAttribute('aria-pressed'), 'true');
-      assert.match(await page.locator('.hf-comparaison .hf-legende-ecart').textContent(), /plus vite que l’ensemble/i);
+      assert.match(await page.locator('.hf-comparaison .hf-legende-ecart').textContent(), /au-dessus de l’ensemble/i);
       // menu « Couleur des flux » : « Comparaison »
       assert.match(await page.locator('[data-filtre="flux"] .hf-filtre-valeur').textContent(), /Comparaison/);
       // sans comparaison : plus de légende

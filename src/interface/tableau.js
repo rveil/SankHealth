@@ -9,14 +9,9 @@ import { fmt, fmtPrecis, fmtEcart, pctEcart } from '../format.js';
 import { LIBELLES_STATUT } from '../statut.js';
 import { elementsAffiches } from '../export-csv.js';
 import { dePerimetre } from './fiche.js';
-import { classeDuFlux, typeReference } from '../differentiel.js';
+import { descriptionEcart } from '../differentiel.js';
 
 // Croissance d'un flux par rapport à la référence (inflation ou total), en toutes lettres (doublon de la couleur du diagramme).
-const SENS = {
-  total: { plus: 'Plus vite', moins: 'Moins vite', comme: 'Comme l’ensemble', aval: 'Aval : écart mécanique' },
-  inflation: { plus: 'Plus vite que les prix', moins: 'Moins vite que les prix', comme: 'Comme les prix', aval: 'Aval : écart mécanique' },
-};
-
 export function TableauFlux({ app }) {
   const g = app.graph, S = app.state, M = app.props.modele;
   if (!g) return null;
@@ -51,7 +46,7 @@ export function TableauFlux({ app }) {
               <td>${g.nodes[l.a].label}</td>
               <td>${g.nodes[l.b].label}</td>
               <td class="nombre hf-num">${montant(l.value)}</td>
-              ${c ? html`<td class="nombre hf-num">${c.liens[l.a + '>' + l.b] ? montant(c.liens[l.a + '>' + l.b].ref) : '—'}</td><td class="nombre hf-num">${ecart(l)}</td><td data-sens=${classeDuFlux(c, g, l)}>${SENS[typeReference(c)][classeDuFlux(c, g, l)]}</td>` : null}
+              ${c ? html`<td class="nombre hf-num">${c.liens[l.a + '>' + l.b] ? montant(c.liens[l.a + '>' + l.b].ref) : '—'}</td><td class="nombre hf-num">${ecart(l)}</td>${(x => html`<td data-sens=${x.classe}>${x.texte}</td>`)(descriptionEcart(c, g, l))}` : null}
               <td>${LIBELLES_STATUT[l.prov ? l.prov.statut : 'estime']}</td>
             </tr>`)}
           </tbody>

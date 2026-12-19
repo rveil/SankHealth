@@ -762,6 +762,13 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
    (de la plus forte à la plus proche du fond) ; le reste en gris, mêmes trois teintes */
 .hf-root { --g-accent: var(--g-secu); --g-accent-2: #6f9bbf; --g-accent-3: #b9d0e3; --g-neutre-1: #7f8b96; --g-neutre-2: #b3bcc5; --g-neutre-3: #dcd6ca; --g-sur-fort: #ffffff; }
 .hf-root[data-style="editorial"] { --g-accent-2: #3a6a90; --g-accent-3: #355d80; --g-neutre-1: #7d8995; --g-neutre-2: #56626e; --g-neutre-3: #3a4553; --g-sur-fort: #0f1720; }
+/* Comparaison d'années, dégradé en 7 classes (version 0.72.0) : écart de
+   croissance d'un flux à la référence, en points (src/differentiel.js,
+   SEUILS_POINTS). Un style peut redéfinir ces variables ; le diagramme les lit
+   au rendu (app.couleurEcart). Contraste et écart entre intensités voisines :
+   tests/differentiel-degrade.test.mjs. */
+.hf-root { --comp-moins-3: #07234a; --comp-moins-2: #144581; --comp-moins-1: #2c65a3; --comp-comme: #555d65; --comp-plus-1: #9a4a12; --comp-plus-2: #6c2c05; --comp-plus-3: #3a1400; --comp-aval: #9aa3ab; }
+.hf-root[data-style="editorial"] { --comp-moins-3: #b8dcff; --comp-moins-2: #6aaef0; --comp-moins-1: #4a8ccc; --comp-comme: #a3afba; --comp-plus-1: #c0702f; --comp-plus-2: #f59346; --comp-plus-3: #ffcb95; --comp-aval: #6b7783; }
 .hf-svg text { fill: var(--ink); font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-svg .g-libelle { font-size: 12px; }
 .hf-svg .g-etiquette { font-size: 11.5px; font-weight: 700; }
