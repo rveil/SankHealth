@@ -9,7 +9,7 @@ import { lireJson, lireTexte } from './aides.mjs';
 import { SAUT, demarrer } from './navigateur.mjs';
 import { analyserJournal, grouperEtapes, periode, lireDate, journalEnHtml } from '../src/documentation/journal.js';
 
-const AVEC_SOMMAIRE = ['lisez-moi', 'guide', 'sources-et-methodes', 'limites', 'ecarts', 'versions', 'a-propos'];
+const AVEC_SOMMAIRE = ['lisez-moi', 'guide', 'sources-et-methodes', 'limites', 'glossaire', 'ecarts', 'versions', 'a-propos'];
 const TOUTES = [...AVEC_SOMMAIRE, 'retours'];
 const TELEPHONE = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 };
 const ETAPES = lireJson('data/etapes-versions.json').etapes;

@@ -232,3 +232,32 @@ code { overflow-wrap: anywhere; }
 .limites-chapitre > h2 { margin-top: 2.2rem; }
 /* impression : chapitres resserrés (la note de lecture tient sur deux pages) */
 @media print { .chapitre h3 { margin: 6pt 0 0; } .chapitre > h2 { margin-top: 8pt; padding-top: 2pt; } .chapitre-intro { margin: 0 0 2pt; } .chapitre p { margin: 3pt 0; } .doc-pied-interieur { padding: 2pt 0 0; } }
+
+/* Glossaire et sigles (version 0.74) */
+.entree { border-top: 1px solid var(--line); padding-top: .2rem; margin-top: 1rem; }
+.entree h3 { margin-top: .6rem; }
+.entree-forme { font-family: 'Public Sans', system-ui, sans-serif; font-size: .95rem; font-weight: 400; color: var(--muted); }
+.entree-definition { font-weight: 500; }
+.entree-citation { margin: .4rem 0; padding: 6px 14px; border-left: 3px solid var(--line); max-width: 46rem; color: var(--ink); }
+.entree-citation p { margin: 0; font-style: italic; }
+.entree-citation footer { font-size: .9rem; color: var(--muted); margin-top: 4px; }
+.entree-origine, .entree-provisoire { font-size: .9rem; color: var(--muted); margin: .2rem 0; }
+.entree-renvois { font-size: .95rem; }
+.glossaire-recherche { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin: 1rem 0; max-width: 46rem; }
+.glossaire-recherche label { display: block; font-weight: 600; margin-bottom: 4px; }
+.glossaire-recherche input { width: 100%; font: inherit; padding: 8px 10px; border: 1px solid #8a8f96; border-radius: 6px; background: #fff; color: var(--ink); }
+.glossaire-etat { margin: 6px 0 0; font-size: .9rem; color: var(--muted); }
+#glossaire-recherche:empty { display: none; }
+.sigle { position: relative; }
+.sigle-lien { color: inherit; text-decoration: underline dotted; text-underline-offset: 3px; }
+.sigle-lien abbr { text-decoration: none; }
+.sigle-bulle {
+  display: none; position: absolute; left: 0; top: calc(100% + 4px); z-index: 25; width: max-content; max-width: min(22rem, 80vw);
+  background: var(--ink); color: #fff; font-size: .85rem; font-weight: 400; line-height: 1.35; padding: 6px 9px; border-radius: 6px; box-shadow: 0 4px 12px rgba(0, 0, 0, .2);
+}
+.sigle:hover .sigle-bulle, .sigle:focus-within .sigle-bulle { display: block; }
+@media print {
+  .sigle-bulle, #glossaire-recherche { display: none !important; }
+  .sigle-lien { text-decoration: none; color: inherit; }
+  .entree { break-inside: avoid; }
+}

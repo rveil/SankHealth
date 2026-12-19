@@ -21,7 +21,7 @@ import { SIGNATURE, ADRESSE, citer } from '../src/documentation/citation.js';
 // la mention suivante figure une seule fois, dans la page « À propos ».
 const MENTION = 'Travail réalisé à titre personnel. Il n’engage aucune institution.';
 
-const PAGES = ['lisez-moi.html', 'guide.html', 'sources-et-methodes.html', 'limites.html', 'ecarts.html', 'versions.html', 'retours.html', 'a-propos.html'];
+const PAGES = ['lisez-moi.html', 'guide.html', 'sources-et-methodes.html', 'limites.html', 'glossaire.html', 'ecarts.html', 'versions.html', 'retours.html', 'a-propos.html'];
 const FICHIERS_AUTEUR = [...PAGES, 'README.md', 'CITATION.cff', 'JOURNAL.md', 'docs/mise-a-jour.md'];
 const FICHIERS_DOC = [...FICHIERS_AUTEUR, 'assets/documentation.css', 'src/sources-methodes.js', 'src/documentation/page.js', 'src/documentation/rendu.js', 'src/documentation/citation.js', 'src/documentation/retours.js', 'src/documentation/sommaire.js', 'src/documentation/journal.js', 'data/etapes-versions.json', 'docs/retours.md'];
 
@@ -55,6 +55,7 @@ test('navigation commune identique, retour au diagramme, pages reliées entre el
   }
 });
 
+const ANCRES_LIMITES = new Set([...lireJson('data/textes.json').limites.points.map(p => 'limite-' + p.id), ...lireJson('data/textes.json').limites.chapitres.map(c => c.id)]);
 test('aucun lien interne cassé (fichier et ancre)', () => {
   const fautes = [];
   for (const p of PAGES) {
@@ -64,7 +65,9 @@ test('aucun lien interne cassé (fichier et ancre)', () => {
       const [fichier, ancre] = href.split('#').map((x, i) => (i === 0 ? x.split('?')[0] : x));
       const cible = fichier || p;
       if (!fs.existsSync(path.join(RACINE, cible))) { fautes.push(`${p} : ${href} (fichier absent)`); continue; }
-      if (ancre && cible.endsWith('.html') && !ancres(lireTexte(cible)).has(ancre)) fautes.push(`${p} : ${href} (ancre absente)`);
+      // les ancres des « Limites générales » sont générées depuis textes.json (points et chapitres, version 0.73)
+      const generees = cible === 'limites.html' ? ANCRES_LIMITES : new Set();
+      if (ancre && cible.endsWith('.html') && !ancres(lireTexte(cible)).has(ancre) && !generees.has(ancre)) fautes.push(`${p} : ${href} (ancre absente)`);
     }
     // ancres d'aria-labelledby
     for (const [, id] of h.matchAll(/aria-labelledby="([^"]+)"/g)) if (!ancres(h).has(id)) fautes.push(`${p} : aria-labelledby ${id}`);
@@ -427,7 +430,7 @@ test('application : pied signé avec liens de documentation, signature dans les 
       assert.ok(texte.includes(SIGNATURE), nom + ' : signature');
       assert.ok(!texte.includes(MENTION) && !/médecin|titre personnel/.test(texte), nom + ' : pied : le nom seul');
       assert.match(texte, /Version \d+\.\d+\.\d+/);
-      for (const [lib, href] of [['Lisez-moi', 'lisez-moi.html'], ['Guide d’utilisation', 'guide.html'], ['Sources et méthodes', 'sources-et-methodes.html'], ['Limites générales', 'limites.html'], ['Écarts et incohérences', 'ecarts.html'], ['Versions', 'versions.html'], ['Retours', 'retours.html'], ['À propos', 'a-propos.html']]) {
+      for (const [lib, href] of [['Lisez-moi', 'lisez-moi.html'], ['Guide d’utilisation', 'guide.html'], ['Sources et méthodes', 'sources-et-methodes.html'], ['Limites générales', 'limites.html'], ['Glossaire', 'glossaire.html'], ['Écarts et incohérences', 'ecarts.html'], ['Versions', 'versions.html'], ['Retours', 'retours.html'], ['À propos', 'a-propos.html']]) {
         assert.equal(await pied.locator(`a[href^="${href}"]`, { hasText: lib }).count(), 1, `${nom} : lien ${lib}`);
       }
       assert.equal(await page.locator('.hf-consigne a[href="lisez-moi.html"]').count(), 1, 'lien « Comment lire ce diagramme » dans la bande de consigne (version 0.71.0)');

@@ -1,0 +1,258 @@
+// Version 0.74 (décision de l'auteur) : glossaire (page générée depuis
+// data/glossaire.json), sigles balisés dans les fiches, les fenêtres « i »,
+// les panneaux et la documentation.
+
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { RACINE, lireJson, lireTexte } from './aides.mjs';
+import { SAUT, demarrer, ouvrir } from './navigateur.mjs';
+import { chapitresGlossaire, pageGlossaire, titresDesPages, ordre } from '../src/documentation/glossaire.js';
+import { indexSigles, decouperSigles, bulleSigle } from '../src/glossaire-sigles.js';
+
+const G = lireJson('data/glossaire.json');
+const SOURCES = lireJson('data/sources.json').sources;
+const TEXTES = lireJson('data/textes.json');
+const TELEPHONE = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 };
+
+// ---- Données ----
+
+test('glossaire : forme des entrées, catégories, ancres uniques, tout à valider', () => {
+  assert.deepEqual(G.categories.map(c => c.id), ['sigle', 'financement', 'outil']);
+  const ids = G.entrees.map(e => e.id);
+  assert.equal(new Set(ids).size, ids.length, 'identifiants uniques');
+  for (const e of G.entrees) {
+    assert.match(e.id, /^[a-z0-9]+(-[a-z0-9]+)*$/, e.id);
+    assert.ok(G.categories.some(c => c.id === e.categorie), e.id);
+    assert.ok(e.terme && e.definition, e.id);
+    assert.ok(e.definition.length <= 240 && /[.…]$/.test(e.definition), `${e.id} : définition courte d’une phrase`);
+    if (e.categorie === 'sigle') assert.ok(e.forme, `${e.id} : forme développée du sigle`);
+    assert.equal(e.a_valider, true, e.id);
+    assert.ok(['site', 'citation'].includes(e.origine), e.id);
+    assert.equal(e.origine === 'citation', !!e.citation, e.id);
+    // aucun montant ni pourcentage écrit à la main ; pas de sigle de l'institution de l'auteur affiché
+    const affiche = [e.terme, e.forme, e.definition, e.developpee].filter(Boolean).join(' ');
+    assert.doesNotMatch(affiche, /\d+(,\d+)?\s?(%|€|Md€|M€)|milliards?|millions?/, e.id);
+    assert.doesNotMatch(affiche, /Cnam/, e.id);
+    // typographie : apostrophe courbe, espace insécable avant « : » et « ; »
+    assert.doesNotMatch(affiche, /'| [:;?!]/, `${e.id} : typographie`);
+  }
+  for (const c of ['sigle', 'financement', 'outil']) assert.ok(G.entrees.filter(e => e.categorie === c).length >= 20, c);
+});
+
+test('glossaire : citations tirées du registre des sources et retrouvées dans les extraits conservés', () => {
+  const extraits = { drees_cns2026_panorama: 'sources/drees-etat/cns-2026-annexe1-extrait.txt', drees_es2026_a02: 'sources/drees-fiches/es-2026-annexe02-extrait.txt' };
+  const aplatir = t => t.replace(/-\s*\n\s*/g, '').replace(/\s+/g, ' ').replace(/[’']/g, '’');
+  for (const e of G.entrees.filter(x => x.citation)) {
+    assert.ok(SOURCES[e.citation.source], `${e.id} : source ${e.citation.source} absente du registre`);
+    assert.ok(e.citation.page, e.id);
+    const f = extraits[e.citation.source];
+    assert.ok(f, `${e.id} : extrait conservé de la source`);
+    // l'extrait est mis en page sur deux colonnes : chaque mot de la citation s'y retrouve, et ses premiers mots se suivent
+    const texte = aplatir(lireTexte(f)).replace(/\u00a0/g, ' ').toLowerCase();
+    const cit = aplatir(e.citation.texte).replace(/\u00a0/g, ' ').toLowerCase();
+    const brut = lireTexte(f).replace(/\u00a0/g, ' ').replace(/[’']/g, '’').toLowerCase();
+    // un mot coupé en fin de ligne (« cou- / rants ») se retrouve par ses deux moitiés
+    const present = m => texte.includes(m) || [...Array(m.length - 2).keys()].some(i => i >= 2 && brut.includes(m.slice(0, i) + '-\n') && brut.includes(m.slice(i)));
+    for (const m of cit.match(/[\p{L}’-]{4,}/gu)) assert.ok(present(m), `${e.id} : « ${m} » absent de l’extrait`);
+    assert.ok(texte.includes(cit.split(' ').slice(0, 3).join(' ')), `${e.id} : début de citation`);
+  }
+  assert.ok(G.entrees.filter(e => e.citation).length >= 5);
+});
+
+test('glossaire : renvois valides (entrées, pages et ancres existantes)', () => {
+  const titres = titresDesPages(lireTexte, TEXTES);
+  for (const e of G.entrees) for (const r of e.renvois || []) {
+    if (r.startsWith('#')) { assert.ok(G.entrees.some(x => x.id === r.slice(1)), `${e.id} → ${r}`); continue; }
+    const [page, ancre] = r.split('#');
+    assert.ok(fs.existsSync(path.join(RACINE, page)), `${e.id} → ${page}`);
+    if (ancre) assert.ok(titres[page] && titres[page].ancres[ancre], `${e.id} → ${r}`);
+  }
+});
+
+// Sigles employés dans les textes affichés : données (hors références documentaires,
+// identifiants et formulations de recherche) et pages de documentation.
+const CLES_EXCLUES = new Set(['id', 'source', 'sources', 'url', 'cle', 'chemin', 'cible', 'parent', 'type', 'reference', 'zone', 'nomenclature', 'formulations', 'commande', 'controle', 'libelle_source']);
+const FICHIERS = ['textes', 'parcours', 'organismes', 'contexte', 'ecarts', 'secteurs', 'nomenclature', 'perspective', 'pathologies'];
+const PAGES = ['lisez-moi', 'guide', 'sources-et-methodes', 'limites', 'ecarts', 'a-propos', 'retours', 'index'];
+// Faux positifs : noms propres, formats de fichier, licences, mots en capitales,
+// codes de lignes de tableaux cités et éléments de sigles composés.
+export const EXCLUSIONS = new Set([
+  'AAA', 'AG2R', 'AXA', 'BTP', 'BY-SA', 'CC', 'CITATION', 'CSV', 'EUPL', 'GitHub', 'II', 'JOURNAL', 'JSON', 'JavaScript', 'LICENCES', 'LICENSE', 'LICENSES',
+  'LISEZMOI', 'LMG', 'MIT', 'MPL', 'ODF', 'ODbL', 'PDF', 'PNG', 'SIL', 'SVG', 'SankHealth', 'SheetJS', 'UniHA', 'AT', 'MP', 'SNCF', 'MGEN',
+]);
+function siglesEmployes() {
+  const RX = /(?<![\p{L}\p{N}_-])(?:[A-Z][A-Za-z]*[A-Z][A-Za-z0-9]*|[A-Z]{2,}[0-9]*)(?:-[A-Z][A-Za-z]*)?(?![\p{L}\p{N}_])/gu;
+  const vus = new Map();
+  const noter = (s, f) => { for (const m of String(s).matchAll(RX)) if (!vus.has(m[0])) vus.set(m[0], f); };
+  const parcourir = (o, f) => {
+    if (typeof o === 'string') noter(o, f);
+    else if (Array.isArray(o)) o.forEach(x => parcourir(x, f));
+    else if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) if (!CLES_EXCLUES.has(k)) parcourir(v, f);
+  };
+  for (const f of FICHIERS) parcourir(lireJson(`data/${f}.json`), f);
+  for (const p of PAGES) noter(lireTexte(p + '.html').replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' '), p);
+  return vus;
+}
+
+test('glossaire : tout sigle employé dans les textes affichés a son entrée (liste d’exclusions explicite)', () => {
+  const formes = new Set(G.entrees.flatMap(e => [...(e.categorie === 'sigle' ? [e.terme] : []), ...(e.variantes || [])]));
+  const manquants = [...siglesEmployes()].filter(([s]) => !formes.has(s) && !EXCLUSIONS.has(s)).map(([s, f]) => `${s} (${f})`);
+  assert.deepEqual(manquants, []);
+  // couverture minimale demandée
+  for (const s of ['CSBM', 'DCSi', 'ONDAM', 'LFSS', 'CCSS', 'DREES', 'Insee', 'PIB', 'OC', 'AMO', 'AMC', 'ESPIC', 'CLCC', 'CHU', 'CHR', 'MCO', 'SSR', 'HAD', 'IJ', 'AT-MP', 'AME', 'ROSP', 'Optam', 'CPTS', 'MSP', 'ACI', 'IDE', 'MK', 'CCAM', 'NGAP', 'SNDS', 'Open DAMIR', 'ATIH', 'IGAS', 'MSA', 'CARMF', 'URSSAF', 'MIG', 'MERRI', 'FIR', 'SHA', 'COFOG', 'IPC']) {
+    assert.ok(formes.has(s), `${s} sans entrée`);
+  }
+  for (const t of ['reste à charge', 'dépassement d’honoraires', 'secteur 1', 'secteur 2', 'ticket modérateur', 'forfait', 'tarif conventionnel', 'euros courants', 'millésime', 'objectif voté', 'sous-objectif', 'soins de longue durée', 'prestations en espèces', 'importations',
+    'officiel (statut)', 'calculé (statut)', 'estimé (statut)', 'non contrôlé', 'périmètre', 'vue', 'bloc', 'flux', 'colonne', 'aval', 'intermédiaires', 'modes de rémunération', 'prorata', 'écart non réparti', 'référence de comparaison', 'classes de couleur', 'zoom', 'filtre', 'fil d’Ariane', 'fiche']) {
+    assert.ok(G.entrees.some(e => e.terme === t), `« ${t} » sans entrée`);
+  }
+  // les exclusions servent encore
+  const employes = siglesEmployes();
+  for (const x of EXCLUSIONS) assert.ok(employes.has(x) || ['AT', 'MP'].includes(x), `exclusion inutile : ${x}`);
+});
+
+// ---- Page ----
+
+test('page « Glossaire » : générée depuis les données, trois chapitres, ordre alphabétique, ancres', () => {
+  const h = lireTexte('glossaire.html');
+  assert.equal(pageGlossaire(h, G, SOURCES, titresDesPages(lireTexte, TEXTES)), h, 'glossaire.html ne correspond pas aux données : lancer node outils/generer-glossaire.mjs');
+  const chap = chapitresGlossaire(G);
+  assert.deepEqual([...h.matchAll(/<section class="chapitre glossaire-chapitre" id="([^"]+)"[^>]*>\n<h2 id="[^"]+">([^<]+)<\/h2>/g)].map(m => m[2]), ['Sigles', 'Termes du financement', 'Vocabulaire de l’outil']);
+  for (const c of chap) {
+    const termes = c.entrees.map(e => e.terme);
+    assert.deepEqual(termes, [...termes].sort((a, b) => ordre.compare(a, b)), c.id);
+  }
+  // ordre dans la page = ordre alphabétique de chaque chapitre
+  const idsPage = [...h.matchAll(/<section class="entree" id="([^"]+)"/g)].map(m => m[1]);
+  assert.deepEqual(idsPage, chap.flatMap(c => c.entrees.map(e => e.id)));
+  const ancres = [...h.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
+  assert.equal(new Set(ancres).size, ancres.length, 'ancres uniques');
+  for (const a of ['csbm', 'reste-a-charge', 'statut-estime']) assert.ok(ancres.includes(a), a);
+  assert.doesNotMatch(h, /Cnam/);
+  // onglet entre « Limites générales » et « Écarts et incohérences », partout
+  for (const p of ['lisez-moi', 'guide', 'sources-et-methodes', 'limites', 'glossaire', 'ecarts', 'versions', 'retours', 'a-propos']) {
+    assert.match(lireTexte(p + '.html'), /Limites générales<\/a><\/li><li><a href="glossaire\.html"( aria-current="page")?>Glossaire<\/a><\/li><li><a href="ecarts\.html"/, p);
+  }
+  assert.match(lireTexte('src/interface/pied.js'), /<a href="limites\.html">Limites générales<\/a><a href="glossaire\.html">Glossaire<\/a><a href="ecarts\.html">/);
+});
+
+test('sigles : première occurrence par bloc, variantes, bornes de mot', () => {
+  const index = indexSigles(G);
+  const segs = decouperSigles('La CSBM et la DCSi ; encore la CSBM, la CNAM-Maladie et AT-MP, pas CSBMX ni ONDAMS.', index);
+  const balises = segs.filter(s => s.entree).map(s => [s.texte, s.entree.id]);
+  assert.deepEqual(balises, [['CSBM', 'csbm'], ['DCSi', 'dcsi'], ['CNAM-Maladie', 'assurance-maladie'], ['AT-MP', 'at-mp']]);
+  assert.equal(segs.map(s => s.texte).join(''), 'La CSBM et la DCSi ; encore la CSBM, la CNAM-Maladie et AT-MP, pas CSBMX ni ONDAMS.');
+  // un même bloc : une seule fois, d'un appel à l'autre
+  const vus = new Set();
+  decouperSigles('CSBM', index, vus);
+  assert.equal(decouperSigles('la CSBM', index, vus).filter(s => s.entree).length, 0);
+  assert.match(bulleSigle(G.entrees.find(e => e.id === 'csbm')), /^CSBM\u00a0: consommation de soins et de biens médicaux\. /);
+});
+
+// ---- Navigateur ----
+
+test('page « Glossaire » dans un navigateur : sommaire, recherche, accessibilité, téléphone, sans JavaScript', { skip: SAUT, timeout: 180000 }, async t => {
+  const env = await demarrer(t);
+  if (!env) return;
+  const AXE = path.join(RACINE, 'tests/outils/axe/axe.min.js');
+  try {
+    for (const [nom, opts] of [['ordinateur', { viewport: { width: 1440, height: 900 } }], ['téléphone', TELEPHONE]]) {
+      const contexte = await env.navigateur.newContext(opts);
+      const page = await contexte.newPage();
+      const erreurs = [];
+      page.on('pageerror', e => erreurs.push(e.message));
+      await page.goto(env.adresse + 'glossaire.html');
+      await page.waitForSelector('html[data-charge="oui"]');
+      // sommaire : les trois chapitres, puis les entrées
+      assert.deepEqual(await page.locator('.doc-sommaire-niveau1 > li > a').allTextContents(), ['Sigles', 'Termes du financement', 'Vocabulaire de l’outil'], nom);
+      assert.equal(await page.locator('.doc-sommaire-niveau2 a').count(), G.entrees.length, nom);
+      // recherche à la frappe
+      const champ = page.getByLabel('Rechercher dans le glossaire');
+      await champ.fill('dépassement');
+      const visibles = await page.locator('#glossaire section.entree:visible').evaluateAll(es => es.map(e => e.id));
+      assert.ok(visibles.includes('depassement-d-honoraires') && visibles.length < 10, `${nom} : ${visibles}`);
+      assert.match(await page.locator('#glossaire-etat').textContent(), /sur 161|sur \d+/);
+      await champ.fill('cotisations recouvre');
+      assert.deepEqual(await page.locator('#glossaire section.entree:visible').evaluateAll(es => es.map(e => e.id)), ['urssaf']);
+      assert.equal(await page.locator('#outil').isVisible(), false, 'chapitre sans entrée masqué');
+      await champ.fill('xyzxyz');
+      assert.match(await page.locator('#glossaire-etat').textContent(), /^Aucune entrée/);
+      await champ.press('Escape');
+      assert.equal(await page.locator('#glossaire section.entree:visible').count(), G.entrees.length);
+      // pas de débordement, accessibilité
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), 0, nom);
+      await page.addScriptTag({ path: AXE });
+      const violations = await page.evaluate(async () => (await window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] }, resultTypes: ['violations'] }))
+        .violations.map(v => `${v.id} : ${v.help} — ${v.nodes.slice(0, 3).map(n => n.target.join(' ')).join(' | ')}`));
+      assert.deepEqual(violations, [], nom);
+      assert.deepEqual(erreurs, []);
+      await contexte.close();
+    }
+    // sans JavaScript : toutes les entrées se lisent, pas de champ de recherche inerte
+    const sansJs = await env.navigateur.newContext({ viewport: { width: 1440, height: 900 }, javaScriptEnabled: false });
+    const p2 = await sansJs.newPage();
+    await p2.goto(env.adresse + 'glossaire.html');
+    assert.equal(await p2.locator('#glossaire section.entree').count(), G.entrees.length);
+    assert.equal(await p2.locator('input').count(), 0);
+    await sansJs.close();
+  } finally { await env.fermer(); }
+});
+
+test('infobulles des sigles : guide (survol et clavier) et fiche du diagramme', { skip: SAUT, timeout: 120000 }, async t => {
+  const env = await demarrer(t);
+  if (!env) return;
+  try {
+    const contexte = await env.navigateur.newContext({ viewport: { width: 1440, height: 900 } });
+    const page = await contexte.newPage();
+    await page.goto(env.adresse + 'guide.html');
+    await page.waitForSelector('html[data-charge="oui"]');
+    const sigles = page.locator('main .sigle');
+    assert.ok(await sigles.count() >= 20);
+    // une seule fois par bloc de texte
+    const doublons = await page.evaluate(() => {
+      const r = [];
+      for (const b of document.querySelectorAll('main p, main li, main dd')) {
+        const vus = [...b.querySelectorAll(':scope > .sigle abbr, :scope > * > .sigle abbr')].map(a => a.textContent);
+        const deja = new Set(); for (const v of vus) { if (deja.has(v)) r.push(v); deja.add(v); }
+      }
+      return r;
+    });
+    assert.deepEqual(doublons, []);
+    // pas dans les titres ni le sommaire
+    assert.equal(await page.locator('h1 .sigle, h2 .sigle, h3 .sigle, .doc-sommaire .sigle, .doc-nav .sigle').count(), 0);
+    // lien vers l'entrée, bulle décrite pour les lecteurs d'écran, visible au survol et au focus
+    const premier = sigles.first();
+    const lien = premier.locator('a.sigle-lien');
+    assert.match(await lien.getAttribute('href'), /^glossaire\.html#[a-z0-9-]+$/);
+    const bulle = page.locator('#' + await lien.getAttribute('aria-describedby'));
+    assert.equal(await bulle.getAttribute('role'), 'tooltip');
+    assert.equal(await bulle.isVisible(), false);
+    await premier.scrollIntoViewIfNeeded();
+    await lien.hover();
+    assert.equal(await bulle.isVisible(), true, 'bulle au survol');
+    await page.mouse.move(0, 0);
+    await lien.focus();
+    assert.equal(await bulle.isVisible(), true, 'bulle au focus');
+    // la bulle lue est la définition courte du glossaire
+    const id = (await lien.getAttribute('href')).split('#')[1];
+    assert.equal(await bulle.textContent(), bulleSigle(G.entrees.find(e => e.id === id)));
+    // l'impression masque les bulles
+    await page.emulateMedia({ media: 'print' });
+    assert.equal(await page.locator('.sigle-bulle:visible').count(), 0);
+    await contexte.close();
+    // fiche du diagramme : la description porte ses sigles
+    const { page: app, contexte: c2 } = await ouvrir(env, { viewport: { width: 1440, height: 900 } });
+    await app.goto(env.adresse + 'index.html?entite=agg_es_pub');
+    await app.waitForSelector('.hf-panneau .texte');
+    const s = app.locator('.hf-panneau .texte .sigle').first();
+    assert.ok(await app.locator('.hf-panneau .texte .sigle').count() >= 1, 'sigle balisé dans la fiche');
+    const l = s.locator('a.sigle-lien');
+    await l.hover();
+    assert.equal(await app.locator('#' + await l.getAttribute('aria-describedby')).isVisible(), true);
+    // le dessin n'en porte pas
+    assert.equal(await app.locator('svg .sigle').count(), 0);
+    await c2.close();
+  } finally { await env.fermer(); }
+});

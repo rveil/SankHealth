@@ -221,3 +221,15 @@ Dossier `documentation-0.73/` : pages en chapitres et sections, sommaire à deux
 | `ecarts-1440` | Écarts et incohérences : rubriques en chapitres, points en sections. |
 | `lisez-moi-1440` | Lisez-moi en trois chapitres. |
 | `guide-390-sommaire-ouvert` | Téléphone : bouton « Sommaire · Chapitre › Section », liste déroulée. |
+
+# Glossaire — version 0.74
+
+Dossier `glossaire-0.74/` : page « Glossaire » et infobulles des sigles. Ordinateur 1440 × 900 ; téléphone 390 × 844.
+
+| Capture | Ce qu'elle montre |
+|---|---|
+| `glossaire-1440` | Glossaire : sommaire des chapitres et des entrées, entrée « CSBM » avec sa citation. |
+| `glossaire-recherche-1440` | Recherche « secteur » en cours : entrées filtrées, nombre de résultats. |
+| `fiche-infobulle-1440` | Fiche « Hôpitaux publics » : bulle du sigle CHU au survol. |
+| `guide-infobulle-clavier-1440` | Guide d’utilisation : bulle d’un sigle au focus clavier. |
+| `glossaire-390`, `glossaire-390-entree` | Téléphone : en-tête et recherche ; une entrée avec le sommaire « Chapitre › Entrée ». |

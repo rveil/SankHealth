@@ -193,10 +193,10 @@ test('documentation à 390 px : bandeau figé sur une ligne, onglet de la page v
   try {
     const contexte = await env.navigateur.newContext(TELEPHONE);
     const page = await contexte.newPage();
-    for (const doc of ['lisez-moi', 'guide', 'sources-et-methodes', 'limites', 'ecarts', 'versions', 'a-propos', 'retours']) {
+    for (const doc of ['lisez-moi', 'guide', 'sources-et-methodes', 'limites', 'glossaire', 'ecarts', 'versions', 'a-propos', 'retours']) {
       await page.goto(`${env.adresse}${doc}.html`);
       const liens = await page.evaluate(() => [...document.querySelectorAll('.doc-nav a')].map(a => { const r = a.getBoundingClientRect(); return [a.textContent.trim(), r.left, r.right, a.getAttribute('aria-current')]; }));
-      assert.equal(liens.length, 8);
+      assert.equal(liens.length, 9); // « Glossaire » depuis la version 0.74
       const courant = liens.find(l => l[3] === 'page');
       assert.ok(courant && courant[1] >= 0 && courant[2] <= 390, `${doc} : onglet de la page visible (${courant && courant[1]}–${courant && courant[2]})`);
       // une seule ligne d'onglets, que l'on fait défiler

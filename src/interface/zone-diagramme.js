@@ -26,6 +26,7 @@ import { OPACITE as OPACITE_ECART, libellesEcart, typeReference, ORDRE_LEGENDE, 
 import { couleurDuStyle } from './styles-dessin.js';
 import { ligneSources } from '../sources-methodes.js';
 import { ligneSourcesPathologies } from '../pathologies-vue.js';
+import { avecSigles } from './sigles.js';
 
 
 // Légende des couleurs d'écart (comparaison d'années) : libellés selon la
@@ -303,7 +304,7 @@ function ContenuLegende({ app }) {
       <span class="elements">${c ? html`
         <span class="element">croissance annuelle moyenne de chaque flux depuis ${c.annee}, comparée ${type === 'inflation' ? `à l’inflation (${pctEcart(c.reference.pct)} sur la période)` : `à celle ${c.reference.nom.de}${c.reference.nom.filtres ? ' (' + c.reference.nom.filtres + ')' : ''} (${pctEcart(c.reference.pct)} sur la période)`}</span>
         <span class="element hf-element-echelle"><${EchelleEcart} app=${app} /></span>`
-        : html`<span class="element">${mode ? mode.desc : 'couleur des nœuds'}</span>`}</span>
+        : html`<span class="element">${mode ? avecSigles(mode.desc) : 'couleur des nœuds'}</span>`}</span>
     </div>
     ${legende.sections.map(sec => html`<div class="section" key=${sec.id}>
       <span class="section-titre">${sec.titre}${NB}:</span>
@@ -336,8 +337,8 @@ export function BandeConsigne({ app }) {
       ${ouvert === 'legende' ? html`<${ContenuLegende} app=${app} />` : null}
     </div>
     <div class="hf-bande-panneau hf-sources-panneau" id="hf-panneau-sources" role="region" aria-label="Sources de la vue" hidden=${ouvert !== 'sources'}>
-      ${ouvert === 'sources' ? html`<p class="hf-sources">${texteSources(app)}\u00a0; détail\u00a0: <a href="sources-et-methodes.html">Sources et méthodes</a>.</p>
-        <p class="methodo">${noteMethodologique(app)}</p>` : null}
+      ${ouvert === 'sources' ? html`<p class="hf-sources">${avecSigles(texteSources(app))}\u00a0; détail\u00a0: <a href="sources-et-methodes.html">Sources et méthodes</a>.</p>
+        <p class="methodo">${avecSigles(noteMethodologique(app))}</p>` : null}
     </div>
   </div>`;
 }
@@ -346,6 +347,6 @@ export function BandeConsigne({ app }) {
 // panneaux la remplacent ; elle ne s'affiche qu'à l'impression de la vue).
 export function Legende({ app }) {
   return html`<section class="hf-legende" aria-hidden="true">
-    <div class="hf-legende-detail"><${ContenuLegende} app=${app} /><p class="methodo">${noteMethodologique(app)}</p></div>
+    <div class="hf-legende-detail"><${ContenuLegende} app=${app} /><p class="methodo">${avecSigles(noteMethodologique(app))}</p></div>
   </section>`;
 }
