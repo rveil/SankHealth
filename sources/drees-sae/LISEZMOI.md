@@ -19,3 +19,7 @@ Extrait pour l'onglet « Effectifs » des fiches des hôpitaux publics, des éta
 - extrait : `sae-personnel-etp-blocs-2021-2025.csv` (année, bloc, catégorie, valeur ; SHA-256 `1cf4a75f3c33d885a75e6bfd546390ede46301632cb702279c5652bb8d59295c`), lu par `outils/importer-professions.mjs`.
 
 Champ : établissements de santé répondant à la SAE (entités géographiques), France entière, y compris le service de santé des armées ; ETP moyens annuels rémunérés des salariés. Les praticiens libéraux des cliniques ne sont pas salariés : leur effectif au 31 décembre est donné à part.
+
+## `sae-usld-lits-unites-2021-2025.csv` (version 0.78.0)
+
+Agrégats calculés le 20 décembre 2026 dans les bases statistiques de la SAE 2021 à 2025 (mêmes archives que ci-dessus, mêmes empreintes) : tables `USLD_{année}r.csv` (variable `LIT`, lits installés au 31 décembre) et `ID_{année}r.csv` (statut `STJR`), par année et statut (public, privé non lucratif, privé lucratif, total) ; indicateurs `LIT` (lits), `lignes` (entités répondant au bordereau USLD), `lignes_LIT_pos` (entités avec au moins un lit, retenu comme nombre d'unités, calculé) et leurs valeurs dans les DROM. Empreinte : `8175fbfe7e1da48c9caf764603de213fb35bcee72c5e2dab947d9b17227a1026`. Les lits calculés égalent les lits publiés de 2022 et 2024 (fiche 02 de l'édition 2026) ; en 2023 et 2025, la base actuelle diffère de quelques dizaines de lits des chiffres publiés, que le site retient. Une entité peut répondre pour plusieurs établissements géographiques : aucun décompte des USLD n'est publié.

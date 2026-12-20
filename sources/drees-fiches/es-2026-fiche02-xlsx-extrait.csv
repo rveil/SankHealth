@@ -1,0 +1,43 @@
+onglet,ligne,cellules
+ES2026_F02_graphique1 ,2,Graphique 1. Évolution du nombre de lits d’hospitalisation complète depuis 2013
+ES2026_F02_graphique1 ,4,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024
+ES2026_F02_graphique1 ,5,MCO (court séjour),219694,216686,213560,210110,206294,203670,201026,197705,194158,190248,187681,186273
+ES2026_F02_graphique1 ,6,Psychiatrie1,57742,57498,57010,56670,55737,55072,54614,54202,53455,52537,51182,50621
+ES2026_F02_graphique1 ,7,SMR (moyen séjour),103596,104867,105872,105773,105824,105520,104173,103575,102810,101521,101367,101271
+ES2026_F02_graphique1 ,8,USLD (long séjour),31756,31598,31433,31353,31400,31054,30890,30547,30184,29528,29212,28963
+ES2026_F02_graphique1 ,9,Ensemble ,412788,410649,407875,403906,399255,395316,390703,386029,380607,373834,369442,367128
+ES2026_F02_graphique1 ,10,"MCO : médecine, chirurgie, obstétrique et odontologie ; SMR : soins médicaux et de réadaptation ; USLD : unité de soins de longue durée.
+1. Psychiatrie : disciplines de psychiatrie de l'adulte, de l'enfant et de l'adolescent, et pénitentiaire. Il s’agit des capacités d’hospitalisation à temps plein : les capacités des autres formes de prises en charge à temps complet (accueil familial thérapeutique, appartement thérapeutique…) ne sont pas comptabilisées dans ce graphique.
+Champ > France (incluant Saint-Martin et Saint-Barthélemy), y compris le SSA.
+Sources > Drees, SAE 2013-2024, traitements Drees."
+ES2026_F02_Tableau compl A ,2,"Tableau complémentaire A. Nombre de lits d'hospitalisation complète selon la discipline et le statut en 2013, 2019 et de 2022 à 2024"
+ES2026_F02_Tableau compl A ,3,Établissements publics,Établissements privés à but non lucratif,"Établissements privés 
+à but lucratif",Ensemble des établissements
+ES2026_F02_Tableau compl A ,4,MCO,2013,148716,18267,52711,219694
+ES2026_F02_Tableau compl A ,5,2019,138228,17715,45083,201026
+ES2026_F02_Tableau compl A ,6,2022,132833,16465,40950,190248
+ES2026_F02_Tableau compl A ,7,2023,132058,16445,39178,187681
+ES2026_F02_Tableau compl A ,8,2024,131903,16580,37790,186273
+ES2026_F02_Tableau compl A ,9,Psychiatrie1,2013,37488,7312,12942,57742
+ES2026_F02_Tableau compl A ,10,2019,33545,6764,14305,54614
+ES2026_F02_Tableau compl A ,11,2022,31159,6522,14856,52537
+ES2026_F02_Tableau compl A ,12,2023,29795,6428,14959,51182
+ES2026_F02_Tableau compl A ,13,2024,29135,6424,15062,50621
+ES2026_F02_Tableau compl A ,14,SMR,2013,41842,30066,31688,103596
+ES2026_F02_Tableau compl A ,15,2019,40575,29128,34470,104173
+ES2026_F02_Tableau compl A ,16,2022,38094,28351,35076,101521
+ES2026_F02_Tableau compl A ,17,2023,37613,28350,35404,101367
+ES2026_F02_Tableau compl A ,18,2024,37535,28321,35415,101271
+ES2026_F02_Tableau compl A ,19,USLD,2013,28797,2413,546,31756
+ES2026_F02_Tableau compl A ,20,2019,27594,2645,651,30890
+ES2026_F02_Tableau compl A ,21,2022,26170,2594,764,29528
+ES2026_F02_Tableau compl A ,22,2023,25869,2579,764,29212
+ES2026_F02_Tableau compl A ,23,2024,25484,2617,862,28963
+ES2026_F02_Tableau compl A ,24,Total lits,2013,256843,58058,97887,412788
+ES2026_F02_Tableau compl A ,25,2019,239942,56252,94509,390703
+ES2026_F02_Tableau compl A ,26,2022,228256,53932,91646,373834
+ES2026_F02_Tableau compl A ,27,2023,225335,53802,90305,369442
+ES2026_F02_Tableau compl A ,28,2024,224057,53942,89129,367128
+ES2026_F02_Tableau compl A ,30,"MCO : médecine, chirurgie, obstétrique et odontologie ; SMR : soins médicaux et de réadaptation ; USLD : unité de soins de longue durée.                                                                                                                                                                                                                                 1. Psychiatrie : disciplines de psychiatrie de l'adulte, de l'enfant et de l'adolescent, et pénitentiaire. Il s'agit des capacités d'hospitalisations à temps plein : les capacités des autres formes de prises en charge à temps complet (accueil familial thérapeutique, appartement thérapeutique…) ne sont pas comptabilisées dans ce tableau.                                                                                                                
+Champ > France (incluant Saint-Martin et Saint-Barthélemy), y compris le SSA.
+Sources > Drees, SAE 2013, 2019, 2022-2024, traitements Drees."

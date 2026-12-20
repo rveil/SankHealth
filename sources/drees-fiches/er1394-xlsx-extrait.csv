@@ -1,0 +1,60 @@
+onglet,ligne,cellules
+Tableau 2,2,"Tableau 2 –  Capacités d’accueil à fin 2025, par discipline d’équipement"
+Tableau 2,4,2025,"Évolution
+2024-2025
+(en %)"
+Tableau 2,5,Nombre de lits d’hospitalisation complète,365081,-0.5575712013248779
+Tableau 2,6,MCO,184903,-0.7193742517702513
+Tableau 2,7,SMR,101108,-0.16095427121288425
+Tableau 2,8,Psychiatrie1,50302,-0.6222713893443432
+Tableau 2,9,SLD,28768,-0.673272796326347
+Tableau 2,10,Nombre de places d’hospitalisation partielle,94197,3.5335106499901086
+Tableau 2,11,MCO,42308,4.44872364587962
+Tableau 2,12,SMR,21692,6.531774874766723
+Tableau 2,13,Psychiatrie,30197,0.262301613652965
+Tableau 2,14,Capacités d’accueil en HAD2,26854,5.6121445707319
+Tableau 2,16,"MCO :  médecine, chirurgie, obstétrique et odontologie ; SMR : soins médicaux et de réadaptation ; SLD : soins de longue durée ; HAD : hospitalisation à domicile.
+1. Psychiatrie : disciplines de psychiatrie de l'adulte, de l'enfant et de l'adolescent, et pénitentiaire. En revanche, alors l'hospitalisation complète comporte en psychiatrie plusieurs formes de prise enc charge (hospitalisation à plein temps, accueil familial thérapeutique, appartement thérapeutique, etc.), seule l'hospitalisation à plein temps est comptabilisée dans ce tableau.
+2. Les capacités de prise en charge en HAD sont mesurées par le nombre de patients pouvant être pris en charge simultanément par les établissements d’HAD. Le terme de « places », utilisé auparavant pour désigner les capacités d’accueil, a été abandonné pour ne pas le confondre avec les places des services d’hospitalisation conventionnelle.
+Lecture > Au 31 décembre 2025, la France compte 365 081 lits d'hospitalisation complète, soit une baisse de 0,6% par rapport à l'année précédente.
+Champ > France (incluant Saint-Martin et Saint-Barthélemy), y compris le Service de santé des armées (SSA).
+Sources > Drees, SAE 2024 (base statistique) et 2025 (base administrative), traitements Drees. "
+Tableau complémentaire A,2,Tableau complémentaire A – Évolution du nombre de lits d’hospitalisation complète depuis fin 2013
+Tableau complémentaire A,5,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025
+Tableau complémentaire A,6,MCO (court séjour),219694,216686,213560,210110,206294,203670,201026,197705,194158,190248,187681,186273,184903
+Tableau complémentaire A,7,Psychiatrie1,57742,57498,57010,56670,55737,55072,54614,54202,53455,52537,51182,50621,50302
+Tableau complémentaire A,8,SMR (moyen séjour),103596,104867,105872,105773,105824,105520,104173,103575,102810,101521,101367,101271,101108
+Tableau complémentaire A,9,USLD (long séjour),31756,31598,31433,31353,31400,31054,30890,30547,30184,29528,29212,28963,28768
+Tableau complémentaire A,10,Ensemble,412788,410649,407875,403906,399255,395316,390703,386029,380607,373834,369442,367128,365081
+Tableau complémentaire A,12,"MCO : médecine, chirurgie, obstétrique et odontologie ; SMR : soins médicaux et de réadaptation ; USLD : unité de soins de longue durée. 
+1. Psychiatrie : comprend la psychiatrie de l'adulte, de l'enfant et de l'adolescent, et pénitentiaire. En revanche, alors l'hospitalisation complète comporte en psychiatrie plusieurs formes de prise enc charge (hospitalisation à plein temps, accueil familial thérapeutique, appartement thérapeutique...), seule l'hospitalisation à plein temps est comptabilisées dans ce tableau.
+Lecture > Au 31 décembre 2025, la France compte 184 903 lits d'hospitalisation complète en court séjour.
+Champ > France (incluant Saint-Martin, Saint-Barthélemy), y compris le SSA.
+Sources >  Drees, SAE 2013-2024 (bases statistiques), 2025 (base administrative), traitements Drees.
+"
+Tableau complémentaire B,2,Tableau complémentaire B – Capacités d'accueil en hospitalisation par discipline d’équipement et statut juridique en 2025
+Tableau complémentaire B,4,Secteur public,Secteur privé non lucratif,Secteur privé à but lucratif,Total
+Tableau complémentaire B,5,Nombre de lits d’hospitalisation complète,224272,53405,87404,365081
+Tableau complémentaire B,6,MCO,132405,16328,36170,184903
+Tableau complémentaire B,7,Psychiatrie1,28884,6430,14988,50302
+Tableau complémentaire B,8,SMR,37672,28059,35377,101108
+Tableau complémentaire B,9,SLD,25311,2588,869,28768
+Tableau complémentaire B,10,Nombre de places d’hospitalisation partielle,47929,16696,29572,94197
+Tableau complémentaire B,11,MCO,21670,4119,16519,42308
+Tableau complémentaire B,12,Psychiatrie,21428,5299,3470,30197
+Tableau complémentaire B,13,SMR,4831,7278,9583,21692
+Tableau complémentaire B,14,HAD,5707,15314,5833,26854
+Tableau complémentaire B,16,"MCO :  médecine, chirurgie, obstétrique et  odontologie ; SMR : soins médicaux et de réadaptation ; SLD : soins de longue durée ; HAD : Hospitalisation à domicile.
+1. Psychiatrie : disciplines de psychiatrie de l'adulte, de l'enfant et de l'adolescent, et pénitentiaire. En revanche, alors l'hospitalisation complète comporte en psychiatrie plusieurs formes de prise enc charge (hospitalisation à plein temps, accueil familial thérapeutique, appartement thérapeutique, etc.), seule l'hospitalisation à plein temps est comptabilisées dans ce tableau.
+Note > Les capacités de prise en charge en hospitalisation à domicile (HAD) sont mesurées par le nombre de patients pouvant être pris en charge simultanément par les établissements d’HAD.
+Lecture > Fin 2025, le nombre de lits d'hospitalisation complète en MCO dans les hôpitaux publics est de 132 405.
+Champ > France (incluant Saint-Martin et Saint-Barthélemy), y compris le Service de santé des armées (SSA).
+Sources > Drees, SAE 2025 (base administrative), traitements Drees."
+Graphique 1,2,"Graphique 1 –  Évolution du nombre de lits et de places au 31 décembre, depuis fin 2013"
+Graphique 1,5,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025
+Graphique 1,6,Nombre de lits d’hospitalisation complète (échelle de gauche),412788,410649,407875,403906,399255,395316,390703,386029,380607,373834,369442,367128,365081
+Graphique 1,7,Nombre de places d’hospitalisation partielle (échelle de droite),67779,69684,71712,73603,75048,76812,78753,79911,82550,85245,88421,90986,94197
+Graphique 1,9,"Lecture > Au 31 décembre 2025,  la France compte 365 081 lits d'hospitalisation complète.
+Champ > France (incluant Saint-Martin et Saint-Barthélemy), y compris le Service de santé des armées (SSA).
+Sources > Drees, SAE 2013-2024 (bases statistiques), 2025 (base administrative), traitements Drees."
+Graphique 1,44,voir le graphique dynamique présent sur la page du CP de l'année dernière : https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse/etudes-et-resultats/251113_ER_etablissements-de-sante

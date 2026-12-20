@@ -47,3 +47,7 @@ Extraits relevés pour `docs/recherche/exercice-coordonne.md` ; aucun outil ni t
 | PLFSS 2026, annexe 5 « ONDAM et dépenses de santé » (octobre 2025) | https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1088682/file/PLFSS2026-Annexe5-2025-10-14_avec%20couverture-2.pdf | `000a060af2a725d079527094153e09a1f900c39a0abfc4c7b7675d73decabe1e` | 1, 16, 33 | `plfss-2026-annexe5-extrait.txt` : `d9ee274f64a8855258c44d9d3420c80c6554f5820b9b396dfb4c531251bbcfda` |
 
 Les adresses en `/file/x.pdf` sont la forme générique servie par l'Assemblée nationale pour le même fichier.
+
+## `placss-2023-annexe1-repss-maladie-extrait.txt` (version 0.78.0)
+
+PLACSS 2023, annexe 1, rapport d'évaluation des politiques de sécurité sociale « Maladie » (mai 2024), pages 1, 159 et 160 du PDF (maisons de santé et centres de santé au 31 décembre 2023 ; tableau 1 : CPTS en janvier 2024, dont 546 sous contrat ACI) ; adresse : https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/PLACSS/2023/PLACSS_REPSS-2023_Maladie.pdf ; téléchargé le 20 décembre 2026 ; empreinte du PDF : `2754b223dbc3d68e3d214ad0ecc0cbde0cc57dff5997d48dad459c36e499da30` ; empreinte de l'extrait (`pdftotext -layout`) : `e3d29a5765eebf59a760952aacf4ef56c3946ba6636b87c5d2f6f4aff6590af1`. Aucune mention de reproduction dans le PDF.
