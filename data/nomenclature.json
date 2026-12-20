@@ -93,16 +93,6 @@
       "sous_titre_a_valider": true,
       "indicateur": "Rémunération par métier",
       "a_valider": true
-    },
-    {
-      "id": "etablissements",
-      "libelle": "Établissements",
-      "nom_complet": "Soins des établissements de santé dans la CSBM",
-      "note": "Soins des établissements de santé de la CSBM ({montant} en {annee}) : hôpitaux publics (CHU et CHR, centres hospitaliers), privé non lucratif aux tarifs publics (surtout ESPIC, dont CLCC) et cliniques et autres privés aux tarifs privés, avec leurs financeurs et l’emploi de leurs ressources, jusqu’aux destinations. Mêmes montants que ces blocs dans la vue CSBM. C’est la vue CSBM limitée à ces trois blocs, présentée avec ses propres parts et sa fenêtre de données.",
-      "sous_titre": "Hôpitaux publics, privés non lucratifs et cliniques, avec leurs financeurs.",
-      "sous_titre_a_valider": true,
-      "indicateur": "Hôpitaux et cliniques",
-      "a_valider": true
     }
   ],
   "professions": [

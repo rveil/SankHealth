@@ -13,7 +13,7 @@
 
 import { html } from './html.js';
 import { Fenetre } from './fenetre.js';
-import { fmt, fmtFourchette, pct } from '../format.js';
+import { fmt, fmtFourchette, pct, fmtEntier } from '../format.js';
 import { LIBELLES_STATUT, provenance } from '../statut.js';
 import { gabarit } from '../donnees.js';
 import {
@@ -41,6 +41,7 @@ import { ComparaisonsInternationales } from './comparaisons-internationales.js';
 import { activiteHospitaliere } from '../activite-hospitaliere.js';
 import { ActiviteHospitaliere } from './activite-hospitaliere.js';
 import { LienSignaler } from './signaler.js';
+import { caseEtablissements } from '../etablissements.js';
 
 const pastille = statut => statut ? html`<span class=${'hf-statut ' + statut}>${LIBELLES_STATUT[statut]}</span>` : null;
 
@@ -92,14 +93,17 @@ export function contenuIndicateur(app, tuile) {
     c.remunerations = r;
     c.sources.push(A.csbm.source, ...SOURCES_PROFESSIONS, 'drees_demographie_ps', 'ign_admin_express');
   } else if (tuile === 'etablissements') {
-    // soins des établissements de santé (version 0.78.0) : mêmes montants que les blocs hospitaliers de la CSBM
-    const perim = M.PERIMETRES.etablissements;
-    if (!perim) return null;
-    c.titre = `${perim.libelle} — ${perim.nom_complet}`;
-    c.montant = fmt(Y.etablissements);
-    c.statut = 'estime';
+    // indicateur clé (version 0.80.0, ancien périmètre) : nombre d'établissements de santé, lits et places (SAE)
+    const e = caseEtablissements(D, S.year);
+    if (!e) return null;
+    c.titre = t.titre;
+    c.montant = `${fmtEntier(e.nombre)} établissements`;
+    c.complement = `${fmtEntier(e.litsPlaces)} lits et places${e.decalee ? ` (SAE ${e.annee})` : ''}`;
+    c.statut = e.statut;
+    c.annee = e.annee;
+    c.provisoire = false;
     c.etablissements = true;
-    c.sources.push(A.csbm.source, 'drees_sae_bases', 'drees_demographie_ps', 'ign_admin_express');
+    c.sources.push(...e.sources, 'ign_admin_express');
   } else if (tuile === 'reste_a_charge') {
     c.titre = t.titre;
     c.montant = points(100 * Y.fin.menages);
@@ -126,12 +130,12 @@ export function contenuIndicateur(app, tuile) {
 export const GROUPES_ONGLETS = [
   { titre: 'Par agrégats de dépenses', ids: ['agregats', 'csbm', 'ondam', 'dcsi'] },
   { titre: 'Par finalités', ids: ['pathologies'] },
-  { titre: 'Par offreur de soins', ids: ['professions', 'etablissements'] },
-  { titre: 'Autres indicateurs clés', ids: ['reste_a_charge', 'importations'] },
+  { titre: 'Par métier', ids: ['professions'] },
+  { titre: 'Autres indicateurs clés', ids: ['reste_a_charge', 'importations', 'etablissements'] },
 ];
 export const ONGLETS_INFO = [
   { id: 'agregats', libelle: 'Pourquoi 3 agrégats\u00a0?' }, { id: 'csbm', libelle: 'CSBM' }, { id: 'ondam', libelle: 'ONDAM' }, { id: 'dcsi', libelle: 'DCSi' },
-  { id: 'pathologies', libelle: 'Pathologies' }, { id: 'professions', libelle: 'Professionnels' }, { id: 'etablissements', libelle: 'Établissements' }, { id: 'reste_a_charge', libelle: 'Reste à charge' }, { id: 'importations', libelle: 'Importations' },
+  { id: 'pathologies', libelle: 'Pathologies' }, { id: 'professions', libelle: 'Professionnels' }, { id: 'reste_a_charge', libelle: 'Reste à charge' }, { id: 'importations', libelle: 'Importations' }, { id: 'etablissements', libelle: 'Établissements' },
 ];
 
 // Rangée d'onglets : flèches gauche et droite, Début et Fin (sélection automatique, le focus suit).
