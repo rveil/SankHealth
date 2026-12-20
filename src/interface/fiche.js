@@ -266,7 +266,7 @@ function compositionFamille(app, id) {
   const f = familleOffreurs(modele, id);
   const ns = f.blocs.map(b => g.nodes[b]).filter(Boolean);
   const total = ns.reduce((t, n) => t + n.value, 0);
-  return { total, lignes: ns.map(n => ({ id: n.id, label: n.label, valeur: n.value, montant: fmt(n.value), part: pct(n.value, total), couleur: app.nodeColor(n), prov: n.prov })) };
+  return { total, lignes: ns.map(n => ({ id: n.id, label: n.label, valeur: n.value, part: total ? n.value / total : 0, couleur: app.nodeColor(n), prov: n.prov })) };
 }
 
 function grapheRegroupe(app) {
@@ -823,17 +823,11 @@ class TexteRepliable extends Component {
   }
 }
 
-// Composition d'une famille d'offreurs (version 0.80.0, onglet « Détail ») : ses blocs, montant et part ;
-// chaque bloc ouvre sa fiche.
+// Composition d'une famille d'offreurs (version 0.80.0, onglet « Détail ») : barre empilée à 100 %, comme
+// le financement ; chaque nom de la légende ouvre la fiche du bloc.
 function CompositionFamille({ c, app }) {
-  return html`<div class="hf-financeurs hf-composition" data-composition="">
-    <div class="rubrique">Composition</div>
-    ${c.lignes.map(l => html`<div class="hf-barre-fin" key=${l.id}>
-      <span class="nom">${app && !app.state.integre ? html`<button type="button" class="hf-lien" data-bloc-famille=${l.id} onClick=${() => app.ouvrirEntite(l.id)}>${l.label}</button>` : l.label}</span>
-      <span class="jauge" aria-hidden="true"><span style=${{ width: (c.total ? 100 * l.valeur / c.total : 0) + '%', background: l.couleur }}></span></span>
-      <span class="hf-num valeur">${l.part} · ${l.montant}</span>
-    </div>`)}
-  </div>`;
+  return html`<${BarreParts} cle="composition" classe="hf-composition" titre="Composition" lignes=${c.lignes} attrs=${{ 'data-composition': '' }}
+    ouvrir=${app && !app.state.integre ? id => app.ouvrirEntite(id) : null} />`;
 }
 
 // Parts qui font 100 % (lot ergonomie, retour de l'auteur) : une barre empilée unique, segments aux couleurs
@@ -841,18 +835,20 @@ function CompositionFamille({ c, app }) {
 // chaque segment), qui porte aussi le nom accessible de la figure.
 const SEUIL_ETIQUETTE = 0.12;
 const encre = c => (/^#[0-9a-f]{6}$/i.test(c || '') ? encreSur(c) : '#ffffff');
-function BarreParts({ cle, titre, lignes, note = null, lien = null, classe = '' }) {
+function BarreParts({ cle, titre, lignes, note = null, lien = null, classe = '', ouvrir = null, attrs = {} }) {
   const idTitre = 'hf-parts-' + cle;
   const resume = lignes.map(l => `${l.label} : ${pct(l.part, 1)} (${fmt(l.valeur)})`).join(' ; ');
-  return html`<section class=${'hf-parts ' + classe} data-parts=${cle} aria-labelledby=${idTitre}>
+  return html`<section class=${'hf-parts ' + classe} data-parts=${cle} aria-labelledby=${idTitre} ...${attrs}>
     <div class="rubrique" id=${idTitre}>${titre}</div>
     ${note}
     <div class="hf-parts-barre" role="img" aria-label=${`${titre} : ${resume}`}>
       ${lignes.map(l => html`<span class="hf-parts-seg" key=${l.id || l.label} data-part=${l.id || null} style=${{ flexGrow: l.part, background: l.couleur, color: encre(l.couleur) }}
         title=${`${l.label} : ${pct(l.part, 1)} · ${fmt(l.valeur)}`}>${l.part >= SEUIL_ETIQUETTE ? html`<span class="hf-num">${Math.round(100 * l.part)}\u00a0%</span>` : null}</span>`)}
     </div>
-    <ul class="hf-parts-legende" aria-hidden="true">
-      ${lignes.map(l => html`<li key=${l.id || l.label}><span class="pastille" style=${{ background: l.couleur }}></span><span class="nom">${l.label}</span> <span class="hf-num valeur">${pct(l.part, 1)} · ${fmt(l.valeur)}</span></li>`)}
+    ${/* légende : doublon du nom de la figure, sauf quand ses noms ouvrent les fiches (composition d'une famille) */ ''}
+    <ul class="hf-parts-legende" aria-hidden=${ouvrir ? null : 'true'} aria-label=${ouvrir ? titre : null}>
+      ${lignes.map(l => html`<li key=${l.id || l.label}><span class="pastille" style=${{ background: l.couleur }}></span><span class="nom">${ouvrir
+        ? html`<button type="button" class="hf-lien" data-bloc-famille=${l.id} onClick=${() => ouvrir(l.id)}>${l.label}</button>` : l.label}</span> <span class="hf-num valeur">${pct(l.part, 1)} · ${fmt(l.valeur)}</span></li>`)}
     </ul>
     ${lien}
   </section>`;

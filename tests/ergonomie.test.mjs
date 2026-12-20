@@ -305,6 +305,13 @@ test('Essentiel : financement en barre empilée à 100 % ; « Ce que finance ce 
     await page.goto(env.adresse + '?entite=amc');
     await page.locator('.hf-parts-zoom').click();
     await page.waitForFunction(() => new URLSearchParams(location.search).get('isoler') === '1' && new URLSearchParams(location.search).get('entite') === 'amc');
+    // composition d'une famille (onglet Détail) : même barre empilée, noms de la légende cliquables
+    await page.goto(env.adresse + '?entite=fam_ville');
+    await page.locator('#hf-panneau-fiche [data-onglet="detail"]').click();
+    const comp = await parts('composition');
+    assert.ok(comp && comp.n >= 3 && comp.legende === comp.n && comp.anciennes === 0, 'composition en barre empilée');
+    await page.locator('[data-composition] .hf-parts-legende [data-bloc-famille]').first().click();
+    await page.waitForFunction(() => new URLSearchParams(location.search).get('entite') !== 'fam_ville');
     // un offreur n'a pas la section des financeurs
     await page.goto(env.adresse + '?entite=agg_med&detail=off');
     await page.waitForSelector('#hf-panneau-fiche [data-parts="financement"]');
