@@ -763,7 +763,7 @@
         "qui est le mieux remboursé ?",
         "taux de remboursement selon les soins"
       ],
-      "reponse": "La Sécurité sociale, l’État et les collectivités financent {pec_hop_pub} des hôpitaux publics ({hop_pub}), {pec_cliniques} des cliniques privées, {pec_med} des médecins libéraux, {pec_pharma} des pharmacies, {pec_paramed} des autres professionnels de ville et {pec_optique} de l’optique et des dispositifs médicaux.",
+      "reponse": "La Sécurité sociale, l’État et les collectivités financent {pec_hop_pub} des hôpitaux publics ({hop_pub}), {pec_cliniques} des cliniques et autres privés aux tarifs privés, {pec_med} des médecins libéraux, {pec_pharma} des pharmacies, {pec_paramed} des autres professionnels de ville et {pec_optique} de l’optique et des dispositifs médicaux.",
       "verifie": {
         "noeud": "agg_es_pub",
         "montant": "hop_pub"
@@ -775,7 +775,7 @@
             "colorMode": "amont",
             "detail": {"fin": false, "off": true, "dest": false}
           },
-          "texte": "Colorés par financeur, les flux montrent, pour chaque offreur, la part de la Sécurité sociale, de l’État et des collectivités : {pec_hop_pub} pour les hôpitaux publics ({hop_pub}), {pec_cliniques} pour les cliniques privées, {pec_med} pour les médecins libéraux, {pec_pharma} pour les pharmacies, {pec_paramed} pour les autres professionnels de ville et {pec_optique} pour l’optique et les dispositifs médicaux. Ce n’est pas le taux réglementaire de prise en charge, mais un taux constaté : la part effectivement financée par la Sécurité sociale, l’État et les collectivités, qui tient compte des exonérations (affections de longue durée notamment), des dépassements, des franchises et des dépenses non remboursables. Le partage entre hôpitaux publics et ESPIC est estimé."
+          "texte": "Colorés par financeur, les flux montrent, pour chaque offreur, la part de la Sécurité sociale, de l’État et des collectivités : {pec_hop_pub} pour les hôpitaux publics ({hop_pub}), {pec_cliniques} pour les cliniques et autres privés aux tarifs privés, {pec_med} pour les médecins libéraux, {pec_pharma} pour les pharmacies, {pec_paramed} pour les autres professionnels de ville et {pec_optique} pour l’optique et les dispositifs médicaux. Ce n’est pas le taux réglementaire de prise en charge, mais un taux constaté : la part effectivement financée par la Sécurité sociale, l’État et les collectivités, qui tient compte des exonérations (affections de longue durée notamment), des dépassements, des franchises et des dépenses non remboursables. Le partage entre hôpitaux publics et ESPIC est estimé."
         }
       ]
     },
@@ -899,7 +899,7 @@
       "id": "cliniques-privees",
       "type": "question",
       "theme": "hopital",
-      "titre": "Que représentent les cliniques privées ?",
+      "titre": "Que représentent les cliniques et autres privés aux tarifs privés ?",
       "resume": "Le secteur hospitalier privé et l’origine de ses ressources.",
       "formulations": [
         "d’où vient l’argent des cliniques ?",
@@ -916,7 +916,7 @@
       },
       "etapes": [
         {
-          "titre": "Les cliniques privées",
+          "titre": "Les cliniques et autres privés aux tarifs privés",
           "etat": {
             "colorMode": "amont",
             "entite": "agg_es_priv",

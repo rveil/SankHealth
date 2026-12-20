@@ -147,7 +147,6 @@
     "agg_es_pub": {"de": "des hôpitaux publics", "le": "les hôpitaux publics"},
     "agg_es_pub@ondam": {"de": "des établissements publics et ESPIC", "le": "les établissements publics et ESPIC"},
     "agg_espic": {"de": "des établissements privés non lucratifs (ESPIC)", "le": "les établissements privés non lucratifs (ESPIC)"},
-    "agg_es_priv": {"de": "des cliniques privées", "le": "les cliniques privées"},
     "agg_es_priv@ondam": {"de": "des établissements privés", "le": "les établissements privés"},
     "agg_med": {"de": "des médecins libéraux", "le": "les médecins libéraux"},
     "agg_paramed": {"de": "des autres professionnels de santé de ville", "le": "les autres professionnels de santé de ville"},

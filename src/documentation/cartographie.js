@@ -22,7 +22,7 @@ export const VUES = [
   { id: 'textes', libelle: 'Textes des fiches et fenêtres' },
   { id: 'ecarts', libelle: 'Écarts et incohérences' },
 ];
-const PERIMETRE_VUE = { csbm: null, ondam: 'ondam', dcsi: 'dcsi', pathologies: 'pathologies', professionnels: 'professions', etablissements: 'etablissements', indicateurs: null };
+const PERIMETRE_VUE = { csbm: null, ondam: 'ondam', dcsi: 'dcsi', pathologies: 'pathologies', professionnels: 'professions', etablissements: null, indicateurs: null };
 const adresseVue = v => (PERIMETRE_VUE[v] ? `index.html?perimetre=${PERIMETRE_VUE[v]}` : 'index.html');
 
 // Emplacement du site où sert un chiffre : { cle, libelle, adresse }.

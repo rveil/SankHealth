@@ -29,7 +29,8 @@ export const RUBRIQUES = {
   importations: [DEF, { id: 'donnees', libelle: 'Données' }, SRC],
 };
 const COLONNES = { financeurs: 'Financeurs', modes: 'Modes de rémunération', offreurs: 'Offreurs de soins', intermediaires: 'Intermédiaires', destinations: 'Destinations' };
-const INDICATEURS = { reste_a_charge: 'Reste à charge', importations: 'Importations' };
+// Libellés des tuiles d'indicateur clé (fenêtres « i » qui ne sont pas un périmètre ; depuis la version 0.80, Établissements en fait partie).
+const LIBELLES_TUILES = { etablissements: 'Établissements', reste_a_charge: 'Reste à charge', importations: 'Importations' };
 // Exemples de fiches : un financeur, un établissement, un libéral, un organisme.
 const FICHES_EXEMPLES = [['secu', 'Sécurité sociale, État et collectivités'], ['agg_es_pub', 'Hôpitaux publics'], ['agg_med', 'Médecins libéraux'], ['org.cliniques', 'Cliniques et autres privés aux tarifs privés (organisme)']];
 
@@ -48,7 +49,8 @@ export function assemblerPlan(donnees) {
   });
   const indicateurs = [
     { id: 'agregats', libelle: 'Pourquoi 3 agrégats ?', rubriques: [{ id: 'definition', libelle: 'Comparer la CSBM, l’ONDAM et la DCSi', adresse: adresse('panneau=info-agregats') }] },
-    ...Object.entries(INDICATEURS).map(([id, libelle]) => ({ id, libelle, rubriques: RUBRIQUES[id].map(r => ({ ...r, adresse: adresse(`panneau=info-${id}&rubrique=${r.id}`) })) })),
+    ...PANNEAUX_INFO.map(p => p.slice(5)).filter(id => id !== 'agregats' && !PERIMETRES.includes(id))
+      .map(id => ({ id, libelle: LIBELLES_TUILES[id] || id, rubriques: (RUBRIQUES[id] || []).map(r => ({ ...r, adresse: adresse(`panneau=info-${id}&rubrique=${r.id}`) })) })),
   ];
   const colonnes = PANNEAUX_COLONNES.map(p => { const id = p.replace('colonne-', ''); return { id, libelle: COLONNES[id] || id, adresse: adresse(`panneau=${p}`) }; });
   const fiches = { onglets: ONGLETS_FICHE, exemples: FICHES_EXEMPLES.map(([id, libelle]) => ({ id, libelle, adresse: adresse(`entite=${id}`) })), zoom: { libelle: 'Médecins libéraux, zoom par secteur conventionnel', adresse: adresse('entite=agg_med&isoler=1&secteurs=1') } };

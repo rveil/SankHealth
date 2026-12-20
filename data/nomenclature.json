@@ -2,7 +2,7 @@
   "description": "Nomenclatures : catégories d’offreurs et de postes, familles de destinations, périmètres, professions du filtre. Les couleurs servent à l’affichage.",
   "categories": [
     {"id": "hop_pub", "libelle": "Hôpitaux publics", "couleur": "#15807c", "ordre": 0},
-    {"id": "hop_priv", "libelle": "Hôpitaux privés", "couleur": "#2f9d96", "ordre": 1},
+    {"id": "hop_priv", "libelle": "Hospitalisation privée", "couleur": "#2f9d96", "ordre": 1},
     {"id": "ville", "libelle": "Soins de ville (libéral)", "couleur": "#7d5aa0", "ordre": 2},
     {"id": "coordonne", "libelle": "Structures d’exercice coordonné", "couleur": "#5d5aa8", "ordre": 3},
     {"id": "labo", "libelle": "Laboratoires de biologie", "couleur": "#8763a8", "ordre": 4},

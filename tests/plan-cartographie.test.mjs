@@ -52,9 +52,12 @@ test('plan : onglets et rubriques recopiés conformes aux déclarations de l’i
   for (const p of PANNEAUX_INFO.filter(x => x !== 'info-agregats')) assert.ok(RUBRIQUES[p.slice(5)], p);
 });
 
-test('plan : six vues, toutes les fenêtres, chaque adresse ouvre ce qu’elle annonce', () => {
+test('plan : toutes les vues, toutes les fenêtres « i », chaque adresse ouvre ce qu’elle annonce', () => {
   const plan = assemblerPlan(donnees);
   assert.deepEqual(plan.perimetres.map(p => p.id), PERIMETRES);
+  // chaque fenêtre « i » du bandeau figure, comme vue ou comme indicateur clé
+  const fenetres = new Set([...plan.perimetres, ...plan.indicateurs].flatMap(x => x.rubriques.map(r => new URLSearchParams(r.adresse.split('?')[1]).get('panneau'))));
+  assert.deepEqual([...fenetres].sort(), [...PANNEAUX_INFO].sort());
   const parcours = donnees.parcours.parcours.map(p => p.id);
   const organismes = idsOrganismes(donnees);
   for (const a of adressesDuPlan(plan)) {
@@ -149,7 +152,7 @@ test('navigateur : plan, cartographie (deux formes, filtre) et barre sur une lig
       }
       await page.goto(env.adresse + 'plan-du-site.html');
       await page.waitForSelector('html[data-charge="oui"]');
-      assert.equal(await page.locator('#plan .plan-carte').count(), PERIMETRES.length + 3);
+      assert.equal(await page.locator('#plan .plan-carte').count(), PANNEAUX_INFO.length, 'une carte par fenêtre « i »');
       assert.ok(await page.locator('#plan a[href^="index.html?panneau=info-"]').count() >= 20);
       await page.goto(env.adresse + 'cartographie.html');
       await page.waitForSelector('html[data-charge="oui"]');

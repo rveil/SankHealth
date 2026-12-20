@@ -40,12 +40,14 @@ test('lexique : structure, identifiants uniques, noms et formes renseignés', ()
     for (const t of e.synonymes || []) assert.ok(typeof t === 'string' && t.trim() === t && t, `${e.ids[0]} : synonyme « ${t} »`);
     for (const a of e.anciens || []) assert.ok(![e.long, e.court].includes(a), `${e.ids[0]} : ancien nom égal au nom actuel`);
     for (const x of e.ecarts_connus || []) assert.ok(x.fichier && x.forme && x.motif, `${e.ids[0]} : écart connu incomplet`);
+    if (e.formes_courtes_proposees) assert.ok(e.formes_courtes_proposees.de && e.formes_courtes_proposees.le, `${e.ids[0]} : formes courtes proposées`);
   }
 });
 
 test('lexique : les données reprennent exactement le nom long et le nom court', () => {
   const C = donnees.consommation;
-  const sources = [...C.financeurs, ...C.regroupements_offreurs, ...C.offreurs];
+  // familles d'offreurs (version 0.80) : data/nomenclature.json, « familles_offreurs »
+  const sources = [...C.financeurs, ...C.regroupements_offreurs, ...C.offreurs, ...((donnees.nomenclature.familles_offreurs || {}).familles || [])];
   for (const e of ENTITES) for (const id of e.ids.filter(i => !i.includes('.'))) {
     const s = sources.find(x => x.id === id);
     assert.ok(s, `${id} absent de data/consommation.json`);
