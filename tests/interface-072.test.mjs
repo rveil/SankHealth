@@ -43,6 +43,9 @@ test('bandeau en groupes, fenêtre « i » à onglets regroupés, « Pourquoi 3 
       // (groupe « Par métier », version 0.75.0), et entre Professions et Reste à charge
       const ordre = await fenetre.locator('.hf-info-onglets > *').evaluateAll(l => l.map(x => x.dataset.infoOnglet || '|'));
       assert.deepEqual(ordre, ['agregats', 'csbm', 'ondam', 'dcsi', '|', 'pathologies', '|', 'professions', '|', 'reste_a_charge', 'importations', 'etablissements']);
+      // version 0.81 : « Pourquoi 3 agrégats ? » en rubriques (Explication, Recouvrement, Sources) ; le schéma dans « Recouvrement »
+      assert.equal(await fenetre.locator('#hf-info-panneau').getAttribute('data-rubrique'), 'explication');
+      await fenetre.locator('[data-info-rubrique="recouvrement"]').click();
       assert.ok(await fenetre.locator('#hf-info-panneau .g-libelle, #hf-info-panneau svg').first().isVisible(), 'schéma d’emboîtement');
       // flèche droite : onglet suivant, sans fermer, le focus suit
       await fenetre.locator('[data-info-onglet="agregats"]').focus();
@@ -52,7 +55,7 @@ test('bandeau en groupes, fenêtre « i » à onglets regroupés, « Pourquoi 3 
       // version 0.79.0 : le panneau est celui de la rubrique (« Définition » à l'ouverture)
       assert.equal(await fenetre.locator('#hf-info-panneau').getAttribute('aria-labelledby'), 'hf-info-rubrique-definition');
       // le schéma des trois agrégats n'est plus dans l'onglet d'une tuile ; la courbe est dans « Évolution et contexte »
-      await fenetre.locator('[data-info-rubrique="donnees"]').click();
+      await fenetre.locator('[data-info-rubrique="evolution"]').click();
       assert.equal(await fenetre.locator('[data-evolution-agregat="csbm"]').count(), 1);
       await fenetre.locator('[data-info-onglet="csbm"]').focus();
       await page.keyboard.press('End');

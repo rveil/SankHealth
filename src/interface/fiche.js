@@ -688,9 +688,9 @@ export function contenusOnglets(fiche, app) {
     // établissements de santé (version 0.80.0) : renvoi à la fenêtre « Établissements » (indicateur clé du bandeau)
     app && !app.state.integre && BLOCS_ETABLISSEMENTS.includes(fiche.id) ? html`<p class="hf-fiche-perimetre"><button type="button" class="hf-lien" aria-haspopup="dialog" data-fiche-etablissements=""
       onClick=${() => app.setState({ panneau: 'info-etablissements', rubrique: null })}>Établissements, lits et activité <span aria-hidden="true">›</span></button></p>` : null,
-    // raccourci vers la rubrique « Méthode et sources » de la fenêtre du périmètre (version 0.79.0)
+    // raccourci vers la rubrique « Sources » de la fenêtre du périmètre (version 0.79.0)
     app && !app.state.integre && app.props.modele.PERIMETRES[app.state.perimetre] ? html`<p class="hf-fiche-perimetre"><button type="button" class="hf-lien" aria-haspopup="dialog" data-fiche-perimetre=${app.state.perimetre}
-      onClick=${() => app.setState({ panneau: 'info-' + app.state.perimetre, rubrique: 'sources' })}>Méthode et sources du périmètre ${app.props.modele.PERIMETRES[app.state.perimetre].libelle} <span aria-hidden="true">›</span></button></p>` : null,
+      onClick=${() => app.setState({ panneau: 'info-' + app.state.perimetre, rubrique: 'sources' })}>Sources du périmètre ${app.props.modele.PERIMETRES[app.state.perimetre].libelle} <span aria-hidden="true">›</span></button></p>` : null,
     // signaler une erreur sur ce bloc (version 0.74) : courriel prérempli
     app ? html`<${LienSignaler} app=${app} bloc=${fiche.titre} identifiant=${fiche.id} montant=${fiche.montant} statut=${fiche.statut ? LIBELLES_STATUT[fiche.statut] : ''} />` : null,
   ];

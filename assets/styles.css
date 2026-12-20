@@ -646,6 +646,9 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 /* l'en-tête figé de la fenêtre ne garde que le titre et les onglets ; les chiffres ouvrent le corps */
 .hf-indicateur-fenetre .tete .hf-info-onglets { margin-bottom: -14px; border-bottom: 0; }
 .hf-info-chiffres { margin: 0 0 14px; }
+/* fenêtre « i » (0.81) : nature de l’indicateur, en tête de « Définition » ; tableau de l’évolution sous la courbe */
+.hf-indicateur-fenetre .hf-info-nature { margin: 0 0 10px; font-size: 12.5px; color: var(--muted); }
+.hf-evolution-tableau { margin-top: 10px; max-width: 640px; }
 @media (max-width: 767px) { .hf-indicateur-fenetre h2 { font-size: 18px; } .hf-indicateur-fenetre .tete .hf-info-onglets { margin-bottom: -12px; } }
 .hf-fiche-indice { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
 /* En-têtes des colonnes optionnelles du diagramme (modes, intermédiaires) */
