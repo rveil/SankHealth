@@ -125,6 +125,20 @@ Les pages 90 et 96 reprennent, à l'identique, les tableaux 1 des fiches 11 et 1
 - pages extraites : 2 (tableau 1 : compte de résultat des cliniques privées, 2019 à 2024 ; recettes et part du chiffre d'affaires) ;
 - empreinte SHA-256 de l'extrait : `f6d80dd4d0ac40c199c7b7b6b10c29883b11972f787052ab00ed3d9830a30199` (contrôlée par `tests/organismes.test.mjs`).
 
+## `es-2026-fiche03-xlsx-extrait.csv`
+
+- publication : Les établissements de santé en 2024 (édition 2026), fiche 03 « L'activité en hospitalisation complète et partielle », tableur https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-07/ES%202026%20-%20Fiche%2003%20-%20L%27activit%C3%A9%20en%20hospitalisation%20compl%C3%A8te%20et%20partielle.xlsx, téléchargé le 20 décembre 2026 ; empreinte SHA-256 `45964c508bc85591e4d79bc72ff02535c49464f041806c61d49bc4e1378f00e9` (non versé) ;
+- contenu : tableau 1 (journées et séjours par discipline et statut en 2024 ; MCO et SMR d'après le PMSI, psychiatrie et SLD d'après la SAE ; France y compris le SSA), format long, produit par `python3 -I outils/extraire-es2026-activite.py <fiche03.xlsx>` ; empreinte de l'extrait `10816f0b09411b57c956e7a20d09fdef8763e02f4ec38b9f6bf14544e3374364` ;
+- usage : recoupement de l'activité tirée de la SAE (`sources/drees-sae/LISEZMOI.md`, rubrique « Activité » de la fenêtre des établissements).
+
+## `es-2026-fiches25-26-xlsx-extrait.csv`
+
+- publication : Les établissements de santé en 2024 (édition 2026), fiches 25 et 26, tableurs (mêmes adresses que les PDF, en `.xlsx`), téléchargés le 20 décembre 2026 ; empreintes SHA-256 : fiche 25 `c5b9986e9f3dfdeb1d152d7a21145928cc456a9c6d5fd2ac7dd9ad5c182bc8ba`, fiche 26 `c20a2ff7d69474e1ddadc602cf74c0ae1cde2e77f59a8c8d371f80b645e5de2c` (non versés) ;
+- contenu : onglets « Graphique 1 » (compte de résultat en millions d'euros : résultats d'exploitation, financier, exceptionnel et net ; hôpitaux publics 2005 à 2024, cliniques 2006 à 2024), format long, valeurs sans arrondi, produit par `python3 -I outils/extraire-es2026-resultats.py <fiche25.xlsx> <fiche26.xlsx>` ;
+- contrôles : le résultat net des hôpitaux publics (−2 912,9 M€ en 2024, −2 352,1 M€ en 2023) est cohérent avec le déficit publié en % des recettes (−2,7 % de 107,1 Md€) ; celui des cliniques (193,6 M€ en 2024) avec le résultat net de 1,0 % de 20 288 M€ de recettes ;
+- empreinte SHA-256 de l'extrait : `713fb80f23bebe65b727009651dc0f2bf1620669a61a0dcb990bebdad8c764c0` ;
+- usage : résultat net de la rubrique « Situation financière » des fiches hospitalières (`data/reperes.json`, lot 0.79).
+
 ## Conditions de réutilisation
 
 Le pied de page du site de la DREES indique : « Sauf mention contraire, tous les contenus de ce site sont sous licence etalab-2.0 » (page d'accueil consultée le 7 décembre 2026, lien vers la Licence Ouverte 2.0 d'Etalab ; les jeux de données de data.drees portent la mention « Licence Ouverte v2.0 (Etalab) »). La licence autorise la réutilisation, y compris commerciale, à condition de mentionner la source et la date de la dernière mise à jour. Les fiches elles-mêmes ne portent pas de mention contraire. Les extraits conservés ici sont limités aux tableaux repris ; la source (DREES), le titre de la fiche et l'édition sont cités dans `data/sources.json` et dans la référence de chaque valeur.

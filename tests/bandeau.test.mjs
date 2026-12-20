@@ -55,7 +55,8 @@ async function ouvrirFenetre(page, tuile) {
   await page.getByRole('dialog').waitFor();
   const declencheur = hors ? tuile : await page.evaluate(() => document.querySelector('.hf-sous-titre-info').dataset.tuile);
   if (!hors && tuile !== declencheur) await page.locator(`[data-info-onglet="${tuile}"]`).click();
-  const donnees = page.locator('.hf-info-rubriques [role="tab"]').nth(1);
+  // DCSi (lot 0.79) : le graphique des pays est dans la rubrique « International »
+  const donnees = tuile === 'dcsi' ? page.locator('[data-info-rubrique="international"]') : page.locator('.hf-info-rubriques [role="tab"]').nth(1);
   if (await donnees.count() && (await donnees.getAttribute('data-info-rubrique')) !== 'sources') await donnees.click();
   return declencheur;
 }

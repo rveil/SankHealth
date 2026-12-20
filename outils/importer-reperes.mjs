@@ -110,6 +110,155 @@ function racParPoste() {
 // ---- Taxe de solidarité additionnelle (data/organismes.json, ensemble « complementaires », CCSS) : lue par src/reperes-financeurs.js ----
 // ---- Rapprochement des honoraires des spécialistes (data/organismes.json, ensemble « medecins_specialistes ») : idem ----
 
+// ---- Comparaisons internationales (DREES, CNS 2026, fiche 29, tableur « Partie 4 ») ----
+const INTER = 'sources/drees-etat/cns-2026-partie4-graphiques-4-5-6.csv';
+// libellés de la DREES → identifiants des pays de data/contexte.json (international.pays)
+const PAYS = { 'Allemagne': 'DE', 'Autriche': 'AT', 'France': 'FR', 'Belgique': 'BE', 'Suède': 'SE', 'Finlande': 'FI', 'Pays-Bas': 'NL', 'Danemark': 'DK', 'Irlande': 'IE', 'Luxembourg': 'LU', 'Portugal': 'PT', 'Espagne': 'ES', 'Italie': 'IT', 'Grèce': 'GR', 'Chypre': 'CY', 'Slovénie': 'SI', 'Tchéquie': 'CZ', 'Pologne': 'PL', 'Lettonie': 'LV', 'Slovaquie': 'SK', 'Estonie': 'EE', 'Lituanie': 'LT', 'Hongrie': 'HU', 'Bulgarie': 'BG', 'Croatie': 'HR', 'Roumanie': 'RO', 'États-Unis': 'US', 'Suisse': 'CH', 'Canada': 'CA', 'Royaume-Uni': 'UK', 'Japon': 'JP', 'Norvège': 'NO', 'Islande': 'IS', 'Union européenne': 'UE' };
+export const INDICATEURS_INTERNATIONAUX = {
+  dcsi_par_habitant_ppa: { graphique: '4', serie: 'dcsi_par_habitant_ppa', unite: '€ PPA santé par habitant (France = 1)', page: 'p. 185', libelle: 'DCSi par habitant en parité de pouvoir d’achat santé' },
+  part_publique: { graphique: '5', serie: 'Part totale des administrations publiques', unite: '% de la DCSi', page: 'p. 188', libelle: 'part de la DCSi financée par les administrations publiques' },
+  part_menages: { graphique: '5', serie: 'Ménages', unite: '% de la DCSi', page: 'p. 188', libelle: 'part de la DCSi financée par les ménages (reste à charge)' },
+  soins_longue_duree: { graphique: '6-7', serie: 'Soins de longue durée', unite: '% de la DCSi', page: 'p. 189', libelle: 'part des soins de longue durée dans la DCSi' },
+  rac_par_habitant_ppa: { graphique: 'F30-2', fiche: 30, serie: 'rac_par_habitant_ppa', unite: '€ PPA santé par habitant (France = 1)', libelle: 'reste à charge des ménages par habitant en parité de pouvoir d’achat santé' },
+};
+function international() {
+  const lignes = csv(INTER);
+  const indicateurs = {};
+  for (const [id, d] of Object.entries(INDICATEURS_INTERNATIONAUX)) {
+    const par_annee = {};
+    for (const l of lignes.filter(x => x.graphique === d.graphique && x.indicateur === d.serie)) {
+      // Malte (fiche 30 seulement) : absente de la liste des pays de la fenêtre (fiche 29, données manquantes)
+      if (l.pays === 'Malte') continue;
+      const pays = PAYS[l.pays];
+      if (!pays) throw new Error(`international : pays inconnu ${l.pays}`);
+      (par_annee[l.annee] ||= {})[pays] = Math.round(Number(l.valeur) * (d.unite.startsWith('€') ? 1 : 100)) / (d.unite.startsWith('€') ? 1 : 100);
+    }
+    indicateurs[id] = {
+      libelle: d.libelle, par_annee, unite: d.unite, annee: null, statut: 'officiel', source: 'drees_cns2026_panorama',
+      reference: d.fiche === 30
+        ? `DREES, Les dépenses de santé en 2025, édition 2026, fiche 30, graphique 2 « Reste à charge par habitant en 2023 et 2024, aux prix des soins de santé observés en France » : tableur « CNS2026 - Partie 4 Comparaisons internationales », onglet « F30 - Graph 2 », extrait ${INTER}`
+        : `DREES, Les dépenses de santé en 2025, édition 2026, fiche 29, graphique ${d.graphique === '6-7' ? '6 et 7' : d.graphique} (${d.page}), série « ${d.serie === 'dcsi_par_habitant_ppa' ? 'DCSi par habitant en PPA santé' : d.serie} » : tableur « CNS2026 - Partie 4 Comparaisons internationales », extrait ${INTER}`,
+      date_controle: DATE_CONTROLE,
+      methode: d.unite.startsWith('€') ? 'Valeurs du tableur arrondies à l’euro.' : 'Valeurs du tableur arrondies au centième de point.',
+      note: 'Données de la DREES pour la France ; OCDE, Eurostat et OMS (système international des comptes de la santé, SHA) pour les autres pays. Union européenne : moyenne des pays disponibles.',
+    };
+  }
+  return { indicateurs };
+}
+
+// ---- Activité hospitalière par catégorie (SAE, outils/extraire-sae-activite.py ; même classement que les capacités) ----
+const SAE_ACTIVITE = 'sources/drees-sae/sae-activite-departements-2021-2025.csv';
+// feuilles de catégorie (outils/categorie_sae.py ; data/carte.json, etablissements.feuilles)
+const FEUILLES_SAE = ['chu_chr', 'ch', 'clcc', 'pnl_tarifs_publics_autres', 'pnl_tarifs_prives', 'lucratif'];
+export const ACTIVITES_HOSPITALIERES = [
+  { id: 'mco', libelle: 'Médecine, chirurgie, obstétrique (MCO)', court: 'MCO', table: 'MCO', indicateurs: [
+    { id: 'sejours_hc', libelle: 'Séjours en hospitalisation complète', variables: 'SEJHC_MCO' },
+    { id: 'dont_sejours_0_jour', libelle: 'dont séjours de 0 jour', variables: 'SEJ0_MCO', dont: true },
+    { id: 'journees_hc', libelle: 'Journées en hospitalisation complète', variables: 'JOU_MCO' },
+    { id: 'sejours_hp', libelle: 'Séjours en hospitalisation partielle ou chirurgie ambulatoire', variables: 'SEJHP_MCO' },
+    { id: 'seances', libelle: 'Séances (dialyse, chimiothérapie, radiothérapie…)', variables: 'SEA_MCO' },
+  ] },
+  { id: 'smr', libelle: 'Soins médicaux et de réadaptation (SMR)', court: 'SMR', table: 'SSR (SMR en 2025), ligne SSR_TOT', indicateurs: [
+    { id: 'sejours_hc', libelle: 'Séjours en hospitalisation complète', variables: 'SEJHC' },
+    { id: 'journees_hc', libelle: 'Journées en hospitalisation complète', variables: 'JOUHC' },
+    { id: 'journees_hp', libelle: 'Journées en hospitalisation partielle', variables: 'JOUHP' },
+  ] },
+  { id: 'psy', libelle: 'Psychiatrie', court: 'psychiatrie', table: 'PSY, ligne TOT', indicateurs: [
+    { id: 'sejours_htp', libelle: 'Séjours à temps plein', variables: 'SEJ_HTP' },
+    { id: 'journees_htp', libelle: 'Journées à temps plein', variables: 'JOU_HTP' },
+    { id: 'venues_hp', libelle: 'Venues en hospitalisation de jour ou de nuit', variables: 'VEN_HDJ + VEN_HDN' },
+  ] },
+  { id: 'had', libelle: 'Hospitalisation à domicile (HAD)', court: 'HAD', table: 'HAD (publiée à partir de 2023)', indicateurs: [
+    { id: 'sejours', libelle: 'Séjours', variables: 'SEJ_HAD' },
+    { id: 'journees', libelle: 'Journées', variables: 'JOU_HAD' },
+  ] },
+];
+function activiteHospitaliere() {
+  const lignes = csv(SAE_ACTIVITE);
+  const annees = [...new Set(lignes.map(l => l.annee))].sort();
+  const indicateurs = {};
+  for (const act of ACTIVITES_HOSPITALIERES) for (const ind of act.indicateurs) for (const cat of FEUILLES_SAE) {
+    // années où la table existe (HAD : 2023 et après) ; zéro si la catégorie n'a pas d'activité
+    const ans = annees.filter(a => lignes.some(l => l.annee === a && l.activite === act.id));
+    const fr = Object.fromEntries(ans.map(a => [a, { FR: 0 }]));
+    for (const l of lignes) if (l.activite === act.id && l.indicateur === ind.id && l.categorie === cat) fr[l.annee].FR += Number(l.valeur);
+    (((indicateurs[act.id] ||= {})[ind.id] ||= {})[cat] = { france: {
+      par_annee: fr, unite: ind.id.startsWith('journees') ? 'journées' : ind.id === 'seances' ? 'séances' : ind.id === 'venues_hp' ? 'venues' : 'séjours', annee: null, statut: 'calcule', source: 'drees_sae_bases',
+      reference: `DREES, Statistique annuelle des établissements de santé, bases statistiques, table ${act.table}, variable ${ind.variables} (extrait ${SAE_ACTIVITE})`,
+      date_controle: DATE_CONTROLE,
+      methode: 'Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py).',
+    } });
+  }
+  return { annees, activites: ACTIVITES_HOSPITALIERES.map(({ indicateurs: i, ...a }) => ({ ...a, indicateurs: i })), indicateurs };
+}
+
+// ---- Situation financière des hôpitaux publics et des cliniques (DREES, Les établissements de santé 2026, fiches 25 et 26) ----
+// Valeurs relues dans les extraits versés (sources/drees-fiches/) : chaque ligne est retrouvée par son libellé.
+const F25 = 'sources/drees-fiches/es-2026-fiche25-extrait.txt', F26 = 'sources/drees-fiches/es-2026-fiche26-extrait.txt';
+const RES_XLSX = 'sources/drees-fiches/es-2026-fiches25-26-xlsx-extrait.csv';
+// séparateur de milliers : une seule espace (les colonnes sont séparées par plusieurs espaces)
+const nombres = t => (t.match(/-?\d{1,3}(?:[ \u00a0\u202f]\d{3})+(?:,\d+)?(?![\d,])|-?\d+(?:,\d+)?/g) || []).map(x => Number(x.replace(/[ \u00a0\u202f]/g, '').replace(',', '.')));
+// ligne de l'extrait commençant par le libellé (après espaces), nombres qui la suivent sur la même ligne
+// (suivante : les nombres sont sur la ligne non vide qui suit le libellé, libellé sur deux lignes)
+function ligneExtrait(texte, libelle, n, suivante = false) {
+  if (suivante) {
+    const L = texte.split('\n'), i = L.findIndex(x => x.trim() === libelle);
+    const l = i >= 0 ? L.slice(i + 1).find(x => x.trim()) : null;
+    if (!l || nombres(l).length < n) throw new Error(`extrait : nombres après « ${libelle} » introuvables`);
+    return nombres(l).slice(-n);
+  }
+  const l = texte.split('\n').find(x => x.trim().startsWith(libelle) && nombres(x.slice(x.indexOf(libelle) + libelle.length)).length >= n);
+  if (!l) throw new Error(`extrait : ligne « ${libelle} » introuvable`);
+  return nombres(l.slice(l.indexOf(libelle) + libelle.length)).slice(-n);
+}
+// catégories du tableau 1 de la fiche 25 : libellé (première ligne), identifiant
+export const CATEGORIES_HOPITAUX = [
+  ['des hôpitaux', 'ensemble', 'Ensemble des hôpitaux publics'], ['AP-HP', 'aphp', 'AP-HP'], ['Autres CHR', 'autres_chr', 'Autres CHR'],
+  ['CH spécialisés', 'chs_psy', 'CH spécialisés en psychiatrie', true], ['CH ex-hôpitaux', 'ex_hopitaux_locaux', 'CH ex-hôpitaux locaux', true],
+  ['Très grands CH', 'tres_grands_ch', 'Très grands CH'], ['Grands CH', 'grands_ch', 'Grands CH'], ['Moyens CH', 'moyens_ch', 'Moyens CH'], ['Petits CH', 'petits_ch', 'Petits CH'],
+];
+function situationFinanciere() {
+  const t25 = lire(F25), t26 = lire(F26);
+  const ans = (de, a) => Array.from({ length: a - de + 1 }, (_, i) => String(de + i));
+  const serie = (vals, annees) => Object.fromEntries(annees.map((a, i) => [a, vals[i]]));
+  const e = (valeurs, unite, source, reference, extra = {}) => ({ valeurs, unite, annee: Math.max(...Object.keys(valeurs).map(Number)), statut: 'officiel', source, reference, date_controle: '2026-12-07', ...extra });
+  const T1 = 'DREES, Les établissements de santé en 2024, édition 2026, fiche 25, tableau 1 « Excédent ou déficit des hôpitaux publics depuis 2015 » (p. 184)';
+  // tableau 1 : effectif, poids dans les recettes, 2015 à 2024 (12 nombres) ; libellés sur plusieurs lignes dans l'extrait
+  const deficit = {};
+  for (const [lib, id, nom, suivante] of CATEGORIES_HOPITAUX) {
+    const v = ligneExtrait(t25, lib, 12, suivante);
+    // effectif (entités juridiques) et poids dans les recettes de 2024 : colonnes du même tableau
+    deficit[id] = { libelle: nom,
+      excedent: e(serie(v.slice(2), ans(2015, 2024)), '% des recettes', 'drees_es2026_f25', `${T1}, ligne « ${nom} »`, { effectif_2024: v[0], poids_recettes_2024: v[1] }) };
+  }
+  const T2 = 'DREES, Les établissements de santé en 2024, édition 2026, fiche 25, tableau 2 « Produits et charges des hôpitaux publics (budget principal) depuis 2019 » (p. 186)';
+  const titres = [['titre 1 : produits versés par l’Assurance maladie', 'produits_assurance_maladie'], ['titre 2 : produits à la charge des patients, organismes', 'produits_patients_oc_etat', true], ['titre 3 : autres produits', 'autres_produits'],
+    ['titre 1 : charges de personnel', 'charges_personnel'], ['titre 2 : charges à caractère médical', 'charges_medicales'], ['titre 3 : charges à caractère hôtelier et général', 'charges_hotelieres'], ['titre 4 : charges d’amortissement, de provisions financières', 'charges_amortissements', true]];
+  const budget = Object.fromEntries(titres.map(([lib, id, suivante]) => [id, e(serie(ligneExtrait(t25, lib, 6, suivante), ans(2019, 2024)), 'Md€', 'drees_es2026_f25', `${T2}, ligne « ${lib} »`)]));
+  // recettes totales (budget global) : texte de la p. 186
+  // texte sur deux colonnes dans l'extrait : les deux montants sont cherchés séparément
+  const r24 = t25.match(/Les recettes atteignent ([\d,]+) milliards/), r23 = t25.match(/d’euros en 2024 \(après ([\d,]+) milliards d’euros en/);
+  if (!r24 || !r23) throw new Error('fiche 25 : recettes totales introuvables');
+  const rec = [null, r24[1], r23[1]];
+  const recettes = e({ 2023: Number(rec[2].replace(',', '.')), 2024: Number(rec[1].replace(',', '.')) }, 'Md€', 'drees_es2026_f25', 'DREES, Les établissements de santé en 2024, édition 2026, fiche 25, texte p. 186 : « Les recettes atteignent 107,1 milliards d’euros en 2024 (après 103,6 milliards d’euros en 2023) » (budget global)');
+  const T26 = 'DREES, Les établissements de santé en 2024, édition 2026, fiche 26, tableau 1 « Compte de résultat des cliniques privées depuis 2019 » (p. 196)';
+  const c26 = (lib, unite) => e(serie(ligneExtrait(t26, lib, 6), ans(2019, 2024)), unite, 'drees_es2026_f26', `${T26}, ligne « ${lib.trim()} »`, { note: 'Données provisoires pour 2024.' });
+  // résultat net en M€ (lot 0.79) : graphiques 1 des tableurs des fiches 25 et 26 (outils/extraire-es2026-resultats.py)
+  const R = csv(RES_XLSX).filter(l => l.serie === 'Résultat net' && Number(l.annee) >= 2019);
+  const resNet = (fiche, source, ref) => ({ ...e(Object.fromEntries(R.filter(l => l.fiche === fiche).map(l => [l.annee, Math.round(Number(l.valeur_millions_euros) * 10) / 10])), 'M€', source, ref), date_controle: DATE_CONTROLE });
+  return {
+    hopitaux_publics: { categories: deficit, recettes, budget_principal: budget,
+      resultat_net: resNet('25', 'drees_es2026_f25', `DREES, Les établissements de santé en 2024, édition 2026, fiche 25, graphique 1 « Compte de résultat des hôpitaux publics depuis 2005 », série « Résultat net » : tableur de la fiche, onglet « ES_2026_F25 Graphique 1 » (extrait ${RES_XLSX})`) },
+    cliniques: {
+      recettes: c26('Recettes (en millions d’euros)', 'M€'), nombre: c26('Nombre de cliniques', 'cliniques'),
+      ebe: c26('Excédent brut d’exploitation (en % des recettes)', '% des recettes'),
+      resultat_exploitation: c26('Résultat d’exploitation (en % des recettes), dont :', '% des recettes'),
+      resultat_net: c26('Résultat net (en % des recettes)', '% des recettes'),
+      resultat_net_montant: { ...resNet('26', 'drees_es2026_f26', `DREES, Les établissements de santé en 2024, édition 2026, fiche 26, graphique 1 « Compte de résultat des cliniques privées depuis 2006 », série « Résultat net » : tableur de la fiche, onglet « ES2026_F26 Graphique 1 » (extrait ${RES_XLSX})`), note: 'Données provisoires pour 2024.' },
+    },
+  };
+}
+
 // ---- Champs et encarts des éléments de ce fichier (règle de l'audit des champs) ----
 const c = (population, activite, etablissements = null, territoire = 'france_entiere', temps = 'annee') => ({ population, activite, etablissements, territoire, temps });
 export const CHAMPS = {
@@ -120,6 +269,9 @@ export const CHAMPS = {
   drees_ines_omar_rac_amc: c('menages_ordinaires', 'depense_individualisable_presentee_amo', null, 'france_metropolitaine', 'annee_2023'),
   // taxe de solidarité additionnelle : recette de la CNAM-Maladie, flux hors CSBM
   ccss_tsa: c('assures_complementaire', 'taxe_sur_cotisations'),
+  // situation financière (DREES, fiches 25 et 26) : budget global des hôpitaux publics ; cliniques lucratives
+  drees_es_finances_hopitaux: c('hopitaux_publics_hors_ssa', 'budget_global_toutes_activites', 'publics'),
+  drees_es_finances_cliniques: c('cliniques_lucratives', 'recettes_toutes_activites', 'prives_lucratifs'),
   ccss_branche_maladie: c('assures_puma', 'charges_branche_maladie'),
   ameli_prescriptions: c('prescriptions_des_medecins_liberaux', 'prescriptions_executees_base_remboursement'),
 };
@@ -142,6 +294,12 @@ export const ENCARTS = {
   tsa: { textes: {
     defaut: 'repère hors champ : taxe sur les cotisations des contrats de complémentaire santé, versée à l’assurance maladie ; ce n’est pas une dépense de soins et elle ne s’ajoute pas au montant.',
   }, dimensions: { defaut: ['activite'] }, declaration: 'ccss_tsa', a_valider: true },
+  finances_hopitaux: { textes: {
+    defaut: 'repère : comptes des hôpitaux publics (budget global, y compris les budgets annexes : soins de longue durée, Ehpad, instituts de formation), hors service de santé des armées ; ces résultats ne se rapportent pas au montant du bloc.',
+  }, dimensions: { defaut: ['activite'] }, declaration: 'drees_es_finances_hopitaux', a_valider: true },
+  finances_cliniques: { textes: {
+    defaut: 'repère : comptes des seules cliniques privées à but lucratif (le bloc compte aussi des établissements non lucratifs aux tarifs privés), toutes activités ; ces résultats ne se rapportent pas au montant du bloc.',
+  }, dimensions: { defaut: ['etablissements', 'activite'] }, declaration: 'drees_es_finances_cliniques', a_valider: true },
   depassements: E({ defaut: 'repère : les dépassements recensés par l’Assurance Maladie comprennent ceux perçus en clinique, que le montant du bloc ne retient pas.' }, ['population']),
 };
 export const ELEMENTS_DETAIL = {
@@ -152,11 +310,14 @@ export const ELEMENTS_DETAIL = {
 
 export function construire() {
   return {
-    description: 'Repères hors champ du lot 0.79 (outils/importer-reperes.mjs, docs/contenus-non-affiches.md) : prescriptions des médecins libéraux par poste et dépassements d’honoraires par spécialité (data.ameli) ; reste à charge après complémentaire par poste et dixième de niveau de vie (DREES) ; champs et encarts de ces éléments (règle de l’audit des champs).',
+    description: 'Repères hors champ du lot 0.79 (outils/importer-reperes.mjs, docs/contenus-non-affiches.md) : prescriptions des médecins libéraux par poste et dépassements d’honoraires par spécialité (data.ameli) ; reste à charge après complémentaire par poste et dixième de niveau de vie (DREES) ; comparaisons internationales de la DCSi (DREES, fiche 29) ; activité hospitalière par catégorie (SAE) ; situation financière des hôpitaux publics et des cliniques (DREES) ; champs et encarts de ces éléments (règle de l’audit des champs).',
     a_valider: true,
     prescriptions: prescriptions(),
     depassements: depassements(),
     rac_par_poste: racParPoste(),
+    international: international(),
+    activite_hospitaliere: activiteHospitaliere(),
+    situation_financiere: situationFinanciere(),
     champs: CHAMPS,
     encarts: ENCARTS,
     elements_detail: ELEMENTS_DETAIL,

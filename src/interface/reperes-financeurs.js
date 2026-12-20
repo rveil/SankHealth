@@ -20,14 +20,14 @@ export function RacParPoste({ r, sources, categories = ['ensemble', 'D1', 'D5', 
   return html`<div class="hf-rac-par-poste" data-bloc="rac-par-poste">
     <div class="rubrique">Reste à charge après complémentaire, par poste (${r.annee})</div>
     ${r.encart ? html`<${EncartChamp} encarts=${[r.encart]} />` : null}
-    <table class="hf-reperes-table">
+    <div class="hf-graphique-tableau" tabindex="0" role="region" aria-label="Reste à charge après complémentaire, par poste et niveau de vie"><table class="hf-reperes-table">
       <caption class="hf-invisible">Reste à charge après complémentaire par poste de soins et dixième de niveau de vie, euros par personne, ${r.annee}</caption>
       <thead><tr><th scope="col">Poste</th>${cats.map(c => html`<th scope="col" class="hf-num">${nom(c)}</th>`)}</tr></thead>
       <tbody>
         ${r.postes.map(p => html`<tr data-poste=${p.id}><th scope="row">${p.libelle}</th>${cats.map(c => html`<td class="hf-num">${euros(p.valeurs[c])}</td>`)}</tr>`)}
         <tr data-poste="total"><th scope="row"><strong>Total</strong></th>${cats.map(c => html`<td class="hf-num"><strong>${euros(r.total[c])}</strong></td>`)}</tr>
       </tbody>
-    </table>
+    </table></div>
     <p class="hf-perspective-note">${pastille(r.statut)} Euros par personne et par an ; D1 : dixième des personnes aux niveaux de vie les plus faibles, D10 : les plus élevés. Source : ${lien(sources, r.source)} (${r.reference}).</p>
   </div>`;
 }

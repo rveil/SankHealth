@@ -76,6 +76,8 @@ test('fiches des ménages, des complémentaires et des spécialistes : onglet D�
   assert.ok(a, 'taxe de solidarité additionnelle');
   assert.equal(a.dims, 'activite');
   assert.match(a.texte, /Md€ en 2024 \(.+ en 2021\)/);
+  assert.match(a.texte, /part affectée à la branche maladie/);
+  assert.match(a.texte, /plusieurs affectataires/);
   await detail('ms');
   const r = await page.evaluate(() => { const b = document.querySelector('[data-onglet-panneau="detail"] [data-bloc="rapprochement-specialistes"]'); return b ? b.querySelectorAll('tbody tr').length : 0; });
   assert.equal(r, 7);

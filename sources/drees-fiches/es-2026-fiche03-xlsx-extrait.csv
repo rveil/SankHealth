@@ -1,0 +1,53 @@
+rubrique;discipline;statut;annee;valeur
+Journées d'hospitalisation partielle;MCO;public;2024;4432763
+Journées d'hospitalisation partielle;MCO;prive_non_lucratif;2024;1119317
+Journées d'hospitalisation partielle;MCO;prive_lucratif;2024;5025604
+Journées d'hospitalisation partielle;MCO;ensemble;2024;10577684
+Journées d'hospitalisation partielle;Psychiatrie;public;2024;2470452
+Journées d'hospitalisation partielle;Psychiatrie;prive_non_lucratif;2024;754688
+Journées d'hospitalisation partielle;Psychiatrie;prive_lucratif;2024;829823
+Journées d'hospitalisation partielle;Psychiatrie;ensemble;2024;4054963
+Journées d'hospitalisation partielle;SMR;public;2024;1151878
+Journées d'hospitalisation partielle;SMR;prive_non_lucratif;2024;1834993
+Journées d'hospitalisation partielle;SMR;prive_lucratif;2024;2901872
+Journées d'hospitalisation partielle;SMR;ensemble;2024;5888743
+Journées d'hospitalisation partielle;Total des journées;public;2024;8055093
+Journées d'hospitalisation partielle;Total des journées;prive_non_lucratif;2024;3708998
+Journées d'hospitalisation partielle;Total des journées;prive_lucratif;2024;8757299
+Journées d'hospitalisation partielle;Total des journées;ensemble;2024;20521390
+Séjours d'hospitalisation complète;MCO;public;2024;6544982
+Séjours d'hospitalisation complète;MCO;prive_non_lucratif;2024;821181
+Séjours d'hospitalisation complète;MCO;prive_lucratif;2024;1974123
+Séjours d'hospitalisation complète;MCO;ensemble;2024;9340286
+Séjours d'hospitalisation complète;Psychiatrie;public;2024;333981
+Séjours d'hospitalisation complète;Psychiatrie;prive_non_lucratif;2024;57775
+Séjours d'hospitalisation complète;Psychiatrie;prive_lucratif;2024;123826
+Séjours d'hospitalisation complète;Psychiatrie;ensemble;2024;515582
+Séjours d'hospitalisation complète;SMR;public;2024;341948
+Séjours d'hospitalisation complète;SMR;prive_non_lucratif;2024;235730
+Séjours d'hospitalisation complète;SMR;prive_lucratif;2024;322657
+Séjours d'hospitalisation complète;SMR;ensemble;2024;900335
+Séjours d'hospitalisation complète;Total des séjours;public;2024;7220911
+Séjours d'hospitalisation complète;Total des séjours;prive_non_lucratif;2024;1114686
+Séjours d'hospitalisation complète;Total des séjours;prive_lucratif;2024;2420606
+Séjours d'hospitalisation complète;Total des séjours;ensemble;2024;10756203
+Journées d'hospitalisation complète;MCO;public;2024;39295700
+Journées d'hospitalisation complète;MCO;prive_non_lucratif;2024;4325799
+Journées d'hospitalisation complète;MCO;prive_lucratif;2024;7639226
+Journées d'hospitalisation complète;MCO;ensemble;2024;51260725
+Journées d'hospitalisation complète;Psychiatrie;public;2024;9022995
+Journées d'hospitalisation complète;Psychiatrie;prive_non_lucratif;2024;1807906
+Journées d'hospitalisation complète;Psychiatrie;prive_lucratif;2024;4981143
+Journées d'hospitalisation complète;Psychiatrie;ensemble;2024;15812044
+Journées d'hospitalisation complète;SMR;public;2024;11092994
+Journées d'hospitalisation complète;SMR;prive_non_lucratif;2024;7669016
+Journées d'hospitalisation complète;SMR;prive_lucratif;2024;11399124
+Journées d'hospitalisation complète;SMR;ensemble;2024;30161134
+Journées d'hospitalisation complète;SLD;public;2024;8239958
+Journées d'hospitalisation complète;SLD;prive_non_lucratif;2024;817507
+Journées d'hospitalisation complète;SLD;prive_lucratif;2024;244176
+Journées d'hospitalisation complète;SLD;ensemble;2024;9301641
+Journées d'hospitalisation complète;Total des journées;public;2024;67651647
+Journées d'hospitalisation complète;Total des journées;prive_non_lucratif;2024;14620228
+Journées d'hospitalisation complète;Total des journées;prive_lucratif;2024;24263669
+Journées d'hospitalisation complète;Total des journées;ensemble;2024;106535544
