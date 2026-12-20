@@ -1,0 +1,101 @@
+{
+  "description": "Cotisations des libéraux de la version 0.80 (destination supprimée en 0.81, réaffectée aux revenus libéraux) : part par profil d’emploi, revenus libéraux par profil, et montants par année et par bloc. Référence figée pour les tests de conservation (tests/prelevements.test.mjs).",
+  "profils": {
+    "mg": {"cot_liberaux": 0.192076, "revenus": 0.448176},
+    "ms": {"cot_liberaux": 0.187076, "revenus": 0.436512},
+    "ide": {"cot_liberaux": 0.207379, "revenus": 0.483884},
+    "sage_femmes": {"cot_liberaux": 0.207379, "revenus": 0.483884},
+    "mk": {"cot_liberaux": 0.182545, "revenus": 0.425938},
+    "autres_ps": {"cot_liberaux": 0.182545, "revenus": 0.425938},
+    "dentistes": {"cot_liberaux": 0.142978, "revenus": 0.333615},
+    "cpts": {"cot_liberaux": 0.078, "revenus": 0.182},
+    "pharmacies": {"cot_liberaux": 0.027516, "revenus": 0.064204}
+  },
+  "annees": {
+    "2021": {
+      "cot_liberaux": 11.097745643,
+      "agg_revenus": 27.933489926,
+      "professions": 83.98195644,
+      "par_bloc": {
+        "cliniques": 1.099723273,
+        "mg": 1.91350625,
+        "ms": 2.586810788,
+        "ide": 1.205141583,
+        "mk": 0.954524519,
+        "sage_femmes": 0.102450618,
+        "autres_ps": 0.596181382,
+        "dentistes": 1.788104172,
+        "cpts": 0.001523184,
+        "pharmacies": 0.849779875
+      }
+    },
+    "2022": {
+      "cot_liberaux": 11.486434244,
+      "agg_revenus": 28.890750909,
+      "professions": 87.417936302,
+      "par_bloc": {
+        "cliniques": 1.137349937,
+        "mg": 1.977875719,
+        "ms": 2.699539605,
+        "ide": 1.215284282,
+        "mk": 0.997870012,
+        "sage_femmes": 0.109118267,
+        "autres_ps": 0.636123506,
+        "dentistes": 1.81979882,
+        "cpts": 0.00350922,
+        "pharmacies": 0.889964874
+      }
+    },
+    "2023": {
+      "cot_liberaux": 11.914565012,
+      "agg_revenus": 29.984409793,
+      "professions": 92.045130473,
+      "par_bloc": {
+        "cliniques": 1.205783854,
+        "mg": 1.967472115,
+        "ms": 2.861852542,
+        "ide": 1.199869801,
+        "mk": 1.076803748,
+        "sage_femmes": 0.115669992,
+        "autres_ps": 0.687505543,
+        "dentistes": 1.88237643,
+        "cpts": 0.004601376,
+        "pharmacies": 0.912629611
+      }
+    },
+    "2024": {
+      "cot_liberaux": 12.447745612,
+      "agg_revenus": 31.307427515,
+      "professions": 95.249511798,
+      "par_bloc": {
+        "cliniques": 1.23784757,
+        "mg": 2.044749284,
+        "ms": 3.03499269,
+        "ide": 1.187769444,
+        "mk": 1.166627388,
+        "sage_femmes": 0.131723615,
+        "autres_ps": 0.752795865,
+        "dentistes": 1.935677485,
+        "cpts": 0.00642135,
+        "pharmacies": 0.949140921
+      }
+    },
+    "2025": {
+      "cot_liberaux": 12.884771516,
+      "agg_revenus": 32.379553192,
+      "professions": 98.013424257,
+      "par_bloc": {
+        "cliniques": 1.270629383,
+        "mg": 2.173114635,
+        "ms": 3.175192869,
+        "ide": 1.165372927,
+        "mk": 1.220573087,
+        "sage_femmes": 0.140364684,
+        "autres_ps": 0.791825081,
+        "dentistes": 1.980982495,
+        "cpts": 0.005124444,
+        "pharmacies": 0.961591911
+      }
+    }
+  }
+}

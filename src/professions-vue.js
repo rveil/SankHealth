@@ -7,6 +7,7 @@
 
 import { fmt, pct } from './format.js';
 import { PERIMETRE } from './professions.js';
+import { encartElement } from './encarts.js';
 
 export { PERIMETRE };
 export const SOURCES = ['drees_effectifs_hosp_series', 'drees_demographie_ps', 'insee_bts_series', 'insee_esane_2023', 'drees_es2026_effectifs'];
@@ -98,14 +99,18 @@ export function ficheMetier(modele, donnees, id) {
     for (const [cle, r] of Object.entries(R.revenu_liberal || {})) {
       if (x.type === 'sous' && !((cle === 'generalistes') === (x.sous === 'med_generalistes'))) continue;
       const d = derniere(r.valeurs);
-      lignes.push({ id: 'revenu-' + cle, libelle: cle === 'generalistes' ? 'Revenu libéral moyen (généralistes)' : 'Revenu libéral moyen', texte: `${nf(d.valeur)} € par an en ${d.annee}, après charges, avant cotisations personnelles et impôt`, statut: 'officiel', note: r.reference.replace(/ \(extrait [^)]*\)/, '') + '. Professionnels conventionnés de 70 ans ou moins, installés avant l’année.' });
+      // version 0.81 : revenu « une fois les charges fiscales et sociales déduites » (DREES), alors que le
+      // montant du bloc est compté avant cotisations personnelles : encart de champ
+      lignes.push({ id: 'revenu-' + cle, libelle: cle === 'generalistes' ? 'Revenu libéral moyen (généralistes)' : 'Revenu libéral moyen', texte: `${nf(d.valeur)} € par an en ${d.annee}, après charges et cotisations sociales, avant impôt sur le revenu`, statut: 'officiel', note: r.reference.replace(/ \(extrait [^)]*\)/, '') + '. Professionnels conventionnés de 70 ans ou moins, installés avant l’année ; revenu net des charges fiscales et sociales, CSG non déductible et CRDS comprises.',
+        encart: encartElement(donnees, 'metier_liberal', 'professions', 'drees_revenu_liberal', 'revenu_liberal_moyen') });
       sources.add(r.source);
     }
     for (const [cle, r] of Object.entries(R.rnai || {})) {
       if (x.type === 'sous' && !((cle === 'generalistes' && x.sous === 'med_generalistes') || (cle === 'specialistes' && x.sous === 'med_specialistes'))) continue;
       if (x.type !== 'sous' && cle !== 'ensemble') continue;
       const d = derniere(r.valeurs);
-      lignes.push({ id: 'rnai-' + cle, libelle: 'Revenu d’activité indépendante moyen', texte: `${nf(d.valeur)} € par an en ${d.annee} (CARMF)`, statut: 'officiel', note: r.reference.replace(/ \(chiffres[^)]*\)/, '').replace(/ ; extrait.*$/, '') + '. Assiette des cotisations sociales : bénéfices, rémunérations de gérance et primes Madelin.' });
+      lignes.push({ id: 'rnai-' + cle, libelle: 'Revenu d’activité indépendante moyen', texte: `${nf(d.valeur)} € par an en ${d.annee} (CARMF)`, statut: 'officiel', note: r.reference.replace(/ \(chiffres[^)]*\)/, '').replace(/ ; extrait.*$/, '') + '. Assiette des cotisations sociales : bénéfices, rémunérations de gérance et primes Madelin.',
+        encart: encartElement(donnees, 'metier_liberal', 'professions', 'carmf_rnai', 'rnai') });
       sources.add(r.source);
     }
   }

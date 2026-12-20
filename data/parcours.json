@@ -442,7 +442,8 @@
             "isoler": true,
             "detailler": true
           },
-          "texte": "Les revenus libéraux ({revenus}) sont ce qui reste aux professionnels après leurs charges, cotisations et impôts : ce n’est ni une dépense de soins par professionnel, ni un revenu net d’impôt sur le revenu. Le zoom les décompose par profession."
+          "texte": "Les revenus libéraux ({revenus}) sont les recettes des professionnels moins leurs charges professionnelles, avant cotisations sociales personnelles et impôt sur le revenu, comme les salaires sont comptés bruts : ce n’est pas une dépense de soins par professionnel. Le zoom les décompose par profession.",
+          "a_valider": true
         },
         {
           "titre": "Les prélèvements obligatoires",
@@ -451,7 +452,8 @@
             "isoler": true,
             "detailler": true
           },
-          "texte": "Les prélèvements obligatoires ({prelev}) se décomposent en cotisations patronales ({cot_employeurs}), cotisations des libéraux ({cot_liberaux}) et impôts et taxes ({impots}), dont environ {hop_impots} versés par les hôpitaux publics et les ESPIC, surtout au titre de la taxe sur les salaires."
+          "texte": "Les prélèvements obligatoires ({prelev}) se décomposent en cotisations patronales ({cot_employeurs}) et impôts et taxes ({impots}), dont environ {hop_impots} versés par les hôpitaux publics et les ESPIC, surtout au titre de la taxe sur les salaires. Les cotisations personnelles des libéraux restent dans leurs revenus, comme les cotisations salariales dans les salaires bruts.",
+          "a_valider": true
         },
         {
           "titre": "Biens et importations",
@@ -1276,14 +1278,13 @@
       "type": "question",
       "theme": "destinations",
       "titre": "Que reversent les offreurs en cotisations et en impôts ?",
-      "resume": "Les prélèvements obligatoires détaillés : cotisations patronales, des libéraux, impôts et taxes.",
+      "resume": "Les prélèvements obligatoires détaillés : cotisations patronales, impôts et taxes.",
       "formulations": [
         "prélèvements obligatoires",
         "cotisations patronales",
-        "cotisations des libéraux",
         "impôts et taxes des offreurs"
       ],
-      "reponse": "Les offreurs reversent {prelev} en prélèvements obligatoires : cotisations patronales {cot_employeurs}, cotisations des libéraux {cot_liberaux}, impôts et taxes {impots}.",
+      "reponse": "Les offreurs reversent {prelev} en prélèvements obligatoires : cotisations patronales {cot_employeurs}, impôts et taxes {impots}. Les cotisations salariales et les cotisations personnelles des libéraux restent dans les salaires bruts et les revenus libéraux.",
       "verifie": {
         "noeud": "agg_prelev",
         "montant": "prelev"
@@ -1296,7 +1297,8 @@
             "isoler": true,
             "detailler": true
           },
-          "texte": "Le zoom sur les prélèvements obligatoires ({prelev}) les décompose : cotisations patronales ({cot_employeurs}), cotisations des libéraux ({cot_liberaux}), impôts et taxes ({impots}). Les salaires restent bruts : les cotisations salariales et la CSG sont comptées avec eux."
+          "texte": "Le zoom sur les prélèvements obligatoires ({prelev}) les décompose : cotisations patronales ({cot_employeurs}), impôts et taxes ({impots}). Les salaires restent bruts : les cotisations salariales et la CSG sont comptées avec eux ; de même, les revenus libéraux sont comptés avant cotisations sociales personnelles.",
+          "a_valider": true
         }
       ]
     },

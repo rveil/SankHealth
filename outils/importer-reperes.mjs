@@ -272,6 +272,10 @@ export const CHAMPS = {
   // situation financière (DREES, fiches 25 et 26) : budget global des hôpitaux publics ; cliniques lucratives
   drees_es_finances_hopitaux: c('hopitaux_publics_hors_ssa', 'budget_global_toutes_activites', 'publics'),
   drees_es_finances_cliniques: c('cliniques_lucratives', 'recettes_toutes_activites', 'prives_lucratifs'),
+  // revenus libéraux moyens publiés (vue Professionnels, version 0.81) : DREES, revenu libéral « une fois les charges
+  // fiscales et sociales déduites », avant impôt sur le revenu ; CARMF, revenu net d'activité indépendante
+  drees_revenu_liberal: c('liberaux_conventionnes_70_ans', 'revenu_apres_charges_et_cotisations'),
+  carmf_rnai: c('medecins_cotisants_carmf', 'revenu_declare_caisse_retraite'),
   ccss_branche_maladie: c('assures_puma', 'charges_branche_maladie'),
   ameli_prescriptions: c('prescriptions_des_medecins_liberaux', 'prescriptions_executees_base_remboursement'),
 };
@@ -301,6 +305,12 @@ export const ENCARTS = {
   finances_cliniques: { textes: {
     defaut: 'repère : comptes des seules cliniques privées à but lucratif (le bloc compte aussi des établissements non lucratifs aux tarifs privés), toutes activités ; ces résultats ne se rapportent pas au montant du bloc.',
   }, dimensions: { defaut: ['etablissements', 'activite'] }, declaration: 'drees_es_finances_cliniques' },
+  revenu_liberal_moyen: { textes: {
+    defaut: 'repère : revenu moyen par professionnel conventionné, après charges et cotisations sociales personnelles, avant impôt sur le revenu (DREES) ; le montant du bloc compte les revenus avant cotisations personnelles.',
+  }, dimensions: { defaut: ['population', 'activite'] }, declaration: 'drees_revenu_liberal', a_valider: true },
+  rnai: { textes: {
+    defaut: 'repère : revenu déclaré à la caisse de retraite des médecins (bénéfices, revenus de gérance, primes Madelin), par cotisant ; il ne se rapporte pas au montant du bloc, compté avant cotisations personnelles.',
+  }, dimensions: { defaut: ['population', 'activite'] }, declaration: 'carmf_rnai', a_valider: true },
   depassements: E({ defaut: 'repère : les dépassements recensés par l’Assurance Maladie comprennent ceux perçus en clinique, que le montant du bloc ne retient pas.' }, ['population']),
 };
 export const ELEMENTS_DETAIL = {
