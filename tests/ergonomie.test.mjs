@@ -50,7 +50,17 @@ test('B1 : le dessin ne bouge pas à la sélection ; le second clic au même end
       const b0 = await page.locator('.hf-bandes').boundingBox();
       await filtrer(page, 'fin', 'amc');
       await page.locator('.hf-outils > .hf-filtres-actifs').waitFor();
-      assert.match(await page.locator('.hf-outils > .hf-filtres-actifs').textContent(), /Vue filtrée/);
+      // pourcentage explicite (retour de l'auteur) : forme longue dès 1 280 px, forme courte en deçà
+      const resume = page.locator('.hf-outils > .hf-filtres-actifs .hf-filtre-resume');
+      assert.match(await resume.textContent(), /Vue filtrée.*\s:\s[\d,]+\sMd€, soit\s+(·\s)?[\d,]+\s% de la CSBM/s, `${w} : forme accessible complète`);
+      const visible = await resume.evaluate(el => {
+        // texte réellement affiché : sans les parties masquées (display: none ou réduites à 1 px)
+        const cache = n => { for (let e = n.parentElement; e && e !== el.parentElement; e = e.parentElement) { const c = getComputedStyle(e); if (c.display === 'none' || (c.position === 'absolute' && e.getBoundingClientRect().width <= 1)) return true; } return false; };
+        const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let t = '', n;
+        while ((n = w.nextNode())) if (!cache(n)) t += n.data;
+        return t.replace(/\s+/g, ' ').trim();
+      });
+      assert.match(visible, w >= 1280 ? /^Vue filtrée\s:\s[\d,]+\sMd€, soit\s[\d,]+\s% de la CSBM/ : /^[\d,]+\sMd€\s·\s[\d,]+\s% de la CSBM/, `${w} : forme affichée`);
       const s = await page.locator('.hf-section-filtrer').boundingBox(), f = await page.locator('.hf-outils > .hf-filtres-actifs').boundingBox();
       assert.ok(f.x >= s.x + s.width - 8 && Math.abs(f.y + f.height / 2 - (s.y + s.height / 2)) < 12, `${w} : résumé à droite des menus`);
       const b1 = await page.locator('.hf-bandes').boundingBox();
@@ -115,6 +125,17 @@ test('M7 et M5 : panneau latéral à 1 024 px ; « Essentiel » : texte replié,
       await page.goto(env.adresse);
       await page.waitForSelector('[data-noeud]');
       assert.ok(await page.locator('.hf-accueil').isVisible(), `${w} : mode d’emploi dans la colonne réservée`);
+      // une seule source avec la fenêtre « Aide » : les gestes essentiels, puis « Tous les raccourcis »
+      const essentiels = donnees.textes.aide.gestes.filter(g => g.essentiel);
+      const lignes = await page.locator('.hf-accueil-gestes li').allTextContents();
+      assert.deepEqual(lignes, essentiels.map(g => `${g.geste}\u00a0: ${g.effet}`), `${w} : gestes essentiels de l’aide`);
+      await page.locator('.hf-accueil-aide').click();
+      await page.locator('#hf-aide-titre').waitFor();
+      const aide = await page.locator('.hf-fenetre .limites li').allTextContents();
+      assert.equal(aide.length, donnees.textes.aide.gestes.length, `${w} : l’aide liste tous les gestes`);
+      assert.ok(lignes.every(l => aide.includes(l)), `${w} : la colonne reprend l’aide mot pour mot`);
+      await page.keyboard.press('Escape');
+      await page.locator('#hf-aide-titre').waitFor({ state: 'detached' });
       for (const q of ['?entite=agg_med&detail=off', '?entite=fam_ville', '?perimetre=ondam&entite=fam_ville']) {
         await page.goto(env.adresse + q);
         await page.waitForSelector('#hf-panneau-fiche .hf-financeurs');

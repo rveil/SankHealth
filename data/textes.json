@@ -1,7 +1,6 @@
 {
   "description": "Textes éditoriaux : fiches des nœuds, note méthodologique, aide, pied de page et panneau « Limites ». Un texte marqué « a_valider » attend la validation de l’auteur.",
   "familles_offreurs": {"a_valider": true, "note_ondam_ville": "En vue ONDAM, cette famille n’est pas le sous-objectif « Soins de ville » : elle ne comprend ni les médicaments et dispositifs médicaux (famille « Biens médicaux ») ni les indemnités journalières (bloc propre), que le sous-objectif inclut ; l’accolade du sous-objectif, à droite, les réunit."},
-  "panneau_accueil": {"a_valider": true, "titre": "Mode d’emploi", "etapes": ["Survolez un bloc : ses flux et leurs montants s’affichent.", "Cliquez sur un bloc : sa fiche s’affiche ici.", "Cliquez-le à nouveau : le diagramme zoome sur son contenu ; un clic dans le vide remonte d’un cran.", "Cliquez sur le titre d’une colonne pour la détailler, sans zoomer."]},
   "fiches": {
     "categories": {
       "hop_pub": {
@@ -255,7 +254,26 @@
     }
   },
   "note_methodologique": "Données {annee}{provisoire}. CSBM, DCSi et financement : DREES, comptes de la santé, édition {edition}, série de l’édition {edition}, dont les niveaux diffèrent des éditions précédentes (révisions de méthode et de champ, voir l’annexe sur les révisions du panorama de la DREES ; leur ampleur : page « Écarts et incohérences »). ONDAM réalisé : Commission des comptes de la sécurité sociale. Estimés : répartition du secteur hospitalier public, répartition interne des sous-objectifs de l’ONDAM. Emploi des ressources par les offreurs : comptes publiés (Insee, Ésane 2023 ; DREES, comptes de la santé et comptes des établissements), complétés d’hypothèses bornées par des fourchettes ; {profils}. Nœuds hachurés = estimation.",
-  "aide_diagramme": "Molette ou deux doigts : agrandir ou réduire le dessin · glisser le fond : déplacer · glisser un nœud : réordonner · survol ou Tab : montants des connecteurs · clic, toucher ou Entrée : sélectionner le bloc, sa fiche s’ouvre à côté du diagramme · second clic, double-clic ou Entrée à nouveau : zoomer sur le bloc, ses flux et sa décomposition · fil d’Ariane du bandeau : remonter · clic dans le vide du diagramme, ou Échap : remonter d’un cran (désélectionner, dézoomer d’un niveau, puis vue d’ensemble) · précédent du navigateur : revenir à la vue précédente · croix de la fiche : vue d’ensemble · « i » à droite du titre d’une colonne : son arborescence, ou les blocs qui l’activent · / : explorer et rechercher · P : mode présentation, Échap pour en sortir",
+  "aide": {
+    "titre_essentiel": "Mode d’emploi",
+    "lien_complet": "Tous les raccourcis",
+    "gestes": [
+      {"geste": "Survol ou Tab", "effet": "les flux du bloc et leurs montants", "essentiel": true, "a_valider": true},
+      {"geste": "Clic, toucher ou Entrée", "effet": "sélectionner le bloc, sa fiche s’ouvre à côté du diagramme", "essentiel": true},
+      {"geste": "Second clic, double-clic ou Entrée à nouveau", "effet": "zoomer sur le bloc, ses flux et sa décomposition", "essentiel": true},
+      {"geste": "Clic dans le vide du diagramme, ou Échap", "effet": "remonter d’un cran (désélectionner, dézoomer d’un niveau, puis vue d’ensemble)", "essentiel": true},
+      {"geste": "Titre d’une colonne marqué d’un chevron", "effet": "la détailler, sans zoomer", "essentiel": true, "a_valider": true},
+      {"geste": "Molette ou deux doigts", "effet": "agrandir ou réduire le dessin"},
+      {"geste": "Glisser le fond", "effet": "déplacer"},
+      {"geste": "Glisser un nœud", "effet": "réordonner"},
+      {"geste": "Fil d’Ariane du bandeau", "effet": "remonter"},
+      {"geste": "Précédent du navigateur", "effet": "revenir à la vue précédente"},
+      {"geste": "Croix de la fiche", "effet": "vue d’ensemble"},
+      {"geste": "« i » à droite du titre d’une colonne", "effet": "son arborescence, ou les blocs qui l’activent"},
+      {"geste": "/", "effet": "explorer et rechercher"},
+      {"geste": "P", "effet": "mode présentation, Échap pour en sortir"}
+    ]
+  },
   "pied_de_page": {"signature": "Raphaël Veil", "prototype": "Prototype : chiffres en cours de fiabilisation"},
   "limites": {
     "titre": "Limites de cette version",

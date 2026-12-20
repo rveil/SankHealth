@@ -347,7 +347,7 @@ test('clavier, tableau des flux, exports, présentation, légende', { skip: SAUT
         return t.getBoundingClientRect().height;
       });
       const avant = await taillePolice();
-      assert.match(await page.locator('.hf-aide').textContent(), /P : mode présentation/);
+      assert.match(await page.locator('.hf-aide').textContent(), /P\s:\smode présentation/);
       await page.keyboard.press('p');
       await page.waitForFunction(() => document.querySelector('.hf-root').classList.contains('presentation'));
       assert.ok(!(await page.locator('.hf-entete').isVisible()), 'en-tête masqué');

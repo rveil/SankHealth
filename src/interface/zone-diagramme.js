@@ -27,6 +27,7 @@ import { ligneSourcesPathologies } from '../pathologies-vue.js';
 import { avecSigles } from './sigles.js';
 import { MenuTelecharger, MenuPartager } from './partager.js';
 import { SectionCouleurs } from './reglages-dessin.js';
+import { gestesAide, texteAide, ListeGestes } from './aide.js';
 
 
 // Légende des couleurs d'écart (comparaison d'années) : libellés selon la
@@ -69,8 +70,11 @@ export function FiltresActifs({ app, filtres, dePerim, puces = true }) {
   if (!(vue && vue.filtre && ids.length)) return null;
   const aval = vue.graphe.links.some(l => l.part < 1 - 1e-9);
   const libLong = libelleFiltres(M, { ...filtres, entite: null });
-  return html`<div class="hf-filtre hf-filtres-actifs" role="status">
-    <span class="hf-filtre-resume" title=${`Vue filtrée : ${fmt(g ? g.total : 0)}, soit ${pct(g ? g.total : 0, g ? g.totalPerimetre : 1)} ${dePerim} ${app.anneeVue()}`}><strong>Vue filtrée</strong><span class="hf-invisible"> (${libLong})</span> : <span class="hf-num">${fmt(g ? g.total : 0)}</span> <span class="hf-num hf-filtre-part">(${pct(g ? g.total : 0, g ? g.totalPerimetre : 1)}<span class="hf-invisible"> ${dePerim} ${app.anneeVue()}</span>)</span>${aval ? html` <span class="hf-statut calcule hf-filtre-statut" title=${PRORATA}>Calculé</span>` : null}</span>
+  // forme longue « Vue filtrée : 33 Md€, soit 13,0 % de la CSBM » ; forme courte
+  // « 33 Md€ · 13,0 % de la CSBM » sous 1 280 px (dénominateur toujours explicite)
+  const total = fmt(g ? g.total : 0), part = pct(g ? g.total : 0, g ? g.totalPerimetre : 1);
+  return html`<div class="hf-filtre hf-filtres-actifs" role="status" data-nb-filtres=${ids.length}>
+    <span class="hf-filtre-resume" title=${`Vue filtrée : ${total}, soit ${part} ${dePerim} ${app.anneeVue()}`}><strong class="hf-filtre-long">Vue filtrée</strong><span class="hf-invisible"> (${libLong})</span><span class="hf-filtre-long"> : </span><span class="hf-num">${total}</span><span class="hf-filtre-long">, soit </span><span class="hf-filtre-court" aria-hidden="true"> · </span><span class="hf-filtre-part"><span class="hf-num">${part}</span> ${dePerim}<span class="hf-invisible"> ${app.anneeVue()}</span></span>${aval ? html` <span class="hf-statut calcule hf-filtre-statut" title=${PRORATA}>Calculé</span>` : null}</span>
     ${puces ? html`<ul class="hf-puces-filtres" aria-label="Filtres actifs">
       ${ids.map(([cle, id]) => {
         // libellé court dans la puce ; le libellé complet au survol et pour les lecteurs d'écran
@@ -257,23 +261,25 @@ export function Scene({ app, diagramme, fiche, filtreFiche, ficheRepliee, dePeri
         filtre=${filtreFiche ? filtreFiche.cle : null} repliee=${ficheRepliee} deplier=${() => app.setState({ ficheDepliee: !S.ficheDepliee })} />
     </div>` : null}
   </div>
-  <p class="hf-aide hf-invisible" id="hf-diagramme-aide">${D.textes.aide_diagramme}</p>
+  <p class="hf-aide hf-invisible" id="hf-diagramme-aide">${texteAide(D.textes)}</p>
   <p class="hf-invisible" role="status">${annonce}</p>
   <p class="hf-annonce-vue" role="status" id="hf-annonce-vue"></p>`;
 }
 
 // Mode d'emploi de la colonne de la fiche, tant que rien n'est sélectionné (version 0.80.0) : le périmètre
-// affiché, son montant, et les gestes ; masqué en deçà de 1 024 px (la fiche y est une feuille basse).
+// affiché, son montant, et les gestes essentiels de l'aide (même source que la fenêtre « Aide »), avec un
+// lien vers la liste entière ; masqué en deçà de 1 024 px (la fiche y est une feuille basse).
 function PanneauAccueil({ app }) {
-  const S = app.state, M = app.props.modele, T = app.props.donnees.textes.panneau_accueil, g = app.graph;
-  if (!T) return null;
+  const S = app.state, M = app.props.modele, T = app.props.donnees.textes, g = app.graph;
+  const gestes = gestesAide(T, true);
+  if (!gestes.length) return null;
   const perim = M.PERIMETRES[S.perimetre];
   const total = g ? (g.totalPerimetre != null ? g.totalPerimetre : g.total) : null;
   return html`<section class="hf-accueil" aria-labelledby="hf-accueil-titre">
     <p class="hf-accueil-vue">${perim.libelle} ${app.anneeVue()}${total != null ? html` : <strong class="hf-num">${fmt(total)}</strong>` : null}</p>
-    <h2 id="hf-accueil-titre">${T.titre}</h2>
-    <ol>${T.etapes.map(t => html`<li>${t}</li>`)}</ol>
-    ${T.a_valider ? html`<p class="a-valider">Texte provisoire, en attente de validation.</p>` : null}
+    <h2 id="hf-accueil-titre">${T.aide.titre_essentiel}</h2>
+    <${ListeGestes} gestes=${gestes} classe="hf-accueil-gestes" />
+    <button type="button" class="hf-lien hf-accueil-aide" onClick=${() => app.setState({ panneau: 'aide' })}>${T.aide.lien_complet}</button>
   </section>`;
 }
 

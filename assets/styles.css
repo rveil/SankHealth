@@ -259,9 +259,12 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-accueil h2 { margin: 14px 0 6px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .hf-accueil-vue { margin: 0; font-size: 13px; color: var(--ink); }
 .hf-accueil-vue strong { font-size: 18px; }
-.hf-accueil ol { margin: 0; padding-left: 18px; line-height: 1.5; }
+.hf-accueil-gestes { margin: 0; padding-left: 0; list-style: none; line-height: 1.5; }
+.hf-accueil-gestes strong { color: var(--ink); font-weight: 600; }
+.hf-accueil-aide { margin-top: 12px; padding: 6px 0; }
 .hf-accueil li + li { margin-top: 6px; }
 .hf-accueil .a-valider { margin-top: 12px; }
+.hf-panneau .corps > .limites + .a-valider { margin: 6px 0 12px; }
 .hf-fenetre.hf-panneau { flex: 1 1 auto; min-height: 0; width: auto; max-height: none; overflow: auto; border: 0; border-radius: 0; box-shadow: none; }
 .hf-panneau .tete { padding: 14px 18px 12px; }
 /* lecture guidée : la fiche, rangée sous la carte, est courte ; son en-tête défile avec elle (version 0.56.0) */
@@ -1111,11 +1114,32 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
   .hf-bandeau-vue .hf-bandeau-ariane { display: flex; align-items: center; gap: 0 4px; }
   .hf-bandeau-vue .hf-ariane-montant, .hf-bandeau-vue .hf-ariane-secteur { flex: none; }
   .hf-bandeau-vue .hf-ariane .hf-lien::after { inset: -16px -4px; }
+  /* fil d'Ariane plus long que sa place, à côté de « Légende » et « Sources » : il défile ; un fondu le signale */
+  .hf-bandes .hf-bandeau-vue { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 20px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 20px), transparent); }
 }
 .hf-filtres-actifs { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 4px 8px; }
 /* version 0.80.0 : résumé de la vue filtrée dans la barre d'outils, juste après les menus « Filtrer » */
 .hf-outils > .hf-filtres-actifs { margin: 0 auto 0 -4px; flex: none; justify-content: flex-start; font-size: 12.5px; white-space: nowrap; }
-@media (max-width: 1279px) { .hf-outils > .hf-filtres-actifs :is(.hf-filtre-part, .hf-filtre-statut) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+.hf-filtre-court { display: none; }
+/* forme courte « 33 Md€ · 13,0 % de la CSBM » sous 1 280 px, et jusqu’à 1 440 px avec plusieurs filtres */
+@media (max-width: 1279px) {
+  .hf-outils > .hf-filtres-actifs .hf-filtre-long, .hf-outils > .hf-filtres-actifs .hf-filtre-statut { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .hf-outils > .hf-filtres-actifs .hf-filtre-court { display: inline; }
+}
+@media (min-width: 1280px) and (max-width: 1439px) {
+  .hf-outils > .hf-filtres-actifs:not([data-nb-filtres="1"]) :is(.hf-filtre-long, .hf-filtre-statut) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .hf-outils > .hf-filtres-actifs:not([data-nb-filtres="1"]) .hf-filtre-court { display: inline; }
+}
+/* plusieurs filtres sur une barre étroite : la part ne tient plus, le montant reste
+   (forme complète au survol et pour les lecteurs d'écran) */
+@media (max-width: 1099px) {
+  .hf-outils > .hf-filtres-actifs[data-nb-filtres="2"] .hf-filtre-court { display: none; }
+  .hf-outils > .hf-filtres-actifs[data-nb-filtres="2"] .hf-filtre-part { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media (max-width: 1279px) {
+  .hf-outils > .hf-filtres-actifs[data-nb-filtres="3"] .hf-filtre-court { display: none; }
+  .hf-outils > .hf-filtres-actifs[data-nb-filtres="3"] .hf-filtre-part { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
 /* téléphone : le résumé dans le panneau « Filtres », quand il est ouvert */
 @media (max-width: 767px) {
   .hf-outils > .hf-filtres-actifs { display: none; }
