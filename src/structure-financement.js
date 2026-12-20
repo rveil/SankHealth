@@ -4,7 +4,7 @@
 // data/consommation.json (offreurs[].financement.par_annee, comptes de la santé).
 
 // Vues où le montant du bloc est celui de la CSBM : même champ que la série.
-const VUES = ['csbm', 'dcsi', 'etablissements'];
+const VUES = ['csbm', 'dcsi'];
 
 // Statut des parts d'un offreur : calculées à partir des montants publiés, ou
 // du poste de la DREES quand l'offreur en reçoit une part fixe (mêmes parts
@@ -19,7 +19,10 @@ function statutParts(f) {
 export function structureFinancement(donnees, id, perimetre) {
   if (!VUES.includes(perimetre)) return null;
   const C = donnees.consommation;
-  const membres = C.offreurs.filter(o => (o.id === id || o.regroupement === id) && o.financement && o.financement.par_annee);
+  // famille d'offreurs (version 0.80.0) : les offreurs de ses blocs
+  const fam = ((donnees.nomenclature || {}).familles_offreurs || { familles: [] }).familles.find(f => f.id === id);
+  const blocs = fam ? fam.blocs : [id];
+  const membres = C.offreurs.filter(o => (blocs.includes(o.id) || blocs.includes(o.regroupement)) && o.financement && o.financement.par_annee);
   if (!membres.length) return null;
   const annees = [...new Set(membres.flatMap(o => Object.keys(o.financement.par_annee)))].map(Number).sort((a, b) => a - b);
   const montant = (fin, a) => membres.reduce((s, o) => s + fin.composantes.reduce((t, k) => t + ((o.financement.par_annee[a] || {})[k] || 0), 0), 0);

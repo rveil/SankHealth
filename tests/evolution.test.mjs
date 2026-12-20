@@ -549,7 +549,7 @@ test('aval dans le navigateur : ni évolution, ni croissance, ni prix-volume ; a
       assert.doesNotMatch(texte, /Évolution 20|Croissance annuelle|Prix et volume/, requete);
     }
     // version 0.74.1 : aucune vignette au survol d'un bloc (ni nom, ni montant, ni courbe) ; la fiche porte la série
-    await page.goto(env.adresse); await page.waitForSelector('[data-noeud]'); await dessinAJour(page);
+    await page.goto(env.adresse + '?detail=off'); await page.waitForSelector('[data-noeud]'); await dessinAJour(page); // cran des dix blocs (version 0.80.0)
     for (const id of ['secu', 'agg_pharma', 'agg_salaires']) {
       await page.locator(`[data-noeud="${id}"]`).hover();
       await page.waitForTimeout(150);
@@ -566,7 +566,8 @@ test('comparaison dans le navigateur : flux colorés selon l’écart, aval gris
   try {
     for (const style of ['sobre', 'editorial']) {
       const { page, journal } = await ouvrir(env, { viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
-      await page.goto(env.adresse + `?annee=${DERNIERE}&comparer=2021&style=${style}`);
+      // au cran des dix blocs (version 0.80.0) : les écarts extrêmes y sont visibles
+      await page.goto(env.adresse + `?annee=${DERNIERE}&comparer=2021&style=${style}&detail=off`);
       await page.waitForSelector('.hf-comparaison'); await dessinAJour(page);
       const theme = style === 'editorial' ? 'sombre' : 'clair';
       // légende : sept classes et l'aval, seuils en toutes lettres
@@ -589,7 +590,7 @@ test('comparaison dans le navigateur : flux colorés selon l’écart, aval gris
       const pastilles = await legende.evaluateAll(l => l.map(x => getComputedStyle(x.querySelector('.hf-trait-ecart')).backgroundColor));
       assert.match(await page.locator('.hf-comparaison').textContent(), /Aval grisé : écart mécanique/);
       // couleurs des flux dessinés : celles de la classe de chaque flux
-      const e = { ...E, year: DERNIERE };
+      const e = { ...E, year: DERNIERE, detail: { fin: false, off: true, dest: false } };
       const g = grapheDeLaVue(modele, e).graphe, c = comparer(modele, g, e, 2021);
       c.reference = referenceComparaison(c, 'inflation', inflationPeriode(indicesPrix(donnees), 2021, DERNIERE));
       const attendus = new Set(g.links.map(l => COULEURS[theme][classeDuFlux(c, g, l)].toLowerCase()));
@@ -669,7 +670,7 @@ test('accessibilité : comparaison colorée, fiche avec taux et décomposition, 
   try {
     for (const style of ['sobre', 'editorial']) {
       const { page } = await ouvrir(env, { viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
-      await page.goto(env.adresse + `?annee=${DERNIERE}&comparer=2021&style=${style}`);
+      await page.goto(env.adresse + `?annee=${DERNIERE}&comparer=2021&style=${style}&detail=off`);
       await page.waitForSelector('.hf-comparaison'); await dessinAJour(page);
       await page.mouse.move(2, 2); await page.waitForTimeout(300);
       assert.deepEqual(await axe(page), [], `${style} : comparaison`);

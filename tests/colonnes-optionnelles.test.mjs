@@ -21,7 +21,8 @@ test('colonnes optionnelles masquées, en-têtes à la demande, mention « déta
     assert.deepEqual(await entetes(), []);
     assert.deepEqual(await mentions(), []);
     // colonnes détaillées : la mention « détaillé » à côté du chevron des trois titres
-    await page.goto(env.adresse + '?detail=fin,off,dest');
+    // (version 0.80.0 : « off2 », troisième cran des offreurs, celui des types)
+    await page.goto(env.adresse + '?detail=fin,off2,dest');
     await page.waitForSelector('[data-noeud]');
     assert.deepEqual(await mentions(), ['fin', 'off', 'dest']);
     // la place des intermédiaires revient aux libellés des offreurs : un nom long tient en entier

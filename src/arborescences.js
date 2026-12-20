@@ -23,6 +23,7 @@ import { estIntermediaire, PANNEAUX_COLONNES } from './etat.js';
 import { etatZoom, aDesComposantes, modesProposes } from './navigation.js';
 import { amontCsbm, avalCsbm } from './etat.js';
 import { intermediairesPossibles } from './vue.js';
+import { perimetreAvecFamilles, familleDuBloc, familleOffreurs } from './familles-offreurs.js';
 
 // Colonnes qui ont un bouton « i » : identifiant de la fenêtre (panneau,
 // dans l'adresse), titre, nature.
@@ -155,18 +156,34 @@ function arbreOffreurs(modele, b) {
   return racines;
 }
 
+// Familles d'offreurs (version 0.80.0) : premier niveau de l'arbre ; leurs blocs, enfants, s'ouvrent
+// dans le zoom de la famille. Un bloc hors famille (postes hors CSBM, indemnités journalières…) reste racine.
+function enFamilles(modele, b, racines) {
+  if (!perimetreAvecFamilles(modele, b.perimetre === 'professions' ? 'professions' : b.perimetre)) return racines;
+  const r = [];
+  for (const x of racines) {
+    const f = familleDuBloc(modele, x.id);
+    if (!f) { r.push(x); continue; }
+    if (r.some(y => y.id === f.id)) continue;
+    const enfants = racines.filter(y => f.blocs.includes(y.id)).map(y => ({ ...y, etat: y.etat ? etatBloc(modele, b, y.id, f.id) : null }));
+    const so = enfants.every(y => y.so && y.so === enfants[0].so) ? enfants[0].so : null;
+    r.push(noeud(f.id, f.libelle, enfants.reduce((t, y) => t + y.montant, 0), etatBloc(modele, b, f.id, null), enfants, { decoupage: 'par bloc', so }));
+  }
+  return r;
+}
+
 function offreurs(modele, b) {
-  const racines = arbreOffreurs(modele, b);
+  const racines = enFamilles(modele, b, arbreOffreurs(modele, b));
   if (b.perimetre === 'ondam') {
     const groupes = modele.SO.map(so => ({ titre: so.libelle, note: null, noeuds: racines.filter(r => r.so === so.id) })).filter(g => g.noeuds.length);
     return {
-      colonne: 'offreurs', niveaux: ['poste'], groupes, vide: null,
-      intro: 'En ONDAM, les postes sont rangés par sous-objectif et ne se décomposent pas.',
+      colonne: 'offreurs', niveaux: ['famille d’offreurs', 'poste'], groupes, vide: null,
+      intro: 'En ONDAM, les postes sont rangés par sous-objectif ; les familles d’offreurs réunissent ceux qui en relèvent, les postes ne se décomposent pas.',
     };
   }
-  const horsCSBM = racines.filter(r => !modele.AGG_ACTEURS.some(a => a.id === r.id));
+  const horsCSBM = racines.filter(r => !modele.AGG_ACTEURS.some(a => a.id === r.id) && !familleOffreurs(modele, r.id));
   return {
-    colonne: 'offreurs', niveaux: ['famille', 'type d’offreur', 'détail du type (catégories d’établissements, spécialités, professions…)'],
+    colonne: 'offreurs', niveaux: ['famille d’offreurs', 'bloc', 'type d’offreur', 'détail du type (catégories d’établissements, spécialités, professions…)'],
     intro: null,
     groupes: horsCSBM.length
       ? [{ titre: 'Offreurs de soins (CSBM)', note: null, noeuds: racines.filter(r => !horsCSBM.includes(r)) },

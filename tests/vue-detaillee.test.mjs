@@ -21,7 +21,10 @@ const F = modele.FINANCEURS_NIV, N = modele.NIVEAUX;
 const DEF = etatParDefaut(modele);
 const somme = xs => xs.reduce((s, x) => s + x, 0);
 const proche = (a, b, eps = 1e-6) => Math.abs(a - b) <= eps * Math.max(1, Math.abs(b));
-const vue = (detail, plus = {}, annee = DEF.year) => grapheDeLaVue(modele, { ...DEF, year: annee, detail: { fin: false, off: false, dest: false, ...detail }, ...plus });
+// version 0.80.0 : la vue détaillée des offreurs est le troisième cran de leur colonne (« off2 ») ;
+// « blocs » demande le deuxième cran (les dix blocs, « off »)
+const cranOff = o => (o === true ? 2 : o === 'blocs' ? true : o);
+const vue = (detail, plus = {}, annee = DEF.year) => grapheDeLaVue(modele, { ...DEF, year: annee, detail: { fin: false, off: false, dest: false, ...detail, off: cranOff((detail || {}).off) }, ...plus });
 const ids = (g, col) => Object.values(g.nodes).filter(n => n.col === col).map(n => n.id);
 const entrant = (g, id) => somme(g.links.filter(l => l.b === id).map(l => l.value));
 const sortant = (g, id) => somme(g.links.filter(l => l.a === id).map(l => l.value));
@@ -50,7 +53,7 @@ test('offreurs : catégories d’une famille d’un seul type (ESPIC et CLCC, tr
     for (const id of ['espic', 'transports', 'ramsay_sante', 'chu_aphp', 'ch_moins_20', 'mg_mep', 'orthophonistes']) assert.ok(!offs.includes(id), `${annee} ${id}`);
   }
   // sans vue détaillée, rien ne change
-  const g0 = vue({}).graphe;
+  const g0 = vue({ off: 'blocs' }).graphe;
   assert.ok(g0.nodes.agg_espic && g0.nodes.agg_transport && !g0.nodes.clcc);
 });
 
@@ -62,7 +65,7 @@ test('« nature » des groupes : une donnée, pas une liste écrite dans le code
   grp('espic').nature = 'organismes';
   const M = creerModele(d);
   assert.deepEqual(M.NIVEAUX.offreursEnMembres().sort(), ['cliniques', 'transports']);
-  const g = grapheDeLaVue(M, { ...etatParDefaut(M), detail: { fin: false, off: true, dest: false } }).graphe;
+  const g = grapheDeLaVue(M, { ...etatParDefaut(M), detail: { fin: false, off: 2, dest: false } }).graphe;
   assert.ok(g.nodes.espic && !g.nodes.cliniques && g.nodes.ramsay_sante);
   // une famille de plusieurs types garde ses types, même détaillés en catégories
   assert.ok(!M.NIVEAUX.offreursEnMembres().includes('mg'));

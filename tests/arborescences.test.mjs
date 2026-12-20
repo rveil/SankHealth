@@ -56,11 +56,14 @@ test('arborescences : niveaux, montants et blocs de la colonne (CSBM)', () => {
   assert.deepEqual(secu.enfants.map(e => e.id), ['amo_rg', 'amo_msa', 'amo_rs', 'etat']);
   assert.equal(secu.niveaux, 3);
   assert.ok(proche(secu.enfants.reduce((s, e) => s + e.montant, 0), secu.montant));
-  // offreurs : chaque famille du diagramme, trois niveaux pour les hôpitaux publics
+  // offreurs (version 0.80.0) : les trois familles, puis chaque bloc du diagramme, trois niveaux pour les hôpitaux publics
   const off = contenuColonne(M, b, 'offreurs');
-  assert.equal(off.niveaux.length, 3);
-  const racines = off.groupes[0].noeuds;
-  assert.deepEqual(racines.map(n => n.id), Object.values(g.nodes).filter(n => n.col === 1).map(n => n.id));
+  assert.equal(off.niveaux.length, 4);
+  const familles = off.groupes[0].noeuds;
+  assert.deepEqual(familles.map(n => n.id), ['fam_etablissements', 'fam_ville', 'fam_biens']);
+  const racines = familles.flatMap(f => f.enfants);
+  assert.deepEqual(racines.map(n => n.id).sort(), Object.values(g.nodes).filter(n => n.col === 1).map(n => n.id).sort());
+  for (const f of familles) assert.ok(proche(f.enfants.reduce((s, e) => s + e.montant, 0), f.montant), f.id);
   const hop = racines.find(n => n.id === 'agg_es_pub');
   assert.equal(hop.niveaux, 3);
   assert.deepEqual(hop.enfants.map(e => e.id), ['chu_chr', 'ch']);
@@ -160,7 +163,8 @@ test('navigateur : boutons « i » des titres de colonnes, fenêtre, bloc ouvert
     const fenetre = page.getByRole('dialog', { name: 'Offreurs de soins' });
     await fenetre.waitFor();
     assert.equal(parametres().get('panneau'), 'colonne-offreurs');
-    assert.match(await fenetre.textContent(), /Jusqu’à trois niveaux de zoom/);
+    assert.match(await fenetre.textContent(), /Jusqu’à quatre niveaux de zoom : famille d’offreurs › bloc/);
+    assert.match(await fenetre.textContent(), /bouton à crans/);
     await page.keyboard.press('Escape');
     await fenetre.waitFor({ state: 'detached' });
     await page.waitForFunction(() => document.activeElement && document.activeElement.dataset.info === 'offreurs');

@@ -34,7 +34,6 @@ import { creerSecteurs } from './secteurs.js';
 import { creerNiveauxFinanceurs } from './financeurs.js';
 import { creerPathologies, PERIMETRE as PERIMETRE_PATHOLOGIES } from './pathologies.js';
 import { creerMetiers, PERIMETRE as PERIMETRE_PROFESSIONS } from './professions.js';
-import { PERIMETRE as PERIMETRE_ETABLISSEMENTS, FAMILLES as FAMILLES_ETABLISSEMENTS } from './etablissements.js';
 
 export const ID_NON_REPARTI = 'ecart_non_reparti';
 export const ID_EXCEDENT = 'ecart_excedent';
@@ -186,8 +185,6 @@ export function creerModele(donnees) {
   // ---- Regroupements (vues agrégées) -----------------------------------------
   const AGG_ACTEURS = C.regroupements_offreurs.map(a => ({ id: a.id, label: a.libelle, court: a.court || null, cat: a.categorie, order: a.ordre }));
   const AGG_ACTEUR_MAP = Object.fromEntries(C.offreurs.map(o => [o.id, o.regroupement]));
-  // offreurs du périmètre « Établissements » (version 0.78.0) : ceux des regroupements hospitaliers
-  const OFFREURS_ETAB = new Set(C.offreurs.filter(o => FAMILLES_ETABLISSEMENTS.includes(o.regroupement)).map(o => o.id));
   // Provenance d'un regroupement d'offreurs : un offreur estimé comme part d'un
   // poste (champ drees.poids) ne rend pas le regroupement estimé si tous les
   // offreurs qui se partagent ce poste y figurent : la somme est le poste publié.
@@ -230,8 +227,7 @@ export function creerModele(donnees) {
     const avecEcarts = options.ecarts !== false;
     if (!YEARS[year]) year = DEFAULT_YEAR;
     const Y = YEARS[year];
-    // options.offreurs (version 0.78.0, périmètre « Établissements ») : seuls ces offreurs, et tout ce qui en découle
-    const inP = a => (!a.horsCSBM || a.horsCSBM.indexOf(perimetre) >= 0) && (!options.offreurs || a.col !== 1 || options.offreurs.has(a.id));
+    const inP = a => (!a.horsCSBM || a.horsCSBM.indexOf(perimetre) >= 0);
     const nodes = {}, links = [];
     FINANCEURS.forEach((f, i) => { nodes[f.id] = { id: f.id, label: f.label, kind: 'financeur', col: 0, finId: f.id, value: 0, order: i }; });
     DESTINATIONS.forEach((d, i) => { nodes[d.id] = { id: d.id, label: d.label, kind: 'dest', col: 3, group: d.group, importPart: d.importPart || 0, value: 0, order: i }; });
@@ -308,10 +304,8 @@ export function creerModele(donnees) {
     // Pas de calage : la colonne des financeurs est la somme des financements
     // des postes. Les tests vérifient qu'elle égale l'agrégat publié (total) et
     // son financement publié : les financeurs portent la provenance de ce dernier.
-    // graphe réduit à quelques offreurs (périmètre « Établissements ») : le total est la somme de leurs financements,
-    // et les financeurs ne portent pas la provenance du financement publié de l'agrégat
-    const target = options.offreurs ? FIN_IDS.reduce((t, id) => t + (nodes[id] ? nodes[id].value : 0), 0) : perimetre === 'dcsi' ? Y.dcsi : Y.csbm;
-    const enrFin = options.offreurs ? null : perimetre === 'dcsi' ? Y.enr.financement_dcsi : Y.enr.financement_csbm;
+    const target = perimetre === 'dcsi' ? Y.dcsi : Y.csbm;
+    const enrFin = perimetre === 'dcsi' ? Y.enr.financement_dcsi : Y.enr.financement_csbm;
     if (enrFin) FIN_IDS.forEach(id => { if (nodes[id]) nodes[id].prov = provenance(enrFin); });
 
     // Retirer les nœuds vides (destinations hors CSBM, intermédiaires sans flux…)
@@ -705,18 +699,15 @@ export function creerModele(donnees) {
     // dépenses par pathologie (lot 5, version 0.46.0) : graphe propre, hors des financeurs
     if (perimetre === PERIMETRE_PATHOLOGIES) {
       if (!PATHOLOGIES) throw new Error('Données des pathologies absentes');
-      return PATHOLOGIES.graphe(year, { zoom: opts.zoom || null });
+      return PATHOLOGIES.graphe(year, { zoom: opts.zoom || null, detail: !!opts.detailGroupes });
     }
     // professions (version 0.75.0) : graphe de la CSBM dont la colonne des
     // destinations cède la place aux professions (src/professions.js), avant
     // le contournement des intermédiaires et le regroupement des offreurs
     const metiers = perimetre === PERIMETRE_PROFESSIONS;
     if (metiers && !METIERS) throw new Error('Données des professions absentes');
-    // établissements de santé (version 0.78.0) : la CSBM réduite aux offreurs hospitaliers
-    // (hôpitaux publics, ESPIC, cliniques), jusqu'aux destinations ; mêmes montants que la CSBM
-    const etab = perimetre === PERIMETRE_ETABLISSEMENTS;
-    const base = buildDetailed(year, metiers || etab ? 'csbm' : perimetre, etab ? { ...opts, offreurs: OFFREURS_ETAB } : opts);
-    if (metiers) METIERS.transformerGraphe(base, { zoom: opts.zoomMetier || null });
+    const base = buildDetailed(year, metiers ? 'csbm' : perimetre, opts);
+    if (metiers) METIERS.transformerGraphe(base, { zoom: opts.zoomMetier || null, detail: !!opts.detailMetiers });
     if (opts.intermediaires === false) contournerIntermediaires(base);
     if (!opts.detailOff && !opts.detailMembres) collapseActors(base);
     if (!opts.detailDest && !metiers) collapseDest(base);
@@ -732,9 +723,7 @@ export function creerModele(donnees) {
     if (opts.detailFin) splitFinanceurs(base);
     // niveaux des financeurs (CSBM) : le financeur detailFinanceur cède la
     // place à ses composantes, ses ancêtres aussi (voir financeurs.js)
-    if (opts.detailFinanceur && (perimetre === 'csbm' || metiers || etab)) for (const c of [].concat(opts.detailFinanceur)) FINANCEURS_NIV.detaillerGraphe(base, c, year);
-    // périmètre « Établissements » : nœuds vides (regroupements sans offreur hospitalier, intermédiaires contournés) retirés
-    if (etab) for (const [id, n] of Object.entries(base.nodes)) if (n.value < 0.01 && !base.links.some(l => l.a === id || l.b === id)) delete base.nodes[id];
+    if (opts.detailFinanceur && (perimetre === 'csbm' || metiers)) for (const c of [].concat(opts.detailFinanceur)) FINANCEURS_NIV.detaillerGraphe(base, c, year);
     return attribuerProvenance(base);
   }
 
@@ -822,11 +811,6 @@ export function creerModele(donnees) {
   if (METIERS) for (const y of Object.keys(YEARS)) {
     let total;
     Object.defineProperty(YEARS[y], 'professions', { enumerable: true, configurable: true, get: () => (total !== undefined ? total : (total = buildGraph(+y, { perimetre: PERIMETRE_PROFESSIONS }).total)) });
-  }
-  // établissements de santé (version 0.78.0) : total du diagramme de la vue, à la demande
-  for (const y of Object.keys(YEARS)) {
-    let total;
-    Object.defineProperty(YEARS[y], PERIMETRE_ETABLISSEMENTS, { enumerable: true, configurable: true, get: () => (total !== undefined ? total : (total = buildGraph(+y, { perimetre: PERIMETRE_ETABLISSEMENTS }).total)) });
   }
 
   return {

@@ -18,7 +18,7 @@ export const LIBELLE_ENCART = 'Champ différent du bloc';
 // Encart nommé : data/effectifs.json, puis data/reperes.json (repères du lot 0.79).
 const encartNomme = (donnees, cle) => cle && ((((donnees.effectifs || {}).encarts || {})[cle]) || (((donnees.reperes || {}).encarts || {})[cle]));
 // La vue des établissements reprend les textes de la CSBM (mêmes blocs, mêmes montants).
-const perimetreTexte = p => (p === 'etablissements' ? 'csbm' : p);
+const perimetreTexte = p => p;
 export function texteEncart(donnees, cle, perimetre) {
   perimetre = perimetreTexte(perimetre);
   const e = encartNomme(donnees, cle);

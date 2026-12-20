@@ -47,7 +47,7 @@ export function rendreDiagramme(app) {
   const pathos = S.perimetre === 'pathologies';
   // vue « Professions » (version 0.75.0) : la mise en page de la CSBM, colonne des professions à droite
   const metiers = S.perimetre === 'professions';
-  const csbm = S.perimetre === 'csbm' || metiers || S.perimetre === 'etablissements';
+  const csbm = S.perimetre === 'csbm' || metiers;
   const ondamMode = !csbm && !pathos;
   const { W, H, Vw, Vh, e } = app.taille();
   // Plancher de lisibilité (version 0.48.0) : aucun texte du dessin ne passe
@@ -316,7 +316,8 @@ export function rendreDiagramme(app) {
   const texteTitre = c => (FORMES_TITRE[c] || [capT[c]]).find((f, i, l) => i === l.length - 1 || g.colX(c) + largeurTitre(f) + INFO + 8 <= xSuivant(c));
   const titresAffiches = Object.fromEntries(capCols.map(c => [c, capT[c] ? texteTitre(c) : capT[c]]));
   // titres simples : colonnes sans bascule (vue « Pathologies », ou si l'application n'en fournit pas)
-  const avecBascule = c => !pathos && !!(app.basculesColonnes && app.basculesColonnes() && { 0: 1, 1: 1, 3: 1 }[c]);
+  // vue « Pathologies » (version 0.80.0) : seul le titre des groupes peut être une bascule (niveau des sous-groupes)
+  const avecBascule = c => !!(app.basculesColonnes && app.basculesColonnes() && (pathos ? c === 0 && app.basculesColonnes().fin.possible : { 0: 1, 1: 1, 3: 1 }[c]));
   const titres = capCols.filter(c => !avecBascule(c)).map(c => cap('cap' + c, g.colX(c), 'start', titresAffiches[c]));
   if (isOndam) titres.push(cap('capO', g.colX(1) + 170, 'start', 'SOUS-OBJECTIFS ONDAM'));
   // Boutons « i » (version 0.24.0), à droite du titre de chaque colonne : ils
@@ -354,15 +355,15 @@ export function rendreDiagramme(app) {
   // colonne d'un niveau par rapport à la vue (vue d'ensemble, zoom, vue
   // filtrée) ; second clic : retour. Chevron › au repos, ⌄ enfoncé, et la
   // titre simple sans niveau plus fin. Le « i » suit (version 0.70.0 : sans mention, le chevron suffit).
-  const bascules = !pathos && app.basculesColonnes ? app.basculesColonnes() : null;
+  const bascules = app.basculesColonnes ? app.basculesColonnes() : null;
   const CLE_DU_TITRE = { 0: 'fin', 1: 'off', 3: 'dest' };
-  const OBJETS = { fin: 'les financeurs', off: metiers ? 'les lieux et modes d’exercice' : csbm ? 'les offreurs de soins' : 'les postes', dest: metiers ? 'les métiers' : 'les destinations' };
-  const OBJETS_DE = { fin: 'des financeurs', off: metiers ? 'des lieux et modes d’exercice' : csbm ? 'des offreurs de soins' : 'des postes', dest: metiers ? 'des métiers' : 'des destinations' };
+  const OBJETS = pathos ? { fin: 'les groupes de pathologies' } : { fin: 'les financeurs', off: metiers ? 'les lieux et modes d’exercice' : csbm ? 'les offreurs de soins' : 'les postes', dest: metiers ? 'les métiers' : 'les destinations' };
+  const OBJETS_DE = pathos ? { fin: 'des groupes de pathologies' } : { fin: 'des financeurs', off: metiers ? 'des lieux et modes d’exercice' : csbm ? 'des offreurs de soins' : 'des postes', dest: metiers ? 'des métiers' : 'des destinations' };
   // fin de chaque titre et de son « i » (les en-têtes des colonnes optionnelles commencent après)
   const finTitre = {};
   const pillules = [];
-  if (!pathos) capCols.forEach(c => {
-    if (!capT[c]) return;
+  capCols.forEach(c => {
+    if (!capT[c] || (pathos && !avecBascule(c))) return;
     const cle = CLE_DU_TITRE[c], b = bascules && bascules[cle];
     // pas de niveau plus fin dans la vue : titre simple, non cliquable
     if (!b || !b.possible) {
@@ -389,7 +390,7 @@ export function rendreDiagramme(app) {
         fill=${enfonce ? P.surAccent : grise ? P.muted : P.accent}>${texte}</text>
     </g>` });
     const xi = x - 6 + w + 3 * F;
-    info(COLONNE_DU_TITRE[c], xi, LIBELLES_INFO[COLONNE_DU_TITRE[c]]);
+    if (!pathos) info(COLONNE_DU_TITRE[c], xi, LIBELLES_INFO[COLONNE_DU_TITRE[c]]);
     finTitre[c] = xi + 20 * F;
     // mention « détaillé » (version 0.71.0) : quand la colonne optionnelle voisine est masquée, s'il y a la place
     const libre = c === 0 ? !modesVisibles : c === 1 ? !intermVisibles : true;

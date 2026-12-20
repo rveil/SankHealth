@@ -1137,7 +1137,8 @@
       "statut": "calcule",
       "source": "drees_sae_bases",
       "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques (data/carte.json, somme des catégories, France entière) : établissements (entités géographiques) de la table ID",
-      "date_controle": "2026-12-20"
+      "date_controle": "2026-12-20",
+      "methode": "Somme, pour la France entière, des établissements des six catégories de la carte (CHU et CHR, centres hospitaliers, CLCC, autres privés non lucratifs aux tarifs publics, privés non lucratifs aux tarifs privés, privés lucratifs)."
     },
     "lits_places": {
       "valeurs": {"2021": 463163, "2022": 459072, "2023": 457675, "2024": 458114, "2025": 459029},
@@ -1146,7 +1147,8 @@
       "statut": "calcule",
       "source": "drees_sae_bases",
       "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques (data/carte.json, somme des catégories, France entière) : lits et places au 31 décembre, MCO, SMR, psychiatrie et USLD, hors hospitalisation à domicile",
-      "date_controle": "2026-12-20"
+      "date_controle": "2026-12-20",
+      "methode": "Somme, pour la France entière, des lits et des places des quatre activités (MCO, SMR, psychiatrie, USLD) et des six catégories de la carte."
     }
   },
   "etablissements_mft": {

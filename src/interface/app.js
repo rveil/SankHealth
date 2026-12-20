@@ -274,7 +274,7 @@ export class App extends Component {
     const secteurs = S.secteurs && secteursPossibles(M, entite, p);
     const selection = (p === 'ondam' && (estMembre(M, S.selection) || estMode(M, S.selection))) || (p === 'ondam' && estBandeSecteur(M, S.selection)) ? null : S.selection;
     // version 0.80.0 : on arrive dans une vue au niveau le plus élevé de chaque colonne
-    this.setState({ perimetre: p, detail: DETAIL_VIDE, entite, selection, detailler: S.detailler && detaillable(M, entite, p), modes: S.modes && modesPossibles(M, entite, p), secteurs, intermediaires: S.intermediaires && (p === 'csbm' || p === 'etablissements') });
+    this.setState({ perimetre: p, detail: DETAIL_VIDE, entite, selection, detailler: S.detailler && detaillable(M, entite, p), modes: S.modes && modesPossibles(M, entite, p), secteurs, intermediaires: S.intermediaires && p === 'csbm' });
   };
 
   componentDidMount() {

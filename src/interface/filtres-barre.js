@@ -27,7 +27,7 @@ export const titreFiltre = (cle, perimetre) => {
   const c = COLONNES_NIVEAUX.find(x => x.cle === cle);
   // vue « Professionnels » (version 0.78.0) : colonne du milieu « Lieu et mode d'exercice »
   if (perimetre === 'professions' && cle === 'off') return 'Lieu et mode d’exercice';
-  return !['csbm', 'professions', 'etablissements'].includes(perimetre) && c.titreHorsCsbm ? c.titreHorsCsbm : c.titre;
+  return !['csbm', 'professions'].includes(perimetre) && c.titreHorsCsbm ? c.titreHorsCsbm : c.titre;
 };
 
 // Options d'un menu : [{ id, libelle, montant, profondeur, parent, groupe }], « Tous » en tête.

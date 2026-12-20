@@ -29,9 +29,11 @@ test('structure du financement : parts de chaque année égales aux montants pub
 });
 
 test('structure du financement : vues de la CSBM seulement ; statut ; textes à valider', () => {
-  for (const per of ['ondam', 'professions', 'organisme']) assert.equal(structureFinancement(donnees, 'mg', per), null, per);
+  // l'ancien périmètre « Établissements » (supprimé en version 0.80.0) n'a plus de série
+  for (const per of ['ondam', 'professions', 'organisme', 'etablissements']) assert.equal(structureFinancement(donnees, 'mg', per), null, per);
   assert.ok(structureFinancement(donnees, 'mg', 'dcsi'));
-  assert.ok(structureFinancement(donnees, 'chu_chr', 'etablissements'));
+  // famille d'offreurs (version 0.80.0) : ses offreurs réunis
+  assert.ok(structureFinancement(donnees, 'fam_etablissements', 'csbm'));
   assert.equal(structureFinancement(donnees, 'spec_cardiologie', 'csbm'), null);
   const chu = structureFinancement(donnees, 'chu_chr', 'csbm');
   assert.equal(chu.statut, 'calcule');
