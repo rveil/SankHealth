@@ -2,6 +2,24 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.79.0 — 20 décembre 2026
+
+Bandeau et fenêtre « i » refondus ; contenus ajoutés (demandes de l’auteur).
+
+- **Bandeau** : familles en panneaux séparés, intitulés soulignés ; plus de pastilles : libellés en petites capitales, à l’accent pour le périmètre choisi ; la case entière est le bouton, l’état choisi est dit par l’onglet bleu seul ; un seul « i », celui du périmètre choisi, dans la bande du sous-titre, avec le lien « Tout savoir sur ce périmètre » ; le dépliant « En savoir plus » est remplacé par la rubrique Définition. Reste à charge et Importations : la case ouvre leur fenêtre.
+- **Fenêtre « i »** : indicateurs en colonne à gauche dès 900 px (onglets en deçà), rubriques en haut (Définition, données propres à chaque indicateur, Méthode et sources) ; l’adresse retient la rubrique ; accès depuis l’onglet Sources des fiches et depuis le Guide.
+- **Contenus** :
+  - fiches des médecins (onglet Détail) : prescriptions par poste (data.ameli, base de remboursement, repère hors champ) et dépassements d’honoraires par spécialité 2021-2025 ; rapprochement des honoraires des spécialistes (Assurance Maladie / DREES, cabinet et clinique) ; rémunérations perçues en clinique ;
+  - fiches des offreurs (onglet Évolution) : structure du financement 2021-2025 ;
+  - fiches Sécurité sociale et ONDAM : comptes de la branche maladie (CCSS) ; fiche des complémentaires : taxe de solidarité additionnelle (part affectée à la branche maladie) ;
+  - fiches hospitalières : situation financière des hôpitaux publics et des cliniques lucratives (DREES, Les établissements de santé 2026, fiches 25 et 26, résultats publiés) ;
+  - fenêtre Reste à charge : reste à charge après complémentaire par poste et dixième de niveau de vie (DREES, fiche 14) ;
+  - fenêtre DCSi : comparaisons internationales (DREES, comptes de la santé 2026, fiches 29 et 30 : dépense par habitant en PPA, financement public, ménages, soins de longue durée, reste à charge par habitant) ;
+  - fenêtre Établissements : activité hospitalière par catégorie (SAE 2021-2025), recoupée avec la fiche 03 de la DREES.
+- **Sources** : part du PIB par pays et reste à charge selon le revenu repris des tableurs officiels de la DREES à la place des lectures de graphiques.
+- **Tests** : 900 (rubriques de la fenêtre, clavier, contrastes, règle de champ des nouveaux repères, recoupements).
+- **À valider par l’auteur** : textes nouveaux (encarts des repères, notes, libellés des rubriques) ; lisibilité des petites capitales du bandeau ; écart SAE / PMSI des séjours MCO (classement des séjours de 0 jour, hypothèse) ; séances et HAD non recoupées. Vidéo de présentation à réenregistrer.
+
 ## 0.78.0 — 20 décembre 2026
 
 Offreurs de soins : professionnels et établissements, effectifs étendus, refonte des rangées du haut (demandes de l’auteur).
