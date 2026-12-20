@@ -146,13 +146,19 @@ test('navigateur : case « Professions », colonne, zoom au clic, à 1440 et 390
         assert.match(page.url(), /perimetre=professions/);
         const m = await page.evaluate(() => ({
           debord: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-          bandeau: (document.querySelector('[data-bandeau="professions"]') || {}).textContent || '',
           titres: [...document.querySelectorAll('.hf-diagramme svg text, .hf-diagramme button')].map(x => x.textContent).join(' '),
         }));
         assert.equal(m.debord, 0, 'débordement horizontal');
         // version 0.78.0 : vue « Professionnels », colonnes « Lieu et mode d'exercice » et « Métiers (tous modes d'exercice) »
-        assert.match(m.bandeau, /^Professionnels — Rémunération des professionnels de la CSBM, par métier/);
-        assert.doesNotMatch(m.bandeau, /NaN/);
+        // version 0.79.0 : sous-titre dans la bande ; texte du périmètre dans la rubrique « Définition » de sa fenêtre
+        assert.match(await page.locator('.hf-sous-titre-texte').textContent(), /^Professionnels — Rémunération des professionnels de la CSBM, par métier/);
+        await page.locator('.hf-sous-titre-info').click();
+        await page.getByRole('dialog').waitFor();
+        const bandeau = await page.locator('[data-bandeau="professions"]').textContent();
+        assert.match(bandeau, /^Salaires versés et revenus libéraux tirés des honoraires/);
+        assert.doesNotMatch(bandeau, /NaN/);
+        await page.keyboard.press('Escape');
+        await page.getByRole('dialog').waitFor({ state: 'detached' });
         assert.match(m.titres, /MÉTIERS/);
         assert.match(m.titres, /EXERCICE/);
         assert.match(await page.locator('.hf-consigne-texte').textContent(), /qui paie → où et comment ils exercent → quel métier/);

@@ -181,7 +181,7 @@ test('navigateur : vues liées de la fenêtre « i » (filtres, carte, courbe, t
     for (const [w, h] of [[1440, 900], [390, 844]]) {
       await t.test(`${w} px`, async () => {
         const { page, journal, contexte } = await ouvrir(env, { viewport: { width: w, height: h }, volet: 'replie', reducedMotion: 'reduce' });
-        await page.goto(env.adresse + '?perimetre=professions&annee=2025&panneau=info-professions');
+        await page.goto(env.adresse + '?perimetre=professions&annee=2025&panneau=info-professions&rubrique=demographie');
         await page.waitForSelector('.hf-carte svg path');
         const etat = () => page.evaluate(() => ({
           debord: document.documentElement.scrollWidth - document.documentElement.clientWidth,

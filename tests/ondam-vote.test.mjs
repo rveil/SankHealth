@@ -123,8 +123,10 @@ test('navigateur : tuile, fenêtre « i », fiche et repères du diagramme (1440
         });
         assert.equal(chevauchent, 0, 'repère sur un nœud');
         // fenêtre « i » de la tuile ONDAM : série, une ligne par année
-        await page.locator('.hf-tuile-info[data-tuile="ondam"]').click();
+        // version 0.79.0 : « i » du périmètre choisi dans la bande du sous-titre ; série dans « Évolution et contexte »
+        await page.locator('.hf-sous-titre-info[data-tuile="ondam"]').click();
         await page.getByRole('dialog').waitFor();
+        await page.locator('[data-info-rubrique="donnees"]').click();
         assert.equal(await page.locator('.hf-ondam-vote-serie tbody tr').count(), ANNEES.length);
         assert.ok((await page.locator('.hf-ondam-vote-serie').textContent()).includes(md1(v.rectifie.valeur)));
         assert.deepEqual(await axe(page), [], 'fenêtre « i »');

@@ -47,9 +47,12 @@ test('bandeau en groupes, fenêtre « i » à onglets regroupés, « Pourquoi 3 
       await page.keyboard.press('ArrowRight');
       await page.waitForFunction(() => new URLSearchParams(location.search).get('panneau') === 'info-csbm');
       assert.equal(await page.evaluate(() => document.activeElement.dataset.infoOnglet), 'csbm');
-      assert.equal(await fenetre.locator('#hf-info-panneau').getAttribute('aria-labelledby'), 'hf-info-onglet-csbm');
-      // le schéma des trois agrégats n'est plus dans l'onglet d'une tuile
+      // version 0.79.0 : le panneau est celui de la rubrique (« Définition » à l'ouverture)
+      assert.equal(await fenetre.locator('#hf-info-panneau').getAttribute('aria-labelledby'), 'hf-info-rubrique-definition');
+      // le schéma des trois agrégats n'est plus dans l'onglet d'une tuile ; la courbe est dans « Évolution et contexte »
+      await fenetre.locator('[data-info-rubrique="donnees"]').click();
       assert.equal(await fenetre.locator('[data-evolution-agregat="csbm"]').count(), 1);
+      await fenetre.locator('[data-info-onglet="csbm"]').focus();
       await page.keyboard.press('End');
       await page.waitForFunction(() => new URLSearchParams(location.search).get('panneau') === 'info-importations');
       if (w < 768) {
@@ -61,10 +64,11 @@ test('bandeau en groupes, fenêtre « i » à onglets regroupés, « Pourquoi 3 
       await page.keyboard.press('Escape');
       await fenetre.waitFor({ state: 'detached' });
       await page.waitForFunction(() => document.activeElement && document.activeElement.classList.contains('hf-pourquoi'));
-      // le « i » d'une tuile ouvre son onglet
-      await page.locator('[data-tuile="ondam"]').click();
+      // le « i » de la bande du sous-titre ouvre l'onglet du périmètre choisi, sur « Définition » (version 0.79.0)
+      await page.locator('.hf-sous-titre-info').click();
       await page.getByRole('dialog').waitFor();
-      assert.equal(await page.locator('[data-info-onglet="ondam"]').getAttribute('aria-selected'), 'true');
+      assert.equal(await page.locator('[data-info-onglet="csbm"]').getAttribute('aria-selected'), 'true');
+      assert.equal(await page.locator('[data-info-rubrique="definition"]').getAttribute('aria-selected'), 'true');
       await page.keyboard.press('Escape');
       assert.deepEqual(journal.erreurs, []);
       await contexte.close();
