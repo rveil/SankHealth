@@ -88,6 +88,10 @@ test('hôpitaux : établissements, puis salariés par profession (ETP), puis pra
       assert.equal(e.blocs[2].lignes[0].unite, 'personnes');
     }
   }
+  // champs : exercice mixte non publié par établissement ; périmètre des centres hospitaliers ; écart de champ avec le montant
+  for (const id of ['agg_es_pub', 'chu_chr', 'ch', 'chu_aphp', 'agg_espic', 'clcc', 'agg_es_priv']) assert.match(effectifsOffreur(donnees, id, 2025).blocs[1].champ, /exercice mixte\) n’est pas publiée par établissement/, id);
+  assert.match(effectifsOffreur(donnees, 'ch', 2025).blocs[0].champ, /psychiatrie publique.*soins de longue durée.*hôpitaux d’instruction des armées/);
+  for (const id of ['agg_es_pub', 'chu_chr', 'ch', 'chu_aphp', 'agg_espic', 'agg_es_priv']) assert.match(effectifsOffreur(donnees, id, 2025).blocs[1].champ, /Champ différent du montant du bloc/, id);
   // les parties égalent le tout
   const tot = k => H.etablissements[k].ensemble.valeurs[2025];
   assert.ok(Math.abs(tot('public') - tot('chu_chr') - tot('ch')) < 1);

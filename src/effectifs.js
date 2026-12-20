@@ -85,13 +85,13 @@ const ligneProf = (libelle, L) => (L ? { libelle, somme: [L.liberal_exclusif, L.
 // Établissements de santé (SAE) : établissements, puis salariés par profession (ETP), puis praticiens libéraux.
 const CATEGORIES = [['personnel_medical', 'Personnel médical salarié'], ['internes', 'Internes et docteurs juniors'], ['sages_femmes', 'Sages-femmes'], ['infirmiers', 'Infirmiers'], ['aides_soignants', 'Aides-soignants'], ['autres_soignants', 'Autres soignants et médico-techniques'], ['administratifs_techniques', 'Administratifs et techniques'], ['ensemble', 'Ensemble des salariés']];
 const CHAMP_SAE = 'Statistique annuelle des établissements de santé (SAE, DREES), bases statistiques, France entière.';
-function blocsEtablissements(E, titre, champ, annee) {
+function blocsEtablissements(E, titre, champ, annee, ecartMontant = '') {
   if (!E) return [];
   return [
     bloc(`${titre} : établissements`, `${CHAMP_SAE} ${champ} Établissements : entités géographiques (FINESS) répondant à la SAE, tous types de soins.`, 'annee', [{ libelle: 'Établissements', enr: E.etablissements }], annee),
-    bloc(`${titre} : salariés par profession`, `${CHAMP_SAE} Salariés en équivalent temps plein (ETP moyens annuels rémunérés). Personnel médical : médecins, pharmaciens et chirurgiens-dentistes salariés ; infirmiers : y compris spécialisés, IPA et cadres ; aides-soignants : y compris auxiliaires de puériculture et accompagnants éducatifs et sociaux.`, 'etp',
+    bloc(`${titre} : salariés par profession`, `${CHAMP_SAE} Salariés en équivalent temps plein (ETP moyens annuels rémunérés). Personnel médical : médecins, pharmaciens et chirurgiens-dentistes salariés ; infirmiers : y compris spécialisés, IPA et cadres ; aides-soignants : y compris auxiliaires de puériculture et accompagnants éducatifs et sociaux. L’activité libérale des praticiens hospitaliers salariés (exercice mixte) n’est pas publiée par établissement.${ecartMontant ? ' ' + ecartMontant : ''}`, 'etp',
       CATEGORIES.map(([k, l]) => ({ libelle: l, enr: E[k], total: k === 'ensemble' })), annee),
-    bloc(`${titre} : praticiens libéraux`, `${CHAMP_SAE} Praticiens non salariés qui exercent dans ces établissements, en personnes (et non en ETP). L’activité libérale des praticiens hospitaliers salariés n’y figure pas : la SAE ne la publie pas.`, 'fin',
+    bloc(`${titre} : praticiens libéraux`, `${CHAMP_SAE} Praticiens non salariés qui exercent dans ces établissements, en personnes (et non en ETP).`, 'fin',
       [{ libelle: 'Praticiens libéraux', enr: E.liberaux_effectif }], annee),
   ].filter((b, i) => !(i === 2 && b && b.lignes[0].valeur === '0')); // aucun praticien libéral (AP-HP) : pas de tableau à zéro
 }
@@ -102,24 +102,24 @@ function blocEsane(x, titre, annee) {
 
 // Blocs SAE du site : identifiant du nœud → [bloc de l'extrait, titre, champ].
 const ETAB = {
-  agg_es_pub: ['public', 'Hôpitaux publics', 'Établissements publics de santé.'],
-  chu_chr: ['chu_chr', 'CHU et CHR', 'Centres hospitaliers régionaux et universitaires (catégorie regroupée PUB1).'],
-  ch: ['ch', 'Centres hospitaliers', 'Établissements publics hors CHU et CHR : centres hospitaliers, psychiatrie publique, soins de longue durée, hôpitaux des armées.'],
-  'autres.chu_chr': ['autres_chu_chr', 'Autres CHU et CHR', 'CHU et CHR hors les huit que le site isole.'],
-  chu_aphp: ['chu_aphp', 'AP-HP', 'Entité juridique de l’AP-HP (FINESS 750712184) : tous ses sites.'],
-  chu_hcl: ['chu_hcl', 'Hospices civils de Lyon', 'Entité juridique des HCL (FINESS 690781810) : tous ses sites.'],
-  chu_aphm: ['chu_aphm', 'AP-HM', 'Entité juridique de l’AP-HM (FINESS 130786049) : tous ses sites.'],
-  chu_lille: ['chu_lille', 'CHU de Lille', 'Entité juridique du CHU de Lille (FINESS 590780193) : tous ses sites.'],
-  chu_bordeaux: ['chu_bordeaux', 'CHU de Bordeaux', 'Entité juridique du CHU de Bordeaux (FINESS 330781196) : tous ses sites.'],
-  chu_montpellier: ['chu_montpellier', 'CHU de Montpellier', 'Entité juridique du CHU de Montpellier (FINESS 340780477) : tous ses sites, soins de longue durée compris.'],
-  chu_nice: ['chu_nice', 'CHU de Nice', 'Entité juridique du CHU de Nice (FINESS 060785011) : tous ses sites.'],
-  chu_dijon: ['chu_dijon', 'CHU de Dijon', 'Entité juridique du CHU de Dijon (FINESS 210780581) : tous ses sites.'],
-  agg_espic: ['prive_non_lucratif', 'Établissements privés à but non lucratif', 'Statut privé à but non lucratif (ESPIC et autres), CLCC compris.'],
-  espic: ['prive_non_lucratif', 'Établissements privés à but non lucratif', 'Statut privé à but non lucratif (ESPIC et autres), CLCC compris.'],
-  espic_hors_clcc: ['espic_hors_clcc', 'Établissements non lucratifs hors CLCC', 'Statut privé à but non lucratif, hors centres de lutte contre le cancer.'],
+  agg_es_pub: ['public', 'Hôpitaux publics', 'Établissements publics de santé.', 'Champ différent du montant du bloc : les effectifs comprennent les soins de longue durée, comptés hors de la CSBM, et les hôpitaux des armées, que le site ne distingue pas : leur part du poste « soins hospitaliers publics » est répartie entre CHU, centres hospitaliers et établissements non lucratifs, au prorata des produits de l’assurance maladie (ATIH, comptes financiers).'],
+  chu_chr: ['chu_chr', 'CHU et CHR', 'Centres hospitaliers régionaux et universitaires (catégorie regroupée PUB1).', 'Champ différent du montant du bloc : les effectifs comprennent le personnel des unités de soins de longue durée, dont les soins sont comptés hors de la CSBM (comptes de la santé, édition 2026, fiche des soins hospitaliers publics).'],
+  ch: ['ch', 'Centres hospitaliers', 'Établissements publics hors CHU et CHR : centres hospitaliers, y compris les établissements de psychiatrie publique, les unités et établissements de soins de longue durée et les hôpitaux d’instruction des armées.', 'Champ différent du montant du bloc : les effectifs comprennent les soins de longue durée, comptés hors de la CSBM, et les hôpitaux des armées, que le site ne distingue pas : leur part du poste « soins hospitaliers publics » est répartie entre CHU, centres hospitaliers et établissements non lucratifs, au prorata des produits de l’assurance maladie (ATIH, comptes financiers).'],
+  'autres.chu_chr': ['autres_chu_chr', 'Autres CHU et CHR', 'CHU et CHR hors les huit que le site isole.', 'Champ différent du montant du bloc : les effectifs comprennent le personnel des unités de soins de longue durée, dont les soins sont comptés hors de la CSBM (comptes de la santé, édition 2026, fiche des soins hospitaliers publics).'],
+  chu_aphp: ['chu_aphp', 'AP-HP', 'Entité juridique de l’AP-HP (FINESS 750712184) : tous ses sites.', 'Champ différent du montant du bloc : les effectifs comprennent le personnel des unités de soins de longue durée, dont les soins sont comptés hors de la CSBM (comptes de la santé, édition 2026, fiche des soins hospitaliers publics).'],
+  chu_hcl: ['chu_hcl', 'Hospices civils de Lyon', 'Entité juridique des HCL (FINESS 690781810) : tous ses sites.', 'Champ différent du montant du bloc : les effectifs comprennent le personnel des unités de soins de longue durée, dont les soins sont comptés hors de la CSBM (comptes de la santé, édition 2026, fiche des soins hospitaliers publics).'],
+  chu_aphm: ['chu_aphm', 'AP-HM', 'Entité juridique de l’AP-HM (FINESS 130786049) : tous ses sites.', 'Champ différent du montant du bloc : les effectifs comprennent le personnel des unités de soins de longue durée, dont les soins sont comptés hors de la CSBM (comptes de la santé, édition 2026, fiche des soins hospitaliers publics).'],
+  chu_lille: ['chu_lille', 'CHU de Lille', 'Entité juridique du CHU de Lille (FINESS 590780193) : tous ses sites.', 'Champ différent du montant du bloc : les effectifs comprennent le personnel des unités de soins de longue durée, dont les soins sont comptés hors de la CSBM (comptes de la santé, édition 2026, fiche des soins hospitaliers publics).'],
+  chu_bordeaux: ['chu_bordeaux', 'CHU de Bordeaux', 'Entité juridique du CHU de Bordeaux (FINESS 330781196) : tous ses sites.', 'Champ différent du montant du bloc : les effectifs comprennent le personnel des unités de soins de longue durée, dont les soins sont comptés hors de la CSBM (comptes de la santé, édition 2026, fiche des soins hospitaliers publics).'],
+  chu_montpellier: ['chu_montpellier', 'CHU de Montpellier', 'Entité juridique du CHU de Montpellier (FINESS 340780477) : tous ses sites, soins de longue durée compris.', 'Champ différent du montant du bloc : les effectifs comprennent le personnel des unités de soins de longue durée, dont les soins sont comptés hors de la CSBM (comptes de la santé, édition 2026, fiche des soins hospitaliers publics).'],
+  chu_nice: ['chu_nice', 'CHU de Nice', 'Entité juridique du CHU de Nice (FINESS 060785011) : tous ses sites.', 'Champ différent du montant du bloc : les effectifs comprennent le personnel des unités de soins de longue durée, dont les soins sont comptés hors de la CSBM (comptes de la santé, édition 2026, fiche des soins hospitaliers publics).'],
+  chu_dijon: ['chu_dijon', 'CHU de Dijon', 'Entité juridique du CHU de Dijon (FINESS 210780581) : tous ses sites.', 'Champ différent du montant du bloc : les effectifs comprennent le personnel des unités de soins de longue durée, dont les soins sont comptés hors de la CSBM (comptes de la santé, édition 2026, fiche des soins hospitaliers publics).'],
+  agg_espic: ['prive_non_lucratif', 'Établissements privés à but non lucratif', 'Statut privé à but non lucratif (ESPIC et autres), CLCC compris.', 'Champ différent du montant du bloc : le montant ne couvre que les établissements non lucratifs financés comme le secteur public (ex-DG) ; les effectifs comprennent aussi les non lucratifs ex-OQN (dialyse, soins de suite…), dont les soins sont comptés avec les cliniques.'],
+  espic: ['prive_non_lucratif', 'Établissements privés à but non lucratif', 'Statut privé à but non lucratif (ESPIC et autres), CLCC compris.', 'Champ différent du montant du bloc : le montant ne couvre que les établissements non lucratifs financés comme le secteur public (ex-DG) ; les effectifs comprennent aussi les non lucratifs ex-OQN (dialyse, soins de suite…), dont les soins sont comptés avec les cliniques.'],
+  espic_hors_clcc: ['espic_hors_clcc', 'Établissements non lucratifs hors CLCC', 'Statut privé à but non lucratif, hors centres de lutte contre le cancer.', 'Champ différent du montant du bloc : le montant ne couvre que les établissements non lucratifs financés comme le secteur public (ex-DG) ; les effectifs comprennent aussi les non lucratifs ex-OQN (dialyse, soins de suite…), dont les soins sont comptés avec les cliniques.'],
   clcc: ['clcc', 'Centres de lutte contre le cancer', 'Centres de lutte contre le cancer (catégorie regroupée PNL6).'],
-  agg_es_priv: ['prive_lucratif', 'Cliniques privées', 'Statut privé à but lucratif.'],
-  cliniques: ['prive_lucratif', 'Cliniques privées', 'Statut privé à but lucratif.'],
+  agg_es_priv: ['prive_lucratif', 'Cliniques privées', 'Statut privé à but lucratif.', 'Champ différent du montant du bloc : le montant comprend les établissements non lucratifs ex-OQN et les honoraires des praticiens libéraux ; les effectifs ne comptent que les établissements à but lucratif.'],
+  cliniques: ['prive_lucratif', 'Cliniques privées', 'Statut privé à but lucratif.', 'Champ différent du montant du bloc : le montant comprend les établissements non lucratifs ex-OQN et les honoraires des praticiens libéraux ; les effectifs ne comptent que les établissements à but lucratif.'],
 };
 const SPEC = {
   spec_ophtalmologie: ['Ophtalmologistes libéraux', ''], spec_orl: ['ORL libéraux', 'Spécialité agrégée du RPPS « oto-rhino-laryngologie ».'],
@@ -140,7 +140,7 @@ export function effectifsOffreur(donnees, id, annee) {
   const pharma = (s, titre) => bloc(titre, `${CHAMP_RPPS} Pharmaciens du secteur d’activité correspondant (RPPS) : libéraux (titulaires et associés) et salariés (adjoints et autres).`, 'rpps',
     [{ libelle: 'Pharmaciens libéraux ou mixtes', enr: s.liberal }, { libelle: 'Pharmaciens salariés', enr: s.salarie }], A);
   let liste;
-  if (ETAB[id]) { const [b, t, c] = ETAB[id]; liste = blocsEtablissements(H.etablissements && H.etablissements[b], t, c, A); }
+  if (ETAB[id]) { const [b, t, c, e] = ETAB[id]; liste = blocsEtablissements(H.etablissements && H.etablissements[b], t, c, A, e); }
   else if (SPEC[id]) liste = [blocLiberaux(L[id], SPEC[id][0], A, null, SPEC[id][1])];
   else {
     const f = {
