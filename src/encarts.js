@@ -15,11 +15,13 @@ import { ecartDeChamp, champMontant, champNomme } from './champs.js';
 export const LIBELLE_ENCART = 'Champ différent du bloc';
 
 // Texte d'un encart pour un périmètre ; null s'il n'y en a pas.
+// Encart nommé : data/effectifs.json, puis data/reperes.json (repères du lot 0.79).
+const encartNomme = (donnees, cle) => cle && ((((donnees.effectifs || {}).encarts || {})[cle]) || (((donnees.reperes || {}).encarts || {})[cle]));
 // La vue des établissements reprend les textes de la CSBM (mêmes blocs, mêmes montants).
 const perimetreTexte = p => (p === 'etablissements' ? 'csbm' : p);
 export function texteEncart(donnees, cle, perimetre) {
   perimetre = perimetreTexte(perimetre);
-  const e = cle && ((donnees.effectifs || {}).encarts || {})[cle];
+  const e = encartNomme(donnees, cle);
   if (!e || !e.textes) return null;
   const t = perimetre in e.textes ? e.textes[perimetre] : e.textes.defaut;
   return t || null;
@@ -28,7 +30,7 @@ export function texteEncart(donnees, cle, perimetre) {
 // Dimensions de champ que nomme un encart (src/champs.js), pour un périmètre.
 export function dimensionsEncart(donnees, cle, perimetre) {
   perimetre = perimetreTexte(perimetre);
-  const e = cle && ((donnees.effectifs || {}).encarts || {})[cle];
+  const e = encartNomme(donnees, cle);
   if (!e || !e.dimensions) return [];
   return e.dimensions[perimetre] || e.dimensions.defaut || [];
 }
@@ -53,6 +55,6 @@ export function encartElement(donnees, idMontant, perimetre, declaration, cle) {
 // Éléments de l'onglet Détail qui déclarent leur champ (data/effectifs.json, « elements_detail ») :
 // { declaration, encart } pour le ratio par professionnel ou les honoraires d'un bloc.
 export function elementDetail(donnees, rubrique, id) {
-  const r = (((donnees.effectifs || {}).elements_detail || {})[rubrique]) || {};
+  const r = (((donnees.effectifs || {}).elements_detail || {})[rubrique]) || (((donnees.reperes || {}).elements_detail || {})[rubrique]) || {};
   return r[id] || r['*'] || null;
 }

@@ -6,7 +6,7 @@
 // limites) et src/volume-prix.js (décomposition du poste de la DREES).
 
 import { html } from './html.js';
-import { fmt, fmtEcart, pctEcart } from '../format.js';
+import { fmt, fmtEcart, pctEcart, pct } from '../format.js';
 import { LIBELLES_STATUT } from '../statut.js';
 import { ajusterPeriode } from '../evolution.js';
 
@@ -83,5 +83,28 @@ export function PrixVolume({ e, app }) {
     </table>
     ${p ? html`<p class="hf-perspective-note"><span class="hf-statut calcule">Calculé</span> Ligne « ${p.de}-${p.a} » : rapport des valeurs, des volumes chaînés et des indices de prix publiés aux deux années ; les taux de volume et de prix composés peuvent différer de celui de la valeur de quelques centièmes de point (arrondis de la source).</p>` : null}
     <p class="hf-perspective-note">Source : ${src ? html`<a href=${src.url} target="_blank" rel="noopener">↗ ${src.libelle}<span class="hf-invisible"> (nouvel onglet)</span></a>` : pv.source}. Publiée pour une partie seulement des postes : ailleurs, aucune décomposition n’est estimée.</p>
+  </div>`;
+}
+
+// Structure du financement du bloc dans le temps (lot 0.79, point 2) : part de
+// chaque financeur, année par année (src/structure-financement.js).
+export function StructureFinancement({ s, app }) {
+  if (!s) return null;
+  const T = app.props.donnees.textes.structure_financement || {};
+  const sources = app.props.donnees.sources.sources;
+  const annee = app.state.year;
+  // à l'écran seulement : l'impression de la fiche tient en trois pages (parts de l'année dans « Essentiel »)
+  return html`<div class="hf-structure-financement hf-impression-masque" data-bloc="structure-financement">
+    <div class="rubrique">${T.titre || 'Structure du financement'}</div>
+    <table class="hf-reperes-table">
+      <caption class="hf-invisible">Part de chaque financeur dans le financement du bloc, par année</caption>
+      <thead><tr><th scope="col">Année</th>${s.lignes.map(l => html`<th scope="col"><span class="flux-point" style=${{ background: l.couleur }}></span> ${l.libelle}</th>`)}</tr></thead>
+      <tbody>${s.annees.map(a => html`<tr class=${a === annee ? 'annee-vue' : ''} data-annee=${a}>
+        <th scope="row" class="hf-num">${a}</th>
+        ${s.lignes.map(l => html`<td class="hf-num" data-financeur=${l.id}>${l.parts[a] == null ? '—' : pct(l.parts[a], 1)}</td>`)}
+      </tr>`)}</tbody>
+    </table>
+    <p class="hf-perspective-note">${pastille(s.statut)} ${T.note || ''}${s.partsDuPoste && T.note_poste ? ' ' + T.note_poste : ''}${s.statut === 'estime' && T.note_estime ? ' ' + T.note_estime : ''}
+      Source : ${s.sources.map((id, i) => html`${i ? ', ' : ''}${sources[id] ? html`<a href=${sources[id].url} target="_blank" rel="noopener">↗ ${sources[id].libelle}<span class="hf-invisible"> (nouvel onglet)</span></a>` : id}`)}.</p>
   </div>`;
 }

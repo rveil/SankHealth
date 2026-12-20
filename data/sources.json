@@ -695,6 +695,16 @@
       "consultations": ["2026-12-07", "2026-12-08", "2026-12-12"],
       "note": "Lignes France entière (région 99, département 999) des médecins, 2021 à 2025 : honoraires sans dépassement et dépassements, en euros ; extrait conservé dans sources/assurance-maladie-honoraires/ (voir LISEZMOI, avec l’adresse de l’export et l’empreinte du fichier complet). Statistiques agrégées publiques issues du SNDS, publiées par l’Assurance Maladie ; aucun accès à la base. Sert aux parts des généralistes MEP et hors MEP de 2021 à 2023 et au rapprochement avec les comptes de la santé. Consultation du 8 décembre 2026 : extrait toutes professions, France entière, 2021 à 2025 (sources/data-ameli/extraits/, voir LISEZMOI), qui sert aux honoraires par professionnel libéral des fiches (data/perspective.json, honoraires_liberaux) ; consultation du 12 décembre 2026 : taux de dépassement du secteur 2 (ensemble, Optam, hors Optam) du même extrait, pour la ventilation des médecins par secteur conventionnel (data/secteurs.json : imagerie, partage Optam / hors Optam du secteur 2 des généralistes). Licence : Open Database License (ODbL) 1.0, d’après la fiche du jeu."
     },
+    "ameli_prescriptions": {
+      "libelle": "Assurance Maladie — Prescriptions des professionnels de santé libéraux par poste (data.ameli.fr)",
+      "organisme": "Caisse nationale de l’Assurance Maladie (Cnam)",
+      "titre": "Professionnels de santé libéraux : montants des prescriptions par poste (médicaments, dispositifs, biologie, soins infirmiers, kinésithérapie, transports, indemnités journalières, autres)",
+      "edition": "jeu « prescriptions », données 2021 à 2025",
+      "url": "https://data.ameli.fr/api/explore/v2.1/catalog/datasets/prescriptions/exports/csv?use_labels=false&delimiter=%3B",
+      "date_consultation": "2026-12-20",
+      "consultations": ["2026-12-08", "2026-12-20"],
+      "note": "Lignes France entière, 2021 à 2025, par catégorie de professionnel : montant total prescrit par poste, en base de remboursement, en euros ; extrait conservé dans sources/data-ameli/extraits/ (voir LISEZMOI, avec l’empreinte du fichier complet). Champ : professionnels libéraux actifs au 31 décembre ayant perçu au moins un euro d’honoraires. Statistiques agrégées publiques ; aucun accès au SNDS. Sert au repère hors champ des prescriptions dans l’onglet Détail des fiches des médecins (data/reperes.json) ; ne s’ajoute à aucun montant du diagramme. Licence : Open Database License (ODbL) 1.0, d’après la fiche du jeu."
+    },
     "ameli_demographie_liberaux": {
       "libelle": "Assurance Maladie — Effectifs des professionnels de santé libéraux par type d’exercice (data.ameli.fr)",
       "organisme": "Caisse nationale de l’Assurance Maladie (Cnam)",
@@ -1331,8 +1341,9 @@
       "titre": "La complémentaire santé — Acteurs, bénéficiaires, garanties — édition 2026 : fiche 14 « Le reste à charge des personnes après remboursement par l’assurance maladie complémentaire » ; fiche 15 « Le poids de la santé dans le revenu des ménages »",
       "edition": "Édition 2026 (5 novembre 2026), modèle de microsimulation Ines-Omar 2023",
       "url": "https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse/panoramas-de-la-drees/261105_complementaire-sante",
-      "date_consultation": "2026-12-11",
-      "note": "PDF des fiches 14 à 16 fourni par l’auteur. Champ : France métropolitaine, ménages ordinaires, dépense de santé individualisable et présentée au remboursement de l’assurance maladie obligatoire. Valeurs relevées dans sources/drees-complementaire/ (voir LISEZMOI). Licence Ouverte 2.0."
+      "date_consultation": "2026-12-20",
+      "consultations": ["2026-12-11", "2026-12-20"],
+      "note": "Consultation du 20 décembre 2026 : fichiers de données XLSX des fiches 14 et 15 (page du panorama, rubrique « Données »), dont la fiche 14, graphique 6 (reste à charge après complémentaire par poste et dixième de niveau de vie), extrait dans sources/drees-complementaire/. PDF des fiches 14 à 16 fourni par l’auteur. Champ : France métropolitaine, ménages ordinaires, dépense de santé individualisable et présentée au remboursement de l’assurance maladie obligatoire. Valeurs relevées dans sources/drees-complementaire/ (voir LISEZMOI). Licence Ouverte 2.0."
     },
     "dgddi_historique_a129": {
       "libelle": "Douanes (DGDDI) — Le chiffre du commerce extérieur : séries longues annuelles par produit (A129)",
