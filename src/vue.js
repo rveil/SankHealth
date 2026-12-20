@@ -83,6 +83,9 @@ function optionsDesProfessions(modele, e) {
 
 export function optionsDeLaVue(modele, e) {
   if (e.perimetre === PERIMETRE_PROFESSIONS) return optionsDesProfessions(modele, e);
+  // colonne des offreurs à trois crans (version 0.80.0) : familles, 10 blocs
+  // (« detail=off »), détail (« detail=off2 ») ; le graphe n'est détaillé qu'au troisième
+  if (colonneMacro(modele, e)) e = { ...e, detail: { ...e.detail, off: e.detail.off === 2 } };
   const vs = vueDesSecteurs(modele, e);
   e = vs.e;
   // établissements (version 0.78.0) : les niveaux de détail de la CSBM
@@ -196,6 +199,16 @@ export function bascules(modele, e) {
     const avec = JSON.stringify(optionsDeLaVue(modele, { ...e, detail: { ...e.detail, [cle]: true } }).opts);
     const sans = JSON.stringify(optionsDeLaVue(modele, { ...e, detail: { ...e.detail, [cle]: false } }).opts);
     r[cle] = { possible: avec !== sans, detaille: avec !== sans && !!(e.detail && e.detail[cle]) };
+    r[cle].suivant = !r[cle].detaille;
+  }
+  // colonne des offreurs à trois crans (version 0.80.0) : familles → 10 blocs → détail → familles
+  if (r.off && colonneMacro(modele, e)) {
+    const d = e.detail && e.detail.off;
+    const o = v => JSON.stringify(optionsDeLaVue(modele, { ...e, detail: { ...e.detail, off: v } }).opts);
+    const fin = o(2) !== o(true);
+    r.off = d === 2 ? { possible: true, detaille: true, suivant: false, plus: false }
+      : d ? { possible: true, detaille: true, suivant: fin ? 2 : false, plus: fin }
+        : { possible: true, detaille: false, suivant: true, plus: true };
   }
   return r;
 }
@@ -329,7 +342,7 @@ export function grapheDeLaVue(modele, e, annee = e.year) {
   const entite = noeudEntite(modele, base, baseEntite, e.entite);
   // familles d'offreurs (version 0.80.0) : colonne des offreurs à son premier niveau (ni détaillée, ni
   // filtrée sur un offreur, ni centrée sur un bloc de la colonne) : les blocs cèdent la place à leur famille
-  if (familles(modele, e, opts, f, base)) {
+  if (familles(modele, e, opts)) {
     const r = regrouperEnFamilles.bind(null, modele);
     return { base: r(base), baseEntite: baseEntite === base ? r(base) : r(baseEntite), graphe: r(graphe), entite: entite && base.nodes[entite.id] && estFamilleOffreurs(modele, entite.id) ? entite : (e.entite && estFamilleOffreurs(modele, e.entite) ? r(base).nodes[e.entite] || entite : entite), filtres: f, filtre: actif, forces, opts, detail, niveaux, familles: true };
   }
@@ -339,13 +352,22 @@ export function grapheDeLaVue(modele, e, annee = e.year) {
 // La vue montre-t-elle les familles d'offreurs (version 0.80.0) ? Périmètre concerné, colonne des
 // offreurs non détaillée, sans filtre d'offreur, sans zoom ni sélection sur un bloc de la colonne
 // (un zoom sur une famille montre ses blocs).
-export function familles(modele, e, opts, f, base) {
-  if (!perimetreAvecFamilles(modele, e.perimetre) || opts.detailOff || f.offreur) return false;
+export function familles(modele, e, opts) {
+  if (!colonneMacro(modele, e) || opts.detailOff || (e.detail && e.detail.off)) return false;
+  return !(e.entite && estFamilleOffreurs(modele, e.entite) && e.isoler);
+}
+
+// La colonne des offreurs part-elle du niveau des familles (version 0.80.0) ?
+// Périmètre concerné, sans filtre d'offreur, sans entité de la colonne autre
+// qu'une famille (un bloc, un type, un membre, un mode ou une bande de secteur
+// fixent le niveau de la colonne).
+export function colonneMacro(modele, e) {
+  const per = e.perimetre === PERIMETRE_PROFESSIONS ? 'professions' : e.perimetre;
+  if (!perimetreAvecFamilles(modele, per) || filtreDe(modele, e, 'off')) return false;
   const ent = e.entite;
-  if (!ent) return true;
-  if (estFamilleOffreurs(modele, ent)) return !e.isoler;
+  if (!ent || estFamilleOffreurs(modele, ent)) return true;
   const N = modele.NIVEAUX, MO = modele.MODES;
-  const dansColonne = (N && N.niveauDe(ent) != null) || (MO && MO.estMode(ent)) || (base.nodes[ent] && base.nodes[ent].col === 1) || (modele.SECTEURS && modele.SECTEURS.bande(ent));
+  const dansColonne = (N && N.niveauDe(ent) != null) || (MO && MO.estMode(ent)) || modele.ACTEURS.some(a => a.id === ent) || (modele.SECTEURS && modele.SECTEURS.bande(ent));
   return !dansColonne;
 }
 

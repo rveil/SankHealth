@@ -371,9 +371,11 @@ export function rendreDiagramme(app) {
       finTitre[c] = g.colX(c) + largeurTitre(titresAffiches[c]) + 22 * F;
       return;
     }
-    const texte = titresAffiches[c] + (b.detaille ? ' \u2304' : ' \u203a');
+    // colonne des offreurs à trois crans (version 0.80.0) : › tant qu'un niveau plus fin existe
+    const plus = b.plus != null ? b.plus : !b.detaille;
+    const texte = titresAffiches[c] + (plus ? ' \u203a' : ' \u2304');
     const x = g.colX(c), w = largeurTitre(texte) + 12, grise = false, enfonce = b.detaille;
-    const libelle = enfonce ? `Revenir au niveau précédent ${OBJETS_DE[cle]}` : `Détailler ${OBJETS[cle]} d’un niveau`;
+    const libelle = !plus ? (b.plus != null ? `Revenir au premier niveau ${OBJETS_DE[cle]}` : `Revenir au niveau précédent ${OBJETS_DE[cle]}`) : `Détailler ${OBJETS[cle]} d’un niveau`;
     const titre = grise ? `Pas de niveau plus fin pour ${OBJETS[cle]} dans cette vue : zoomez ou filtrez` : libelle;
     const agir = () => app.basculerColonne(cle);
     const clavier = ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); if (!grise) agir(); } };

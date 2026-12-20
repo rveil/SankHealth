@@ -91,3 +91,6 @@ export function pctEcart(r) {
   const s = t === '0,0' ? '' : r > 0 ? '+' : '−';
   return s + t + ESPACE + '%';
 }
+
+// Nombre entier, milliers séparés par une espace insécable (« 3 994 »).
+export const fmtEntier = n => Math.round(n).toLocaleString('fr-FR').replace(/\s/g, ESPACE);

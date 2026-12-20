@@ -51,6 +51,9 @@ import { ondamVote } from '../ondam-vote.js';
 import { avecSigles } from './sigles.js';
 import { LienSignaler } from './signaler.js';
 
+// Blocs dont la fiche renvoie à la fenêtre « Établissements » (version 0.80.0).
+const BLOCS_ETABLISSEMENTS = ['fam_etablissements', 'agg_es_pub', 'agg_espic', 'agg_es_priv'];
+
 // « de la CSBM », « de l'ONDAM », « de la DCSi »
 export function dePerimetre(libelle) {
   // vue « Professions » (version 0.75.0, vue restreinte) : la part se rapporte au
@@ -640,6 +643,9 @@ export function contenusOnglets(fiche, app) {
       <div class="rubrique">Écarts signalés</div>
       <ul>${fiche.ecartsSignales.map(e => html`<li><a href=${'ecarts.html#' + e.id}>${e.titre}</a> <span class="hf-perspective-note">(${e.rubrique.toLowerCase()})</span></li>`)}</ul>
     </div>` : null,
+    // établissements de santé (version 0.80.0) : renvoi à la fenêtre « Établissements » (indicateur clé du bandeau)
+    app && !app.state.integre && BLOCS_ETABLISSEMENTS.includes(fiche.id) ? html`<p class="hf-fiche-perimetre"><button type="button" class="hf-lien" aria-haspopup="dialog" data-fiche-etablissements=""
+      onClick=${() => app.setState({ panneau: 'info-etablissements', rubrique: null })}>Établissements, lits et activité <span aria-hidden="true">›</span></button></p>` : null,
     // raccourci vers la rubrique « Méthode et sources » de la fenêtre du périmètre (version 0.79.0)
     app && !app.state.integre && app.props.modele.PERIMETRES[app.state.perimetre] ? html`<p class="hf-fiche-perimetre"><button type="button" class="hf-lien" aria-haspopup="dialog" data-fiche-perimetre=${app.state.perimetre}
       onClick=${() => app.setState({ panneau: 'info-' + app.state.perimetre, rubrique: 'sources' })}>Méthode et sources du périmètre ${app.props.modele.PERIMETRES[app.state.perimetre].libelle} <span aria-hidden="true">›</span></button></p>` : null,

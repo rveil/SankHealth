@@ -563,16 +563,17 @@
       },
       "etablissements": {
         "a_valider": true,
-        "nature": "Soins des établissements de santé · consommation de soins et de biens médicaux",
-        "definition": "Soins des établissements de santé dans la consommation de soins et de biens médicaux (CSBM) : hôpitaux publics (CHU et CHR, centres hospitaliers), privé non lucratif aux tarifs publics (surtout ESPIC, dont centres de lutte contre le cancer) et cliniques et autres privés aux tarifs privés. Le diagramme suit leurs financeurs et l’emploi de leurs ressources jusqu’aux destinations, avec les mêmes montants que ces blocs dans la vue CSBM.",
-        "usages": "Voir qui finance les hôpitaux et les cliniques et ce que deviennent leurs recettes (salaires, achats, prélèvements, investissement) ; comparer les statuts ; situer les établissements sur le territoire.",
+        "titre": "Établissements — établissements de santé, lits et places",
+        "nature": "Établissements de santé · nombre, capacités et activité (statistique annuelle des établissements de santé)",
+        "definition": "Établissements de santé de France entière, au sens de la statistique annuelle des établissements de santé (SAE) de la DREES : chaque site géographique compte pour un. La case donne leur nombre et leurs lits et places au 31 décembre de l’année : lits d’hospitalisation complète et places d’hospitalisation partielle en médecine, chirurgie et obstétrique, en soins médicaux et de réadaptation et en psychiatrie, lits de soins de longue durée. Les catégories suivent les trois blocs hospitaliers du diagramme : hôpitaux publics (CHU et CHR, centres hospitaliers) ; privé non lucratif aux tarifs publics, surtout des ESPIC, dont les centres de lutte contre le cancer ; cliniques et autres privés aux tarifs privés. Leurs dépenses se lisent dans le diagramme, en zoomant sur « Établissements de santé ».",
+        "usages": "Situer les établissements sur le territoire ; comparer leurs capacités et leur activité par catégorie ; rapprocher ces volumes des montants du bloc « Établissements de santé » du diagramme.",
         "comprend": [
-          "les soins hospitaliers des établissements publics, privés non lucratifs et privés lucratifs, au sens des comptes de la santé",
-          "les honoraires des praticiens libéraux exerçant en clinique, comptés par les comptes de la santé avec les cliniques"
+          "les établissements publics, privés non lucratifs et privés lucratifs qui répondent à la SAE, y compris les centres de dialyse, d’hospitalisation à domicile ou de santé mentale",
+          "les lits d’hospitalisation complète et les places d’hospitalisation partielle, au 31 décembre"
         ],
         "ne_comprend_pas": [
-          "les soins de ville, les médicaments et dispositifs délivrés en officine, les transports sanitaires",
-          "le médico-social (EHPAD, établissements pour personnes handicapées) et les autres dépenses hors CSBM"
+          "les capacités d’hospitalisation à domicile, publiées par la SAE seulement depuis 2023",
+          "le médico-social (EHPAD, établissements pour personnes handicapées)"
         ],
         "graphique": {
           "titre": "Établissements de santé par catégorie et par territoire",

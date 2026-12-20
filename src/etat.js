@@ -78,7 +78,11 @@ export const COULEURS = ['neutre', 'amont', 'aval'];
 // styles de dessin (version 0.72.0 : quatre styles ; libellés dans src/interface/styles-dessin.js) ;
 // un style inconnu de l'adresse est ignoré (style sobre)
 export const STYLES = ['sobre', 'editorial', 'contraste', 'daltonisme'];
-export const PERIMETRES = ['csbm', 'ondam', 'dcsi', 'pathologies', 'professions', 'etablissements'];
+export const PERIMETRES = ['csbm', 'ondam', 'dcsi', 'pathologies', 'professions'];
+// Ancien périmètre « Établissements » (versions 0.78.0 et 0.79.0), supprimé en version 0.80.0 (doublon
+// du zoom sur la famille « Établissements de santé ») : « perimetre=etablissements » ouvre la vue
+// CSBM avec la fenêtre « Établissements » (indicateur clé du bandeau), sauf autre fenêtre demandée.
+const ANCIEN_PERIMETRE_ETABLISSEMENTS = 'etablissements';
 // Périmètre « Professions » (version 0.75.0, src/professions.js) : la CSBM
 // dont la colonne des destinations cède la place aux professions ; en amont
 // (financeurs, offreurs, niveaux, secteurs, intermédiaires), il suit la CSBM.
@@ -106,8 +110,13 @@ export function estBlocPathologie(modele, id) {
 export const FILTRES_DESTINATION = ['salaires', 'revenus', 'charges', 'biens', 'prelevements'];
 const DETAILS = ['fin', 'off', 'dest'];
 // Colonnes détaillées (version 0.70.0 : bascule du titre de la colonne) ;
-// « fin3 » (version de travail) se lit comme « fin ».
-const lireNiveau = t => { const m = /^(fin|off|dest)[23]?$/.exec(t); return m ? m[1] : null; };
+// « fin3 » (version de travail) se lit comme « fin ». Colonne des offreurs à
+// trois crans (version 0.80.0, src/vue.js) : sans « off », les familles
+// d'offreurs ; « off », les 10 blocs (niveau d'avant la version 0.80.0, où
+// « off » ouvrait les types : un ancien lien s'ouvre ainsi un niveau plus
+// haut) ; « off2 », le détail des blocs (types). Hors familles (filtre d'un
+// offreur, zoom sur un bloc, ONDAM détaillé), « off2 » vaut « off ».
+const lireNiveau = t => { const m = /^(fin|off|dest)([23]?)$/.exec(t); return m ? [m[1], m[1] === 'off' && m[2] ? 2 : true] : null; };
 // Nœuds filtrables de chaque colonne (identifiants connus du modèle).
 function filtreValide(modele, cle, id) {
   if (!id) return false;
@@ -270,11 +279,12 @@ export function lireEtat(chaine, modele, parcours = [], organismes = []) {
   if (annee && annees.includes(annee)) e.year = +annee;
   const perimetre = p.get('perimetre');
   if (PERIMETRES.includes(perimetre)) e.perimetre = perimetre;
+  const versEtablissements = perimetre === ANCIEN_PERIMETRE_ETABLISSEMENTS;
   // vue « Pathologies » (version 0.72.1) : l'année est une année publiée par la cartographie
   // (une ancienne adresse « annee=2025 » s'ouvre sur la dernière année publiée)
   e.year = anneeDesDonnees(modele, e.perimetre, e.year);
   const detail = p.get('detail');
-  if (detail) for (const d of detail.split(',')) { const k = lireNiveau(d); if (k) e.detail[k] = true; }
+  if (detail) for (const d of detail.split(',')) { const k = lireNiveau(d); if (k) e.detail[k[0]] = k[1]; }
   const couleurs = p.get('couleurs');
   if (COULEURS.includes(couleurs)) e.colorMode = couleurs;
   const style = p.get('style');
@@ -302,6 +312,7 @@ export function lireEtat(chaine, modele, parcours = [], organismes = []) {
   const panneau = p.get('panneau') === 'thematiques' ? 'parcours' : p.get('panneau');
   if (panneau === 'video' && !videoDisponible()) e.panneau = null;
   else if (PANNEAUX.includes(panneau)) e.panneau = panneau;
+  if (versEtablissements && !e.panneau) e.panneau = 'info-etablissements';
   // rubrique de la fenêtre « i » (version 0.79.0 : « rubrique=demographie ») ; vérifiée par la fenêtre
   if (e.panneau && PANNEAUX_INFO.includes(e.panneau) && /^[a-z_]{2,30}$/.test(p.get('rubrique') || '')) e.rubrique = p.get('rubrique');
   // vue « Pathologies » : seuls ses blocs ; ailleurs, aucun des siens
@@ -388,7 +399,7 @@ export function ecrireEtat(e, modele) {
   // vue « Pathologies » (version 0.72.1) : l'année par défaut est la dernière publiée par la cartographie
   if (e.year !== anneeDesDonnees(modele, e.perimetre, d.year)) p.set('annee', String(e.year));
   if (e.perimetre !== d.perimetre) p.set('perimetre', e.perimetre);
-  const det = DETAILS.filter(k => e.detail && e.detail[k]);
+  const det = DETAILS.filter(k => e.detail && e.detail[k]).map(k => (k === 'off' && e.detail[k] === 2 ? 'off2' : k));
   if (det.length) p.set('detail', det.join(','));
   if (e.colorMode !== d.colorMode) p.set('couleurs', e.colorMode);
   if (e.theme !== d.theme) p.set('style', e.theme);
