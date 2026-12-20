@@ -22,8 +22,8 @@ export function ecartDeChamp(champMontant, champElement) {
   return DIMENSIONS.filter(d => !egal(champMontant[d], champElement[d]));
 }
 
-// Champ nommé (data/effectifs.json, « champs »).
-export const champNomme = (donnees, nom) => (((donnees.effectifs || {}).champs || {})[nom]) || null;
+// Champ nommé (data/effectifs.json, puis data/reperes.json, « champs »).
+export const champNomme = (donnees, nom) => (((donnees.effectifs || {}).champs || {})[nom]) || (((donnees.reperes || {}).champs || {})[nom]) || null;
 
 // Champ du montant d'un bloc pour un périmètre (« montants » : défaut, puis
 // variante du périmètre ; « organisme » pour la fiche d'un organisme).

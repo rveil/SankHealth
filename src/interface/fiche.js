@@ -22,6 +22,7 @@ import { ficheMetier } from '../professions-vue.js';
 import { effectifsNoeud, remunerationsClinique } from '../effectifs.js';
 import { EncartChamp } from './encart-champ.js';
 import { encartElement, elementDetail } from '../encarts.js';
+import { prescriptionsDuBloc } from '../reperes.js';
 import { Panneau } from './panneau.js';
 import { PRORATA } from '../filtres.js';
 import { estOrganisme, decomposerEntite, idEntiteOrganisme } from '../organismes.js';
@@ -154,7 +155,7 @@ export function contenuFiche(app, id) {
     flux, fluxTitre, couleur: app.nodeColor(n),
     // structures d'exercice coordonné : totaux publiés et repères hors champ (version 0.31.0)
     reperes: amontCsbm(S.perimetre) && !niveau2 ? reperesDuNoeud(donnees, id, S.year, n.value) : null,
-    sources: [...new Set([...(metier ? metier.sources : []), ...(effectifs ? effectifs.sources : []), ...(['cliniques', 'agg_es_priv'].includes(id) && ['csbm', 'dcsi', 'etablissements'].includes(S.perimetre) && donnees.effectifs && donnees.effectifs.non_lucratifs_ex_oqn ? [donnees.effectifs.non_lucratifs_ex_oqn.source] : []), ...(['csbm', 'dcsi', 'professions', 'etablissements'].includes(S.perimetre) ? ((remunerationsClinique(donnees, id, S.year) || {}).sources || []) : []), ...(secteurs ? secteurs.sources : []), ...(niveau2 ? niveau2.sources : []), ...(amontCsbm(S.perimetre) ? sourcesDesReperes(donnees, id) : []), ...(finInfo ? finInfo.sources : []), ...(modes && modes.source ? [modes.source] : []), ...sourcesFiche(modele, n, texte, S.perimetre), ...sourcesOrganismes])].map(s => ({ id: s, ...donnees.sources.sources[s] })).filter(s => s.libelle),
+    sources: [...new Set([...(metier ? metier.sources : []), ...(effectifs ? effectifs.sources : []), ...(['cliniques', 'agg_es_priv'].includes(id) && ['csbm', 'dcsi', 'etablissements'].includes(S.perimetre) && donnees.effectifs && donnees.effectifs.non_lucratifs_ex_oqn ? [donnees.effectifs.non_lucratifs_ex_oqn.source] : []), ...(['csbm', 'dcsi', 'professions', 'etablissements'].includes(S.perimetre) ? ((remunerationsClinique(donnees, id, S.year) || {}).sources || []) : []), ...((prescriptionsDuBloc(donnees, id, S.year, S.perimetre) || {}).sources || []), ...(secteurs ? secteurs.sources : []), ...(niveau2 ? niveau2.sources : []), ...(amontCsbm(S.perimetre) ? sourcesDesReperes(donnees, id) : []), ...(finInfo ? finInfo.sources : []), ...(modes && modes.source ? [modes.source] : []), ...sourcesFiche(modele, n, texte, S.perimetre), ...sourcesOrganismes])].map(s => ({ id: s, ...donnees.sources.sources[s], ecran: s === 'ameli_prescriptions' && !texte.sources.includes(s) })).filter(s => s.libelle),
     // sources de vérification (version 0.28.0) et écarts signalés sur la page « Écarts et incohérences »
     verifications: verificationsDuBloc(donnees, id, S.year),
     ecartsSignales: ecartsDuBloc(donnees, id),
@@ -437,6 +438,13 @@ function mettreEnForme(app, x) {
     texte: `${fmt(nl.valeurs[S.year] / 1000)} en ${S.year}, compris dans le montant du bloc`,
     note: 'Soins des établissements privés à but non lucratif financés sur la grille tarifaire du privé (ex-OQN), surtout dialyse, hospitalisation à domicile et soins médicaux et de réadaptation : DREES, Les dépenses de santé en 2025, édition 2026, fiche 09, tableau 1, p. 73. Les remises conventionnelles ne sont pas ventilées par producteur.',
     statut: nl.statut });
+  // repère hors champ (lot 0.79) : prescriptions des médecins libéraux, exécutées par d'autres (data.ameli)
+  const pr = prescriptionsDuBloc(app.props.donnees, x.idEntite, S.year, S.perimetre);
+  // à l'écran seulement, comme sa source : l'impression tient en trois pages (le détail complet est sur le site)
+  if (pr) lignes.push({ id: 'prescriptions', libelle: 'Prescriptions (repère)', encart: encartDe('prescriptions'), ecran: true,
+    texte: `${fmt(pr.total)} prescrits en ${pr.annee}${pr.exacte ? '' : ' (dernière année publiée)'}, dont ${pr.postes.slice().sort((a, b) => b.valeur - a.valeur).slice(0, 3).map(p => `${p.libelle} ${fmt(p.valeur)}`).join(', ')}`,
+    note: `Montants prescrits par ${pr.categories.length > 1 ? 'ces catégories de médecins' : 'cette catégorie de médecins'} libéraux et exécutés par d’autres professionnels, en base de remboursement : ${pr.postes.map(p => `${p.libelle} ${fmt(p.valeur)}`).join(' ; ')}. Assurance Maladie, data.ameli.fr, jeu « prescriptions ».`,
+    statut: pr.statut });
   const ho = ra.honoraires;
   if (ho) for (const [i, h] of ho.lignes.entries()) {
     lignes.push({ encart: i ? null : encartDe('honoraires'),
@@ -586,8 +594,8 @@ export function contenusOnglets(fiche, app) {
     fiche.sources && fiche.sources.length ? html`<div class="rubrique">Sources</div>
     <div class="sources">
       ${fiche.sources.map(s => s.url
-        ? html`<a href=${s.url} target="_blank" rel="noopener">↗ ${s.libelle}<span class="hf-invisible"> (nouvel onglet)</span></a>`
-        : html`<span>${s.libelle}</span>`)}
+        ? html`<a href=${s.url} class=${s.ecran ? 'hf-impression-masque' : null} target="_blank" rel="noopener">↗ ${s.libelle}<span class="hf-invisible"> (nouvel onglet)</span></a>`
+        : html`<span class=${s.ecran ? 'hf-impression-masque' : null}>${s.libelle}</span>`)}
     </div>` : null,
     fiche.verifications && fiche.verifications.length ? html`<div class="hf-verifications">
       <p class="hf-verifie-titre">Vérifié avec :</p>
@@ -696,7 +704,7 @@ const ICONE_IMPRIMER = html`<svg aria-hidden="true" focusable="false" width="16"
 // l'année comparée dans l'onglet « Évolution »).
 function LignesPerspective({ lignes }) {
   return html`<dl class="hf-perspective-liste">
-    ${lignes.map(l => html`<div class="hf-perspective-ligne" data-ratio=${l.id}>
+    ${lignes.map(l => html`<div class=${'hf-perspective-ligne' + (l.ecran ? ' hf-impression-masque' : '')} data-ratio=${l.id}>
       <dt>${l.libelle}</dt>
       <dd>
         ${l.encart ? html`<${EncartChamp} encarts=${[l.encart]} />` : null}

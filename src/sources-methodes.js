@@ -164,6 +164,12 @@ export const DESCRIPTEURS = {
     const nom = p[1] === 'groupes' ? ((X.groupes || {})[p[2]] || {}).titre || humaniser(p[2]) : humaniser(p[2]);
     return { libelle: `${R} : ${nom}${p[3] && !/^\d+$/.test(p[3]) && p[3] !== 'lignes' ? ` (${humaniser(p[3])})` : ''}`, annee: null };
   },
+  // Repères hors champ des fiches (lot 0.79) : prescriptions des médecins libéraux par poste.
+  reperes: (p, donnees) => {
+    const P = (donnees.reperes || {}).prescriptions || {};
+    if (p[1] !== 'prescriptions' || p[2] !== 'par_bloc') return null;
+    return { libelle: `Prescriptions des médecins libéraux (${humaniser(p[3])}) : ${(P.postes || {})[p[5]] || humaniser(p[5])}`, annee: null };
+  },
   secteurs: (p, donnees) => {
     const S = donnees.secteurs || {};
     const nom = id => ({ ms: 'Médecins spécialistes', mg: 'Médecins généralistes', agg_med: 'Médecins libéraux', 'autres.ms': 'Autres spécialités' }[id]
@@ -202,7 +208,7 @@ export function verificationsDe(enr) {
 // entre que dans une vue qui la montre (option « secteurs », décision de
 // l'auteur du 13 décembre 2026).
 function enregistrementsDuDiagramme(donnees, { secteurs = false } = {}) {
-  return FICHIERS_CHIFFRES.filter(f => donnees[f] && f !== 'pathologies' && f !== 'contexte' && f !== 'revalorisations' && f !== 'professions' && f !== 'effectifs' && f !== 'carte' && (secteurs || f !== 'secteurs')).flatMap(f => listerEnregistrements(donnees[f], f));
+  return FICHIERS_CHIFFRES.filter(f => donnees[f] && f !== 'pathologies' && f !== 'contexte' && f !== 'revalorisations' && f !== 'professions' && f !== 'effectifs' && f !== 'reperes' && f !== 'carte' && (secteurs || f !== 'secteurs')).flatMap(f => listerEnregistrements(donnees[f], f));
 }
 
 // Nom court d'un organisme du registre (« organismes »), sinon son nom.

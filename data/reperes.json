@@ -1,0 +1,1183 @@
+{
+  "description": "Repères hors champ du lot 0.79 (outils/importer-reperes.mjs, docs/contenus-non-affiches.md) : prescriptions des médecins libéraux par poste (data.ameli) ; champs et encarts de ces éléments (règle de l’audit des champs).",
+  "a_valider": true,
+  "prescriptions": {
+    "postes": {
+      "1": "médicaments",
+      "2": "dispositifs médicaux (liste des produits et prestations)",
+      "3": "biologie",
+      "4": "soins infirmiers",
+      "5": "kinésithérapie",
+      "6": "transports des malades",
+      "7": "indemnités journalières",
+      "8": "autres",
+      "total": "total"
+    },
+    "par_bloc": {
+      "agg_med": {
+        "categories": ["Ensemble des médecins"],
+        "postes": {
+          "1": {
+            "valeurs": {"2021": 17.752338, "2022": 18.51579, "2023": 18.926862, "2024": 19.519638, "2025": 20.264135},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Ensemble des médecins », poste « médicaments », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "2": {
+            "valeurs": {"2021": 6.550138, "2022": 6.662571, "2023": 6.831057, "2024": 7.004405, "2025": 7.244132},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Ensemble des médecins », poste « dispositifs médicaux (liste des produits et prestations) », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "3": {
+            "valeurs": {"2021": 4.820268, "2022": 4.279002, "2023": 3.857258, "2024": 3.665169, "2025": 3.477187},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Ensemble des médecins », poste « biologie », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "4": {
+            "valeurs": {"2021": 5.402465, "2022": 5.520116, "2023": 5.598805, "2024": 5.817565, "2025": 5.855234},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Ensemble des médecins », poste « soins infirmiers », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "5": {
+            "valeurs": {"2021": 4.537299, "2022": 4.609381, "2023": 4.90494, "2024": 5.160588, "2025": 5.340743},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Ensemble des médecins », poste « kinésithérapie », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "6": {
+            "valeurs": {"2021": 1.794641, "2022": 1.861638, "2023": 1.918816, "2024": 1.982363, "2025": 1.920784},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Ensemble des médecins », poste « transports des malades », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "7": {
+            "valeurs": {"2021": 11.769973, "2022": 12.482113, "2023": 12.988743, "2024": 13.927134, "2025": 14.611501},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Ensemble des médecins », poste « indemnités journalières », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "8": {
+            "valeurs": {"2021": 3.069374, "2022": 3.114096, "2023": 3.185623, "2024": 3.376739, "2025": 3.400791},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Ensemble des médecins », poste « autres », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "total": {
+            "valeurs": {"2021": 55.696497, "2022": 57.044707, "2023": 58.212104, "2024": 60.453602, "2025": 62.114508},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Ensemble des médecins », poste « total postes de prescriptions », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          }
+        }
+      },
+      "mg": {
+        "categories": [
+          "Médecins généralistes (hors médecins à expertise particulière - MEP)",
+          "Médecins généralistes à expertise particulière (MEP)"
+        ],
+        "postes": {
+          "1": {
+            "valeurs": {"2021": 12.520816, "2022": 12.955292, "2023": 13.02298, "2024": 13.292552, "2025": 13.690587},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "calcule",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Médecins généralistes (hors médecins à expertise particulière - MEP) » + « Médecins généralistes à expertise particulière (MEP) », poste « médicaments », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20",
+            "methode": "Somme des catégories de professionnels publiées."
+          },
+          "2": {
+            "valeurs": {"2021": 3.376212, "2022": 3.429036, "2023": 3.392265, "2024": 3.457797, "2025": 3.573606},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "calcule",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Médecins généralistes (hors médecins à expertise particulière - MEP) » + « Médecins généralistes à expertise particulière (MEP) », poste « dispositifs médicaux (liste des produits et prestations) », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20",
+            "methode": "Somme des catégories de professionnels publiées."
+          },
+          "3": {
+            "valeurs": {"2021": 3.418157, "2022": 2.939526, "2023": 2.650452, "2024": 2.528609, "2025": 2.381257},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "calcule",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Médecins généralistes (hors médecins à expertise particulière - MEP) » + « Médecins généralistes à expertise particulière (MEP) », poste « biologie », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20",
+            "methode": "Somme des catégories de professionnels publiées."
+          },
+          "4": {
+            "valeurs": {"2021": 4.98848, "2022": 5.079667, "2023": 5.135026, "2024": 5.330597, "2025": 5.366382},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "calcule",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Médecins généralistes (hors médecins à expertise particulière - MEP) » + « Médecins généralistes à expertise particulière (MEP) », poste « soins infirmiers », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20",
+            "methode": "Somme des catégories de professionnels publiées."
+          },
+          "5": {
+            "valeurs": {"2021": 3.732529, "2022": 3.767771, "2023": 3.999658, "2024": 4.194357, "2025": 4.329086},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "calcule",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Médecins généralistes (hors médecins à expertise particulière - MEP) » + « Médecins généralistes à expertise particulière (MEP) », poste « kinésithérapie », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20",
+            "methode": "Somme des catégories de professionnels publiées."
+          },
+          "6": {
+            "valeurs": {"2021": 1.058793, "2022": 1.099615, "2023": 1.13285, "2024": 1.167232, "2025": 1.133706},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "calcule",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Médecins généralistes (hors médecins à expertise particulière - MEP) » + « Médecins généralistes à expertise particulière (MEP) », poste « transports des malades », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20",
+            "methode": "Somme des catégories de professionnels publiées."
+          },
+          "7": {
+            "valeurs": {"2021": 9.657788, "2022": 10.221326, "2023": 10.528578, "2024": 11.181316, "2025": 11.709657},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "calcule",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Médecins généralistes (hors médecins à expertise particulière - MEP) » + « Médecins généralistes à expertise particulière (MEP) », poste « indemnités journalières », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20",
+            "methode": "Somme des catégories de professionnels publiées."
+          },
+          "8": {
+            "valeurs": {"2021": 2.628397, "2022": 2.651078, "2023": 2.6935, "2024": 2.829125, "2025": 2.814721},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "calcule",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Médecins généralistes (hors médecins à expertise particulière - MEP) » + « Médecins généralistes à expertise particulière (MEP) », poste « autres », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20",
+            "methode": "Somme des catégories de professionnels publiées."
+          },
+          "total": {
+            "valeurs": {"2021": 41.381173, "2022": 42.143312, "2023": 42.555308, "2024": 43.981586, "2025": 44.999003},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "calcule",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Médecins généralistes (hors médecins à expertise particulière - MEP) » + « Médecins généralistes à expertise particulière (MEP) », poste « total postes de prescriptions », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20",
+            "methode": "Somme des catégories de professionnels publiées."
+          }
+        }
+      },
+      "ms": {
+        "categories": ["Ensemble des médecins spécialistes (hors généralistes)"],
+        "postes": {
+          "1": {
+            "valeurs": {"2021": 5.231522, "2022": 5.560498, "2023": 5.903882, "2024": 6.227086, "2025": 6.573548},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Ensemble des médecins spécialistes (hors généralistes) », poste « médicaments », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "2": {
+            "valeurs": {"2021": 3.173926, "2022": 3.233535, "2023": 3.438792, "2024": 3.546608, "2025": 3.670526},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Ensemble des médecins spécialistes (hors généralistes) », poste « dispositifs médicaux (liste des produits et prestations) », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "3": {
+            "valeurs": {"2021": 1.402111, "2022": 1.339476, "2023": 1.206806, "2024": 1.13656, "2025": 1.09593},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Ensemble des médecins spécialistes (hors généralistes) », poste « biologie », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "4": {
+            "valeurs": {"2021": 0.413985, "2022": 0.440449, "2023": 0.46378, "2024": 0.486969, "2025": 0.488852},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Ensemble des médecins spécialistes (hors généralistes) », poste « soins infirmiers », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "5": {
+            "valeurs": {"2021": 0.80477, "2022": 0.84161, "2023": 0.905282, "2024": 0.96623, "2025": 1.011657},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Ensemble des médecins spécialistes (hors généralistes) », poste « kinésithérapie », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "6": {
+            "valeurs": {"2021": 0.735848, "2022": 0.762023, "2023": 0.785966, "2024": 0.815132, "2025": 0.787079},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Ensemble des médecins spécialistes (hors généralistes) », poste « transports des malades », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "7": {
+            "valeurs": {"2021": 2.112185, "2022": 2.260787, "2023": 2.460165, "2024": 2.745818, "2025": 2.901844},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Ensemble des médecins spécialistes (hors généralistes) », poste « indemnités journalières », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "8": {
+            "valeurs": {"2021": 0.440977, "2022": 0.463018, "2023": 0.492124, "2024": 0.547614, "2025": 0.586069},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Ensemble des médecins spécialistes (hors généralistes) », poste « autres », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "total": {
+            "valeurs": {"2021": 14.315324, "2022": 14.901394, "2023": 15.656795, "2024": 16.472016, "2025": 17.115504},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Ensemble des médecins spécialistes (hors généralistes) », poste « total postes de prescriptions », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          }
+        }
+      },
+      "spec_ophtalmologie": {
+        "categories": ["Ophtalmologues"],
+        "postes": {
+          "1": {
+            "valeurs": {"2021": 0.946145, "2022": 0.988218, "2023": 0.981356, "2024": 0.985329, "2025": 0.995872},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Ophtalmologues », poste « médicaments », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "2": {
+            "valeurs": {"2021": 0.205611, "2022": 0.214368, "2023": 0.233277, "2024": 0.252139, "2025": 0.276429},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Ophtalmologues », poste « dispositifs médicaux (liste des produits et prestations) », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "3": {
+            "valeurs": {"2021": 0.019912, "2022": 0.019886, "2023": 0.008047, "2024": 0.004761, "2025": 0.004527},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Ophtalmologues », poste « biologie », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "4": {
+            "valeurs": {"2021": 0.012439, "2022": 0.013368, "2023": 0.012339, "2024": 0.011448, "2025": 0.0107},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Ophtalmologues », poste « soins infirmiers », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "5": {
+            "valeurs": {"2021": 0.000565, "2022": 0.000578, "2023": 0.000605, "2024": 0.000636, "2025": 0.000713},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Ophtalmologues », poste « kinésithérapie », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "6": {
+            "valeurs": {"2021": 0.089698, "2022": 0.100003, "2023": 0.109804, "2024": 0.118051, "2025": 0.116776},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Ophtalmologues », poste « transports des malades », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "7": {
+            "valeurs": {"2021": 0.016229, "2022": 0.017707, "2023": 0.019385, "2024": 0.020886, "2025": 0.020717},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Ophtalmologues », poste « indemnités journalières », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "8": {
+            "valeurs": {"2021": 0.162991, "2022": 0.176117, "2023": 0.189383, "2024": 0.213646, "2025": 0.227253},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Ophtalmologues », poste « autres », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "total": {
+            "valeurs": {"2021": 1.453589, "2022": 1.530245, "2023": 1.554196, "2024": 1.606894, "2025": 1.652987},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Ophtalmologues », poste « total postes de prescriptions », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          }
+        }
+      },
+      "spec_orl": {
+        "categories": ["Oto-rhino-laryngologistes"],
+        "postes": {
+          "1": {
+            "valeurs": {"2021": 0.065265, "2022": 0.078337, "2023": 0.092963, "2024": 0.106732, "2025": 0.119746},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Oto-rhino-laryngologistes », poste « médicaments », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "2": {
+            "valeurs": {"2021": 0.462456, "2022": 0.437729, "2023": 0.456996, "2024": 0.445662, "2025": 0.454221},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Oto-rhino-laryngologistes », poste « dispositifs médicaux (liste des produits et prestations) », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "3": {
+            "valeurs": {"2021": 0.016733, "2022": 0.016016, "2023": 0.012371, "2024": 0.010626, "2025": 0.009959},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Oto-rhino-laryngologistes », poste « biologie », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "4": {
+            "valeurs": {"2021": 0.007161, "2022": 0.007885, "2023": 0.008152, "2024": 0.008221, "2025": 0.008347},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Oto-rhino-laryngologistes », poste « soins infirmiers », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "5": {
+            "valeurs": {"2021": 0.012816, "2022": 0.012684, "2023": 0.013058, "2024": 0.013247, "2025": 0.013435},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Oto-rhino-laryngologistes », poste « kinésithérapie », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "6": {
+            "valeurs": {"2021": 0.006663, "2022": 0.006943, "2023": 0.006752, "2024": 0.006338, "2025": 0.006261},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Oto-rhino-laryngologistes », poste « transports des malades », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "7": {
+            "valeurs": {"2021": 0.014722, "2022": 0.015297, "2023": 0.015474, "2024": 0.016262, "2025": 0.016886},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Oto-rhino-laryngologistes », poste « indemnités journalières », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "8": {
+            "valeurs": {"2021": 0.015053, "2022": 0.015073, "2023": 0.015554, "2024": 0.016556, "2025": 0.016384},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Oto-rhino-laryngologistes », poste « autres », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "total": {
+            "valeurs": {"2021": 0.60087, "2022": 0.589964, "2023": 0.62132, "2024": 0.623644, "2025": 0.64524},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Oto-rhino-laryngologistes », poste « total postes de prescriptions », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          }
+        }
+      },
+      "spec_anesthesie": {
+        "categories": ["Anesthésistes-réanimateurs"],
+        "postes": {
+          "1": {
+            "valeurs": {"2021": 0.026078, "2022": 0.02771, "2023": 0.0281, "2024": 0.026874, "2025": 0.026665},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Anesthésistes-réanimateurs », poste « médicaments », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "2": {
+            "valeurs": {"2021": 0.017146, "2022": 0.01835, "2023": 0.020579, "2024": 0.020675, "2025": 0.02537},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Anesthésistes-réanimateurs », poste « dispositifs médicaux (liste des produits et prestations) », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "3": {
+            "valeurs": {"2021": 0.114695, "2022": 0.100524, "2023": 0.08237, "2024": 0.074188, "2025": 0.068419},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Anesthésistes-réanimateurs », poste « biologie », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "4": {
+            "valeurs": {"2021": 0.007515, "2022": 0.007222, "2023": 0.006602, "2024": 0.006753, "2025": 0.006093},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Anesthésistes-réanimateurs », poste « soins infirmiers », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "5": {
+            "valeurs": {"2021": 0.007752, "2022": 0.007081, "2023": 0.006668, "2024": 0.007628, "2025": 0.009206},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Anesthésistes-réanimateurs », poste « kinésithérapie », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "6": {
+            "valeurs": {"2021": 0.002926, "2022": 0.003042, "2023": 0.003171, "2024": 0.003649, "2025": 0.004062},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Anesthésistes-réanimateurs », poste « transports des malades », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "7": {
+            "valeurs": {"2021": 0.00237, "2022": 0.002186, "2023": 0.00253, "2024": 0.002382, "2025": 0.002608},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Anesthésistes-réanimateurs », poste « indemnités journalières », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "8": {
+            "valeurs": {"2021": 0.002564, "2022": 0.002532, "2023": 0.002479, "2024": 0.002394, "2025": 0.002112},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Anesthésistes-réanimateurs », poste « autres », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "total": {
+            "valeurs": {"2021": 0.181046, "2022": 0.168648, "2023": 0.152499, "2024": 0.144543, "2025": 0.144536},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Anesthésistes-réanimateurs », poste « total postes de prescriptions », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          }
+        }
+      },
+      "spec_cardiologie": {
+        "categories": ["Cardiologues"],
+        "postes": {
+          "1": {
+            "valeurs": {"2021": 0.287048, "2022": 0.371336, "2023": 0.469111, "2024": 0.565213, "2025": 0.644558},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Cardiologues », poste « médicaments », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "2": {
+            "valeurs": {"2021": 0.409033, "2022": 0.416363, "2023": 0.440281, "2024": 0.443553, "2025": 0.452351},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Cardiologues », poste « dispositifs médicaux (liste des produits et prestations) », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "3": {
+            "valeurs": {"2021": 0.119656, "2022": 0.112792, "2023": 0.105508, "2024": 0.097677, "2025": 0.092717},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Cardiologues », poste « biologie », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "4": {
+            "valeurs": {"2021": 0.009234, "2022": 0.010148, "2023": 0.010488, "2024": 0.011193, "2025": 0.012172},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Cardiologues », poste « soins infirmiers », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "5": {
+            "valeurs": {"2021": 0.01039, "2022": 0.010296, "2023": 0.010463, "2024": 0.010804, "2025": 0.011469},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Cardiologues », poste « kinésithérapie », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "6": {
+            "valeurs": {"2021": 0.045051, "2022": 0.048827, "2023": 0.052494, "2024": 0.053858, "2025": 0.052552},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Cardiologues », poste « transports des malades », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "7": {
+            "valeurs": {"2021": 0.013698, "2022": 0.014741, "2023": 0.015444, "2024": 0.015554, "2025": 0.015915},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Cardiologues », poste « indemnités journalières », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "8": {
+            "valeurs": {"2021": 0.003842, "2022": 0.003672, "2023": 0.00379, "2024": 0.011951, "2025": 0.026601},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Cardiologues », poste « autres », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "total": {
+            "valeurs": {"2021": 0.897952, "2022": 0.988175, "2023": 1.107579, "2024": 1.209803, "2025": 1.308335},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Cardiologues », poste « total postes de prescriptions », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          }
+        }
+      },
+      "spec_dermatologie": {
+        "categories": ["Dermatologues"],
+        "postes": {
+          "1": {
+            "valeurs": {"2021": 0.280606, "2022": 0.287481, "2023": 0.313072, "2024": 0.384764, "2025": 0.512493},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Dermatologues », poste « médicaments », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "2": {
+            "valeurs": {"2021": 0.021295, "2022": 0.021097, "2023": 0.02069, "2024": 0.020466, "2025": 0.019425},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Dermatologues », poste « dispositifs médicaux (liste des produits et prestations) », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "3": {
+            "valeurs": {"2021": 0.028769, "2022": 0.026276, "2023": 0.025235, "2024": 0.025051, "2025": 0.024772},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Dermatologues », poste « biologie », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "4": {
+            "valeurs": {"2021": 0.016917, "2022": 0.01661, "2023": 0.016421, "2024": 0.016872, "2025": 0.016924},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Dermatologues », poste « soins infirmiers », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "5": {
+            "valeurs": {"2021": 0.001363, "2022": 0.001403, "2023": 0.001375, "2024": 0.001252, "2025": 0.001184},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Dermatologues », poste « kinésithérapie », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "6": {
+            "valeurs": {"2021": 0.002662, "2022": 0.002873, "2023": 0.003209, "2024": 0.003434, "2025": 0.003364},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Dermatologues », poste « transports des malades », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "7": {
+            "valeurs": {"2021": 0.001228, "2022": 0.001242, "2023": 0.001192, "2024": 0.00127, "2025": 0.001125},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Dermatologues », poste « indemnités journalières », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "8": {
+            "valeurs": {"2021": 0.004605, "2022": 0.004656, "2023": 0.004521, "2024": 0.00494, "2025": 0.004995},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Dermatologues », poste « autres », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "total": {
+            "valeurs": {"2021": 0.357444, "2022": 0.361638, "2023": 0.385715, "2024": 0.458049, "2025": 0.584282},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Dermatologues », poste « total postes de prescriptions », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          }
+        }
+      },
+      "spec_gynecologie": {
+        "categories": ["Gynécologues médicaux et obstétriciens"],
+        "postes": {
+          "1": {
+            "valeurs": {"2021": 0.261481, "2022": 0.249354, "2023": 0.248823, "2024": 0.249568, "2025": 0.253175},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Gynécologues médicaux et obstétriciens », poste « médicaments », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "2": {
+            "valeurs": {"2021": 0.039162, "2022": 0.038283, "2023": 0.03886, "2024": 0.039613, "2025": 0.040833},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Gynécologues médicaux et obstétriciens », poste « dispositifs médicaux (liste des produits et prestations) », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "3": {
+            "valeurs": {"2021": 0.354281, "2022": 0.333657, "2023": 0.311765, "2024": 0.291578, "2025": 0.279689},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Gynécologues médicaux et obstétriciens », poste « biologie », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "4": {
+            "valeurs": {"2021": 0.014006, "2022": 0.014443, "2023": 0.014669, "2024": 0.015475, "2025": 0.014717},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Gynécologues médicaux et obstétriciens », poste « soins infirmiers », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "5": {
+            "valeurs": {"2021": 0.029885, "2022": 0.031616, "2023": 0.035006, "2024": 0.039476, "2025": 0.043756},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Gynécologues médicaux et obstétriciens », poste « kinésithérapie », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "6": {
+            "valeurs": {"2021": 0.006649, "2022": 0.007321, "2023": 0.007901, "2024": 0.008355, "2025": 0.007945},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Gynécologues médicaux et obstétriciens », poste « transports des malades », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "7": {
+            "valeurs": {"2021": 0.198451, "2022": 0.195247, "2023": 0.190567, "2024": 0.192548, "2025": 0.180358},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Gynécologues médicaux et obstétriciens », poste « indemnités journalières », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "8": {
+            "valeurs": {"2021": 0.005381, "2022": 0.005182, "2023": 0.005229, "2024": 0.005567, "2025": 0.005284},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Gynécologues médicaux et obstétriciens », poste « autres », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "total": {
+            "valeurs": {"2021": 0.909295, "2022": 0.875102, "2023": 0.852819, "2024": 0.84218, "2025": 0.825757},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Gynécologues médicaux et obstétriciens », poste « total postes de prescriptions », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          }
+        }
+      },
+      "spec_pediatrie": {
+        "categories": ["Pédiatres"],
+        "postes": {
+          "1": {
+            "valeurs": {"2021": 0.264195, "2022": 0.307903, "2023": 0.338826, "2024": 0.385911, "2025": 0.412625},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Pédiatres », poste « médicaments », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "2": {
+            "valeurs": {"2021": 0.044274, "2022": 0.044442, "2023": 0.043932, "2024": 0.045003, "2025": 0.045776},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Pédiatres », poste « dispositifs médicaux (liste des produits et prestations) », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "3": {
+            "valeurs": {"2021": 0.033792, "2022": 0.033133, "2023": 0.029716, "2024": 0.031018, "2025": 0.02897},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Pédiatres », poste « biologie », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "4": {
+            "valeurs": {"2021": 0.001844, "2022": 0.001919, "2023": 0.002022, "2024": 0.002215, "2025": 0.002257},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Pédiatres », poste « soins infirmiers », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "5": {
+            "valeurs": {"2021": 0.021719, "2022": 0.021968, "2023": 0.022453, "2024": 0.022881, "2025": 0.022922},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Pédiatres », poste « kinésithérapie », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "6": {
+            "valeurs": {"2021": 0.007055, "2022": 0.007638, "2023": 0.008158, "2024": 0.008816, "2025": 0.009025},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Pédiatres », poste « transports des malades », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "7": {
+            "valeurs": {"2021": 0.000453, "2022": 0.000498, "2023": 0.000351, "2024": 0.000538, "2025": 0.000543},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Pédiatres », poste « indemnités journalières », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "8": {
+            "valeurs": {"2021": 0.08906, "2022": 0.090205, "2023": 0.097987, "2024": 0.10536, "2025": 0.11107},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Pédiatres », poste « autres », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "total": {
+            "valeurs": {"2021": 0.462393, "2022": 0.507706, "2023": 0.543445, "2024": 0.601743, "2025": 0.633188},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Pédiatres », poste « total postes de prescriptions », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          }
+        }
+      },
+      "spec_psychiatrie": {
+        "categories": ["Psychiatres"],
+        "postes": {
+          "1": {
+            "valeurs": {"2021": 0.22438, "2022": 0.227185, "2023": 0.238265, "2024": 0.255379, "2025": 0.287413},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Psychiatres », poste « médicaments », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "2": {
+            "valeurs": {"2021": 0.009334, "2022": 0.009651, "2023": 0.010883, "2024": 0.011412, "2025": 0.012436},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Psychiatres », poste « dispositifs médicaux (liste des produits et prestations) », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "3": {
+            "valeurs": {"2021": 0.016316, "2022": 0.014467, "2023": 0.014402, "2024": 0.014395, "2025": 0.015379},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Psychiatres », poste « biologie », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "4": {
+            "valeurs": {"2021": 0.023071, "2022": 0.024596, "2023": 0.026923, "2024": 0.029275, "2025": 0.031757},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Psychiatres », poste « soins infirmiers », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "5": {
+            "valeurs": {"2021": 0.006908, "2022": 0.006775, "2023": 0.007027, "2024": 0.007119, "2025": 0.007248},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Psychiatres », poste « kinésithérapie », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "6": {
+            "valeurs": {"2021": 0.040889, "2022": 0.044064, "2023": 0.048894, "2024": 0.051061, "2025": 0.051204},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Psychiatres », poste « transports des malades », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "7": {
+            "valeurs": {"2021": 0.64024, "2022": 0.70321, "2023": 0.78496, "2024": 0.929327, "2025": 1.033725},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Psychiatres », poste « indemnités journalières », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "8": {
+            "valeurs": {"2021": 0.014932, "2022": 0.015788, "2023": 0.017244, "2024": 0.019486, "2025": 0.020585},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Psychiatres », poste « autres », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "total": {
+            "valeurs": {"2021": 0.976071, "2022": 1.045736, "2023": 1.148599, "2024": 1.317453, "2025": 1.459747},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Psychiatres », poste « total postes de prescriptions », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          }
+        }
+      },
+      "spec_radiotherapie": {
+        "categories": ["Radiothérapeutes"],
+        "postes": {
+          "1": {
+            "valeurs": {"2021": 0.243048, "2022": 0.269416, "2023": 0.281361, "2024": 0.296345, "2025": 0.298171},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Radiothérapeutes », poste « médicaments », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "2": {
+            "valeurs": {"2021": 0.020004, "2022": 0.017237, "2023": 0.016655, "2024": 0.017401, "2025": 0.016984},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Radiothérapeutes », poste « dispositifs médicaux (liste des produits et prestations) », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "3": {
+            "valeurs": {"2021": 0.023613, "2022": 0.023994, "2023": 0.023135, "2024": 0.022407, "2025": 0.022287},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Radiothérapeutes », poste « biologie », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "4": {
+            "valeurs": {"2021": 0.013282, "2022": 0.01322, "2023": 0.012441, "2024": 0.011429, "2025": 0.010422},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Radiothérapeutes », poste « soins infirmiers », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "5": {
+            "valeurs": {"2021": 0.005602, "2022": 0.006073, "2023": 0.006377, "2024": 0.006705, "2025": 0.007069},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Radiothérapeutes », poste « kinésithérapie », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "6": {
+            "valeurs": {"2021": 0.152049, "2022": 0.152952, "2023": 0.151156, "2024": 0.155444, "2025": 0.147687},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Radiothérapeutes », poste « transports des malades », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "7": {
+            "valeurs": {"2021": 0.024902, "2022": 0.025606, "2023": 0.027177, "2024": 0.029137, "2025": 0.029525},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Radiothérapeutes », poste « indemnités journalières », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "8": {
+            "valeurs": {"2021": 0.002749, "2022": 0.002737, "2023": 0.00257, "2024": 0.002686, "2025": 0.002918},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Radiothérapeutes », poste « autres », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          },
+          "total": {
+            "valeurs": {"2021": 0.485248, "2022": 0.511234, "2023": 0.520872, "2024": 0.541554, "2025": 0.535063},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "officiel",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Radiothérapeutes », poste « total postes de prescriptions », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20"
+          }
+        }
+      },
+      "imagerie": {
+        "categories": ["Radiologues", "Médecins nucléaires"],
+        "postes": {
+          "1": {
+            "valeurs": {"2021": 0.148309, "2022": 0.152299, "2023": 0.158066, "2024": 0.072799, "2025": 0.044158},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "calcule",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Radiologues » + « Médecins nucléaires », poste « médicaments », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20",
+            "methode": "Somme des catégories de professionnels publiées."
+          },
+          "2": {
+            "valeurs": {"2021": 0.020213, "2022": 0.01999, "2023": 0.022708, "2024": 0.023166, "2025": 0.024047},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "calcule",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Radiologues » + « Médecins nucléaires », poste « dispositifs médicaux (liste des produits et prestations) », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20",
+            "methode": "Somme des catégories de professionnels publiées."
+          },
+          "3": {
+            "valeurs": {"2021": 0.018538, "2022": 0.017441, "2023": 0.015759, "2024": 0.013319, "2025": 0.010851},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "calcule",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Radiologues » + « Médecins nucléaires », poste « biologie », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20",
+            "methode": "Somme des catégories de professionnels publiées."
+          },
+          "4": {
+            "valeurs": {"2021": 0.002873, "2022": 0.003252, "2023": 0.003483, "2024": 0.003951, "2025": 0.004154},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "calcule",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Radiologues » + « Médecins nucléaires », poste « soins infirmiers », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20",
+            "methode": "Somme des catégories de professionnels publiées."
+          },
+          "5": {
+            "valeurs": {"2021": 0.001932, "2022": 0.001953, "2023": 0.002044, "2024": 0.002371, "2025": 0.002742},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "calcule",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Radiologues » + « Médecins nucléaires », poste « kinésithérapie », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20",
+            "methode": "Somme des catégories de professionnels publiées."
+          },
+          "6": {
+            "valeurs": {"2021": 0.001687, "2022": 0.001846, "2023": 0.002174, "2024": 0.002433, "2025": 0.002234},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "calcule",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Radiologues » + « Médecins nucléaires », poste « transports des malades », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20",
+            "methode": "Somme des catégories de professionnels publiées."
+          },
+          "7": {
+            "valeurs": {"2021": 0.00147, "2022": 0.001851, "2023": 0.00195, "2024": 0.002242, "2025": 0.002038},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "calcule",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Radiologues » + « Médecins nucléaires », poste « indemnités journalières », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20",
+            "methode": "Somme des catégories de professionnels publiées."
+          },
+          "8": {
+            "valeurs": {"2021": 0.00097, "2022": 0.001056, "2023": 0.001129, "2024": 0.001226, "2025": 0.001215},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "calcule",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Radiologues » + « Médecins nucléaires », poste « autres », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20",
+            "methode": "Somme des catégories de professionnels publiées."
+          },
+          "total": {
+            "valeurs": {"2021": 0.195993, "2022": 0.199689, "2023": 0.207313, "2024": 0.121508, "2025": 0.091439},
+            "unite": "Md€",
+            "annee": 2025,
+            "statut": "calcule",
+            "source": "ameli_prescriptions",
+            "reference": "Assurance Maladie, data.ameli.fr, jeu « prescriptions », France entière, « Radiologues » + « Médecins nucléaires », poste « total postes de prescriptions », montant total prescrit en base de remboursement (extrait sources/data-ameli/extraits/prescriptions-france-2021-2025.csv)",
+            "date_controle": "2026-12-20",
+            "methode": "Somme des catégories de professionnels publiées."
+          }
+        }
+      }
+    }
+  },
+  "champs": {
+    "ameli_prescriptions": {
+      "population": "prescriptions_des_medecins_liberaux",
+      "activite": "prescriptions_executees_base_remboursement",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    }
+  },
+  "encarts": {
+    "prescriptions": {
+      "textes": {
+        "defaut": "repère hors champ : dépense prescrite par ces médecins et exécutée par d’autres (pharmacies, infirmiers, kinésithérapeutes, laboratoires, transporteurs…), en base de remboursement, y compris les indemnités journalières ; déjà comptée dans les blocs de ces exécutants, elle ne s’ajoute pas au montant."
+      },
+      "dimensions": {
+        "defaut": ["population", "activite"]
+      },
+      "a_valider": true
+    }
+  },
+  "elements_detail": {
+    "prescriptions": {
+      "*": {"declaration": "ameli_prescriptions", "encart": "prescriptions"}
+    }
+  }
+}
