@@ -2,7 +2,7 @@
   "description": "Nomenclatures : catégories d’offreurs et de postes, familles de destinations, périmètres, professions du filtre. Les couleurs servent à l’affichage.",
   "categories": [
     {"id": "hop_pub", "libelle": "Hôpitaux publics", "couleur": "#15807c", "ordre": 0},
-    {"id": "hop_priv", "libelle": "Hôpitaux privés", "couleur": "#2f9d96", "ordre": 1},
+    {"id": "hop_priv", "libelle": "Hospitalisation privée", "couleur": "#2f9d96", "ordre": 1},
     {"id": "ville", "libelle": "Soins de ville (libéral)", "couleur": "#7d5aa0", "ordre": 2},
     {"id": "coordonne", "libelle": "Structures d’exercice coordonné", "couleur": "#5d5aa8", "ordre": 3},
     {"id": "labo", "libelle": "Laboratoires de biologie", "couleur": "#8763a8", "ordre": 4},
@@ -37,6 +37,16 @@
     {"id": "ecart_ondam_so_etab_depasse", "libelle": "Déficit hospitalier et autres écarts", "court": "Déficit et autres", "colonne": 0},
     {"id": "ecart_non_reparti", "libelle": "Non réparti (profils < 100 %)", "colonne": 3}
   ],
+  "familles_offreurs": {
+    "a_valider": true,
+    "note": "Premier niveau de la colonne des offreurs de soins (version 0.80.0) : trois familles, sommes exactes des blocs qu’elles regroupent. Les transports sanitaires sont rangés en soins de ville, comme dans l’ONDAM.",
+    "perimetres": ["csbm", "dcsi", "ondam", "professions"],
+    "familles": [
+      {"id": "fam_etablissements", "libelle": "Établissements de santé", "court": "Établissements", "couleur": "#15807c", "blocs": ["agg_es_pub", "agg_espic", "agg_es_priv"]},
+      {"id": "fam_ville", "libelle": "Soins de ville", "court": "Ville", "couleur": "#7d5aa0", "blocs": ["agg_med", "agg_paramed", "agg_exercice_coordonne", "agg_biologie", "agg_transport", "ecart_ondam_so_ville_reste"]},
+      {"id": "fam_biens", "libelle": "Biens médicaux", "court": "Biens médicaux", "couleur": "#d98a3c", "blocs": ["agg_pharma", "agg_biens"]}
+    ]
+  },
   "perimetres": [
     {
       "id": "csbm",
@@ -82,16 +92,6 @@
       "sous_titre": "Salaires et honoraires libéraux nets de charges, tous lieux et modes d’exercice.",
       "sous_titre_a_valider": true,
       "indicateur": "Rémunération par métier",
-      "a_valider": true
-    },
-    {
-      "id": "etablissements",
-      "libelle": "Établissements",
-      "nom_complet": "Soins des établissements de santé dans la CSBM",
-      "note": "Soins des établissements de santé de la CSBM ({montant} en {annee}) : hôpitaux publics (CHU et CHR, centres hospitaliers), privé non lucratif aux tarifs publics (surtout ESPIC, dont CLCC) et cliniques et autres privés aux tarifs privés, avec leurs financeurs et l’emploi de leurs ressources, jusqu’aux destinations. Mêmes montants que ces blocs dans la vue CSBM. C’est la vue CSBM limitée à ces trois blocs, présentée avec ses propres parts et sa fenêtre de données.",
-      "sous_titre": "Hôpitaux publics, privés non lucratifs et cliniques, avec leurs financeurs.",
-      "sous_titre_a_valider": true,
-      "indicateur": "Hôpitaux et cliniques",
       "a_valider": true
     }
   ],

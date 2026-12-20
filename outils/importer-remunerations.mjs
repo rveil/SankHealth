@@ -491,6 +491,20 @@ export function decomposer(table, consommation, d) {
 
 const refLignes = (lignes, d) => lignes.map(l => `p. ${l.page} du PDF${l.motif ? `, ligne « ${l.motif.replace(/'/g, '’')}… »` : ''}${l.k < 0 ? ' (déduite)' : ''}`).join(' ; ');
 
+// Sources d'entrée d'une estimation (version 0.80) : citées dans la référence ou
+// la méthode d'un mode ex-DG, sans être sa source initiale (dotation socle des
+// MERRI de l'annexe 6 du PLFSS 2027, parts de l'Académie nationale de médecine,
+// ordre de grandeur de la Cour des comptes). Le registre et la cartographie les
+// rattachent au chiffre (champ « sources_complementaires »).
+export function complementaires(f) {
+  const t = `${f.reference || ''} ${f.methode || ''}`;
+  const l = [];
+  if (t.includes('PLFSS 2027')) l.push('plfss_2027_annexe6');
+  if (t.includes('Académie nationale de médecine')) l.push('anm_2024_merri');
+  if (t.includes('Cour des comptes') && t.includes('MERRI')) l.push('ccomptes_2017_chu');
+  return l.length ? { ...f, sources_complementaires: l } : f;
+}
+
 // Enregistrements de consommation.json (modes_remuneration).
 export function construire(table, consommation) {
   const groupes = [];
@@ -578,12 +592,12 @@ export function construire(table, consommation) {
       reference: `PLFSS 2026, annexe 6, financements 2024 par compartiment (p. 20 à 22 du PDF) ; DREES, Les dépenses de santé en 2025 (comptes de la santé, édition 2026), fiches 8 et 9.`,
       modes: [...MODES_EXDG.map(m => ({
         id: m.id, libelle: m.libelle, court: m.court, groupe: m.groupe, regle: 'structure', description: m.description,
-        financement: {
+        financement: complementaires({
           par_annee: res[m.id].par_annee, unite: 'Md€', annee: null, statut: 'estime', source: SOURCE_PLFSS,
           reference: `PLFSS 2026, annexe 6 : ${m.id === 'ifaq' ? 'p. 20, 21 et 22' : m.id === 'smr' ? 'p. 21' : m.id === 'psy' ? 'p. 22' : 'p. 20'} du PDF, ligne « Total »${['sejours', 'en_sus', 'smr', 'psy'].includes(m.id) ? ' ; comptes de la santé 2026, cliniques privées (fiche 9, jeu cns_financement)' : ''}${m.id === 'en_sus' ? ' ; fiche 8, tableau 1, p. 70 du PDF de l’ouvrage' : ''}${m.id === 'migac' ? ' ; PLFSS 2027, annexe 6, classeur de données, feuille « Détail des MIG », dotation socle 2024 ; Académie nationale de médecine, Bull Acad Natl Med 2024, tableau 1, p. 3 du PDF' : ''}.`,
           date_controle: DATE,
           methode: `Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG en 2024, dotation socle des MERRI exclue : ${pct(compHS[m.id] / horsSocle)}, appliquée chaque année au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèses : structure 2024 pour toutes les années ; hors dotation socle des MERRI, même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant 2024 du mode dans le secteur ex-DG : ${(comp[m.id].montant / 1000).toFixed(2).replace('.', ',')} Md€ (${comp[m.id].formule}), sur un total de ${(total / 1000).toFixed(1).replace('.', ',')} Md€ ; ce total, mesuré dans le champ de l’ONDAM, diffère du financement Sécurité sociale des hôpitaux publics et des ESPIC dans les comptes de la santé (écart de champ, affiché dans la fiche). L’annexe 6 du PLFSS 2027 (financements 2025) n’est pas reprise : ses tableaux changent de champ sans le dire (séjours MCO ${fmtMd(ANNEXE6_2027.sejours)} Md€ contre ${fmtMd(ANNEXE6.mco.v[5])} Md€ en 2024, produits en sus ${fmtMd(ANNEXE6_2027.en_sus)} contre ${fmtMd(ANNEXE6.mco.v[7])}, séjours SMR ${fmtMd(ANNEXE6_2027.smr_sejours)} contre ${fmtMd(ANNEXE6.smr.v[4])}, alors que les dotations progressent d’environ 3 %).${m.id === 'migac' ? ` S’y ajoute la dotation socle des MERRI de l’offreur (${cats}) : ${pct(pSocle)} de la dotation socle en ${PARTS_SOCLE.annee} (Académie nationale de médecine, 2024, tableau 1, d’après la première circulaire budgétaire ; service de santé des armées exclu), appliqués à la dotation socle de ${SOCLE_MERRI.annee} (${fmtM(SOCLE_MERRI.v.toFixed(1)).replace('.', ',')} M€, classeur de l’annexe 6 du PLFSS 2027) rapportée au total ex-DG, puis au financement Sécurité sociale des trois offreurs : ${(socle[ANNEE_STRUCTURE]).toFixed(2).replace('.', ',')} Md€ en ${ANNEE_STRUCTURE}. Part du mode dans le financement Sécurité sociale de l’offreur en ${ANNEE_STRUCTURE} : ${pct(res.migac.par_annee[ANNEE_STRUCTURE].amo / amoO)}. Pour mémoire, 73 % des MERRI allaient aux CHU en 2016 selon la Cour des comptes.` : ''}`,
-        },
+        }),
       })), ...MODES_HORS_AM.map(m => ({
         id: m.id, libelle: m.libelle, court: m.court, groupe: m.groupe, regle: 'financeur', description: m.description,
         financement: {

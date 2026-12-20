@@ -59,6 +59,9 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
 
     await t.test('sélection : bloc mis en avant, fiche dans le panneau latéral, adresse ; la croix désélectionne', async () => {
       const panneau = page.locator('.hf-panneau');
+      // au cran des dix blocs (version 0.80.0)
+      await page.goto(env.adresse + '?detail=off');
+      await page.waitForSelector('[data-noeud="agg_pharma"]');
       await page.locator('[data-noeud="agg_pharma"]').click();
       await panneau.waitFor();
       assert.equal(parametres().get('entite'), 'agg_pharma');
@@ -73,9 +76,10 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       assert.ok(d.x + d.width <= f.x + 0.5 && d.width > 700, `diagramme à gauche du panneau (${d.x + d.width} ; ${f.x})`);
       // fil d'Ariane allégé : le bloc, son montant et son statut ; ni « Zoomer » ni « Désélectionner » dans le bandeau
       const bandeau = page.locator('.hf-entite');
-      assert.match(await bandeau.textContent(), /^Vue d’ensemblePharmacies \/ médicaments\s:\s[\d,]+\sMd€ Officiel$/);
+      // version 0.80.0 : la famille d'offreurs précède le bloc
+      assert.match(await bandeau.textContent(), /^Vue d’ensembleBiens médicauxPharmacies \/ médicaments\s:\s[\d,]+\sMd€ Officiel$/);
       assert.equal(await bandeau.locator('[aria-current="location"]').textContent(), 'Pharmacies / médicaments');
-      assert.deepEqual(await bandeau.getByRole('button').allTextContents(), ['Vue d’ensemble']);
+      assert.deepEqual(await bandeau.getByRole('button').allTextContents(), ['Vue d’ensemble', 'Biens médicaux']);
       assert.equal(await page.locator('[data-noeud="agg_pharma"]').getAttribute('class'), 'hf-noeud entite');
       assert.equal(await panneau.getByRole('button', { name: 'Zoomer' }).count(), 0, 'plus de « Zoomer » dans la fiche (0.71.0) : second clic sur le bloc');
       // précédent : la sélection est quittée ; suivant : elle revient
@@ -89,7 +93,8 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       await panneau.waitFor({ state: 'detached' });
       assert.equal(parametres().get('entite'), null);
       assert.equal(await page.locator('.hf-entite').count(), 0);
-      assert.equal(await page.evaluate(() => document.activeElement.id), 'hf-diagramme', 'le focus revient au diagramme');
+      // version 0.80.0 (revue d'ergonomie, M9) : le focus revient au bloc de la fiche
+      await page.waitForFunction(() => document.activeElement && document.activeElement.dataset.noeud === 'agg_pharma');
       // Échap aussi ; un ancien lien « panneau=fiche » ouvre la sélection, sans fenêtre
       await page.goto(env.adresse + '?entite=agg_pharma&panneau=fiche');
       await panneau.waitFor();
@@ -102,7 +107,7 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
     await t.test('zoom : second clic, sous-graphe, en-têtes des colonnes optionnelles, lien ; « Vue d’ensemble »', async () => {
       const bandeau = page.locator('.hf-entite');
       const entete = cle => page.locator(`[data-entete="${cle}"]`);
-      await page.goto(env.adresse);
+      await page.goto(env.adresse + '?detail=off'); // cran des dix blocs (version 0.80.0)
       await page.waitForSelector('[data-noeud]');
       const tous = await page.locator('[data-noeud]').count();
       // vue d'ensemble : les deux en-têtes optionnels sont masqués (version 0.71.0), sans intermédiaires
@@ -164,7 +169,7 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       await page.goto(env.adresse + '?entite=ch&isoler=1');
       await page.waitForSelector('[data-noeud="ch_moins_20"]');
       await dessinAJour(page);
-      assert.match(await bandeau.textContent(), /^Vue d’ensembleHôpitaux publicsCentres hospitaliers\s:\s[\d,]+\sMd€ Estimé$/);
+      assert.match(await bandeau.textContent(), /^Vue d’ensembleÉtablissements de santéHôpitaux publicsCentres hospitaliers\s:\s[\d,]+\sMd€ Estimé$/);
       assert.equal(await page.locator('.hf-bandeau').count(), 1, 'zoom : un seul bandeau');
       assert.equal(await page.getByLabel('Décomposer').count(), 0);
       assert.equal(await page.locator('[data-entete="modes"]').getAttribute('role'), 'button', 'les modes, par l’en-tête du diagramme');
@@ -179,12 +184,12 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       assert.equal(parametres().get('detailler'), '1');
       assert.deepEqual(await colonne1(), ['ch_20_70', 'ch_70_150', 'ch_moins_20', 'ch_plus_150'], 'la sélection garde le zoom');
       assert.match(await panneau.textContent(), /Niveau 2 · Centres hospitaliers.*appliquée au montant de l’offreur.*Emplois : faute de profil propre/s);
-      assert.deepEqual(await bandeau.locator('.hf-ariane li').allTextContents(), ['Vue d’ensemble', 'Hôpitaux publics', 'Centres hospitaliers', 'Centres hospitaliers de 70 à 150 M€ de produits'], 'la sélection, dernier élément du fil');
+      assert.deepEqual(await bandeau.locator('.hf-ariane li').allTextContents(), ['Vue d’ensemble', 'Établissements de santé', 'Hôpitaux publics', 'Centres hospitaliers', 'Centres hospitaliers de 70 à 150 M€ de produits'], 'la sélection, dernier élément du fil');
       await page.locator('[data-noeud="ch_70_150"]').click();
       await page.waitForFunction(() => new URLSearchParams(location.search).get('entite') === 'ch_70_150');
       assert.deepEqual(await colonne1(), ['ch_70_150']);
       assert.equal(parametres().get('selection'), null);
-      assert.deepEqual(await bandeau.locator('.hf-ariane li').allTextContents(), ['Vue d’ensemble', 'Hôpitaux publics', 'Centres hospitaliers', 'Centres hospitaliers de 70 à 150 M€ de produits']);
+      assert.deepEqual(await bandeau.locator('.hf-ariane li').allTextContents(), ['Vue d’ensemble', 'Établissements de santé', 'Hôpitaux publics', 'Centres hospitaliers', 'Centres hospitaliers de 70 à 150 M€ de produits']);
       // remonter d'un niveau : l'offreur, décomposé, le membre quitté sélectionné
       await bandeau.getByRole('button', { name: 'Centres hospitaliers', exact: true }).click();
       await page.waitForSelector('[data-noeud="ch_moins_20"]');
@@ -205,10 +210,15 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       assert.equal(parametres().get('selection'), null, 'la fiche du niveau au-dessus, sans sélection');
       assert.match(await panneau.locator('#hf-fiche-titre').textContent(), /^Hôpitaux publics$/);
       assert.deepEqual(await colonne1(), ['ch', 'chu_chr']);
+      // version 0.80.0 : la famille d'offreurs, puis la vue d'ensemble
+      await page.keyboard.press('Escape');
+      await page.waitForFunction(() => new URLSearchParams(location.search).get('entite') === 'fam_etablissements');
       await page.keyboard.press('Escape');
       await page.waitForFunction(() => !location.search.includes('entite'));
       await panneau.waitFor({ state: 'detached' });
       // précédent et suivant parcourent les niveaux
+      await page.goBack();
+      await page.waitForFunction(() => new URLSearchParams(location.search).get('entite') === 'fam_etablissements' && location.search.includes('isoler'));
       await page.goBack();
       await page.waitForFunction(() => new URLSearchParams(location.search).get('entite') === 'agg_es_pub' && location.search.includes('isoler'));
       await page.goBack();
@@ -219,6 +229,8 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       await page.waitForFunction(() => new URLSearchParams(location.search).get('entite') === 'ch' && !location.search.includes('selection'));
       await page.goForward();
       await page.waitForFunction(() => new URLSearchParams(location.search).get('entite') === 'agg_es_pub' && location.search.includes('isoler'));
+      await page.goForward();
+      await page.waitForFunction(() => new URLSearchParams(location.search).get('entite') === 'fam_etablissements');
       await page.goForward();
       await page.waitForFunction(() => !location.search.includes('entite'));
       // ancien lien d'un membre : zoom sur ses flux ; Échap remonte à son offreur décomposé
@@ -264,7 +276,7 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
     });
 
     await t.test('double-clic et clavier : zoom direct, Entrée puis Entrée', async () => {
-      await page.goto(env.adresse);
+      await page.goto(env.adresse + '?detail=off'); // cran des dix blocs (version 0.80.0)
       await page.waitForSelector('[data-noeud]');
       await page.locator('[data-noeud="agg_es_pub"]').dblclick();
       await page.waitForSelector('[data-noeud="chu_chr"]');
@@ -275,7 +287,7 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       await page.waitForSelector('[data-noeud="chu_aphp"]');
       assert.equal(parametres().get('entite'), 'chu_chr', 'un double-clic zoome d’un seul niveau');
       // clavier : Entrée sélectionne, Entrée à nouveau zoome ; le focus suit
-      await page.goto(env.adresse);
+      await page.goto(env.adresse + '?detail=off');
       await page.waitForSelector('[data-noeud]');
       await page.locator('[data-noeud="agg_es_pub"]').focus();
       await page.keyboard.press('Enter');

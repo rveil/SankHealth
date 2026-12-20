@@ -16,7 +16,8 @@ const total = g => Object.values(g.nodes).filter(n => n.col === 0).reduce((s, n)
 
 test('titres-bascules : un niveau de plus que la vue, jusqu’au maximum du périmètre', () => {
   const b = bascules(modele, etat());
-  assert.deepEqual(b, { fin: { possible: true, detaille: false }, off: { possible: true, detaille: false }, dest: { possible: true, detaille: false } });
+  const pd = x => Object.fromEntries(Object.entries(x).map(([k, v]) => [k, { possible: v.possible, detaille: v.detaille }]));
+  assert.deepEqual(pd(b), { fin: { possible: true, detaille: false }, off: { possible: true, detaille: false }, dest: { possible: true, detaille: false } });
   const d = etat({ detail: { fin: true, off: true, dest: true } });
   assert.deepEqual(Object.values(bascules(modele, d)).map(x => x.detaille), [true, true, true]);
   // vue filtrée sur un régime (niveau 2) : la bascule ouvre le niveau 3, puis plus rien
@@ -27,9 +28,10 @@ test('titres-bascules : un niveau de plus que la vue, jusqu’au maximum du pér
   const g3 = grapheDeLaVue(modele, { ...f, detail: { fin: true, off: false, dest: false } }).graphe;
   assert.deepEqual(col(g3, 0), ['amo_rg_atmp', 'amo_rg_maladie']);
   assert.equal(bascules(modele, etat({ activeFin: 'amo_rg_maladie' })).fin.possible, false, 'niveau le plus fin : titre simple');
-  // ONDAM : aucun niveau plus fin
-  assert.deepEqual(Object.values(bascules(modele, etat({ perimetre: 'ondam' }))).map(x => x.possible), [false, false, false]);
-  assert.equal(bascules(modele, etat({ perimetre: 'pathologies' })), null);
+  // ONDAM (version 0.80.0) : les postes seuls, des familles aux dix blocs
+  assert.deepEqual(Object.values(bascules(modele, etat({ perimetre: 'ondam' }))).map(x => x.possible), [false, true, false]);
+  // Pathologies (version 0.80.0) : les groupes seuls, des groupes aux sous-groupes
+  assert.deepEqual(Object.values(bascules(modele, etat({ perimetre: 'pathologies' }))).map(x => x.possible), [true, false, false]);
   // DCSi : les offreurs seuls
   assert.deepEqual(Object.values(bascules(modele, etat({ perimetre: 'dcsi' }))).map(x => x.possible), [false, true, false]);
 });
@@ -38,7 +40,7 @@ test('titres-bascules dans un zoom : les composantes affichées cèdent la place
   // zoom sur une famille d'offreurs décomposée en types
   const z = { ...etat(), ...etatZoom(modele, etat(), 'agg_es_pub') };
   assert.ok(bascules(modele, z).off.possible);
-  const g = grapheDeLaVue(modele, { ...z, detail: { fin: false, off: true, dest: false } }).graphe;
+  const g = grapheDeLaVue(modele, { ...z, detail: { fin: false, off: 2, dest: false } }).graphe; // « off2 » (version 0.80.0)
   assert.ok(g.nodes.chu_aphp && g.nodes.ch_plus_150 && !g.nodes.chu_chr, 'membres des types');
   // zoom sur un type : ses membres, rien de plus fin
   const t = { ...etat(), ...etatZoom(modele, etat(), 'chu_chr') };
@@ -52,11 +54,12 @@ test('titres-bascules dans un zoom : les composantes affichées cèdent la place
 
 test('niveau 3 partout : conservation des montants et total inchangé', () => {
   const base = grapheDeLaVue(modele, etat()).graphe;
-  for (const changes of [{ activeFin: 'amc_ip', detail: { fin: true, off: false, dest: false } }, { activeOff: 'ms', detail: { fin: false, off: true, dest: false } }]) {
+  for (const changes of [{ activeFin: 'amc_ip', detail: { fin: true, off: false, dest: false } }, { activeOff: 'ms', detail: { fin: false, off: 2, dest: false } }]) {
     const v = grapheDeLaVue(modele, etat({ ...changes, activeFin: null, activeOff: null }));
     assert.ok(Math.abs(total(v.graphe) - total(base)) < 1e-6);
   }
-  const tout = etat({ detail: { fin: true, off: true, dest: true }, activeFin: 'amo_rg', activeOff: 'ms' });
+  // version 0.80.0 : « off2 », un niveau de plus que le nœud filtré
+  const tout = etat({ detail: { fin: true, off: 2, dest: true }, activeFin: 'amo_rg', activeOff: 'ms' });
   const g = grapheDeLaVue(modele, tout).graphe;
   assert.ok(g.nodes.amo_rg_maladie && g.nodes.spec_orl, 'niveau 3 des deux colonnes');
 });

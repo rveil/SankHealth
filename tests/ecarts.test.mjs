@@ -296,7 +296,7 @@ test('navigateur : page des écarts, ancres, renvois des fiches, axe-core (ordin
         // sources et méthodes : section des vérifications remplie
         await page.goto(env.adresse + 'sources-et-methodes.html');
         await page.waitForSelector('html[data-charge="oui"]', { timeout: 20000 });
-        assert.ok(await page.locator('#verifications-liste tbody tr').count() >= 10);
+        assert.ok(await page.locator('#csbm-verifications ~ details tbody tr').count() >= 10);
         assert.ok(await page.locator('#registre th', { hasText: 'Vérifie' }).count() >= 1);
         await contexte.close();
       });

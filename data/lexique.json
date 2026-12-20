@@ -1,0 +1,361 @@
+{
+  "description": "Lexique des entités nommées du site (version 0.80) : pour chaque bloc ou financeur du diagramme, son nom long (libellé de la nomenclature, nom accessible, fiche), son nom court (place limitée : légende, téléphone, bloc estompé), ses formes grammaticales (« de » : complément du nom ; « le » : sujet ou objet ; questions des fiches, démo, thématiques), éventuellement propres à un périmètre, et ses synonymes (recherche de l’Explorer, ajoutés à data/recherche.json au chargement). Formes des questions (décision de l’auteur, version 0.80) : forme courte pour les cliniques, le privé non lucratif et l’exercice coordonné, où le nom long est lourd ; forme longue ailleurs. « anciens » : noms qui ne doivent plus désigner l’entité (un test les refuse dans les données, le code et les pages) ; « ecarts_connus » : occurrences encore tolérées, à corriger (fichier et motif), que le test vérifie toujours présentes pour que la liste reste à jour. Les données de data/consommation.json doivent reprendre exactement le nom long et le nom court.",
+  "entites": [
+    {
+      "ids": [
+        "secu"
+      ],
+      "long": "Sécurité sociale, État et collectivités",
+      "court": "Sécurité sociale et État",
+      "formes": {
+        "de": "de la Sécurité sociale, de l’État et des collectivités",
+        "le": "la Sécurité sociale, l’État et les collectivités"
+      },
+      "formes_par_perimetre": {
+        "ondam": {
+          "de": "des régimes obligatoires d’assurance maladie",
+          "le": "les régimes obligatoires d’assurance maladie"
+        }
+      },
+      "synonymes": [
+        "sécu",
+        "Sécurité sociale",
+        "assurance maladie",
+        "AMO",
+        "régime obligatoire",
+        "CPAM",
+        "Cnam"
+      ]
+    },
+    {
+      "ids": [
+        "amc"
+      ],
+      "long": "Organismes complémentaires",
+      "court": "Complémentaires",
+      "formes": {
+        "de": "des organismes complémentaires",
+        "le": "les organismes complémentaires"
+      },
+      "synonymes": [
+        "mutuelle",
+        "mutuelles",
+        "complémentaire",
+        "complémentaires santé",
+        "AMC",
+        "OC",
+        "assureurs",
+        "institutions de prévoyance"
+      ]
+    },
+    {
+      "ids": [
+        "menages"
+      ],
+      "long": "Ménages (reste à charge)",
+      "court": "Ménages",
+      "formes": {
+        "de": "des ménages",
+        "le": "les ménages"
+      },
+      "synonymes": [
+        "reste à charge",
+        "RAC",
+        "patients",
+        "ménages",
+        "paiement direct"
+      ]
+    },
+    {
+      "ids": [
+        "entreprises"
+      ],
+      "long": "Entreprises (médecine du travail)",
+      "court": "Entreprises",
+      "formes": {
+        "de": "des entreprises (médecine du travail)",
+        "le": "les entreprises (médecine du travail)"
+      },
+      "synonymes": [
+        "médecine du travail"
+      ]
+    },
+    {
+      "ids": [
+        "agg_es_pub"
+      ],
+      "long": "Hôpitaux publics",
+      "formes": {
+        "de": "des hôpitaux publics",
+        "le": "les hôpitaux publics"
+      },
+      "formes_par_perimetre": {
+        "ondam": {
+          "de": "des établissements publics et ESPIC",
+          "le": "les établissements publics et ESPIC"
+        }
+      },
+      "synonymes": [
+        "hôpital",
+        "hôpitaux",
+        "hôpital public",
+        "établissements de santé",
+        "CH",
+        "centre hospitalier",
+        "hôpital local",
+        "CHS",
+        "psychiatrie publique"
+      ]
+    },
+    {
+      "ids": [
+        "agg_espic",
+        "espic"
+      ],
+      "long": "Privé non lucratif aux tarifs publics (surtout ESPIC, dont CLCC)",
+      "court": "Non lucratif, tarifs publics",
+      "formes": {
+        "de": "du privé non lucratif (tarifs publics)",
+        "le": "le privé non lucratif (tarifs publics)"
+      },
+      "synonymes": [
+        "privé non lucratif",
+        "ESPIC",
+        "EBNL",
+        "établissement privé d’intérêt collectif",
+        "privé non lucratif aux tarifs publics",
+        "CLCC",
+        "centre de lutte contre le cancer"
+      ]
+    },
+    {
+      "ids": [
+        "agg_es_priv",
+        "cliniques"
+      ],
+      "long": "Cliniques et autres privés aux tarifs privés",
+      "court": "Cliniques, tarifs privés",
+      "formes": {
+        "de": "des cliniques (tarifs privés)",
+        "le": "les cliniques (tarifs privés)"
+      },
+      "formes_par_perimetre": {
+        "ondam": {
+          "de": "des établissements privés",
+          "le": "les établissements privés"
+        }
+      },
+      "synonymes": [
+        "clinique",
+        "cliniques",
+        "hôpital privé",
+        "privé lucratif",
+        "clinique privée",
+        "cliniques privées",
+        "hospitalisation privée",
+        "secteur privé lucratif",
+        "ex-OQN",
+        "tarifs privés"
+      ],
+      "anciens": [
+        "Cliniques privées"
+      ],
+      "distincts": [
+        "cliniques privées à but lucratif",
+        "cliniques privées : autres groupes",
+        "cliniques privées : produits"
+      ]
+    },
+    {
+      "ids": [
+        "agg_med"
+      ],
+      "long": "Médecins libéraux",
+      "formes": {
+        "de": "des médecins libéraux",
+        "le": "les médecins libéraux"
+      },
+      "synonymes": [
+        "médecin",
+        "médecins",
+        "docteur"
+      ]
+    },
+    {
+      "ids": [
+        "agg_paramed"
+      ],
+      "long": "Autres professionnels de ville",
+      "formes": {
+        "de": "des autres professionnels de santé de ville",
+        "le": "les autres professionnels de santé de ville"
+      },
+      "formes_par_perimetre": {
+        "ondam": {
+          "de": "des autres professionnels de santé libéraux",
+          "le": "les autres professionnels de santé libéraux"
+        }
+      },
+      "synonymes": [
+        "auxiliaires médicaux",
+        "paramédicaux",
+        "professionnels de santé libéraux"
+      ]
+    },
+    {
+      "ids": [
+        "agg_exercice_coordonne"
+      ],
+      "long": "Structures d’exercice coordonné",
+      "formes": {
+        "de": "de l’exercice coordonné",
+        "le": "l’exercice coordonné"
+      },
+      "synonymes": [
+        "exercice coordonné",
+        "structures d’exercice coordonné",
+        "soins primaires coordonnés",
+        "ACI",
+        "accord conventionnel interprofessionnel"
+      ]
+    },
+    {
+      "ids": [
+        "agg_biologie",
+        "labos"
+      ],
+      "long": "Laboratoires de biologie",
+      "formes": {
+        "de": "des laboratoires de biologie",
+        "le": "les laboratoires de biologie"
+      },
+      "synonymes": [
+        "labo",
+        "labos",
+        "laboratoire",
+        "analyses",
+        "biologie médicale",
+        "prise de sang"
+      ]
+    },
+    {
+      "ids": [
+        "agg_transport"
+      ],
+      "long": "Transports sanitaires",
+      "formes": {
+        "de": "des transports sanitaires",
+        "le": "les transports sanitaires"
+      },
+      "synonymes": [
+        "transport sanitaire",
+        "ambulance",
+        "ambulances",
+        "taxi conventionné",
+        "VSL"
+      ]
+    },
+    {
+      "ids": [
+        "agg_pharma"
+      ],
+      "long": "Pharmacies / médicaments",
+      "formes": {
+        "de": "des pharmacies",
+        "le": "les pharmacies"
+      },
+      "formes_par_perimetre": {
+        "ondam": {
+          "de": "des médicaments d’officine",
+          "le": "les médicaments d’officine"
+        }
+      },
+      "synonymes": [
+        "pharmacie",
+        "pharmacies",
+        "officine",
+        "pharmacien",
+        "médicaments en ville"
+      ]
+    },
+    {
+      "ids": [
+        "agg_biens"
+      ],
+      "long": "Optique et dispositifs médicaux",
+      "formes": {
+        "de": "de l’optique et des dispositifs médicaux",
+        "le": "l’optique et les dispositifs médicaux"
+      },
+      "synonymes": [
+        "optique",
+        "lunettes",
+        "audioprothèses",
+        "dispositifs médicaux",
+        "DM"
+      ]
+    },
+    {
+      "ids": [
+        "categorie.hop_priv"
+      ],
+      "long": "Hospitalisation privée",
+      "formes": {
+        "de": "de l’hospitalisation privée",
+        "le": "l’hospitalisation privée"
+      },
+      "note": "Famille de couleur de la légende qui réunit le privé non lucratif aux tarifs publics et les cliniques et autres privés aux tarifs privés (data/nomenclature.json, catégorie « hop_priv »). Nom appliqué en version 0.80, à valider.",
+      "anciens": [
+        "Hôpitaux privés"
+      ]
+    },
+    {
+      "ids": [
+        "fam_etablissements"
+      ],
+      "long": "Établissements de santé",
+      "court": "Établissements",
+      "formes": {
+        "de": "des établissements de santé",
+        "le": "les établissements de santé"
+      },
+      "synonymes": [
+        "établissements de santé",
+        "hospitalisation",
+        "hôpitaux et cliniques"
+      ]
+    },
+    {
+      "ids": [
+        "fam_ville"
+      ],
+      "long": "Soins de ville",
+      "court": "Ville",
+      "formes": {
+        "de": "des soins de ville",
+        "le": "les soins de ville"
+      },
+      "synonymes": [
+        "soins de ville",
+        "ville",
+        "soins ambulatoires",
+        "médecine de ville"
+      ]
+    },
+    {
+      "ids": [
+        "fam_biens"
+      ],
+      "long": "Biens médicaux",
+      "formes": {
+        "de": "des biens médicaux",
+        "le": "les biens médicaux"
+      },
+      "synonymes": [
+        "biens médicaux",
+        "médicaments et dispositifs",
+        "produits de santé"
+      ]
+    }
+  ]
+}

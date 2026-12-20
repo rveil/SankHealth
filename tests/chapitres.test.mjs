@@ -13,7 +13,8 @@ import { limitesParChapitre, ancreLimite } from '../src/limites-chapitres.js';
 import { grouperParOrganisme, SEUIL_ORGANISME } from '../src/documentation/rendu.js';
 import { assemblerSourcesMethodes } from '../src/sources-methodes.js';
 
-const PAGES = ['lisez-moi', 'guide', 'sources-et-methodes', 'limites', 'glossaire', 'ecarts', 'versions', 'retours', 'a-propos'];
+import { PAGES_DOC } from '../src/documentation/pages.js';
+const PAGES = PAGES_DOC.map(p => p.fichier.replace('.html', ''));
 const L = lireJson('data/textes.json').limites;
 const slug = t => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
@@ -162,7 +163,8 @@ test('sommaire à deux niveaux : chapitres puis sections, rubriques internes exc
     const page = await contexte.newPage();
     const attendus = {
       guide: 7, 'lisez-moi': 3, limites: L.chapitres.length, ecarts: lireJson('data/ecarts.json').rubriques.length,
-      'sources-et-methodes': ['Statuts et décompte', 'Registre des sources', 'Source initiale et sources de vérification', 'Valeurs calculées et estimées', 'Valeurs non contrôlées'],
+      // sous-onglets (version 0.80) : le sommaire suit l'onglet affiché, « Principes » à l'ouverture
+      'sources-et-methodes': ['Lire cette page', 'Statuts et décompte', 'Source initiale et sources de vérification', 'Valeurs calculées et estimées', 'Valeurs non contrôlées'],
     };
     for (const [p, n] of Object.entries(attendus)) {
       await page.goto(`${env.adresse}${p}.html`);
@@ -170,8 +172,8 @@ test('sommaire à deux niveaux : chapitres puis sections, rubriques internes exc
       const niveau1 = await page.locator('.doc-sommaire-niveau1 > li > a').allTextContents();
       if (Array.isArray(n)) assert.deepEqual(niveau1, n, p); else assert.equal(niveau1.length, n, p);
       // chaque h2 du texte est un chapitre du sommaire, chaque h3 une section sous son chapitre
-      const h2 = await page.locator('.doc-corps h2:not(.sommaire h2)').evaluateAll(es => es.filter(e => !e.closest('.sommaire, details')).length);
-      const h3 = await page.locator('.doc-corps h3').evaluateAll(es => es.filter(e => !e.closest('.sommaire, details')).length);
+      const h2 = await page.locator('.doc-corps h2:not(.sommaire h2)').evaluateAll(es => es.filter(e => !e.closest('.sommaire, details, [hidden]')).length);
+      const h3 = await page.locator('.doc-corps h3').evaluateAll(es => es.filter(e => !e.closest('.sommaire, details, [hidden]')).length);
       assert.equal(niveau1.length, h2, `${p} : chapitres`);
       assert.equal(await page.locator('.doc-sommaire-niveau2 a').count(), h3, `${p} : sections`);
       assert.equal(await page.locator('.doc-sommaire a', { hasText: /^(À quoi ça sert|À la souris|Au clavier|Au toucher|À savoir)/ }).count(), 0, p);
@@ -181,7 +183,7 @@ test('sommaire à deux niveaux : chapitres puis sections, rubriques internes exc
     await page.waitForSelector('html[data-charge="oui"]');
     assert.deepEqual(await page.locator('.doc-sommaire-niveau2 a').allTextContents(), limitesParChapitre(L).flatMap(c => c.points.map(p => p.titre)));
     // registre : les organismes en sections du chapitre « Registre des sources »
-    await page.goto(`${env.adresse}sources-et-methodes.html`);
+    await page.goto(`${env.adresse}sources-et-methodes.html#sources`);
     await page.waitForSelector('html[data-charge="oui"]');
     const registre = page.locator('.doc-sommaire-niveau1 > li', { has: page.locator(':scope > a[href="#sources"]') });
     const orgs = await registre.locator('.doc-sommaire-niveau2 a').allTextContents();

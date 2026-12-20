@@ -28,7 +28,7 @@ const proche = (a, b, tol = 1e-6) => Math.abs(a - b) <= tol;
 
 test('modèle : quatrième périmètre, données chargées, graphe au format du site', () => {
   assert.ok(FICHIERS.includes('pathologies') && FICHIERS_JSON.includes('pathologies'));
-  assert.deepEqual(Object.keys(modele.PERIMETRES), ['csbm', 'ondam', 'dcsi', 'pathologies', 'professions', 'etablissements']);
+  assert.deepEqual(Object.keys(modele.PERIMETRES), ['csbm', 'ondam', 'dcsi', 'pathologies', 'professions']);
   const g = modele.buildGraph(2024, { perimetre: 'pathologies' });
   assert.equal(g.year, 2024);
   assert.ok(proche(g.total, D.total.total.par_annee['2024'].total, 1e-4));
@@ -202,7 +202,8 @@ test('navigateur : vue « Pathologies » à quatre largeurs, gestes, fiche, expo
         assert.doesNotMatch(m.bandeau, /non publiée/);
         assert.match(m.bandeau, /Rapprochement 2024/);
         assert.match(m.tuile, /Pathologies/);
-        assert.equal(m.titres[0].startsWith('GROUPES DE PATHOLOGIES') || m.titres[0] === 'PATHOLOGIES', true, m.titres.join());
+        // version 0.80.0 : le titre des groupes est une bascule (sous-groupes), dessinée après les titres simples
+        assert.equal(m.titres.some(x => x.startsWith('GROUPES DE PATHOLOGIES') || x.startsWith('PATHOLOGIES')), true, m.titres.join());
         assert.deepEqual(m.colonnes, [18, 3, 18]);
         assert.deepEqual(m.tronques, [], 'libellés tronqués');
         // zooms aux libellés les plus longs (niveaux 2 et 3 : formes abrégées)
@@ -302,7 +303,9 @@ test('navigateur : aucun montant sans son libellé ; flux colorés par grand pos
       await page.locator('[data-bande="legende"]').click();
       assert.equal((await page.locator('[data-filtre="flux"] .hf-filtre-valeur').textContent()).trim(), 'Grand poste', 'menu « Flux » : « Grand poste » par défaut');
       assert.ok(await page.locator('.hf-filtres-note').isVisible(), 'pas de filtre dans la vue Pathologies : la barre le dit');
-      for (const cle of ['fin', 'off', 'dest']) assert.equal(await page.locator(`[data-bascule="${cle}"][role="button"]`).count(), 0, 'pas de détail en Pathologies');
+      // version 0.80.0 : seul le titre des groupes a un niveau plus fin (sous-groupes)
+      assert.equal(await page.locator('[data-bascule="fin"][role="button"]').count(), 1, 'groupes → sous-groupes');
+      for (const cle of ['off', 'dest']) assert.equal(await page.locator(`[data-bascule="${cle}"][role="button"]`).count(), 0, 'grands postes et postes : titres simples');
       await contexte.close();
     });
   } finally {

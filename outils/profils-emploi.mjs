@@ -508,7 +508,7 @@ const libCab = 'coût moyen par ETP des ambulances, Ésane 8690A';
 const PROFILS = [
   { id: 'etab_public', libelle: 'Secteur public hospitalier (établissements publics et ESPIC)', applique_a: ['chu_chr', 'ch', 'espic'],
     description: "Structure des coûts du secteur public hospitalier des comptes de la santé, qui regroupe les établissements publics et la majorité des ESPIC.", composantes: profilPublic() },
-  { id: 'cliniques', libelle: 'Cliniques privées', applique_a: ['cliniques'],
+  { id: 'cliniques', libelle: 'Cliniques et autres privés aux tarifs privés', applique_a: ['cliniques'],
     description: 'Honoraires des praticiens libéraux (comptes de la santé) et rémunérations des cliniques réparties selon leurs comptes (DREES).', composantes: profilCliniques() },
   { id: 'mg', libelle: 'Médecins généralistes', applique_a: ['mg'], description: 'Insee, Ésane 2023, sous-classe 8621Z.',
     composantes: profilLiberal({ code: '8621Z', groupeCI: '862', revenu: 'rev_mg', achat: 'bien_consommables', libCout: libCab }) },

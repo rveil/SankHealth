@@ -108,8 +108,6 @@ test('références croisées : nœuds du diagramme, rattachements, ensembles et 
   // chaque groupe de niveau 2 qui renvoie à une lacune renvoie à une lacune décrite
   const lacunes = new Set(O.lacunes.map(l => l.id));
   for (const g of C.detail_offreurs) if (g.lacune) assert.ok(lacunes.has(g.lacune), `${g.offreur} : lacune ${g.lacune}`);
-  // l'entrée du registre pour une source non lue est bien marquée comme telle
-  assert.equal(S.drees_oc_2025.date_consultation, null);
   // le compte financier de l'AP-HP a été consulté : date et extrait
   assert.equal(S.aphp_cf_2023.date_consultation, '2026-12-07');
 });

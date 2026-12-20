@@ -74,10 +74,11 @@ test('rangées du haut : sous-titre, consigne, état de la vue, contours, bandea
     await t.test('consigne sur une ligne et lien « Comment lire ce diagramme » entier, de 1024 à 1920 px', async () => {
       for (const largeur of [1024, 1100, 1280, 1440, 1920]) {
         const { contexte, page } = await ouvrirPage(env, { viewport: { width: largeur, height: 900 } }, null);
-        for (const q of PERIMETRES.map(x => 'perimetre=' + x).concat(['entite=chu_chr&isoler=1', 'financeur=amc&comparer=2021'])) {
+        // version 0.80.0 : le fil d'Ariane remplace la consigne quand un bloc est choisi (pas de cas « entite »)
+        for (const q of PERIMETRES.map(x => 'perimetre=' + x).concat(['financeur=amc&comparer=2021'])) {
           await aller(env, page, q);
           const r = await page.evaluate(() => {
-            const t = document.querySelector('.hf-consigne-texte'), a = t.querySelector('a'), c = document.querySelector('.hf-consigne');
+            const t = document.querySelector('.hf-consigne-texte'), a = t.querySelector('a'), c = document.querySelector('.hf-bandes');
             const ra = a.getBoundingClientRect(), rc = c.getBoundingClientRect();
             return { lignes: Math.round(t.getBoundingClientRect().height / (parseFloat(getComputedStyle(t).fontSize) * 1.3)), morceaux: a.getClientRects().length,
               dedans: ra.top >= rc.top && ra.bottom <= rc.bottom && ra.right <= rc.right,
@@ -184,13 +185,13 @@ test('rangées du haut : sous-titre, consigne, état de la vue, contours, bandea
       await page.waitForSelector('.hf-root.presentation');
       const p = await page.evaluate(() => {
         const y = s => document.querySelector(s).getBoundingClientRect().top;
-        return { ordre: y('.hf-titre-presentation') < y('.hf-sous-titre') && y('.hf-sous-titre') < y('.hf-consigne'), bandeau: !document.querySelector('.hf-indicateurs') || !document.querySelector('.hf-indicateurs').offsetParent };
+        return { ordre: y('.hf-titre-presentation') < y('.hf-sous-titre') && y('.hf-sous-titre') < y('.hf-bandes'), bandeau: !document.querySelector('.hf-indicateurs') || !document.querySelector('.hf-indicateurs').offsetParent };
       });
       assert.ok(p.ordre, 'plein écran : titre, sous-titre, consigne');
       assert.ok(p.bandeau, 'plein écran : bandeau masqué');
       await page.locator('.hf-zoom-flottant .hf-plein-ecran').click();
       await page.locator('.hf-bascule-barre').click();
-      const m = await page.evaluate(() => ({ bandeau: !document.querySelector('.hf-indicateurs'), barre: !document.querySelector('#hf-barre-outils').offsetParent, sousTitre: !!document.querySelector('.hf-sous-titre').offsetParent, consigne: !!document.querySelector('.hf-consigne').offsetParent }));
+      const m = await page.evaluate(() => ({ bandeau: !document.querySelector('.hf-indicateurs'), barre: !document.querySelector('#hf-barre-outils').offsetParent, sousTitre: !!document.querySelector('.hf-sous-titre').offsetParent, consigne: !!document.querySelector('.hf-bandes').offsetParent }));
       assert.deepEqual(m, { bandeau: true, barre: true, sousTitre: true, consigne: true });
       await contexte.close();
     });

@@ -11,9 +11,10 @@ import { html } from './html.js';
 import { SectionFiltrer, nombreDeFiltres } from './filtres-barre.js';
 import { Annees } from './entete.js';
 import { SectionCouleurs } from './reglages-dessin.js';
+import { FiltresActifs } from './zone-diagramme.js';
 
 // filtres : filtres actifs de la vue (src/vue.js, filtresActifs), ou null.
-export function BarreOutils({ app, filtres }) {
+export function BarreOutils({ app, filtres, dePerim }) {
   const S = app.state, perim = app.props.modele.PERIMETRES[S.perimetre];
   const n = nombreDeFiltres(filtres);
   const bascule = (cle, id, libelle, compte, classe = cle) => html`<button type="button" class=${'hf-outil hf-bascule-panneau hf-bascule-' + classe} aria-expanded=${S[cle] ? 'true' : 'false'} aria-controls=${id}
@@ -27,6 +28,7 @@ export function BarreOutils({ app, filtres }) {
       ${app.apparenceDansBarre() ? html`<${SectionCouleurs} app=${app} />` : null}
     </div>
     <${SectionFiltrer} app=${app} filtres=${filtres} />
+    <${FiltresActifs} app=${app} filtres=${filtres} dePerim=${dePerim} puces=${false} />
     <${Annees} app=${app} />
     ${S.presentation ? html`<button type="button" class="hf-outil hf-presentation" aria-pressed="true" onClick=${() => app.basculerPresentation(false)}>Quitter le plein écran</button>` : null}
   </div>`;

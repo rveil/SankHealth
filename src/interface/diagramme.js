@@ -47,7 +47,7 @@ export function rendreDiagramme(app) {
   const pathos = S.perimetre === 'pathologies';
   // vue « Professions » (version 0.75.0) : la mise en page de la CSBM, colonne des professions à droite
   const metiers = S.perimetre === 'professions';
-  const csbm = S.perimetre === 'csbm' || metiers || S.perimetre === 'etablissements';
+  const csbm = S.perimetre === 'csbm' || metiers;
   const ondamMode = !csbm && !pathos;
   const { W, H, Vw, Vh, e } = app.taille();
   // Plancher de lisibilité (version 0.48.0) : aucun texte du dessin ne passe
@@ -316,7 +316,8 @@ export function rendreDiagramme(app) {
   const texteTitre = c => (FORMES_TITRE[c] || [capT[c]]).find((f, i, l) => i === l.length - 1 || g.colX(c) + largeurTitre(f) + INFO + 8 <= xSuivant(c));
   const titresAffiches = Object.fromEntries(capCols.map(c => [c, capT[c] ? texteTitre(c) : capT[c]]));
   // titres simples : colonnes sans bascule (vue « Pathologies », ou si l'application n'en fournit pas)
-  const avecBascule = c => !pathos && !!(app.basculesColonnes && app.basculesColonnes() && { 0: 1, 1: 1, 3: 1 }[c]);
+  // vue « Pathologies » (version 0.80.0) : seul le titre des groupes peut être une bascule (niveau des sous-groupes)
+  const avecBascule = c => !!(app.basculesColonnes && app.basculesColonnes() && (pathos ? c === 0 && app.basculesColonnes().fin.possible : { 0: 1, 1: 1, 3: 1 }[c]));
   const titres = capCols.filter(c => !avecBascule(c)).map(c => cap('cap' + c, g.colX(c), 'start', titresAffiches[c]));
   if (isOndam) titres.push(cap('capO', g.colX(1) + 170, 'start', 'SOUS-OBJECTIFS ONDAM'));
   // Boutons « i » (version 0.24.0), à droite du titre de chaque colonne : ils
@@ -354,15 +355,15 @@ export function rendreDiagramme(app) {
   // colonne d'un niveau par rapport à la vue (vue d'ensemble, zoom, vue
   // filtrée) ; second clic : retour. Chevron › au repos, ⌄ enfoncé, et la
   // titre simple sans niveau plus fin. Le « i » suit (version 0.70.0 : sans mention, le chevron suffit).
-  const bascules = !pathos && app.basculesColonnes ? app.basculesColonnes() : null;
+  const bascules = app.basculesColonnes ? app.basculesColonnes() : null;
   const CLE_DU_TITRE = { 0: 'fin', 1: 'off', 3: 'dest' };
-  const OBJETS = { fin: 'les financeurs', off: metiers ? 'les lieux et modes d’exercice' : csbm ? 'les offreurs de soins' : 'les postes', dest: metiers ? 'les métiers' : 'les destinations' };
-  const OBJETS_DE = { fin: 'des financeurs', off: metiers ? 'des lieux et modes d’exercice' : csbm ? 'des offreurs de soins' : 'des postes', dest: metiers ? 'des métiers' : 'des destinations' };
+  const OBJETS = pathos ? { fin: 'les groupes de pathologies' } : { fin: 'les financeurs', off: metiers ? 'les lieux et modes d’exercice' : csbm ? 'les offreurs de soins' : 'les postes', dest: metiers ? 'les métiers' : 'les destinations' };
+  const OBJETS_DE = pathos ? { fin: 'des groupes de pathologies' } : { fin: 'des financeurs', off: metiers ? 'des lieux et modes d’exercice' : csbm ? 'des offreurs de soins' : 'des postes', dest: metiers ? 'des métiers' : 'des destinations' };
   // fin de chaque titre et de son « i » (les en-têtes des colonnes optionnelles commencent après)
   const finTitre = {};
   const pillules = [];
-  if (!pathos) capCols.forEach(c => {
-    if (!capT[c]) return;
+  capCols.forEach(c => {
+    if (!capT[c] || (pathos && !avecBascule(c))) return;
     const cle = CLE_DU_TITRE[c], b = bascules && bascules[cle];
     // pas de niveau plus fin dans la vue : titre simple, non cliquable
     if (!b || !b.possible) {
@@ -371,9 +372,11 @@ export function rendreDiagramme(app) {
       finTitre[c] = g.colX(c) + largeurTitre(titresAffiches[c]) + 22 * F;
       return;
     }
-    const texte = titresAffiches[c] + (b.detaille ? ' \u2304' : ' \u203a');
+    // colonne des offreurs à trois crans (version 0.80.0) : › tant qu'un niveau plus fin existe
+    const plus = b.plus != null ? b.plus : !b.detaille;
+    const texte = titresAffiches[c] + (plus ? ' \u203a' : ' \u2304');
     const x = g.colX(c), w = largeurTitre(texte) + 12, grise = false, enfonce = b.detaille;
-    const libelle = enfonce ? `Revenir au niveau précédent ${OBJETS_DE[cle]}` : `Détailler ${OBJETS[cle]} d’un niveau`;
+    const libelle = !plus ? (b.plus != null ? `Revenir au premier niveau ${OBJETS_DE[cle]}` : `Revenir au niveau précédent ${OBJETS_DE[cle]}`) : `Détailler ${OBJETS[cle]} d’un niveau`;
     const titre = grise ? `Pas de niveau plus fin pour ${OBJETS[cle]} dans cette vue : zoomez ou filtrez` : libelle;
     const agir = () => app.basculerColonne(cle);
     const clavier = ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); if (!grise) agir(); } };
@@ -387,7 +390,7 @@ export function rendreDiagramme(app) {
         fill=${enfonce ? P.surAccent : grise ? P.muted : P.accent}>${texte}</text>
     </g>` });
     const xi = x - 6 + w + 3 * F;
-    info(COLONNE_DU_TITRE[c], xi, LIBELLES_INFO[COLONNE_DU_TITRE[c]]);
+    if (!pathos) info(COLONNE_DU_TITRE[c], xi, LIBELLES_INFO[COLONNE_DU_TITRE[c]]);
     finTitre[c] = xi + 20 * F;
     // mention « détaillé » (version 0.71.0) : quand la colonne optionnelle voisine est masquée, s'il y a la place
     const libre = c === 0 ? !modesVisibles : c === 1 ? !intermVisibles : true;
@@ -489,6 +492,25 @@ export function rendreDiagramme(app) {
       <g aria-hidden="true">${titres}</g>
       <g>${[...pillules, ...entetes, ...infos].sort((a, b) => a.x - b.x).map(b => b.el)}</g>
       ${reperesVote.length ? html`<g class="hf-reperes-vote">${reperesVote}</g>` : null}
+      ${infobulleAction(app, g, P, F)}
     </g>
   </svg>`;
+}
+
+// Infobulle d'action (version 0.80.0, revue d'ergonomie, B2/D3) : au survol d'un bloc (souris, stylet) et
+// au focus clavier, une pastille discrète au-dessus du bloc dit ce que fera le prochain clic. Pas au
+// toucher (la fiche porte l'indice), ni dans l'image exportée (calque marqué, retiré à l'export).
+const ACTIONS = { fiche: 'Voir la fiche', zoom: 'Zoomer', revenir: 'Revenir' };
+function infobulleAction(app, g, P, F) {
+  const S = app.state, id = S.hoverNode, n = id && g.nodes[id];
+  if (!n || app.survolTactile || S.impression || S.integre || app.action || !app.actionDuClic) return null;
+  const action = ACTIONS[app.actionDuClic(id)];
+  if (!action) return null;
+  const t = 10.5 * F, w = largeurTexte(action, t, 600) + 14, h = 18 * F;
+  const dessus = n.y >= h + 6;
+  const x = n.x + n.w / 2 - w / 2, y = dessus ? n.y - h - 4 : n.y + n.h + 4;
+  return html`<g class="hf-infobulle-action" data-action-clic=${app.actionDuClic(id)} aria-hidden="true" pointer-events="none">
+    <rect x=${x} y=${y} width=${w} height=${h} rx=${h / 2} fill=${P.ink} opacity="0.88" />
+    <text x=${x + w / 2} y=${y + h / 2 + t * 0.36} text-anchor="middle" font-size=${t} font-weight="600" font-family=${POLICE} fill=${P.bg}>${action}</text>
+  </g>`;
 }

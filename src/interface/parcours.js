@@ -152,6 +152,25 @@ export function FenetreParcours({ app, fermer }) {
   <//>`;
 }
 
+// La pastille recouvre-t-elle une commande (bouton, lien, liste, case) autre que la commande désignée ?
+const COMMANDES = 'button, a[href], select, input, [role="button"], [role="tab"]';
+function recouvreCommande(p, cible, haut = false) {
+  if (!p) return false;
+  // zone balayée par la pastille animée : elle oscille de 6 px en s'éloignant de la commande
+  const b = p.getBoundingClientRect();
+  const r = { left: b.left, right: b.right, top: b.top - (haut ? 6 : 0), bottom: b.bottom + (haut ? 0 : 6) };
+  if (r.left < 2 || r.right > innerWidth - 2) return true;
+  // points répartis sur la pastille (4 colonnes, 3 rangées) : une petite commande ne passe pas entre eux
+  for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) {
+    const px = r.left + 2 + (r.right - r.left - 4) * i / 3, py = r.top + 2 + (r.bottom - r.top - 4) * j / 2;
+    for (const e of document.elementsFromPoint(px, py)) {
+      const c = e.closest(COMMANDES);
+      if (c && c !== cible && !cible.contains(c) && !c.contains(cible)) return true;
+    }
+  }
+  return false;
+}
+
 // Halo animé autour de la commande de l'étape, et flèche qui la désigne. Calque
 // décoratif (masqué aux lecteurs d'écran : la commande est dite par le texte de
 // l'étape) qui ne capte aucun clic : la commande reste utilisable. Il suit la
@@ -200,7 +219,12 @@ export class Repere extends Component {
     }
     const x = Math.round(r.left) - 5, y = Math.round(r.top) - 5, w = Math.round(r.width) + 10, h = Math.round(r.height) + 10;
     const cle = [x, y, w, h, bas].join();
-    if (cle === this.cle) return;
+    // même position de la commande : la pastille reste où elle est, sauf si la page a changé autour
+    // d'elle (diagramme redessiné, bandeau ajouté) et qu'elle recouvre désormais une commande
+    if (cle === this.cle) {
+      this.images = (this.images || 0) + 1;
+      if (this.images % 20 || !recouvreCommande(b.querySelector('.hf-fleche-texte'), el, b.classList.contains('haut'))) return;
+    }
     this.cle = cle;
     b.style.display = 'block';
     b.style.transform = `translate(${x}px, ${y}px)`;
@@ -209,7 +233,26 @@ export class Repere extends Component {
     const haut = y + h + 54 > bas && y > 54;
     b.classList.toggle('haut', haut);
     const cx = x + w / 2;
-    b.style.setProperty('--decalage', Math.min(Math.max(cx, 56), innerWidth - 56) - cx + 'px');
+    const base = Math.min(Math.max(cx, 56), innerWidth - 56) - cx;
+    b.style.setProperty('--decalage', base + 'px');
+    // version 0.80.0 (revue d'ergonomie, M6) : la pastille ne recouvre jamais une autre commande ; on essaie
+    // l'autre côté, puis des décalages horizontaux croissants
+    // essais : l'autre côté, des décalages horizontaux croissants, puis la pastille éloignée de la commande
+    // (--ecart), toujours reliée à elle par sa pointe
+    const essais = [];
+    for (const e of [0, 28, 56]) {
+      for (const d of [0, 48, -48, 96, -96, 144, -144, 200, -200]) essais.push([haut, d, e]);
+      if (y > 54 + e) for (const d of [0, 48, -48, 96, -96, 144, -144]) essais.push([!haut, d, e]);
+    }
+    for (const [cote, d, e] of essais) {
+      b.classList.toggle('haut', cote);
+      b.style.setProperty('--decalage', base + d + 'px');
+      b.style.setProperty('--ecart', e + 'px');
+      if (!recouvreCommande(b.querySelector('.hf-fleche-texte'), el, cote)) return;
+    }
+    b.classList.toggle('haut', haut);
+    b.style.setProperty('--decalage', base + 'px');
+    b.style.setProperty('--ecart', '0px');
   }
   render() {
     return html`<div class="hf-repere" aria-hidden="true" ref=${el => { this.boite = el; }}>

@@ -6,12 +6,37 @@
 // Le chargement est séparé de la lecture des fichiers : dans le navigateur, les
 // fichiers sont lus par HTTP (lireParHttp) ; dans les tests, sur le disque.
 
-export const FICHIERS = ['sources', 'agregats', 'consommation', 'emploi', 'nomenclature', 'textes', 'site', 'recherche', 'perspective', 'parcours', 'organismes', 'ecarts', 'pathologies', 'contexte', 'secteurs', 'revalorisations', 'glossaire', 'professions', 'effectifs', 'reperes'];
+export const FICHIERS = ['sources', 'agregats', 'consommation', 'emploi', 'nomenclature', 'textes', 'site', 'recherche', 'perspective', 'parcours', 'organismes', 'ecarts', 'pathologies', 'contexte', 'secteurs', 'revalorisations', 'glossaire', 'professions', 'effectifs', 'reperes', 'lexique'];
 
 // lire(nomDeFichier) renvoie le contenu JSON analysé (ou une promesse).
 export async function chargerDonnees(lire) {
   const contenus = await Promise.all(FICHIERS.map(nom => lire(nom + '.json')));
-  return Object.fromEntries(FICHIERS.map((nom, i) => [nom, contenus[i]]));
+  return appliquerLexique(Object.fromEntries(FICHIERS.map((nom, i) => [nom, contenus[i]])));
+}
+
+// Lexique unique (data/lexique.json, version 0.80) : les formes grammaticales
+// (« de », « le ») et les synonymes de chaque entité complètent la recherche
+// (data/recherche.json : « noms_questions », « synonymes »). Les formes du
+// lexique priment ; les synonymes s'ajoutent, sans doublon. Sans lexique ni
+// recherche, les données sont rendues telles quelles.
+export function appliquerLexique(donnees) {
+  const L = donnees && donnees.lexique, R = donnees && donnees.recherche;
+  if (!L || !R) return donnees;
+  const noms = { ...(R.noms_questions || {}) };
+  const synonymes = (R.synonymes || []).slice();
+  for (const e of L.entites || []) {
+    const ids = e.ids.filter(id => !id.includes('.'));
+    if (!ids.length) continue;
+    for (const id of ids) {
+      if (e.formes) noms[id] = { ...e.formes };
+      for (const [per, f] of Object.entries(e.formes_par_perimetre || {})) noms[`${id}@${per}`] = { ...f };
+    }
+    const deja = new Set(synonymes.filter(s => [].concat(s.entites).some(x => ids.includes(x))).flatMap(s => s.termes));
+    const nouveaux = (e.synonymes || []).filter(t => !deja.has(t));
+    if (nouveaux.length) synonymes.push({ termes: nouveaux, entites: ids, lexique: true });
+  }
+  donnees.recherche = { ...R, noms_questions: noms, synonymes };
+  return donnees;
 }
 
 // Lecture par HTTP, relative à l'emplacement de ce module : fonctionne sous

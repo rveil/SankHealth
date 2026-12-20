@@ -209,7 +209,7 @@ function blocGroupe(g, titre, annee) {
 
 // Périmètres qui ont l'onglet : CSBM, DCSi, ONDAM (offreurs) et « Professions ».
 // « etablissements » (vue des établissements de santé, version 0.78.0) : mêmes blocs, mêmes montants et mêmes règles de champ qu'en CSBM.
-export const PERIMETRES_EFFECTIFS = ['csbm', 'dcsi', 'ondam', 'professions', 'etablissements'];
+export const PERIMETRES_EFFECTIFS = ['csbm', 'dcsi', 'ondam', 'professions'];
 
 // Blocs CSBM (et DCSi, ONDAM) d'un offreur.
 function blocsOffreur(donnees, id, A, perimetre) {
@@ -425,7 +425,7 @@ function blocsMetier(donnees, prof, ex, A) {
   const f = {
     infirmiers: () => [
       voit('liberal') ? blocInfirmiers(L, A, 'Infirmiers libéraux', '', 'metier_infirmiers', 'snds_metier') : null,
-      voit('salarie') && IH ? bloc('Infirmiers salariés des hôpitaux', CHAMP_BTS, 'annee', [{ libelle: 'Hôpitaux publics', enr: IH.public }, { libelle: 'Hôpitaux privés', enr: IH.prive }, { libelle: 'Ensemble des hôpitaux', somme: [IH.public, IH.prive], total: true }], A, { exercice: 'salarie', encart: 'metier_infirmiers', champ: 'bts_hopital' }) : null,
+      voit('salarie') && IH ? bloc('Infirmiers salariés des hôpitaux', CHAMP_BTS, 'annee', [{ libelle: 'Hôpitaux publics', enr: IH.public }, { libelle: 'Établissements privés', enr: IH.prive }, { libelle: 'Ensemble des hôpitaux', somme: [IH.public, IH.prive], total: true }], A, { exercice: 'salarie', encart: 'metier_infirmiers', champ: 'bts_hopital' }) : null,
     ],
     aides_soignants: () => [blocSaeCategorie(H, 'aides_soignants', 'Aides-soignants salariés des établissements de santé', SAE3, A, 'metier_sae', 'sae_metier')],
     autres_ps: () => [

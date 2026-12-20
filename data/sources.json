@@ -8,10 +8,9 @@
     "Assistance publique – Hôpitaux de Paris (AP-HP)": {"court": "AP-HP"},
     "AXA France Vie": {"court": "AXA France Vie"},
     "BTP-Prévoyance": {"court": "BTP-Prévoyance"},
-    "Caisse autonome de retraite des chirurgiens-dentistes et des sages-femmes (CARCDSF)": {"court": "CARCDSF"},
     "Caisse autonome de retraite des médecins de France (CARMF)": {"court": "CARMF"},
     "Caisse autonome de retraite et de prévoyance des auxiliaires médicaux (CARPIMKO)": {"court": "CARPIMKO"},
-    "Caisse nationale de l’Assurance Maladie (Cnam)": {"court": "Assurance Maladie"},
+    "Caisse nationale de l’Assurance Maladie": {"court": "Assurance Maladie"},
     "Centre hospitalier universitaire de Bordeaux": {"court": "CHU de Bordeaux"},
     "Centre hospitalier universitaire de Lille": {"court": "CHU de Lille"},
     "Centre hospitalier universitaire de Montpellier": {"court": "CHU de Montpellier"},
@@ -170,8 +169,8 @@
       "note": "Détail des soins de ville 2025 sur le champ de l’ONDAM (indemnités journalières) : tableau 3, p. 83 du PDF. Graphique 4, p. 18 du PDF : série révisée de l’ONDAM total 2017-2025 (citée dans les notes de l’ONDAM 2021 à 2023)."
     },
     "cnam": {
-      "libelle": "CNAM — Rapports « Charges et produits »",
-      "organisme": "Caisse nationale de l’Assurance Maladie (Cnam)",
+      "libelle": "Assurance Maladie — Rapports « Charges et produits »",
+      "organisme": "Caisse nationale de l’Assurance Maladie",
       "titre": "Rapports « Charges et produits »",
       "edition": null,
       "url": "https://www.assurance-maladie.ameli.fr/etudes-et-donnees/par-theme/rapports-charges-produits-assurance-maladie/rapports-charges-et-produits",
@@ -193,15 +192,6 @@
       "titre": "Revenus IDE/MK libéraux",
       "edition": null,
       "url": "https://www.carpimko.com",
-      "date_consultation": null,
-      "note": "Page d'accueil de l'organisme."
-    },
-    "ccsf": {
-      "libelle": "CARCDSF — Revenus dentistes & sages-femmes",
-      "organisme": "Caisse autonome de retraite des chirurgiens-dentistes et des sages-femmes (CARCDSF)",
-      "titre": "Revenus dentistes & sages-femmes",
-      "edition": null,
-      "url": "https://www.carcdsf.fr",
       "date_consultation": null,
       "note": "Page d'accueil de l'organisme."
     },
@@ -444,15 +434,6 @@
       "date_consultation": "2026-12-07",
       "note": "Produits versés par l’assurance maladie (titre 1) des établissements publics et privés à but non lucratif du périmètre retenu : 86,0 Md€ (partie 7, p. 9 du PDF). Nouveau format : la note ne publie plus le tableau « Champ complet » par catégorie d’établissement. Extrait conservé dans sources/atih/ (voir LISEZMOI, conditions de réutilisation comprises)."
     },
-    "drees_oc_2025": {
-      "libelle": "DREES — Rapport 2025 sur la situation financière des organismes complémentaires assurant une couverture santé",
-      "organisme": "Direction de la recherche, des études, de l’évaluation et des statistiques (DREES)",
-      "titre": "Rapport 2025 sur la situation financière des organismes complémentaires assurant une couverture santé",
-      "edition": null,
-      "url": "https://www.drees.solidarites-sante.gouv.fr/publications-communique-de-presse-documents-de-reference/rapports/251218-rapport-organismes-complementaires",
-      "date_consultation": null,
-      "note": "Non consulté : l’accès automatisé au site de la DREES est refusé depuis l’environnement de travail. Adresse relevée par une recherche. À consulter pour les frais de gestion, les contrats individuels et collectifs et la complémentaire santé solidaire par famille. La fiche 2.1, publiée à part, est consultée (source « drees_oc_2025_f21 »)."
-    },
     "drees_oc_2025_f21": {
       "libelle": "DREES — Rapport 2025 sur les organismes complémentaires, fiche 2.1 « Les cotisations en santé ont été très dynamiques en 2024 »",
       "organisme": "Direction de la recherche, des études, de l’évaluation et des statistiques (DREES)",
@@ -687,7 +668,7 @@
     },
     "ameli_honoraires": {
       "libelle": "Assurance Maladie — Honoraires des professionnels de santé libéraux (data.ameli.fr)",
-      "organisme": "Caisse nationale de l’Assurance Maladie (Cnam)",
+      "organisme": "Caisse nationale de l’Assurance Maladie",
       "titre": "Professionnels de santé libéraux : montants des honoraires par territoire (département, région)",
       "edition": "jeu « honoraires », mis à jour le 28 octobre 2026 (données 2025 ajoutées le 12 octobre 2026)",
       "url": "https://data.ameli.fr/api/explore/v2.1/catalog/datasets/honoraires/exports/csv?use_labels=false",
@@ -697,7 +678,7 @@
     },
     "ameli_prescriptions": {
       "libelle": "Assurance Maladie — Prescriptions des professionnels de santé libéraux par poste (data.ameli.fr)",
-      "organisme": "Caisse nationale de l’Assurance Maladie (Cnam)",
+      "organisme": "Caisse nationale de l’Assurance Maladie",
       "titre": "Professionnels de santé libéraux : montants des prescriptions par poste (médicaments, dispositifs, biologie, soins infirmiers, kinésithérapie, transports, indemnités journalières, autres)",
       "edition": "jeu « prescriptions », données 2021 à 2025",
       "url": "https://data.ameli.fr/api/explore/v2.1/catalog/datasets/prescriptions/exports/csv?use_labels=false&delimiter=%3B",
@@ -707,7 +688,7 @@
     },
     "ameli_demographie_liberaux": {
       "libelle": "Assurance Maladie — Effectifs des professionnels de santé libéraux par type d’exercice (data.ameli.fr)",
-      "organisme": "Caisse nationale de l’Assurance Maladie (Cnam)",
+      "organisme": "Caisse nationale de l’Assurance Maladie",
       "titre": "Professionnels de santé libéraux : effectifs par type d’exercice libéral (exclusif, mixte)",
       "edition": "jeu « demographie-exercices-liberaux », mis à jour le 12 octobre 2026",
       "url": "https://data.ameli.fr/api/explore/v2.1/catalog/datasets/demographie-exercices-liberaux/exports/csv?use_labels=false&delimiter=%3B",
@@ -716,7 +697,7 @@
     },
     "ameli_secteurs_conventionnels": {
       "libelle": "Assurance Maladie — Effectifs des médecins libéraux par secteur conventionnel (data.ameli.fr)",
-      "organisme": "Caisse nationale de l’Assurance Maladie (Cnam)",
+      "organisme": "Caisse nationale de l’Assurance Maladie",
       "titre": "Professionnels de santé libéraux : effectifs par secteur conventionnel et adhésion à l’Optam",
       "edition": "jeu « demographie-secteurs-conventionnels », mis à jour le 28 octobre 2026",
       "url": "https://data.ameli.fr/api/explore/v2.1/catalog/datasets/demographie-secteurs-conventionnels/exports/csv?use_labels=false&delimiter=%3B",
@@ -725,7 +706,7 @@
     },
     "ameli_cartographie": {
       "libelle": "Assurance Maladie — Cartographie des pathologies et des dépenses : dépenses remboursées affectées à chaque pathologie (data.ameli.fr)",
-      "organisme": "Caisse nationale de l’Assurance Maladie (Cnam)",
+      "organisme": "Caisse nationale de l’Assurance Maladie",
       "titre": "Pathologies : dépenses remboursées affectées à chaque pathologie",
       "edition": "jeu « depenses », version du 6 juillet 2026 (données 2015 à 2024 ; 2015 à 2023 actualisées, 2024 ajoutée), qui remplace celle de juillet 2025",
       "url": "https://data.ameli.fr/api/explore/v2.1/catalog/datasets/depenses/exports/csv?use_labels=false&delimiter=%3B",
@@ -734,7 +715,7 @@
     },
     "ameli_cartographie_methode": {
       "libelle": "Assurance Maladie — Cartographie des pathologies et des dépenses : méthode d’affectation des dépenses aux pathologies, traitements et événements de santé (avril 2026)",
-      "organisme": "Caisse nationale de l’Assurance Maladie (Cnam)",
+      "organisme": "Caisse nationale de l’Assurance Maladie",
       "titre": "Cartographie des pathologies et des dépenses : méthode d’affectation des dépenses aux pathologies, traitements et événements de santé",
       "edition": "mise à jour d’avril 2026 (15 pages ; direction de la stratégie, des études et des statistiques)",
       "url": "https://www.assurance-maladie.ameli.fr/content/methode-detaillee-d-affectation-des-depenses-aux-pathologies-episodes-de-soins-ou-traitements",
@@ -1190,15 +1171,15 @@
     "ccomptes_2024_premier_recours": {
       "libelle": "Cour des comptes — L’organisation territoriale des soins de premier recours (mai 2024)",
       "organisme": "Cour des comptes",
-      "titre": "L’organisation territoriale des soins de premier recours, rapport public thématique (mai 2024), avec la réponse de la Cnam",
+      "titre": "L’organisation territoriale des soins de premier recours, rapport public thématique (mai 2024), avec la réponse de l’Assurance Maladie",
       "edition": "Mai 2024",
       "url": "https://www.ccomptes.fr/sites/default/files/2024-06/20240513-Organisation_territoriale-soins-premier-recours.pdf",
       "date_consultation": "2026-12-08",
-      "note": "Montants versés en 2022 au titre de l’accord conventionnel interprofessionnel des maisons de santé (125 M€, p. 71 et 168 du PDF ; confirmés par la réponse de la Cnam, p. 174) et des CPTS (105,8 M€, p. 72). Relevé par l’inventaire des sources de l’exercice coordonné (7 décembre 2026) ; PDF téléchargé de nouveau le 8 décembre 2026, même empreinte ; extrait dans sources/ccomptes/premier-recours-2024-extrait.txt (voir LISEZMOI)."
+      "note": "Montants versés en 2022 au titre de l’accord conventionnel interprofessionnel des maisons de santé (125 M€, p. 71 et 168 du PDF ; confirmés par la réponse de l’Assurance Maladie, p. 174) et des CPTS (105,8 M€, p. 72). Relevé par l’inventaire des sources de l’exercice coordonné (7 décembre 2026) ; PDF téléchargé de nouveau le 8 décembre 2026, même empreinte ; extrait dans sources/ccomptes/premier-recours-2024-extrait.txt (voir LISEZMOI)."
     },
     "open_damir": {
       "libelle": "Assurance Maladie — Open DAMIR, dépenses d’assurance maladie inter-régimes (2021 à 2025)",
-      "organisme": "Caisse nationale de l’Assurance Maladie (Cnam)",
+      "organisme": "Caisse nationale de l’Assurance Maladie",
       "titre": "Open DAMIR : base complète des dépenses d’assurance maladie inter-régimes, fichiers mensuels (mois de traitement)",
       "edition": "Fichiers mensuels de janvier 2021 à décembre 2025 ; lexique du 1er juillet 2021",
       "url": "https://open-data-assurance-maladie.ameli.fr/depenses/download.php?Dir_Rep=Open_DAMIR&Annee=2024",
@@ -1237,17 +1218,17 @@
     },
     "cnam_charges_produits_2025": {
       "libelle": "Assurance Maladie — Rapport « Charges et produits » pour 2025 (juillet 2024)",
-      "organisme": "Caisse nationale de l’Assurance Maladie (Cnam)",
+      "organisme": "Caisse nationale de l’Assurance Maladie",
       "titre": "Améliorer la qualité du système de santé et maîtriser les dépenses : propositions de l’Assurance Maladie pour 2025 (rapport charges et produits)",
       "edition": "Juillet 2024 (425 pages)",
       "url": "https://www.assurance-maladie.ameli.fr/etudes-et-donnees/2024-rapport-propositions-pour-2025-charges-produits",
       "date_consultation": "2026-12-20",
-      "note": "PDF fourni par l’auteur (le site assurance-maladie.ameli.fr opposait une vérification anti-robot aux requêtes automatiques) ; publié par la Cnam, rubrique des rapports « Charges et produits ». Rémunération spécifique des centres de santé au titre de 2021, 2022 et 2023 (p. 212 du PDF) et par type de centre en 2023 (tableau 22, p. 212) ; ACI des maisons de santé au titre de 2023 (tableau 25, p. 216). Extrait dans sources/assurance-maladie-rapports/ (voir LISEZMOI). Adresse : page de publication du rapport dans la rubrique « Études et données » du site de l’Assurance Maladie, adresse stable d’une édition à l’autre (même forme pour les éditions pour 2026 et pour 2027 : « 2025-rapport-propositions-pour-2026-charges-produits », « 2026-rapport-propositions-pour-2027-charges-produits »), relevée le 13 décembre 2026 dans l’index d’un moteur de recherche ; elle remplace l’adresse directe du PDF (« sites/default/files/2024-07_rapport-propositions-pour-2025_assurance-maladie.pdf », nom du fichier diffusé), que le site peut déplacer. Le site oppose toujours une vérification anti-robot aux requêtes automatiques (403 les 11 et 13 décembre 2026) : la page n’a pas été ouverte par automate. Le libellé « pour 2025 » est celui du rapport : propositions pour l’année 2025, publiées en juillet 2024.",
+      "note": "PDF fourni par l’auteur (le site assurance-maladie.ameli.fr opposait une vérification anti-robot aux requêtes automatiques) ; publié par l’Assurance Maladie, rubrique des rapports « Charges et produits ». Rémunération spécifique des centres de santé au titre de 2021, 2022 et 2023 (p. 212 du PDF) et par type de centre en 2023 (tableau 22, p. 212) ; ACI des maisons de santé au titre de 2023 (tableau 25, p. 216). Extrait dans sources/assurance-maladie-rapports/ (voir LISEZMOI). Adresse : page de publication du rapport dans la rubrique « Études et données » du site de l’Assurance Maladie, adresse stable d’une édition à l’autre (même forme pour les éditions pour 2026 et pour 2027 : « 2025-rapport-propositions-pour-2026-charges-produits », « 2026-rapport-propositions-pour-2027-charges-produits »), relevée le 13 décembre 2026 dans l’index d’un moteur de recherche ; elle remplace l’adresse directe du PDF (« sites/default/files/2024-07_rapport-propositions-pour-2025_assurance-maladie.pdf », nom du fichier diffusé), que le site peut déplacer. Le site oppose toujours une vérification anti-robot aux requêtes automatiques (403 les 11 et 13 décembre 2026) : la page n’a pas été ouverte par automate. Le libellé « pour 2025 » est celui du rapport : propositions pour l’année 2025, publiées en juillet 2024.",
       "consultations": ["2026-12-08", "2026-12-20"]
     },
     "cnam_charges_produits_2024": {
       "libelle": "Assurance Maladie — Rapport « Charges et produits » pour 2024 (juillet 2023)",
-      "organisme": "Caisse nationale de l’Assurance Maladie (Cnam)",
+      "organisme": "Caisse nationale de l’Assurance Maladie",
       "titre": "Améliorer la qualité du système de santé et maîtriser les dépenses : propositions de l’Assurance Maladie pour 2024 (rapport charges et produits)",
       "edition": "Juillet 2023 (333 pages)",
       "url": null,
@@ -1291,12 +1272,12 @@
     },
     "cnam_aci_msp_2024": {
       "libelle": "Assurance Maladie — Négociations ACI MSP, séance d’ouverture (6 décembre 2024)",
-      "organisme": "Caisse nationale de l’Assurance Maladie (Cnam)",
+      "organisme": "Caisse nationale de l’Assurance Maladie",
       "titre": "Négociations conventionnelles ACI MSP — séance d’ouverture, présentation aux partenaires conventionnels",
       "edition": "6 décembre 2024",
       "url": "https://lesgeneralistes-csmf.fr/download/209/agocd-14-mars-2025/25419/aci-msp-presentation-ouverture-nego-06-12-2024-2.pdf",
       "date_consultation": "2026-12-08",
-      "note": "Présentation de la Cnam publiée par un syndicat signataire. Rémunération ACI MSP au titre de chaque exercice, 2018 à 2023 (p. 14 du PDF). Extrait dans sources/cnam-commissions-paritaires/ (voir LISEZMOI)."
+      "note": "Présentation de l’Assurance Maladie publiée par un syndicat signataire. Rémunération ACI MSP au titre de chaque exercice, 2018 à 2023 (p. 14 du PDF). Extrait dans sources/cnam-commissions-paritaires/ (voir LISEZMOI)."
     },
     "ccomptes_2026_medecin_traitant": {
       "libelle": "Cour des comptes — Le dispositif du médecin traitant (septembre 2026)",
@@ -1316,7 +1297,7 @@
       "url": "https://www.senat.fr/rap/r25-032/r25-0321.pdf",
       "date_consultation": "2026-12-08",
       "consultations": ["2026-12-07", "2026-12-08"],
-      "note": "Sommes versées aux CPTS : 105,8 M€ en 2022 et 121 M€ en 2023 (p. 6 et 27 du PDF, chiffre de la Cnam). Extrait dans sources/senat/ (voir LISEZMOI)."
+      "note": "Sommes versées aux CPTS : 105,8 M€ en 2022 et 121 M€ en 2023 (p. 6 et 27 du PDF, chiffre de l’Assurance Maladie). Extrait dans sources/senat/ (voir LISEZMOI)."
     },
     "insee_cofog_2026": {
       "libelle": "INSEE — Dépenses des administrations publiques ventilées par fonction (COFOG), tableau 3.301",

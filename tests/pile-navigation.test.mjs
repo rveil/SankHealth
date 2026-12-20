@@ -104,6 +104,9 @@ test('clic dans le vide : un cran du fil d’Ariane à chaque fois', () => {
   // fiche du bloc zoomé : dézoom d'un niveau, avec la fiche du niveau au-dessus
   a.vide();
   assert.equal(a.vue(), 'zoom agg_es_pub');
+  // version 0.80.0 : la famille d'offreurs, cran du fil d'Ariane au-dessus du bloc
+  a.vide();
+  assert.equal(a.vue(), 'zoom fam_etablissements');
   // au sommet : la vue d'ensemble
   a.vide();
   assert.equal(a.vue(), 'vue');
@@ -118,6 +121,9 @@ test('clic dans le vide : un cran du fil d’Ariane à chaque fois', () => {
 test('clic dans le vide après une sélection hors zoom puis un zoom : on remonte par où l’on est descendu', () => {
   const a = appli();
   a.clic('agg_pharma').zoom('agg_pharma');
+  // version 0.80.0 : un cran du fil d'Ariane, la famille, puis la vue d'ensemble
+  a.vide();
+  assert.equal(a.vue(), 'zoom fam_biens');
   a.vide();
   assert.equal(a.vue(), 'vue');
   assert.equal(a.pile.length, 0);

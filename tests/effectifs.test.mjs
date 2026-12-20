@@ -420,7 +420,7 @@ test('navigateur : onglet « Effectifs » à 1440 et 390 px, absent sans source,
     }
     await t.test('périmètres DCSi, ONDAM et « Professions » : onglet et encart en tête', async () => {
       const { page, contexte, journal } = await ouvrir(env, { viewport: { width: 390, height: 844 }, volet: 'replie', reducedMotion: 'reduce' });
-      for (const [per, id, encart] of [['dcsi', 'agg_es_pub', /« Soins de longue durée »/], ['dcsi', 'sld', /médico-sociaux/], ['ondam', 'agg_es_pub', /hors de l’assiette du bloc/], ['etablissements', 'agg_espic', /unités de soins de longue durée/], ['etablissements', 'agg_es_priv', /honoraires des praticiens libéraux/], ['professions', 'met_medecins', /RPPS/], ['professions', 'agg_es_priv', /honoraires des praticiens libéraux/], ['professions', 'met_aides_soignants', /soins de longue durée/], ['csbm', 'clcc', null]]) {
+      for (const [per, id, encart] of [['dcsi', 'agg_es_pub', /« Soins de longue durée »/], ['dcsi', 'sld', /médico-sociaux/], ['ondam', 'agg_es_pub', /hors de l’assiette du bloc/], ['professions', 'met_medecins', /RPPS/], ['professions', 'agg_es_priv', /honoraires des praticiens libéraux/], ['professions', 'met_aides_soignants', /soins de longue durée/], ['csbm', 'clcc', null]]) {
         await page.goto(env.adresse + `?annee=2024&perimetre=${per}&entite=${encodeURIComponent(id)}`);
         await page.waitForSelector('#hf-panneau-fiche');
         const deplier = page.locator('.hf-deplier[aria-expanded="false"]');

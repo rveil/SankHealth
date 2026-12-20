@@ -237,8 +237,10 @@ export function creerPathologies(p) {
     return freres.length > 1 ? nuance(base, -0.18 + 0.5 * i / (freres.length - 1)) : base;
   };
 
-  // Graphe de la vue. zoom : bloc zoomé (null : vue d'ensemble).
-  function graphe(anneeDemandee, { zoom = null } = {}) {
+  // Graphe de la vue. zoom : bloc zoomé (null : vue d'ensemble) ; detail (version 0.80.0, titre
+  // de la colonne des groupes) : hors zoom, chaque groupe de premier niveau cède la place à ses
+  // enfants (sommes exactes : un groupe est la somme de ses enfants).
+  function graphe(anneeDemandee, { zoom = null, detail = false } = {}) {
     const a = annee(anneeDemandee);
     const totalCarto = montantGroupe(p, total, a);
     const nodes = {}, links = [];
@@ -249,7 +251,7 @@ export function creerPathologies(p) {
     // groupes de la première colonne
     let lignes;
     if (estGroupe(zoom)) lignes = (aEnfants(zoom) ? enfants(p, zoom) : [groupes[zoom]]).map(g => g.id);
-    else lignes = groupesAffiches(p).map(g => g.id);
+    else lignes = groupesAffiches(p).flatMap(g => (detail && aEnfants(g.id) ? enfants(p, g.id) : [g])).map(g => g.id);
     // postes retenus (zoom sur un grand poste ou un poste)
     const garder = x => (estGrandPoste(zoom) ? PREFIXE_GRAND_POSTE + x.grand_poste === zoom : estPoste(zoom) ? PREFIXE_POSTE + x.id === zoom : true);
     const retenus = p.postes.filter(garder);

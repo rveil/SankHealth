@@ -66,12 +66,14 @@ test('accessibilité : axe-core (WCAG 2.1 AA) et contrastes du diagramme', { ski
             const r = contraste(x.couleur, x.fond);
             if (r < 4.5) fautes.push(`${vue.join('+')} : « ${x.texte} » ${x.couleur} sur ${x.fond} = ${r.toFixed(2)}`);
           }
-          if (vue.length > 1) for (const b of vue.slice(1)) await basculer(page, DETAIL[b]);
+          // retour au premier niveau ; la colonne des offreurs a trois crans (version 0.80.0)
+          if (vue.length > 1) for (const b of vue.slice(1)) { await basculer(page, DETAIL[b]); if (DETAIL[b] === 'off') await basculer(page, 'off'); }
         }
         assert.deepEqual(fautes, []);
       });
       await t.test(`style ${style} : fenêtres`, async () => {
-        // sélection : bloc mis en avant, fiche dans le panneau latéral, bandeau
+        // sélection : bloc mis en avant, fiche dans le panneau latéral, bandeau (au cran des dix blocs, version 0.80.0)
+        await basculer(page, 'off');
         await page.locator('[data-noeud="agg_es_pub"]').click();
         await page.locator('.hf-panneau').waitFor();
         await dessinAJour(page);
@@ -113,7 +115,8 @@ test('accessibilité : axe-core (WCAG 2.1 AA) et contrastes du diagramme', { ski
         await page.waitForTimeout(300);
         assert.deepEqual(await axe(page), [], 'vue filtrée, centrée, comparée');
         await reinitialiser(page);
-        // zoom sur une famille, puis sur un type (niveau 2) : bandeau unique,
+        await basculer(page, 'off');
+        // zoom sur un bloc, puis sur un type (niveau 2) : bandeau unique,
         // fil d'Ariane, sélecteur « Décomposer », panneau de la fiche
         await page.locator('[data-noeud="agg_es_pub"]').click();
         await page.locator('[data-noeud="agg_es_pub"]').click();
@@ -172,7 +175,7 @@ test('accessibilité : axe-core (WCAG 2.1 AA) et contrastes du diagramme', { ski
         // fenêtres des titres de colonnes (bouton « i », 0.24.0)
         for (const c of ['offreurs', 'intermediaires']) {
           // « ? » des intermédiaires : visible quand la vue s'y prête (version 0.71.0)
-          if (c === 'intermediaires') await page.locator('[data-noeud="agg_pharma"]').click();
+          if (c === 'intermediaires') { await basculer(page, 'off'); await page.locator('[data-noeud="agg_pharma"]').click(); } // cran des dix blocs (version 0.80.0)
           await page.locator(`[data-info="${c}"]`).click();
           await page.getByRole('dialog').waitFor();
           assert.deepEqual(await axe(page), [], 'fenêtre de la colonne ' + c);

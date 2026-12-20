@@ -184,6 +184,57 @@ export const DESCRIPTEURS = {
   contexte: p => ({ libelle: LIBELLES_CONTEXTE[`${p[1]}.${p[2]}`] || `Contexte : ${humaniser(p[1])}, ${humaniser(p[2] || '')}`, annee: null }),
 };
 
+// Onglets de la page « Sources et méthodes » (version 0.80, décision D6) : une
+// page unique, en sous-onglets ; chaque chiffre est rangé dans l'onglet de son
+// périmètre d'après son fichier et son chemin (ongletDe). « principes » et
+// « sources » ne rangent aucun chiffre : méthode générale et registre.
+export const ONGLETS_SOURCES = [
+  { id: 'principes', libelle: 'Principes' },
+  { id: 'csbm', libelle: 'CSBM', titre: 'Consommation de soins et de biens médicaux' },
+  { id: 'ondam', libelle: 'ONDAM', titre: 'Objectif national de dépenses d’assurance maladie' },
+  { id: 'dcsi', libelle: 'DCSi', titre: 'Dépense courante de santé au sens international' },
+  { id: 'pathologies', libelle: 'Pathologies', titre: 'Dépenses par pathologie' },
+  { id: 'professionnels', libelle: 'Professionnels', titre: 'Rémunération des professionnels, par métier' },
+  { id: 'etablissements', libelle: 'Établissements et effectifs', titre: 'Établissements de santé et effectifs' },
+  { id: 'indicateurs', libelle: 'Indicateurs clés', titre: 'Reste à charge, importations, PIB, population et comparaisons' },
+  { id: 'sources', libelle: 'Registre des sources' },
+];
+export const ONGLETS_CHIFFRES = ONGLETS_SOURCES.filter(o => !['principes', 'sources'].includes(o.id)).map(o => o.id);
+
+const TYPES_ETABLISSEMENTS = new Set(['categorie_etablissements', 'etablissement', 'groupe_etablissements']);
+// Onglet d'un enregistrement, d'après son chemin (« fichier.segment… »).
+export function ongletDe(chemin, donnees = {}) {
+  const p = String(chemin).split('.');
+  switch (p[0]) {
+    case 'agregats': {
+      const k = p[3] || '';
+      if (k.startsWith('ondam') || k === 'ij') return 'ondam';
+      if (k.includes('dcsi')) return 'dcsi';
+      return 'csbm';
+    }
+    case 'consommation':
+      if (p[1] === 'ondam') return 'ondam';
+      if (p[1] === 'postes_hors_csbm') return 'dcsi';
+      return 'csbm';
+    case 'perspective':
+      return ['population', 'pib', 'ipc'].includes(p[1]) ? 'indicateurs' : 'csbm';
+    case 'organismes': {
+      const O = donnees.organismes || {};
+      const o = p[1] === 'organismes' ? (O.organismes || [])[+p[2]] : null;
+      const e = p[1] === 'ensembles' ? (O.ensembles || [])[+p[2]] : null;
+      if (o && TYPES_ETABLISSEMENTS.has(o.type)) return 'etablissements';
+      if (e && /clinique|hôpita|etabl|établ/i.test(e.id + ' ' + (e.libelle || ''))) return 'etablissements';
+      return 'csbm';
+    }
+    case 'reperes': return p[1] === 'activite_hospitaliere' ? 'etablissements' : 'csbm';
+    case 'pathologies': return 'pathologies';
+    case 'professions': return p[1] === 'reperes_offreurs' ? 'etablissements' : 'professionnels';
+    case 'carte': case 'effectifs': return 'etablissements';
+    case 'contexte': return 'indicateurs';
+    default: return 'csbm';
+  }
+}
+
 // Fichiers couverts par la page (dérivés des descripteurs).
 export const FICHIERS_CHIFFRES = Object.keys(DESCRIPTEURS);
 
@@ -260,7 +311,7 @@ export function decrireChemin(chemin, donnees) {
 }
 
 // Années couvertes par un enregistrement.
-function anneesDe(enr, anneeChemin) {
+export function anneesDe(enr, anneeChemin) {
   if (anneeChemin) return [String(anneeChemin)];
   if (enr.par_annee) return Object.keys(enr.par_annee).sort();
   return enr.annee != null ? [String(enr.annee)] : [];
@@ -291,7 +342,7 @@ function ratiosCalcules(donnees, libelles) {
   const anneesDeSerie = enr => (enr && enr.par_annee ? Object.keys(enr.par_annee).sort() : []);
   const profs = Object.keys(P.correspondances_effectifs || {}).map(id => libelles[id] || humaniser(id));
   const ratio = (id, libelle, serie, methode) => ({
-    chemin: 'ratio.' + id, libelle, annees: serie.annees, statut: 'calcule', source: serie.source,
+    chemin: 'ratio.' + id, onglet: 'indicateurs', libelle, annees: serie.annees, statut: 'calcule', source: serie.source,
     reference: serie.reference || null, methode, note: null, fourchettes: [], dateControle: null, ratio: true,
   });
   const liste = [];
@@ -338,7 +389,7 @@ export function assemblerSourcesMethodes(donnees) {
     if (!donnees[fichier]) continue; // fichier absent : ignoré
     for (const { chemin, enr } of listerEnregistrements(donnees[fichier], fichier)) {
       const { libelle, annee } = decrireChemin(chemin, donnees);
-      enregistrements.push({ chemin, enr, libelle, annees: anneesDe(enr, annee) });
+      enregistrements.push({ chemin, enr, libelle, annees: anneesDe(enr, annee), onglet: ongletDe(chemin, donnees) });
     }
   }
 
@@ -350,6 +401,13 @@ export function assemblerSourcesMethodes(donnees) {
     if (enr.date_controle) controles++;
   }
   const decompte = { total: enregistrements.length, parStatut, controles, nonControles: enregistrements.length - controles };
+  // décompte par onglet (version 0.80)
+  const parOnglet = Object.fromEntries(ONGLETS_CHIFFRES.map(o => [o, { total: 0, parStatut: decompteVide(), controles: 0, nonControles: 0 }]));
+  for (const { enr, onglet } of enregistrements) {
+    const d = parOnglet[onglet];
+    d.total++; d.parStatut[enr.statut]++;
+    if (enr.date_controle) d.controles++; else d.nonControles++;
+  }
 
   // Sources de vérification : chiffres vérifiés par chaque source, et liste des
   // chiffres vérifiés (source initiale, sources de vérification, nature du contrôle).
@@ -359,14 +417,14 @@ export function assemblerSourcesMethodes(donnees) {
     const v = verificationsDe(e.enr);
     if (!v.length) continue;
     for (const x of v) verifies[x.source] = (verifies[x.source] || 0) + 1;
-    verifications.push({ chemin: e.chemin, libelle: e.libelle, annees: e.annees, statut: e.enr.statut, source: e.enr.source, verifications: v });
+    verifications.push({ chemin: e.chemin, onglet: e.onglet, libelle: e.libelle, annees: e.annees, statut: e.enr.statut, source: e.enr.source, verifications: v });
   }
   // regroupées par libellé et par source initiale, comme les chiffres du registre
   const verificationsGroupees = [];
   for (const v of verifications) {
-    const cle = v.libelle + '|' + v.source + '|' + v.verifications.map(x => x.source).join(',');
+    const cle = v.onglet + '|' + v.libelle + '|' + v.source + '|' + v.verifications.map(x => x.source).join(',');
     let g = verificationsGroupees.find(x => x.cle === cle);
-    if (!g) verificationsGroupees.push(g = { cle, libelle: v.libelle, source: v.source, annees: new Set(), nb: 0, verifications: v.verifications });
+    if (!g) verificationsGroupees.push(g = { cle, onglet: v.onglet, libelle: v.libelle, source: v.source, annees: new Set(), nb: 0, verifications: v.verifications });
     v.annees.forEach(a => g.annees.add(a));
     g.nb++;
   }
@@ -401,8 +459,8 @@ export function assemblerSourcesMethodes(donnees) {
   // Valeurs calculées et estimées, avec méthode et fourchette.
   const derivees = enregistrements
     .filter(e => e.enr.statut !== 'officiel')
-    .map(({ chemin, enr, libelle, annees }) => ({
-      chemin, libelle, annees, statut: enr.statut, source: enr.source,
+    .map(({ chemin, enr, libelle, annees, onglet }) => ({
+      chemin, onglet, libelle, annees, statut: enr.statut, source: enr.source,
       reference: enr.reference || null, methode: enr.methode || null, note: enr.note || null,
       fourchettes: fourchettesAffichables(enr, libelles), dateControle: enr.date_controle || null,
     }))
@@ -413,13 +471,13 @@ export function assemblerSourcesMethodes(donnees) {
   // Valeurs dont la date de contrôle est vide.
   const nonControlees = enregistrements
     .filter(e => !e.enr.date_controle)
-    .map(({ chemin, enr, libelle, annees }) => ({ chemin, libelle, annees, statut: enr.statut, source: enr.source }));
+    .map(({ chemin, enr, libelle, annees, onglet }) => ({ chemin, onglet, libelle, annees, statut: enr.statut, source: enr.source }));
 
   // Sources du registre qu'aucun chiffre n'utilise (textes de fiches, vérifications, écarts).
   const sansChiffre = sources.filter(s => s.enregistrements === 0).map(s => s.id);
 
   return {
-    decompte, sources, derivees, nonControlees, sansChiffre,
+    decompte, parOnglet, sources, derivees, nonControlees, sansChiffre,
     verifications: verificationsGroupees.map(({ cle, annees, ...g }) => ({ ...g, annees: [...annees].sort() })),
     nbVerifies: verifications.length,
   };
