@@ -28,6 +28,24 @@ test('activité hospitalière : sommes de l’extrait, catégories des capacité
   }
 });
 
+test('activité hospitalière : recoupement avec la fiche 03 de la DREES (2024)', () => {
+  const pub = Object.fromEntries(fs.readFileSync(path.join(RACINE, 'sources/drees-fiches/es-2026-fiche03-xlsx-extrait.csv'), 'utf8').trim().split('\n').slice(1)
+    .map(l => l.split(';')).filter(l => l[2] === 'ensemble').map(l => [`${l[0]}|${l[1]}`, +l[4]]));
+  const sae = (act, ind) => Object.values(A.indicateurs[act][ind]).reduce((s, f) => s + f.france.par_annee['2024'].FR, 0);
+  const ecart = (a, b) => a / b - 1;
+  // psychiatrie : la DREES publie la SAE
+  assert.equal(sae('psy', 'sejours_htp'), pub["Séjours d'hospitalisation complète|Psychiatrie"]);
+  assert.equal(sae('psy', 'journees_htp'), pub["Journées d'hospitalisation complète|Psychiatrie"]);
+  assert.equal(sae('psy', 'venues_hp'), pub["Journées d'hospitalisation partielle|Psychiatrie"]);
+  // SMR et journées MCO (PMSI) : à 1,5 % près
+  assert.ok(Math.abs(ecart(sae('smr', 'sejours_hc'), pub["Séjours d'hospitalisation complète|SMR"])) < 0.015);
+  assert.ok(Math.abs(ecart(sae('smr', 'journees_hc'), pub["Journées d'hospitalisation complète|SMR"])) < 0.015);
+  assert.ok(Math.abs(ecart(sae('mco', 'journees_hc'), pub["Journées d'hospitalisation complète|MCO"])) < 0.015);
+  // séjours MCO : écart documenté (SAE contre PMSI), signalé dans la note du composant
+  assert.ok(ecart(sae('mco', 'sejours_hc'), pub["Séjours d'hospitalisation complète|MCO"]) > 0.1);
+  assert.ok(ecart(sae('mco', 'sejours_hp'), pub["Journées d'hospitalisation partielle|MCO"]) < -0.1);
+});
+
 test('activité hospitalière : tableau par famille, parts, années', () => {
   const a = activiteHospitaliere(donnees, 2024);
   assert.equal(a.annee, 2024);

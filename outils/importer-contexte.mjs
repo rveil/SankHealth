@@ -146,8 +146,9 @@ function deciles() {
       reference: 'Fiche 14, graphique 1 « Reste à charge après remboursement par l’assurance maladie obligatoire et complémentaire, selon le niveau de vie », série « RAC AMO », p. 104 (valeurs étiquetées).', note: champ },
     rac_amc_euros: { valeurs: serie('fiche 14', 'graphique 1', 'RAC après AMC (RAC AMC)'), unite: '€ par personne', statut: 'officiel', ...base,
       reference: 'Fiche 14, graphique 1, série « RAC AMC », p. 104 (valeurs étiquetées).', note: champ },
-    primes_revenu: { valeurs: serie('fiche 15', 'graphique 1', 'Primes'), unite: '% du revenu', statut: 'officiel', ...base,
-      reference: 'Fiche 15, graphique 1 « Dépenses affectées au financement du système de santé et au paiement des soins », série « Primes », p. 112 (valeurs étiquetées).',
+    // tableur de la fiche 15 (lot 0.79), affiché au dixième comme les étiquettes du PDF
+    primes_revenu: { valeurs: fiche15('Primes de complémentaire santé (en % du revenu disponible avant financement de l\'AMO et de l\'AMC)'), unite: '% du revenu', statut: 'officiel', ...base, date_controle: '2026-12-20',
+      reference: 'Fiche 15, graphique 1 « Dépenses affectées au financement du système de santé et au paiement des soins », série « Primes », p. 112 : fichier de données XLSX de la fiche 15, onglet « Fiche 15 - Graphique 1 », colonne « Primes de complémentaire santé (en % du revenu disponible avant financement de l’AMO et de l’AMC) » (extrait sources/drees-complementaire/cs26-fiche15-graphique1.csv).',
       note: champ + ' Primes : cotisations des complémentaires, taxe de solidarité additionnelle et contributions à la C2S participative comprises. Revenu : revenu disponible augmenté des primes des contrats d’entreprise et des prélèvements directs qui financent l’assurance maladie obligatoire.' },
     // fichier de données XLSX de la fiche 15 (lot 0.79) : remplace la lecture géométrique du graphique 1
     rac_amc_revenu: { valeurs: fiche15('RAC AMC (en % du revenu disponible avant financement de l\'AMO et de l\'AMC)'), unite: '% du revenu', statut: 'officiel', ...base, date_controle: '2026-12-20',

@@ -25,7 +25,7 @@ export function ActiviteHospitaliere({ a, sources }) {
         ${a.colonnes.map(c => html`<td class="hf-num">${nombre(l.valeurs[c.id])}${c.id !== 'ensemble' && l.part[c.id] != null ? html`<br /><span class="hf-perspective-note">${part(l.part[c.id])}</span>` : null}</td>`)}
       </tr>`)}</tbody>
     </table></div>`)}
-    <p class="hf-perspective-note">${pastille(a.statut)} Déclarations annuelles des établissements à la Statistique annuelle des établissements de santé (SAE), France entière ; pourcentage : part de l’ensemble des établissements. Les séjours et séances de la SAE ne se comparent pas ligne à ligne à ceux du PMSI. ${a.methode}
+    <p class="hf-perspective-note">${pastille(a.statut)} Déclarations annuelles des établissements à la Statistique annuelle des établissements de santé (SAE), France entière ; pourcentage : part de l’ensemble des établissements. Recoupement avec la DREES (Les établissements de santé, fiche 03) : la psychiatrie est identique et le SMR concorde à 1 % près ; en MCO, la DREES publie le PMSI, qui compte nettement moins de séjours en hospitalisation complète et davantage en hospitalisation partielle que la SAE (classement des séjours de 0 jour notamment), les journées concordant. ${a.methode}
       Source : ${src ? html`<a href=${src.url} target="_blank" rel="noopener">↗ ${src.libelle}<span class="hf-invisible"> (nouvel onglet)</span></a>` : a.source}.</p>
   </div>`;
 }

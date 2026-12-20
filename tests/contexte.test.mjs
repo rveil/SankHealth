@@ -174,8 +174,12 @@ test('reste à charge par décile : valeurs publiées, une seule année, champ a
   assert.deepEqual(r.revenu.map(l => l.id), ['D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'D8', 'D9', 'D10', 'ensemble']);
   // étiquettes de la fiche 15 (graphique 1) : primes ; total = financement AMO + primes + reste à charge
   const X = D.contexte.deciles;
-  assert.equal(X.primes_revenu.valeurs.D1, 3.4);
-  assert.equal(X.primes_revenu.valeurs.D10, 1.3);
+  // primes : tableur de la fiche 15 (lot 0.79), égal au dixième près aux étiquettes du PDF
+  assert.equal(X.primes_revenu.valeurs.D10, 1.33);
+  const etiquettes = fs.readFileSync(path.join(RACINE, EXTRAITS.deciles), 'utf8').trim().split('\n').slice(1).map(l => l.split(';'))
+    .filter(l => l[0] === 'fiche 15' && l[1] === 'graphique 1' && l[3] === 'Primes');
+  assert.equal(etiquettes.length, 11);
+  for (const l of etiquettes) assert.equal(Math.round(X.primes_revenu.valeurs[l[2] === 'Ensemble' ? 'ensemble' : l[2]] * 10) / 10, Number(l[4].replace(',', '.')), l[2]);
   assert.equal(X.rac_amo_euros.valeurs.D1, 502);
   assert.equal(X.rac_amc_euros.valeurs.ensemble, 146);
   // fichier de données XLSX de la fiche 15 (lot 0.79) : valeurs officielles, à 0,01 point de l'ancienne lecture géométrique
