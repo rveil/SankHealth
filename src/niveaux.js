@@ -299,7 +299,7 @@ export function creerNiveaux(donnees, M) {
   // libelle } pour un financeur qui a des composantes dans les données.
   function detailDe(id, perimetre = 'csbm') {
     if (perimetre === 'ondam') return null;
-    if (FIN && FIN.aEnfants(id)) return perimetre === 'csbm' || perimetre === 'professions' ? { financeur: id, libelle: FIN.GROUPES[id].libelle } : null;
+    if (FIN && FIN.aEnfants(id)) return perimetre === 'csbm' || perimetre === 'professions' || perimetre === 'etablissements' ? { financeur: id, libelle: FIN.GROUPES[id].libelle } : null;
     if (estFamille(id)) {
       const os = offreursDe(id);
       if (os.length > 1) return { ids: os, libelle: 'par type' };
@@ -311,7 +311,7 @@ export function creerNiveaux(donnees, M) {
     // famille de destinations (CSBM, seul périmètre qui en a) : ses destinations
     if (M.AGG_DEST.some(d => d.id === id)) {
       const ds = destinationsDe(id);
-      return perimetre === 'csbm' && ds.length > 1 ? { destinations: ds, libelle: 'par destination' } : null;
+      return (perimetre === 'csbm' || perimetre === 'etablissements') && ds.length > 1 ? { destinations: ds, libelle: 'par destination' } : null;
     }
     return null;
   }

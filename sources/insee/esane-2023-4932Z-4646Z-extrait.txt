@@ -1,0 +1,8 @@
+princ_caract|L1|Caractéristiques comptables, financières et d'emploi des entreprises - Principales caractéristiques au niveau sous-classe;;;;;;;;;;;;;;;;
+princ_caract|L3|Note de lecture : N = Donnée non disponible, S = Donnée soumise au secret statistique;;;;;;;;;;;;;;;;
+princ_caract|L7|Champ : France - Ensemble des entreprises marchandes, hors agriculture (mais y compris les exploitations forestières) et hors services financiers et d'assurance (mais y compris auxiliaires de services financiers et d'assurance, sociétés holdings);;;;;;;;;;;;;;;;
+princ_caract|L8|Source : Insee, Ésane 2023, année 2023;;;;;;;;;;;;;;;;
+princ_caract|L10|en millions d'euros;;;;;;;;;;;;;;;;
+princ_caract|L12|NIVEAU NAF;Secteur d'activité;Activité;Nombre d'entreprises;Effectifs salariés en équivalent temps plein;Effectifs salariés - emploi en moyenne annuelle;Effectifs salariés au 31 décembre;Chiffre d'affaires Hors Taxes;Chiffre d'affaires à l'exportation;Valeur ajoutée - y compris autres produits et autres charges;Frais de personnel;Excédent brut d'exploitation;Capacité d'autofinancement;Résultat courant avant impôts;Résultat net comptable;Investissements corporels bruts hors apports;
+princ_caract|L893|a732;4646Z;Commerce de gros (commerce interentreprises) de produits pharmaceutiques ;2998.0;67929.2;72012.5;72815.0;74021.401;10850.846;15205.932;6660.103;3063.046;5894.863;8069.654;6314.865;686.354;
+princ_caract|L1051|a732;4932Z;Transports de voyageurs par taxis ;77279.0;21207.1;25939.2;27936.0;5049.568;46.038;2469.056;1220.306;1208.682;S;807.371;865.919;601.587;

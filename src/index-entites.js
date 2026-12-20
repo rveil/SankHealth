@@ -20,7 +20,7 @@ export const TYPES = [
   { id: 'financeurs', libelle: 'Financeurs' },
   { id: 'offreurs', libelle: 'Offreurs de soins et postes de dépenses' },
   { id: 'modes', libelle: 'Modes de rémunération (forfaits, contrats, exercice coordonné…)' },
-  { id: 'professions', libelle: 'Professions' },
+  { id: 'professions', libelle: 'Métiers' },
   { id: 'intermediaires', libelle: 'Intermédiaires' },
   { id: 'destinations', libelle: 'Destinations (emploi des ressources)' },
   { id: 'organismes', libelle: 'Organismes (régimes, caisses, complémentaires, établissements)' },

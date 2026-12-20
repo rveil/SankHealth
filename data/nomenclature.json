@@ -26,7 +26,7 @@
     {"id": "prelevements", "libelle": "Prélèvements", "couleur": "#6b7480", "ordre": 4},
     {"id": "autres", "libelle": "Autres", "couleur": "#b8bdc4", "ordre": 5},
     {"id": "ecart", "libelle": "Écarts de répartition", "couleur": "#8d8f93", "ordre": 6},
-    {"id": "metiers", "libelle": "Professions", "couleur": "#5a5fa8", "ordre": 7}
+    {"id": "metiers", "libelle": "Métiers", "couleur": "#5a5fa8", "ordre": 7}
   ],
   "noeuds_ecart": [
     {"id": "ecart_excedent", "libelle": "Excédent de répartition (profils > 100 %)", "colonne": 0},
@@ -43,6 +43,8 @@
       "libelle": "CSBM",
       "nom_complet": "Consommation de soins et de biens médicaux",
       "note": "Soins hospitaliers + ville + médicaments + dispositifs + transports. Exclut prévention, soins de longue durée, gouvernance.",
+      "sous_titre": "Soins hospitaliers et de ville, médicaments, dispositifs médicaux et transports.",
+      "sous_titre_a_valider": true,
       "indicateur": "Soins et biens médicaux"
     },
     {
@@ -50,6 +52,8 @@
       "libelle": "ONDAM",
       "nom_complet": "Objectif national de dépenses d’assurance maladie",
       "note": "ONDAM réalisé ({montant} en {annee}, constat de la Commission des comptes de la sécurité sociale), par sous-objectif : soins de ville, établissements de santé, médico-social, FIR, autres prises en charge. Financé par les régimes obligatoires d’assurance maladie ; à l’intérieur d’un sous-objectif, les postes sont mesurés par la CSBM (indemnités journalières : montant publié ; accords des maisons de santé et des CPTS : montant dû au titre de l’exercice) et l’écart avec le sous-objectif est affiché à part, sans être réparti ; aval masqué.",
+      "sous_titre": "Dépenses réalisées des régimes obligatoires d’assurance maladie, par sous-objectif.",
+      "sous_titre_a_valider": true,
       "indicateur": "Réalisé (constat CCSS)"
     },
     {
@@ -57,6 +61,8 @@
       "libelle": "DCSi",
       "nom_complet": "Dépense courante de santé au sens international",
       "note": "Périmètre le plus large ({montant} en {annee}) : CSBM + soins de longue durée + prévention + gouvernance ; hors indemnités journalières.",
+      "sous_titre": "Le périmètre le plus large : CSBM, soins de longue durée, prévention et gouvernance.",
+      "sous_titre_a_valider": true,
       "indicateur": "Dépense courante (large)"
     },
     {
@@ -64,14 +70,28 @@
       "libelle": "Pathologies",
       "nom_complet": "Dépenses remboursées par pathologie",
       "note": "Cartographie des pathologies et des dépenses de l’Assurance Maladie ({montant} en {annee}) : dépenses remboursées par tous les régimes et rattachables à une personne, prestations en espèces comprises. Ni CSBM ni ONDAM : la vue ne se raccorde pas aux financeurs.",
+      "sous_titre": "Dépenses remboursées par l’assurance maladie, réparties par pathologie.",
+      "sous_titre_a_valider": true,
       "indicateur": "Par pathologie"
     },
     {
       "id": "professions",
-      "libelle": "Professions",
-      "nom_complet": "Rémunération des professions de la CSBM",
-      "note": "Salaires et revenus libéraux versés par les offreurs de la CSBM ({montant} en {annee}, soit {part} de la CSBM), par profession : mêmes montants que les destinations « Salaires » et « Revenus libéraux », répartis par profession, en partie par estimation. Le diagramme ne montre que cette rémunération : à gauche, la part de chaque financeur et de chaque offreur qui y va, au prorata.",
-      "indicateur": "Par profession",
+      "libelle": "Professionnels",
+      "nom_complet": "Rémunération des professionnels de la CSBM, par métier",
+      "note": "Salaires versés et revenus libéraux tirés des honoraires des professionnels de la CSBM ({montant} en {annee}, soit {part} de la CSBM), par métier : mêmes montants que les destinations « Salaires » et « Revenus libéraux », quels que soient le statut, le lieu et le mode d’exercice, en partie par estimation. Le diagramme ne montre que cette rémunération : à gauche, la part de chaque financeur et de chaque offreur qui y va, au prorata.",
+      "sous_titre": "Salaires et honoraires libéraux nets de charges, tous lieux et modes d’exercice.",
+      "sous_titre_a_valider": true,
+      "indicateur": "Rémunération par métier",
+      "a_valider": true
+    },
+    {
+      "id": "etablissements",
+      "libelle": "Établissements",
+      "nom_complet": "Soins des établissements de santé dans la CSBM",
+      "note": "Soins des établissements de santé de la CSBM ({montant} en {annee}) : hôpitaux publics (CHU et CHR, centres hospitaliers), privé non lucratif aux tarifs publics (surtout ESPIC, dont CLCC) et cliniques et autres privés aux tarifs privés, avec leurs financeurs et l’emploi de leurs ressources, jusqu’aux destinations. Mêmes montants que ces blocs dans la vue CSBM. C’est la vue CSBM limitée à ces trois blocs, présentée avec ses propres parts et sa fenêtre de données.",
+      "sous_titre": "Hôpitaux publics, privés non lucratifs et cliniques, avec leurs financeurs.",
+      "sous_titre_a_valider": true,
+      "indicateur": "Hôpitaux et cliniques",
       "a_valider": true
     }
   ],

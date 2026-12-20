@@ -48,7 +48,7 @@ test('graphe de la vue (restreinte) : total = Salaires + Revenus libéraux, flux
     assert.ok(Math.abs(remunerations(modele, y).total - rem) < 1e-9);
   }
   const t = tuileProfessions(modele, 2024), b = bandeauProfessions(modele, 2024);
-  assert.ok(t.valeur > 0 && /Par profession/.test(t.sous));
+  assert.ok(t.valeur > 0 && /Rémunération par métier/.test(t.sous));
   assert.ok(Math.abs(t.valeur - modele.YEARS[2024].professions) < 1e-9);
   assert.ok(!/\{|NaN|undefined/.test(b.note), b.note);
   assert.match(b.note, /soit \d+(,\d)?\s%\sde la CSBM/);
@@ -140,7 +140,7 @@ test('navigateur : case « Professions », colonne, zoom au clic, à 1440 et 390
         await page.goto(env.adresse);
         await page.waitForSelector('[data-noeud]');
         // la case « Professions » du groupe « Par métier » ouvre la vue
-        await page.locator('.hf-famille.metiers .hf-choix').click();
+        await page.locator('.hf-famille.metiers .hf-choix', { hasText: 'Professionnels' }).click();
         await page.waitForSelector('[data-noeud="met_medecins"]');
         await dessinAJour(page);
         assert.match(page.url(), /perimetre=professions/);
@@ -150,9 +150,12 @@ test('navigateur : case « Professions », colonne, zoom au clic, à 1440 et 390
           titres: [...document.querySelectorAll('.hf-diagramme svg text, .hf-diagramme button')].map(x => x.textContent).join(' '),
         }));
         assert.equal(m.debord, 0, 'débordement horizontal');
-        assert.match(m.bandeau, /Professions/);
+        // version 0.78.0 : vue « Professionnels », colonnes « Lieu et mode d'exercice » et « Métiers (tous modes d'exercice) »
+        assert.match(m.bandeau, /^Professionnels — Rémunération des professionnels de la CSBM, par métier/);
         assert.doesNotMatch(m.bandeau, /NaN/);
-        assert.match(m.titres, /PROFESSIONS/);
+        assert.match(m.titres, /MÉTIERS/);
+        assert.match(m.titres, /EXERCICE/);
+        assert.match(await page.locator('.hf-consigne-texte').textContent(), /qui paie → où et comment ils exercent → quel métier/);
         // clic : sélection (fiche), second clic : zoom sur les salariés et les libéraux
         // (clavier : au téléphone, la colonne est hors de l'écran tant qu'on ne fait pas glisser le dessin)
         const bloc = page.locator('[data-noeud="met_medecins"]').first();

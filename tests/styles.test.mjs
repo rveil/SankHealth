@@ -227,11 +227,10 @@ test('navigateur : menu « Style » (quatre choix), adresse, légende, export en
       assert.equal(await page.locator('.hf-diagramme svg > rect').first().getAttribute('fill'), palette('sobre').bg);
     });
     assert.deepEqual(journal.erreurs, []);
-    await t.test('téléphone : même menu dans le panneau Apparence', async () => {
+    await t.test('téléphone : même menu sous la consigne de lecture', async () => {
       const { page: p, contexte } = await ouvrir(env, { volet: 'replie', viewport: { width: 375, height: 667 }, hasTouch: true, isMobile: true });
       await p.goto(env.adresse);
       await p.waitForSelector('[data-noeud]');
-      await p.getByRole('button', { name: /^Apparence/ }).tap();
       await p.locator('[data-filtre="style"] .hf-filtre-bouton').tap();
       await p.locator('[data-filtre="style"] [data-option="contraste"]').tap();
       assert.equal(await p.locator('.hf-root').getAttribute('data-style'), 'contraste');

@@ -135,12 +135,19 @@ export async function copierCode(app) {
 // classeur, CSV, JSON, impression) et « Partager » (lien, code
 // d'intégration, tableau des flux). Un seul menu ouvert à la fois
 // (menuPartager : 'telecharger', 'partager' ou false).
+// Version 0.78.0 : les deux menus rejoignent le groupe flottant du diagramme,
+// en icônes (libellé accessible et infobulle), leur liste s'ouvrant vers la gauche.
+const ICONES = {
+  telecharger: html`<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M10 3v9m-4-4 4 4 4-4M4 15h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  partager: html`<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="5" cy="10" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="15" cy="5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="15" cy="15" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m7 9 6-3M7 11l6 3" stroke="currentColor" stroke-width="1.6"/></svg>`,
+};
 function Menu({ app, cle, libelle, etiquette, children }) {
   const S = app.state, ouvert = S.menuPartager === cle;
   return html`<div class="hf-menu" data-menu=${cle}>
-    <button type="button" class="hf-outil hf-menu-bouton" data-menu-bouton=${cle} aria-expanded=${ouvert ? 'true' : 'false'} aria-controls=${'hf-menu-' + cle}
-      onClick=${() => app.setState({ menuPartager: ouvert ? false : cle })}>${libelle} <span aria-hidden="true">▾</span></button>
-    <div class="hf-menu-liste" id=${'hf-menu-' + cle} role="group" aria-label=${etiquette} hidden=${!ouvert}>${children}
+    <button type="button" class="hf-icone hf-menu-bouton" data-menu-bouton=${cle} aria-expanded=${ouvert ? 'true' : 'false'} aria-controls=${'hf-menu-' + cle}
+      aria-label=${libelle} title=${libelle}
+      onClick=${() => app.setState({ menuPartager: ouvert ? false : cle })}>${ICONES[cle]}</button>
+    <div class="hf-menu-liste" id=${'hf-menu-' + cle} role="group" aria-label=${etiquette} hidden=${!ouvert}><p class="hf-menu-titre" aria-hidden="true">${libelle}</p>${children}
       ${S.messageExport && ouvert ? html`<p class="hf-message-export" role="status">${S.messageExport}</p>` : null}
     </div>
   </div>`;

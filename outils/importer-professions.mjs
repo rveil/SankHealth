@@ -157,6 +157,13 @@ const FR = { territoire: '0-France entière', region: '00-Ensemble', departement
 const rpps = (prof, secteur, exercice, annee, extra = {}) => cellule(DEMO(prof), { ...FR, ...(secteur ? { secteur_activite: secteur } : {}), exercice, ...extra }, `effectif_${annee}`);
 const rppsMed = (exercice, annee, spec = '00-Ensemble') => cellule(DEMO('medecins'), { ...FR, specialites_agregees: spec, specialites: '00-Ensemble', exercice }, `effectif_${annee}`);
 const prive = groupe => cellule(SERIE, { secteur: 'Secteur Privé', groupe }, '2023');
+// ETP salariés 2023 des établissements privés aux tarifs privés (SAE, classement par mode de fixation des tarifs).
+const SAE_MFT = 'sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv';
+const mft = categorie => {
+  const l = fs.readFileSync(path.join(RACINE, SAE_MFT), 'utf8').trim().split('\n').map(x => x.split(';')).find(x => x[0] === '2023' && x[1] === 'tpr' && x[2] === categorie);
+  if (!l) throw new Error(`SAE par MFT : tpr ${categorie} 2023 absent`);
+  return +l[3];
+};
 const esaneEtp = ligne => cellule(ESANE, { ligne }, 'Effectifs salariés en équivalent temps plein');
 const bts = pcs => cellule(BTS, { ANNEE1: '2023', SEXE: 'E', PCS: pcs }, 'SALAIRE');
 
@@ -179,16 +186,18 @@ export function cles() {
   const mMed = nMed * sMed, tot = hm + hp + hd;
   const hosp = parts({ med_hospitaliers: mMed * hm / tot, ph_hospitaliers: mMed * hp / tot, cd_hospitaliers: mMed * hd / tot, sf_hospitalieres: nSf * sSf });
 
-  // Cliniques : effectifs salariés du secteur hospitalier privé (2023) × salaires du privé lucratif (2023).
+  // Cliniques (version 0.78.0, option C de docs/etude-statut-juridique.md) : ETP salariés de la SAE 2023 des
+  // établissements privés aux tarifs privés (lucratifs, non lucratifs ex-OQN et autres : classement par mode de
+  // fixation des tarifs, comme le montant des soins hospitaliers privés) × salaires du privé lucratif (2023).
   const cl = {
-    med: [prive('Médecins et assimilés'), lu(6274, F08, 'Médecins, chirurgiens-dentistes, 6 811 \\+4,8 6 915 \\+4,0 6 274')],
-    int: [prive('Internes'), 2400],
-    sf: [prive('Sages-femmes'), lu(3345, F08, 'Sages-femmes 3 569 \\+2,7 3 552 \\+4,7 3 345')],
-    ide: [prive('Infirmiers'), lu(2602, F08, 'Infirmiers 2 872 \\+2,2 2 625 \\+4,5 2 602')],
-    as: [prive('Aides-soignants'), lu(1911, F08, 'Aides soignants et agents 2 397 \\+4,4 1 988 \\+5,3 1 911')],
-    aps: [prive('dont Autres soignants'), lu(2292, F08, 'Personnel soignant 2 585 \\+3,2 2 372 \\+4,9 2 292')],
-    adm: [prive('Filière administrative'), lu(2282, F08, 'Personnel administratif 2 381 \\+5,2 2 551 \\+3,7 2 282')],
-    tech: [prive('dont Autres non soignants'), lu(2303, F08, 'Personnel technique et ouvrier 2 341 \\+4,8 2 507 \\+5,3 2 303')],
+    med: [mft('personnel_medical'), lu(6274, F08, 'Médecins, chirurgiens-dentistes, 6 811 \\+4,8 6 915 \\+4,0 6 274')],
+    int: [mft('internes'), 2400],
+    sf: [mft('sages_femmes'), lu(3345, F08, 'Sages-femmes 3 569 \\+2,7 3 552 \\+4,7 3 345')],
+    ide: [mft('infirmiers'), lu(2602, F08, 'Infirmiers 2 872 \\+2,2 2 625 \\+4,5 2 602')],
+    as: [mft('aides_soignants'), lu(1911, F08, 'Aides soignants et agents 2 397 \\+4,4 1 988 \\+5,3 1 911')],
+    aps: [mft('autres_soignants'), lu(2292, F08, 'Personnel soignant 2 585 \\+3,2 2 372 \\+4,9 2 292')],
+    adm: [mft('administratifs'), lu(2282, F08, 'Personnel administratif 2 381 \\+5,2 2 551 \\+3,7 2 282')],
+    tech: [mft('techniques'), lu(2303, F08, 'Personnel technique et ouvrier 2 341 \\+4,8 2 507 \\+5,3 2 303')],
   };
   const m = k => cl[k][0] * cl[k][1];
   const cliniques = parts({ med_cliniques: m('med'), med_internes: m('int'), sf_cliniques: m('sf'), ide_cliniques: m('ide'), as_cliniques: m('as'), aps_cliniques: m('aps'), adm_cliniques: m('adm') + m('tech') });
@@ -210,9 +219,9 @@ export function cles() {
       methode: `Masse salariale du personnel médical hospitalier public (bloc des médecins hospitaliers) répartie par effectifs × salaire mensuel net moyen en EQTP : médecins, chirurgiens-dentistes et pharmaciens ${f(nMed)} × ${f(sMed)} € ; sages-femmes ${f(nSf)} × ${f(sSf)} €. La première part est partagée selon les effectifs salariés hospitaliers du RPPS (médecins ${f(hm)}, pharmaciens ${f(hp)}, chirurgiens-dentistes ${f(hd)}), à salaire égal.`,
     },
     cliniques: {
-      valeurs: cliniques, ...commun, source: 'drees_effectifs_hosp_series',
-      reference: `DREES, effectifs salariés hospitaliers, séries longues (secteur privé, 31 décembre 2023) ; DREES, Les établissements de santé, édition 2026, fiche 08, tableau 1 (salaires nets 2023, colonne « secteur privé à but lucratif »), p. 2 du PDF`,
-      methode: `Salaires des cliniques répartis par effectifs salariés du secteur hospitalier privé × salaire mensuel net moyen du privé lucratif : médecins ${f(cl.med[0])} × ${f(cl.med[1])} € ; internes ${f(cl.int[0])} × ${f(cl.int[1])} € (hypothèse, comme pour le secteur public) ; sages-femmes ${f(cl.sf[0])} × ${f(cl.sf[1])} € ; infirmiers ${f(cl.ide[0])} × ${f(cl.ide[1])} € ; aides-soignants ${f(cl.as[0])} × ${f(cl.as[1])} € ; autres soignants ${f(cl.aps[0])} × ${f(cl.aps[1])} € ; filière administrative ${f(cl.adm[0])} × ${f(cl.adm[1])} € ; autres non soignants ${f(cl.tech[0])} × ${f(cl.tech[1])} €. Les effectifs du privé comprennent les établissements à but non lucratif hors ESPIC ; ce sont des personnes physiques et non des ETP.`,
+      valeurs: cliniques, ...commun, date_controle: '2026-12-20', source: 'drees_sae_bases',
+      reference: `DREES, SAE, bases statistiques 2023, établissements privés aux tarifs privés (lucratifs, non lucratifs ex-OQN et autres), ETP moyens annuels rémunérés des salariés par catégorie (extrait ${SAE_MFT}) ; DREES, Les établissements de santé, édition 2026, fiche 08, tableau 1 (salaires nets 2023, colonne « secteur privé à but lucratif »), p. 2 du PDF`,
+      methode: `Salaires des cliniques et autres privés aux tarifs privés répartis par ETP salariés de la SAE (établissements classés par mode de fixation des tarifs, comme le montant) × salaire mensuel net moyen du privé lucratif : médecins ${f(cl.med[0])} × ${f(cl.med[1])} € ; internes ${f(cl.int[0])} × ${f(cl.int[1])} € (hypothèse, comme pour le secteur public) ; sages-femmes ${f(cl.sf[0])} × ${f(cl.sf[1])} € ; infirmiers ${f(cl.ide[0])} × ${f(cl.ide[1])} € ; aides-soignants ${f(cl.as[0])} × ${f(cl.as[1])} € ; autres soignants ${f(cl.aps[0])} × ${f(cl.aps[1])} € ; personnel administratif ${f(cl.adm[0])} × ${f(cl.adm[1])} € ; personnel technique et ouvrier ${f(cl.tech[0])} × ${f(cl.tech[1])} €. Effectifs en ETP de la SAE ; les non lucratifs ex-OQN et à tarif d’autorité ou « autres » sont comptés avec les lucratifs (classement à valider).`,
     },
     officines: {
       valeurs: officines, ...commun, source: 'insee_bts_series',

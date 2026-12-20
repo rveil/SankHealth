@@ -21,7 +21,7 @@
 
 import { estIntermediaire, PANNEAUX_COLONNES } from './etat.js';
 import { etatZoom, aDesComposantes, modesProposes } from './navigation.js';
-import { amontCsbm } from './etat.js';
+import { amontCsbm, avalCsbm } from './etat.js';
 import { intermediairesPossibles } from './vue.js';
 
 // Colonnes qui ont un bouton « i » : identifiant de la fenêtre (panneau,
@@ -76,7 +76,7 @@ export function contenuColonne(modele, etat, colonne) {
 }
 
 const grapheAgrege = (modele, b) => modele.buildGraph(b.year, { perimetre: b.perimetre });
-const grapheDetaille = (modele, b) => modele.buildGraph(b.year, { perimetre: b.perimetre, detailFin: amontCsbm(b.perimetre), detailOff: b.perimetre !== 'ondam', detailDest: b.perimetre === 'csbm' });
+const grapheDetaille = (modele, b) => modele.buildGraph(b.year, { perimetre: b.perimetre, detailFin: amontCsbm(b.perimetre), detailOff: b.perimetre !== 'ondam', detailDest: avalCsbm(b.perimetre) });
 
 // ----- Financeurs : financeur › composante › … (CSBM) -----
 // Depuis la version 0.26.0, les composantes des financeurs détaillés
@@ -180,7 +180,7 @@ function offreurs(modele, b) {
 function destinations(modele, b) {
   // vue « Professions » (version 0.75.0) : professions › exercice (salariés, libéraux) › sous-professions
   if (b.perimetre === 'professions' && modele.METIERS) return professions(modele, b);
-  if (b.perimetre !== 'csbm') {
+  if (!avalCsbm(b.perimetre)) {
     return { colonne: 'destinations', niveaux: [], intro: null, groupes: [], vide: 'Les destinations (emploi des ressources des offreurs) ne sont estimées que pour la CSBM.' };
   }
   const agr = grapheAgrege(modele, b), det = grapheDetaille(modele, b);

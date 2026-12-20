@@ -20,12 +20,14 @@ import { libelleNoeudFiltre, libelleCourtFiltre } from '../vue.js';
 // Intitulés courts des menus, affichés sur les écrans moyens pour garder la
 // barre d'outils sur une ligne (version 0.72.0) ; le nom accessible garde l'intitulé complet.
 // « Style » : intitulé masqué sur ces écrans, la valeur (« Éditorial », « Daltonisme ») suffit.
-const TITRES_COURTS = { 'Offreurs de soins': 'Offreurs', 'Couleur des flux': 'Couleurs', Style: '' };
+const TITRES_COURTS = { 'Offreurs de soins': 'Offreurs', 'Lieu et mode d’exercice': 'Exercice', 'Couleur des flux': 'Couleurs', Style: '' };
 
 // Libellé du menu d'une colonne dans le périmètre.
 export const titreFiltre = (cle, perimetre) => {
   const c = COLONNES_NIVEAUX.find(x => x.cle === cle);
-  return perimetre !== 'csbm' && perimetre !== 'professions' && c.titreHorsCsbm ? c.titreHorsCsbm : c.titre;
+  // vue « Professionnels » (version 0.78.0) : colonne du milieu « Lieu et mode d'exercice »
+  if (perimetre === 'professions' && cle === 'off') return 'Lieu et mode d’exercice';
+  return !['csbm', 'professions', 'etablissements'].includes(perimetre) && c.titreHorsCsbm ? c.titreHorsCsbm : c.titre;
 };
 
 // Options d'un menu : [{ id, libelle, montant, profondeur, parent, groupe }], « Tous » en tête.

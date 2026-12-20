@@ -31,7 +31,7 @@ function champ(v) {
 // colonnes et les flux de financement sont dessinés.
 export function elementsAffiches(graphe, perimetre) {
   // vue « Pathologies » (version 0.46.0) : tous les nœuds et flux sont dessinés
-  const avecAval = perimetre === 'csbm' || perimetre === 'pathologies' || perimetre === 'professions';
+  const avecAval = perimetre === 'csbm' || perimetre === 'pathologies' || perimetre === 'professions' || perimetre === 'etablissements';
   const noeuds = Object.values(graphe.nodes)
     .filter(n => avecAval || n.col < 2)
     .sort((a, b) => a.col - b.col || (a.y != null && b.y != null ? a.y - b.y : 0));

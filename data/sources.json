@@ -45,7 +45,8 @@
     "Inspection générale des affaires sociales (IGAS)": {"court": "IGAS"},
     "Assemblée nationale": {"court": "Assemblée nationale"},
     "Caisse centrale de la Mutualité sociale agricole (CCMSA)": {"court": "MSA"},
-    "Journal officiel de la République française (DILA)": {"court": "Journal officiel"}
+    "Journal officiel de la République française (DILA)": {"court": "Journal officiel"},
+    "Fédération nationale des centres de santé (FNCS)": {"court": "FNCS"}
   },
   "sources": {
     "drees_cns": {
@@ -154,8 +155,9 @@
       "titre": "Projet de loi d’approbation des comptes de la sécurité sociale 2025, annexe 1 : rapport d’évaluation des politiques de sécurité sociale (REPSS) « Maladie »",
       "edition": "mai 2026",
       "url": "https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1113002/file/PLACSS%202025%20Annexe%201%20-%20REPSS%20Maladie%202026.pdf",
-      "date_consultation": "2026-12-07",
-      "note": "Précisions méthodologiques d’un indicateur de recours aux soins, p. 63 du PDF : les honoraires facturés dans les établissements hospitaliers privés « ont été exclus des dépenses de soins de ville et ont été au contraire affectés aux dépenses hospitalières », indice que les catégories de l’assurance maladie les rangent en ville. Extrait : sources/plfss/placss-2025-annexe1-repss-maladie-extrait.txt (voir LISEZMOI)."
+      "date_consultation": "2026-12-20",
+      "note": "Précisions méthodologiques d’un indicateur de recours aux soins, p. 63 du PDF : les honoraires facturés dans les établissements hospitaliers privés « ont été exclus des dépenses de soins de ville et ont été au contraire affectés aux dépenses hospitalières », indice que les catégories de l’assurance maladie les rangent en ville. Extrait : sources/plfss/placss-2025-annexe1-repss-maladie-extrait.txt (voir LISEZMOI).",
+      "consultations": ["2026-12-07", "2026-12-20"]
     },
     "ccss_2026_05": {
       "libelle": "Commission des comptes de la sécurité sociale — rapport de mai 2026",
@@ -298,8 +300,8 @@
       "titre": "Caractéristiques comptables, financières et d'emploi des entreprises en 2023 (Ésane) : principales caractéristiques au niveau sous-classe ; comptes de résultat au niveau groupe (secteurs G et Q)",
       "edition": "Ésane 2023, année 2023",
       "url": "https://www.insee.fr/fr/statistiques/8611562",
-      "date_consultation": "2026-12-08",
-      "consultations": ["2026-12-06", "2026-12-08"],
+      "date_consultation": "2026-12-20",
+      "consultations": ["2026-12-06", "2026-12-08", "2026-12-20"],
       "note": "Fichiers lus : DD_esane23m23ep_caracteristiques.xlsx (page 8611562), CR_NV_25_Sante_humaine_action_sociale_niveau_groupe_23m23.xlsx (page 8611630), CR_NV_16_Commerce_reparation_d_automobiles_et_de_motocycles_niveau_groupe_23m23.xlsx (page 8611612). Champ : entreprises marchandes. Les frais de personnel comprennent les cotisations personnelles de l'exploitant individuel (voir la source « insee_esane_definitions »). Fichiers parus le 18 septembre 2025, téléchargés de nouveau le 8 décembre 2026 : extraits et empreintes dans sources/insee/ (voir LISEZMOI)."
     },
     "drees_es2026_conso": {
@@ -604,8 +606,9 @@
       "titre": "Bases statistiques SAE : personnel médical et non médical rémunéré (tables Q20, Q21, Q23) et identification des établissements (table ID)",
       "edition": "Bases statistiques 2021 à 2025, jeu modifié le 18 décembre 2026, licence Ouverte 2.0",
       "url": "https://data.drees.solidarites-sante.gouv.fr/explore/dataset/708_bases-statistiques-sae/information/",
-      "date_consultation": "2026-12-19",
-      "note": "Effectifs salariés en ETP par statut juridique (public, privé à but non lucratif, privé à but lucratif) et grande catégorie, extraits par outils/extraire-sae.py dans sources/drees-sae/ (voir le LISEZMOI) ; onglet « Effectifs » des fiches des établissements de santé."
+      "date_consultation": "2026-12-20",
+      "note": "Effectifs salariés en ETP par statut juridique (public, privé à but non lucratif, privé à but lucratif) et grande catégorie, extraits par outils/extraire-sae.py dans sources/drees-sae/ (voir le LISEZMOI) ; onglet « Effectifs » des fiches des établissements de santé.",
+      "consultations": ["2026-12-19", "2026-12-20"]
     },
     "drees_demographie_ps": {
       "libelle": "DREES — La démographie des professionnels de santé depuis 2012 (RPPS)",
@@ -613,8 +616,8 @@
       "titre": "La démographie des professionnels de santé depuis 2012 — effectifs au 1er janvier par profession et mode d’exercice",
       "edition": "Fichiers RPPS 2012-2026 publiés le 2 juillet 2026 (jeu modifié le 17 novembre 2026)",
       "url": "https://data.drees.solidarites-sante.gouv.fr/explore/dataset/la-demographie-des-professionnels-de-sante-depuis-2012/information/",
-      "date_consultation": "2026-12-19",
-      "consultations": ["2026-12-06", "2026-12-19"],
+      "date_consultation": "2026-12-20",
+      "consultations": ["2026-12-06", "2026-12-19", "2026-12-20"],
       "note": "Pièces jointes « Médecins », « Masseurs-kinésithérapeutes », « Sages-femmes », « Chirurgiens-dentistes » (RPPS), onglet Effectifs. Pas de série infirmière au 1er janvier. Consultée de nouveau le 19 décembre 2026 (périmètre « Professions ») : extraits par département et par secteur d’activité, médecins, chirurgiens-dentistes, sages-femmes, pharmaciens, masseurs-kinésithérapeutes et infirmières, dans sources/drees-professions/ (voir le LISEZMOI). Feuilles « Densités » (pour 100 000 habitants) extraites le même jour pour la carte de la fenêtre « i » (data/carte.json)."
     },
     "drees_cns2026_f12": {
@@ -806,8 +809,9 @@
       "titre": "Document d’enregistrement universel 2024, incluant le rapport financier annuel",
       "edition": "exercice du 1er juillet 2023 au 30 juin 2024",
       "url": "https://www.ramsaysante.fr/sites/default/files/pdf/DEU-2024-30-10-24.pdf",
-      "date_consultation": "2026-12-07",
-      "note": "Note 4.2 « Informations relatives aux zones géographiques », ligne « France » : page 72 du PDF ; extrait conservé dans sources/groupes-cliniques/ (voir LISEZMOI). Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+      "date_consultation": "2026-12-20",
+      "note": "Note 4.2 « Informations relatives aux zones géographiques », ligne « France » : page 72 du PDF ; extrait conservé dans sources/groupes-cliniques/ (voir LISEZMOI). Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée.",
+      "consultations": ["2026-12-07", "2026-12-20"]
     },
     "ramsay_urd_2025": {
       "libelle": "Ramsay Santé — Document d’enregistrement universel 2025 (ESEF)",
@@ -824,8 +828,9 @@
       "titre": "Déclaration de performance extra-financière 2021",
       "edition": "exercice 2021",
       "url": "https://www.elsan.care/sites/default/files/DPEF%202021%20ELSAN%20INTERACTIVE_0.pdf",
-      "date_consultation": "2026-12-07",
-      "note": "Page 5 du PDF (chiffre d’affaires arrondi à 0,1 Md€) ; extrait conservé dans sources/groupes-cliniques/ (voir LISEZMOI). Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+      "date_consultation": "2026-12-20",
+      "note": "Page 5 du PDF (chiffre d’affaires arrondi à 0,1 Md€) ; extrait conservé dans sources/groupes-cliniques/ (voir LISEZMOI). Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée.",
+      "consultations": ["2026-12-07", "2026-12-20"]
     },
     "elsan_dpef_2022": {
       "libelle": "Elsan — Déclaration de performance extra-financière 2022",
@@ -833,8 +838,9 @@
       "titre": "Déclaration de performance extra-financière 2022",
       "edition": "exercice 2022",
       "url": "https://res.cloudinary.com/dpkkwt8w0/image/upload/DPEF%20ELSAN%202022_INTERACTIF.pdf",
-      "date_consultation": "2026-12-07",
-      "note": "Page 6 du PDF (chiffre d’affaires arrondi à 0,1 Md€) ; extrait conservé dans sources/groupes-cliniques/ (voir LISEZMOI). Lien publié sur la page RSE du site elsan.care. Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+      "date_consultation": "2026-12-20",
+      "note": "Page 6 du PDF (chiffre d’affaires arrondi à 0,1 Md€) ; extrait conservé dans sources/groupes-cliniques/ (voir LISEZMOI). Lien publié sur la page RSE du site elsan.care. Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée.",
+      "consultations": ["2026-12-07", "2026-12-20"]
     },
     "elsan_dpef_2023": {
       "libelle": "Elsan — Déclaration de performance extra-financière 2023",
@@ -842,8 +848,9 @@
       "titre": "Déclaration de performance extra-financière 2023",
       "edition": "exercice 2023",
       "url": "https://res.cloudinary.com/dpkkwt8w0/image/upload/DPEF%202023.pdf",
-      "date_consultation": "2026-12-07",
-      "note": "Page 7 du PDF (chiffre d’affaires arrondi à 0,1 Md€) ; extrait conservé dans sources/groupes-cliniques/ (voir LISEZMOI). Lien publié sur la page RSE du site elsan.care. Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+      "date_consultation": "2026-12-20",
+      "note": "Page 7 du PDF (chiffre d’affaires arrondi à 0,1 Md€) ; extrait conservé dans sources/groupes-cliniques/ (voir LISEZMOI). Lien publié sur la page RSE du site elsan.care. Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée.",
+      "consultations": ["2026-12-07", "2026-12-20"]
     },
     "elsan_rd_2024": {
       "libelle": "Elsan — Rapport de durabilité 2024",
@@ -851,8 +858,9 @@
       "titre": "Rapport de durabilité 2024",
       "edition": "exercice du 1er janvier au 31 décembre 2024",
       "url": "https://res.cloudinary.com/dpkkwt8w0/image/upload/Rapport%20de%20durabilit%C3%A9%20ELSAN%2024.pdf",
-      "date_consultation": "2026-12-07",
-      "note": "Page 6 du PDF (chiffre d’affaires arrondi à 0,1 Md€) ; extrait conservé dans sources/groupes-cliniques/ (voir LISEZMOI). Lien publié sur la page RSE du site elsan.care. Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+      "date_consultation": "2026-12-20",
+      "note": "Page 6 du PDF (chiffre d’affaires arrondi à 0,1 Md€) ; extrait conservé dans sources/groupes-cliniques/ (voir LISEZMOI). Lien publié sur la page RSE du site elsan.care. Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée.",
+      "consultations": ["2026-12-07", "2026-12-20"]
     },
     "elsan_rd_2025": {
       "libelle": "Elsan — Rapport de durabilité 2025",
@@ -860,8 +868,9 @@
       "titre": "Rapport de durabilité 2025",
       "edition": "exercice du 1er janvier au 31 décembre 2025",
       "url": "https://res.cloudinary.com/dpkkwt8w0/raw/upload/v1780559697/2026-06/RD%202025%20bd.pdf",
-      "date_consultation": "2026-12-07",
-      "note": "Page « Chiffres clés & palmarès », page 6 du PDF (chiffre d’affaires arrondi à 0,1 Md€, lu aussi sur le rendu de la page) ; extrait conservé dans sources/groupes-cliniques/ (voir LISEZMOI). Lien publié sur la page RSE du site elsan.care. Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+      "date_consultation": "2026-12-20",
+      "note": "Page « Chiffres clés & palmarès », page 6 du PDF (chiffre d’affaires arrondi à 0,1 Md€, lu aussi sur le rendu de la page) ; extrait conservé dans sources/groupes-cliniques/ (voir LISEZMOI). Lien publié sur la page RSE du site elsan.care. Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée.",
+      "consultations": ["2026-12-07", "2026-12-20"]
     },
     "vivalto_dpef_2023": {
       "libelle": "Vivalto Santé — Déclaration de performance extra-financière 2023",
@@ -869,8 +878,9 @@
       "titre": "Déclaration de performance extra-financière 2023",
       "edition": "exercice 2023",
       "url": "https://www.vivalto-sante.fr/sites/default/files/2025-12/Declaration-de-Performance-Extra-Financiere-2023-Vivalto-Sante.pdf",
-      "date_consultation": "2026-12-07",
-      "note": "Présentation du groupe par pays, page 6 du PDF : chiffre d’affaires des sites français, arrondi à 0,1 Md€ ; extrait conservé dans sources/groupes-cliniques/ (voir LISEZMOI). Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+      "date_consultation": "2026-12-20",
+      "note": "Présentation du groupe par pays, page 6 du PDF : chiffre d’affaires des sites français, arrondi à 0,1 Md€ ; extrait conservé dans sources/groupes-cliniques/ (voir LISEZMOI). Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée.",
+      "consultations": ["2026-12-07", "2026-12-20"]
     },
     "vivalto_dpef_2024": {
       "libelle": "Vivalto Santé — Déclaration de performance extra-financière 2024",
@@ -878,8 +888,9 @@
       "titre": "Déclaration de performance extra-financière 2024",
       "edition": "exercice 2024",
       "url": "https://www.vivalto-sante.fr/sites/default/files/2025-12/Declaration-de-Performance-Extra-Financiere-2024-Vivalto-Sante.pdf",
-      "date_consultation": "2026-12-07",
-      "note": "Présentation du groupe par pays, page 6 du PDF : chiffre d’affaires des sites français, arrondi à 0,1 Md€ ; extrait conservé dans sources/groupes-cliniques/ (voir LISEZMOI). Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+      "date_consultation": "2026-12-20",
+      "note": "Présentation du groupe par pays, page 6 du PDF : chiffre d’affaires des sites français, arrondi à 0,1 Md€ ; extrait conservé dans sources/groupes-cliniques/ (voir LISEZMOI). Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée.",
+      "consultations": ["2026-12-07", "2026-12-20"]
     },
     "almaviva_dpef_2023": {
       "libelle": "Almaviva Santé — Déclaration de performance extra-financière 2023",
@@ -887,8 +898,9 @@
       "titre": "Déclaration de performance extra-financière 2023",
       "edition": "exercice 2023",
       "url": "https://media-web-s3.s3.eu-west-par.io.cloud.ovh.net/2026/10/almaviva-sante-dpef-2023.pdf",
-      "date_consultation": "2026-12-07",
-      "note": "Modèle d’affaires, page 7 du PDF : « 558 millions € de chiffre d’affaires » pour 40 établissements en Île-de-France, en région Sud, en Corse et au Canada ; extrait conservé dans sources/groupes-cliniques/ (voir LISEZMOI). Lien publié sur la page « Politique RSE » du site almaviva-sante.fr. Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+      "date_consultation": "2026-12-20",
+      "note": "Modèle d’affaires, page 7 du PDF : « 558 millions € de chiffre d’affaires » pour 40 établissements en Île-de-France, en région Sud, en Corse et au Canada ; extrait conservé dans sources/groupes-cliniques/ (voir LISEZMOI). Lien publié sur la page « Politique RSE » du site almaviva-sante.fr. Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée.",
+      "consultations": ["2026-12-07", "2026-12-20"]
     },
     "almaviva_dpef_2024": {
       "libelle": "Almaviva Santé — Déclaration de performance extra-financière 2024",
@@ -896,8 +908,9 @@
       "titre": "2024 Déclaration de performance extra financière",
       "edition": "exercice 2024",
       "url": "https://master.almaviva-sante.com/upload/DPEF-2024.pdf",
-      "date_consultation": "2026-12-07",
-      "note": "Modèle d’affaires, page 10 du PDF : « 603 millions € — Chiffre d’affaires* », « * Périmètre DPEF et inclusion des établissements situés au Canada et à Gap » ; périmètre de la déclaration page 8 (établissements acquis avant le 1er janvier 2024, hors Canada, Guadeloupe, Lyon et Gap). Même fichier (même empreinte) que celui lié depuis la page « Politique RSE » du site almaviva-sante.fr. Extrait conservé dans sources/groupes-cliniques/ (voir LISEZMOI). Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+      "date_consultation": "2026-12-20",
+      "note": "Modèle d’affaires, page 10 du PDF : « 603 millions € — Chiffre d’affaires* », « * Périmètre DPEF et inclusion des établissements situés au Canada et à Gap » ; périmètre de la déclaration page 8 (établissements acquis avant le 1er janvier 2024, hors Canada, Guadeloupe, Lyon et Gap). Même fichier (même empreinte) que celui lié depuis la page « Politique RSE » du site almaviva-sante.fr. Extrait conservé dans sources/groupes-cliniques/ (voir LISEZMOI). Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée.",
+      "consultations": ["2026-12-07", "2026-12-20"]
     },
     "hcl_cc_2021": {
       "libelle": "Hospices civils de Lyon — chiffres clés 2021",
@@ -1103,8 +1116,8 @@
       "titre": "Les dépenses de santé en 2025 — Résultats des comptes de la santé — Édition 2026 (Panoramas de la DREES)",
       "edition": "Édition 2026, parue le 1er octobre 2026 (PDF de 265 pages, créé le 30 septembre 2026)",
       "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-09/Les%20d%C3%A9penses%20de%20sant%C3%A9%20en%202025_1.pdf",
-      "date_consultation": "2026-12-08",
-      "consultations": ["2026-12-07", "2026-12-08"],
+      "date_consultation": "2026-12-20",
+      "consultations": ["2026-12-07", "2026-12-08", "2026-12-20"],
       "note": "Décomposition de chaque offreur par mode de rémunération : fiches 9, 11 à 16 et 18 à 21 (tableaux cités par chaque valeur, numéros de page du PDF de l’ouvrage). Extrait des pages dans sources/drees-fiches/cns-2026-ouvrage-remunerations-extrait.txt (voir LISEZMOI). Licence Ouverte 2.0 (Etalab)."
     },
     "plfss_2026_annexe6": {
@@ -1216,8 +1229,9 @@
       "titre": "Améliorer la qualité du système de santé et maîtriser les dépenses : propositions de l’Assurance Maladie pour 2025 (rapport charges et produits)",
       "edition": "Juillet 2024 (425 pages)",
       "url": "https://www.assurance-maladie.ameli.fr/etudes-et-donnees/2024-rapport-propositions-pour-2025-charges-produits",
-      "date_consultation": "2026-12-08",
-      "note": "PDF fourni par l’auteur (le site assurance-maladie.ameli.fr opposait une vérification anti-robot aux requêtes automatiques) ; publié par la Cnam, rubrique des rapports « Charges et produits ». Rémunération spécifique des centres de santé au titre de 2021, 2022 et 2023 (p. 212 du PDF) et par type de centre en 2023 (tableau 22, p. 212) ; ACI des maisons de santé au titre de 2023 (tableau 25, p. 216). Extrait dans sources/assurance-maladie-rapports/ (voir LISEZMOI). Adresse : page de publication du rapport dans la rubrique « Études et données » du site de l’Assurance Maladie, adresse stable d’une édition à l’autre (même forme pour les éditions pour 2026 et pour 2027 : « 2025-rapport-propositions-pour-2026-charges-produits », « 2026-rapport-propositions-pour-2027-charges-produits »), relevée le 13 décembre 2026 dans l’index d’un moteur de recherche ; elle remplace l’adresse directe du PDF (« sites/default/files/2024-07_rapport-propositions-pour-2025_assurance-maladie.pdf », nom du fichier diffusé), que le site peut déplacer. Le site oppose toujours une vérification anti-robot aux requêtes automatiques (403 les 11 et 13 décembre 2026) : la page n’a pas été ouverte par automate. Le libellé « pour 2025 » est celui du rapport : propositions pour l’année 2025, publiées en juillet 2024."
+      "date_consultation": "2026-12-20",
+      "note": "PDF fourni par l’auteur (le site assurance-maladie.ameli.fr opposait une vérification anti-robot aux requêtes automatiques) ; publié par la Cnam, rubrique des rapports « Charges et produits ». Rémunération spécifique des centres de santé au titre de 2021, 2022 et 2023 (p. 212 du PDF) et par type de centre en 2023 (tableau 22, p. 212) ; ACI des maisons de santé au titre de 2023 (tableau 25, p. 216). Extrait dans sources/assurance-maladie-rapports/ (voir LISEZMOI). Adresse : page de publication du rapport dans la rubrique « Études et données » du site de l’Assurance Maladie, adresse stable d’une édition à l’autre (même forme pour les éditions pour 2026 et pour 2027 : « 2025-rapport-propositions-pour-2026-charges-produits », « 2026-rapport-propositions-pour-2027-charges-produits »), relevée le 13 décembre 2026 dans l’index d’un moteur de recherche ; elle remplace l’adresse directe du PDF (« sites/default/files/2024-07_rapport-propositions-pour-2025_assurance-maladie.pdf », nom du fichier diffusé), que le site peut déplacer. Le site oppose toujours une vérification anti-robot aux requêtes automatiques (403 les 11 et 13 décembre 2026) : la page n’a pas été ouverte par automate. Le libellé « pour 2025 » est celui du rapport : propositions pour l’année 2025, publiées en juillet 2024.",
+      "consultations": ["2026-12-08", "2026-12-20"]
     },
     "cnam_charges_produits_2024": {
       "libelle": "Assurance Maladie — Rapport « Charges et produits » pour 2024 (juillet 2023)",
@@ -1225,8 +1239,9 @@
       "titre": "Améliorer la qualité du système de santé et maîtriser les dépenses : propositions de l’Assurance Maladie pour 2024 (rapport charges et produits)",
       "edition": "Juillet 2023 (333 pages)",
       "url": null,
-      "date_consultation": "2026-12-08",
-      "note": "PDF fourni par l’auteur le 8 décembre 2026 (2023-07_rapport-propositions-pour-2024_assurance-maladie.pdf ; le site assurance-maladie.ameli.fr oppose une vérification anti-robot aux requêtes automatiques : adresse de publication non vérifiée). Avenant 9 à la convention des infirmiers et infirmiers en pratique avancée : p. 183 du PDF. Extrait et empreintes dans sources/assurance-maladie-rapports/ (voir LISEZMOI)."
+      "date_consultation": "2026-12-20",
+      "note": "PDF fourni par l’auteur le 8 décembre 2026 (2023-07_rapport-propositions-pour-2024_assurance-maladie.pdf ; le site assurance-maladie.ameli.fr oppose une vérification anti-robot aux requêtes automatiques : adresse de publication non vérifiée). Avenant 9 à la convention des infirmiers et infirmiers en pratique avancée : p. 183 du PDF. Extrait et empreintes dans sources/assurance-maladie-rapports/ (voir LISEZMOI).",
+      "consultations": ["2026-12-08", "2026-12-20"]
     },
     "jo_infirmiers_avenant7": {
       "libelle": "Journal officiel — Avenant n° 7 à la convention des infirmiers",
@@ -1277,8 +1292,8 @@
       "titre": "Le dispositif du médecin traitant, communication à la commission des affaires sociales de l’Assemblée nationale",
       "edition": "Septembre 2026",
       "url": "https://www.ccomptes.fr/sites/default/files/2026-09/20260930-Dispositif-du-medecin-traitant.pdf",
-      "date_consultation": "2026-12-08",
-      "consultations": ["2026-12-07", "2026-12-08"],
+      "date_consultation": "2026-12-20",
+      "consultations": ["2026-12-07", "2026-12-08", "2026-12-20"],
       "note": "ACI des maisons de santé en 2024 (181 M€, p. 91 du PDF) ; rémunérations forfaitaires collectives des centres médicaux et polyvalents en 2024 (74 M€, p. 91). Extrait dans sources/ccomptes/ (voir LISEZMOI)."
     },
     "senat_2025_cpts": {
@@ -1552,6 +1567,78 @@
       "url": "https://www.carmf.fr/page.php?page=chiffrescles/stats/2026/revenu-non-salarie.htm",
       "date_consultation": "2026-12-19",
       "note": "Aucune licence déclarée : reprise avec citation de la source. Extrait des agrégats dans sources/carmf/."
+    },
+    "placss_2023_repss_maladie": {
+      "libelle": "PLACSS 2023, annexe 1 — Rapport d’évaluation des politiques de sécurité sociale « Maladie »",
+      "organisme": "Direction de la sécurité sociale et direction générale de l’offre de soins (annexes du PLFSS)",
+      "titre": "Projet de loi d’approbation des comptes de la sécurité sociale 2023, annexe 1 : rapport d’évaluation des politiques de sécurité sociale (REPSS) « Maladie »",
+      "edition": "mai 2024",
+      "url": "https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/PLACSS/2023/PLACSS_REPSS-2023_Maladie.pdf",
+      "date_consultation": "2026-12-20",
+      "note": "CPTS en fonctionnement (contrat ACI signé) en janvier 2024, tableau 1, p. 159 du PDF. Extrait : sources/plfss/placss-2023-annexe1-repss-maladie-extrait.txt (voir LISEZMOI)."
+    },
+    "fncs_observatoire_cds": {
+      "libelle": "Observatoire des centres de santé — tableaux nationaux 2022 à 2025 (publiés par la FNCS)",
+      "organisme": "Fédération nationale des centres de santé (FNCS)",
+      "titre": "Chiffres nationaux de l’observatoire des centres de santé (ministère de la santé, plateforme e-CDS de l’ATIH), tableurs nationaux publiés par la FNCS",
+      "edition": "Tableurs publiés de 2023 à 2026 (exercices 2022 à 2025)",
+      "url": "https://www.fncs.org/2026-les-chiffres-nationaux-de-l-observatoire-des-cds",
+      "date_consultation": "2026-12-20",
+      "note": "Onglet « Implantation », ligne 12 (total par type de centre). Conditions d’utilisation du site restrictives, recopiées dans sources/fncs/LISEZMOI.md : réutilisation des chiffres avec citation, à faire valider. Extrait : sources/fncs/observatoire-cds-2022-2025-extrait.txt."
+    },
+    "ccomptes_2026_ralfss_transports": {
+      "libelle": "Cour des comptes — La sécurité sociale 2026 (RALFSS), chapitre VII : transports de patients",
+      "organisme": "Cour des comptes",
+      "titre": "Rapport sur l’application des lois de financement de la sécurité sociale 2026, chapitre VII « Les transports de patients à la charge de l’assurance-maladie »",
+      "edition": "mai 2026",
+      "url": "https://www.ccomptes.fr/sites/default/files/2026-05/20260527-RALFSS-2026-7-Transports-patients-a-la-charge-de-l-assurance-maladie.pdf",
+      "date_consultation": "2026-12-20",
+      "note": "Taxis conventionnés en 2024 (39 112 véhicules), p. 16 du PDF ; parc par type, p. 4. Extrait : sources/ccomptes/ralfss-2026-ch7-transports-extrait.txt."
+    },
+    "senat_2023_penuries": {
+      "libelle": "Sénat — Pénurie de médicaments, rapport de commission d’enquête n° 828 (juillet 2023)",
+      "organisme": "Sénat",
+      "titre": "Pénurie de médicaments : trouver d’urgence le bon remède, rapport n° 828 (2022-2023), tomes I et II",
+      "edition": "4 juillet 2023",
+      "url": "https://www.senat.fr/rap/r22-828-1/r22-828-11.pdf",
+      "date_consultation": "2026-12-20",
+      "note": "Nombre de grossistes-répartiteurs autorisés (environ 235, estimation de l’ANSM), tome I, p. 192 du PDF. Extrait : sources/senat/r22-828-penuries-repartiteurs-extrait.txt."
+    },
+    "senat_2025_ipa": {
+      "libelle": "Sénat — Rapport n° 557 (2024-2025) sur la proposition de loi relative à la profession d’infirmier",
+      "organisme": "Sénat",
+      "titre": "Rapport n° 557 (2024-2025) de la commission des affaires sociales sur la proposition de loi relative à la profession d’infirmier",
+      "edition": "29 avril 2025",
+      "url": "https://www.senat.fr/rap/l24-557/l24-5571.pdf",
+      "date_consultation": "2026-12-20",
+      "note": "IPA inscrits au tableau de l’Ordre national des infirmiers (ensemble et libéraux ou mixtes), p. 55 du PDF ; date des données non précisée. Extrait : sources/senat/l24-557-ipa-extrait.txt."
+    },
+    "ccomptes_2023_ipa": {
+      "libelle": "Cour des comptes — Les infirmiers en pratique avancée, audit flash (juillet 2023)",
+      "organisme": "Cour des comptes",
+      "titre": "Les infirmiers en pratique avancée : une évolution nécessaire, des freins puissants à lever, audit flash",
+      "edition": "juillet 2023",
+      "url": "https://www.ccomptes.fr/system/files/2023-07/20230705-Infirmiers-en-pratique-avancee.pdf",
+      "date_consultation": "2026-12-20",
+      "note": "IPA libéraux fin août 2022, p. 16 du PDF. Extrait : sources/ccomptes/audit-flash-ipa-2023-extrait.txt."
+    },
+    "drees_es2026_f02": {
+      "libelle": "DREES — Les établissements de santé, édition 2026, fiche 02 (capacités d’accueil)",
+      "organisme": "Direction de la recherche, des études, de l’évaluation et des statistiques (DREES)",
+      "titre": "Les établissements de santé en 2024, édition 2026, fiche 02 « Les capacités d’accueil en hospitalisation complète et partielle » (PDF et tableur)",
+      "edition": "juillet 2026",
+      "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-07/ES%202026%20-%20Fiche%2002%20-%20Les%20capacit%C3%A9s%20d%E2%80%99accueil%20en%20hospitalisation%20compl%C3%A8te%20et%20partielle.pdf",
+      "date_consultation": "2026-12-20",
+      "note": "Lits d’USLD au 31 décembre, 2013 à 2024 (onglet « ES2026_F02_graphique1 »). Extraits : sources/drees-fiches/es-2026-fiche02-extrait.txt et es-2026-fiche02-xlsx-extrait.csv."
+    },
+    "drees_er1394": {
+      "libelle": "DREES — Études et résultats n° 1394 (octobre 2026) : lits et places en 2025",
+      "organisme": "Direction de la recherche, des études, de l’évaluation et des statistiques (DREES)",
+      "titre": "Établissements de santé : baisse modérée des lits en 2025 et progression des places d’hospitalisation, Études et résultats n° 1394",
+      "edition": "28 octobre 2026",
+      "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-10/ER1394_SAE.xlsx",
+      "date_consultation": "2026-12-20",
+      "note": "Lits de soins de longue durée au 31 décembre 2025 (provisoire), onglet « Tableau complémentaire B ». Extrait : sources/drees-fiches/er1394-xlsx-extrait.csv."
     }
   }
 }

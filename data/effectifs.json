@@ -1,0 +1,3598 @@
+{
+  "description": "Onglet « Effectifs » des fiches, extension de la version 0.78.0 (outils/importer-effectifs.mjs) : effectifs par mode d’exercice et spécialité détaillée (RPPS, ADELI), Ésane, groupes de cliniques, nombre de structures, et textes des encarts « Champ différent du bloc » par périmètre. Les repères de la version 0.76.1 sont dans data/professions.json.",
+  "a_valider": true,
+  "rpps_exercices": {
+    "medecins": {
+      "ensemble": {
+        "valeurs": {"2021": 227946, "2022": 228858, "2023": 230143, "2024": 233416, "2025": 237214, "2026": 242185},
+        "unite": "personnes",
+        "annee": 2026,
+        "statut": "officiel",
+        "source": "drees_demographie_ps",
+        "reference": "DREES, La démographie des professionnels de santé depuis 2012, RPPS, effectifs au 1er janvier, France entière, exercice « Ensemble » (extrait sources/drees-professions/demographie-medecins-2021-2026.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "liberal": {
+        "valeurs": {"2021": 100428, "2022": 100099, "2023": 100417, "2024": 100117, "2025": 100739, "2026": 101088},
+        "unite": "personnes",
+        "annee": 2026,
+        "statut": "officiel",
+        "source": "drees_demographie_ps",
+        "reference": "DREES, La démographie des professionnels de santé depuis 2012, RPPS, effectifs au 1er janvier, France entière, exercice « Libéral » (extrait sources/drees-professions/demographie-medecins-2021-2026.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "mixte": {
+        "valeurs": {"2021": 27470, "2022": 27411, "2023": 27710, "2024": 29120, "2025": 29759, "2026": 32089},
+        "unite": "personnes",
+        "annee": 2026,
+        "statut": "officiel",
+        "source": "drees_demographie_ps",
+        "reference": "DREES, La démographie des professionnels de santé depuis 2012, RPPS, effectifs au 1er janvier, France entière, exercice « Mixte » (extrait sources/drees-professions/demographie-medecins-2021-2026.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "salarie_hospitalier": {
+        "valeurs": {"2021": 67936, "2022": 69060, "2023": 69122, "2024": 70312, "2025": 72283, "2026": 73887},
+        "unite": "personnes",
+        "annee": 2026,
+        "statut": "officiel",
+        "source": "drees_demographie_ps",
+        "reference": "DREES, La démographie des professionnels de santé depuis 2012, RPPS, effectifs au 1er janvier, France entière, exercice « Salarié hospitalier » (extrait sources/drees-professions/demographie-medecins-2021-2026.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "autre_salarie": {
+        "valeurs": {"2021": 32112, "2022": 32288, "2023": 32894, "2024": 33867, "2025": 34433, "2026": 35121},
+        "unite": "personnes",
+        "annee": 2026,
+        "statut": "officiel",
+        "source": "drees_demographie_ps",
+        "reference": "DREES, La démographie des professionnels de santé depuis 2012, RPPS, effectifs au 1er janvier, France entière, exercice « Autre Salarié » (extrait sources/drees-professions/demographie-medecins-2021-2026.csv)",
+        "date_controle": "2026-12-20"
+      }
+    },
+    "dentistes": {
+      "ensemble": {
+        "valeurs": {"2021": 43134, "2022": 44154, "2023": 45249, "2024": 45779, "2025": 47636, "2026": 48690},
+        "unite": "personnes",
+        "annee": 2026,
+        "statut": "officiel",
+        "source": "drees_demographie_ps",
+        "reference": "DREES, La démographie des professionnels de santé depuis 2012, RPPS, effectifs au 1er janvier, France entière, exercice « Ensemble » (extrait sources/drees-professions/demographie-dentistes-2021-2026.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "liberal": {
+        "valeurs": {"2021": 34010, "2022": 34246, "2023": 34524, "2024": 34447, "2025": 35464, "2026": 36259},
+        "unite": "personnes",
+        "annee": 2026,
+        "statut": "officiel",
+        "source": "drees_demographie_ps",
+        "reference": "DREES, La démographie des professionnels de santé depuis 2012, RPPS, effectifs au 1er janvier, France entière, exercice « Libéral » (extrait sources/drees-professions/demographie-dentistes-2021-2026.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "mixte": {
+        "valeurs": {"2021": 2885, "2022": 2989, "2023": 3122, "2024": 3205, "2025": 3672, "2026": 3824},
+        "unite": "personnes",
+        "annee": 2026,
+        "statut": "officiel",
+        "source": "drees_demographie_ps",
+        "reference": "DREES, La démographie des professionnels de santé depuis 2012, RPPS, effectifs au 1er janvier, France entière, exercice « Mixte » (extrait sources/drees-professions/demographie-dentistes-2021-2026.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "salarie_hospitalier": {
+        "valeurs": {"2021": 412, "2022": 425, "2023": 481, "2024": 509, "2025": 557, "2026": 547},
+        "unite": "personnes",
+        "annee": 2026,
+        "statut": "officiel",
+        "source": "drees_demographie_ps",
+        "reference": "DREES, La démographie des professionnels de santé depuis 2012, RPPS, effectifs au 1er janvier, France entière, exercice « Salarié hospitalier » (extrait sources/drees-professions/demographie-dentistes-2021-2026.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "autre_salarie": {
+        "valeurs": {"2021": 5827, "2022": 6494, "2023": 7122, "2024": 7618, "2025": 7943, "2026": 8060},
+        "unite": "personnes",
+        "annee": 2026,
+        "statut": "officiel",
+        "source": "drees_demographie_ps",
+        "reference": "DREES, La démographie des professionnels de santé depuis 2012, RPPS, effectifs au 1er janvier, France entière, exercice « Autre Salarié » (extrait sources/drees-professions/demographie-dentistes-2021-2026.csv)",
+        "date_controle": "2026-12-20"
+      }
+    },
+    "sages_femmes": {
+      "ensemble": {
+        "valeurs": {"2021": 23541, "2022": 23764, "2023": 24354, "2024": 25404, "2025": 25760, "2026": 26428},
+        "unite": "personnes",
+        "annee": 2026,
+        "statut": "officiel",
+        "source": "drees_demographie_ps",
+        "reference": "DREES, La démographie des professionnels de santé depuis 2012, RPPS, effectifs au 1er janvier, France entière, exercice « Ensemble » (extrait sources/drees-professions/demographie-sages-femmes-2021-2026.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "liberal": {
+        "valeurs": {"2021": 5471, "2022": 5915, "2023": 6219, "2024": 6352, "2025": 6593, "2026": 6925},
+        "unite": "personnes",
+        "annee": 2026,
+        "statut": "officiel",
+        "source": "drees_demographie_ps",
+        "reference": "DREES, La démographie des professionnels de santé depuis 2012, RPPS, effectifs au 1er janvier, France entière, exercice « Libéral » (extrait sources/drees-professions/demographie-sages-femmes-2021-2026.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "mixte": {
+        "valeurs": {"2021": 2458, "2022": 2432, "2023": 2475, "2024": 2607, "2025": 2614, "2026": 2690},
+        "unite": "personnes",
+        "annee": 2026,
+        "statut": "officiel",
+        "source": "drees_demographie_ps",
+        "reference": "DREES, La démographie des professionnels de santé depuis 2012, RPPS, effectifs au 1er janvier, France entière, exercice « Mixte » (extrait sources/drees-professions/demographie-sages-femmes-2021-2026.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "salarie_hospitalier": {
+        "valeurs": {"2021": 13573, "2022": 13253, "2023": 13367, "2024": 13873, "2025": 13830, "2026": 13953},
+        "unite": "personnes",
+        "annee": 2026,
+        "statut": "officiel",
+        "source": "drees_demographie_ps",
+        "reference": "DREES, La démographie des professionnels de santé depuis 2012, RPPS, effectifs au 1er janvier, France entière, exercice « Salarié hospitalier » (extrait sources/drees-professions/demographie-sages-femmes-2021-2026.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "autre_salarie": {
+        "valeurs": {"2021": 2039, "2022": 2164, "2023": 2293, "2024": 2572, "2025": 2723, "2026": 2860},
+        "unite": "personnes",
+        "annee": 2026,
+        "statut": "officiel",
+        "source": "drees_demographie_ps",
+        "reference": "DREES, La démographie des professionnels de santé depuis 2012, RPPS, effectifs au 1er janvier, France entière, exercice « Autre Salarié » (extrait sources/drees-professions/demographie-sages-femmes-2021-2026.csv)",
+        "date_controle": "2026-12-20"
+      }
+    },
+    "pharmaciens": {
+      "ensemble": {
+        "valeurs": {"2021": 73427, "2022": 73574, "2023": 73381, "2024": 74227, "2025": 74554, "2026": 75335},
+        "unite": "personnes",
+        "annee": 2026,
+        "statut": "officiel",
+        "source": "drees_demographie_ps",
+        "reference": "DREES, La démographie des professionnels de santé depuis 2012, RPPS, effectifs au 1er janvier, France entière, exercice « Ensemble » (extrait sources/drees-professions/demographie-pharmaciens-2021-2026.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "liberal": {
+        "valeurs": {"2021": 28984, "2022": 28482, "2023": 28163, "2024": 27869, "2025": 27468, "2026": 27146},
+        "unite": "personnes",
+        "annee": 2026,
+        "statut": "officiel",
+        "source": "drees_demographie_ps",
+        "reference": "DREES, La démographie des professionnels de santé depuis 2012, RPPS, effectifs au 1er janvier, France entière, exercice « Libéral » (extrait sources/drees-professions/demographie-pharmaciens-2021-2026.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "mixte": {
+        "valeurs": {"2021": 148, "2022": 149, "2023": 142, "2024": 156, "2025": 138, "2026": 148},
+        "unite": "personnes",
+        "annee": 2026,
+        "statut": "officiel",
+        "source": "drees_demographie_ps",
+        "reference": "DREES, La démographie des professionnels de santé depuis 2012, RPPS, effectifs au 1er janvier, France entière, exercice « Mixte » (extrait sources/drees-professions/demographie-pharmaciens-2021-2026.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "salarie_hospitalier": {
+        "valeurs": {"2021": 9113, "2022": 9386, "2023": 9452, "2024": 9546, "2025": 9724, "2026": 9991},
+        "unite": "personnes",
+        "annee": 2026,
+        "statut": "officiel",
+        "source": "drees_demographie_ps",
+        "reference": "DREES, La démographie des professionnels de santé depuis 2012, RPPS, effectifs au 1er janvier, France entière, exercice « Salarié hospitalier » (extrait sources/drees-professions/demographie-pharmaciens-2021-2026.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "autre_salarie": {
+        "valeurs": {"2021": 35182, "2022": 35557, "2023": 35624, "2024": 36656, "2025": 37224, "2026": 38050},
+        "unite": "personnes",
+        "annee": 2026,
+        "statut": "officiel",
+        "source": "drees_demographie_ps",
+        "reference": "DREES, La démographie des professionnels de santé depuis 2012, RPPS, effectifs au 1er janvier, France entière, exercice « Autre Salarié » (extrait sources/drees-professions/demographie-pharmaciens-2021-2026.csv)",
+        "date_controle": "2026-12-20"
+      }
+    },
+    "kines": {
+      "ensemble": {
+        "valeurs": {"2021": 94895, "2022": 97241, "2023": 100569, "2024": 104231, "2025": 108033, "2026": 111384},
+        "unite": "personnes",
+        "annee": 2026,
+        "statut": "officiel",
+        "source": "drees_demographie_ps",
+        "reference": "DREES, La démographie des professionnels de santé depuis 2012, RPPS, effectifs au 1er janvier, France entière, exercice « Ensemble » (extrait sources/drees-professions/demographie-kines-2021-2026.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "liberal": {
+        "valeurs": {"2021": 76004, "2022": 78047, "2023": 81000, "2024": 83869, "2025": 87044, "2026": 90084},
+        "unite": "personnes",
+        "annee": 2026,
+        "statut": "officiel",
+        "source": "drees_demographie_ps",
+        "reference": "DREES, La démographie des professionnels de santé depuis 2012, RPPS, effectifs au 1er janvier, France entière, exercice « Libéral » (extrait sources/drees-professions/demographie-kines-2021-2026.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "mixte": {
+        "valeurs": {"2021": 2359, "2022": 2370, "2023": 2487, "2024": 2705, "2025": 2773, "2026": 2812},
+        "unite": "personnes",
+        "annee": 2026,
+        "statut": "officiel",
+        "source": "drees_demographie_ps",
+        "reference": "DREES, La démographie des professionnels de santé depuis 2012, RPPS, effectifs au 1er janvier, France entière, exercice « Mixte » (extrait sources/drees-professions/demographie-kines-2021-2026.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "salarie_hospitalier": {
+        "valeurs": {"2021": 12037, "2022": 12261, "2023": 12357, "2024": 12604, "2025": 12968, "2026": 12955},
+        "unite": "personnes",
+        "annee": 2026,
+        "statut": "officiel",
+        "source": "drees_demographie_ps",
+        "reference": "DREES, La démographie des professionnels de santé depuis 2012, RPPS, effectifs au 1er janvier, France entière, exercice « Salarié hospitalier » (extrait sources/drees-professions/demographie-kines-2021-2026.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "autre_salarie": {
+        "valeurs": {"2021": 4495, "2022": 4563, "2023": 4724, "2024": 5054, "2025": 5248, "2026": 5532},
+        "unite": "personnes",
+        "annee": 2026,
+        "statut": "officiel",
+        "source": "drees_demographie_ps",
+        "reference": "DREES, La démographie des professionnels de santé depuis 2012, RPPS, effectifs au 1er janvier, France entière, exercice « Autre Salarié » (extrait sources/drees-professions/demographie-kines-2021-2026.csv)",
+        "date_controle": "2026-12-20"
+      }
+    }
+  },
+  "specialites": {
+    "orthopedie": {
+      "valeurs": {"2021": 3628, "2022": 3723, "2023": 3809, "2024": 4038, "2025": 4150, "2026": 4271},
+      "unite": "personnes",
+      "annee": 2026,
+      "statut": "officiel",
+      "source": "drees_demographie_ps",
+      "reference": "DREES, La démographie des professionnels de santé depuis 2012, RPPS, feuille « Effectifs par spécialités », « SM08 Chirurgie orthopédique et traumatologie », effectifs au 1er janvier, tous modes d’exercice (extrait sources/drees-professions/rpps-medecins-specialites-detaillees-france.csv)",
+      "date_controle": "2026-12-20"
+    },
+    "medecine_nucleaire": {
+      "valeurs": {"2021": 800, "2022": 811, "2023": 830, "2024": 849, "2025": 875, "2026": 907},
+      "unite": "personnes",
+      "annee": 2026,
+      "statut": "officiel",
+      "source": "drees_demographie_ps",
+      "reference": "DREES, La démographie des professionnels de santé depuis 2012, RPPS, feuille « Effectifs par spécialités », « SM28 Médecine nucléaire », effectifs au 1er janvier, tous modes d’exercice (extrait sources/drees-professions/rpps-medecins-specialites-detaillees-france.csv)",
+      "date_controle": "2026-12-20"
+    },
+    "oncologie_radiotherapie": {
+      "valeurs": {"2021": 840, "2022": 875, "2023": 921, "2024": 976, "2025": 1020, "2026": 1076},
+      "unite": "personnes",
+      "annee": 2026,
+      "statut": "officiel",
+      "source": "drees_demographie_ps",
+      "reference": "DREES, La démographie des professionnels de santé depuis 2012, RPPS, feuille « Effectifs par spécialités », « SM37 Oncologie option radiothérapie », effectifs au 1er janvier, tous modes d’exercice (extrait sources/drees-professions/rpps-medecins-specialites-detaillees-france.csv)",
+      "date_controle": "2026-12-20"
+    },
+    "radiodiagnostic": {
+      "valeurs": {"2021": 8907, "2022": 9038, "2023": 9140, "2024": 9286, "2025": 9342, "2026": 9347},
+      "unite": "personnes",
+      "annee": 2026,
+      "statut": "officiel",
+      "source": "drees_demographie_ps",
+      "reference": "DREES, La démographie des professionnels de santé depuis 2012, RPPS, feuille « Effectifs par spécialités », « SM44 Radio-diagnostic », effectifs au 1er janvier, tous modes d’exercice (extrait sources/drees-professions/rpps-medecins-specialites-detaillees-france.csv)",
+      "date_controle": "2026-12-20"
+    },
+    "radiotherapie": {
+      "valeurs": {"2021": 159, "2022": 141, "2023": 126, "2024": 111, "2025": 99, "2026": 83},
+      "unite": "personnes",
+      "annee": 2026,
+      "statut": "officiel",
+      "source": "drees_demographie_ps",
+      "reference": "DREES, La démographie des professionnels de santé depuis 2012, RPPS, feuille « Effectifs par spécialités », « SM45 Radio-thérapie », effectifs au 1er janvier, tous modes d’exercice (extrait sources/drees-professions/rpps-medecins-specialites-detaillees-france.csv)",
+      "date_controle": "2026-12-20"
+    },
+    "radiologie_interventionnelle": {
+      "valeurs": {"2021": 0, "2022": 0, "2023": 0, "2024": 61, "2025": 142, "2026": 332},
+      "unite": "personnes",
+      "annee": 2026,
+      "statut": "officiel",
+      "source": "drees_demographie_ps",
+      "reference": "DREES, La démographie des professionnels de santé depuis 2012, RPPS, feuille « Effectifs par spécialités », « SM94 Radiologie et imagerie médicale opt radio inter av », effectifs au 1er janvier, tous modes d’exercice (extrait sources/drees-professions/rpps-medecins-specialites-detaillees-france.csv)",
+      "date_controle": "2026-12-20"
+    }
+  },
+  "auxiliaires": {
+    "orthoptistes": {
+      "liberal_adeli": {
+        "valeurs": {"2021": 3058, "2022": 3190, "2023": 3292, "2024": 3417},
+        "unite": "personnes",
+        "annee": 2024,
+        "statut": "officiel",
+        "source": "drees_demographie_ps",
+        "reference": "DREES, La démographie des professionnels de santé depuis 2012, répertoire ADELI, effectifs au 1er janvier, France entière, exercice « Libéraux ou mixtes » (extrait sources/drees-professions/adeli-orthoptistes-france.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "ensemble_adeli": {
+        "valeurs": {"2021": 5378, "2022": 5724, "2023": 6056, "2024": 6410},
+        "unite": "personnes",
+        "annee": 2024,
+        "statut": "officiel",
+        "source": "drees_demographie_ps",
+        "reference": "DREES, La démographie des professionnels de santé depuis 2012, répertoire ADELI, effectifs au 1er janvier, France entière, tous modes d’exercice (extrait sources/drees-professions/adeli-orthoptistes-france.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "ensemble_rpps": {
+        "valeurs": {"2025": 7593, "2026": 8084},
+        "unite": "personnes",
+        "annee": 2026,
+        "statut": "officiel",
+        "source": "drees_demographie_ps",
+        "reference": "DREES, La démographie des professionnels de santé depuis 2012, RPPS, effectifs au 1er janvier, France entière, tous modes d’exercice (extrait sources/drees-professions/rpps-orthoptistes-france.csv)",
+        "date_controle": "2026-12-20",
+        "rupture": {
+          "annee": 2025,
+          "texte": "Rupture de série : à cette date, le RPPS remplace le répertoire ADELI pour cette profession ; l’écart avec l’année précédente n’est pas une évolution."
+        }
+      }
+    },
+    "audioprothesistes": {
+      "liberal_adeli": {
+        "valeurs": {"2021": 1068, "2022": 1142, "2023": 1255, "2024": 1424},
+        "unite": "personnes",
+        "annee": 2024,
+        "statut": "officiel",
+        "source": "drees_demographie_ps",
+        "reference": "DREES, La démographie des professionnels de santé depuis 2012, répertoire ADELI, effectifs au 1er janvier, France entière, exercice « Libéraux ou mixtes » (extrait sources/drees-professions/adeli-audioprothesistes-france.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "ensemble_adeli": {
+        "valeurs": {"2021": 3801, "2022": 4121, "2023": 4478, "2024": 4952},
+        "unite": "personnes",
+        "annee": 2024,
+        "statut": "officiel",
+        "source": "drees_demographie_ps",
+        "reference": "DREES, La démographie des professionnels de santé depuis 2012, répertoire ADELI, effectifs au 1er janvier, France entière, tous modes d’exercice (extrait sources/drees-professions/adeli-audioprothesistes-france.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "ensemble_rpps": {
+        "valeurs": {"2025": 6370, "2026": 7034},
+        "unite": "personnes",
+        "annee": 2026,
+        "statut": "officiel",
+        "source": "drees_demographie_ps",
+        "reference": "DREES, La démographie des professionnels de santé depuis 2012, RPPS, effectifs au 1er janvier, France entière, tous modes d’exercice (extrait sources/drees-professions/rpps-audioprothesistes-france.csv)",
+        "date_controle": "2026-12-20",
+        "rupture": {
+          "annee": 2025,
+          "texte": "Rupture de série : à cette date, le RPPS remplace le répertoire ADELI pour cette profession ; l’écart avec l’année précédente n’est pas une évolution."
+        }
+      },
+      "liberal_rpps": {
+        "valeurs": {"2026": 2013},
+        "unite": "personnes",
+        "annee": 2026,
+        "statut": "calcule",
+        "source": "drees_demographie_ps",
+        "reference": "DREES, La démographie des professionnels de santé depuis 2012, RPPS, effectifs au 1er janvier, France entière, exercices « Libéral » et « Mixte » (extrait sources/drees-professions/rpps-audioprothesistes-france.csv)",
+        "date_controle": "2026-12-20",
+        "methode": "Libéraux ou mixtes (RPPS) : somme des exercices « Libéral » et « Mixte » publiés (2025 non publié, moins de dix professionnels ou non renseigné).",
+        "rupture": {
+          "annee": 2026,
+          "texte": "Rupture de série : à cette date, le RPPS remplace le répertoire ADELI pour cette profession ; l’écart avec l’année précédente n’est pas une évolution."
+        }
+      }
+    },
+    "psychologues": {
+      "liberal_adeli": {
+        "valeurs": {"2021": 22912, "2022": 24977, "2023": 26691, "2024": 28352},
+        "unite": "personnes",
+        "annee": 2024,
+        "statut": "officiel",
+        "source": "drees_demographie_ps",
+        "reference": "DREES, La démographie des professionnels de santé depuis 2012, répertoire ADELI, effectifs au 1er janvier, France entière, exercice « Libéraux ou mixtes » (extrait sources/drees-professions/adeli-psychologues-france.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "ensemble_adeli": {
+        "valeurs": {"2021": 66277, "2022": 70790, "2023": 74195, "2024": 77047},
+        "unite": "personnes",
+        "annee": 2024,
+        "statut": "officiel",
+        "source": "drees_demographie_ps",
+        "reference": "DREES, La démographie des professionnels de santé depuis 2012, répertoire ADELI, effectifs au 1er janvier, France entière, tous modes d’exercice (extrait sources/drees-professions/adeli-psychologues-france.csv)",
+        "date_controle": "2026-12-20"
+      }
+    },
+    "ergotherapeutes": {
+      "liberal_adeli": {
+        "valeurs": {"2021": 2218, "2022": 2512, "2023": 2819, "2024": 3090},
+        "unite": "personnes",
+        "annee": 2024,
+        "statut": "officiel",
+        "source": "drees_demographie_ps",
+        "reference": "DREES, La démographie des professionnels de santé depuis 2012, répertoire ADELI, effectifs au 1er janvier, France entière, exercice « Libéraux ou mixtes » (extrait sources/drees-professions/adeli-ergotherapeutes-france.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "ensemble_adeli": {
+        "valeurs": {"2021": 13468, "2022": 14214, "2023": 14930, "2024": 15651},
+        "unite": "personnes",
+        "annee": 2024,
+        "statut": "officiel",
+        "source": "drees_demographie_ps",
+        "reference": "DREES, La démographie des professionnels de santé depuis 2012, répertoire ADELI, effectifs au 1er janvier, France entière, tous modes d’exercice (extrait sources/drees-professions/adeli-ergotherapeutes-france.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "ensemble_rpps": {
+        "valeurs": {"2025": 19233, "2026": 20400},
+        "unite": "personnes",
+        "annee": 2026,
+        "statut": "officiel",
+        "source": "drees_demographie_ps",
+        "reference": "DREES, La démographie des professionnels de santé depuis 2012, RPPS, effectifs au 1er janvier, France entière, tous modes d’exercice (extrait sources/drees-professions/rpps-ergotherapeutes-france.csv)",
+        "date_controle": "2026-12-20",
+        "rupture": {
+          "annee": 2025,
+          "texte": "Rupture de série : à cette date, le RPPS remplace le répertoire ADELI pour cette profession ; l’écart avec l’année précédente n’est pas une évolution."
+        }
+      },
+      "liberal_rpps": {
+        "valeurs": {"2025": 3638, "2026": 4056},
+        "unite": "personnes",
+        "annee": 2026,
+        "statut": "calcule",
+        "source": "drees_demographie_ps",
+        "reference": "DREES, La démographie des professionnels de santé depuis 2012, RPPS, effectifs au 1er janvier, France entière, exercices « Libéral » et « Mixte » (extrait sources/drees-professions/rpps-ergotherapeutes-france.csv)",
+        "date_controle": "2026-12-20",
+        "methode": "Libéraux ou mixtes (RPPS) : somme des exercices « Libéral » et « Mixte » publiés (2025 non publié, moins de dix professionnels ou non renseigné).",
+        "rupture": {
+          "annee": 2025,
+          "texte": "Rupture de série : à cette date, le RPPS remplace le répertoire ADELI pour cette profession ; l’écart avec l’année précédente n’est pas une évolution."
+        }
+      }
+    },
+    "psychomotriciens": {
+      "liberal_adeli": {
+        "valeurs": {"2021": 3789, "2022": 4289, "2023": 4709, "2024": 5163},
+        "unite": "personnes",
+        "annee": 2024,
+        "statut": "officiel",
+        "source": "drees_demographie_ps",
+        "reference": "DREES, La démographie des professionnels de santé depuis 2012, répertoire ADELI, effectifs au 1er janvier, France entière, exercice « Libéraux ou mixtes » (extrait sources/drees-professions/adeli-psychomotriciens-france.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "ensemble_adeli": {
+        "valeurs": {"2021": 13471, "2022": 14185, "2023": 14807, "2024": 15453},
+        "unite": "personnes",
+        "annee": 2024,
+        "statut": "officiel",
+        "source": "drees_demographie_ps",
+        "reference": "DREES, La démographie des professionnels de santé depuis 2012, répertoire ADELI, effectifs au 1er janvier, France entière, tous modes d’exercice (extrait sources/drees-professions/adeli-psychomotriciens-france.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "ensemble_rpps": {
+        "valeurs": {"2025": 19876, "2026": 21000},
+        "unite": "personnes",
+        "annee": 2026,
+        "statut": "officiel",
+        "source": "drees_demographie_ps",
+        "reference": "DREES, La démographie des professionnels de santé depuis 2012, RPPS, effectifs au 1er janvier, France entière, tous modes d’exercice (extrait sources/drees-professions/rpps-psychomotriciens-france.csv)",
+        "date_controle": "2026-12-20",
+        "rupture": {
+          "annee": 2025,
+          "texte": "Rupture de série : à cette date, le RPPS remplace le répertoire ADELI pour cette profession ; l’écart avec l’année précédente n’est pas une évolution."
+        }
+      }
+    },
+    "dieteticiens": {
+      "liberal_adeli": {
+        "valeurs": {"2021": 6184, "2022": 6792, "2023": 7346, "2024": 7884},
+        "unite": "personnes",
+        "annee": 2024,
+        "statut": "officiel",
+        "source": "drees_demographie_ps",
+        "reference": "DREES, La démographie des professionnels de santé depuis 2012, répertoire ADELI, effectifs au 1er janvier, France entière, exercice « Libéraux ou mixtes » (extrait sources/drees-professions/adeli-dieteticiens-france.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "ensemble_adeli": {
+        "valeurs": {"2021": 14408, "2022": 15495, "2023": 16455, "2024": 17369},
+        "unite": "personnes",
+        "annee": 2024,
+        "statut": "officiel",
+        "source": "drees_demographie_ps",
+        "reference": "DREES, La démographie des professionnels de santé depuis 2012, répertoire ADELI, effectifs au 1er janvier, France entière, tous modes d’exercice (extrait sources/drees-professions/adeli-dieteticiens-france.csv)",
+        "date_controle": "2026-12-20"
+      }
+    }
+  },
+  "esane": {
+    "taxis": {
+      "entreprises": {
+        "valeur": 77279,
+        "unite": "entreprises",
+        "annee": 2023,
+        "statut": "officiel",
+        "source": "insee_esane_2023",
+        "reference": "Insee, Ésane 2023, caractéristiques comptables par sous-classe, transports de voyageurs par taxis (4932Z), nombre d’entreprises (extrait sources/insee/esane-2023-4932Z-4646Z-extrait.txt, ligne 1051)",
+        "date_controle": "2026-12-20"
+      },
+      "salaries_etp": {
+        "valeur": 21207.1,
+        "unite": "ETP",
+        "annee": 2023,
+        "statut": "officiel",
+        "source": "insee_esane_2023",
+        "reference": "Insee, Ésane 2023, caractéristiques comptables par sous-classe, transports de voyageurs par taxis (4932Z), effectifs salariés en équivalent temps plein (extrait sources/insee/esane-2023-4932Z-4646Z-extrait.txt, ligne 1051)",
+        "date_controle": "2026-12-20"
+      }
+    },
+    "grossistes": {
+      "entreprises": {
+        "valeur": 2998,
+        "unite": "entreprises",
+        "annee": 2023,
+        "statut": "officiel",
+        "source": "insee_esane_2023",
+        "reference": "Insee, Ésane 2023, caractéristiques comptables par sous-classe, commerce de gros de produits pharmaceutiques (4646Z), nombre d’entreprises (extrait sources/insee/esane-2023-4932Z-4646Z-extrait.txt, ligne 893)",
+        "date_controle": "2026-12-20"
+      },
+      "salaries_etp": {
+        "valeur": 67929.2,
+        "unite": "ETP",
+        "annee": 2023,
+        "statut": "officiel",
+        "source": "insee_esane_2023",
+        "reference": "Insee, Ésane 2023, caractéristiques comptables par sous-classe, commerce de gros de produits pharmaceutiques (4646Z), effectifs salariés en équivalent temps plein (extrait sources/insee/esane-2023-4932Z-4646Z-extrait.txt, ligne 893)",
+        "date_controle": "2026-12-20"
+      }
+    }
+  },
+  "groupes": {
+    "ramsay_sante": {
+      "titre": "Ramsay Santé (France)",
+      "date": "juin",
+      "libelle_salaries": "Collaborateurs (salariés)",
+      "champ": "Effectifs publiés par le groupe pour la France, au 30 juin (fin de son exercice, rattaché à l’année de sa clôture), en personnes ; praticiens libéraux exerçant dans ses établissements de France métropolitaine, nombre arrondi, à la date du document.",
+      "salaries": {
+        "valeurs": {"2022": 25736, "2023": 26242, "2024": 25389},
+        "unite": "personnes",
+        "annee": 2024,
+        "statut": "officiel",
+        "source": "ramsay_urd_2024",
+        "reference": "Ramsay Santé, document d’enregistrement universel 2024, section 4.2.1, tableau « Répartition géographique des effectifs au 30 juin », ligne France, p. 182 du PDF (extrait sources/groupes-cliniques/ramsay-urd-2024-effectifs-extrait.txt)",
+        "date_controle": "2026-12-20"
+      },
+      "praticiens": {
+        "valeurs": {"2024": 7700},
+        "unite": "personnes",
+        "annee": 2024,
+        "statut": "officiel",
+        "source": "ramsay_urd_2024",
+        "reference": "Ramsay Santé, document d’enregistrement universel 2024, section 1.2.1, « plus de 10 000 praticiens […] dont 7 700 en France métropolitaine », p. 13 du PDF (extrait sources/groupes-cliniques/ramsay-urd-2024-effectifs-extrait.txt)",
+        "date_controle": "2026-12-20"
+      }
+    },
+    "elsan": {
+      "titre": "Elsan",
+      "champ": "Chiffres clés publiés par le groupe pour l’année, arrondis (« près de », « plus de ») ; établissements : établissements de santé, puis, à partir de 2023, « établissements de santé et centres dédiés à la prise en charge des patients ».",
+      "salaries": [
+        {
+          "valeurs": {"2021": 28000},
+          "unite": "personnes",
+          "annee": 2021,
+          "statut": "officiel",
+          "source": "elsan_dpef_2021",
+          "reference": "Elsan, déclaration de performance extra-financière 2021, chiffres clés, p. 5 du PDF, « collaborateurs » (extrait sources/groupes-cliniques/elsan-dpef-2021-extrait.txt)",
+          "date_controle": "2026-12-20"
+        },
+        {
+          "valeurs": {"2022": 28000},
+          "unite": "personnes",
+          "annee": 2022,
+          "statut": "officiel",
+          "source": "elsan_dpef_2022",
+          "reference": "Elsan, déclaration de performance extra-financière 2022, chiffres clés, p. 6 du PDF, « collaborateurs » (extrait sources/groupes-cliniques/elsan-dpef-2022-extrait.txt)",
+          "date_controle": "2026-12-20"
+        },
+        {
+          "valeurs": {"2023": 28000},
+          "unite": "personnes",
+          "annee": 2023,
+          "statut": "officiel",
+          "source": "elsan_dpef_2023",
+          "reference": "Elsan, déclaration de performance extra-financière 2023, chiffres clés, p. 7 du PDF, « collaborateurs » (extrait sources/groupes-cliniques/elsan-dpef-2023-extrait.txt)",
+          "date_controle": "2026-12-20"
+        },
+        {
+          "valeurs": {"2024": 28000},
+          "unite": "personnes",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "elsan_rd_2024",
+          "reference": "Elsan, rapport de durabilité 2024, chiffres clés, p. 6 du PDF, « collaborateurs » (extrait sources/groupes-cliniques/elsan-rd-2024-extrait.txt)",
+          "date_controle": "2026-12-20"
+        },
+        {
+          "valeurs": {"2025": 28000},
+          "unite": "personnes",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "elsan_rd_2025",
+          "reference": "Elsan, rapport de durabilité 2025, chiffres clés, p. 6 du PDF, « collaborateurs » (extrait sources/groupes-cliniques/elsan-rd-2025-extrait.txt)",
+          "date_controle": "2026-12-20"
+        }
+      ],
+      "praticiens": [
+        {
+          "valeurs": {"2021": 7500},
+          "unite": "personnes",
+          "annee": 2021,
+          "statut": "officiel",
+          "source": "elsan_dpef_2021",
+          "reference": "Elsan, déclaration de performance extra-financière 2021, chiffres clés, p. 5 du PDF, « médecins » (extrait sources/groupes-cliniques/elsan-dpef-2021-extrait.txt)",
+          "date_controle": "2026-12-20"
+        },
+        {
+          "valeurs": {"2022": 7500},
+          "unite": "personnes",
+          "annee": 2022,
+          "statut": "officiel",
+          "source": "elsan_dpef_2022",
+          "reference": "Elsan, déclaration de performance extra-financière 2022, chiffres clés, p. 6 du PDF, « médecins » (extrait sources/groupes-cliniques/elsan-dpef-2022-extrait.txt)",
+          "date_controle": "2026-12-20"
+        },
+        {
+          "valeurs": {"2023": 7500},
+          "unite": "personnes",
+          "annee": 2023,
+          "statut": "officiel",
+          "source": "elsan_dpef_2023",
+          "reference": "Elsan, déclaration de performance extra-financière 2023, chiffres clés, p. 7 du PDF, « médecins » (extrait sources/groupes-cliniques/elsan-dpef-2023-extrait.txt)",
+          "date_controle": "2026-12-20"
+        },
+        {
+          "valeurs": {"2024": 7500},
+          "unite": "personnes",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "elsan_rd_2024",
+          "reference": "Elsan, rapport de durabilité 2024, chiffres clés, p. 6 du PDF, « médecins » (extrait sources/groupes-cliniques/elsan-rd-2024-extrait.txt)",
+          "date_controle": "2026-12-20"
+        },
+        {
+          "valeurs": {"2025": 7500},
+          "unite": "personnes",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "elsan_rd_2025",
+          "reference": "Elsan, rapport de durabilité 2025, chiffres clés, p. 6 du PDF, « médecins » (extrait sources/groupes-cliniques/elsan-rd-2025-extrait.txt)",
+          "date_controle": "2026-12-20"
+        }
+      ],
+      "etablissements": [
+        {
+          "valeurs": {"2021": 137},
+          "unite": "établissements",
+          "annee": 2021,
+          "statut": "officiel",
+          "source": "elsan_dpef_2021",
+          "reference": "Elsan, déclaration de performance extra-financière 2021, chiffres clés, p. 5 du PDF, « établissements » (extrait sources/groupes-cliniques/elsan-dpef-2021-extrait.txt)",
+          "date_controle": "2026-12-20"
+        },
+        {
+          "valeurs": {"2022": 140},
+          "unite": "établissements",
+          "annee": 2022,
+          "statut": "officiel",
+          "source": "elsan_dpef_2022",
+          "reference": "Elsan, déclaration de performance extra-financière 2022, chiffres clés, p. 6 du PDF, « établissements » (extrait sources/groupes-cliniques/elsan-dpef-2022-extrait.txt)",
+          "date_controle": "2026-12-20"
+        },
+        {
+          "valeurs": {"2023": 210},
+          "unite": "établissements",
+          "annee": 2023,
+          "statut": "officiel",
+          "source": "elsan_dpef_2023",
+          "reference": "Elsan, déclaration de performance extra-financière 2023, chiffres clés, p. 7 du PDF, « établissements » (extrait sources/groupes-cliniques/elsan-dpef-2023-extrait.txt)",
+          "date_controle": "2026-12-20"
+        },
+        {
+          "valeurs": {"2024": 217},
+          "unite": "établissements",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "elsan_rd_2024",
+          "reference": "Elsan, rapport de durabilité 2024, chiffres clés, p. 6 du PDF, « établissements » (extrait sources/groupes-cliniques/elsan-rd-2024-extrait.txt)",
+          "date_controle": "2026-12-20"
+        },
+        {
+          "valeurs": {"2025": 217},
+          "unite": "établissements",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "elsan_rd_2025",
+          "reference": "Elsan, rapport de durabilité 2025, chiffres clés, p. 6 du PDF, « établissements » (extrait sources/groupes-cliniques/elsan-rd-2025-extrait.txt)",
+          "date_controle": "2026-12-20"
+        }
+      ]
+    },
+    "vivalto_sante": {
+      "titre": "Vivalto Santé (France)",
+      "champ": "Chiffres publiés par le groupe pour ses sites français : salariés en personnes (2023, nombre arrondi), puis en équivalent temps plein (2024) ; établissements : sites en France. Les praticiens ne sont publiés que pour le groupe européen.",
+      "salaries": [
+        {
+          "valeurs": {"2024": 9166},
+          "unite": "ETP",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "vivalto_dpef_2024",
+          "reference": "Vivalto Santé, déclaration de performance extra-financière 2024, p. 6 du PDF, « 9 166 salariés ETP » (extrait sources/groupes-cliniques/vivalto-dpef-2024-extrait.txt)",
+          "date_controle": "2026-12-20"
+        },
+        {
+          "valeurs": {"2023": 9000},
+          "unite": "personnes",
+          "annee": 2023,
+          "statut": "officiel",
+          "source": "vivalto_dpef_2023",
+          "reference": "Vivalto Santé, déclaration de performance extra-financière 2023, p. 6 du PDF, « 9000 salariés » (extrait sources/groupes-cliniques/vivalto-dpef-2023-extrait.txt)",
+          "date_controle": "2026-12-20"
+        }
+      ],
+      "etablissements": [
+        {
+          "valeurs": {"2024": 53},
+          "unite": "établissements",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "vivalto_dpef_2024",
+          "reference": "Vivalto Santé, déclaration de performance extra-financière 2024, p. 6 du PDF, « 53 sites en France » (extrait sources/groupes-cliniques/vivalto-dpef-2024-extrait.txt)",
+          "date_controle": "2026-12-20"
+        },
+        {
+          "valeurs": {"2023": 53},
+          "unite": "établissements",
+          "annee": 2023,
+          "statut": "officiel",
+          "source": "vivalto_dpef_2023",
+          "reference": "Vivalto Santé, déclaration de performance extra-financière 2023, p. 6 du PDF, « 53 sites en France » (extrait sources/groupes-cliniques/vivalto-dpef-2023-extrait.txt)",
+          "date_controle": "2026-12-20"
+        }
+      ]
+    },
+    "almaviva_sante": {
+      "titre": "Almaviva Santé",
+      "encart": "groupe_almaviva",
+      "declaration": "groupe_almaviva",
+      "champ": "Chiffres publiés par le groupe : en 2023, groupe entier, Canada compris, nombres arrondis ; en 2024, périmètre de la déclaration de performance extra-financière (établissements acquis avant 2024, hors Canada, Guadeloupe, Lyon et Gap).",
+      "salaries": [
+        {
+          "valeurs": {"2024": 4039},
+          "unite": "personnes",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "almaviva_dpef_2024",
+          "reference": "Almaviva Santé, déclaration de performance extra-financière 2024, p. 10 du PDF, « 4 039 salariés » (extrait sources/groupes-cliniques/almaviva-dpef-2024-extrait.txt)",
+          "date_controle": "2026-12-20"
+        },
+        {
+          "valeurs": {"2023": 4300},
+          "unite": "personnes",
+          "annee": 2023,
+          "statut": "officiel",
+          "source": "almaviva_dpef_2023",
+          "reference": "Almaviva Santé, déclaration de performance extra-financière 2023, p. 7 du PDF, « 4 300 collaborateurs » (extrait sources/groupes-cliniques/almaviva-dpef-2023-extrait.txt)",
+          "date_controle": "2026-12-20"
+        }
+      ],
+      "praticiens": [
+        {
+          "valeurs": {"2024": 1924},
+          "unite": "personnes",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "almaviva_dpef_2024",
+          "reference": "Almaviva Santé, déclaration de performance extra-financière 2024, p. 10 du PDF, « 1 924 praticiens partenaires » (extrait sources/groupes-cliniques/almaviva-dpef-2024-extrait.txt)",
+          "date_controle": "2026-12-20"
+        },
+        {
+          "valeurs": {"2023": 2000},
+          "unite": "personnes",
+          "annee": 2023,
+          "statut": "officiel",
+          "source": "almaviva_dpef_2023",
+          "reference": "Almaviva Santé, déclaration de performance extra-financière 2023, p. 7 du PDF, « 2 000 praticiens partenaires » (extrait sources/groupes-cliniques/almaviva-dpef-2023-extrait.txt)",
+          "date_controle": "2026-12-20"
+        }
+      ],
+      "etablissements": {
+        "valeurs": {"2023": 40},
+        "unite": "établissements",
+        "annee": 2023,
+        "statut": "officiel",
+        "source": "almaviva_dpef_2023",
+        "reference": "Almaviva Santé, déclaration de performance extra-financière 2023, p. 7 du PDF, « 40 établissements de santé implantés en région Île de France, en région Sud, en Corse, Canada » (extrait sources/groupes-cliniques/almaviva-dpef-2023-extrait.txt)",
+        "date_controle": "2026-12-20"
+      }
+    }
+  },
+  "structures": {
+    "msp": {
+      "champ": "Maisons de santé pluriprofessionnelles sous accord conventionnel interprofessionnel (ACI), d’après l’Assurance Maladie : signataires au 31 décembre (2022, 2023), financées au titre de l’année (2024), conventionnées (2025, nombre arrondi cité par la Cour des comptes).",
+      "lignes": [
+        {
+          "libelle": "Maisons de santé sous ACI",
+          "suite": [
+            {
+              "valeurs": {"2024": 2247, "2025": 2800},
+              "unite": "structures",
+              "annee": 2025,
+              "statut": "officiel",
+              "source": "ccomptes_2026_medecin_traitant",
+              "reference": "Cour des comptes, Le dispositif du médecin traitant, septembre 2026 : « En 2024, l’assurance maladie a financé 2 247 MSP au titre de l’accord cadre » (p. 91) ; « 2 800 MSP en 2025 conventionnées avec l’assurance maladie » (p. 53) (extrait sources/ccomptes/medecin-traitant-2026-extrait.txt)",
+              "date_controle": "2026-12-20"
+            },
+            {
+              "valeurs": {"2023": 1953},
+              "unite": "structures",
+              "annee": 2023,
+              "statut": "officiel",
+              "source": "cnam_charges_produits_2025",
+              "reference": "Assurance Maladie, Charges et produits pour 2025, p. 214 du PDF : « Au titre de l’année 2023, l’Assurance Maladie a recensé 1 953 MSP adhérentes à l’ACI » (extrait sources/assurance-maladie-rapports/charges-produits-2025-extrait.txt)",
+              "date_controle": "2026-12-20"
+            },
+            {
+              "valeurs": {"2022": 1755},
+              "unite": "structures",
+              "annee": 2022,
+              "statut": "officiel",
+              "source": "cnam_charges_produits_2024",
+              "reference": "Assurance Maladie, Charges et produits pour 2024, p. 183 du PDF : « 1 755 MSP en accord conventionnel interprofessionnel (ACI) » au 31 décembre 2022 (extrait sources/assurance-maladie-rapports/charges-produits-2024-extrait.txt)",
+              "date_controle": "2026-12-20"
+            }
+          ]
+        }
+      ]
+    },
+    "cpts": {
+      "champ": "Communautés professionnelles territoriales de santé signataires de l’accord conventionnel interprofessionnel (ACI) : Assurance Maladie (fin de 2022), puis ministère de la santé (CPTS en fonctionnement, contrat ACI signé, en janvier 2024 et en décembre 2025).",
+      "lignes": [
+        {
+          "libelle": "CPTS sous ACI",
+          "suite": [
+            {
+              "valeurs": {"2025": 738},
+              "unite": "structures",
+              "annee": 2025,
+              "statut": "officiel",
+              "source": "placss_2025_repss_maladie",
+              "reference": "PLACSS 2025, annexe 1 (REPSS Maladie), tableau 1 « CPTS en fonctionnement (Contrat ACI signé) », décembre 2025 (extrait sources/plfss/placss-2025-annexe1-repss-maladie-extrait.txt)",
+              "date_controle": "2026-12-20"
+            },
+            {
+              "valeurs": {"2023": 546},
+              "unite": "structures",
+              "annee": 2023,
+              "statut": "officiel",
+              "source": "placss_2023_repss_maladie",
+              "reference": "PLACSS 2023, annexe 1 (REPSS Maladie), p. 159 du PDF, tableau 1 « CPTS en fonctionnement (Contrat ACI signé) », janvier 2024, rattaché à la fin de 2023 (extrait sources/plfss/placss-2023-annexe1-repss-maladie-extrait.txt)",
+              "date_controle": "2026-12-20"
+            },
+            {
+              "valeurs": {"2022": 416},
+              "unite": "structures",
+              "annee": 2022,
+              "statut": "officiel",
+              "source": "cnam_charges_produits_2024",
+              "reference": "Assurance Maladie, Charges et produits pour 2024, p. 183 du PDF : « 416 CPTS en ACI » au 31 décembre 2022 (extrait sources/assurance-maladie-rapports/charges-produits-2024-extrait.txt)",
+              "date_controle": "2026-12-20"
+            }
+          ]
+        }
+      ]
+    },
+    "cds_medicaux": {
+      "champ": "Centres de santé ayant validé leur dossier sur la plateforme de l’observatoire des centres de santé au titre de l’exercice, adhérents ou non à l’accord national (ministère de la santé, ATIH ; chiffres relayés par la Fédération nationale des centres de santé).",
+      "lignes": [
+        {
+          "libelle": "Centres médicaux",
+          "valeurs": {"2022": 319, "2023": 341, "2024": 372, "2025": 395},
+          "unite": "centres",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "fncs_observatoire_cds",
+          "reference": "Observatoire des centres de santé (ministère de la santé, plateforme e-CDS de l’ATIH), tableaux nationaux publiés par la FNCS (exercices 2022 à 2025, tableurs de 2023 à 2026), onglet « Implantation », ligne 12, colonne « centres médicaux » (extrait sources/fncs/observatoire-cds-2022-2025-extrait.txt)",
+          "date_controle": "2026-12-20",
+          "total": false
+        },
+        {
+          "libelle": "Centres polyvalents sans auxiliaires médicaux",
+          "valeurs": {"2022": 167, "2023": 210, "2024": 226, "2025": 258},
+          "unite": "centres",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "fncs_observatoire_cds",
+          "reference": "Observatoire des centres de santé (ministère de la santé, plateforme e-CDS de l’ATIH), tableaux nationaux publiés par la FNCS (exercices 2022 à 2025, tableurs de 2023 à 2026), onglet « Implantation », ligne 12, colonne « Centres de santé polyvalents sans auxiliaires médicaux » (extrait sources/fncs/observatoire-cds-2022-2025-extrait.txt)",
+          "date_controle": "2026-12-20",
+          "total": false
+        },
+        {
+          "libelle": "Centres polyvalents avec auxiliaires médicaux",
+          "valeurs": {"2022": 633, "2023": 678, "2024": 722, "2025": 744},
+          "unite": "centres",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "fncs_observatoire_cds",
+          "reference": "Observatoire des centres de santé (ministère de la santé, plateforme e-CDS de l’ATIH), tableaux nationaux publiés par la FNCS (exercices 2022 à 2025, tableurs de 2023 à 2026), onglet « Implantation », ligne 12, colonne « Centres de santé polyvalents avec auxiliaires médicaux » (extrait sources/fncs/observatoire-cds-2022-2025-extrait.txt)",
+          "date_controle": "2026-12-20",
+          "total": false
+        },
+        {
+          "libelle": "Centres à activité médicale",
+          "valeurs": {"2022": 1119, "2023": 1229, "2024": 1320, "2025": 1397},
+          "unite": "centres",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "fncs_observatoire_cds",
+          "reference": "Observatoire des centres de santé (ministère de la santé, plateforme e-CDS de l’ATIH), tableaux nationaux publiés par la FNCS (exercices 2022 à 2025, tableurs de 2023 à 2026), onglet « Implantation », ligne 12, colonne « Total centres à activité médicale » (extrait sources/fncs/observatoire-cds-2022-2025-extrait.txt)",
+          "date_controle": "2026-12-20",
+          "total": true
+        }
+      ]
+    },
+    "cds_dentaires": {
+      "champ": "Centres de santé ayant validé leur dossier sur la plateforme de l’observatoire des centres de santé au titre de l’exercice, adhérents ou non à l’accord national (ministère de la santé, ATIH ; chiffres relayés par la Fédération nationale des centres de santé).",
+      "lignes": [
+        {
+          "libelle": "Centres de santé dentaires",
+          "valeurs": {"2022": 1209, "2023": 1266, "2024": 1284, "2025": 1248},
+          "unite": "centres",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "fncs_observatoire_cds",
+          "reference": "Observatoire des centres de santé (ministère de la santé, plateforme e-CDS de l’ATIH), tableaux nationaux publiés par la FNCS (exercices 2022 à 2025, tableurs de 2023 à 2026), onglet « Implantation », ligne 12, colonne « Centres de santé dentaires » (extrait sources/fncs/observatoire-cds-2022-2025-extrait.txt)",
+          "date_controle": "2026-12-20",
+          "total": false
+        }
+      ]
+    },
+    "cds_infirmiers": {
+      "champ": "Centres de santé ayant validé leur dossier sur la plateforme de l’observatoire des centres de santé au titre de l’exercice, adhérents ou non à l’accord national (ministère de la santé, ATIH ; chiffres relayés par la Fédération nationale des centres de santé).",
+      "lignes": [
+        {
+          "libelle": "Centres de santé infirmiers",
+          "valeurs": {"2022": 470, "2023": 450, "2024": 432, "2025": 417},
+          "unite": "centres",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "fncs_observatoire_cds",
+          "reference": "Observatoire des centres de santé (ministère de la santé, plateforme e-CDS de l’ATIH), tableaux nationaux publiés par la FNCS (exercices 2022 à 2025, tableurs de 2023 à 2026), onglet « Implantation », ligne 12, colonne « Centres de santé infirmiers » (extrait sources/fncs/observatoire-cds-2022-2025-extrait.txt)",
+          "date_controle": "2026-12-20",
+          "total": false
+        }
+      ]
+    },
+    "centres_sante": {
+      "champ": "Centres de santé ayant validé leur dossier sur la plateforme de l’observatoire des centres de santé au titre de l’exercice, adhérents ou non à l’accord national (ministère de la santé, ATIH ; chiffres relayés par la Fédération nationale des centres de santé).",
+      "lignes": [
+        {
+          "libelle": "Centres à activité médicale",
+          "valeurs": {"2022": 1119, "2023": 1229, "2024": 1320, "2025": 1397},
+          "unite": "centres",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "fncs_observatoire_cds",
+          "reference": "Observatoire des centres de santé (ministère de la santé, plateforme e-CDS de l’ATIH), tableaux nationaux publiés par la FNCS (exercices 2022 à 2025, tableurs de 2023 à 2026), onglet « Implantation », ligne 12, colonne « Total centres à activité médicale » (extrait sources/fncs/observatoire-cds-2022-2025-extrait.txt)",
+          "date_controle": "2026-12-20",
+          "total": false
+        },
+        {
+          "libelle": "Centres dentaires",
+          "valeurs": {"2022": 1209, "2023": 1266, "2024": 1284, "2025": 1248},
+          "unite": "centres",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "fncs_observatoire_cds",
+          "reference": "Observatoire des centres de santé (ministère de la santé, plateforme e-CDS de l’ATIH), tableaux nationaux publiés par la FNCS (exercices 2022 à 2025, tableurs de 2023 à 2026), onglet « Implantation », ligne 12, colonne « Centres de santé dentaires » (extrait sources/fncs/observatoire-cds-2022-2025-extrait.txt)",
+          "date_controle": "2026-12-20",
+          "total": false
+        },
+        {
+          "libelle": "Centres infirmiers",
+          "valeurs": {"2022": 470, "2023": 450, "2024": 432, "2025": 417},
+          "unite": "centres",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "fncs_observatoire_cds",
+          "reference": "Observatoire des centres de santé (ministère de la santé, plateforme e-CDS de l’ATIH), tableaux nationaux publiés par la FNCS (exercices 2022 à 2025, tableurs de 2023 à 2026), onglet « Implantation », ligne 12, colonne « Centres de santé infirmiers » (extrait sources/fncs/observatoire-cds-2022-2025-extrait.txt)",
+          "date_controle": "2026-12-20",
+          "total": false
+        },
+        {
+          "libelle": "Ensemble des centres de santé",
+          "valeurs": {"2022": 2798, "2023": 2945, "2024": 3036, "2025": 3062},
+          "unite": "centres",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "fncs_observatoire_cds",
+          "reference": "Observatoire des centres de santé (ministère de la santé, plateforme e-CDS de l’ATIH), tableaux nationaux publiés par la FNCS (exercices 2022 à 2025, tableurs de 2023 à 2026), onglet « Implantation », ligne 12, colonne « Grand Total » (extrait sources/fncs/observatoire-cds-2022-2025-extrait.txt)",
+          "date_controle": "2026-12-20",
+          "total": true
+        }
+      ]
+    },
+    "taxis_conventionnes": {
+      "champ": "Taxis conventionnés par l’Assurance Maladie, en véhicules (Cour des comptes, d’après le fichier national des professions de santé).",
+      "exercice": "mixte",
+      "lignes": [
+        {
+          "libelle": "Taxis conventionnés",
+          "valeurs": {"2024": 39112},
+          "unite": "véhicules",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "ccomptes_2026_ralfss_transports",
+          "reference": "Cour des comptes, La sécurité sociale 2026 (RALFSS), chapitre VII, p. 16 du PDF : « le nombre de taxis conventionnés a crû de 11 % entre 2015 et 2024, pour atteindre 39 112 » (véhicules ; encadré des chiffres clés, p. 4 : parc d’après le fichier national des professions de santé) (extrait sources/ccomptes/ralfss-2026-ch7-transports-extrait.txt)",
+          "date_controle": "2026-12-20",
+          "total": false
+        }
+      ]
+    },
+    "grossistes": {
+      "champ": "Grossistes-répartiteurs autorisés par l’ANSM, ordre de grandeur donné par l’agence à la commission d’enquête du Sénat en 2023.",
+      "lignes": [
+        {
+          "libelle": "Grossistes-répartiteurs autorisés",
+          "valeurs": {"2023": 235},
+          "unite": "établissements",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "senat_2023_penuries",
+          "reference": "Sénat, rapport n° 828 (2022-2023) de la commission d’enquête sur la pénurie de médicaments, tome I, p. 192 du PDF : l’ANSM « estime […] à un total d’environ 235 grossistes-répartiteurs autorisés » (réponse écrite de l’ANSM, short-liners compris) (extrait sources/senat/r22-828-penuries-repartiteurs-extrait.txt)",
+          "date_controle": "2026-12-20",
+          "methode": "Ordre de grandeur donné par l’ANSM (« environ ») : autorisations de grossiste-répartiteur, qui portent sur des établissements.",
+          "total": false
+        }
+      ]
+    },
+    "ipa": {
+      "champ": "Infirmiers en pratique avancée : libéraux en exercice (Cour des comptes, fin août 2022), puis libéraux et mixtes inscrits au tableau de l’Ordre national des infirmiers, et ensemble des IPA inscrites (chiffres de l’Ordre cités par le Sénat en avril 2025).",
+      "exercice": "liberal",
+      "lignes": [
+        {
+          "libelle": "IPA libérales ou mixtes",
+          "suite": [
+            {
+              "valeurs": {"2024": 419},
+              "unite": "personnes",
+              "annee": 2024,
+              "statut": "officiel",
+              "source": "senat_2025_ipa",
+              "reference": "Sénat, rapport n° 557 (2024-2025), p. 55 du PDF, d’après l’Ordre national des infirmiers : « Dont libéraux et mixtes » 419 (extrait sources/senat/l24-557-ipa-extrait.txt)",
+              "date_controle": "2026-12-20"
+            },
+            {
+              "valeurs": {"2022": 131},
+              "unite": "personnes",
+              "annee": 2022,
+              "statut": "officiel",
+              "source": "ccomptes_2023_ipa",
+              "reference": "Cour des comptes, audit flash « Les infirmiers en pratique avancée », juillet 2023, p. 16 du PDF : « Fin août 2022, seuls 131 IPA libéraux exerçaient » (extrait sources/ccomptes/audit-flash-ipa-2023-extrait.txt)",
+              "date_controle": "2026-12-20"
+            }
+          ]
+        },
+        {
+          "libelle": "Ensemble des IPA inscrites",
+          "valeurs": {"2024": 2365},
+          "unite": "personnes",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "senat_2025_ipa",
+          "reference": "Sénat, rapport n° 557 (2024-2025) sur la proposition de loi relative à la profession d’infirmier, p. 55 du PDF, tableau d’après l’Ordre national des infirmiers : « Nombre total distinct d’IPA » 2 365, date des données non précisée, rattachée à la fin de 2024 (extrait sources/senat/l24-557-ipa-extrait.txt)",
+          "date_controle": "2026-12-20",
+          "total": false
+        }
+      ]
+    },
+    "usld": {
+      "champ": "Unités de soins de longue durée des établissements de santé (SAE, DREES), France entière, service de santé des armées compris : lits installés au 31 décembre (publiés) ; unités : entités répondant au bordereau avec au moins un lit (calcul du site).",
+      "lignes": [
+        {
+          "libelle": "Lits",
+          "suite": [
+            {
+              "valeurs": {"2021": 30184, "2022": 29528, "2023": 29212, "2024": 28963},
+              "unite": "lits",
+              "annee": 2024,
+              "statut": "officiel",
+              "source": "drees_es2026_f02",
+              "reference": "DREES, Les établissements de santé, édition 2026, fiche 02, tableur, onglet « ES2026_F02_graphique1 », ligne « USLD (long séjour) », lits installés au 31 décembre (extrait sources/drees-fiches/es-2026-fiche02-xlsx-extrait.csv)",
+              "date_controle": "2026-12-20"
+            },
+            {
+              "valeurs": {"2025": 28768},
+              "unite": "lits",
+              "annee": 2025,
+              "statut": "officiel",
+              "source": "drees_er1394",
+              "reference": "DREES, Études et résultats n° 1394 (octobre 2026), tableur, onglet « Tableau complémentaire B », ligne « SLD », lits au 31 décembre 2025, provisoire (extrait sources/drees-fiches/er1394-xlsx-extrait.csv)",
+              "date_controle": "2026-12-20"
+            }
+          ]
+        },
+        {
+          "libelle": "Unités (entités répondantes)",
+          "valeurs": {"2021": 579, "2022": 573, "2023": 570, "2024": 572, "2025": 570},
+          "unite": "établissements",
+          "annee": 2025,
+          "statut": "calcule",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, tables USLD (redressées) et ID : entités répondant au bordereau USLD avec au moins un lit (extrait sources/drees-sae/sae-usld-lits-unites-2021-2025.csv, indicateur « lignes_LIT_pos »)",
+          "date_controle": "2026-12-20",
+          "methode": "Nombre d’entités qui répondent au bordereau des unités de soins de longue durée de la SAE avec au moins un lit installé ; une entité peut répondre pour plusieurs établissements géographiques. Aucun décompte n’est publié.",
+          "total": false
+        }
+      ]
+    }
+  },
+  "etablissements_mft": {
+    "tp_non_lucratif": {
+      "personnel_medical": {
+        "valeurs": {"2021": 9577.8, "2022": 9821.5, "2023": 9831.1, "2024": 10399.8, "2025": 10639.1},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé non lucratif aux tarifs publics (non lucratifs ex-DG), classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, personnel medical (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "internes": {
+        "valeurs": {"2021": 1642.7, "2022": 1804.2, "2023": 1911.8, "2024": 2045.7, "2025": 2152.6},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé non lucratif aux tarifs publics (non lucratifs ex-DG), classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, internes (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "sages_femmes": {
+        "valeurs": {"2021": 824.2, "2022": 807.8, "2023": 759, "2024": 769.9, "2025": 837.3},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé non lucratif aux tarifs publics (non lucratifs ex-DG), classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, sages femmes (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "infirmiers": {
+        "valeurs": {"2021": 31804.5, "2022": 32125.9, "2023": 31925.2, "2024": 33367, "2025": 33957},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé non lucratif aux tarifs publics (non lucratifs ex-DG), classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, infirmiers (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "aides_soignants": {
+        "valeurs": {"2021": 20950.8, "2022": 21175.8, "2023": 21034.9, "2024": 21781, "2025": 22001.3},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé non lucratif aux tarifs publics (non lucratifs ex-DG), classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, aides soignants (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "autres_soignants": {
+        "valeurs": {"2021": 28619.1, "2022": 29214.5, "2023": 29047.8, "2024": 30600.1, "2025": 31324.1},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé non lucratif aux tarifs publics (non lucratifs ex-DG), classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, autres soignants (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "administratifs_techniques": {
+        "valeurs": {"2021": 25430.7, "2022": 25963.4, "2023": 26066.7, "2024": 27344.3, "2025": 27973.6},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé non lucratif aux tarifs publics (non lucratifs ex-DG), classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, administratifs techniques (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "ensemble": {
+        "valeurs": {"2021": 118849.8, "2022": 120913, "2023": 120576.5, "2024": 126307.7, "2025": 128885.1},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé non lucratif aux tarifs publics (non lucratifs ex-DG), classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, ensemble (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "liberaux_effectif": {
+        "valeurs": {"2021": 2355, "2022": 2392, "2023": 2281, "2024": 2048, "2025": 2183},
+        "unite": "personnes",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé non lucratif aux tarifs publics (non lucratifs ex-DG), classés par mode de fixation des tarifs (table ID, variable MFT), praticiens libéraux, effectif au 31 décembre (table Q20, EFFLIB) (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "etablissements": {
+        "valeurs": {"2021": 617, "2022": 605, "2023": 598, "2024": 607, "2025": 614},
+        "unite": "établissements",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé non lucratif aux tarifs publics (non lucratifs ex-DG), classés par mode de fixation des tarifs (table ID, variable MFT), établissements répondants (table ID) (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      }
+    },
+    "tp_clcc": {
+      "personnel_medical": {
+        "valeurs": {"2021": 2230.8, "2022": 2316.6, "2023": 2399.2, "2024": 2619.2, "2025": 2751.9},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, centres de lutte contre le cancer aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, personnel medical (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "internes": {
+        "valeurs": {"2021": 641.3, "2022": 728.3, "2023": 833, "2024": 869.2, "2025": 976.4},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, centres de lutte contre le cancer aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, internes (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "sages_femmes": {
+        "valeurs": {"2021": 0, "2022": 0, "2023": 0, "2024": 1, "2025": 1},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, centres de lutte contre le cancer aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, sages femmes (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "infirmiers": {
+        "valeurs": {"2021": 4230.8, "2022": 4015.8, "2023": 4299.4, "2024": 4670.3, "2025": 4825.7},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, centres de lutte contre le cancer aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, infirmiers (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "aides_soignants": {
+        "valeurs": {"2021": 1528.7, "2022": 1561.1, "2023": 1630.9, "2024": 1768.4, "2025": 1792.8},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, centres de lutte contre le cancer aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, aides soignants (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "autres_soignants": {
+        "valeurs": {"2021": 5666.6, "2022": 5844, "2023": 6012.2, "2024": 6478.1, "2025": 6810.9},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, centres de lutte contre le cancer aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, autres soignants (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "administratifs_techniques": {
+        "valeurs": {"2021": 4567.8, "2022": 4674.2, "2023": 4891.6, "2024": 5449.8, "2025": 5650.3},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, centres de lutte contre le cancer aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, administratifs techniques (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "ensemble": {
+        "valeurs": {"2021": 18866, "2022": 19140, "2023": 20066.3, "2024": 21856.1, "2025": 22809},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, centres de lutte contre le cancer aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, ensemble (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "liberaux_effectif": {
+        "valeurs": {"2021": 0, "2022": 0, "2023": 0, "2024": 0, "2025": 0},
+        "unite": "personnes",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, centres de lutte contre le cancer aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), praticiens libéraux, effectif au 31 décembre (table Q20, EFFLIB) (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "etablissements": {
+        "valeurs": {"2021": 26, "2022": 26, "2023": 26, "2024": 26, "2025": 27},
+        "unite": "établissements",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, centres de lutte contre le cancer aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), établissements répondants (table ID) (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      }
+    },
+    "tp_hors_clcc": {
+      "personnel_medical": {
+        "valeurs": {"2021": 7347, "2022": 7504.9, "2023": 7431.9, "2024": 7780.6, "2025": 7887.2},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé non lucratif aux tarifs publics hors CLCC, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, personnel medical (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "internes": {
+        "valeurs": {"2021": 1001.4, "2022": 1075.9, "2023": 1078.8, "2024": 1176.5, "2025": 1176.2},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé non lucratif aux tarifs publics hors CLCC, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, internes (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "sages_femmes": {
+        "valeurs": {"2021": 824.2, "2022": 807.8, "2023": 759, "2024": 768.9, "2025": 836.3},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé non lucratif aux tarifs publics hors CLCC, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, sages femmes (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "infirmiers": {
+        "valeurs": {"2021": 27573.7, "2022": 28110, "2023": 27625.8, "2024": 28696.7, "2025": 29131.3},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé non lucratif aux tarifs publics hors CLCC, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, infirmiers (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "aides_soignants": {
+        "valeurs": {"2021": 19422.1, "2022": 19614.6, "2023": 19404, "2024": 20012.6, "2025": 20208.5},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé non lucratif aux tarifs publics hors CLCC, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, aides soignants (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "autres_soignants": {
+        "valeurs": {"2021": 22952.5, "2022": 23370.5, "2023": 23035.6, "2024": 24122, "2025": 24513.2},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé non lucratif aux tarifs publics hors CLCC, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, autres soignants (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "administratifs_techniques": {
+        "valeurs": {"2021": 20862.9, "2022": 21289.2, "2023": 21175.1, "2024": 21894.5, "2025": 22323.3},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé non lucratif aux tarifs publics hors CLCC, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, administratifs techniques (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "ensemble": {
+        "valeurs": {"2021": 99983.7, "2022": 101772.9, "2023": 100510.2, "2024": 104451.7, "2025": 106076.1},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé non lucratif aux tarifs publics hors CLCC, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, ensemble (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "liberaux_effectif": {
+        "valeurs": {"2021": 2355, "2022": 2392, "2023": 2281, "2024": 2048, "2025": 2183},
+        "unite": "personnes",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé non lucratif aux tarifs publics hors CLCC, classés par mode de fixation des tarifs (table ID, variable MFT), praticiens libéraux, effectif au 31 décembre (table Q20, EFFLIB) (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "etablissements": {
+        "valeurs": {"2021": 591, "2022": 579, "2023": 572, "2024": 581, "2025": 587},
+        "unite": "établissements",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé non lucratif aux tarifs publics hors CLCC, classés par mode de fixation des tarifs (table ID, variable MFT), établissements répondants (table ID) (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      }
+    },
+    "tp_espic": {
+      "personnel_medical": {
+        "valeurs": {"2021": 9380.7, "2022": 9643.9, "2023": 9714, "2024": 10247.2, "2025": 10496.6},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, ESPIC aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, personnel medical (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "internes": {
+        "valeurs": {"2021": 1617.1, "2022": 1734.5, "2023": 1847.7, "2024": 1970.9, "2025": 2145.5},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, ESPIC aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, internes (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "sages_femmes": {
+        "valeurs": {"2021": 726.6, "2022": 713.5, "2023": 759, "2024": 760.9, "2025": 827},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, ESPIC aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, sages femmes (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "infirmiers": {
+        "valeurs": {"2021": 30635.5, "2022": 31026.1, "2023": 31206.7, "2024": 32258, "2025": 33248.6},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, ESPIC aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, infirmiers (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "aides_soignants": {
+        "valeurs": {"2021": 20199.2, "2022": 20535.8, "2023": 20618.7, "2024": 21192.6, "2025": 21364.9},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, ESPIC aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, aides soignants (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "autres_soignants": {
+        "valeurs": {"2021": 27499.5, "2022": 28226.1, "2023": 28313.7, "2024": 29732.2, "2025": 30419.4},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, ESPIC aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, autres soignants (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "administratifs_techniques": {
+        "valeurs": {"2021": 24493.4, "2022": 25121, "2023": 25583.1, "2024": 26653.7, "2025": 27399.9},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, ESPIC aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, administratifs techniques (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "ensemble": {
+        "valeurs": {"2021": 114552.1, "2022": 117001, "2023": 118043, "2024": 122815.4, "2025": 125901.8},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, ESPIC aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, ensemble (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "liberaux_effectif": {
+        "valeurs": {"2021": 1589, "2022": 1655, "2023": 1875, "2024": 1832, "2025": 1958},
+        "unite": "personnes",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, ESPIC aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), praticiens libéraux, effectif au 31 décembre (table Q20, EFFLIB) (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "etablissements": {
+        "valeurs": {"2021": 565, "2022": 557, "2023": 555, "2024": 557, "2025": 566},
+        "unite": "établissements",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, ESPIC aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), établissements répondants (table ID) (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      }
+    },
+    "tp_non_espic": {
+      "personnel_medical": {
+        "valeurs": {"2021": 197.1, "2022": 177.5, "2023": 117.1, "2024": 152.6, "2025": 142.5},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs non ESPIC aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, personnel medical (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "internes": {
+        "valeurs": {"2021": 25.5, "2022": 69.7, "2023": 64.1, "2024": 74.8, "2025": 7.1},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs non ESPIC aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, internes (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "sages_femmes": {
+        "valeurs": {"2021": 97.6, "2022": 94.3, "2023": 0, "2024": 9, "2025": 10.3},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs non ESPIC aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, sages femmes (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "infirmiers": {
+        "valeurs": {"2021": 1169, "2022": 1099.8, "2023": 718.5, "2024": 1109, "2025": 708.4},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs non ESPIC aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, infirmiers (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "aides_soignants": {
+        "valeurs": {"2021": 751.6, "2022": 640, "2023": 416.2, "2024": 588.4, "2025": 636.4},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs non ESPIC aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, aides soignants (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "autres_soignants": {
+        "valeurs": {"2021": 1119.6, "2022": 988.4, "2023": 734.1, "2024": 867.9, "2025": 904.7},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs non ESPIC aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, autres soignants (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "administratifs_techniques": {
+        "valeurs": {"2021": 937.3, "2022": 842.4, "2023": 483.5, "2024": 690.5, "2025": 573.7},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs non ESPIC aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, administratifs techniques (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "ensemble": {
+        "valeurs": {"2021": 4297.7, "2022": 3912, "2023": 2533.5, "2024": 3492.4, "2025": 2983.2},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs non ESPIC aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, ensemble (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "liberaux_effectif": {
+        "valeurs": {"2021": 766, "2022": 737, "2023": 406, "2024": 216, "2025": 225},
+        "unite": "personnes",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs non ESPIC aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), praticiens libéraux, effectif au 31 décembre (table Q20, EFFLIB) (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "etablissements": {
+        "valeurs": {"2021": 52, "2022": 48, "2023": 43, "2024": 50, "2025": 48},
+        "unite": "établissements",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs non ESPIC aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), établissements répondants (table ID) (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      }
+    },
+    "tpr": {
+      "personnel_medical": {
+        "valeurs": {"2021": 5474.8, "2022": 5536.5, "2023": 5952, "2024": 5999, "2025": 6084},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé aux tarifs privés (lucratifs, non lucratifs ex-OQN et autres), classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, personnel medical (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "internes": {
+        "valeurs": {"2021": 298.3, "2022": 313, "2023": 468.1, "2024": 358.5, "2025": 372.7},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé aux tarifs privés (lucratifs, non lucratifs ex-OQN et autres), classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, internes (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "sages_femmes": {
+        "valeurs": {"2021": 2230.5, "2022": 2127.5, "2023": 2034.2, "2024": 2053.3, "2025": 1962.2},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé aux tarifs privés (lucratifs, non lucratifs ex-OQN et autres), classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, sages femmes (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "infirmiers": {
+        "valeurs": {"2021": 59701.6, "2022": 59535.9, "2023": 60098.3, "2024": 61073.1, "2025": 61928.9},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé aux tarifs privés (lucratifs, non lucratifs ex-OQN et autres), classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, infirmiers (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "aides_soignants": {
+        "valeurs": {"2021": 32596.9, "2022": 32875.4, "2023": 33192.6, "2024": 33024.1, "2025": 33281.9},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé aux tarifs privés (lucratifs, non lucratifs ex-OQN et autres), classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, aides soignants (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "autres_soignants": {
+        "valeurs": {"2021": 33781.8, "2022": 35361.1, "2023": 35986.3, "2024": 35938.7, "2025": 36846.7},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé aux tarifs privés (lucratifs, non lucratifs ex-OQN et autres), classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, autres soignants (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "administratifs_techniques": {
+        "valeurs": {"2021": 31789.2, "2022": 32712.3, "2023": 33194, "2024": 32829.2, "2025": 33178.4},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé aux tarifs privés (lucratifs, non lucratifs ex-OQN et autres), classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, administratifs techniques (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "ensemble": {
+        "valeurs": {"2021": 165873.3, "2022": 168461.7, "2023": 170925.5, "2024": 171275.8, "2025": 173654.9},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé aux tarifs privés (lucratifs, non lucratifs ex-OQN et autres), classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, ensemble (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "liberaux_effectif": {
+        "valeurs": {"2021": 38417, "2022": 38290, "2023": 37458, "2024": 38693, "2025": 38800},
+        "unite": "personnes",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé aux tarifs privés (lucratifs, non lucratifs ex-OQN et autres), classés par mode de fixation des tarifs (table ID, variable MFT), praticiens libéraux, effectif au 31 décembre (table Q20, EFFLIB) (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "etablissements": {
+        "valeurs": {"2021": 1940, "2022": 1950, "2023": 1949, "2024": 1948, "2025": 1960},
+        "unite": "établissements",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé aux tarifs privés (lucratifs, non lucratifs ex-OQN et autres), classés par mode de fixation des tarifs (table ID, variable MFT), établissements répondants (table ID) (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      }
+    },
+    "tpr_lucratif": {
+      "personnel_medical": {
+        "valeurs": {"2021": 4310.1, "2022": 4477.1, "2023": 4597, "2024": 4863.6, "2025": 4892.8},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements à but lucratif, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, personnel medical (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "internes": {
+        "valeurs": {"2021": 235.3, "2022": 245.5, "2023": 325.2, "2024": 299.1, "2025": 321.2},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements à but lucratif, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, internes (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "sages_femmes": {
+        "valeurs": {"2021": 2031.6, "2022": 1919.5, "2023": 1791.9, "2024": 1789.6, "2025": 1745.6},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements à but lucratif, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, sages femmes (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "infirmiers": {
+        "valeurs": {"2021": 50862.4, "2022": 51324.4, "2023": 50911.8, "2024": 52335.1, "2025": 52829.3},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements à but lucratif, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, infirmiers (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "aides_soignants": {
+        "valeurs": {"2021": 29141.7, "2022": 29671.2, "2023": 29560.9, "2024": 29748.8, "2025": 29843.6},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements à but lucratif, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, aides soignants (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "autres_soignants": {
+        "valeurs": {"2021": 29801.1, "2022": 31448.5, "2023": 31332.9, "2024": 32050, "2025": 32803.6},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements à but lucratif, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, autres soignants (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "administratifs_techniques": {
+        "valeurs": {"2021": 27007.2, "2022": 28110.6, "2023": 27998.1, "2024": 28337.2, "2025": 28410.2},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements à but lucratif, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, administratifs techniques (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "ensemble": {
+        "valeurs": {"2021": 143389.4, "2022": 147196.7, "2023": 146517.7, "2024": 149423.2, "2025": 150846.4},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements à but lucratif, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, ensemble (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "liberaux_effectif": {
+        "valeurs": {"2021": 35364, "2022": 35133, "2023": 34351, "2024": 35119, "2025": 35507},
+        "unite": "personnes",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements à but lucratif, classés par mode de fixation des tarifs (table ID, variable MFT), praticiens libéraux, effectif au 31 décembre (table Q20, EFFLIB) (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "etablissements": {
+        "valeurs": {"2021": 1293, "2022": 1296, "2023": 1288, "2024": 1294, "2025": 1313},
+        "unite": "établissements",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements à but lucratif, classés par mode de fixation des tarifs (table ID, variable MFT), établissements répondants (table ID) (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      }
+    },
+    "tpr_non_lucratif_ex_oqn": {
+      "personnel_medical": {
+        "valeurs": {"2021": 903.6, "2022": 855.8, "2023": 948.7, "2024": 974.4, "2025": 1052},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, personnel medical (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "internes": {
+        "valeurs": {"2021": 22.3, "2022": 33.3, "2023": 56.8, "2024": 37.2, "2025": 38.1},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, internes (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "sages_femmes": {
+        "valeurs": {"2021": 173.2, "2022": 192, "2023": 205.5, "2024": 229.2, "2025": 200.1},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, sages femmes (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "infirmiers": {
+        "valeurs": {"2021": 7478.8, "2022": 7423.5, "2023": 7939, "2024": 7772.5, "2025": 8021.8},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, infirmiers (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "aides_soignants": {
+        "valeurs": {"2021": 2730.4, "2022": 2736.9, "2023": 2993.4, "2024": 2804.9, "2025": 2893.5},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, aides soignants (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "autres_soignants": {
+        "valeurs": {"2021": 3069.6, "2022": 3040.5, "2023": 3456.1, "2024": 3160.8, "2025": 3187.3},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, autres soignants (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "administratifs_techniques": {
+        "valeurs": {"2021": 3389.1, "2022": 3464.5, "2023": 4158.4, "2024": 3581, "2025": 3801.6},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, administratifs techniques (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "ensemble": {
+        "valeurs": {"2021": 17767, "2022": 17746.5, "2023": 19757.8, "2024": 18560.2, "2025": 19194.3},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, ensemble (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "liberaux_effectif": {
+        "valeurs": {"2021": 2637, "2022": 2705, "2023": 2936, "2024": 2861, "2025": 2804},
+        "unite": "personnes",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), praticiens libéraux, effectif au 31 décembre (table Q20, EFFLIB) (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "etablissements": {
+        "valeurs": {"2021": 605, "2022": 614, "2023": 615, "2024": 618, "2025": 612},
+        "unite": "établissements",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), établissements répondants (table ID) (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      }
+    },
+    "tpr_non_lucratif_ex_oqn_espic": {
+      "personnel_medical": {
+        "valeurs": {"2021": 597.7, "2022": 569.8, "2023": 626, "2024": 614.2, "2025": 678.3},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, ESPIC ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, personnel medical (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "internes": {
+        "valeurs": {"2021": 13.5, "2022": 16.8, "2023": 28.3, "2024": 14.5, "2025": 18.5},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, ESPIC ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, internes (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "sages_femmes": {
+        "valeurs": {"2021": 61.6, "2022": 88.9, "2023": 83.3, "2024": 119.8, "2025": 87.7},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, ESPIC ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, sages femmes (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "infirmiers": {
+        "valeurs": {"2021": 4197, "2022": 4195.2, "2023": 4511.4, "2024": 4352.6, "2025": 4404.5},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, ESPIC ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, infirmiers (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "aides_soignants": {
+        "valeurs": {"2021": 1035.2, "2022": 1136.8, "2023": 1273.9, "2024": 1123.6, "2025": 1196.1},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, ESPIC ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, aides soignants (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "autres_soignants": {
+        "valeurs": {"2021": 1351.3, "2022": 1412.6, "2023": 1673.4, "2024": 1467.5, "2025": 1445.7},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, ESPIC ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, autres soignants (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "administratifs_techniques": {
+        "valeurs": {"2021": 1661.7, "2022": 1722.7, "2023": 1874, "2024": 1716.2, "2025": 1839},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, ESPIC ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, administratifs techniques (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "ensemble": {
+        "valeurs": {"2021": 8918, "2022": 9143, "2023": 10070.2, "2024": 9408.6, "2025": 9669.9},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, ESPIC ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, ensemble (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "liberaux_effectif": {
+        "valeurs": {"2021": 747, "2022": 885, "2023": 861, "2024": 1081, "2025": 1032},
+        "unite": "personnes",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, ESPIC ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), praticiens libéraux, effectif au 31 décembre (table Q20, EFFLIB) (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "etablissements": {
+        "valeurs": {"2021": 415, "2022": 449, "2023": 449, "2024": 453, "2025": 450},
+        "unite": "établissements",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, ESPIC ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), établissements répondants (table ID) (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      }
+    },
+    "tpr_non_lucratif_ex_oqn_non_espic": {
+      "personnel_medical": {
+        "valeurs": {"2021": 305.8, "2022": 285.9, "2023": 322.7, "2024": 360.1, "2025": 373.7},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs non ESPIC ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, personnel medical (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "internes": {
+        "valeurs": {"2021": 8.8, "2022": 16.5, "2023": 28.5, "2024": 22.7, "2025": 19.6},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs non ESPIC ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, internes (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "sages_femmes": {
+        "valeurs": {"2021": 111.7, "2022": 103, "2023": 122.2, "2024": 109.4, "2025": 112.3},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs non ESPIC ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, sages femmes (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "infirmiers": {
+        "valeurs": {"2021": 3281.8, "2022": 3228.3, "2023": 3427.6, "2024": 3419.9, "2025": 3617.2},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs non ESPIC ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, infirmiers (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "aides_soignants": {
+        "valeurs": {"2021": 1695.1, "2022": 1600.1, "2023": 1719.6, "2024": 1681.3, "2025": 1697.4},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs non ESPIC ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, aides soignants (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "autres_soignants": {
+        "valeurs": {"2021": 1718.3, "2022": 1627.8, "2023": 1782.7, "2024": 1693.3, "2025": 1741.6},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs non ESPIC ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, autres soignants (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "administratifs_techniques": {
+        "valeurs": {"2021": 1727.4, "2022": 1741.8, "2023": 2284.3, "2024": 1864.8, "2025": 1962.5},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs non ESPIC ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, administratifs techniques (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "ensemble": {
+        "valeurs": {"2021": 8849, "2022": 8603.5, "2023": 9687.6, "2024": 9151.5, "2025": 9524.5},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs non ESPIC ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, ensemble (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "liberaux_effectif": {
+        "valeurs": {"2021": 1890, "2022": 1820, "2023": 2075, "2024": 1780, "2025": 1772},
+        "unite": "personnes",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs non ESPIC ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), praticiens libéraux, effectif au 31 décembre (table Q20, EFFLIB) (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "etablissements": {
+        "valeurs": {"2021": 190, "2022": 165, "2023": 166, "2024": 165, "2025": 162},
+        "unite": "établissements",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs non ESPIC ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), établissements répondants (table ID) (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      }
+    },
+    "tpr_non_lucratif_autres": {
+      "personnel_medical": {
+        "valeurs": {"2021": 261.2, "2022": 203.6, "2023": 406.3, "2024": 161.1, "2025": 139.2},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs à tarif d’autorité, « autres » ou indéterminés, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, personnel medical (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "internes": {
+        "valeurs": {"2021": 40.7, "2022": 34.2, "2023": 86.1, "2024": 22.2, "2025": 13.4},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs à tarif d’autorité, « autres » ou indéterminés, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, internes (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "sages_femmes": {
+        "valeurs": {"2021": 25.7, "2022": 16.1, "2023": 36.8, "2024": 34.4, "2025": 16.5},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs à tarif d’autorité, « autres » ou indéterminés, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, sages femmes (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "infirmiers": {
+        "valeurs": {"2021": 1360.4, "2022": 788, "2023": 1247.5, "2024": 965.5, "2025": 1077.8},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs à tarif d’autorité, « autres » ou indéterminés, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, infirmiers (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "aides_soignants": {
+        "valeurs": {"2021": 724.9, "2022": 467.3, "2023": 638.3, "2024": 470.4, "2025": 544.8},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs à tarif d’autorité, « autres » ou indéterminés, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, aides soignants (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "autres_soignants": {
+        "valeurs": {"2021": 911.1, "2022": 872.2, "2023": 1197.3, "2024": 727.9, "2025": 855.9},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs à tarif d’autorité, « autres » ou indéterminés, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, autres soignants (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "administratifs_techniques": {
+        "valeurs": {"2021": 1392.9, "2022": 1137.1, "2023": 1037.5, "2024": 911, "2025": 966.6},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs à tarif d’autorité, « autres » ou indéterminés, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, administratifs techniques (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "ensemble": {
+        "valeurs": {"2021": 4716.9, "2022": 3518.5, "2023": 4649.9, "2024": 3292.5, "2025": 3614.2},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs à tarif d’autorité, « autres » ou indéterminés, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, ensemble (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "liberaux_effectif": {
+        "valeurs": {"2021": 416, "2022": 452, "2023": 171, "2024": 713, "2025": 489},
+        "unite": "personnes",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs à tarif d’autorité, « autres » ou indéterminés, classés par mode de fixation des tarifs (table ID, variable MFT), praticiens libéraux, effectif au 31 décembre (table Q20, EFFLIB) (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "etablissements": {
+        "valeurs": {"2021": 42, "2022": 40, "2023": 46, "2024": 36, "2025": 35},
+        "unite": "établissements",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs à tarif d’autorité, « autres » ou indéterminés, classés par mode de fixation des tarifs (table ID, variable MFT), établissements répondants (table ID) (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      }
+    },
+    "tpr_lucratif_ex_dg": {
+      "personnel_medical": {
+        "valeurs": {"2021": 22.6, "2022": 32.4, "2023": 32.7, "2024": 35.6, "2025": 30.5},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, lucratifs ex-DG, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, personnel medical (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "internes": {
+        "valeurs": {"2021": 0, "2022": 2, "2023": 0, "2024": 1.3, "2025": 0.1},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, lucratifs ex-DG, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, internes (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "sages_femmes": {
+        "valeurs": {"2021": 0, "2022": 0, "2023": 35.6, "2024": 55.1, "2025": 0},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, lucratifs ex-DG, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, sages femmes (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "infirmiers": {
+        "valeurs": {"2021": 209.7, "2022": 388.7, "2023": 513.5, "2024": 621.1, "2025": 555.7},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, lucratifs ex-DG, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, infirmiers (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "aides_soignants": {
+        "valeurs": {"2021": 147.9, "2022": 271.7, "2023": 370.4, "2024": 402.4, "2025": 297.7},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, lucratifs ex-DG, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, aides soignants (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "autres_soignants": {
+        "valeurs": {"2021": 150.5, "2022": 222.6, "2023": 304, "2024": 395.3, "2025": 321.8},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, lucratifs ex-DG, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, autres soignants (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "administratifs_techniques": {
+        "valeurs": {"2021": 89.2, "2022": 172.2, "2023": 298.3, "2024": 424, "2025": 296.5},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, lucratifs ex-DG, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, administratifs techniques (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "ensemble": {
+        "valeurs": {"2021": 619.8, "2022": 1089.5, "2023": 1554.5, "2024": 1934.8, "2025": 1502.3},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, lucratifs ex-DG, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, ensemble (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "liberaux_effectif": {
+        "valeurs": {"2021": 57, "2022": 168, "2023": 275, "2024": 530, "2025": 273},
+        "unite": "personnes",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, lucratifs ex-DG, classés par mode de fixation des tarifs (table ID, variable MFT), praticiens libéraux, effectif au 31 décembre (table Q20, EFFLIB) (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "etablissements": {
+        "valeurs": {"2021": 8, "2022": 14, "2023": 16, "2024": 16, "2025": 20},
+        "unite": "établissements",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, lucratifs ex-DG, classés par mode de fixation des tarifs (table ID, variable MFT), établissements répondants (table ID) (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      }
+    }
+  },
+  "non_lucratifs_ex_oqn": {
+    "valeurs": {"2021": 2322, "2022": 2497, "2023": 2636, "2024": 2741, "2025": 2754},
+    "unite": "M€",
+    "annee": 2025,
+    "statut": "officiel",
+    "source": "drees_cns_2026_ouvrage",
+    "reference": "DREES, Les dépenses de santé en 2025, édition 2026, fiche 09, tableau 1 « Consommation de soins hospitaliers privés », ligne « Établissements privés à but non lucratif » (note 1 : établissements sur la grille tarifaire du privé, ex-OQN), p. 1 du PDF de la fiche, p. 73 de l’ouvrage (extrait sources/drees-fiches/cns-2026-fiche09-tableau1-extrait.txt)",
+    "date_controle": "2026-12-20"
+  },
+  "infirmieres_hopital": {
+    "public": {
+      "valeurs": {"2021": 282881, "2022": 280118, "2023\r": 283810},
+      "unite": "personnes",
+      "annee": 2023,
+      "statut": "officiel",
+      "source": "drees_demographie_ps",
+      "reference": "DREES, La démographie des professionnels de santé depuis 2012 : infirmières salariées (Base Tous salariés), France hors Mayotte, secteur « Hôpital public » (extrait sources/drees-professions/demographie-infirmieres-salariees-2021-2023.csv)",
+      "date_controle": "2026-12-20"
+    },
+    "prive": {
+      "valeurs": {"2021": 93089, "2022": 92604, "2023\r": 94347},
+      "unite": "personnes",
+      "annee": 2023,
+      "statut": "officiel",
+      "source": "drees_demographie_ps",
+      "reference": "DREES, La démographie des professionnels de santé depuis 2012 : infirmières salariées (Base Tous salariés), France hors Mayotte, secteur « Hôpital privé » (extrait sources/drees-professions/demographie-infirmieres-salariees-2021-2023.csv)",
+      "date_controle": "2026-12-20"
+    }
+  },
+  "clinique": {
+    "a_valider": true,
+    "categories": {
+      "generalistes": {
+        "libelle": "Médecins généralistes",
+        "valeurs": {"2024": 408, "2025": 454},
+        "unite": "M€",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_cns_2026_ouvrage",
+        "reference": "DREES, Les dépenses de santé en 2025, édition 2026, fiche 09, tableau 2 « Rémunérations des praticiens en clinique par catégorie », ligne « Médecins généralistes », p. 3 du PDF (extrait sources/drees-fiches/cns-2026-fiche09-extrait.txt)",
+        "date_controle": "2026-12-20"
+      },
+      "medecine": {
+        "libelle": "Spécialités de médecine",
+        "valeurs": {"2024": 2648, "2025": 2774},
+        "unite": "M€",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_cns_2026_ouvrage",
+        "reference": "DREES, Les dépenses de santé en 2025, édition 2026, fiche 09, tableau 2 « Rémunérations des praticiens en clinique par catégorie », ligne « Spécialités de médecine », p. 3 du PDF (extrait sources/drees-fiches/cns-2026-fiche09-extrait.txt)",
+        "date_controle": "2026-12-20"
+      },
+      "chirurgie": {
+        "libelle": "Spécialités de chirurgie",
+        "valeurs": {"2024": 2052, "2025": 2178},
+        "unite": "M€",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_cns_2026_ouvrage",
+        "reference": "DREES, Les dépenses de santé en 2025, édition 2026, fiche 09, tableau 2 « Rémunérations des praticiens en clinique par catégorie », ligne « Spécialités de chirurgie », p. 3 du PDF (extrait sources/drees-fiches/cns-2026-fiche09-extrait.txt)",
+        "date_controle": "2026-12-20"
+      },
+      "medico_chirurgicales": {
+        "libelle": "Spécialités médico-chirurgicales",
+        "valeurs": {"2024": 812, "2025": 834},
+        "unite": "M€",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_cns_2026_ouvrage",
+        "reference": "DREES, Les dépenses de santé en 2025, édition 2026, fiche 09, tableau 2 « Rémunérations des praticiens en clinique par catégorie », ligne « Spécialités médico-chirurgicales », p. 3 du PDF (extrait sources/drees-fiches/cns-2026-fiche09-extrait.txt)",
+        "date_controle": "2026-12-20"
+      },
+      "plateaux": {
+        "libelle": "Spécialités de plateaux techniques",
+        "valeurs": {"2024": 287, "2025": 298},
+        "unite": "M€",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_cns_2026_ouvrage",
+        "reference": "DREES, Les dépenses de santé en 2025, édition 2026, fiche 09, tableau 2 « Rémunérations des praticiens en clinique par catégorie », ligne « Spécialités de plateaux techniques », p. 3 du PDF (extrait sources/drees-fiches/cns-2026-fiche09-extrait.txt)",
+        "date_controle": "2026-12-20"
+      },
+      "kines": {
+        "libelle": "Kinésithérapeutes",
+        "valeurs": {"2024": 160, "2025": 164},
+        "unite": "M€",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_cns_2026_ouvrage",
+        "reference": "DREES, Les dépenses de santé en 2025, édition 2026, fiche 09, tableau 2 « Rémunérations des praticiens en clinique par catégorie », ligne « Kinésithérapeutes », p. 3 du PDF (extrait sources/drees-fiches/cns-2026-fiche09-extrait.txt)",
+        "date_controle": "2026-12-20"
+      },
+      "autres": {
+        "libelle": "Autres professionnels",
+        "valeurs": {"2024": 57, "2025": 54},
+        "unite": "M€",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_cns_2026_ouvrage",
+        "reference": "DREES, Les dépenses de santé en 2025, édition 2026, fiche 09, tableau 2 « Rémunérations des praticiens en clinique par catégorie », ligne « Autres professionnels », p. 3 du PDF (extrait sources/drees-fiches/cns-2026-fiche09-extrait.txt)",
+        "date_controle": "2026-12-20"
+      }
+    },
+    "correspondances": {
+      "agg_med": ["generalistes", "medecine", "chirurgie", "medico_chirurgicales", "plateaux"],
+      "mg": ["generalistes"],
+      "ms": ["medecine", "chirurgie", "medico_chirurgicales", "plateaux"],
+      "spec_cardiologie": ["medecine"],
+      "spec_dermatologie": ["medecine"],
+      "spec_pediatrie": ["medecine"],
+      "spec_psychiatrie": ["medecine"],
+      "spec_ophtalmologie": ["medico_chirurgicales"],
+      "spec_orl": ["medico_chirurgicales"],
+      "spec_gynecologie": ["medico_chirurgicales"],
+      "spec_orthopedie": ["chirurgie"],
+      "spec_radiotherapie": ["plateaux"],
+      "imagerie": ["plateaux"],
+      "mk": ["kines"],
+      "sage_femmes": ["autres"],
+      "dentistes": ["autres"],
+      "orthophonistes": ["autres"],
+      "podologues": ["autres"]
+    }
+  },
+  "champs": {
+    "m_hop_public": {
+      "population": "etablissements",
+      "activite": "csbm",
+      "etablissements": ["public", "armees"],
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "m_hop_chu": {
+      "population": "etablissements",
+      "activite": "csbm",
+      "etablissements": ["public", "armees"],
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "m_hop_public_espic": {
+      "population": "etablissements",
+      "activite": "csbm",
+      "etablissements": ["public", "armees", "non_lucratif_ex_dg"],
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "m_entite": {
+      "population": "etablissements",
+      "activite": "toutes_activites",
+      "etablissements": ["public"],
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "m_espic": {
+      "population": "etablissements",
+      "activite": "csbm",
+      "etablissements": ["non_lucratif_ex_dg", "armees"],
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "m_clcc": {
+      "population": "etablissements",
+      "activite": "csbm",
+      "etablissements": ["clcc"],
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "m_cliniques": {
+      "population": "etablissements_et_praticiens",
+      "activite": "csbm",
+      "etablissements": ["lucratif", "non_lucratif_tarifs_prives"],
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "m_cliniques_ondam": {
+      "population": "etablissements",
+      "activite": "csbm",
+      "etablissements": ["lucratif", "non_lucratif_tarifs_prives"],
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "m_groupe": {
+      "population": "groupe",
+      "activite": "csbm",
+      "etablissements": null,
+      "territoire": "france",
+      "temps": "annee"
+    },
+    "m_groupe_canada": {
+      "population": "groupe",
+      "activite": "csbm",
+      "etablissements": null,
+      "territoire": "groupe_canada_compris",
+      "temps": "annee"
+    },
+    "m_med_cabinet": {
+      "population": "liberaux_cabinet",
+      "activite": "csbm",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "m_med_tous_lieux": {
+      "population": "liberaux_tous_lieux",
+      "activite": "csbm",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "m_med_cabinet_salaries": {
+      "population": "liberaux_cabinet_et_salaries_des_cabinets",
+      "activite": "csbm",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "m_med_cabinet_centres": {
+      "population": "liberaux_cabinet_et_centres",
+      "activite": "csbm",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "m_imagerie": {
+      "population": "actes_imagerie_toutes_specialites",
+      "activite": "csbm",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "m_paramed_cabinet": {
+      "population": "liberaux_cabinet",
+      "activite": "csbm",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "m_ide": {
+      "population": "infirmiers_liberaux",
+      "activite": "csbm",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "m_auxiliaires": {
+      "population": "liberaux_cabinet_et_centres",
+      "activite": "csbm",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "m_audio": {
+      "population": "audioprothesistes",
+      "activite": "csbm",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "m_ipa": {
+      "population": "ipa_liberales",
+      "activite": "csbm",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee_traitement"
+    },
+    "m_officines": {
+      "population": "officines",
+      "activite": "medicaments",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "m_laboratoires": {
+      "population": "laboratoires",
+      "activite": "csbm",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "m_transport_sanitaire": {
+      "population": "transporteurs_sanitaires",
+      "activite": "csbm",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "m_taxis": {
+      "population": "taxis_conventionnes",
+      "activite": "csbm",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "m_opticiens": {
+      "population": "opticiens",
+      "activite": "csbm",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "m_distrib_dm": {
+      "population": "distributeurs_dm",
+      "activite": "csbm",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "m_grossistes": {
+      "population": "grossistes_repartiteurs",
+      "activite": "csbm",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "m_msp": {
+      "population": "msp_aci",
+      "activite": "aci",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "m_cpts": {
+      "population": "cpts_aci",
+      "activite": "aci",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "m_centres_sante": {
+      "population": "centres_sante",
+      "activite": "csbm",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "m_sld": {
+      "population": "sld_sanitaire_et_medico_social",
+      "activite": "dcsi",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "m_metier_liberal": {
+      "population": "liberaux_remuneres",
+      "activite": "csbm",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "m_metier_salarie": {
+      "population": "salaries_etablissements_sante",
+      "activite": "csbm",
+      "etablissements": ["public", "armees", "non_lucratif_ex_dg", "lucratif", "non_lucratif_tarifs_prives"],
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "m_metier": {
+      "population": "liberaux_et_salaries_etablissements_sante",
+      "activite": "csbm",
+      "etablissements": ["public", "armees", "non_lucratif_ex_dg", "lucratif", "non_lucratif_tarifs_prives"],
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "sae_public": {
+      "population": "etablissements",
+      "activite": "csbm_et_usld",
+      "etablissements": ["public", "armees"],
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "sae_chu": {
+      "population": "etablissements",
+      "activite": "toutes_activites",
+      "etablissements": ["public"],
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "sae_public_espic": {
+      "population": "etablissements",
+      "activite": "csbm_et_usld",
+      "etablissements": ["public", "armees", "non_lucratif_ex_dg", "non_lucratif_ex_oqn"],
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "sae_espic": {
+      "population": "etablissements",
+      "activite": "csbm_et_usld",
+      "etablissements": ["non_lucratif_ex_dg", "non_lucratif_ex_oqn"],
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "sae_clcc": {
+      "population": "etablissements",
+      "activite": "csbm",
+      "etablissements": ["clcc"],
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "sae_lucratif": {
+      "population": "etablissements",
+      "activite": "csbm",
+      "etablissements": ["lucratif"],
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "sae_tp_non_lucratif": {
+      "population": "etablissements",
+      "activite": "csbm_et_usld",
+      "etablissements": ["non_lucratif_ex_dg"],
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "sae_tp_clcc": {
+      "population": "etablissements",
+      "activite": "csbm",
+      "etablissements": ["clcc"],
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "sae_tpr": {
+      "population": "etablissements",
+      "activite": "csbm",
+      "etablissements": ["lucratif", "non_lucratif_tarifs_prives"],
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "sae_public_tp": {
+      "population": "etablissements",
+      "activite": "csbm_et_usld",
+      "etablissements": ["public", "armees", "non_lucratif_ex_dg"],
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "sae_metier": {
+      "population": "salaries_etablissements_sante",
+      "activite": "csbm_et_usld",
+      "etablissements": ["public", "armees", "non_lucratif_ex_dg", "lucratif", "non_lucratif_tarifs_prives"],
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "rpps_med_liberaux": {
+      "population": "liberaux_tous_lieux",
+      "activite": "csbm",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "rpps_liberaux_hors_csbm": {
+      "population": "liberaux_tous_lieux",
+      "activite": "csbm_et_hors_csbm",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "rpps_liberaux_clinique": {
+      "population": "liberaux_tous_lieux",
+      "activite": "csbm",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "rpps_spec_tous_modes": {
+      "population": "medecins_tous_modes",
+      "activite": "csbm",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "rpps_imagerie": {
+      "population": "radiologues_et_nucleaires_tous_modes",
+      "activite": "csbm",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "snds_ide": {
+      "population": "infirmiers_liberaux",
+      "activite": "csbm_et_hors_csbm",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "adeli_liberaux": {
+      "population": "liberaux_tous_lieux",
+      "activite": "csbm",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "rpps_audio": {
+      "population": "audioprothesistes",
+      "activite": "csbm",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "ordre_ipa": {
+      "population": "ipa_inscrites",
+      "activite": "csbm",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "date_non_precisee"
+    },
+    "rpps_officines": {
+      "population": "officines",
+      "activite": "toutes_activites",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "esane_officines": {
+      "population": "officines",
+      "activite": "toutes_activites",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "rpps_labo": {
+      "population": "pharmaciens_de_laboratoire",
+      "activite": "toutes_activites",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "esane_labos": {
+      "population": "laboratoires",
+      "activite": "toutes_activites",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "esane_ambulances": {
+      "population": "transporteurs_sanitaires",
+      "activite": "toutes_activites",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "cdc_taxis": {
+      "population": "taxis_conventionnes",
+      "activite": "csbm",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "esane_taxis": {
+      "population": "taxis",
+      "activite": "toutes_activites",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "esane_optique": {
+      "population": "opticiens",
+      "activite": "toutes_activites",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "esane_articles_medicaux": {
+      "population": "commerce_articles_medicaux",
+      "activite": "toutes_activites",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "ansm_grossistes": {
+      "population": "grossistes_repartiteurs",
+      "activite": "csbm",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "esane_grossistes": {
+      "population": "commerce_gros_pharmaceutique",
+      "activite": "toutes_activites",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "structures_msp": {
+      "population": "msp_aci",
+      "activite": "aci",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "structures_cpts": {
+      "population": "cpts_aci",
+      "activite": "aci",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "structures_cds": {
+      "population": "centres_sante",
+      "activite": "csbm",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "structures_usld": {
+      "population": "usld",
+      "activite": "csbm_et_usld",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "groupe": {
+      "population": "groupe",
+      "activite": "toutes_activites",
+      "etablissements": null,
+      "territoire": "france",
+      "temps": "annee"
+    },
+    "groupe_almaviva": {
+      "population": "groupe",
+      "activite": "toutes_activites",
+      "etablissements": null,
+      "territoire": "variable_selon_annee",
+      "temps": "annee"
+    },
+    "rpps_metier_liberal": {
+      "population": "liberaux_tous_lieux",
+      "activite": "csbm_et_hors_csbm",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "rpps_metier_hospitalier": {
+      "population": "salaries_hospitaliers_exclusifs",
+      "activite": "csbm_et_hors_csbm",
+      "etablissements": ["public", "armees", "non_lucratif_ex_dg", "lucratif", "non_lucratif_tarifs_prives"],
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "snds_metier": {
+      "population": "infirmiers_liberaux",
+      "activite": "csbm_et_hors_csbm",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "bts_hopital": {
+      "population": "salaries_etablissements_sante",
+      "activite": "csbm_et_usld",
+      "etablissements": ["public", "armees", "non_lucratif_ex_dg", "lucratif", "non_lucratif_tarifs_prives"],
+      "territoire": "france_hors_mayotte",
+      "temps": "annee"
+    },
+    "esane_metier": {
+      "population": "entreprises_et_salaries_sous_classe",
+      "activite": "toutes_activites",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "adeli_metier": {
+      "population": "liberaux_tous_lieux",
+      "activite": "csbm_et_hors_csbm",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "rpps_tous_modes_publie": {
+      "population": "tous_modes_dont_autres_salaries",
+      "activite": "csbm_et_hors_csbm",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "clinique_categorie": {
+      "population": "praticiens_de_la_categorie_en_clinique",
+      "activite": "csbm",
+      "etablissements": ["lucratif", "non_lucratif_tarifs_prives"],
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "rpps_metier_tous": {
+      "population": "liberaux_et_salaries_hospitaliers_exclusifs",
+      "activite": "csbm_et_hors_csbm",
+      "etablissements": ["public", "armees", "non_lucratif_ex_dg", "lucratif", "non_lucratif_tarifs_prives"],
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "m_esane_metier": {
+      "population": "entreprises_et_salaries_sous_classe",
+      "activite": "csbm",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "m_administratifs": {
+      "population": "salaries_etablissements_et_cabinets",
+      "activite": "csbm",
+      "etablissements": ["public", "armees", "non_lucratif_ex_dg", "lucratif", "non_lucratif_tarifs_prives"],
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "m_sous_hosp": {
+      "population": "salaries",
+      "activite": "csbm",
+      "etablissements": ["public", "armees", "non_lucratif_ex_dg"],
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "m_sous_clin": {
+      "population": "salaries",
+      "activite": "csbm",
+      "etablissements": ["lucratif", "non_lucratif_tarifs_prives"],
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "m_sous_tous": {
+      "population": "salaries",
+      "activite": "csbm",
+      "etablissements": ["public", "armees", "non_lucratif_ex_dg", "lucratif", "non_lucratif_tarifs_prives"],
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "m_sous_hosp_medecins": {
+      "population": "medecins_salaries",
+      "activite": "csbm",
+      "etablissements": ["public", "armees", "non_lucratif_ex_dg"],
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "m_sous_clin_medecins": {
+      "population": "medecins_salaries",
+      "activite": "csbm",
+      "etablissements": ["lucratif", "non_lucratif_tarifs_prives"],
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "sae_sous_hosp": {
+      "population": "salaries",
+      "activite": "csbm_et_usld",
+      "etablissements": ["public", "armees", "non_lucratif_ex_dg"],
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "sae_sous_clin": {
+      "population": "salaries",
+      "activite": "csbm",
+      "etablissements": ["lucratif", "non_lucratif_tarifs_prives"],
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "sae_sous_tous": {
+      "population": "salaries",
+      "activite": "csbm_et_usld",
+      "etablissements": ["public", "armees", "non_lucratif_ex_dg", "lucratif", "non_lucratif_tarifs_prives"],
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "sae_sous_hosp_pm": {
+      "population": "personnel_medical_salarie",
+      "activite": "csbm_et_usld",
+      "etablissements": ["public", "armees", "non_lucratif_ex_dg"],
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "sae_sous_clin_pm": {
+      "population": "personnel_medical_salarie",
+      "activite": "csbm",
+      "etablissements": ["lucratif", "non_lucratif_tarifs_prives"],
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "ameli_honoraires": {
+      "population": "liberaux_tous_lieux",
+      "activite": "csbm",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "m_officines_titulaires": {
+      "population": "pharmaciens_titulaires",
+      "activite": "csbm",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "m_officines_salaries": {
+      "population": "pharmaciens_salaries_officines",
+      "activite": "csbm",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "m_labo_liberaux": {
+      "population": "biologistes_liberaux",
+      "activite": "csbm",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "m_labo_salaries": {
+      "population": "biologistes_salaries",
+      "activite": "csbm",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    }
+  },
+  "elements_detail": {
+    "professionnel": {
+      "agg_med": {"declaration": "rpps_med_liberaux", "encart": "medecins_cliniques"},
+      "mg": {"declaration": "rpps_med_liberaux", "encart": "medecins_cliniques"},
+      "ms": {"declaration": "rpps_med_liberaux", "encart": "medecins_cliniques"},
+      "mk": {"declaration": "rpps_liberaux_hors_csbm", "encart": "kines"},
+      "sage_femmes": {"declaration": "rpps_liberaux_clinique", "encart": "paramed_clinique"},
+      "dentistes": {"declaration": "rpps_liberaux_hors_csbm", "encart": "dentistes"}
+    },
+    "honoraires": {
+      "*": {"declaration": "ameli_honoraires", "encart": "honoraires_ameli"}
+    },
+    "clinique": {
+      "*": {"declaration": "clinique_categorie", "encart": "clinique_detail"}
+    }
+  },
+  "montants": {
+    "agg_es_pub": {"defaut": "m_hop_public", "ondam": "m_hop_public_espic"},
+    "ch": {"defaut": "m_hop_public"},
+    "chu_chr": {"defaut": "m_hop_chu", "organisme": "m_entite"},
+    "autres.chu_chr": {"defaut": "m_hop_chu", "organisme": "m_entite"},
+    "chu_aphp": {"defaut": "m_hop_chu", "organisme": "m_entite"},
+    "chu_hcl": {"defaut": "m_hop_chu", "organisme": "m_entite"},
+    "chu_aphm": {"defaut": "m_hop_chu", "organisme": "m_entite"},
+    "chu_lille": {"defaut": "m_hop_chu", "organisme": "m_entite"},
+    "chu_bordeaux": {"defaut": "m_hop_chu", "organisme": "m_entite"},
+    "chu_montpellier": {"defaut": "m_hop_chu", "organisme": "m_entite"},
+    "chu_nice": {"defaut": "m_hop_chu", "organisme": "m_entite"},
+    "chu_dijon": {"defaut": "m_hop_chu", "organisme": "m_entite"},
+    "agg_espic": {"defaut": "m_espic"},
+    "espic": {"defaut": "m_espic"},
+    "espic_hors_clcc": {"defaut": "m_espic"},
+    "clcc": {"defaut": "m_clcc"},
+    "agg_es_priv": {"defaut": "m_cliniques", "ondam": "m_cliniques_ondam"},
+    "cliniques": {"defaut": "m_cliniques", "ondam": "m_cliniques_ondam"},
+    "ramsay_sante": {"defaut": "m_groupe"},
+    "elsan": {"defaut": "m_groupe"},
+    "vivalto_sante": {"defaut": "m_groupe"},
+    "almaviva_sante": {"defaut": "m_groupe_canada"},
+    "agg_med": {
+      "defaut": "m_med_cabinet",
+      "ondam": "m_med_tous_lieux",
+      "professions": "m_med_cabinet_salaries",
+      "organisme": "m_med_cabinet_centres"
+    },
+    "mg": {
+      "defaut": "m_med_cabinet",
+      "ondam": "m_med_tous_lieux",
+      "professions": "m_med_cabinet_salaries",
+      "organisme": "m_med_cabinet_centres"
+    },
+    "ms": {
+      "defaut": "m_med_cabinet",
+      "ondam": "m_med_tous_lieux",
+      "professions": "m_med_cabinet_salaries",
+      "organisme": "m_med_cabinet_centres"
+    },
+    "spec_ophtalmologie": {
+      "defaut": "m_med_cabinet",
+      "ondam": "m_med_tous_lieux",
+      "professions": "m_med_cabinet_salaries",
+      "organisme": "m_med_cabinet_centres"
+    },
+    "spec_orl": {
+      "defaut": "m_med_cabinet",
+      "ondam": "m_med_tous_lieux",
+      "professions": "m_med_cabinet_salaries",
+      "organisme": "m_med_cabinet_centres"
+    },
+    "spec_anesthesie": {
+      "defaut": "m_med_cabinet",
+      "ondam": "m_med_tous_lieux",
+      "professions": "m_med_cabinet_salaries",
+      "organisme": "m_med_cabinet_centres"
+    },
+    "spec_cardiologie": {
+      "defaut": "m_med_cabinet",
+      "ondam": "m_med_tous_lieux",
+      "professions": "m_med_cabinet_salaries",
+      "organisme": "m_med_cabinet_centres"
+    },
+    "spec_dermatologie": {
+      "defaut": "m_med_cabinet",
+      "ondam": "m_med_tous_lieux",
+      "professions": "m_med_cabinet_salaries",
+      "organisme": "m_med_cabinet_centres"
+    },
+    "spec_gynecologie": {
+      "defaut": "m_med_cabinet",
+      "ondam": "m_med_tous_lieux",
+      "professions": "m_med_cabinet_salaries",
+      "organisme": "m_med_cabinet_centres"
+    },
+    "spec_pediatrie": {
+      "defaut": "m_med_cabinet",
+      "ondam": "m_med_tous_lieux",
+      "professions": "m_med_cabinet_salaries",
+      "organisme": "m_med_cabinet_centres"
+    },
+    "spec_psychiatrie": {
+      "defaut": "m_med_cabinet",
+      "ondam": "m_med_tous_lieux",
+      "professions": "m_med_cabinet_salaries",
+      "organisme": "m_med_cabinet_centres"
+    },
+    "spec_orthopedie": {
+      "defaut": "m_med_cabinet",
+      "ondam": "m_med_tous_lieux",
+      "professions": "m_med_cabinet_salaries",
+      "organisme": "m_med_cabinet_centres"
+    },
+    "spec_radiotherapie": {
+      "defaut": "m_med_cabinet",
+      "ondam": "m_med_tous_lieux",
+      "professions": "m_med_cabinet_salaries",
+      "organisme": "m_med_cabinet_centres"
+    },
+    "imagerie": {"defaut": "m_imagerie"},
+    "mk": {"defaut": "m_paramed_cabinet"},
+    "dentistes": {"defaut": "m_paramed_cabinet"},
+    "sage_femmes": {"defaut": "m_paramed_cabinet"},
+    "orthophonistes": {"defaut": "m_paramed_cabinet"},
+    "podologues": {"defaut": "m_paramed_cabinet"},
+    "agg_paramed": {"defaut": "m_paramed_cabinet"},
+    "ide": {"defaut": "m_ide"},
+    "ipa": {"defaut": "m_ipa"},
+    "orthoptistes": {"defaut": "m_auxiliaires"},
+    "autres_auxiliaires": {"defaut": "m_auxiliaires"},
+    "autres_ps": {"defaut": "m_auxiliaires"},
+    "audio": {"defaut": "m_audio"},
+    "pharmacies": {"defaut": "m_officines"},
+    "agg_pharma": {"defaut": "m_officines"},
+    "labos": {"defaut": "m_laboratoires"},
+    "agg_biologie": {"defaut": "m_laboratoires"},
+    "ambulances_vsl": {"defaut": "m_transport_sanitaire"},
+    "taxis": {"defaut": "m_taxis"},
+    "opticiens": {"defaut": "m_opticiens"},
+    "distrib_dm": {"defaut": "m_distrib_dm"},
+    "grossistes": {"defaut": "m_grossistes"},
+    "msp": {"defaut": "m_msp"},
+    "cpts": {"defaut": "m_cpts"},
+    "cds_medicaux": {"defaut": "m_centres_sante"},
+    "cds_dentaires": {"defaut": "m_centres_sante"},
+    "cds_infirmiers": {"defaut": "m_centres_sante"},
+    "sld": {"defaut": "m_sld"},
+    "metier": {"defaut": "m_metier"},
+    "metier_liberal": {"defaut": "m_metier_liberal"},
+    "metier_salarie": {"defaut": "m_metier_salarie"},
+    "met_transports": {"defaut": "m_esane_metier"},
+    "met_transports@liberal": {"defaut": "m_esane_metier"},
+    "met_transports@salarie": {"defaut": "m_esane_metier"},
+    "met_tr_entrepreneurs": {"defaut": "m_esane_metier"},
+    "met_tr_salaries": {"defaut": "m_esane_metier"},
+    "met_distribution": {"defaut": "m_esane_metier"},
+    "met_distribution@liberal": {"defaut": "m_esane_metier"},
+    "met_distribution@salarie": {"defaut": "m_esane_metier"},
+    "met_dis_independants": {"defaut": "m_esane_metier"},
+    "met_dis_salaries": {"defaut": "m_esane_metier"},
+    "met_administratifs": {"defaut": "m_administratifs"},
+    "met_sf_hospitalieres": {"defaut": "m_sous_hosp"},
+    "met_ide_hospitaliers": {"defaut": "m_sous_hosp"},
+    "met_as_hospitaliers": {"defaut": "m_sous_hosp"},
+    "met_aps_hospitaliers": {"defaut": "m_sous_hosp"},
+    "met_adm_hospitaliers": {"defaut": "m_sous_hosp"},
+    "met_cd_hospitaliers": {"defaut": "m_sous_hosp"},
+    "met_ph_hospitaliers": {"defaut": "m_sous_hosp"},
+    "met_sf_cliniques": {"defaut": "m_sous_clin"},
+    "met_ide_cliniques": {"defaut": "m_sous_clin"},
+    "met_as_cliniques": {"defaut": "m_sous_clin"},
+    "met_aps_cliniques": {"defaut": "m_sous_clin"},
+    "met_adm_cliniques": {"defaut": "m_sous_clin"},
+    "met_med_hospitaliers": {"defaut": "m_sous_hosp_medecins"},
+    "met_med_cliniques": {"defaut": "m_sous_clin_medecins"},
+    "met_med_internes": {"defaut": "m_sous_tous"},
+    "met_ph_titulaires": {"defaut": "m_officines_titulaires"},
+    "met_ph_officines": {"defaut": "m_officines_salaries"},
+    "met_ph_biologistes_liberaux": {"defaut": "m_labo_liberaux"},
+    "met_ph_laboratoires": {"defaut": "m_labo_salaries"}
+  },
+  "encarts": {
+    "hopitaux_publics": {
+      "textes": {
+        "defaut": "les effectifs comprennent les unités de soins de longue durée, dont les soins sont comptés hors de la CSBM.",
+        "dcsi": "les effectifs comprennent les unités de soins de longue durée, dont les soins sont comptés dans le bloc « Soins de longue durée ».",
+        "professions": "les effectifs comprennent le personnel des unités de soins de longue durée, dont les salaires ne sont pas dans le bloc."
+      },
+      "dimensions": {
+        "defaut": ["activite"]
+      },
+      "a_valider": true
+    },
+    "hopitaux_chu": {
+      "textes": {
+        "defaut": "les effectifs comprennent les unités de soins de longue durée, dont les soins sont comptés hors de la CSBM ; le montant comprend en outre une part estimée des hôpitaux des armées, que ces effectifs ne comptent pas.",
+        "dcsi": "les effectifs comprennent les unités de soins de longue durée, dont les soins sont comptés dans le bloc « Soins de longue durée » ; le montant comprend en outre une part estimée des hôpitaux des armées, que ces effectifs ne comptent pas.",
+        "professions": "les effectifs comprennent le personnel des unités de soins de longue durée, dont les salaires ne sont pas dans le bloc ; le montant comprend en outre une part estimée des salaires des hôpitaux des armées, que ces effectifs ne comptent pas."
+      },
+      "dimensions": {
+        "defaut": ["activite", "etablissements"]
+      },
+      "a_valider": true
+    },
+    "hopitaux_publics_ondam": {
+      "textes": {"defaut": "les effectifs comprennent les unités de soins de longue durée, hors de l’assiette du bloc."},
+      "dimensions": {
+        "defaut": ["activite"]
+      },
+      "a_valider": true
+    },
+    "non_lucratifs": {
+      "textes": {
+        "defaut": "les effectifs comprennent les unités de soins de longue durée, comptées hors de la CSBM ; le montant comprend en outre une part estimée des hôpitaux des armées, que ces effectifs ne comptent pas.",
+        "dcsi": "les effectifs comprennent les unités de soins de longue durée, comptées dans le bloc « Soins de longue durée » ; le montant comprend en outre une part estimée des hôpitaux des armées, que ces effectifs ne comptent pas.",
+        "professions": "les effectifs comprennent le personnel des unités de soins de longue durée, dont les salaires ne sont pas dans le bloc ; le montant comprend en outre une part estimée des salaires des hôpitaux des armées."
+      },
+      "dimensions": {
+        "defaut": ["activite", "etablissements"]
+      },
+      "a_valider": true
+    },
+    "cliniques": {
+      "textes": {
+        "defaut": "le montant comprend les honoraires des praticiens libéraux, que les effectifs salariés ne comptent pas : ces praticiens sont comptés à part.",
+        "professions": "le montant comprend les honoraires des praticiens libéraux, que les effectifs salariés ne comptent pas : ces praticiens sont comptés à part."
+      },
+      "dimensions": {
+        "defaut": ["population"]
+      },
+      "a_valider": true
+    },
+    "groupes_cliniques": {
+      "textes": {
+        "defaut": "chiffres publiés par le groupe pour toutes ses activités ; le montant du bloc est une part estimée des soins hospitaliers privés.",
+        "professions": "chiffres publiés par le groupe pour toutes ses activités ; le montant du bloc est une part estimée des rémunérations versées par les cliniques."
+      },
+      "dimensions": {
+        "defaut": ["activite"]
+      },
+      "a_valider": true
+    },
+    "groupe_almaviva": {
+      "textes": {
+        "defaut": "chiffres publiés par le groupe pour toutes ses activités, Canada compris certaines années et non d’autres, alors que le montant du bloc rapporte au groupe entier une part estimée des soins hospitaliers privés.",
+        "professions": "chiffres publiés par le groupe pour toutes ses activités, Canada compris certaines années et non d’autres, alors que le montant du bloc rapporte au groupe entier une part estimée des rémunérations versées par les cliniques."
+      },
+      "dimensions": {
+        "defaut": ["activite", "territoire"]
+      },
+      "a_valider": true
+    },
+    "medecins_cliniques": {
+      "textes": {
+        "defaut": "l’effectif compte tous les libéraux, y compris pour leur activité en clinique, dont les honoraires sont comptés avec les cliniques privées.",
+        "professions": "l’effectif compte tous les libéraux, y compris pour leur activité en clinique, dont les honoraires sont rattachés au bloc des cliniques ; le montant comprend les salaires du personnel des cabinets, qui ne sont pas comptés.",
+        "organisme": "l’effectif compte les libéraux, y compris pour leur activité en clinique ; le montant retient les soins en cabinet et en centre de santé."
+      },
+      "dimensions": {
+        "defaut": ["population"]
+      },
+      "a_valider": true
+    },
+    "medecins_cliniques_detail": {
+      "textes": {
+        "defaut": "l’effectif compte tous les libéraux, y compris pour leur activité en clinique, dont les honoraires sont comptés avec les cliniques privées (voir l’onglet Détail).",
+        "professions": "l’effectif compte tous les libéraux, y compris pour leur activité en clinique, dont les honoraires sont rattachés au bloc des cliniques (voir l’onglet Détail) ; le montant comprend les salaires du personnel des cabinets, qui ne sont pas comptés.",
+        "organisme": "l’effectif compte les libéraux, y compris pour leur activité en clinique ; le montant retient les soins en cabinet et en centre de santé."
+      },
+      "dimensions": {
+        "defaut": ["population"]
+      },
+      "a_valider": true
+    },
+    "specialite_tous_modes": {
+      "textes": {
+        "defaut": "l’effectif compte tous les médecins de la spécialité, libéraux et salariés, le RPPS ne publiant pas le mode d’exercice par spécialité détaillée ; le montant ne retient que l’activité libérale."
+      },
+      "dimensions": {
+        "defaut": ["population"]
+      },
+      "a_valider": true
+    },
+    "imagerie": {
+      "textes": {
+        "defaut": "le montant couvre les actes et forfaits techniques d’imagerie libérale de toutes les spécialités ; l’effectif compte les radiologues et les médecins nucléaires, libéraux et salariés, le RPPS ne publiant pas le mode d’exercice par spécialité détaillée."
+      },
+      "dimensions": {
+        "defaut": ["population"]
+      },
+      "a_valider": true
+    },
+    "kines": {
+      "textes": {
+        "defaut": "l’effectif comprend l’activité en clinique, comptée avec les cliniques privées, et la kinésithérapie à domicile classée hors CSBM.",
+        "dcsi": "l’effectif comprend l’activité en clinique, comptée avec les cliniques privées, et la kinésithérapie à domicile classée en soins de longue durée."
+      },
+      "dimensions": {
+        "defaut": ["population", "activite"]
+      },
+      "a_valider": true
+    },
+    "dentistes": {
+      "textes": {
+        "defaut": "l’effectif comprend l’activité en clinique et les examens de prévention, comptés hors de ce bloc."
+      },
+      "dimensions": {
+        "defaut": ["population", "activite"]
+      },
+      "a_valider": true
+    },
+    "paramed_clinique": {
+      "textes": {"defaut": "l’effectif comprend l’activité en clinique, comptée avec les cliniques privées."},
+      "dimensions": {
+        "defaut": ["population"]
+      },
+      "a_valider": true
+    },
+    "paramed": {
+      "textes": {
+        "defaut": "les effectifs sont ceux des professions publiées une à une ; ils comprennent aussi l’activité en clinique et les soins classés hors CSBM.",
+        "dcsi": "les effectifs sont ceux des professions publiées une à une ; ils comprennent aussi l’activité en clinique et les soins classés en soins de longue durée."
+      },
+      "dimensions": {
+        "defaut": ["population", "activite"]
+      },
+      "a_valider": true
+    },
+    "infirmiers": {
+      "textes": {
+        "defaut": "l’effectif comprend l’activité de ces infirmiers auprès des personnes dépendantes, que les comptes de la santé classent en soins de longue durée, hors CSBM.",
+        "dcsi": "l’effectif comprend l’activité de ces infirmiers auprès des personnes dépendantes, comptée dans le bloc « Soins de longue durée »."
+      },
+      "dimensions": {
+        "defaut": ["activite"]
+      },
+      "a_valider": true
+    },
+    "ipa": {
+      "textes": {
+        "defaut": "le bloc ne couvre que les IPA libérales, en année de traitement des remboursements ; l’Ordre publie aussi l’ensemble des IPA inscrites, et la date de ses chiffres n’est pas précisée."
+      },
+      "dimensions": {
+        "defaut": ["population", "temps"]
+      },
+      "a_valider": true
+    },
+    "auxiliaires": {
+      "textes": {
+        "defaut": "l’effectif compte les libéraux inscrits au répertoire, y compris pour leur activité en clinique ; le montant retient les soins en cabinet et en centre de santé."
+      },
+      "dimensions": {
+        "defaut": ["population"]
+      },
+      "a_valider": true
+    },
+    "autres_auxiliaires": {
+      "textes": {
+        "defaut": "le poste réunit des professions que les comptes de la santé détaillent dans leur fiche des auxiliaires médicaux (psychologues, ergothérapeutes, psychomotriciens, diététiciens) ; l’effectif compte leurs libéraux inscrits au répertoire, y compris pour leur activité en clinique."
+      },
+      "dimensions": {
+        "defaut": ["population"]
+      },
+      "a_valider": true
+    },
+    "pharmacies": {
+      "textes": {
+        "defaut": "les officines, leurs pharmaciens et leurs salariés vendent aussi des dispositifs médicaux et des produits hors CSBM ; le montant ne retient que les médicaments.",
+        "professions": "les officines et leurs pharmaciens vendent aussi des dispositifs médicaux et des produits hors CSBM, alors que le bloc ne retient que les rémunérations au titre des médicaments."
+      },
+      "dimensions": {
+        "defaut": ["activite"]
+      },
+      "a_valider": true
+    },
+    "laboratoires": {
+      "textes": {
+        "defaut": "les médecins biologistes ne sont pas comptés, le RPPS ne les isolant pas par mode d’exercice, et les entreprises comptent toute leur activité, y compris les analyses facturées en clinique et les dépistages, comptés hors de ce bloc."
+      },
+      "dimensions": {
+        "defaut": ["population", "activite"]
+      },
+      "a_valider": true
+    },
+    "esane_activite": {
+      "textes": {
+        "defaut": "les entreprises et leurs salariés couvrent toute l’activité de la sous-classe, au-delà de la consommation de soins et de biens médicaux."
+      },
+      "dimensions": {
+        "defaut": ["activite"]
+      },
+      "a_valider": true
+    },
+    "distrib_dm": {
+      "textes": {
+        "defaut": "les entreprises et leurs salariés couvrent toute l’activité de la sous-classe, au-delà de la consommation de soins et de biens médicaux, y compris la vente de prothèses auditives, comptée dans le bloc des audioprothésistes."
+      },
+      "dimensions": {
+        "defaut": ["population", "activite"]
+      },
+      "a_valider": true
+    },
+    "taxis_esane": {
+      "textes": {
+        "defaut": "Ésane compte toutes les entreprises de taxi, conventionnées ou non, et toute leur activité."
+      },
+      "dimensions": {
+        "defaut": ["population", "activite"]
+      },
+      "a_valider": true
+    },
+    "grossistes_esane": {
+      "textes": {
+        "defaut": "Ésane compte tout le commerce de gros de produits pharmaceutiques, dépositaires et autres grossistes compris, et toute son activité."
+      },
+      "dimensions": {
+        "defaut": ["population", "activite"]
+      },
+      "a_valider": true
+    },
+    "usld": {
+      "textes": {
+        "defaut": "le bloc couvre aussi les soins aux personnes âgées et handicapées des établissements et services médico-sociaux ; les chiffres ne comptent que les unités de soins de longue durée des établissements de santé."
+      },
+      "dimensions": {
+        "defaut": ["population", "activite"]
+      },
+      "a_valider": true
+    },
+    "metier_rpps": {
+      "textes": {
+        "defaut": "le RPPS ne compte pas les internes, dont la rémunération est dans le bloc, et compte toute l’activité des libéraux et des salariés hospitaliers, y compris hors CSBM ; les autres salariés ne sont pas retenus."
+      },
+      "dimensions": {
+        "defaut": ["population", "activite"]
+      },
+      "a_valider": true
+    },
+    "metier_liberal": {
+      "textes": {
+        "defaut": "l’effectif compte tous les libéraux et mixtes inscrits, pour toute leur activité, y compris hors CSBM."
+      },
+      "dimensions": {
+        "defaut": ["population", "activite"]
+      },
+      "a_valider": true
+    },
+    "metier_salarie": {
+      "textes": {
+        "defaut": "le RPPS ne compte que les salariés exclusivement hospitaliers, sans les internes, et pour toute leur activité."
+      },
+      "dimensions": {
+        "defaut": ["population", "activite", "etablissements"]
+      },
+      "a_valider": true
+    },
+    "metier_infirmiers": {
+      "textes": {
+        "defaut": "le bloc réunit les infirmiers libéraux et les salariés des établissements de santé ; chaque tableau n’en compte qu’une partie : les libéraux pour toute leur activité, y compris auprès des personnes dépendantes hors CSBM, et les salariées des hôpitaux publics et privés, en France hors Mayotte, unités de soins de longue durée comprises."
+      },
+      "dimensions": {
+        "defaut": ["population", "activite", "etablissements", "territoire"]
+      },
+      "a_valider": true
+    },
+    "metier_sae": {
+      "textes": {
+        "defaut": "les ETP de la SAE comprennent le personnel des unités de soins de longue durée, dont les salaires ne sont pas dans le bloc."
+      },
+      "dimensions": {
+        "defaut": ["activite"]
+      },
+      "a_valider": true
+    },
+    "metier_autres_ps": {
+      "textes": {
+        "defaut": "les salariés des officines et des laboratoires (préparateurs, techniciens) ne sont pas comptés ; les libéraux sont ceux des professions publiées une à une, pour toute leur activité ; les ETP hospitaliers comprennent les unités de soins de longue durée."
+      },
+      "dimensions": {
+        "defaut": ["population", "activite", "etablissements"]
+      },
+      "a_valider": true
+    },
+    "metier_esane": {
+      "textes": {
+        "defaut": "les entreprises et leurs salariés couvrent toute l’activité des sous-classes, au-delà de la consommation de soins et de biens médicaux."
+      },
+      "dimensions": {
+        "defaut": ["population", "activite", "etablissements"]
+      },
+      "a_valider": true
+    },
+    "metier_administratifs": {
+      "textes": {
+        "defaut": "les secrétaires et assistants des cabinets libéraux, compris dans le bloc, ne sont pas comptés ; les ETP comprennent le personnel des unités de soins de longue durée."
+      },
+      "dimensions": {
+        "defaut": ["population", "activite"]
+      },
+      "a_valider": true
+    },
+    "sous_sae": {
+      "textes": {
+        "defaut": "les ETP de la SAE comprennent le personnel des unités de soins de longue durée ; pour le personnel médical, ils comprennent aussi les pharmaciens et les chirurgiens-dentistes salariés ; les établissements non lucratifs y comprennent ceux financés comme les cliniques, les cliniques n’y comprennent pas ces derniers."
+      },
+      "dimensions": {
+        "defaut": ["population", "activite", "etablissements"]
+      },
+      "a_valider": true
+    },
+    "clinique_detail": {
+      "textes": {
+        "defaut": "rémunérations perçues en clinique par les praticiens de la catégorie de la DREES qui comprend ce bloc, comptées avec les cliniques privées et non dans ce montant."
+      },
+      "dimensions": {
+        "defaut": ["population", "etablissements"]
+      },
+      "a_valider": true
+    },
+    "metier_total_publie": {
+      "textes": {
+        "defaut": "le total publié comprend aussi les salariés hors hôpital (centres de santé, médico-social, industrie, enseignement…), dont les salaires ne sont pas dans le montant du bloc."
+      },
+      "dimensions": {
+        "defaut": ["population", "activite", "etablissements"]
+      },
+      "a_valider": true
+    },
+    "metier_total_publie_kines": {
+      "textes": {
+        "defaut": "le total publié comprend aussi tous les kinésithérapeutes salariés, dont les salaires ne sont pas dans le montant du bloc, qui ne retient que les libéraux."
+      },
+      "dimensions": {
+        "defaut": ["population", "activite", "etablissements"]
+      },
+      "a_valider": true
+    },
+    "honoraires_ameli": {
+      "textes": {
+        "defaut": "les honoraires et l’effectif de l’Assurance Maladie comprennent l’activité en clinique, que le montant du bloc ne retient pas."
+      },
+      "dimensions": {
+        "defaut": ["population"]
+      },
+      "a_valider": true
+    },
+    "metier_officines": {
+      "textes": {"defaut": "les pharmaciens d’officine exercent aussi pour des produits hors CSBM."},
+      "dimensions": {
+        "defaut": ["population", "activite"]
+      },
+      "a_valider": true
+    }
+  },
+  "notes_champ": {
+    "textes": {"meme_entite": "Même entité juridique que le montant de cette fiche, toutes activités comprises."},
+    "a_valider": true
+  }
+}

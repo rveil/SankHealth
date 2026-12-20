@@ -108,7 +108,7 @@
     {"termes": ["CHU", "CHR", "centre hospitalier universitaire", "hôpital universitaire", "AP-HP"], "entites": ["org.chu"]},
     {"termes": ["AP-HP", "APHP", "Assistance publique", "hôpitaux de Paris"], "entites": ["org.aphp"]},
     {"termes": ["centre hospitalier", "centres hospitaliers", "CH", "hôpital général", "hôpital local"], "entites": ["org.ch_moins_20", "org.ch_20_70", "org.ch_70_150", "org.ch_plus_150"]},
-    {"termes": ["ESPIC", "privé non lucratif", "établissement de santé privé d'intérêt collectif", "ESPIC hors CLCC"], "entites": ["org.espic_hors_clcc"]},
+    {"termes": ["ESPIC", "privé non lucratif", "établissement de santé privé d'intérêt collectif", "ESPIC hors CLCC", "non lucratif hors CLCC", "tarifs publics"], "entites": ["org.espic_hors_clcc"]},
     {"termes": ["CLCC", "centre de lutte contre le cancer", "centres de lutte contre le cancer", "cancer", "Unicancer"], "entites": ["org.clcc"]},
     {"termes": ["clinique", "cliniques", "clinique privée", "privé lucratif", "hospitalisation privée"], "entites": ["org.cliniques"]},
     {"termes": ["exercice coordonné", "structures d’exercice coordonné", "soins primaires coordonnés", "ACI", "accord conventionnel interprofessionnel"], "entites": ["agg_exercice_coordonne"]},

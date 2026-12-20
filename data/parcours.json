@@ -61,7 +61,7 @@
             "detailler": true
           },
           "cible": "couleur-amont",
-          "commande": "Dans la barre d’outils, section « Couleurs » : le menu « Couleur des flux », réglé sur « Amont », colore chaque flux selon son financeur.",
+          "commande": "Au-dessus du diagramme, entre « Légende » et « Style » : le menu « Couleur des flux », réglé sur « Amont », colore chaque flux selon son financeur.",
           "texte": "La Sécurité sociale, l’État et les collectivités financent {secu} de la CSBM ({secu_part}), les organismes complémentaires {amc} ({amc_part}) et les ménages {menages} ({menages_part}) : ce dernier montant est le reste à charge. Le zoom sur la Sécurité sociale la décompose en régimes, vus comme financeurs : depuis la protection universelle maladie, le régime général finance l’essentiel ({amo_rg}), y compris les prestations de droit commun des régimes agricoles et spéciaux."
         },
         {
@@ -81,7 +81,8 @@
             "detailler": true
           },
           "cible": "ariane",
-          "commande": "Un second clic sur un bloc sélectionné zoome ; le bandeau au-dessus du diagramme rappelle le chemin parcouru et permet de remonter.",
+          "commande": "Un second clic sur un bloc sélectionné zoome ; la bande bleue du fil d’Ariane, sous la barre d’outils, rappelle le chemin parcouru et permet de remonter.",
+          "a_valider": true,
           "texte": "Le zoom sur les médecins libéraux ({med}) ne garde que leurs flux et les décompose : généralistes ({mg}) et spécialistes ({ms}), puis chaque spécialité. Une case propose le même bloc par secteur conventionnel : secteur 1 ({med_s1}), secteur 2 avec Optam ({med_s2o}) et sans Optam ({med_s2n}), estimés."
         },
         {
@@ -106,7 +107,8 @@
           },
           "cible": "perimetre-pathologies",
           "commande": "La case « Pathologies », à droite des trois agrégats, ouvre la vue par pathologie ; son bouton « i » montre les pathologies les plus coûteuses.",
-          "texte": "La cartographie de l’Assurance Maladie répartit {patho_total} de dépenses remboursées en {annee_patho} entre groupes de pathologies : {patho_tete} en représentent {patho_tete_part}. Elle ne se raccorde ni aux financeurs, ni à la CSBM, ni à l’ONDAM ; le bandeau de champ rappelle l’écart, qui n’est jamais réparti."
+          "texte": "La cartographie de l’Assurance Maladie répartit {patho_total} de dépenses remboursées en {annee_patho} entre groupes de pathologies : {patho_tete} en représentent {patho_tete_part}. Elle ne se raccorde ni aux financeurs, ni à la CSBM, ni à l’ONDAM ; « En savoir plus », dans la ligne bleue du périmètre, rappelle l’écart, qui n’est jamais réparti.",
+          "a_valider": true
         },
         {
           "titre": "Comparer deux années",
@@ -122,7 +124,8 @@
           "titre": "Partager, vérifier, aller plus loin",
           "etat": {},
           "cible": "partager",
-          "commande": "Le menu « Partager », section « Diffuser » de la barre d’outils : copier le lien, copier le code d’intégration, voir le tableau des flux ; à côté, « Télécharger » donne l’image, le classeur, les données et l’impression, et « Plein écran » agrandit le diagramme.",
+          "commande": "Le menu « Partager », dans le groupe de boutons en bas à droite du diagramme : copier le lien, copier le code d’intégration, voir le tableau des flux ; à côté, « Télécharger » donne l’image, le classeur, les données et l’impression ; juste dessous, « Plein écran » agrandit le diagramme.",
+          "a_valider": true,
           "liens": [
             {
               "texte": "Écarts et incohérences",
@@ -314,7 +317,8 @@
             "entite": "agg_es_pub",
             "colorMode": "amont"
           },
-          "texte": "Les établissements de santé reçoivent {hop_total}, soit {hop_total_part} de la CSBM : hôpitaux publics {hop_pub}, établissements privés non lucratifs (ESPIC) {espic} et cliniques privées {hop_priv}. Colorés par financeur, les flux montrent que la Sécurité sociale, l’État et les collectivités financent {pec_hop_pub} des hôpitaux publics et {pec_cliniques} des cliniques."
+          "texte": "Les établissements de santé reçoivent {hop_total}, soit {hop_total_part} de la CSBM : hôpitaux publics {hop_pub}, privé non lucratif aux tarifs publics (surtout ESPIC) {espic}, cliniques et autres privés aux tarifs privés {hop_priv}. Colorés par financeur, les flux montrent que la Sécurité sociale, l’État et les collectivités financent {pec_hop_pub} des hôpitaux publics et {pec_cliniques} des cliniques et autres privés aux tarifs privés.",
+          "a_valider": true
         },
         {
           "titre": "CHU et CHR",
@@ -379,7 +383,8 @@
           "etat": {
             "perimetre": "pathologies"
           },
-          "texte": "La cartographie de l’Assurance Maladie répartit {patho_total} de dépenses remboursées en {annee_patho} entre groupes de pathologies, traitements et épisodes de soins. Elle ne couvre que les dépenses rattachables à une personne : elle ne se raccorde ni à la CSBM ni à l’ONDAM, et le bandeau de champ affiche l’écart sans le répartir."
+          "texte": "La cartographie de l’Assurance Maladie répartit {patho_total} de dépenses remboursées en {annee_patho} entre groupes de pathologies, traitements et épisodes de soins. Elle ne couvre que les dépenses rattachables à une personne : elle ne se raccorde ni à la CSBM ni à l’ONDAM, et la ligne du périmètre, sous « En savoir plus », affiche l’écart sans le répartir.",
+          "a_valider": true
         },
         {
           "titre": "Les pathologies les plus coûteuses",
@@ -491,8 +496,9 @@
             "detailler": true
           },
           "cible": "ariane",
-          "commande": "Le bandeau au-dessus du diagramme : chaque élément du chemin remonte à son niveau ; la case « Par secteur conventionnel » apparaît pour les médecins.",
-          "texte": "Chaque zoom décompose le bloc : ici, les médecins spécialistes ({ms}), par spécialité. Le bandeau rappelle le chemin et le montant du bloc, et chacun de ses éléments y remonte ; un clic dans le vide du diagramme remonte d’un cran."
+          "commande": "La bande bleue du fil d’Ariane, au-dessus du diagramme : chaque élément du chemin remonte à son niveau ; la case « Par secteur conventionnel » apparaît pour les médecins.",
+          "a_valider": true,
+          "texte": "Chaque zoom décompose le bloc : ici, les médecins spécialistes ({ms}), par spécialité. Le fil d’Ariane rappelle le chemin et le montant du bloc, et chacun de ses éléments y remonte ; un clic dans le vide du diagramme remonte d’un cran."
         },
         {
           "titre": "Comparer deux années",
@@ -527,7 +533,7 @@
           "titre": "Partager et exporter",
           "etat": {},
           "cible": "telecharger",
-          "commande": "Le menu « Télécharger » : image PNG ou SVG, classeur Excel, données CSV et JSON, impression ; le menu « Partager » : lien de la vue, code d’intégration, tableau des flux ; le bouton « Plein écran », à côté, agrandit le diagramme.",
+          "commande": "En bas à droite du diagramme, le menu « Télécharger » : image PNG ou SVG, classeur Excel, données CSV et JSON, impression ; le menu « Partager » : lien de la vue, code d’intégration, tableau des flux ; le bouton « Plein écran », juste dessous, agrandit le diagramme.",
           "liens": [
             {
               "texte": "Retours",
@@ -1413,7 +1419,8 @@
           "etat": {
             "perimetre": "pathologies"
           },
-          "texte": "La vue Pathologies répartit {patho_total} de dépenses remboursées en {annee_patho} entre groupes, grands postes et postes : les cancers comptent {patho_cancers}. Elle ne se raccorde ni à la CSBM ni à l’ONDAM, car son champ est différent : elle ne compte que les dépenses remboursées par l’assurance maladie, tous régimes, qui peuvent être rattachées à une personne, prestations en espèces comprises (indemnités journalières notamment), sans la part des complémentaires ni celle des ménages, et sa dernière année publiée est {annee_patho}. Le bandeau de champ affiche l’écart."
+          "texte": "La vue Pathologies répartit {patho_total} de dépenses remboursées en {annee_patho} entre groupes, grands postes et postes : les cancers comptent {patho_cancers}. Elle ne se raccorde ni à la CSBM ni à l’ONDAM, car son champ est différent : elle ne compte que les dépenses remboursées par l’assurance maladie, tous régimes, qui peuvent être rattachées à une personne, prestations en espèces comprises (indemnités journalières notamment), sans la part des complémentaires ni celle des ménages, et sa dernière année publiée est {annee_patho}. La ligne du périmètre, sous « En savoir plus », affiche l’écart.",
+          "a_valider": true
         }
       ]
     },
