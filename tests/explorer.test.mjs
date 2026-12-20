@@ -170,7 +170,6 @@ test('fiche : questions accordées aux noms des blocs (exemples de l’auteur) ;
   // famille d'offreurs : questions propres
   const vf = grapheDeLaVue(modele, etatParDefaut(modele));
   assert.ok(questionsDuNoeud(modele, donnees, vf.graphe, etatParDefaut(modele), 'fam_ville').length >= MIN_QUESTIONS);
-  assert.ok(textes('agg_es_priv').includes('D’où vient l’argent des cliniques privées ?'));
   // formes du lexique (data/lexique.json, version 0.80)
   assert.ok(textes('agg_es_priv').includes('D’où vient l’argent des cliniques et autres privés aux tarifs privés ?'));
   assert.ok(textes('agg_biologie').includes('Que deviennent les recettes des laboratoires de biologie ?'));
