@@ -15,7 +15,10 @@ import { ecartDeChamp, champMontant, champNomme } from './champs.js';
 export const LIBELLE_ENCART = 'Champ différent du bloc';
 
 // Texte d'un encart pour un périmètre ; null s'il n'y en a pas.
+// La vue des établissements reprend les textes de la CSBM (mêmes blocs, mêmes montants).
+const perimetreTexte = p => (p === 'etablissements' ? 'csbm' : p);
 export function texteEncart(donnees, cle, perimetre) {
+  perimetre = perimetreTexte(perimetre);
   const e = cle && ((donnees.effectifs || {}).encarts || {})[cle];
   if (!e || !e.textes) return null;
   const t = perimetre in e.textes ? e.textes[perimetre] : e.textes.defaut;
@@ -24,6 +27,7 @@ export function texteEncart(donnees, cle, perimetre) {
 
 // Dimensions de champ que nomme un encart (src/champs.js), pour un périmètre.
 export function dimensionsEncart(donnees, cle, perimetre) {
+  perimetre = perimetreTexte(perimetre);
   const e = cle && ((donnees.effectifs || {}).encarts || {})[cle];
   if (!e || !e.dimensions) return [];
   return e.dimensions[perimetre] || e.dimensions.defaut || [];

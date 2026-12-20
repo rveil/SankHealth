@@ -30,5 +30,7 @@ export const champNomme = (donnees, nom) => (((donnees.effectifs || {}).champs |
 export function champMontant(donnees, id, perimetre) {
   const M = ((donnees.effectifs || {}).montants || {})[id];
   if (!M) return null;
-  return champNomme(donnees, M[perimetre] || M.defaut);
+  // vue des établissements : montants et champs de la CSBM (avalCsbm, src/etat.js)
+  const per = perimetre === 'etablissements' ? 'csbm' : perimetre;
+  return champNomme(donnees, M[per] || M.defaut);
 }

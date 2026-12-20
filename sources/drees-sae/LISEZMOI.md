@@ -47,3 +47,16 @@ Ruptures et choix : la table SSR prend le nom SMR dans la base 2025 (réforme de
 - extraction : `outils/extraire-sae-lits.py` (SHA-256 `7e0fc47f4ba7d6017814b753d7a73bbceb4ba29bcb3e7293bef5f0a9ff6327f5`) ; un contrôle arrête l'extraction si un établissement figure deux fois dans une table ou manque à la table ID ;
 - extrait : `sae-lits-places-departements-2021-2025.csv` (année, département, catégorie, activité, capacité, valeur ; SHA-256 `9b1f6ba6114c3dbacc95395c8a067110c564b99a581842a5086d15ff780de189`), lu par `outils/importer-carte.mjs` (partie « etablissements › capacites » de `data/carte.json`).
 
+
+## `sae-personnel-etp-mft-2021-2025.csv` (version 0.78.0, option C de l'étude du statut juridique)
+
+Mêmes archives et mêmes tables que l'extrait par bloc (ID, Q20, Q21, Q23 ; 2022 au format SAS), téléchargées de nouveau le 20 décembre 2026 (empreintes identiques à celles du tableau ci-dessus). Extraction : `python3 -I outils/extraire-sae.py --mft …` (SHA-256 du script `7352fa0255ba57d9421af2867c754b8e1f2695efd65fff075f571dd3011939bf` ; l'extrait par bloc qu'il produit sans l'option est inchangé, octet pour octet). Les établissements privés sont classés par mode de fixation des tarifs (variable `mft` de la table ID : 1 dotation globale ou ex-DG, 3 tarif d'autorité, 4 ex-OQN, 5 autres, 9 indéterminé), comme le découpage des comptes de la santé (secteur hospitalier public : publics et non lucratifs ex-DG ; secteur privé : lucratifs et non lucratifs ex-OQN) :
+
+| Bloc de l'extrait | Établissements retenus |
+|---|---|
+| `tp_non_lucratif` (privé non lucratif aux tarifs publics) | statut privé non lucratif (`stjr` 3) et `mft` 1 ; ventilé en `tp_clcc` (catégorie PNL6) et `tp_hors_clcc`, et en `tp_espic` (`espic` 6) et `tp_non_espic` |
+| `tpr` (privé aux tarifs privés) | tous les établissements à but lucratif (`stjr` 2, quel que soit `mft`) ; non lucratifs ex-OQN (`mft` 4, ventilés ESPIC et non ESPIC) ; non lucratifs à tarif d'autorité, « autres » ou indéterminés (`mft` 3, 5, 9 ou vide) : `tpr_lucratif`, `tpr_non_lucratif_ex_oqn`, `tpr_non_lucratif_autres` ; repère : `tpr_lucratif_ex_dg` (lucratifs `mft` 1) |
+
+Classement proposé, à valider par l'auteur : les non lucratifs à tarif d'autorité ou « autres » (36 entités en 2024, environ 3 300 ETP) et les lucratifs ex-DG (16 entités en 2024, environ 1 900 ETP) sont rangés avec le privé aux tarifs privés (ils ne relèvent pas de la dotation des non lucratifs ex-DG ; les comptes de la santé comptent tous les établissements lucratifs dans les cliniques). En 2021, les non lucratifs « autres » (`mft` 5) emploient environ 2 900 ETP, dont 2 200 dans des ESPIC, soit nettement plus que les années suivantes : l'hospitalisation à domicile y est vraisemblablement classée (étude, § 2.3) ; 2021 est à lire avec prudence. Contrôles : les parties égalent le tout, et la somme des catégories est contrôlée contre le total de la SAE, à un ETP près. Catégories supplémentaires : `administratifs` (N1000) et `techniques` (N5000), séparés pour les clés de répartition des salaires de la vue Professionnels.
+
+- extrait : `sae-personnel-etp-mft-2021-2025.csv` (année, bloc, catégorie, valeur ; SHA-256 `79de4745bffd6151ec104bc45db6b49c24e0cf53e8dc900db750b4ce0e68a16c`), lu par `outils/importer-effectifs.mjs` et `outils/importer-professions.mjs`.

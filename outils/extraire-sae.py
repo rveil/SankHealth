@@ -4,6 +4,17 @@
 # ID, Q20, Q21 et Q23, version 0.75.0, onglet « Effectifs » des offreurs).
 #
 # Usage : python3 -I outils/extraire-sae.py sortie.csv dossier_2021 [dossier_2022 ...]
+#         python3 -I outils/extraire-sae.py --mft sortie.csv dossier_2021 [...]
+# Option --mft (version 0.78.0, option C de docs/etude-statut-juridique.md) : blocs
+# par mode de fixation des tarifs (variable « mft » de la table ID : 1 dotation
+# globale ou ex-DG, 3 tarif d'autorité, 4 ex-OQN, 5 autres, 9 indéterminé),
+# comme le découpage des comptes de la santé : privé non lucratif aux tarifs
+# publics (non lucratifs ex-DG, CLCC et hors CLCC) ; privé aux tarifs privés
+# (tous les lucratifs, non lucratifs ex-OQN, non lucratifs à tarif d'autorité,
+# « autres » ou indéterminés : classement proposé, à valider) ; ventilation par
+# statut juridique et par qualité d'ESPIC (variable « espic » : 6 ESPIC,
+# 7 non ESPIC) à l'intérieur de chaque bloc. Catégories supplémentaires :
+# administratifs (N1000) et techniques (N5000), séparés.
 # Chaque dossier contient les fichiers de la base statistique d'une année
 # (« Bases CSV » de l'archive SAE AAAA Bases statistiques - formats SAS-CSV.7z) :
 # ID_AAAAr.csv, Q20_AAAAr.csv, Q21_AAAAr.csv, Q23_AAAAr.csv ; pour 2022, dont le
@@ -73,7 +84,18 @@ def blocs(r):
     if s == 'prive_lucratif': return ['prive_lucratif']
     return []
 
-def annee(dossier):
+# Blocs par mode de fixation des tarifs (option --mft).
+def blocs_mft(r):
+    s, m, e = STATUTS.get(r['stjr']), r.get('mft', ''), r.get('espic', '')
+    if s == 'prive_non_lucratif' and m == '1':
+        return ['tp_non_lucratif', 'tp_clcc' if r['catr'] == 'PNL6' else 'tp_hors_clcc', 'tp_espic' if e == '6' else 'tp_non_espic']
+    if s == 'prive_non_lucratif':
+        if m == '4': return ['tpr', 'tpr_non_lucratif_ex_oqn', 'tpr_non_lucratif_ex_oqn_espic' if e == '6' else 'tpr_non_lucratif_ex_oqn_non_espic']
+        return ['tpr', 'tpr_non_lucratif_autres']
+    if s == 'prive_lucratif': return ['tpr', 'tpr_lucratif'] + (['tpr_lucratif_ex_dg'] if m == '1' else [])
+    return []
+
+def annee(dossier, blocs=blocs, mft=False):
     bl = {r['fi']: blocs(r) for r in lire(dossier, 'ID')}
     an = next(lire(dossier, 'ID'))['an']
     t = collections.defaultdict(float)
@@ -96,21 +118,29 @@ def annee(dossier):
         t[s, 'aides_soignants'] = g(AS)
         t[s, 'autres_soignants'] = g(['N2000']) - g(INF) - g(AS) - g(['N2800']) + g(['N3000', 'N4000'])
         t[s, 'administratifs_techniques'] = g(['N1000', 'N5000'])
+        if mft: t[s, 'administratifs'], t[s, 'techniques'] = g(['N1000']), g(['N5000'])
         cats = ['personnel_medical', 'internes', 'sages_femmes', 'infirmiers', 'aides_soignants', 'autres_soignants', 'administratifs_techniques']
         t[s, 'ensemble'] = sum(t[s, c] for c in cats)
         controle = g(['N9999']) + t[s, 'personnel_medical'] + t[s, 'internes']
         if abs(controle - t[s, 'ensemble']) > 1: raise SystemExit(f'{an} {s} : somme des catégories {t[s, "ensemble"]:.1f} ≠ total {controle:.1f}')
         t[s, 'etablissements'] = nb[s]
+    if mft:
+        for tout, parties in (('tp_non_lucratif', ['tp_clcc', 'tp_hors_clcc']), ('tp_non_lucratif', ['tp_espic', 'tp_non_espic']), ('tpr', ['tpr_lucratif', 'tpr_non_lucratif_ex_oqn', 'tpr_non_lucratif_autres']),
+                              ('tpr_non_lucratif_ex_oqn', ['tpr_non_lucratif_ex_oqn_espic', 'tpr_non_lucratif_ex_oqn_non_espic'])):
+            if abs(t[tout, 'ensemble'] - sum(t[p, 'ensemble'] for p in parties)) > 1: raise SystemExit(f'{an} {tout} ≠ somme de {parties}')
+        return an, t
     # contrôle : les parties égalent le tout
     for tout, parties in (('public', ['chu_chr', 'ch']), ('chu_chr', ['autres_chu_chr'] + [c for c in CHU.values() if (c, 'ensemble') in t and c != 'chu_montpellier']), ('prive_non_lucratif', ['clcc', 'espic_hors_clcc'])):
         if tout == 'chu_chr': continue
         if abs(t[tout, 'ensemble'] - sum(t[p, 'ensemble'] for p in parties)) > 1: raise SystemExit(f'{an} {tout} ≠ somme de {parties}')
     return an, t
 
-sortie, dossiers = sys.argv[1], sys.argv[2:]
+mft = sys.argv[1] == '--mft'
+args = sys.argv[2:] if mft else sys.argv[1:]
+sortie, dossiers = args[0], args[1:]
 lignes = []
 for d in dossiers:
-    an, t = annee(d)
+    an, t = annee(d, blocs_mft, True) if mft else annee(d)
     for (s, c), v in sorted(t.items()):
         lignes.append([an, s, c, round(v, 1) if c != 'etablissements' else int(v)])
 with open(sortie, 'w', newline='', encoding='utf-8') as f:

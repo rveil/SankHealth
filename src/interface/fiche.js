@@ -154,7 +154,7 @@ export function contenuFiche(app, id) {
     flux, fluxTitre, couleur: app.nodeColor(n),
     // structures d'exercice coordonné : totaux publiés et repères hors champ (version 0.31.0)
     reperes: amontCsbm(S.perimetre) && !niveau2 ? reperesDuNoeud(donnees, id, S.year, n.value) : null,
-    sources: [...new Set([...(metier ? metier.sources : []), ...(effectifs ? effectifs.sources : []), ...(['csbm', 'dcsi', 'professions'].includes(S.perimetre) ? ((remunerationsClinique(donnees, id, S.year) || {}).sources || []) : []), ...(secteurs ? secteurs.sources : []), ...(niveau2 ? niveau2.sources : []), ...(amontCsbm(S.perimetre) ? sourcesDesReperes(donnees, id) : []), ...(finInfo ? finInfo.sources : []), ...(modes && modes.source ? [modes.source] : []), ...sourcesFiche(modele, n, texte, S.perimetre), ...sourcesOrganismes])].map(s => ({ id: s, ...donnees.sources.sources[s] })).filter(s => s.libelle),
+    sources: [...new Set([...(metier ? metier.sources : []), ...(effectifs ? effectifs.sources : []), ...(['cliniques', 'agg_es_priv'].includes(id) && ['csbm', 'dcsi', 'etablissements'].includes(S.perimetre) && donnees.effectifs && donnees.effectifs.non_lucratifs_ex_oqn ? [donnees.effectifs.non_lucratifs_ex_oqn.source] : []), ...(['csbm', 'dcsi', 'professions', 'etablissements'].includes(S.perimetre) ? ((remunerationsClinique(donnees, id, S.year) || {}).sources || []) : []), ...(secteurs ? secteurs.sources : []), ...(niveau2 ? niveau2.sources : []), ...(amontCsbm(S.perimetre) ? sourcesDesReperes(donnees, id) : []), ...(finInfo ? finInfo.sources : []), ...(modes && modes.source ? [modes.source] : []), ...sourcesFiche(modele, n, texte, S.perimetre), ...sourcesOrganismes])].map(s => ({ id: s, ...donnees.sources.sources[s] })).filter(s => s.libelle),
     // sources de vérification (version 0.28.0) et écarts signalés sur la page « Écarts et incohérences »
     verifications: verificationsDuBloc(donnees, id, S.year),
     ecartsSignales: ecartsDuBloc(donnees, id),
@@ -426,11 +426,17 @@ function mettreEnForme(app, x) {
   }
   // rémunérations perçues en clinique par les praticiens de la catégorie (version 0.78.0, DREES, fiche 09, tableau 2) :
   // vues où le montant ne les comprend pas (l'ONDAM les compte avec la ville)
-  const cl = x.idEntite && ['csbm', 'dcsi', 'professions'].includes(S.perimetre) ? remunerationsClinique(app.props.donnees, x.idEntite, S.year) : null;
+  const cl = x.idEntite && ['csbm', 'dcsi', 'professions', 'etablissements'].includes(S.perimetre) ? remunerationsClinique(app.props.donnees, x.idEntite, S.year) : null;
   if (cl) lignes.push({ id: 'clinique', libelle: 'Rémunérations en clinique', encart: encartDe('clinique'),
     texte: `${cl.valeur} ${cl.unite} en ${cl.annee}${cl.exacte ? '' : ' (année publiée la plus proche)'}, ${cl.categories.join(', ').toLowerCase()}`,
     note: 'Rémunérations des praticiens de la catégorie (honoraires, prise en charge de cotisations, contrats) perçues en clinique, comptées dans les soins hospitaliers privés : DREES, Les dépenses de santé en 2025, édition 2026, fiche 09, tableau 2. Montant de la catégorie, non rapporté à un effectif.',
     statut: cl.statut });
+  // cliniques et autres privés aux tarifs privés (option C) : dont non lucratifs ex-OQN, montant publié par la DREES
+  const nl = ['cliniques', 'agg_es_priv'].includes(x.idEntite) && ['csbm', 'dcsi', 'etablissements'].includes(S.perimetre) ? (app.props.donnees.effectifs || {}).non_lucratifs_ex_oqn : null;
+  if (nl && nl.valeurs[S.year] != null) lignes.push({ id: 'non-lucratifs-ex-oqn', libelle: 'dont non lucratifs aux tarifs privés (ex-OQN)',
+    texte: `${fmt(nl.valeurs[S.year] / 1000)} en ${S.year}, compris dans le montant du bloc`,
+    note: 'Soins des établissements privés à but non lucratif financés sur la grille tarifaire du privé (ex-OQN), surtout dialyse, hospitalisation à domicile et soins médicaux et de réadaptation : DREES, Les dépenses de santé en 2025, édition 2026, fiche 09, tableau 1, p. 73. Les remises conventionnelles ne sont pas ventilées par producteur.',
+    statut: nl.statut });
   const ho = ra.honoraires;
   if (ho) for (const [i, h] of ho.lignes.entries()) {
     lignes.push({ encart: i ? null : encartDe('honoraires'),

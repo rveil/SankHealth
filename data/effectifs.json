@@ -1128,6 +1128,1121 @@
       ]
     }
   },
+  "etablissements_mft": {
+    "tp_non_lucratif": {
+      "personnel_medical": {
+        "valeurs": {"2021": 9577.8, "2022": 9821.5, "2023": 9831.1, "2024": 10399.8, "2025": 10639.1},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé non lucratif aux tarifs publics (non lucratifs ex-DG), classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, personnel medical (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "internes": {
+        "valeurs": {"2021": 1642.7, "2022": 1804.2, "2023": 1911.8, "2024": 2045.7, "2025": 2152.6},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé non lucratif aux tarifs publics (non lucratifs ex-DG), classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, internes (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "sages_femmes": {
+        "valeurs": {"2021": 824.2, "2022": 807.8, "2023": 759, "2024": 769.9, "2025": 837.3},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé non lucratif aux tarifs publics (non lucratifs ex-DG), classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, sages femmes (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "infirmiers": {
+        "valeurs": {"2021": 31804.5, "2022": 32125.9, "2023": 31925.2, "2024": 33367, "2025": 33957},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé non lucratif aux tarifs publics (non lucratifs ex-DG), classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, infirmiers (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "aides_soignants": {
+        "valeurs": {"2021": 20950.8, "2022": 21175.8, "2023": 21034.9, "2024": 21781, "2025": 22001.3},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé non lucratif aux tarifs publics (non lucratifs ex-DG), classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, aides soignants (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "autres_soignants": {
+        "valeurs": {"2021": 28619.1, "2022": 29214.5, "2023": 29047.8, "2024": 30600.1, "2025": 31324.1},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé non lucratif aux tarifs publics (non lucratifs ex-DG), classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, autres soignants (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "administratifs_techniques": {
+        "valeurs": {"2021": 25430.7, "2022": 25963.4, "2023": 26066.7, "2024": 27344.3, "2025": 27973.6},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé non lucratif aux tarifs publics (non lucratifs ex-DG), classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, administratifs techniques (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "ensemble": {
+        "valeurs": {"2021": 118849.8, "2022": 120913, "2023": 120576.5, "2024": 126307.7, "2025": 128885.1},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé non lucratif aux tarifs publics (non lucratifs ex-DG), classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, ensemble (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "liberaux_effectif": {
+        "valeurs": {"2021": 2355, "2022": 2392, "2023": 2281, "2024": 2048, "2025": 2183},
+        "unite": "personnes",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé non lucratif aux tarifs publics (non lucratifs ex-DG), classés par mode de fixation des tarifs (table ID, variable MFT), praticiens libéraux, effectif au 31 décembre (table Q20, EFFLIB) (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "etablissements": {
+        "valeurs": {"2021": 617, "2022": 605, "2023": 598, "2024": 607, "2025": 614},
+        "unite": "établissements",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé non lucratif aux tarifs publics (non lucratifs ex-DG), classés par mode de fixation des tarifs (table ID, variable MFT), établissements répondants (table ID) (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      }
+    },
+    "tp_clcc": {
+      "personnel_medical": {
+        "valeurs": {"2021": 2230.8, "2022": 2316.6, "2023": 2399.2, "2024": 2619.2, "2025": 2751.9},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, centres de lutte contre le cancer aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, personnel medical (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "internes": {
+        "valeurs": {"2021": 641.3, "2022": 728.3, "2023": 833, "2024": 869.2, "2025": 976.4},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, centres de lutte contre le cancer aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, internes (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "sages_femmes": {
+        "valeurs": {"2021": 0, "2022": 0, "2023": 0, "2024": 1, "2025": 1},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, centres de lutte contre le cancer aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, sages femmes (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "infirmiers": {
+        "valeurs": {"2021": 4230.8, "2022": 4015.8, "2023": 4299.4, "2024": 4670.3, "2025": 4825.7},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, centres de lutte contre le cancer aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, infirmiers (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "aides_soignants": {
+        "valeurs": {"2021": 1528.7, "2022": 1561.1, "2023": 1630.9, "2024": 1768.4, "2025": 1792.8},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, centres de lutte contre le cancer aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, aides soignants (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "autres_soignants": {
+        "valeurs": {"2021": 5666.6, "2022": 5844, "2023": 6012.2, "2024": 6478.1, "2025": 6810.9},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, centres de lutte contre le cancer aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, autres soignants (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "administratifs_techniques": {
+        "valeurs": {"2021": 4567.8, "2022": 4674.2, "2023": 4891.6, "2024": 5449.8, "2025": 5650.3},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, centres de lutte contre le cancer aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, administratifs techniques (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "ensemble": {
+        "valeurs": {"2021": 18866, "2022": 19140, "2023": 20066.3, "2024": 21856.1, "2025": 22809},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, centres de lutte contre le cancer aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, ensemble (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "liberaux_effectif": {
+        "valeurs": {"2021": 0, "2022": 0, "2023": 0, "2024": 0, "2025": 0},
+        "unite": "personnes",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, centres de lutte contre le cancer aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), praticiens libéraux, effectif au 31 décembre (table Q20, EFFLIB) (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "etablissements": {
+        "valeurs": {"2021": 26, "2022": 26, "2023": 26, "2024": 26, "2025": 27},
+        "unite": "établissements",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, centres de lutte contre le cancer aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), établissements répondants (table ID) (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      }
+    },
+    "tp_hors_clcc": {
+      "personnel_medical": {
+        "valeurs": {"2021": 7347, "2022": 7504.9, "2023": 7431.9, "2024": 7780.6, "2025": 7887.2},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé non lucratif aux tarifs publics hors CLCC, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, personnel medical (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "internes": {
+        "valeurs": {"2021": 1001.4, "2022": 1075.9, "2023": 1078.8, "2024": 1176.5, "2025": 1176.2},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé non lucratif aux tarifs publics hors CLCC, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, internes (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "sages_femmes": {
+        "valeurs": {"2021": 824.2, "2022": 807.8, "2023": 759, "2024": 768.9, "2025": 836.3},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé non lucratif aux tarifs publics hors CLCC, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, sages femmes (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "infirmiers": {
+        "valeurs": {"2021": 27573.7, "2022": 28110, "2023": 27625.8, "2024": 28696.7, "2025": 29131.3},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé non lucratif aux tarifs publics hors CLCC, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, infirmiers (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "aides_soignants": {
+        "valeurs": {"2021": 19422.1, "2022": 19614.6, "2023": 19404, "2024": 20012.6, "2025": 20208.5},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé non lucratif aux tarifs publics hors CLCC, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, aides soignants (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "autres_soignants": {
+        "valeurs": {"2021": 22952.5, "2022": 23370.5, "2023": 23035.6, "2024": 24122, "2025": 24513.2},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé non lucratif aux tarifs publics hors CLCC, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, autres soignants (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "administratifs_techniques": {
+        "valeurs": {"2021": 20862.9, "2022": 21289.2, "2023": 21175.1, "2024": 21894.5, "2025": 22323.3},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé non lucratif aux tarifs publics hors CLCC, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, administratifs techniques (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "ensemble": {
+        "valeurs": {"2021": 99983.7, "2022": 101772.9, "2023": 100510.2, "2024": 104451.7, "2025": 106076.1},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé non lucratif aux tarifs publics hors CLCC, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, ensemble (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "liberaux_effectif": {
+        "valeurs": {"2021": 2355, "2022": 2392, "2023": 2281, "2024": 2048, "2025": 2183},
+        "unite": "personnes",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé non lucratif aux tarifs publics hors CLCC, classés par mode de fixation des tarifs (table ID, variable MFT), praticiens libéraux, effectif au 31 décembre (table Q20, EFFLIB) (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "etablissements": {
+        "valeurs": {"2021": 591, "2022": 579, "2023": 572, "2024": 581, "2025": 587},
+        "unite": "établissements",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé non lucratif aux tarifs publics hors CLCC, classés par mode de fixation des tarifs (table ID, variable MFT), établissements répondants (table ID) (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      }
+    },
+    "tp_espic": {
+      "personnel_medical": {
+        "valeurs": {"2021": 9380.7, "2022": 9643.9, "2023": 9714, "2024": 10247.2, "2025": 10496.6},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, ESPIC aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, personnel medical (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "internes": {
+        "valeurs": {"2021": 1617.1, "2022": 1734.5, "2023": 1847.7, "2024": 1970.9, "2025": 2145.5},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, ESPIC aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, internes (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "sages_femmes": {
+        "valeurs": {"2021": 726.6, "2022": 713.5, "2023": 759, "2024": 760.9, "2025": 827},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, ESPIC aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, sages femmes (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "infirmiers": {
+        "valeurs": {"2021": 30635.5, "2022": 31026.1, "2023": 31206.7, "2024": 32258, "2025": 33248.6},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, ESPIC aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, infirmiers (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "aides_soignants": {
+        "valeurs": {"2021": 20199.2, "2022": 20535.8, "2023": 20618.7, "2024": 21192.6, "2025": 21364.9},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, ESPIC aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, aides soignants (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "autres_soignants": {
+        "valeurs": {"2021": 27499.5, "2022": 28226.1, "2023": 28313.7, "2024": 29732.2, "2025": 30419.4},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, ESPIC aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, autres soignants (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "administratifs_techniques": {
+        "valeurs": {"2021": 24493.4, "2022": 25121, "2023": 25583.1, "2024": 26653.7, "2025": 27399.9},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, ESPIC aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, administratifs techniques (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "ensemble": {
+        "valeurs": {"2021": 114552.1, "2022": 117001, "2023": 118043, "2024": 122815.4, "2025": 125901.8},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, ESPIC aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, ensemble (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "liberaux_effectif": {
+        "valeurs": {"2021": 1589, "2022": 1655, "2023": 1875, "2024": 1832, "2025": 1958},
+        "unite": "personnes",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, ESPIC aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), praticiens libéraux, effectif au 31 décembre (table Q20, EFFLIB) (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "etablissements": {
+        "valeurs": {"2021": 565, "2022": 557, "2023": 555, "2024": 557, "2025": 566},
+        "unite": "établissements",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, ESPIC aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), établissements répondants (table ID) (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      }
+    },
+    "tp_non_espic": {
+      "personnel_medical": {
+        "valeurs": {"2021": 197.1, "2022": 177.5, "2023": 117.1, "2024": 152.6, "2025": 142.5},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs non ESPIC aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, personnel medical (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "internes": {
+        "valeurs": {"2021": 25.5, "2022": 69.7, "2023": 64.1, "2024": 74.8, "2025": 7.1},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs non ESPIC aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, internes (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "sages_femmes": {
+        "valeurs": {"2021": 97.6, "2022": 94.3, "2023": 0, "2024": 9, "2025": 10.3},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs non ESPIC aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, sages femmes (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "infirmiers": {
+        "valeurs": {"2021": 1169, "2022": 1099.8, "2023": 718.5, "2024": 1109, "2025": 708.4},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs non ESPIC aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, infirmiers (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "aides_soignants": {
+        "valeurs": {"2021": 751.6, "2022": 640, "2023": 416.2, "2024": 588.4, "2025": 636.4},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs non ESPIC aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, aides soignants (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "autres_soignants": {
+        "valeurs": {"2021": 1119.6, "2022": 988.4, "2023": 734.1, "2024": 867.9, "2025": 904.7},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs non ESPIC aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, autres soignants (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "administratifs_techniques": {
+        "valeurs": {"2021": 937.3, "2022": 842.4, "2023": 483.5, "2024": 690.5, "2025": 573.7},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs non ESPIC aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, administratifs techniques (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "ensemble": {
+        "valeurs": {"2021": 4297.7, "2022": 3912, "2023": 2533.5, "2024": 3492.4, "2025": 2983.2},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs non ESPIC aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, ensemble (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "liberaux_effectif": {
+        "valeurs": {"2021": 766, "2022": 737, "2023": 406, "2024": 216, "2025": 225},
+        "unite": "personnes",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs non ESPIC aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), praticiens libéraux, effectif au 31 décembre (table Q20, EFFLIB) (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "etablissements": {
+        "valeurs": {"2021": 52, "2022": 48, "2023": 43, "2024": 50, "2025": 48},
+        "unite": "établissements",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs non ESPIC aux tarifs publics, classés par mode de fixation des tarifs (table ID, variable MFT), établissements répondants (table ID) (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      }
+    },
+    "tpr": {
+      "personnel_medical": {
+        "valeurs": {"2021": 5474.8, "2022": 5536.5, "2023": 5952, "2024": 5999, "2025": 6084},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé aux tarifs privés (lucratifs, non lucratifs ex-OQN et autres), classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, personnel medical (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "internes": {
+        "valeurs": {"2021": 298.3, "2022": 313, "2023": 468.1, "2024": 358.5, "2025": 372.7},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé aux tarifs privés (lucratifs, non lucratifs ex-OQN et autres), classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, internes (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "sages_femmes": {
+        "valeurs": {"2021": 2230.5, "2022": 2127.5, "2023": 2034.2, "2024": 2053.3, "2025": 1962.2},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé aux tarifs privés (lucratifs, non lucratifs ex-OQN et autres), classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, sages femmes (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "infirmiers": {
+        "valeurs": {"2021": 59701.6, "2022": 59535.9, "2023": 60098.3, "2024": 61073.1, "2025": 61928.9},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé aux tarifs privés (lucratifs, non lucratifs ex-OQN et autres), classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, infirmiers (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "aides_soignants": {
+        "valeurs": {"2021": 32596.9, "2022": 32875.4, "2023": 33192.6, "2024": 33024.1, "2025": 33281.9},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé aux tarifs privés (lucratifs, non lucratifs ex-OQN et autres), classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, aides soignants (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "autres_soignants": {
+        "valeurs": {"2021": 33781.8, "2022": 35361.1, "2023": 35986.3, "2024": 35938.7, "2025": 36846.7},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé aux tarifs privés (lucratifs, non lucratifs ex-OQN et autres), classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, autres soignants (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "administratifs_techniques": {
+        "valeurs": {"2021": 31789.2, "2022": 32712.3, "2023": 33194, "2024": 32829.2, "2025": 33178.4},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé aux tarifs privés (lucratifs, non lucratifs ex-OQN et autres), classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, administratifs techniques (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "ensemble": {
+        "valeurs": {"2021": 165873.3, "2022": 168461.7, "2023": 170925.5, "2024": 171275.8, "2025": 173654.9},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé aux tarifs privés (lucratifs, non lucratifs ex-OQN et autres), classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, ensemble (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "liberaux_effectif": {
+        "valeurs": {"2021": 38417, "2022": 38290, "2023": 37458, "2024": 38693, "2025": 38800},
+        "unite": "personnes",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé aux tarifs privés (lucratifs, non lucratifs ex-OQN et autres), classés par mode de fixation des tarifs (table ID, variable MFT), praticiens libéraux, effectif au 31 décembre (table Q20, EFFLIB) (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "etablissements": {
+        "valeurs": {"2021": 1940, "2022": 1950, "2023": 1949, "2024": 1948, "2025": 1960},
+        "unite": "établissements",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, privé aux tarifs privés (lucratifs, non lucratifs ex-OQN et autres), classés par mode de fixation des tarifs (table ID, variable MFT), établissements répondants (table ID) (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      }
+    },
+    "tpr_lucratif": {
+      "personnel_medical": {
+        "valeurs": {"2021": 4310.1, "2022": 4477.1, "2023": 4597, "2024": 4863.6, "2025": 4892.8},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements à but lucratif, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, personnel medical (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "internes": {
+        "valeurs": {"2021": 235.3, "2022": 245.5, "2023": 325.2, "2024": 299.1, "2025": 321.2},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements à but lucratif, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, internes (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "sages_femmes": {
+        "valeurs": {"2021": 2031.6, "2022": 1919.5, "2023": 1791.9, "2024": 1789.6, "2025": 1745.6},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements à but lucratif, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, sages femmes (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "infirmiers": {
+        "valeurs": {"2021": 50862.4, "2022": 51324.4, "2023": 50911.8, "2024": 52335.1, "2025": 52829.3},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements à but lucratif, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, infirmiers (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "aides_soignants": {
+        "valeurs": {"2021": 29141.7, "2022": 29671.2, "2023": 29560.9, "2024": 29748.8, "2025": 29843.6},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements à but lucratif, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, aides soignants (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "autres_soignants": {
+        "valeurs": {"2021": 29801.1, "2022": 31448.5, "2023": 31332.9, "2024": 32050, "2025": 32803.6},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements à but lucratif, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, autres soignants (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "administratifs_techniques": {
+        "valeurs": {"2021": 27007.2, "2022": 28110.6, "2023": 27998.1, "2024": 28337.2, "2025": 28410.2},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements à but lucratif, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, administratifs techniques (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "ensemble": {
+        "valeurs": {"2021": 143389.4, "2022": 147196.7, "2023": 146517.7, "2024": 149423.2, "2025": 150846.4},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements à but lucratif, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, ensemble (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "liberaux_effectif": {
+        "valeurs": {"2021": 35364, "2022": 35133, "2023": 34351, "2024": 35119, "2025": 35507},
+        "unite": "personnes",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements à but lucratif, classés par mode de fixation des tarifs (table ID, variable MFT), praticiens libéraux, effectif au 31 décembre (table Q20, EFFLIB) (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "etablissements": {
+        "valeurs": {"2021": 1293, "2022": 1296, "2023": 1288, "2024": 1294, "2025": 1313},
+        "unite": "établissements",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements à but lucratif, classés par mode de fixation des tarifs (table ID, variable MFT), établissements répondants (table ID) (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      }
+    },
+    "tpr_non_lucratif_ex_oqn": {
+      "personnel_medical": {
+        "valeurs": {"2021": 903.6, "2022": 855.8, "2023": 948.7, "2024": 974.4, "2025": 1052},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, personnel medical (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "internes": {
+        "valeurs": {"2021": 22.3, "2022": 33.3, "2023": 56.8, "2024": 37.2, "2025": 38.1},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, internes (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "sages_femmes": {
+        "valeurs": {"2021": 173.2, "2022": 192, "2023": 205.5, "2024": 229.2, "2025": 200.1},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, sages femmes (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "infirmiers": {
+        "valeurs": {"2021": 7478.8, "2022": 7423.5, "2023": 7939, "2024": 7772.5, "2025": 8021.8},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, infirmiers (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "aides_soignants": {
+        "valeurs": {"2021": 2730.4, "2022": 2736.9, "2023": 2993.4, "2024": 2804.9, "2025": 2893.5},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, aides soignants (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "autres_soignants": {
+        "valeurs": {"2021": 3069.6, "2022": 3040.5, "2023": 3456.1, "2024": 3160.8, "2025": 3187.3},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, autres soignants (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "administratifs_techniques": {
+        "valeurs": {"2021": 3389.1, "2022": 3464.5, "2023": 4158.4, "2024": 3581, "2025": 3801.6},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, administratifs techniques (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "ensemble": {
+        "valeurs": {"2021": 17767, "2022": 17746.5, "2023": 19757.8, "2024": 18560.2, "2025": 19194.3},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, ensemble (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "liberaux_effectif": {
+        "valeurs": {"2021": 2637, "2022": 2705, "2023": 2936, "2024": 2861, "2025": 2804},
+        "unite": "personnes",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), praticiens libéraux, effectif au 31 décembre (table Q20, EFFLIB) (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "etablissements": {
+        "valeurs": {"2021": 605, "2022": 614, "2023": 615, "2024": 618, "2025": 612},
+        "unite": "établissements",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), établissements répondants (table ID) (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      }
+    },
+    "tpr_non_lucratif_ex_oqn_espic": {
+      "personnel_medical": {
+        "valeurs": {"2021": 597.7, "2022": 569.8, "2023": 626, "2024": 614.2, "2025": 678.3},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, ESPIC ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, personnel medical (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "internes": {
+        "valeurs": {"2021": 13.5, "2022": 16.8, "2023": 28.3, "2024": 14.5, "2025": 18.5},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, ESPIC ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, internes (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "sages_femmes": {
+        "valeurs": {"2021": 61.6, "2022": 88.9, "2023": 83.3, "2024": 119.8, "2025": 87.7},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, ESPIC ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, sages femmes (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "infirmiers": {
+        "valeurs": {"2021": 4197, "2022": 4195.2, "2023": 4511.4, "2024": 4352.6, "2025": 4404.5},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, ESPIC ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, infirmiers (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "aides_soignants": {
+        "valeurs": {"2021": 1035.2, "2022": 1136.8, "2023": 1273.9, "2024": 1123.6, "2025": 1196.1},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, ESPIC ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, aides soignants (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "autres_soignants": {
+        "valeurs": {"2021": 1351.3, "2022": 1412.6, "2023": 1673.4, "2024": 1467.5, "2025": 1445.7},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, ESPIC ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, autres soignants (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "administratifs_techniques": {
+        "valeurs": {"2021": 1661.7, "2022": 1722.7, "2023": 1874, "2024": 1716.2, "2025": 1839},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, ESPIC ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, administratifs techniques (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "ensemble": {
+        "valeurs": {"2021": 8918, "2022": 9143, "2023": 10070.2, "2024": 9408.6, "2025": 9669.9},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, ESPIC ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, ensemble (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "liberaux_effectif": {
+        "valeurs": {"2021": 747, "2022": 885, "2023": 861, "2024": 1081, "2025": 1032},
+        "unite": "personnes",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, ESPIC ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), praticiens libéraux, effectif au 31 décembre (table Q20, EFFLIB) (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "etablissements": {
+        "valeurs": {"2021": 415, "2022": 449, "2023": 449, "2024": 453, "2025": 450},
+        "unite": "établissements",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, ESPIC ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), établissements répondants (table ID) (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      }
+    },
+    "tpr_non_lucratif_ex_oqn_non_espic": {
+      "personnel_medical": {
+        "valeurs": {"2021": 305.8, "2022": 285.9, "2023": 322.7, "2024": 360.1, "2025": 373.7},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs non ESPIC ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, personnel medical (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "internes": {
+        "valeurs": {"2021": 8.8, "2022": 16.5, "2023": 28.5, "2024": 22.7, "2025": 19.6},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs non ESPIC ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, internes (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "sages_femmes": {
+        "valeurs": {"2021": 111.7, "2022": 103, "2023": 122.2, "2024": 109.4, "2025": 112.3},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs non ESPIC ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, sages femmes (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "infirmiers": {
+        "valeurs": {"2021": 3281.8, "2022": 3228.3, "2023": 3427.6, "2024": 3419.9, "2025": 3617.2},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs non ESPIC ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, infirmiers (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "aides_soignants": {
+        "valeurs": {"2021": 1695.1, "2022": 1600.1, "2023": 1719.6, "2024": 1681.3, "2025": 1697.4},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs non ESPIC ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, aides soignants (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "autres_soignants": {
+        "valeurs": {"2021": 1718.3, "2022": 1627.8, "2023": 1782.7, "2024": 1693.3, "2025": 1741.6},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs non ESPIC ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, autres soignants (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "administratifs_techniques": {
+        "valeurs": {"2021": 1727.4, "2022": 1741.8, "2023": 2284.3, "2024": 1864.8, "2025": 1962.5},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs non ESPIC ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, administratifs techniques (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "ensemble": {
+        "valeurs": {"2021": 8849, "2022": 8603.5, "2023": 9687.6, "2024": 9151.5, "2025": 9524.5},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs non ESPIC ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, ensemble (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "liberaux_effectif": {
+        "valeurs": {"2021": 1890, "2022": 1820, "2023": 2075, "2024": 1780, "2025": 1772},
+        "unite": "personnes",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs non ESPIC ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), praticiens libéraux, effectif au 31 décembre (table Q20, EFFLIB) (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "etablissements": {
+        "valeurs": {"2021": 190, "2022": 165, "2023": 166, "2024": 165, "2025": 162},
+        "unite": "établissements",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs non ESPIC ex-OQN, classés par mode de fixation des tarifs (table ID, variable MFT), établissements répondants (table ID) (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      }
+    },
+    "tpr_non_lucratif_autres": {
+      "personnel_medical": {
+        "valeurs": {"2021": 261.2, "2022": 203.6, "2023": 406.3, "2024": 161.1, "2025": 139.2},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs à tarif d’autorité, « autres » ou indéterminés, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, personnel medical (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "internes": {
+        "valeurs": {"2021": 40.7, "2022": 34.2, "2023": 86.1, "2024": 22.2, "2025": 13.4},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs à tarif d’autorité, « autres » ou indéterminés, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, internes (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "sages_femmes": {
+        "valeurs": {"2021": 25.7, "2022": 16.1, "2023": 36.8, "2024": 34.4, "2025": 16.5},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs à tarif d’autorité, « autres » ou indéterminés, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, sages femmes (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "infirmiers": {
+        "valeurs": {"2021": 1360.4, "2022": 788, "2023": 1247.5, "2024": 965.5, "2025": 1077.8},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs à tarif d’autorité, « autres » ou indéterminés, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, infirmiers (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "aides_soignants": {
+        "valeurs": {"2021": 724.9, "2022": 467.3, "2023": 638.3, "2024": 470.4, "2025": 544.8},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs à tarif d’autorité, « autres » ou indéterminés, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, aides soignants (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "autres_soignants": {
+        "valeurs": {"2021": 911.1, "2022": 872.2, "2023": 1197.3, "2024": 727.9, "2025": 855.9},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs à tarif d’autorité, « autres » ou indéterminés, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, autres soignants (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "administratifs_techniques": {
+        "valeurs": {"2021": 1392.9, "2022": 1137.1, "2023": 1037.5, "2024": 911, "2025": 966.6},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs à tarif d’autorité, « autres » ou indéterminés, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, administratifs techniques (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "ensemble": {
+        "valeurs": {"2021": 4716.9, "2022": 3518.5, "2023": 4649.9, "2024": 3292.5, "2025": 3614.2},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs à tarif d’autorité, « autres » ou indéterminés, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, ensemble (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "liberaux_effectif": {
+        "valeurs": {"2021": 416, "2022": 452, "2023": 171, "2024": 713, "2025": 489},
+        "unite": "personnes",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs à tarif d’autorité, « autres » ou indéterminés, classés par mode de fixation des tarifs (table ID, variable MFT), praticiens libéraux, effectif au 31 décembre (table Q20, EFFLIB) (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "etablissements": {
+        "valeurs": {"2021": 42, "2022": 40, "2023": 46, "2024": 36, "2025": 35},
+        "unite": "établissements",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, non lucratifs à tarif d’autorité, « autres » ou indéterminés, classés par mode de fixation des tarifs (table ID, variable MFT), établissements répondants (table ID) (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      }
+    },
+    "tpr_lucratif_ex_dg": {
+      "personnel_medical": {
+        "valeurs": {"2021": 22.6, "2022": 32.4, "2023": 32.7, "2024": 35.6, "2025": 30.5},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, lucratifs ex-DG, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, personnel medical (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "internes": {
+        "valeurs": {"2021": 0, "2022": 2, "2023": 0, "2024": 1.3, "2025": 0.1},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, lucratifs ex-DG, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, internes (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "sages_femmes": {
+        "valeurs": {"2021": 0, "2022": 0, "2023": 35.6, "2024": 55.1, "2025": 0},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, lucratifs ex-DG, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, sages femmes (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "infirmiers": {
+        "valeurs": {"2021": 209.7, "2022": 388.7, "2023": 513.5, "2024": 621.1, "2025": 555.7},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, lucratifs ex-DG, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, infirmiers (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "aides_soignants": {
+        "valeurs": {"2021": 147.9, "2022": 271.7, "2023": 370.4, "2024": 402.4, "2025": 297.7},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, lucratifs ex-DG, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, aides soignants (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "autres_soignants": {
+        "valeurs": {"2021": 150.5, "2022": 222.6, "2023": 304, "2024": 395.3, "2025": 321.8},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, lucratifs ex-DG, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, autres soignants (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "administratifs_techniques": {
+        "valeurs": {"2021": 89.2, "2022": 172.2, "2023": 298.3, "2024": 424, "2025": 296.5},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, lucratifs ex-DG, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, administratifs techniques (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "ensemble": {
+        "valeurs": {"2021": 619.8, "2022": 1089.5, "2023": 1554.5, "2024": 1934.8, "2025": 1502.3},
+        "unite": "ETP",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, lucratifs ex-DG, classés par mode de fixation des tarifs (table ID, variable MFT), ETP moyens annuels rémunérés des salariés, ensemble (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "liberaux_effectif": {
+        "valeurs": {"2021": 57, "2022": 168, "2023": 275, "2024": 530, "2025": 273},
+        "unite": "personnes",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, lucratifs ex-DG, classés par mode de fixation des tarifs (table ID, variable MFT), praticiens libéraux, effectif au 31 décembre (table Q20, EFFLIB) (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      },
+      "etablissements": {
+        "valeurs": {"2021": 8, "2022": 14, "2023": 16, "2024": 16, "2025": 20},
+        "unite": "établissements",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_sae_bases",
+        "reference": "DREES, SAE, bases statistiques 2021 à 2025, lucratifs ex-DG, classés par mode de fixation des tarifs (table ID, variable MFT), établissements répondants (table ID) (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv)",
+        "date_controle": "2026-12-20"
+      }
+    }
+  },
+  "non_lucratifs_ex_oqn": {
+    "valeurs": {"2021": 2322, "2022": 2497, "2023": 2636, "2024": 2741, "2025": 2754},
+    "unite": "M€",
+    "annee": 2025,
+    "statut": "officiel",
+    "source": "drees_cns_2026_ouvrage",
+    "reference": "DREES, Les dépenses de santé en 2025, édition 2026, fiche 09, tableau 1 « Consommation de soins hospitaliers privés », ligne « Établissements privés à but non lucratif » (note 1 : établissements sur la grille tarifaire du privé, ex-OQN), p. 1 du PDF de la fiche, p. 73 de l’ouvrage (extrait sources/drees-fiches/cns-2026-fiche09-tableau1-extrait.txt)",
+    "date_controle": "2026-12-20"
+  },
   "infirmieres_hopital": {
     "public": {
       "valeurs": {"2021": 282881, "2022": 280118, "2023\r": 283810},
@@ -1289,14 +2404,14 @@
     "m_cliniques": {
       "population": "etablissements_et_praticiens",
       "activite": "csbm",
-      "etablissements": ["lucratif", "non_lucratif_ex_oqn"],
+      "etablissements": ["lucratif", "non_lucratif_tarifs_prives"],
       "territoire": "france_entiere",
       "temps": "annee"
     },
     "m_cliniques_ondam": {
       "population": "etablissements",
       "activite": "csbm",
-      "etablissements": ["lucratif", "non_lucratif_ex_oqn"],
+      "etablissements": ["lucratif", "non_lucratif_tarifs_prives"],
       "territoire": "france_entiere",
       "temps": "annee"
     },
@@ -1471,14 +2586,14 @@
     "m_metier_salarie": {
       "population": "salaries_etablissements_sante",
       "activite": "csbm",
-      "etablissements": ["public", "armees", "non_lucratif_ex_dg", "lucratif", "non_lucratif_ex_oqn"],
+      "etablissements": ["public", "armees", "non_lucratif_ex_dg", "lucratif", "non_lucratif_tarifs_prives"],
       "territoire": "france_entiere",
       "temps": "annee"
     },
     "m_metier": {
       "population": "liberaux_et_salaries_etablissements_sante",
       "activite": "csbm",
-      "etablissements": ["public", "armees", "non_lucratif_ex_dg", "lucratif", "non_lucratif_ex_oqn"],
+      "etablissements": ["public", "armees", "non_lucratif_ex_dg", "lucratif", "non_lucratif_tarifs_prives"],
       "territoire": "france_entiere",
       "temps": "annee"
     },
@@ -1524,10 +2639,38 @@
       "territoire": "france_entiere",
       "temps": "annee"
     },
+    "sae_tp_non_lucratif": {
+      "population": "etablissements",
+      "activite": "csbm_et_usld",
+      "etablissements": ["non_lucratif_ex_dg"],
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "sae_tp_clcc": {
+      "population": "etablissements",
+      "activite": "csbm",
+      "etablissements": ["clcc"],
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "sae_tpr": {
+      "population": "etablissements",
+      "activite": "csbm",
+      "etablissements": ["lucratif", "non_lucratif_tarifs_prives"],
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "sae_public_tp": {
+      "population": "etablissements",
+      "activite": "csbm_et_usld",
+      "etablissements": ["public", "armees", "non_lucratif_ex_dg"],
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
     "sae_metier": {
       "population": "salaries_etablissements_sante",
       "activite": "csbm_et_usld",
-      "etablissements": ["public", "armees", "non_lucratif_ex_dg", "lucratif", "non_lucratif_ex_oqn"],
+      "etablissements": ["public", "armees", "non_lucratif_ex_dg", "lucratif", "non_lucratif_tarifs_prives"],
       "territoire": "france_entiere",
       "temps": "annee"
     },
@@ -1723,7 +2866,7 @@
     "rpps_metier_hospitalier": {
       "population": "salaries_hospitaliers_exclusifs",
       "activite": "csbm_et_hors_csbm",
-      "etablissements": ["public", "armees", "non_lucratif_ex_dg", "lucratif", "non_lucratif_ex_oqn"],
+      "etablissements": ["public", "armees", "non_lucratif_ex_dg", "lucratif", "non_lucratif_tarifs_prives"],
       "territoire": "france_entiere",
       "temps": "annee"
     },
@@ -1737,7 +2880,7 @@
     "bts_hopital": {
       "population": "salaries_etablissements_sante",
       "activite": "csbm_et_usld",
-      "etablissements": ["public", "armees", "non_lucratif_ex_dg", "lucratif", "non_lucratif_ex_oqn"],
+      "etablissements": ["public", "armees", "non_lucratif_ex_dg", "lucratif", "non_lucratif_tarifs_prives"],
       "territoire": "france_hors_mayotte",
       "temps": "annee"
     },
@@ -1765,14 +2908,14 @@
     "clinique_categorie": {
       "population": "praticiens_de_la_categorie_en_clinique",
       "activite": "csbm",
-      "etablissements": ["lucratif", "non_lucratif_ex_oqn"],
+      "etablissements": ["lucratif", "non_lucratif_tarifs_prives"],
       "territoire": "france_entiere",
       "temps": "annee"
     },
     "rpps_metier_tous": {
       "population": "liberaux_et_salaries_hospitaliers_exclusifs",
       "activite": "csbm_et_hors_csbm",
-      "etablissements": ["public", "armees", "non_lucratif_ex_dg", "lucratif", "non_lucratif_ex_oqn"],
+      "etablissements": ["public", "armees", "non_lucratif_ex_dg", "lucratif", "non_lucratif_tarifs_prives"],
       "territoire": "france_entiere",
       "temps": "annee"
     },
@@ -1786,7 +2929,7 @@
     "m_administratifs": {
       "population": "salaries_etablissements_et_cabinets",
       "activite": "csbm",
-      "etablissements": ["public", "armees", "non_lucratif_ex_dg", "lucratif", "non_lucratif_ex_oqn"],
+      "etablissements": ["public", "armees", "non_lucratif_ex_dg", "lucratif", "non_lucratif_tarifs_prives"],
       "territoire": "france_entiere",
       "temps": "annee"
     },
@@ -1800,14 +2943,14 @@
     "m_sous_clin": {
       "population": "salaries",
       "activite": "csbm",
-      "etablissements": ["lucratif", "non_lucratif_ex_oqn"],
+      "etablissements": ["lucratif", "non_lucratif_tarifs_prives"],
       "territoire": "france_entiere",
       "temps": "annee"
     },
     "m_sous_tous": {
       "population": "salaries",
       "activite": "csbm",
-      "etablissements": ["public", "armees", "non_lucratif_ex_dg", "lucratif", "non_lucratif_ex_oqn"],
+      "etablissements": ["public", "armees", "non_lucratif_ex_dg", "lucratif", "non_lucratif_tarifs_prives"],
       "territoire": "france_entiere",
       "temps": "annee"
     },
@@ -1821,42 +2964,42 @@
     "m_sous_clin_medecins": {
       "population": "medecins_salaries",
       "activite": "csbm",
-      "etablissements": ["lucratif", "non_lucratif_ex_oqn"],
+      "etablissements": ["lucratif", "non_lucratif_tarifs_prives"],
       "territoire": "france_entiere",
       "temps": "annee"
     },
     "sae_sous_hosp": {
       "population": "salaries",
       "activite": "csbm_et_usld",
-      "etablissements": ["public", "armees", "non_lucratif_ex_dg", "non_lucratif_ex_oqn"],
+      "etablissements": ["public", "armees", "non_lucratif_ex_dg"],
       "territoire": "france_entiere",
       "temps": "annee"
     },
     "sae_sous_clin": {
       "population": "salaries",
       "activite": "csbm",
-      "etablissements": ["lucratif"],
+      "etablissements": ["lucratif", "non_lucratif_tarifs_prives"],
       "territoire": "france_entiere",
       "temps": "annee"
     },
     "sae_sous_tous": {
       "population": "salaries",
       "activite": "csbm_et_usld",
-      "etablissements": ["public", "armees", "non_lucratif_ex_dg", "lucratif", "non_lucratif_ex_oqn"],
+      "etablissements": ["public", "armees", "non_lucratif_ex_dg", "lucratif", "non_lucratif_tarifs_prives"],
       "territoire": "france_entiere",
       "temps": "annee"
     },
     "sae_sous_hosp_pm": {
       "population": "personnel_medical_salarie",
       "activite": "csbm_et_usld",
-      "etablissements": ["public", "armees", "non_lucratif_ex_dg", "non_lucratif_ex_oqn"],
+      "etablissements": ["public", "armees", "non_lucratif_ex_dg"],
       "territoire": "france_entiere",
       "temps": "annee"
     },
     "sae_sous_clin_pm": {
       "population": "personnel_medical_salarie",
       "activite": "csbm",
-      "etablissements": ["lucratif"],
+      "etablissements": ["lucratif", "non_lucratif_tarifs_prives"],
       "territoire": "france_entiere",
       "temps": "annee"
     },
@@ -2099,19 +3242,17 @@
       "a_valider": true
     },
     "hopitaux_publics_ondam": {
-      "textes": {
-        "defaut": "les effectifs comprennent les unités de soins de longue durée, hors de l’assiette du bloc, et les établissements non lucratifs financés comme les cliniques, comptés dans « Établissements privés »."
-      },
+      "textes": {"defaut": "les effectifs comprennent les unités de soins de longue durée, hors de l’assiette du bloc."},
       "dimensions": {
-        "defaut": ["activite", "etablissements"]
+        "defaut": ["activite"]
       },
       "a_valider": true
     },
     "non_lucratifs": {
       "textes": {
-        "defaut": "le montant ne couvre que les établissements non lucratifs financés comme le secteur public ; les effectifs comprennent aussi ceux financés comme les cliniques (dialyse, soins médicaux et de réadaptation…), comptés avec les cliniques, et les unités de soins de longue durée, comptées hors de la CSBM.",
-        "dcsi": "le montant ne couvre que les établissements non lucratifs financés comme le secteur public ; les effectifs comprennent aussi ceux financés comme les cliniques (dialyse, soins médicaux et de réadaptation…), comptés avec les cliniques, et les unités de soins de longue durée, comptées dans le bloc « Soins de longue durée ».",
-        "professions": "le montant ne couvre que les salaires des établissements non lucratifs financés comme le secteur public ; les effectifs comprennent aussi ceux financés comme les cliniques et le personnel des unités de soins de longue durée."
+        "defaut": "les effectifs comprennent les unités de soins de longue durée, comptées hors de la CSBM ; le montant comprend en outre une part estimée des hôpitaux des armées, que ces effectifs ne comptent pas.",
+        "dcsi": "les effectifs comprennent les unités de soins de longue durée, comptées dans le bloc « Soins de longue durée » ; le montant comprend en outre une part estimée des hôpitaux des armées, que ces effectifs ne comptent pas.",
+        "professions": "les effectifs comprennent le personnel des unités de soins de longue durée, dont les salaires ne sont pas dans le bloc ; le montant comprend en outre une part estimée des salaires des hôpitaux des armées."
       },
       "dimensions": {
         "defaut": ["activite", "etablissements"]
@@ -2120,13 +3261,11 @@
     },
     "cliniques": {
       "textes": {
-        "defaut": "le montant comprend les établissements non lucratifs financés comme les cliniques et les honoraires des praticiens libéraux ; les effectifs salariés ne comptent que les établissements à but lucratif.",
-        "ondam": "le montant comprend les établissements non lucratifs financés comme les cliniques ; les effectifs ne comptent que les établissements à but lucratif.",
-        "professions": "le montant comprend les rémunérations versées par les établissements non lucratifs financés comme les cliniques et les honoraires des praticiens libéraux ; les effectifs salariés ne comptent que les établissements à but lucratif."
+        "defaut": "le montant comprend les honoraires des praticiens libéraux, que les effectifs salariés ne comptent pas : ces praticiens sont comptés à part.",
+        "professions": "le montant comprend les honoraires des praticiens libéraux, que les effectifs salariés ne comptent pas : ces praticiens sont comptés à part."
       },
       "dimensions": {
-        "defaut": ["population", "etablissements"],
-        "ondam": ["etablissements"]
+        "defaut": ["population"]
       },
       "a_valider": true
     },

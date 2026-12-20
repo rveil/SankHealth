@@ -812,13 +812,17 @@
     {"id": "agg_es_pub", "libelle": "Hôpitaux publics", "categorie": "hop_pub", "ordre": 0},
     {
       "id": "agg_espic",
-      "libelle": "ESPIC, privé non lucratif (dont CLCC)",
+      "libelle": "Privé non lucratif aux tarifs publics (surtout ESPIC, dont CLCC)",
+      "court": "Non lucratif, tarifs publics",
+      "libelle_a_valider": true,
       "categorie": "hop_priv",
       "ordre": 1
     },
     {
       "id": "agg_es_priv",
-      "libelle": "Hôpitaux du secteur privé (cliniques)",
+      "libelle": "Cliniques et autres privés aux tarifs privés",
+      "court": "Cliniques, tarifs privés",
+      "libelle_a_valider": true,
       "categorie": "hop_priv",
       "ordre": 2
     },
@@ -1429,7 +1433,9 @@
     },
     {
       "id": "espic",
-      "libelle": "ESPIC (dont CLCC)",
+      "libelle": "Privé non lucratif aux tarifs publics (surtout ESPIC, dont CLCC)",
+      "court": "Non lucratif, tarifs publics",
+      "libelle_a_valider": true,
       "categorie": "hop_priv",
       "regroupement": "agg_espic",
       "drees": {
@@ -1477,7 +1483,9 @@
     },
     {
       "id": "cliniques",
-      "libelle": "Cliniques privées",
+      "libelle": "Cliniques et autres privés aux tarifs privés",
+      "court": "Cliniques, tarifs privés",
+      "libelle_a_valider": true,
       "categorie": "hop_priv",
       "regroupement": "agg_es_priv",
       "drees": {

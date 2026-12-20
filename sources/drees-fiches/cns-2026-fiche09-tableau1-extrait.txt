@@ -1,0 +1,75 @@
+===== Page 1 du PDF =====
+                                                                             Les soins hospitaliers privés        09
+
+
+  09 Les soins hospitaliers privés
+                    Fiche 09 •
+
+
+
+
+En 2025, la consommation de soins hospitaliers privés s’élève à 27,9 milliards
+d’euros, soit 8 % de la dépense courante de santé au sens international (DCSi). Elle
+progresse de 2,6 %, après +2,7 % en 2024 et +6,0 % en 2023. Comme en 2024, cette
+croissance est portée par les prix (+2,3 % après +2,7 %), tandis que les volumes sont
+quasi stables (+0,3 % après -0,1 %). La Sécurité sociale finance 86,9 % de ces
+dépenses ; le reste à charge des ménages s’établit à 6,3 %, un niveau supérieur à
+celui observé dans le secteur hospitalier public.
+
+Les dépenses de soins hospitaliers privés                       champ des soins hospitaliers courants : leurs dé-
+progressent, portés par les prix                                penses sont comptabilisées parmi les soins de
+                                                                longue durée (fiche 26).
+Les soins hospitaliers privés regroupent les soins
+délivrés par les établissements privés à but lucratif,          En 2025, la consommation de soins hospitaliers pri-
+usuellement appelés « cliniques privées », et par les           vés s’élève à 27,9 milliards d’euros, après 27,2 mil-
+établissements privés à but non lucratif relevant de            liards d’euros en 2024 (tableau 1). Les soins déli-
+l’échelle tarifaire privée, anciennement placés sous            vrés par les cliniques privées atteignent
+un objectif quantifié national (ex-OQN). Les cures              25,9 milliards d’euros, et ceux délivrés par les EBNL
+thermales sont également incluses dans ce champ                 2,8 milliards d’euros. Ces dépenses sont diminuées
+et constituent une catégorie distincte. À la différence         des remises conventionnelles ou dérogatoires ver-
+du secteur public, dont la production est évaluée aux           sées par les entreprises pharmaceutiques à l’Assu-
+coûts de production (fiche 08, annexe 2), la consom-            rance maladie au titre des produits consommés
+mation de soins hospitaliers privés est évaluée au              dans ce secteur, afin de retracer la consommation
+prix facturé en contrepartie des soins délivrés.                nette des remises. Leur montant est estimé à
+                                                                0,7 milliard d’euros en 2025, après 0,6 milliard d’eu-
+La consommation de soins hospitaliers privés                    ros en 2024.
+couvre les frais de séjours et de séances, les dota-
+tions et forfaits, les médicaments et dispositifs médi-         En 2025, la consommation de soins hospitaliers pri-
+caux facturés en sus, ainsi que les rémunérations               vés augmente de 2,6 % en valeur, après +2,7 % en
+des praticiens au titre de leur activité en clinique1.          2024.
+Les unités de soins de longue durée sont exclues du
+
+
+Tableau 1 Consommation de soins hospitaliers privés
+                                                                                                   En millions d’euros
+                                                                                                     Structure 2025
+                                 2015         2021      2022         2023       2024       2025
+                                                                                                         (en %)
+ Ensemble                        18 613      24 151    24 977       26 480     27 184     27 904          100,0
+ Cliniques privées                nd         22 165    22 933       24 449     25 089     25 859           92,7
+ Établissements privés à
+                                  nd          2 322     2 497       2 636      2 741       2 754            9,9
+ but non lucratif1
+ Remises conventionnelles
+                                  -83         -336      -453         -605       -645       -709            -2,5
+ ou dérogatoires
+ Évolution (en %)                 2,2         12,3       3,4         6,0         2,7        2,6
+    dont volume (en %)            3,6         12,3       3,1         5,2        -0,1        0,3
+    dont prix (en %)              -1,3         0,0       0,3         0,8         2,7        2,3
+nd : données non disponibles.
+1. Sont retenus ici uniquement les EBNL sur la grille tarifaire du privé (ex-OQN).
+Note > Les remises conventionnelles ou dérogatoires correspondent aux remises versées par les entreprises
+pharmaceutiques à l’Assurance maladie et viennent en déduction de la consommation de soins hospitaliers.
+Lecture > En 2025, la consommation de soins hospitaliers privés s’élève à 27,9 milliards d’euros et augmente de 2,6 % en
+valeur. Cette évolution se décompose en une hausse du volume de 0,3 % et une hausse des prix de 2,3 %.
+Sources > Drees, comptes de la santé ; Statistique mensuelle de la Cnam pour les indices de prix ; ATIH et SAE pour les
+indices de volume.
+
+
+1 Les rémunérations retenues correspondent à l’activité
+des praticiens en clinique ; leurs soins réalisés en ville
+sont comptabilisés parmi les soins ambulatoires.
+
+
+                                         Les dépenses de santé en 2025 > Édition 2026 > Drees                          73
+

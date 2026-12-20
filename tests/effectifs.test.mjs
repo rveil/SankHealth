@@ -91,24 +91,37 @@ test('regroupement « Autres professionnels de ville » : une ligne par professi
 
 test('hôpitaux : établissements, puis salariés par profession (ETP), puis praticiens libéraux, du bloc et de l’année', () => {
   for (const a of [2022, 2025]) {
-    for (const [id, b] of [['agg_es_pub', 'public'], ['chu_chr', 'chu_chr'], ['ch', 'ch'], ['chu_aphp', 'chu_aphp'], ['autres.chu_chr', 'autres_chu_chr'], ['agg_espic', 'prive_non_lucratif'], ['clcc', 'clcc'], ['espic_hors_clcc', 'espic_hors_clcc'], ['agg_es_priv', 'prive_lucratif'], ['cliniques', 'prive_lucratif']]) {
-      const e = effectifsOffreur(donnees, id, a), E = H.etablissements[b];
-      const zero = E.liberaux_effectif.valeurs[a] === 0; // AP-HP : aucun praticien libéral, pas de tableau à zéro
-      assert.equal(e.blocs.length, zero ? 2 : 3, id);
+    // privé : établissements classés par mode de fixation des tarifs (option C), ventilés par statut juridique
+    const M = X.etablissements_mft;
+    for (const [id, b, v] of [['agg_es_pub', 'public'], ['chu_chr', 'chu_chr'], ['ch', 'ch'], ['chu_aphp', 'chu_aphp'], ['autres.chu_chr', 'autres_chu_chr'], ['agg_espic', 'tp_non_lucratif', true], ['clcc', 'tp_clcc'], ['espic_hors_clcc', 'tp_hors_clcc'], ['agg_es_priv', 'tpr', true], ['cliniques', 'tpr', true]]) {
+      const e = effectifsOffreur(donnees, id, a), E = H.etablissements[b] || M[b];
+      const zero = E.liberaux_effectif.valeurs[a] === 0; // AP-HP, CLCC : aucun praticien libéral, pas de tableau à zéro
+      assert.equal(e.blocs.length, (zero ? 2 : 3) + (v ? 1 : 0), id);
       assert.match(e.blocs[0].titre, /établissements$/);
-      assert.equal(e.blocs[0].lignes[0].valeur, nf(E.etablissements.valeurs[a]), `${id} ${a}`);
-      assert.equal(e.blocs[1].date, `moyenne de l’année ${a}`);
-      assert.equal(ligne(e, 1, 'Ensemble des salariés').valeur, nf(E.ensemble.valeurs[a]), `${id} ${a}`);
-      assert.ok(e.blocs[1].lignes.every(l => l.unite === 'ETP'));
+      assert.equal(e.blocs[0].lignes.at(-1).valeur, nf(E.etablissements.valeurs[a]), `${id} ${a}`);
+      const s = e.blocs.find(x => /par profession$/.test(x.titre));
+      assert.equal(s.date, `moyenne de l’année ${a}`);
+      assert.equal(s.lignes.find(l => l.libelle === 'Ensemble des salariés').valeur, nf(E.ensemble.valeurs[a]), `${id} ${a}`);
+      assert.ok(s.lignes.every(l => l.unite === 'ETP'));
+      if (v) assert.equal(e.blocs[1].lignes.at(-1).valeur, nf(E.ensemble.valeurs[a]), `${id} : ventilation par statut`);
       if (zero) continue;
-      assert.equal(e.blocs[2].date, `au 31 décembre ${a}`);
-      assert.equal(e.blocs[2].lignes[0].unite, 'personnes');
+      assert.equal(e.blocs.at(-1).date, `au 31 décembre ${a}`);
+      assert.equal(e.blocs.at(-1).lignes[0].unite, 'personnes');
     }
   }
   // champs : exercice mixte non publié par établissement ; périmètre des centres hospitaliers ; écart de champ avec le montant
-  for (const id of ['agg_es_pub', 'chu_chr', 'ch', 'chu_aphp', 'agg_espic', 'clcc']) assert.match(effectifsOffreur(donnees, id, 2025).blocs[1].champ, /exercice mixte\) n’est pas publiée par établissement/, id);
+  const salaries = id => effectifsOffreur(donnees, id, 2025).blocs.find(x => /par profession$/.test(x.titre));
+  for (const id of ['agg_es_pub', 'chu_chr', 'ch', 'chu_aphp', 'agg_espic', 'clcc']) assert.match(salaries(id).champ, /exercice mixte\) n’est pas publiée par établissement/, id);
   // cliniques : pas de praticiens hospitaliers, pas de mention de l'exercice mixte
-  for (const id of ['agg_es_priv', 'cliniques']) assert.doesNotMatch(effectifsOffreur(donnees, id, 2025).blocs[1].champ, /exercice mixte/, id);
+  for (const id of ['agg_es_priv', 'cliniques']) assert.doesNotMatch(salaries(id).champ, /exercice mixte/, id);
+  // option C : l'écart « ex-OQN » de l'audit a disparu (même découpage que le montant)
+  for (const id of ['agg_espic', 'espic_hors_clcc', 'cliniques', 'agg_es_priv']) for (const b of effectifsOffreur(donnees, id, 2025).blocs) assert.ok(!b.ecartChamp.includes('etablissements') || /^(agg_espic|espic_hors_clcc)$/.test(id), `${id} : ${b.titre}`);
+  assert.doesNotMatch(JSON.stringify(effectifsOffreur(donnees, 'cliniques', 2025).encarts), /financés comme les cliniques|ex-OQN/);
+  const M5 = k => X.etablissements_mft[k].ensemble.valeurs[2025];
+  assert.ok(Math.abs(M5('tp_non_lucratif') - M5('tp_clcc') - M5('tp_hors_clcc')) < 1);
+  assert.ok(Math.abs(M5('tpr') - M5('tpr_lucratif') - M5('tpr_non_lucratif_ex_oqn') - M5('tpr_non_lucratif_autres')) < 1);
+  // tous les établissements privés sont dans l'un des deux blocs
+  assert.ok(Math.abs(M5('tp_non_lucratif') + M5('tpr') - H.etablissements.prive_non_lucratif.ensemble.valeurs[2025] - H.etablissements.prive_lucratif.ensemble.valeurs[2025]) < 1);
   assert.match(effectifsOffreur(donnees, 'ch', 2025).blocs[0].champ, /psychiatrie publique.*soins de longue durée.*hôpitaux d’instruction des armées/);
   // écarts de champ : en encart, plus dans le paragraphe « Champ »
   for (const id of ['agg_es_pub', 'chu_chr', 'ch', 'chu_aphp', 'agg_espic', 'agg_es_priv']) {
@@ -121,6 +134,7 @@ test('hôpitaux : établissements, puis salariés par profession (ETP), puis pra
   const tot = k => H.etablissements[k].ensemble.valeurs[2025];
   assert.ok(Math.abs(tot('public') - tot('chu_chr') - tot('ch')) < 1);
   assert.ok(Math.abs(tot('prive_non_lucratif') - tot('clcc') - tot('espic_hors_clcc')) < 1);
+  assert.ok(Math.abs(X.etablissements_mft.tp_clcc.ensemble.valeurs[2025] - tot('clcc')) < 1, 'tous les CLCC aux tarifs publics');
   assert.ok(tot('chu_aphp') < tot('chu_chr'));
   assert.equal(H.etablissements.chu_aphp.liberaux_effectif.valeurs[2025], 0);
   assert.ok(!effectifsOffreur(donnees, 'chu_aphp', 2025).blocs.some(b => /praticiens libéraux/.test(b.titre)));
@@ -162,7 +176,7 @@ test('périmètres DCSi et ONDAM : mêmes effectifs qu’en CSBM, encart du pér
   assert.match(effectifsOffreur(donnees, 'agg_es_pub', 2024).encarts[0].texte, /hors de la CSBM/);
   // ONDAM : « Établissements publics et ESPIC » = publics + non lucratifs
   const o = effectifsOffreur(donnees, 'agg_es_pub', 2024, 'ondam'), E = H.etablissements;
-  assert.equal(ligne(o, 1, 'Ensemble des salariés').valeur, nf(E.public.ensemble.valeurs[2024] + E.prive_non_lucratif.ensemble.valeurs[2024]));
+  assert.equal(ligne(o, 1, 'Ensemble des salariés').valeur, nf(E.public.ensemble.valeurs[2024] + X.etablissements_mft.tp_non_lucratif.ensemble.valeurs[2024]));
   assert.equal(ligne(o, 1, 'Ensemble des salariés').statut, 'officiel');
   // médecins libéraux : l'ONDAM compte les honoraires en clinique avec la ville, pas d'encart
   assert.equal(effectifsOffreur(donnees, 'agg_med', 2024, 'ondam').encarts.length, 0);
@@ -178,7 +192,7 @@ test('vue « Professions » : offreurs (mode d’exercice rémunéré) et métie
   // hôpitaux publics : salariés seulement ; cliniques : salariés et praticiens libéraux
   const pub = effectifsOffreur(donnees, 'agg_es_pub', 2024, 'professions', modele);
   assert.deepEqual(pub.blocs.map(b => b.exercice), ['salarie']);
-  assert.deepEqual(effectifsOffreur(donnees, 'agg_es_priv', 2024, 'professions', modele).blocs.map(b => b.exercice), ['salarie', 'liberal']);
+  assert.deepEqual(effectifsOffreur(donnees, 'agg_es_priv', 2024, 'professions', modele).blocs.map(b => b.exercice), ['salarie', 'salarie', 'liberal']);
   assert.equal(effectifsOffreur(donnees, 'agg_med', 2024, 'professions', modele).blocs[0].exercice, 'liberal');
   assert.equal(effectifsOffreur(donnees, 'agg_exercice_coordonne', 2024, 'professions', modele), null);
   assert.equal(effectifsOffreur(donnees, 'agg_med', 2024, 'professions'), null, 'modèle requis');
@@ -211,7 +225,7 @@ test('vue « Professions » : offreurs (mode d’exercice rémunéré) et métie
   for (const id of ['met_non_repartis', 'met_adm_cabinets', 'met_nr_centres', 'met_inconnu', 'agg_med']) assert.equal(effectifsMetier(donnees, id, 2024), null, id);
   // aides-soignants : somme des trois statuts de la SAE
   const as = effectifsMetier(donnees, 'met_aides_soignants', 2024);
-  assert.equal(as.blocs[0].lignes.at(-1).valeur, nf(['public', 'prive_non_lucratif', 'prive_lucratif'].reduce((t, k) => t + H.etablissements[k].aides_soignants.valeurs[2024], 0)));
+  assert.equal(as.blocs[0].lignes.at(-1).valeur, nf(H.etablissements.public.aides_soignants.valeurs[2024] + X.etablissements_mft.tp_non_lucratif.aides_soignants.valeurs[2024] + X.etablissements_mft.tpr.aides_soignants.valeurs[2024]));
   // nœuds du graphe : métier en « Professions », offreur ailleurs
   const g = modele.buildGraph(2024, { perimetre: 'professions' });
   for (const n of Object.values(g.nodes)) {
@@ -274,7 +288,7 @@ function tousLesTableaux() {
   for (const d of donnees.consommation.detail_offreurs) d.membres.forEach(m => ids.add(m.id));
   ids.add('autres.chu_chr');
   for (const annee of [2022, 2025]) {
-    for (const per of ['csbm', 'dcsi', 'ondam', 'professions', 'organisme']) for (const id of ids) {
+    for (const per of ['csbm', 'dcsi', 'ondam', 'professions', 'etablissements', 'organisme']) for (const id of ids) {
       const e = effectifsOffreur(donnees, id, annee, per, modele);
       if (e) sortie.push({ per, id, annee, e, montant: b => b.composante || id });
     }
@@ -406,7 +420,7 @@ test('navigateur : onglet « Effectifs » à 1440 et 390 px, absent sans source,
     }
     await t.test('périmètres DCSi, ONDAM et « Professions » : onglet et encart en tête', async () => {
       const { page, contexte, journal } = await ouvrir(env, { viewport: { width: 390, height: 844 }, volet: 'replie', reducedMotion: 'reduce' });
-      for (const [per, id, encart] of [['dcsi', 'agg_es_pub', /« Soins de longue durée »/], ['dcsi', 'sld', /médico-sociaux/], ['ondam', 'agg_es_pub', /« Établissements privés »/], ['professions', 'met_medecins', /RPPS/], ['professions', 'agg_es_priv', /lucratif/], ['professions', 'met_aides_soignants', /soins de longue durée/], ['csbm', 'clcc', null]]) {
+      for (const [per, id, encart] of [['dcsi', 'agg_es_pub', /« Soins de longue durée »/], ['dcsi', 'sld', /médico-sociaux/], ['ondam', 'agg_es_pub', /hors de l’assiette du bloc/], ['etablissements', 'agg_espic', /unités de soins de longue durée/], ['etablissements', 'agg_es_priv', /honoraires des praticiens libéraux/], ['professions', 'met_medecins', /RPPS/], ['professions', 'agg_es_priv', /honoraires des praticiens libéraux/], ['professions', 'met_aides_soignants', /soins de longue durée/], ['csbm', 'clcc', null]]) {
         await page.goto(env.adresse + `?annee=2024&perimetre=${per}&entite=${encodeURIComponent(id)}`);
         await page.waitForSelector('#hf-panneau-fiche');
         const deplier = page.locator('.hf-deplier[aria-expanded="false"]');

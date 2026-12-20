@@ -119,7 +119,9 @@ export function rendreDiagramme(app) {
   Object.values(g.nodes).forEach(n => { if (n.secteurDe) freres[n.secteurDe] = (freres[n.secteurDe] || 0) + 1; });
   const nomSecteur = n => freres[n.secteurDe] > 1;
   const colonnesPleines = [0, 0.5, 1, 2, 3].filter(c => Object.values(g.nodes).some(n => n.col === c));
-  const limiteDroite = n => {
+  // jamais au-delà du bord du dessin (version 0.78.0 : un libellé long prend sa forme courte)
+  const limiteDroite = n => Math.min(dims.w - 4, limiteColonne(n));
+  const limiteColonne = n => {
     if (pathos) return n.col < 2 ? g.colX(n.col + 1) - 4 : Infinity;
     if (isOndam) return n.col === 0 ? g.colX(1) - 4 : xAccoladesOndam - 4;
     if (ondamMode) return n.col === 0 ? g.colX(1) - 4 : Infinity;

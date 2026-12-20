@@ -117,16 +117,21 @@ const CATEGORIES = [['personnel_medical', 'Personnel médical salarié'], ['inte
 const CHAMP_SAE = 'Statistique annuelle des établissements de santé (SAE, DREES), bases statistiques, France entière.';
 const CHAMP_ETP = 'Salariés en équivalent temps plein (ETP moyens annuels rémunérés). Personnel médical : médecins, pharmaciens et chirurgiens-dentistes salariés ; infirmiers : y compris spécialisés, IPA et cadres ; aides-soignants : y compris auxiliaires de puériculture et accompagnants éducatifs et sociaux.';
 const ligneSae = (Es, k, libelle, total = false) => (Es.every(E => E && E[k]) ? (Es.length > 1 ? { libelle, somme: Es.map(E => E[k]), total } : { libelle, enr: Es[0][k], total }) : null);
-function blocsEtablissements(Es, titre, champ, annee, encart = null, prive = false, decl = null) {
+// ventilation (option C, version 0.78.0) : [[catégorie SAE, libellé, dont?]] — statut juridique et qualité d'ESPIC
+// à l'intérieur du bloc : établissements par statut, et tableau distinct des salariés (ETP) par statut.
+function blocsEtablissements(Es, titre, champ, annee, encart = null, prive = false, decl = null, ventilation = null) {
   Es = [].concat(Es);
   if (!Es.every(Boolean)) return [];
+  const V = ventilation ? ventilation.filter(([E]) => E) : null;
+  const parStatut = k => V.map(([E, l, dont]) => ({ libelle: dont ? `dont ${l}` : l, enr: E[k] })).concat([{ libelle: 'Ensemble', enr: Es[0][k], total: true }]);
   return [
-    bloc(`${titre} : établissements`, `${CHAMP_SAE} ${champ} Établissements : entités géographiques (FINESS) répondant à la SAE, tous types de soins.`, 'annee', [ligneSae(Es, 'etablissements', 'Établissements')], annee, { exercice: 'structure', encart, champ: decl }),
+    bloc(`${titre} : établissements`, `${CHAMP_SAE} ${champ} Établissements : entités géographiques (FINESS) répondant à la SAE, tous types de soins.`, 'annee', V ? parStatut('etablissements') : [ligneSae(Es, 'etablissements', 'Établissements')], annee, { exercice: 'structure', encart, champ: decl }),
+    V ? bloc(`${titre} : salariés par statut juridique`, `${CHAMP_SAE} ${CHAMP_ETP} Ventilation par statut juridique et qualité d’ESPIC (table ID, variables STJR et ESPIC) ; « dont » : partie de la ligne qui précède.`, 'etp', parStatut('ensemble'), annee, { exercice: 'salarie', encart, champ: decl }) : null,
     bloc(`${titre} : salariés par profession`, `${CHAMP_SAE} ${CHAMP_ETP}${prive ? '' : ' L’activité libérale des praticiens hospitaliers salariés (exercice mixte) n’est pas publiée par établissement.'}`, 'etp',
       CATEGORIES.map(([k, l]) => ligneSae(Es, k, l, k === 'ensemble')), annee, { exercice: 'salarie', encart, champ: decl }),
     bloc(`${titre} : praticiens libéraux`, `${CHAMP_SAE} Praticiens non salariés qui exercent dans ces établissements, en personnes (et non en ETP).`, 'fin',
       [ligneSae(Es, 'liberaux_effectif', 'Praticiens libéraux')], annee, { exercice: 'liberal', encart, champ: decl }),
-  ].filter((b, i) => !(i === 2 && b && b.lignes[0].valeur === '0')); // aucun praticien libéral (AP-HP) : pas de tableau à zéro
+  ].filter(Boolean).filter(b => !(/praticiens libéraux$/.test(b.titre) && b.lignes[0].valeur === '0')); // aucun praticien libéral (AP-HP) : pas de tableau à zéro
 }
 const CHAMP_ESANE = 'Entreprises de la sous-classe et leurs salariés en équivalent temps plein, moyenne de l’année (Insee, Ésane) ; les entreprises sans salarié sont comptées.';
 function blocEsane(x, titre, annee, encart = null, lignes = ['entreprises', 'salaries_etp'], champ = null, composante = null) {
@@ -149,15 +154,21 @@ const ETAB = {
   chu_montpellier: ['chu_montpellier', 'CHU de Montpellier', 'Entité juridique du CHU de Montpellier (FINESS 340780477) : tous ses sites, soins de longue durée compris.', 'hopitaux_chu', 'sae_chu'],
   chu_nice: ['chu_nice', 'CHU de Nice', 'Entité juridique du CHU de Nice (FINESS 060785011) : tous ses sites.', 'hopitaux_chu', 'sae_chu'],
   chu_dijon: ['chu_dijon', 'CHU de Dijon', 'Entité juridique du CHU de Dijon (FINESS 210780581) : tous ses sites.', 'hopitaux_chu', 'sae_chu'],
-  agg_espic: ['prive_non_lucratif', 'Établissements privés à but non lucratif', 'Statut privé à but non lucratif (ESPIC et autres), CLCC compris.', 'non_lucratifs', 'sae_espic'],
-  espic: ['prive_non_lucratif', 'Établissements privés à but non lucratif', 'Statut privé à but non lucratif (ESPIC et autres), CLCC compris.', 'non_lucratifs', 'sae_espic'],
-  espic_hors_clcc: ['espic_hors_clcc', 'Établissements non lucratifs hors CLCC', 'Statut privé à but non lucratif, hors centres de lutte contre le cancer.', 'non_lucratifs', 'sae_espic'],
-  clcc: ['clcc', 'Centres de lutte contre le cancer', 'Centres de lutte contre le cancer (catégorie regroupée PNL6).', null, 'sae_clcc'],
-  agg_es_priv: ['prive_lucratif', 'Cliniques privées', 'Statut privé à but lucratif.', 'cliniques', 'sae_lucratif'],
-  cliniques: ['prive_lucratif', 'Cliniques privées', 'Statut privé à but lucratif.', 'cliniques', 'sae_lucratif'],
+  // privé : établissements classés par mode de fixation des tarifs (option C de l'étude du statut juridique), comme les montants
+  agg_espic: ['tp_non_lucratif', 'Privé non lucratif aux tarifs publics', 'Établissements privés à but non lucratif financés comme le secteur public : mode de fixation des tarifs « dotation globale » (ex-DG) de la SAE, ESPIC ou non, CLCC compris.', 'non_lucratifs', 'sae_tp_non_lucratif', 'tp'],
+  espic: ['tp_non_lucratif', 'Privé non lucratif aux tarifs publics', 'Établissements privés à but non lucratif financés comme le secteur public : mode de fixation des tarifs « dotation globale » (ex-DG) de la SAE, ESPIC ou non, CLCC compris.', 'non_lucratifs', 'sae_tp_non_lucratif', 'tp'],
+  espic_hors_clcc: ['tp_hors_clcc', 'Privé non lucratif aux tarifs publics hors CLCC', 'Établissements privés à but non lucratif financés comme le secteur public (ex-DG), hors centres de lutte contre le cancer.', 'non_lucratifs', 'sae_tp_non_lucratif'],
+  clcc: ['tp_clcc', 'Centres de lutte contre le cancer', 'Centres de lutte contre le cancer (catégorie regroupée PNL6), financés comme le secteur public (ex-DG).', null, 'sae_tp_clcc'],
+  agg_es_priv: ['tpr', 'Cliniques et autres privés aux tarifs privés', 'Établissements à but lucratif et établissements à but non lucratif aux tarifs privés : mode de fixation des tarifs ex-OQN, tarif d’autorité ou « autres » de la SAE (classement des deux derniers à valider), comme le secteur privé des comptes de la santé.', 'cliniques', 'sae_tpr', 'tpr'],
+  cliniques: ['tpr', 'Cliniques et autres privés aux tarifs privés', 'Établissements à but lucratif et établissements à but non lucratif aux tarifs privés : mode de fixation des tarifs ex-OQN, tarif d’autorité ou « autres » de la SAE (classement des deux derniers à valider), comme le secteur privé des comptes de la santé.', 'cliniques', 'sae_tpr', 'tpr'],
 };
 // Vue ONDAM : le poste « Établissements publics et ESPIC » réunit les deux regroupements.
-const ETAB_ONDAM = { agg_es_pub: [['public', 'prive_non_lucratif'], 'Établissements publics et privés à but non lucratif', 'Établissements publics de santé et établissements privés à but non lucratif (somme des deux statuts).', 'hopitaux_publics_ondam', 'sae_public_espic'] };
+const ETAB_ONDAM = { agg_es_pub: [['public', 'tp_non_lucratif'], 'Établissements publics et privé non lucratif aux tarifs publics', 'Établissements publics de santé et établissements privés à but non lucratif financés comme le secteur public (ex-DG), somme des deux.', 'hopitaux_publics_ondam', 'sae_public_tp'] };
+// Ventilation par statut juridique à l'intérieur d'un bloc (catégories de l'extrait par mode de fixation des tarifs).
+const VENTILATIONS = {
+  tp: [['tp_espic', 'ESPIC'], ['tp_non_espic', 'non lucratifs non ESPIC']],
+  tpr: [['tpr_lucratif', 'établissements à but lucratif'], ['tpr_non_lucratif_ex_oqn', 'non lucratifs ex-OQN'], ['tpr_non_lucratif_ex_oqn_espic', 'ESPIC', true], ['tpr_non_lucratif_autres', 'non lucratifs à tarif d’autorité ou « autres »']],
+};
 const SPEC = {
   spec_ophtalmologie: ['Ophtalmologistes libéraux', ''], spec_orl: ['ORL libéraux', 'Spécialité agrégée du RPPS « oto-rhino-laryngologie ».'],
   spec_anesthesie: ['Anesthésistes-réanimateurs libéraux', 'Spécialité agrégée du RPPS « anesthésie-réanimation », médecine intensive-réanimation comprise.'],
@@ -197,7 +208,8 @@ function blocGroupe(g, titre, annee) {
 }
 
 // Périmètres qui ont l'onglet : CSBM, DCSi, ONDAM (offreurs) et « Professions ».
-export const PERIMETRES_EFFECTIFS = ['csbm', 'dcsi', 'ondam', 'professions'];
+// « etablissements » (vue des établissements de santé, version 0.78.0) : mêmes blocs, mêmes montants et mêmes règles de champ qu'en CSBM.
+export const PERIMETRES_EFFECTIFS = ['csbm', 'dcsi', 'ondam', 'professions', 'etablissements'];
 
 // Blocs CSBM (et DCSi, ONDAM) d'un offreur.
 function blocsOffreur(donnees, id, A, perimetre) {
@@ -208,8 +220,13 @@ function blocsOffreur(donnees, id, A, perimetre) {
   const sp = R.medecins.specialites || {};
   const pharma = (s, titre, champ, encart, composante = null) => bloc(titre, `${CHAMP_RPPS} Pharmaciens du secteur d’activité correspondant (RPPS) : libéraux (titulaires et associés) et salariés (adjoints et autres).`, 'rpps',
     [{ libelle: 'Pharmaciens libéraux ou mixtes', enr: s.liberal }, { libelle: 'Pharmaciens salariés', enr: s.salarie }], A, { exercice: 'mixte', champ, encart, composante });
-  if (perimetre === 'ondam' && ETAB_ONDAM[id]) { const [b, t, c, e, d] = ETAB_ONDAM[id]; return blocsEtablissements(b.map(k => H.etablissements && H.etablissements[k]), t, c, A, e, false, d); }
-  if (ETAB[id]) { const [b, t, c, e, d] = ETAB[id]; return blocsEtablissements(H.etablissements && H.etablissements[b], t, c, A, e, b === 'prive_lucratif', d); }
+  const sae = k => (H.etablissements || {})[k] || (X.etablissements_mft || {})[k];
+  if (perimetre === 'ondam' && ETAB_ONDAM[id]) { const [b, t, c, e, d] = ETAB_ONDAM[id]; return blocsEtablissements(b.map(sae), t, c, A, e, false, d); }
+  if (ETAB[id]) {
+    const [b, t, c, e, d, v] = ETAB[id];
+    const ventilation = v ? VENTILATIONS[v].map(([k, l, dont]) => [sae(k), l, dont]) : null;
+    return blocsEtablissements(sae(b), t, c, A, e, b === 'tpr', d, ventilation);
+  }
   // médecins : l'encart renvoie à l'onglet Détail quand celui-ci affiche les rémunérations en clinique de la catégorie
   const encMed = (((X.clinique || {}).correspondances || {})[id]) ? 'medecins_cliniques_detail' : 'medecins_cliniques';
   if (SPEC[id]) return [blocLiberaux(L[id], SPEC[id][0], A, null, SPEC[id][1], encMed)];
@@ -362,12 +379,13 @@ export function remunerationsClinique(donnees, id, annee) {
 // « met_<profession>@<exercice> » : effectif de ce mode ; « met_<sous-profession> » :
 // source la plus proche, quand il y en a une.
 const PREFIXE = 'met_';
-const SAE3 = ['public', 'prive_non_lucratif', 'prive_lucratif'];
-const LIB_SAE = { public: 'Établissements publics', prive_non_lucratif: 'Établissements privés à but non lucratif', prive_lucratif: 'Établissements privés à but lucratif' };
+// statuts de la SAE : privé classé par mode de fixation des tarifs (option C), comme les montants
+const SAE3 = ['public', 'tp_non_lucratif', 'tpr'];
+const LIB_SAE = { public: 'Établissements publics', tp_non_lucratif: 'Privé non lucratif aux tarifs publics', tpr: 'Cliniques et autres privés aux tarifs privés' };
 // Salariés d'une catégorie de la SAE, par statut d'établissement, puis ensemble (ETP : tableau distinct,
 // jamais ajouté à des personnes).
 function blocSaeCategorie(H, cat, titre, statuts, annee, encart, champ) {
-  const Es = statuts.map(s => H.etablissements[s]);
+  const Es = statuts.map(s => H.etablissements[s] || (H.mft || {})[s]);
   if (!Es.every(E => E && E[cat])) return null;
   return bloc(titre, `${CHAMP_SAE} ${CHAMP_ETP}`, 'etp', [
     ...(statuts.length > 1 ? statuts.map((s, i) => ({ libelle: LIB_SAE[s], enr: Es[i][cat] })) : []),
@@ -391,7 +409,7 @@ const CHAMP_BTS = 'Infirmières et infirmiers salariés des hôpitaux publics et
 
 function blocsMetier(donnees, prof, ex, A) {
   const P = donnees.professions, X = donnees.effectifs || {};
-  const H = P.reperes_offreurs, L = H.liberaux, RM = X.rpps_exercices || {}, AX = X.auxiliaires || {}, ES = { ...H.esane, ...(X.esane || {}) }, IH = X.infirmieres_hopital;
+  const H = { ...P.reperes_offreurs, mft: X.etablissements_mft }, L = H.liberaux, RM = X.rpps_exercices || {}, AX = X.auxiliaires || {}, ES = { ...H.esane, ...(X.esane || {}) }, IH = X.infirmieres_hopital;
   const voit = e => !ex || ex === e;
   const esLignes = ex === 'liberal' ? ['entreprises'] : ex === 'salarie' ? ['salaries_etp'] : undefined;
   if (RPPS_METIERS[prof]) {
@@ -430,10 +448,10 @@ function blocsMetier(donnees, prof, ex, A) {
 }
 
 // Sous-professions : source la plus proche (statuts des établissements « hospitaliers » : publics et non lucratifs).
-const HOSP = ['public', 'prive_non_lucratif'], CLIN = ['prive_lucratif'];
+const HOSP = ['public', 'tp_non_lucratif'], CLIN = ['tpr'];
 function blocsSous(donnees, sous, A) {
   const P = donnees.professions, X = donnees.effectifs || {};
-  const R = P.reperes, H = P.reperes_offreurs, L = H.liberaux, RM = X.rpps_exercices || {}, AX = X.auxiliaires || {}, ES = { ...H.esane, ...(X.esane || {}) };
+  const R = P.reperes, H = { ...P.reperes_offreurs, mft: X.etablissements_mft }, L = H.liberaux, RM = X.rpps_exercices || {}, AX = X.auxiliaires || {}, ES = { ...H.esane, ...(X.esane || {}) };
   const sp = R.medecins.specialites || {}, ph = R.pharmaciens.secteurs;
   const sae = (cat, titre, statuts) => blocSaeCategorie(H, cat, titre, statuts, A, 'sous_sae',
     statuts.length === 3 ? 'sae_sous_tous' : `sae_sous_${statuts === HOSP ? 'hosp' : 'clin'}${cat === 'personnel_medical' ? '_pm' : ''}`);

@@ -182,7 +182,7 @@ export function creerModele(donnees) {
   const PAR_ID = Object.fromEntries(ACTEURS.map(a => [a.id, a]));
 
   // ---- Regroupements (vues agrégées) -----------------------------------------
-  const AGG_ACTEURS = C.regroupements_offreurs.map(a => ({ id: a.id, label: a.libelle, cat: a.categorie, order: a.ordre }));
+  const AGG_ACTEURS = C.regroupements_offreurs.map(a => ({ id: a.id, label: a.libelle, court: a.court || null, cat: a.categorie, order: a.ordre }));
   const AGG_ACTEUR_MAP = Object.fromEntries(C.offreurs.map(o => [o.id, o.regroupement]));
   // offreurs du périmètre « Établissements » (version 0.78.0) : ceux des regroupements hospitaliers
   const OFFREURS_ETAB = new Set(C.offreurs.filter(o => FAMILLES_ETABLISSEMENTS.includes(o.regroupement)).map(o => o.id));
@@ -386,7 +386,7 @@ export function creerModele(donnees) {
   function collapseActors(base) {
     const orig = base.nodes;
     const mapId = id => (orig[id] && orig[id].kind === 'acteur' && AGG_ACTEUR_MAP[id]) ? AGG_ACTEUR_MAP[id] : id;
-    const newNodes = AGG_ACTEURS.map(a => ({ id: a.id, label: a.label, kind: 'acteur', col: 1, cat: a.cat, value: 0, order: a.order, blockOrder: a.order }));
+    const newNodes = AGG_ACTEURS.map(a => ({ id: a.id, label: a.label, ...(a.court ? { court: a.court } : {}), kind: 'acteur', col: 1, cat: a.cat, value: 0, order: a.order, blockOrder: a.order }));
     applyCollapse(base, mapId, newNodes, n => n.kind === 'acteur' && AGG_ACTEUR_MAP[n.id]);
     // financement d'un regroupement : provenance du regroupement (voir PROV_REGROUPEMENT)
     base.links.forEach(l => { if (l.kind === 'fin' && PROV_REGROUPEMENT[l.b]) l.prov = PROV_REGROUPEMENT[l.b]; });
