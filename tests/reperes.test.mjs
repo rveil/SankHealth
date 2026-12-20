@@ -50,6 +50,11 @@ test('prescriptions : repère hors champ, avec encart de champ dans chaque vue, 
     assert.ok(e.dimensions.every(x => DIMENSIONS.includes(x)));
     assert.doesNotMatch(e.texte, /\d[\d\s ]*(,\d+)?\s*(%|€|M€|Md€)/);
   }
+  // indemnités journalières : hors CSBM, mais bloc de la DCSi et de l'ONDAM
+  const t = per => encartElement(donnees, 'mg', per, 'ameli_prescriptions', 'prescriptions').texte;
+  assert.match(t('csbm'), /hors indemnités journalières, elle est déjà comptée/);
+  assert.match(t('etablissements'), /hors indemnités journalières/);
+  for (const per of ['dcsi', 'ondam']) assert.match(t(per), /pour les indemnités journalières, dans le leur/);
   assert.equal(prescriptionsDuBloc(donnees, 'agg_med', 2025, 'organisme'), null);
   assert.equal(prescriptionsDuBloc(donnees, 'mk', 2025, 'csbm'), null);
   const r = prescriptionsDuBloc(donnees, 'mg', 2026, 'csbm');

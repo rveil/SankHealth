@@ -61,12 +61,18 @@ function prescriptions() {
 // ---- Champs et encarts des éléments de ce fichier (règle de l'audit des champs) ----
 const c = (population, activite, etablissements = null, territoire = 'france_entiere', temps = 'annee') => ({ population, activite, etablissements, territoire, temps });
 export const CHAMPS = {
-  // dépense prescrite par les médecins libéraux et exécutée par d'autres professionnels, en base de remboursement
+  // dépense prescrite par les médecins libéraux et exécutée par d'autres professionnels, en base de remboursement ;
+  // France entière : métropole et cinq DROM, Mayotte comprise (fiche du jeu ; docs/recherche/data-ameli.md), hors COM
   ameli_prescriptions: c('prescriptions_des_medecins_liberaux', 'prescriptions_executees_base_remboursement'),
 };
 const E = (textes, dimensions) => ({ textes, dimensions: { defaut: dimensions }, a_valider: true });
 export const ENCARTS = {
-  prescriptions: E({ defaut: 'repère hors champ : dépense prescrite par ces médecins et exécutée par d’autres (pharmacies, infirmiers, kinésithérapeutes, laboratoires, transporteurs…), en base de remboursement, y compris les indemnités journalières ; déjà comptée dans les blocs de ces exécutants, elle ne s’ajoute pas au montant.' }, ['population', 'activite']),
+  prescriptions: E({
+    defaut: 'repère hors champ : dépense prescrite par ces médecins et exécutée par d’autres (pharmacies, infirmiers, kinésithérapeutes, laboratoires, transporteurs…), en base de remboursement ; hors indemnités journalières, elle est déjà comptée dans les blocs de ces exécutants ; elle ne s’ajoute pas au montant de ce bloc.',
+    // DCSi et ONDAM : les indemnités journalières y forment un bloc
+    dcsi: 'repère hors champ : dépense prescrite par ces médecins et exécutée par d’autres (pharmacies, infirmiers, kinésithérapeutes, laboratoires, transporteurs…), en base de remboursement ; elle est déjà comptée dans les blocs de ces exécutants et, pour les indemnités journalières, dans le leur ; elle ne s’ajoute pas au montant de ce bloc.',
+    ondam: 'repère hors champ : dépense prescrite par ces médecins et exécutée par d’autres (pharmacies, infirmiers, kinésithérapeutes, laboratoires, transporteurs…), en base de remboursement ; elle est déjà comptée dans les blocs de ces exécutants et, pour les indemnités journalières, dans le leur ; elle ne s’ajoute pas au montant de ce bloc.',
+  }, ['population', 'activite']),
 };
 export const ELEMENTS_DETAIL = { prescriptions: { '*': { declaration: 'ameli_prescriptions', encart: 'prescriptions' } } };
 
