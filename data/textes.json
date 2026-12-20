@@ -7,7 +7,7 @@
         "sources": ["drees_cns", "atih", "fhf"]
       },
       "hop_priv": {
-        "texte": "Hospitalisation privée : cliniques commerciales (à but lucratif) et établissements privés non lucratifs (ESPIC, dont les centres de lutte contre le cancer). Les honoraires des médecins libéraux qui y exercent sont facturés en sus. Le modèle économique dégage un résultat pouvant être distribué (dividendes) pour le secteur lucratif, contrairement au public. Forte croissance de l’activité ces dernières années.",
+        "texte": "Hospitalisation privée : privé non lucratif aux tarifs publics (surtout ESPIC, dont les centres de lutte contre le cancer) et cliniques et autres privés aux tarifs privés (surtout à but lucratif). Les honoraires des médecins libéraux qui y exercent sont facturés en sus. Le modèle économique dégage un résultat pouvant être distribué (dividendes) pour le secteur lucratif, contrairement au public. Forte croissance de l’activité ces dernières années.",
         "sources": ["drees_cns", "fhp", "cnam"]
       },
       "ville": {

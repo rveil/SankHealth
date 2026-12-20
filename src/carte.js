@@ -205,7 +205,7 @@ export const rayon = (v, max, rmax) => (v > 0 && max > 0 ? rmax * Math.sqrt(v / 
 
 // ---- Établissements de santé (version 0.78.0, fenêtre « i » du périmètre « Établissements ») ----
 // Nombre d'établissements de la SAE par catégorie (publics : CHU et CHR, centres hospitaliers ;
-// privés non lucratifs : CLCC, autres ; cliniques privées), département, région et France entière,
+// privé non lucratif aux tarifs publics : CLCC, autres ; cliniques et autres privés aux tarifs privés), département, région et France entière,
 // de 2021 à 2025 (situation de fin d'année) ; ou ce nombre pour 100 000 habitants, la population
 // étant celle qu'emploie la DREES pour les densités des médecins (effectif ÷ densité, au 1er janvier
 // de l'année suivante).
