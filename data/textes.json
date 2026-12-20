@@ -566,7 +566,7 @@
           "une part estimée : la répartition par profession des salaires du privé et du personnel médical hospitalier (hachures)"
         ],
         "ne_comprend_pas": [
-          "les cotisations patronales et personnelles, comptées dans « Prélèvements obligatoires »",
+          "les cotisations patronales des employeurs, comptées dans « Prélèvements obligatoires » (les cotisations salariales et celles des libéraux restent dans les salaires bruts et les revenus)",
           "le médico-social (EHPAD, services de soins infirmiers à domicile) et les autres dépenses hors CSBM",
           "les salariés des centres de santé, que les sources ne répartissent pas par profession : ils restent « non répartis »"
         ],

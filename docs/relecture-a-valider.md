@@ -1,6 +1,6 @@
 # Relecture des textes à valider
 
-Document de relecture de la version 0.80.0, produit par `node outils/relecture.mjs --ecrire` à partir des marques du site (données `a_valider`, `libelle_a_valider`, `sous_titre_a_valider` ; pages `data-a-valider` et notes « texte provisoire »). 19 passages.
+Document de relecture de la version 0.81.0, produit par `node outils/relecture.mjs --ecrire` à partir des marques du site (données `a_valider`, `libelle_a_valider`, `sous_titre_a_valider` ; pages `data-a-valider` et notes « texte provisoire »). 19 passages.
 
 Mode d’emploi :
 
@@ -157,7 +157,7 @@ Correction :
 **`ne_comprend_pas.0`**
 
 <!-- champ ["ne_comprend_pas",0] -->
-> les cotisations patronales et personnelles, comptées dans « Prélèvements obligatoires »
+> les cotisations patronales des employeurs, comptées dans « Prélèvements obligatoires » (les cotisations salariales et celles des libéraux restent dans les salaires bruts et les revenus)
 
 Correction :
 
