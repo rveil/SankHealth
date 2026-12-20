@@ -28,20 +28,31 @@
     <p class="note provisoire">Ce texte est provisoire : il attend la validation de l’auteur.</p>
     <noscript><p class="note">Cette page lit les données du site : elle nécessite JavaScript.</p></noscript>
 
-    <h2 id="flux">Des producteurs aux vues du site</h2>
-    <p>Épaisseur des flux : racine carrée du nombre de chiffres lus ou vérifiés, et des citations (écarts, textes). Survoler ou parcourir au clavier un producteur met ses flux en couleur ; le détail est dans le tableau qui suit.</p>
-    <div id="carto-flux" aria-busy="true">Chargement…</div>
+    <div class="sm-onglets" role="tablist" aria-label="Parties de la page" hidden><button type="button" role="tab" id="tab-vue-ensemble" aria-controls="onglet-vue-ensemble" aria-selected="true">Vue d’ensemble</button><button type="button" role="tab" id="tab-tableau-sources" aria-controls="onglet-tableau-sources" aria-selected="false" tabindex="-1">Tableau des sources</button><button type="button" role="tab" id="tab-producteurs" aria-controls="onglet-producteurs" aria-selected="false" tabindex="-1">Producteurs</button><button type="button" role="tab" id="tab-notes" aria-controls="onglet-notes" aria-selected="false" tabindex="-1">Sources sans usage</button></div>
 
-    <h2 id="tableau">Tableau des sources</h2>
-    <p>Filtrer par texte, par producteur ou par vue ; chaque emplacement est un lien direct.</p>
-    <div id="carto-tableau" aria-busy="true">Chargement…</div>
+    <section class="sm-panneau" id="onglet-vue-ensemble" role="tabpanel" aria-labelledby="tab-vue-ensemble" tabindex="0">
+      <h2 id="flux">Des producteurs aux vues du site</h2>
+      <p>Épaisseur des flux : racine carrée du nombre de chiffres lus ou vérifiés, et des citations (écarts, textes). Survoler ou parcourir au clavier un producteur met ses flux en couleur ; le détail est dans l’onglet « Tableau des sources ».</p>
+      <div id="carto-flux" aria-busy="true">Chargement…</div>
+    </section>
 
-    <h2 id="schema">Producteurs, jeux de données et vues</h2>
-    <p>Une carte par producteur, du plus utilisé au moins utilisé ; pour chaque jeu de données, les vues du site où il sert. Au-delà des cinq premiers, les cartes sont repliées.</p>
-    <div id="carto-schema" aria-busy="true">Chargement…</div>
+    <section class="sm-panneau" id="onglet-tableau-sources" role="tabpanel" aria-labelledby="tab-tableau-sources" tabindex="0">
+      <h2 id="tableau">Tableau des sources</h2>
+      <p>Filtrer par texte, par producteur ou par vue ; chaque emplacement est un lien direct.</p>
+      <div id="carto-tableau" aria-busy="true">Chargement…</div>
+    </section>
 
-    <h2 id="non-utilisees">Sources du registre sans usage</h2>
-    <div id="carto-non-utilisees" aria-busy="true">Chargement…</div>
+    <section class="sm-panneau" id="onglet-producteurs" role="tabpanel" aria-labelledby="tab-producteurs" tabindex="0">
+      <h2 id="schema">Producteurs, jeux de données et vues</h2>
+      <p>Une carte par producteur, du plus utilisé au moins utilisé ; pour chaque jeu de données, les vues du site où il sert. Au-delà des cinq premiers, les cartes sont repliées.</p>
+      <div id="carto-schema" aria-busy="true">Chargement…</div>
+    </section>
+
+    <section class="sm-panneau" id="onglet-notes" role="tabpanel" aria-labelledby="tab-notes" tabindex="0">
+      <h2 id="non-utilisees">Sources du registre sans usage</h2>
+      <div id="carto-non-utilisees" aria-busy="true">Chargement…</div>
+    </section>
+
   </main>
   <footer class="doc-pied">
     <div class="doc-pied-interieur">

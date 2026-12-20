@@ -8,7 +8,7 @@ import { rendreDecompte, rendreRegistre, rendreDerivees, rendreNonControlees, re
 import { assemblerEcarts } from '../ecarts.js';
 import { citer } from './citation.js';
 import { construireSommaire, reconstruireSommaire, ouvrirDetails } from './sommaire.js';
-import { rendreOngletChiffres, rendreSyntheseOnglets, installerOnglets } from './sources-onglets.js';
+import { rendreOngletChiffres, rendreSyntheseOnglets, installerOnglets, chapitresEnOnglets } from './sources-onglets.js';
 import { ONGLETS_CHIFFRES } from '../sources-methodes.js';
 import { assemblerCartographie, rendreSchema, rendreTableau, rendreFlux, rendreNonUtilisees } from './cartographie.js';
 import { assemblerPlan, rendrePlan } from './plan-site.js';
@@ -122,6 +122,8 @@ try {
 // repliée de la page « Versions »).
 try {
   // onglets de « Sources et méthodes » (version 0.80) : le sommaire suit l'onglet affiché
+  // pages longues en onglets par chapitre (version 0.81)
+  if (document.body.dataset.onglets === 'chapitres') chapitresEnOnglets(document.querySelector('main'));
   const liste = document.querySelector('.sm-onglets');
   if (liste) {
     liste.hidden = false;

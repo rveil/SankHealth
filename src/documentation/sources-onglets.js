@@ -94,6 +94,37 @@ export function rendreSyntheseOnglets(r, cle) {
   return el('ul', { class: 'sm-synthese' }, lignes);
 }
 
+// Chapitres en onglets (version 0.81) : pour une page longue qui porte
+// data-onglets="chapitres" (Guide, Écarts), chaque chapitre — section de premier
+// niveau qui contient un h2 — devient un onglet, intitulé par ce h2. Le
+// HTML reste lisible sans JavaScript ; les ancres ne changent pas (une ancre
+// dans un onglet masqué l'affiche, voir installerOnglets).
+export function chapitresEnOnglets(racine) {
+  // section de premier niveau qui contient un h2 (le Guide range parfois son h2 dans une section interne)
+  const chapitres = [...racine.querySelectorAll('section')].filter(s => s.querySelector('h2')
+    && !s.parentElement.closest('section') && !s.closest('.sommaire, nav'));
+  if (chapitres.length < 2) return null;
+  const liste = document.createElement('div');
+  liste.className = 'sm-onglets';
+  liste.setAttribute('role', 'tablist');
+  liste.setAttribute('aria-label', 'Chapitres de la page');
+  chapitres.forEach((s, i) => {
+    const h2 = s.querySelector('h2');
+    const cle = s.id || h2.id;
+    if (!s.id) s.id = 'onglet-' + cle;
+    const b = document.createElement('button');
+    b.type = 'button'; b.id = 'tab-' + cle; b.setAttribute('role', 'tab');
+    b.setAttribute('aria-controls', s.id); b.setAttribute('aria-selected', String(i === 0));
+    if (i) b.tabIndex = -1;
+    b.textContent = h2.textContent.replace(/\s+/g, ' ').trim();
+    liste.append(b);
+    s.setAttribute('role', 'tabpanel'); s.setAttribute('aria-labelledby', b.id); s.tabIndex = 0;
+    s.classList.add('sm-panneau');
+  });
+  chapitres[0].before(liste);
+  return liste;
+}
+
 // Onglets : boutons (role="tab"), flèches gauche et droite, Début, Fin ; l'onglet
 // affiché suit l'adresse (#onglet-<id>, ou l'ancre d'un élément qu'il contient).
 export function installerOnglets({ surChangement } = {}) {
