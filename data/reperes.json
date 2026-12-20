@@ -3709,6 +3709,15 @@
           "reference": "DREES, Les établissements de santé en 2024, édition 2026, fiche 25, tableau 2 « Produits et charges des hôpitaux publics (budget principal) depuis 2019 » (p. 186), ligne « titre 4 : charges d’amortissement, de provisions financières »",
           "date_controle": "2026-12-07"
         }
+      },
+      "resultat_net": {
+        "valeurs": {"2019": -564.9, "2020": -91.5, "2021": -414.7, "2022": -1317.3, "2023": -2352.1, "2024": -2912.9},
+        "unite": "M€",
+        "annee": 2024,
+        "statut": "officiel",
+        "source": "drees_es2026_f25",
+        "reference": "DREES, Les établissements de santé en 2024, édition 2026, fiche 25, graphique 1 « Compte de résultat des hôpitaux publics depuis 2005 », série « Résultat net » : tableur de la fiche, onglet « ES_2026_F25 Graphique 1 » (extrait sources/drees-fiches/es-2026-fiches25-26-xlsx-extrait.csv)",
+        "date_controle": "2026-12-20"
       }
     },
     "cliniques": {
@@ -3760,6 +3769,16 @@
         "source": "drees_es2026_f26",
         "reference": "DREES, Les établissements de santé en 2024, édition 2026, fiche 26, tableau 1 « Compte de résultat des cliniques privées depuis 2019 » (p. 196), ligne « Résultat net (en % des recettes) »",
         "date_controle": "2026-12-07",
+        "note": "Données provisoires pour 2024."
+      },
+      "resultat_net_montant": {
+        "valeurs": {"2019": 248.2, "2020": 412.5, "2021": 592, "2022": 544.1, "2023": 331.1, "2024": 193.6},
+        "unite": "M€",
+        "annee": 2024,
+        "statut": "officiel",
+        "source": "drees_es2026_f26",
+        "reference": "DREES, Les établissements de santé en 2024, édition 2026, fiche 26, graphique 1 « Compte de résultat des cliniques privées depuis 2006 », série « Résultat net » : tableur de la fiche, onglet « ES2026_F26 Graphique 1 » (extrait sources/drees-fiches/es-2026-fiches25-26-xlsx-extrait.csv)",
+        "date_controle": "2026-12-20",
         "note": "Données provisoires pour 2024."
       }
     }

@@ -195,6 +195,7 @@ function activiteHospitaliere() {
 // ---- Situation financière des hôpitaux publics et des cliniques (DREES, Les établissements de santé 2026, fiches 25 et 26) ----
 // Valeurs relues dans les extraits versés (sources/drees-fiches/) : chaque ligne est retrouvée par son libellé.
 const F25 = 'sources/drees-fiches/es-2026-fiche25-extrait.txt', F26 = 'sources/drees-fiches/es-2026-fiche26-extrait.txt';
+const RES_XLSX = 'sources/drees-fiches/es-2026-fiches25-26-xlsx-extrait.csv';
 // séparateur de milliers : une seule espace (les colonnes sont séparées par plusieurs espaces)
 const nombres = t => (t.match(/-?\d{1,3}(?:[ \u00a0\u202f]\d{3})+(?:,\d+)?(?![\d,])|-?\d+(?:,\d+)?/g) || []).map(x => Number(x.replace(/[ \u00a0\u202f]/g, '').replace(',', '.')));
 // ligne de l'extrait commençant par le libellé (après espaces), nombres qui la suivent sur la même ligne
@@ -242,13 +243,18 @@ function situationFinanciere() {
   const recettes = e({ 2023: Number(rec[2].replace(',', '.')), 2024: Number(rec[1].replace(',', '.')) }, 'Md€', 'drees_es2026_f25', 'DREES, Les établissements de santé en 2024, édition 2026, fiche 25, texte p. 186 : « Les recettes atteignent 107,1 milliards d’euros en 2024 (après 103,6 milliards d’euros en 2023) » (budget global)');
   const T26 = 'DREES, Les établissements de santé en 2024, édition 2026, fiche 26, tableau 1 « Compte de résultat des cliniques privées depuis 2019 » (p. 196)';
   const c26 = (lib, unite) => e(serie(ligneExtrait(t26, lib, 6), ans(2019, 2024)), unite, 'drees_es2026_f26', `${T26}, ligne « ${lib.trim()} »`, { note: 'Données provisoires pour 2024.' });
+  // résultat net en M€ (lot 0.79) : graphiques 1 des tableurs des fiches 25 et 26 (outils/extraire-es2026-resultats.py)
+  const R = csv(RES_XLSX).filter(l => l.serie === 'Résultat net' && Number(l.annee) >= 2019);
+  const resNet = (fiche, source, ref) => ({ ...e(Object.fromEntries(R.filter(l => l.fiche === fiche).map(l => [l.annee, Math.round(Number(l.valeur_millions_euros) * 10) / 10])), 'M€', source, ref), date_controle: DATE_CONTROLE });
   return {
-    hopitaux_publics: { categories: deficit, recettes, budget_principal: budget },
+    hopitaux_publics: { categories: deficit, recettes, budget_principal: budget,
+      resultat_net: resNet('25', 'drees_es2026_f25', `DREES, Les établissements de santé en 2024, édition 2026, fiche 25, graphique 1 « Compte de résultat des hôpitaux publics depuis 2005 », série « Résultat net » : tableur de la fiche, onglet « ES_2026_F25 Graphique 1 » (extrait ${RES_XLSX})`) },
     cliniques: {
       recettes: c26('Recettes (en millions d’euros)', 'M€'), nombre: c26('Nombre de cliniques', 'cliniques'),
       ebe: c26('Excédent brut d’exploitation (en % des recettes)', '% des recettes'),
       resultat_exploitation: c26('Résultat d’exploitation (en % des recettes), dont :', '% des recettes'),
       resultat_net: c26('Résultat net (en % des recettes)', '% des recettes'),
+      resultat_net_montant: { ...resNet('26', 'drees_es2026_f26', `DREES, Les établissements de santé en 2024, édition 2026, fiche 26, graphique 1 « Compte de résultat des cliniques privées depuis 2006 », série « Résultat net » : tableur de la fiche, onglet « ES2026_F26 Graphique 1 » (extrait ${RES_XLSX})`), note: 'Données provisoires pour 2024.' },
     },
   };
 }

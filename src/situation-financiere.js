@@ -35,9 +35,8 @@ export function situationFinanciere(donnees, id, annee, perimetre) {
     const H = S.hopitaux_publics, C = H.categories;
     const ans = annees(C.ensemble.excedent.valeurs, annee);
     const lignes = LIGNES_HOPITAUX[id].map(k => ({ id: k, libelle: C[k].libelle, unite: '%', valeurs: C[k].excedent.valeurs, statut: C[k].excedent.statut, dont: k !== 'ensemble', poids: C[k].excedent.poids_recettes_2024, effectif: C[k].excedent.effectif_2024 }));
-    // résultat de l'ensemble : part des recettes × recettes totales (budget global), années publiées des deux
-    const resultat = Object.keys(H.recettes.valeurs).map(Number).filter(a => C.ensemble.excedent.valeurs[a] != null)
-      .map(a => ({ annee: a, valeur: C.ensemble.excedent.valeurs[a] / 100 * H.recettes.valeurs[a], recettes: H.recettes.valeurs[a] }));
+    // résultat net de l'ensemble, en Md€ (graphique 1 du tableur de la fiche 25, publié)
+    const resultat = Object.entries(H.resultat_net.valeurs).map(([a, v]) => ({ annee: Number(a), valeur: v / 1000 }));
     return { type: 'hopitaux', annees: ans, anneeVue: annee, lignes, resultat, budget: id === 'agg_es_pub' ? H.budget_principal : null,
       statut: 'officiel', sources: ['drees_es2026_f25'], encart: encart(donnees, 'finances_hopitaux', perimetre) };
   }
@@ -46,7 +45,7 @@ export function situationFinanciere(donnees, id, annee, perimetre) {
     const ans = annees(K.recettes.valeurs, annee);
     const L = (k, libelle, unite) => ({ id: k, libelle, unite, valeurs: K[k].valeurs, statut: K[k].statut });
     const lignes = [L('recettes', 'Recettes', 'M€'), L('ebe', 'Excédent brut d’exploitation', '%'), L('resultat_exploitation', 'Résultat d’exploitation', '%'), L('resultat_net', 'Résultat net', '%')];
-    const resultat = ans.map(a => ({ annee: a, valeur: K.resultat_net.valeurs[a] / 100 * K.recettes.valeurs[a] / 1000 }));
+    const resultat = ans.filter(a => K.resultat_net_montant.valeurs[a] != null).map(a => ({ annee: a, valeur: K.resultat_net_montant.valeurs[a] / 1000 }));
     return { type: 'cliniques', annees: ans, anneeVue: annee, lignes, resultat, nombre: K.nombre.valeurs, note: K.recettes.note,
       statut: 'officiel', sources: ['drees_es2026_f26'], encart: encart(donnees, 'finances_cliniques', perimetre) };
   }

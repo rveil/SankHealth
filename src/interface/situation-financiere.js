@@ -2,7 +2,7 @@
 // (lot 0.79, point 7 ; données : src/situation-financiere.js).
 
 import { html } from './html.js';
-import { fmt, fmtEcart } from '../format.js';
+import { fmtEcart } from '../format.js';
 import { LIBELLES_STATUT } from '../statut.js';
 import { EncartChamp } from './encart-champ.js';
 
@@ -29,13 +29,13 @@ export function SituationFinanciere({ s, sources }) {
         <th scope="row">${l.dont ? html`<span class="hf-perspective-note">${l.libelle}${l.poids != null ? ` (${String(l.poids).replace('.', ',')}${ESPACE}% des recettes)` : ''}</span>` : l.libelle}</th>
         ${s.annees.map(a => html`<td class="hf-num">${valeur(l.valeurs[a], l.unite)}</td>`)}
       </tr>`)}
-      ${res.length ? html`<tr data-ligne="resultat"><th scope="row">${hop ? 'Résultat de l’ensemble (Md€)' : 'Résultat net (Md€)'} ${pastille('calcule')}</th>
+      ${res.length ? html`<tr data-ligne="resultat"><th scope="row">${hop ? 'Résultat net de l’ensemble (Md€)' : 'Résultat net (Md€)'}</th>
         ${s.annees.map(a => { const r = res.find(x => x.annee === a); return html`<td class="hf-num">${r ? fmtEcart(r.valeur) : ''}</td>`; })}</tr>` : null}
       </tbody>
     </table></div>
     <p class="hf-perspective-note">${pastille(s.statut)} ${hop
-      ? `Excédent ou déficit du budget global rapporté aux recettes ; résultat de l’ensemble : part publiée multipliée par les recettes totales (${res.map(r => `${fmt(r.recettes)} en ${r.annee}`).join(', ')}). Catégories de taille d’après les produits du budget global ; AP-HP et autres CHR, CH spécialisés en psychiatrie et ex-hôpitaux locaux isolés.`
-      : `Recettes de toutes activités ; ratios en % des recettes ; résultat net : part publiée multipliée par les recettes (calculé). ${s.note || ''} Dividendes non compris.`}
+      ? 'Excédent ou déficit du budget global rapporté aux recettes ; résultat net de l’ensemble publié en millions d’euros (graphique 1 de la fiche). Catégories de taille d’après les produits du budget global ; AP-HP et autres CHR, CH spécialisés en psychiatrie et ex-hôpitaux locaux isolés.'
+      : `Recettes de toutes activités ; ratios en % des recettes ; résultat net publié en millions d’euros (graphique 1 de la fiche). ${s.note || ''} Dividendes non compris.`}
       Source : ${s.sources.map((id, i) => html`${i ? ', ' : ''}${lien(id)}`)}.</p>
   </div>`;
 }

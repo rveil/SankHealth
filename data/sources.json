@@ -774,8 +774,9 @@
       "titre": "Les établissements de santé en 2024 — Édition 2026, fiche 25 : la situation économique et financière des hôpitaux publics",
       "edition": "Édition 2026 (juillet 2026), données 2024",
       "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-07/ES%202026%20-%20Fiche%2025%20-%20La%20situation%20%C3%A9conomique%20et%20financi%C3%A8re%20des%20h%C3%B4pitaux%20publics.pdf",
-      "date_consultation": "2026-12-07",
-      "note": "Tableau 1 « Excédent ou déficit des hôpitaux publics », colonne « Poids dans les recettes (%) » : poids de l’AP-HP et des autres centres hospitaliers régionaux dans les recettes de l’ensemble des hôpitaux publics (hors service de santé des armées). Extrait de la page conservé dans sources/drees-fiches/ (voir LISEZMOI). Licence Ouverte 2.0 (Etalab). Lot 0.79 : tableau 1 (excédent ou déficit en % des recettes par catégorie, 2015 à 2024), tableau 2 (produits et charges du budget principal, 2019 à 2024) et recettes totales (texte, p. 186) relus dans le même extrait pour la rubrique « Situation financière » des fiches des hôpitaux publics (data/reperes.json)."
+      "date_consultation": "2026-12-20",
+      "consultations": ["2026-12-07", "2026-12-20"],
+      "note": "Tableau 1 « Excédent ou déficit des hôpitaux publics », colonne « Poids dans les recettes (%) » : poids de l’AP-HP et des autres centres hospitaliers régionaux dans les recettes de l’ensemble des hôpitaux publics (hors service de santé des armées). Extrait de la page conservé dans sources/drees-fiches/ (voir LISEZMOI). Licence Ouverte 2.0 (Etalab). Lot 0.79 : tableau 1 (excédent ou déficit en % des recettes par catégorie, 2015 à 2024), tableau 2 (produits et charges du budget principal, 2019 à 2024) et recettes totales (texte, p. 186) relus dans le même extrait pour la rubrique « Situation financière » des fiches des hôpitaux publics (data/reperes.json). Consultation du 20 décembre 2026 : tableur de la fiche (même adresse en .xlsx), graphique 1 (résultat net en millions d’euros), extrait dans sources/drees-fiches/es-2026-fiches25-26-xlsx-extrait.csv."
     },
     "drees_es2026_a02": {
       "libelle": "DREES — Les établissements de santé en 2024, annexe 2 « Cadre juridique et institutionnel des établissements de santé »",
@@ -792,8 +793,9 @@
       "titre": "Les établissements de santé en 2024 — Édition 2026, fiche 26 : la situation économique et financière des cliniques privées à but lucratif",
       "edition": "Les établissements de santé en 2024, édition 2026 (juillet 2026)",
       "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-07/ES%202026%20-%20Fiche%2026%20-%20La%20situation%20%C3%A9conomique%20et%20financi%C3%A8re%20des%20cliniques%20priv%C3%A9es%20%C3%A0%20but%20lucratif.pdf",
-      "date_consultation": "2026-12-07",
-      "note": "Tableau 1 (compte de résultat des cliniques privées, 2019 à 2024 : recettes et part du chiffre d’affaires dans les recettes ; 2024 provisoire) : page 2 du PDF de la fiche ; extrait conservé dans sources/drees-fiches/ (voir LISEZMOI). Licence Ouverte 2.0 (Etalab). Lot 0.79 : recettes, nombre de cliniques, excédent brut d’exploitation, résultats d’exploitation et net du même tableau, relus dans l’extrait pour la rubrique « Situation financière » des fiches des cliniques (data/reperes.json)."
+      "date_consultation": "2026-12-20",
+      "consultations": ["2026-12-07", "2026-12-20"],
+      "note": "Tableau 1 (compte de résultat des cliniques privées, 2019 à 2024 : recettes et part du chiffre d’affaires dans les recettes ; 2024 provisoire) : page 2 du PDF de la fiche ; extrait conservé dans sources/drees-fiches/ (voir LISEZMOI). Licence Ouverte 2.0 (Etalab). Lot 0.79 : recettes, nombre de cliniques, excédent brut d’exploitation, résultats d’exploitation et net du même tableau, relus dans l’extrait pour la rubrique « Situation financière » des fiches des cliniques (data/reperes.json). Consultation du 20 décembre 2026 : tableur de la fiche (même adresse en .xlsx), graphique 1 (résultat net en millions d’euros), extrait dans sources/drees-fiches/es-2026-fiches25-26-xlsx-extrait.csv."
     },
     "ramsay_urd_2021": {
       "libelle": "Ramsay Santé — Document d’enregistrement universel 2021",

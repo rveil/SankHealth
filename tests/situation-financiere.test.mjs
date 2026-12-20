@@ -30,15 +30,19 @@ test('situation financière : valeurs des fiches 25 et 26', () => {
 test('situation financière : fiches concernées, résultat calculé, encarts', () => {
   const h = situationFinanciere(donnees, 'agg_es_pub', 2024, 'csbm');
   assert.deepEqual(h.annees, [2019, 2020, 2021, 2022, 2023, 2024]);
+  // résultat net publié (tableur, graphique 1) : proche de la part du déficit multipliée par les recettes
   const r24 = h.resultat.find(r => r.annee === 2024);
-  assert.ok(Math.abs(r24.valeur - (-0.027 * 107.1)) < 1e-9);
+  assert.equal(r24.valeur, -2.9129);
+  assert.ok(Math.abs(r24.valeur - (-0.027 * 107.1)) < 0.05);
+  assert.equal(S.hopitaux_publics.resultat_net.statut, 'officiel');
   assert.deepEqual(h.encart.dimensions, ['activite']);
   assert.ok(h.budget);
   assert.deepEqual(situationFinanciere(donnees, 'chu_chr', 2024, 'csbm').lignes.map(l => l.id), ['ensemble', 'aphp', 'autres_chr']);
   const c = situationFinanciere(donnees, 'cliniques', 2025, 'csbm');
   assert.equal(c.annees.at(-1), 2024);
   assert.deepEqual(c.encart.dimensions, ['etablissements', 'activite']);
-  assert.ok(Math.abs(c.resultat.at(-1).valeur - 0.01 * 20288 / 1000) < 1e-9);
+  assert.ok(Math.abs(c.resultat.at(-1).valeur - 0.1936) < 1e-9);
+  assert.ok(Math.abs(c.resultat.at(-1).valeur - 0.01 * 20288 / 1000) < 0.01);
   assert.equal(situationFinanciere(donnees, 'mg', 2024, 'csbm'), null);
   assert.equal(situationFinanciere(donnees, 'agg_es_pub', 2024, 'organisme'), null);
   for (const k of ['finances_hopitaux', 'finances_cliniques']) {
