@@ -25,6 +25,8 @@ import { couleurDuStyle } from './styles-dessin.js';
 import { ligneSources } from '../sources-methodes.js';
 import { ligneSourcesPathologies } from '../pathologies-vue.js';
 import { avecSigles } from './sigles.js';
+import { MenuTelecharger, MenuPartager } from './partager.js';
+import { SectionCouleurs } from './reglages-dessin.js';
 
 
 // Légende des couleurs d'écart (comparaison d'années) : libellés selon la
@@ -194,7 +196,15 @@ export function Scene({ app, diagramme, fiche, filtreFiche, ficheRepliee, dePeri
       ${diagramme}
       ${(() => { const t = app.taille(); return t.Vw < t.W - 1 && S.px === 0 && S.py === 0 && S.z === 1 && !S.integre && !S.impression ? html`<p class="hf-indice-glisser" aria-hidden="true">Faites glisser pour voir la suite du diagramme →</p>` : null; })()}
     </div>
-    ${!S.integre && !S.impression ? html`<div class="hf-zoom-flottant" role="group" aria-label="Barre d’outils et zoom" hidden=${tableau}>
+    ${!S.integre && !S.impression ? html`<div class="hf-zoom-flottant" role="toolbar" aria-label="Diffuser et naviguer" aria-orientation="vertical" hidden=${tableau}>
+      <div class="hf-flottant-diffuser" role="group" aria-label="Diffuser">
+        <${MenuTelecharger} app=${app} />
+        <${MenuPartager} app=${app} />
+        ${S.presentation
+          ? html`<button type="button" class="hf-icone hf-plein-ecran" aria-pressed="true" aria-keyshortcuts="Escape" aria-label="Quitter le plein écran" title="Quitter le plein écran (Échap)" onClick=${() => app.basculerPresentation(false)}><span aria-hidden="true">⤡</span></button>`
+          : html`<button type="button" class="hf-icone hf-plein-ecran" aria-keyshortcuts="P" aria-label="Plein écran" title="Diagramme en plein écran (touche P ; Échap pour sortir)" onClick=${() => app.basculerPresentation(true)}><span aria-hidden="true">⤢</span></button>`}
+      </div>
+      <div class="hf-flottant-navigation" role="group" aria-label="Naviguer">
       ${(() => {
         // plein écran (version 0.72.2) : les commandes, masquées par défaut, s'affichent sans quitter le plein écran
         const masquees = S.presentation ? !S.commandesPresentation : !!S.barreMasquee;
@@ -206,8 +216,8 @@ export function Scene({ app, diagramme, fiche, filtreFiche, ficheRepliee, dePeri
       <button type="button" class="hf-icone" aria-label="Zoom avant" title="Zoom avant" onClick=${() => app.zoomer(1.25)}><span aria-hidden="true">+</span></button>
       <button type="button" class="hf-icone" aria-label="Zoom arrière" title="Zoom arrière" onClick=${() => app.zoomer(1 / 1.25)}><span aria-hidden="true">−</span></button>
       <button type="button" class="hf-icone" aria-label="Recentrer le diagramme" title="Recentrer le diagramme" onClick=${app.recentrer}><span aria-hidden="true">⟲</span></button>
-      <button type="button" class="hf-icone hf-plein-ecran-icone" aria-label="Plein écran" title="Plein écran" onClick=${() => app.basculerPresentation(true)}><span aria-hidden="true">⤢</span></button>
       <button type="button" class="hf-icone hf-aide-bouton" aria-label="Aide : gestes et raccourcis" title="Aide : gestes et raccourcis" onClick=${() => app.setState({ panneau: 'aide' })}><span aria-hidden="true">?</span></button>
+      </div>
     </div>` : null}
     ${tableau ? html`<${TableauFlux} app=${app} />` : null}
     </div>
@@ -242,6 +252,7 @@ const CONSIGNES = {
   dcsi: 'qui paie → quels postes de dépense',
   ondam: 'qui paie → quels sous-objectifs et postes',
   pathologies: 'pathologies → grands postes → postes de soins',
+  professions: 'qui paie → où et comment ils exercent → quel métier',
 };
 const NB = '\u00a0';
 
@@ -291,7 +302,9 @@ function ContenuLegende({ app }) {
 // Bande de consigne (version 0.71.0), au-dessus du diagramme : la consigne de
 // lecture à gauche, les boutons « Légende » et « Sources » à droite, chacun
 // ouvrant son panneau (state.panneauBande). Elle remplace le bandeau
-// « Légende et sources » du pied.
+// « Légende et sources » du pied. Version 0.78.0 : « Couleur des flux » et
+// « Style » s'y placent entre les deux (comment lire) ; elle reste affichée
+// commandes masquées.
 // Contexte de la vue quand les commandes sont masquées : « CSBM 2025 », « CSBM 2025 comparée à 2021 ».
 export function contexteVue(app) {
   const S = app.state, M = app.props.modele;
@@ -308,7 +321,7 @@ export function BandeConsigne({ app }) {
     onClick=${() => app.setState({ panneauBande: ouvert === cle ? null : cle })}>${libelle} <span aria-hidden="true">${ouvert === cle ? '▴' : '▾'}</span></button>`;
   return html`<div class="hf-consigne">
     <p class="hf-consigne-texte">${app.commandesMasquees() && !(S.entite && app.vue && app.vue.entite) ? html`<span class="hf-contexte-vue">${contexteVue(app)}</span>` : null}<span class="hf-consigne-long">Lire de gauche à droite${NB}: </span><span class="hf-consigne-coeur">${CONSIGNES[S.perimetre] || CONSIGNES.csbm}</span><span class="hf-consigne-long"> · <a href="lisez-moi.html">Comment lire ce diagramme</a></span></p>
-    <div class="hf-consigne-boutons">${bouton('legende', 'Légende')}${bouton('sources', 'Sources')}</div>
+    <div class="hf-consigne-boutons">${bouton('legende', 'Légende')}${app.apparenceDansBarre() ? null : html`<${SectionCouleurs} app=${app} />`}${bouton('sources', 'Sources')}</div>
     <div class="hf-bande-panneau hf-legende-panneau" id="hf-panneau-legende" role="region" aria-label="Légende de la vue" hidden=${ouvert !== 'legende'}>
       ${ouvert === 'legende' ? html`<${ContenuLegende} app=${app} />` : null}
     </div>

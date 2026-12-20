@@ -111,12 +111,12 @@ export function contenuIndicateur(app, tuile) {
 export const GROUPES_ONGLETS = [
   { titre: 'Par agrégats de dépenses', ids: ['agregats', 'csbm', 'ondam', 'dcsi'] },
   { titre: 'Par finalités', ids: ['pathologies'] },
-  { titre: 'Par métier', ids: ['professions'] },
+  { titre: 'Par offreur de soins', ids: ['professions'] },
   { titre: 'Autres indicateurs clés', ids: ['reste_a_charge', 'importations'] },
 ];
 export const ONGLETS_INFO = [
   { id: 'agregats', libelle: 'Pourquoi 3 agrégats\u00a0?' }, { id: 'csbm', libelle: 'CSBM' }, { id: 'ondam', libelle: 'ONDAM' }, { id: 'dcsi', libelle: 'DCSi' },
-  { id: 'pathologies', libelle: 'Pathologies' }, { id: 'professions', libelle: 'Professions' }, { id: 'reste_a_charge', libelle: 'Reste à charge' }, { id: 'importations', libelle: 'Importations' },
+  { id: 'pathologies', libelle: 'Pathologies' }, { id: 'professions', libelle: 'Professionnels' }, { id: 'reste_a_charge', libelle: 'Reste à charge' }, { id: 'importations', libelle: 'Importations' },
 ];
 
 // Rangée d'onglets : flèches gauche et droite, Début et Fin (sélection automatique, le focus suit).
@@ -219,7 +219,8 @@ export function FenetreIndicateur({ app, fermer }) {
     // carte des densités (lot 4) : données lues à la demande
     graphique = html`<${BarresProfessions} r=${c.remunerations} textes=${gt} groupes=${app.props.modele.GROUPS} />
       <div class="rubrique">Où exercent les professionnels</div>
-      <${CarteProfessions} annee=${S.year} sources=${app.props.donnees.sources.sources} textes=${t.carte} />`;
+      <${CarteProfessions} annee=${S.year} sources=${app.props.donnees.sources.sources} textes=${t.carte}
+        couleurs=${{ salaires: app.nodeColor({ kind: 'dest', group: 'salaires' }), revenus: app.nodeColor({ kind: 'dest', group: 'revenus' }), ecart: k => app.couleurEcart(k) }} />`;
   }
 
   return html`<${Fenetre} titreId=${titreId} classe="large hf-indicateur-fenetre" fermer=${fermer}>

@@ -1,6 +1,6 @@
 # DREES : démographie, revenus libéraux et effectifs hospitaliers par profession
 
-Extraits pour l'étude du périmètre « Professions » (`docs/recherche/professions.md`, 19 décembre 2026). Aucun n'est lu par le site. Fichiers téléchargés le 19 décembre 2026 sur `data.drees.solidarites-sante.gouv.fr` (API du catalogue, pièces jointes des jeux), licence Ouverte v2.0 (Etalab) pour les trois jeux. Seules des statistiques agrégées publiques ont été lues ; aucun accès au système national des données de santé.
+Extraits pour l'étude du périmètre « Professions » (`docs/recherche/professions.md`, 19 décembre 2026). Le site lit seulement les fichiers produits par les importeurs cités plus bas. Fichiers téléchargés le 19 décembre 2026 sur `data.drees.solidarites-sante.gouv.fr` (API du catalogue, pièces jointes des jeux), licence Ouverte v2.0 (Etalab) pour les trois jeux. Seules des statistiques agrégées publiques ont été lues ; aucun accès au système national des données de santé.
 
 ## Jeu « La démographie des professionnels de santé depuis 2012 »
 
@@ -29,6 +29,20 @@ Densités (version 0.75.0, lot 4, carte de la fenêtre « i ») : feuilles « De
 | `densites-kines-2021-2026.csv` | `Kinésithérapeutes RPPS 2017-2026.xlsx` | `87e1523e11be94491d259111b264a4da256ec6d93ba59d3f6d76c8970b1a80ed` |
 
 Pour les masseurs-kinésithérapeutes, les densités 2025 et 2026 publiées sont identiques ; elles sont reprises telles quelles. En Corse, les densités départementales (2A, 2B) sont publiées pour toutes les professions extraites.
+
+Séries territoriales depuis 2012 (version 0.78.0, vues liées de la fenêtre « i » : carte, courbe, tableau) : feuilles « Effectifs » et « Densités » des mêmes fichiers source, extraites le 20 décembre 2026 par `outils/extraire-rpps-territoires.py` (tous les territoires ; toutes les années publiées ; « Ensemble » pour l'âge, le sexe, le secteur d'activité et la spécialité détaillée ; spécialités agrégées des médecins conservées ; valeurs sans modification ; SHA-256 du script `be62513c09dc63d1eb686d02755c927410d47c5ce12080c95834a09d5be5ab88`). Lues par `outils/importer-carte.mjs`, qui produit `data/carte.json`.
+
+| Extrait (`territoires/`) | Fichier source | Années | SHA-256 de l'extrait |
+|---|---|---|---|
+| `medecins.csv` | `Médecins RPPS 2012-2026.xlsx` | 2012-2026 | `95b152d77d787418cc8e72eaba1955b193bab3a9767d83a693762e14d4ce9434` |
+| `dentistes.csv` | `Chirurgiens-dentistes RPPS 2012-2026.xlsx` | 2012-2026 | `c05d6d2dd292fa6a8f494b77188fc255136f82217ac80e80ee2c26637636639e` |
+| `pharmaciens.csv` | `Pharmaciens RPPS 2012-2026.xlsx` | 2012-2026 | `6f3f058e2f2df4be135b8120e3e227f8bd774f9e2d98434858a7d69bdf1127ee` |
+| `sages-femmes.csv` | `Sages-femmes RPPS 2012-2026.xlsx` | 2012-2026 | `faaecc722f6aa86944f71b4b61880ea820c1981571b3d0c64632332073d31932` |
+| `kines.csv` | `Kinésithérapeutes RPPS 2017-2026.xlsx` | 2017-2026 | `7405d1dbf12a01487a9297a919bad96b7bee26bc499b99af5f9de5416d52aa70` |
+| `infirmieres-liberales.csv` | `Infirmières libérales SNDS 2012-2023.xlsx` (effectifs seulement) | 2012-2023 | `540e12695b37e2a75a2dd65028b2e7027cba56e941fa85db49f557f08d71329f` |
+| `infirmieres-salariees.csv` | `Infirmières salariées BTS 2013-2023.xlsx` (effectifs seulement) | 2013-2023 | `def8d2594ad5f79a60cf83931547652b4236cf35927eb4057f43d838db92fd5e` |
+
+Ruptures et particularités, signalées dans la fenêtre : en 2024, le RPPS a été extrait au 30 septembre et l'activité reconstituée au 1er janvier par la DREES ; la série des masseurs-kinésithérapeutes commence en 2017 (RPPS ; ADELI auparavant), salariés redressés par la DREES avec la SAE ; infirmières en deux sources, sans mode « ensemble ». Les pharmaciens comptent un département « Corse non précisé » (code 20) jusqu'en 2018, écarté de la carte, et la valeur 9999 de leurs densités corses avant 2019 (densité non calculable) est lue comme non publiée.
 
 Effectifs nationaux par mode d'exercice (version 0.76.1, onglet « Effectifs » des offreurs) : feuilles « Effectifs » extraites le 19 décembre 2026 par `outils/extraire-rpps.py` (France entière ; « Ensemble » pour l'âge, le sexe et le secteur ; 2021 et suivantes ; SHA-256 du script `8f4bf9979df90a5fb956764b3e8b170618ab4f04ec73e88fdeba2ec9409664eb`).
 

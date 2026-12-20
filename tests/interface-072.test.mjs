@@ -21,7 +21,7 @@ test('bandeau en groupes, fenêtre « i » à onglets regroupés, « Pourquoi 3 
       assert.equal(await page.title(), 'Les flux financiers du système de santé français');
       // quatre groupes intitulés (« Par métier », version 0.75.0) ; la tuile Pathologies seule dans « Par finalités »
       assert.deepEqual(await page.locator('.hf-famille-intitule').evaluateAll(l => l.map(x => x.textContent.replace(/\s+/g, ' ').trim())),
-        ['Par agrégats de dépenses · Pourquoi 3 agrégats ?', 'Par finalités', 'Par métier', 'Autres indicateurs clés']);
+        ['Par agrégats de dépenses · Pourquoi 3 agrégats ?', 'Par finalités', 'Par offreur de soins', 'Autres indicateurs clés']);
       assert.equal(await page.locator('.hf-famille.finalites .hf-indicateur').count(), 1);
       assert.equal(await page.locator('.hf-famille.metiers .hf-indicateur').count(), 1);
       assert.equal(await page.locator('.hf-bande-agregats').count(), 0, 'plus de bande');

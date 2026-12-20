@@ -1,9 +1,8 @@
-// Section « Apparence » de la barre d'outils (version 0.70.0) : menu « Couleur des flux »
+// Section « Apparence » (version 0.70.0 ; dans la bande de consigne depuis la version 0.78.0) : menu « Couleur des flux »
 // (Neutre, Amont, Aval ; « Grand poste » en vue Pathologies ; « Comparaison »
 // pendant une comparaison d'années) et menu « Style » (version 0.72.0 : six
 // styles de dessin, src/interface/styles-dessin.js ; il remplace le bouton qui
-// basculait Sobre ↔ Éditorial). Au téléphone, la même section forme le panneau
-// « Apparence ». L'adresse retient le style (« style= »), rien n'est stocké dans
+// basculait Sobre ↔ Éditorial). L'adresse retient le style (« style= »), rien n'est stocké dans
 // le navigateur.
 
 import { html } from './html.js';
@@ -22,8 +21,8 @@ export function SectionCouleurs({ app }) {
   ];
   // forme courte dans la barre d'outils (« Contraste » pour « Contraste élevé »), nom complet au survol et pour les lecteurs d'écran
   const styles = LISTE_STYLES.map(x => ({ id: x.id, libelle: x.libelle, court: x.court, profondeur: 1 }));
-  return html`<div class=${'hf-outils-section hf-section-apparence' + (S.reglagesOuverts ? ' ouverte' : '')} id="hf-section-apparence" role="group" aria-labelledby="hf-titre-apparence">
-    <span class="hf-section-titre" id="hf-titre-apparence">Apparence</span>
+  return html`<div class="hf-outils-section hf-section-apparence" id="hf-section-apparence" role="group" aria-labelledby="hf-titre-apparence">
+    <span class="hf-section-titre hf-invisible" id="hf-titre-apparence">Apparence</span>
     <${MenuFiltre} app=${app} cle="flux" titre="Couleur des flux" valeur=${comparaison ? 'comparaison' : S.colorMode} options=${options} retirable=${false}
       aide=${comparaison ? 'Couleur des flux (choisir un autre mode met fin à la comparaison d’années)' : 'Couleur des flux'}
       choisir=${id => (id === 'comparaison' ? null : app.setState({ colorMode: id || 'neutre', ...(comparaison ? { comparer: null } : {}) }))} />

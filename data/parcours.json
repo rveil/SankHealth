@@ -61,7 +61,7 @@
             "detailler": true
           },
           "cible": "couleur-amont",
-          "commande": "Dans la barre d’outils, section « Couleurs » : le menu « Couleur des flux », réglé sur « Amont », colore chaque flux selon son financeur.",
+          "commande": "Au-dessus du diagramme, entre « Légende » et « Style » : le menu « Couleur des flux », réglé sur « Amont », colore chaque flux selon son financeur.",
           "texte": "La Sécurité sociale, l’État et les collectivités financent {secu} de la CSBM ({secu_part}), les organismes complémentaires {amc} ({amc_part}) et les ménages {menages} ({menages_part}) : ce dernier montant est le reste à charge. Le zoom sur la Sécurité sociale la décompose en régimes, vus comme financeurs : depuis la protection universelle maladie, le régime général finance l’essentiel ({amo_rg}), y compris les prestations de droit commun des régimes agricoles et spéciaux."
         },
         {
@@ -122,7 +122,7 @@
           "titre": "Partager, vérifier, aller plus loin",
           "etat": {},
           "cible": "partager",
-          "commande": "Le menu « Partager », section « Diffuser » de la barre d’outils : copier le lien, copier le code d’intégration, voir le tableau des flux ; à côté, « Télécharger » donne l’image, le classeur, les données et l’impression, et « Plein écran » agrandit le diagramme.",
+          "commande": "Le menu « Partager », en bas à droite du diagramme : copier le lien, copier le code d’intégration, voir le tableau des flux ; à côté, « Télécharger » donne l’image, le classeur, les données et l’impression, et « Plein écran » agrandit le diagramme.",
           "liens": [
             {
               "texte": "Écarts et incohérences",
@@ -527,7 +527,7 @@
           "titre": "Partager et exporter",
           "etat": {},
           "cible": "telecharger",
-          "commande": "Le menu « Télécharger » : image PNG ou SVG, classeur Excel, données CSV et JSON, impression ; le menu « Partager » : lien de la vue, code d’intégration, tableau des flux ; le bouton « Plein écran », à côté, agrandit le diagramme.",
+          "commande": "En bas à droite du diagramme, le menu « Télécharger » : image PNG ou SVG, classeur Excel, données CSV et JSON, impression ; le menu « Partager » : lien de la vue, code d’intégration, tableau des flux ; le bouton « Plein écran », juste dessous, agrandit le diagramme.",
           "liens": [
             {
               "texte": "Retours",

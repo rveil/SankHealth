@@ -1,4 +1,4 @@
-// En-tête du bandeau (version 0.75.0) : avec le groupe « Par métier », aucune
+// En-tête du bandeau (version 0.75.0 ; 0.78.0 : groupe « Par offreur de soins », cases de même largeur) : aucune
 // case de périmètre, aucun bouton « i », aucun libellé de tuile ni intitulé de
 // groupe ne recouvre son voisin ni ne déborde de sa boîte, à 1920, 1512, 1440,
 // 1366, 1280, 1240, 1200, 1101 et 1024 px, sur la page d'arrivée et dans la

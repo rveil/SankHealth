@@ -72,7 +72,7 @@ export class App extends Component {
       Wc: 1400, Hc: 720, marge: 24,
       ...adresse,
       hoverNode: null,
-      filtresOuverts: false, reglagesOuverts: false, commandesPresentation: false, diffuserOuvert: false, menuPartager: false, ficheDepliee: false, ongletFiche: 'essentiel', ...ouverturesDeLEtat(props.donnees, adresse), panneauBande: null, presentation: false, exportEnCours: false, lienCopie: null, codeCopie: null, impression: null,
+      filtresOuverts: false, commandesPresentation: false, menuPartager: false, telephone: typeof matchMedia === 'function' && matchMedia('(max-width: 767px)').matches, ficheDepliee: false, ongletFiche: 'essentiel', ...ouverturesDeLEtat(props.donnees, adresse), panneauBande: null, presentation: false, exportEnCours: false, lienCopie: null, codeCopie: null, impression: null,
       z: 1, px: 0, py: 0, yOver: {},
     };
     this.importations = {};
@@ -286,7 +286,7 @@ export class App extends Component {
       const entree = es.find(x => x.target === this.conteneur);
       if (!entree) return;
       const r = entree.contentRect;
-      this.setState({ Wc: Math.round(r.width), Hc: Math.round(r.height), marge: matchMedia('(max-width: 1100px)').matches ? 16 : 24 });
+      this.setState({ Wc: Math.round(r.width), Hc: Math.round(r.height), marge: matchMedia('(max-width: 1100px)').matches ? 16 : 24, telephone: matchMedia('(max-width: 767px)').matches });
     });
     if (this.conteneur) this.observateur.observe(this.conteneur);
     window.addEventListener('pointermove', this.onMove);
@@ -677,6 +677,9 @@ export class App extends Component {
   // Commandes masquées (bouton ☰ du groupe de zoom, version 0.72.0) : bandeau
   // des tuiles et barre d'outils repliés ; le diagramme gagne leur hauteur.
   commandesMasquees() { const S = this.state; return !!S.barreMasquee && !S.presentation && !S.integre; }
+  // Couleur des flux et Style (version 0.78.0) : dans la bande de consigne ; au téléphone, commandes affichées,
+  // dans la rangée du bouton « Filtres » (la bande garde une seule ligne et le dessin reste dans le premier écran)
+  apparenceDansBarre() { const S = this.state; return !!S.telephone && !S.presentation && !this.commandesMasquees(); }
   // Habillage des couleurs d'écart : celui de la palette du diagramme.
   habillageEcart() { return habillageDuStyle(this.styleDessin()); }
   // Comparaison d'années : la couleur d'un flux dit le sens de son écart, y

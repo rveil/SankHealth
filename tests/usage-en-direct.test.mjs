@@ -34,20 +34,14 @@ test('téléphone et tablette', { skip: SAUT, timeout: 240000 }, async t => {
         assert.equal(await debordement(page), 0, 'aucun débordement horizontal');
         const telephone = largeur < 768;
 
-        // périmètre : toujours visible ; au téléphone, « Filtres (n) », « Apparence » et « Exporter » ouvrent chacun
-        // leur panneau ; ailleurs, les sections « Filtrer », « Apparence » et « Partager » sont toujours visibles
+        // périmètre : toujours visible ; au téléphone, « Filtres (n) » ouvre son panneau ; version 0.78.0 : « Couleur des
+        // flux » et « Style » sous la consigne de lecture, Télécharger, Partager et Plein écran dans le groupe flottant
         const ondam = page.getByRole('button', { name: 'ONDAM', exact: true });
         const flux = page.locator('[data-filtre="flux"] .hf-filtre-bouton');
         const menu = page.locator('[data-filtre="fin"] .hf-filtre-bouton');
         assert.ok(await ondam.isVisible(), 'périmètre visible');
-        const reglages = page.getByRole('button', { name: /^Apparence/ });
-        if (telephone) {
-          assert.ok(!(await flux.isVisible()), 'apparence repliée au téléphone');
-          await reglages.tap();
-          assert.ok(await flux.isVisible(), 'menu « Flux » dans « Apparence »');
-          assert.equal(await debordement(page), 0, 'aucun débordement, apparence ouverte');
-          await reglages.tap();
-        } else assert.ok(await flux.isVisible() && !(await reglages.isVisible()), 'apparence visible, pas de bouton « Apparence »');
+        assert.ok(await flux.isVisible(), 'menu « Couleur des flux » toujours visible');
+        assert.equal(await page.getByRole('button', { name: /^Apparence/ }).count(), 0, 'plus de bouton « Apparence »');
         const bascule = page.getByRole('button', { name: /^Filtres/ });
         if (telephone) {
           assert.equal(await bascule.getAttribute('aria-expanded'), 'false');
@@ -65,13 +59,11 @@ test('téléphone et tablette', { skip: SAUT, timeout: 240000 }, async t => {
         assert.match(await page.locator('.hf-bandeau').textContent(), /ONDAM/);
         assert.equal(await debordement(page), 0, 'aucun débordement, réglages ouverts, vue ONDAM');
         await page.getByRole('button', { name: 'CSBM', exact: true }).tap();
-        // menu « Partager » ouvert : aucun débordement (au téléphone, le bouton « Diffuser » déplie d'abord la section)
-        if (telephone) await page.getByRole('button', { name: 'Diffuser' }).tap();
+        // menu « Partager » ouvert : aucun débordement
         await page.getByRole('button', { name: 'Partager', exact: true }).tap();
         assert.ok(await page.getByRole('button', { name: 'Copier le lien' }).isVisible());
         assert.equal(await debordement(page), 0, 'aucun débordement, menu « Partager » ouvert');
         await page.getByRole('button', { name: 'Partager', exact: true }).tap();
-        if (telephone) await page.getByRole('button', { name: 'Diffuser' }).tap();
         await page.locator('.hf-filtre-retirer').first().tap();
         if (telephone) await page.getByRole('button', { name: /^Filtres/ }).tap();
 
@@ -355,14 +347,16 @@ test('clavier, tableau des flux, exports, présentation, légende', { skip: SAUT
       assert.equal(await debordement(page), 0);
       await page.keyboard.press('Escape');
       await page.waitForFunction(() => !document.querySelector('.hf-root').classList.contains('presentation'));
-      // bouton « Plein écran » de la section « Partager » (entrée « Mode présentation » du menu jusqu'à la version 0.69.0)
+      // bouton « Plein écran » du groupe flottant (version 0.78.0 ; entrée « Mode présentation » du menu jusqu'à la version 0.69.0)
       const bouton = page.getByRole('button', { name: 'Plein écran', exact: true });
       assert.equal(await bouton.getAttribute('aria-keyshortcuts'), 'P');
       await bouton.click();
       assert.match(await racine.getAttribute('class'), /presentation/);
       assert.ok(!(await page.locator('#hf-menu-partager').isVisible()), 'menu « Exporter » fermé en plein écran');
       assert.ok(await page.getByRole('button', { name: 'Zoom avant' }).isVisible(), 'zoom disponible en présentation');
-      await page.getByRole('button', { name: 'Quitter le plein écran' }).click();
+      // deux boutons : en tête de la barre et dans le groupe flottant (même effet)
+      assert.equal(await page.getByRole('button', { name: 'Quitter le plein écran' }).count(), 2);
+      await page.locator('.hf-presentation').click();
       assert.doesNotMatch(await racine.getAttribute('class'), /presentation/);
       // le raccourci est sans effet dans une liste déroulante, ni dans un menu de filtre (recherche par frappe)
       await page.locator('#hf-comparer').focus();
@@ -521,7 +515,10 @@ test('page d’arrivée : un seul écran, volet replié, étiquettes, menu, lég
 
     await t.test('toujours visibles : périmètre, année, Explorer, Démo, filtres, couleurs', async () => {
       for (const nom of ['CSBM', 'ONDAM', 'DCSi', String(DEF), 'Démo', 'Explorer', 'Thématiques', 'Télécharger', 'Partager', 'Plein écran', 'Style : Sobre', 'Masquer les commandes', 'Zoom avant', 'Zoom arrière', 'Recentrer le diagramme']) assert.ok(await visible(nom), nom);
-      for (const t of ['Filtrer', 'Apparence', 'Diffuser']) assert.ok(await page.locator('.hf-section-titre', { hasText: t }).isVisible(), 'intitulé ' + t);
+      assert.ok(await page.locator('.hf-section-titre', { hasText: 'Filtrer' }).isVisible(), 'intitulé Filtrer');
+      // version 0.78.0 : « Apparence » et « Diffuser » nomment leur groupe pour les lecteurs d'écran
+      assert.equal(await page.getByRole('group', { name: 'Apparence' }).count(), 1, 'groupe Apparence');
+      assert.equal(await page.getByRole('group', { name: 'Diffuser' }).count(), 1, 'groupe Diffuser');
       for (const nom of ['Retirer les filtres', 'Tout réinitialiser', 'Diagramme', 'Tableau']) assert.equal(await page.getByRole('button', { name: nom, exact: true }).count(), 0, nom + ' : retiré');
       // bouton en tête du groupe de zoom : masque et affiche la barre d'outils
       const barre = page.getByRole('button', { name: 'Masquer les commandes' });

@@ -528,9 +528,9 @@
       },
       "professions": {
         "a_valider": true,
-        "nature": "Salaires et revenus libéraux par profession · consommation de soins et de biens médicaux",
-        "definition": "Rémunération versée par les offreurs de la consommation de soins et de biens médicaux (CSBM) : salaires bruts de leurs salariés et revenus de leurs praticiens libéraux, avant cotisations personnelles, répartis par profession. Ce sont les destinations « Salaires » et « Revenus libéraux » du diagramme, regroupées par métier.",
-        "usages": "Voir à quelles professions va l’argent des soins, et sous quelle forme (salaire ou revenu libéral) ; comparer le poids des métiers et suivre leur évolution ; situer une profession entre l’hôpital, les cliniques et la ville.",
+        "nature": "Rémunération par métier · consommation de soins et de biens médicaux",
+        "definition": "Rémunération versée par les offreurs de la consommation de soins et de biens médicaux (CSBM) : salaires bruts de leurs salariés et revenus de leurs praticiens libéraux, avant cotisations personnelles, regroupés par métier, quels que soient le statut, le lieu et le mode d’exercice. Ce sont les destinations « Salaires » et « Revenus libéraux » du diagramme.",
+        "usages": "Voir à quels métiers va l’argent des soins, et sous quelle forme (salaire ou revenu libéral) ; comparer le poids des métiers et suivre leur évolution ; situer une profession entre l’hôpital, les cliniques et la ville.",
         "comprend": [
           "les salaires des établissements de santé, des cliniques, des officines, des laboratoires, des transports sanitaires, de la distribution et des cabinets libéraux",
           "les revenus des médecins, chirurgiens-dentistes, pharmaciens titulaires, infirmiers, masseurs-kinésithérapeutes, sages-femmes et autres professionnels libéraux, au titre de la CSBM",
@@ -549,7 +549,10 @@
         "carte": {
           "a_valider": true,
           "encart": "Paris et la petite couronne (Hauts-de-Seine, Seine-Saint-Denis, Val-de-Marne) sont repris en encart agrandi, en haut à gauche ; les départements et régions d’outre-mer, en encarts à gauche (la Guyane au quart de son échelle).",
-          "lecture": "Densité : professionnels en activité au premier janvier, pour cent mille habitants, selon le lieu de leur activité la plus récente. Les couleurs vont du plus clair (densité la plus faible) au plus foncé ; chaque classe regroupe à peu près le même nombre de territoires.",
+          "lecture": "Effectif et densité : professionnels en activité, au premier janvier (RPPS) ou en fin d’année (infirmières), selon le lieu de leur activité la plus récente. L’effectif se lit en cercles de surface proportionnelle au nombre de professionnels ; la densité, pour cent mille habitants, en dégradé continu du plus clair au plus foncé : bleu pour l’exercice salarié, vert pour l’exercice libéral ou mixte, bleu-vert pour l’ensemble.",
+          "tendance": "Tendance : évolution annuelle moyenne de la densité sur la période choisie, en dégradé continu centré sur zéro (ou sur l’évolution de la France entière), du bleu (baisse) à l’orange-brun (hausse), comme la comparaison du diagramme. Par rapport à la France entière, l’écart est compté en points d’évolution annuelle.",
+          "bornes": "Pour que quelques valeurs extrêmes n’écrasent pas les autres, le dégradé est borné entre le cinquième et le quatre-vingt-quinzième centile des territoires affichés (pour la tendance, symétriquement autour du centre) ; au-delà, la couleur sature. La valeur exacte de chaque territoire s’affiche au survol et dans le tableau.",
+          "choisir": "Cliquez un territoire de la carte pour afficher sa courbe et son tableau.",
           "mise_en_garde": "La densité dit où exercent les professionnels, non l’accès aux soins : elle ne tient compte ni du temps de travail, ni de l’âge de la population, ni des déplacements entre départements. Les infirmiers sont comptés à part, libéraux et salariés, sur une période plus courte."
         }
       },
