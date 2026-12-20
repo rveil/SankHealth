@@ -37,12 +37,26 @@
 <!-- debut-journal -->
 <section class="etape" id="etape-8" aria-labelledby="etape-8-titre">
 <h2 id="etape-8-titre">Étape 8 · Ergonomie et documentation <span class="statut officiel">en cours</span></h2>
-<p class="etape-periode">Du 14 au 20 décembre 2026 · 21 versions, de 0.69.0 à 0.79.0</p>
+<p class="etape-periode">Du 14 au 20 décembre 2026 · 22 versions, de 0.69.0 à 0.80.0</p>
 <p class="etape-resume">Boutons de l’en-tête, refonte des filtres et de l’affichage, revue d’ergonomie de la version 0.70 et ses suites, pages de documentation.</p>
 <details class="etape-detail" open>
-<summary>Détail des 21 versions</summary>
+<summary>Détail des 22 versions</summary>
+<section class="version" id="v0-80-0" aria-labelledby="v0-80-0-titre">
+  <h3 id="v0-80-0-titre">0.80.0 — 20 décembre 2026 <span class="statut officiel">version en ligne</span></h3>
+  <p>Familles d’offreurs, ergonomie, lexique et documentation réorganisée (demandes de l’auteur, revue d’ergonomie).</p>
+  <ul>
+    <li><strong>Familles d’offreurs</strong> : nouveau premier niveau de la colonne des offreurs, « Établissements de santé », « Soins de ville » (transports compris, comme dans l’ONDAM) et « Biens médicaux », sommes exactes des blocs ; toutes les vues commencent au niveau le plus élevé ; le titre de colonne détaille d’un cran (familles, blocs, détail) ; « Postes de dépenses » (ONDAM), « Groupes de pathologies » et « Métiers » deviennent cliquables ; fiches des familles ; blocs hors CSBM laissés à part en DCSi et en ONDAM.</li>
+    <li><strong>Établissements</strong> : le périmètre est supprimé (doublon du zoom) ; une case « Établissements » rejoint les indicateurs clés (nombre d’établissements, lits et places) et ouvre sa fenêtre ; la famille du bandeau redevient « Par métier ».</li>
+    <li><strong>Ergonomie</strong> : le fil d’Ariane remplace la consigne (le dessin ne bouge plus à la sélection) ; pastille d’action au survol (« Voir la fiche », « Zoomer », « Revenir ») ; colonne de la fiche réservée dès 1 024 px, avec un mode d’emploi tiré de l’aide ; filtres résumés dans la barre d’outils avec leur dénominateur ; annonces pour les lecteurs d’écran ; toucher au téléphone ; démo sans chevauchement ; liens du pied de page agrandis ; onglet du périmètre raccordé à la bande sans filet ; bande du périmètre à sa place en plein écran.</li>
+    <li><strong>Fiches</strong> : financement et composition des familles en barre empilée à 100 % ; section « Ce que finance ce bloc » pour les financeurs ; onglet Essentiel : texte replié avec « Lire la suite », puis chiffres ; espacement des sections harmonisé.</li>
+    <li><strong>Lexique unique</strong> (data/lexique.json) : nom long, nom court, formes et synonymes de chaque entité, test qui refuse les variantes ; forme courte dans les questions là où le nom long est lourd (« des cliniques (tarifs privés) ») ; légende « Hospitalisation privée » ; la recherche « cliniques privées » propose le bloc.</li>
+    <li><strong>Documentation</strong> : barre et pied de page réorganisés (Lisez-moi · Guide | Méthodes · Données · Limites · Écarts | Glossaire · Plan du site | Versions · À propos · Contact) ; Sources et méthodes en sous-onglets ; nouvelles pages « Plan du site » et « Cartographie des données » (diagramme de flux, tableau filtrable) ; registre des sources sans source inutilisée ; intitulés exacts des comptes de la CCSS cités entre guillemets, « Assurance Maladie » ailleurs.</li>
+    <li><strong>Tests</strong> : 944.</li>
+    <li><strong>À valider par l’auteur</strong> : textes nouveaux (familles, mode d’emploi, Guide, plan du site, cartographie, définition de la case Établissements) ; formes courtes des questions ; note de la famille « Soins de ville » en ONDAM. Vidéo de présentation à réenregistrer à la fin des chantiers.</li>
+  </ul>
+</section>
 <section class="version" id="v0-79-0" aria-labelledby="v0-79-0-titre">
-  <h3 id="v0-79-0-titre">0.79.0 — 20 décembre 2026 <span class="statut officiel">version en ligne</span></h3>
+  <h3 id="v0-79-0-titre">0.79.0 — 20 décembre 2026</h3>
   <p>Bandeau et fenêtre « i » refondus ; contenus ajoutés (demandes de l’auteur).</p>
   <ul>
     <li><strong>Bandeau</strong> : familles en panneaux séparés, intitulés soulignés ; plus de pastilles : libellés en petites capitales, à l’accent pour le périmètre choisi ; la case entière est le bouton, l’état choisi est dit par l’onglet bleu seul ; un seul « i », celui du périmètre choisi, dans la bande du sous-titre, avec le lien « Tout savoir sur ce périmètre » ; le dépliant « En savoir plus » est remplacé par la rubrique Définition. Reste à charge et Importations : la case ouvre leur fenêtre.</li>

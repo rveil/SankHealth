@@ -2,6 +2,19 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.80.0 — 20 décembre 2026
+
+Familles d’offreurs, ergonomie, lexique et documentation réorganisée (demandes de l’auteur, revue d’ergonomie).
+
+- **Familles d’offreurs** : nouveau premier niveau de la colonne des offreurs, « Établissements de santé », « Soins de ville » (transports compris, comme dans l’ONDAM) et « Biens médicaux », sommes exactes des blocs ; toutes les vues commencent au niveau le plus élevé ; le titre de colonne détaille d’un cran (familles, blocs, détail) ; « Postes de dépenses » (ONDAM), « Groupes de pathologies » et « Métiers » deviennent cliquables ; fiches des familles ; blocs hors CSBM laissés à part en DCSi et en ONDAM.
+- **Établissements** : le périmètre est supprimé (doublon du zoom) ; une case « Établissements » rejoint les indicateurs clés (nombre d’établissements, lits et places) et ouvre sa fenêtre ; la famille du bandeau redevient « Par métier ».
+- **Ergonomie** : le fil d’Ariane remplace la consigne (le dessin ne bouge plus à la sélection) ; pastille d’action au survol (« Voir la fiche », « Zoomer », « Revenir ») ; colonne de la fiche réservée dès 1 024 px, avec un mode d’emploi tiré de l’aide ; filtres résumés dans la barre d’outils avec leur dénominateur ; annonces pour les lecteurs d’écran ; toucher au téléphone ; démo sans chevauchement ; liens du pied de page agrandis ; onglet du périmètre raccordé à la bande sans filet ; bande du périmètre à sa place en plein écran.
+- **Fiches** : financement et composition des familles en barre empilée à 100 % ; section « Ce que finance ce bloc » pour les financeurs ; onglet Essentiel : texte replié avec « Lire la suite », puis chiffres ; espacement des sections harmonisé.
+- **Lexique unique** (data/lexique.json) : nom long, nom court, formes et synonymes de chaque entité, test qui refuse les variantes ; forme courte dans les questions là où le nom long est lourd (« des cliniques (tarifs privés) ») ; légende « Hospitalisation privée » ; la recherche « cliniques privées » propose le bloc.
+- **Documentation** : barre et pied de page réorganisés (Lisez-moi · Guide | Méthodes · Données · Limites · Écarts | Glossaire · Plan du site | Versions · À propos · Contact) ; Sources et méthodes en sous-onglets ; nouvelles pages « Plan du site » et « Cartographie des données » (diagramme de flux, tableau filtrable) ; registre des sources sans source inutilisée ; intitulés exacts des comptes de la CCSS cités entre guillemets, « Assurance Maladie » ailleurs.
+- **Tests** : 944.
+- **À valider par l’auteur** : textes nouveaux (familles, mode d’emploi, Guide, plan du site, cartographie, définition de la case Établissements) ; formes courtes des questions ; note de la famille « Soins de ville » en ONDAM. Vidéo de présentation à réenregistrer à la fin des chantiers.
+
 ## 0.79.0 — 20 décembre 2026
 
 Bandeau et fenêtre « i » refondus ; contenus ajoutés (demandes de l’auteur).
