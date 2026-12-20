@@ -261,3 +261,22 @@ test('navigateur : vues liées de la fenêtre « i » (filtres, carte, courbe, t
     }
   } finally { await env.fermer(); }
 });
+
+test('courbe : graduations rondes (pas 1, 2, 2,5 ou 5 × 10^n, trois à cinq), bornes englobantes, séparateur français', async () => {
+  const { graduationsRondes, formaterGraduation } = await import('../src/carte.js');
+  const rond = p => { const e = 10 ** Math.floor(Math.log10(p)); return [1, 2, 2.5, 5, 10].some(k => Math.abs(p - k * e) < 1e-9 * p); };
+  const cas = [[213305, 244811], [329, 353], [98, 127], [0, 3998], [0.03, 0.05], [5.8, 5.9], [100, 100], [0, 27], [1.2, 1.25]];
+  for (const [a, b] of cas) {
+    const t = graduationsRondes(a, b);
+    assert.ok(t.length >= 3 && t.length <= 5, `${a}–${b} : ${t.length} graduations`);
+    const pas = t[1] - t[0];
+    assert.ok(rond(pas), `${a}–${b} : pas ${pas}`);
+    assert.ok(t.every((v, i) => i === 0 || Math.abs(v - t[i - 1] - pas) < 1e-9 * Math.max(1, Math.abs(v))), `${a}–${b} : pas régulier`);
+    assert.ok(t[0] <= a && t.at(-1) >= b, `${a}–${b} : bornes englobantes`);
+    assert.ok(Math.abs(t[0] / pas - Math.round(t[0] / pas)) < 1e-6, `${a}–${b} : borne ronde`);
+    const libelles = t.map(v => formaterGraduation(v, pas));
+    assert.equal(new Set(libelles).size, t.length, `${a}–${b} : libellés distincts ${libelles}`);
+  }
+  assert.deepEqual(graduationsRondes(213305, 244811).map(v => formaterGraduation(v, 10000)), ['210\u202f000', '220\u202f000', '230\u202f000', '240\u202f000', '250\u202f000']);
+  assert.deepEqual(graduationsRondes(329, 353), [320, 330, 340, 350, 360]);
+});
