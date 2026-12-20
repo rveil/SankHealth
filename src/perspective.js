@@ -50,13 +50,15 @@ export function effectif(donnees, id, annee) {
   const c = P.correspondances_effectifs[id];
   if (!c) return null;
   const cles = Array.isArray(c.cles) ? c.cles : [c.cles];
+  // situation en fin d'année (version 0.78.0, même convention que l'onglet Effectifs) : RPPS au 1er janvier N+1
+  const date = +annee + 1;
   let total = 0;
   for (const k of cles) {
-    const v = lire(P.effectifs, annee, k);
+    const v = lire(P.effectifs, date, k);
     if (v == null) return null;
     total += v;
   }
-  return { valeur: total, libelle: c.libelle, champ: c.champ || P.effectifs.champ || '', note: c.note || null, prov: provenance(P.effectifs), source: P.effectifs.source };
+  return { valeur: total, libelle: c.libelle, champ: c.champ || P.effectifs.champ || '', date: `au 1er janvier ${date}`, note: c.note || null, prov: provenance(P.effectifs), source: P.effectifs.source };
 }
 
 // Honoraires par professionnel libéral (lot 4) : honoraires de l'Assurance
@@ -205,7 +207,7 @@ export function ratios(donnees, id, montant, annee, { agregat = false } = {}) {
   if (ctx.population) r.parHabitant = { valeur: montant.valeur * 1e9 / (ctx.population.valeur * 1e6), prov: provRatio(montant.prov, ctx.population.prov), provisoire: ctx.population.provisoire };
   else r.parHabitant = null;
   const eff = agregat ? null : effectif(donnees, id, annee);
-  if (eff && eff.valeur > 0) r.parProfessionnel = { valeur: montant.valeur * 1e9 / eff.valeur, effectif: eff.valeur, libelle: eff.libelle, champ: eff.champ, note: eff.note, prov: provRatio(montant.prov, eff.prov) };
+  if (eff && eff.valeur > 0) r.parProfessionnel = { valeur: montant.valeur * 1e9 / eff.valeur, effectif: eff.valeur, libelle: eff.libelle, champ: eff.champ, date: eff.date, note: eff.note, prov: provRatio(montant.prov, eff.prov) };
   else r.parProfessionnel = null;
   r.honoraires = agregat ? null : honorairesParProfessionnel(donnees, id, annee);
   if (agregat && ctx.pib) r.partPib = { valeur: montant.valeur / ctx.pib.valeur, pib: ctx.pib.valeur, prov: provRatio(montant.prov, ctx.pib.prov), provisoire: ctx.pib.provisoire };

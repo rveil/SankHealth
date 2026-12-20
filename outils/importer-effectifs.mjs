@@ -70,6 +70,9 @@ function specialites() {
   }));
 }
 
+// Rupture de série : première année du RPPS, après le répertoire ADELI (signalée dans l'onglet quand elle est retenue).
+const rupture = v => ({ annee: Math.min(...Object.keys(v).map(Number)), texte: 'Rupture de série : à cette date, le RPPS remplace le répertoire ADELI pour cette profession ; l’écart avec l’année précédente n’est pas une évolution.' });
+
 // Auxiliaires : ADELI (2021-2024) et RPPS (2025-2026), libéraux ou mixtes et ensemble.
 const AUX = ['orthoptistes', 'audioprothesistes', 'psychologues', 'ergotherapeutes', 'psychomotriciens', 'dieteticiens'];
 function auxiliaires() {
@@ -84,12 +87,12 @@ function auxiliaires() {
     if (!fs.existsSync(path.join(RACINE, fr))) continue;
     const rp = csv(fr);
     const tot = rp.find(l => !('exercice' in l) || l.exercice === '0-Ensemble');
-    x.ensemble_rpps = enr(annees(tot), 'personnes', 'officiel', 'drees_demographie_ps', `${REF_DEMO}, RPPS, effectifs au 1er janvier, France entière, tous modes d’exercice (extrait ${fr})`);
+    x.ensemble_rpps = enr(annees(tot), 'personnes', 'officiel', 'drees_demographie_ps', `${REF_DEMO}, RPPS, effectifs au 1er janvier, France entière, tous modes d’exercice (extrait ${fr})`, { rupture: rupture(annees(tot)) });
     const lib = rp.find(l => l.exercice === '1-Libéral'), mix = rp.find(l => l.exercice === '2-Mixte');
     if (lib && mix) {
       const vl = annees(lib), vm = annees(mix);
       const v = Object.fromEntries(Object.keys(vl).filter(k => k in vm).map(k => [k, vl[k] + vm[k]]));
-      if (Object.keys(v).length) x.liberal_rpps = enr(v, 'personnes', 'calcule', 'drees_demographie_ps', `${REF_DEMO}, RPPS, effectifs au 1er janvier, France entière, exercices « Libéral » et « Mixte » (extrait ${fr})`, { methode: 'Libéraux ou mixtes (RPPS) : somme des exercices « Libéral » et « Mixte » publiés (2025 non publié, moins de dix professionnels ou non renseigné).' });
+      if (Object.keys(v).length) x.liberal_rpps = enr(v, 'personnes', 'calcule', 'drees_demographie_ps', `${REF_DEMO}, RPPS, effectifs au 1er janvier, France entière, exercices « Libéral » et « Mixte » (extrait ${fr})`, { methode: 'Libéraux ou mixtes (RPPS) : somme des exercices « Libéral » et « Mixte » publiés (2025 non publié, moins de dix professionnels ou non renseigné).', rupture: rupture(v) });
     }
   }
   return r;
@@ -138,7 +141,7 @@ function groupes() {
       etablissements: [enr({ 2024: 53 }, 'établissements', 'officiel', 'vivalto_dpef_2024', `Vivalto Santé, déclaration de performance extra-financière 2024, p. 6 du PDF, « 53 sites en France » (extrait ${G}vivalto-dpef-2024-extrait.txt)`), enr({ 2023: 53 }, 'établissements', 'officiel', 'vivalto_dpef_2023', `Vivalto Santé, déclaration de performance extra-financière 2023, p. 6 du PDF, « 53 sites en France » (extrait ${G}vivalto-dpef-2023-extrait.txt)`)],
     },
     almaviva_sante: {
-      titre: 'Almaviva Santé',
+      titre: 'Almaviva Santé', encart: 'groupe_almaviva', declaration: 'groupe_almaviva',
       champ: 'Chiffres publiés par le groupe : en 2023, groupe entier, Canada compris, nombres arrondis ; en 2024, périmètre de la déclaration de performance extra-financière (établissements acquis avant 2024, hors Canada, Guadeloupe, Lyon et Gap).',
       salaries: [enr({ 2024: 4039 }, 'personnes', 'officiel', 'almaviva_dpef_2024', `Almaviva Santé, déclaration de performance extra-financière 2024, p. 10 du PDF, « 4 039 salariés » (extrait ${G}almaviva-dpef-2024-extrait.txt)`), enr({ 2023: 4300 }, 'personnes', 'officiel', 'almaviva_dpef_2023', `Almaviva Santé, déclaration de performance extra-financière 2023, p. 7 du PDF, « 4 300 collaborateurs » (extrait ${G}almaviva-dpef-2023-extrait.txt)`)],
       praticiens: [enr({ 2024: 1924 }, 'personnes', 'officiel', 'almaviva_dpef_2024', `Almaviva Santé, déclaration de performance extra-financière 2024, p. 10 du PDF, « 1 924 praticiens partenaires » (extrait ${G}almaviva-dpef-2024-extrait.txt)`), enr({ 2023: 2000 }, 'personnes', 'officiel', 'almaviva_dpef_2023', `Almaviva Santé, déclaration de performance extra-financière 2023, p. 7 du PDF, « 2 000 praticiens partenaires » (extrait ${G}almaviva-dpef-2023-extrait.txt)`)],
@@ -168,6 +171,7 @@ function structures() {
   doc(IPA_S, 'Nombre total distinct d\'IPA'); doc(IPA_S, '2 365'); doc(IPA_S, '419'); doc(IPA_C, '131 IPA libéraux');
   const U = 'sources/drees-sae/sae-usld-lits-unites-2021-2025.csv', F2 = 'sources/drees-fiches/es-2026-fiche02-xlsx-extrait.csv', ER = 'sources/drees-fiches/er1394-xlsx-extrait.csv';
   const unites = Object.fromEntries(lire(U).trim().split('\n').map(l => l.split(',')).filter(l => l[2] === 'total' && l[3] === 'lignes_LIT_pos').map(l => [l[0], +l[4]]));
+  doc('sources/insee/naf-47-74Z-extrait.txt', 'la vente au détail de prothèses auditives');
   doc(F2, 'USLD (long séjour),31756,31598,31433,31353,31400,31054,30890,30547,30184,29528,29212,28963'); doc(ER, 'SLD,25311,2588,869,28768');
   return {
     _msp: [
@@ -196,32 +200,153 @@ function structures() {
   };
 }
 
-// ---- Encarts « Champ différent du bloc » (textes à valider par l'auteur) ----
-const ENCARTS = {
-  hopitaux_publics: { defaut: 'les effectifs comprennent les unités de soins de longue durée, dont les soins sont comptés hors de la CSBM, et les hôpitaux des armées, que le site ne distingue pas et dont il répartit la part entre CHU, centres hospitaliers et établissements non lucratifs.', dcsi: 'les effectifs comprennent les unités de soins de longue durée, dont les soins sont comptés dans le bloc « Soins de longue durée », et les hôpitaux des armées, que le site ne distingue pas et dont il répartit la part entre CHU, centres hospitaliers et établissements non lucratifs.', professions: 'les effectifs comprennent le personnel des unités de soins de longue durée et des hôpitaux des armées, dont les salaires ne sont pas dans le bloc.' },
-  hopitaux_publics_ondam: { defaut: 'le montant est la part de la Sécurité sociale des soins hospitaliers publics et non lucratifs de la consommation de soins ; les effectifs comprennent les unités de soins de longue durée, hors de cette assiette, et les non lucratifs financés comme les cliniques, comptés dans « Établissements privés ».' },
-  hopitaux_sld: { defaut: 'les effectifs comprennent le personnel des unités de soins de longue durée, dont les soins sont comptés hors de la CSBM.', dcsi: 'les effectifs comprennent le personnel des unités de soins de longue durée, dont les soins sont comptés dans le bloc « Soins de longue durée ».', professions: 'les effectifs comprennent le personnel des unités de soins de longue durée, dont les salaires ne sont pas dans le bloc.' },
-  non_lucratifs: { defaut: 'le montant ne couvre que les établissements non lucratifs financés comme le secteur public ; les effectifs comprennent aussi ceux financés comme les cliniques (dialyse, soins médicaux et de réadaptation…), dont les soins sont comptés avec les cliniques.' },
-  cliniques: { defaut: 'le montant comprend les établissements non lucratifs financés comme les cliniques et les honoraires des praticiens libéraux ; les effectifs ne comptent que les établissements à but lucratif.', ondam: 'le montant comprend les établissements non lucratifs financés comme les cliniques ; les effectifs ne comptent que les établissements à but lucratif.', professions: 'le montant comprend les rémunérations versées par les établissements non lucratifs financés comme les cliniques ; les effectifs ne comptent que les établissements à but lucratif.' },
-  medecins_cliniques: { defaut: 'le montant ne comprend pas les honoraires perçus en clinique, comptés dans les soins hospitaliers privés, alors que le RPPS compte tous les libéraux, y compris ceux qui exercent en clinique.', ondam: null, professions: 'le montant ne comprend pas les honoraires perçus en clinique, rattachés au bloc des cliniques, alors que le RPPS compte tous les libéraux ; il comprend les salaires du personnel des cabinets, qui ne sont pas comptés.' },
-  specialite_tous_modes: { defaut: 'le montant ne couvre que l’activité libérale de la spécialité ; l’effectif compte tous ses médecins, libéraux et salariés, le RPPS ne publiant pas le mode d’exercice par spécialité détaillée.', professions: 'l’effectif compte tous les médecins de la spécialité, libéraux et salariés, le RPPS ne publiant pas le mode d’exercice par spécialité détaillée.' },
-  imagerie: { defaut: 'le montant couvre les actes et forfaits techniques d’imagerie libérale de toutes les spécialités ; l’effectif compte les radiologues et les médecins nucléaires, libéraux et salariés, le RPPS ne publiant pas le mode d’exercice par spécialité détaillée.' },
-  ipa: { defaut: 'le bloc ne couvre que les IPA libérales ; l’Ordre publie aussi l’ensemble des IPA inscrites, et la date de ses chiffres n’est pas précisée.' },
-  autres_auxiliaires: { defaut: 'le poste réunit des professions que les comptes de la santé détaillent dans leur fiche des auxiliaires médicaux (psychologues, ergothérapeutes, psychomotriciens, diététiciens) ; le répertoire compte tous leurs libéraux, y compris pour une activité non remboursable.' },
-  audioprothesistes: { defaut: 'le montant couvre la vente d’audioprothèses par tous les distributeurs ; l’effectif compte les audioprothésistes inscrits au répertoire, libéraux ou salariés.' },
-  taxis_esane: { defaut: 'Ésane compte toutes les entreprises de taxi, conventionnées ou non, et toute leur activité.' },
-  grossistes: { defaut: 'l’ANSM donne un ordre de grandeur des autorisations de grossiste-répartiteur, qui portent sur des établissements, petits répartiteurs spécialisés compris.' },
-  grossistes_esane: { defaut: 'Ésane compte tout le commerce de gros de produits pharmaceutiques, dépositaires et autres grossistes compris, et non les seuls répartiteurs.' },
-  centres_sante: { defaut: 'nombre de centres et non de professionnels : les salariés des centres de santé ne sont pas publiés.' },
-  usld: { defaut: 'le bloc couvre aussi les soins aux personnes âgées et handicapées des établissements et services médico-sociaux ; les chiffres ne comptent que les unités de soins de longue durée des établissements de santé.' },
-  groupes_cliniques: { defaut: 'chiffres publiés par le groupe, pour toutes ses activités ; le montant du bloc est une part estimée des soins hospitaliers privés, honoraires des praticiens libéraux compris.', professions: 'chiffres publiés par le groupe, pour toutes ses activités ; le montant du bloc est une part estimée des rémunérations versées par les cliniques.' },
-  rpps_autres_salaries: { defaut: 'le RPPS compte aussi les salariés hors des établissements de santé et des cabinets (centres de santé, établissements médico-sociaux, industrie, enseignement…), dont les salaires ne sont pas dans le bloc.' },
-  infirmiers_salaries: { defaut: 'les infirmiers salariés sont ceux de tous les employeurs, établissements médico-sociaux et centres de santé compris, alors que le bloc ne compte que les salaires versés par les établissements de santé.' },
-  personnel_medical: { defaut: 'le personnel médical salarié de la SAE comprend aussi les pharmaciens et les chirurgiens-dentistes salariés, comptés dans d’autres blocs.' },
-  autres_ps: { defaut: 'les salariés des officines et des laboratoires (préparateurs, techniciens) ne sont pas comptés ; les libéraux sont ceux des professions dont l’effectif est publié une à une.' },
-  distribution: { defaut: 'Ésane compte toute l’activité des sous-classes, ventes non remboursables et commerce de gros hors répartition compris.' },
-  administratifs: { defaut: 'les secrétaires et assistants des cabinets libéraux, compris dans le bloc, ne sont pas comptés.' },
+
+// ---- Infirmières salariées des hôpitaux (base Tous salariés, DREES) ----
+function infirmieresHopital() {
+  const f = 'sources/drees-professions/demographie-infirmieres-salariees-2021-2023.csv';
+  const [tete, ...lignes] = lire(f).trim().split('\n').map(l => l.split(';'));
+  const i = Object.fromEntries(tete.map((c, k) => [c, k]));
+  const ligne = sec => lignes.find(l => l[i['Région']].startsWith('00-') && l[i['Département']].startsWith('00-') && l[i["Secteur d'activité"]] === sec && l[i['Spécialité']] === '0-Ensemble' && l[i['Sexe']] === '0-Ensemble' && l[i["Tranche d'âge"]] === '00-Ensemble');
+  const v = l => Object.fromEntries(tete.map((c, k) => [c, l[k]]).filter(([c]) => c.startsWith('effectif_')).map(([c, x]) => [c.slice(9), +x]));
+  const r = sec => enr(v(ligne(sec)), 'personnes', 'officiel', 'drees_demographie_ps', `${REF_DEMO} : infirmières salariées (Base Tous salariés), France hors Mayotte, secteur « ${sec.slice(2)} » (extrait ${f})`);
+  return { public: r('1-Hôpital public'), prive: r('2-Hôpital privé') };
+}
+
+// ---- Rémunérations des praticiens en clinique (DREES, comptes de la santé, édition 2026, fiche 09, tableau 2) ----
+const F09 = 'sources/drees-fiches/cns-2026-fiche09-extrait.txt';
+const CLINIQUE = { generalistes: ['Médecins généralistes', 408, 454, 'Médecins généralistes            408       454'], medecine: ['Spécialités de médecine', 2648, 2774, 'Spécialités de médecine         2 648     2 774'], chirurgie: ['Spécialités de chirurgie', 2052, 2178, 'Spécialités de chirurgie        2 052     2 178'], medico_chirurgicales: ['Spécialités médico-chirurgicales', 812, 834, '812       834'], plateaux: ['Spécialités de plateaux techniques', 287, 298, '287       298'], kines: ['Kinésithérapeutes', 160, 164, 'Kinésithérapeutes                160       164'], autres: ['Autres professionnels', 57, 54, 'Autres professionnels1            57        54'] };
+function clinique() {
+  const categories = {};
+  for (const [k, [libelle, a, b, texte]] of Object.entries(CLINIQUE)) {
+    doc(F09, texte);
+    categories[k] = { libelle, ...enr({ 2024: a, 2025: b }, 'M€', 'officiel', 'drees_cns_2026_ouvrage', `DREES, Les dépenses de santé en 2025, édition 2026, fiche 09, tableau 2 « Rémunérations des praticiens en clinique par catégorie », ligne « ${libelle} », p. 3 du PDF (extrait ${F09})`) };
+  }
+  // catégories de la fiche 09 qui correspondent à chaque bloc (à valider : rattachement des spécialités)
+  const correspondances = { agg_med: ['generalistes', 'medecine', 'chirurgie', 'medico_chirurgicales', 'plateaux'], mg: ['generalistes'], ms: ['medecine', 'chirurgie', 'medico_chirurgicales', 'plateaux'],
+    spec_cardiologie: ['medecine'], spec_dermatologie: ['medecine'], spec_pediatrie: ['medecine'], spec_psychiatrie: ['medecine'], spec_ophtalmologie: ['medico_chirurgicales'], spec_orl: ['medico_chirurgicales'], spec_gynecologie: ['medico_chirurgicales'],
+    spec_orthopedie: ['chirurgie'], spec_radiotherapie: ['plateaux'], imagerie: ['plateaux'], mk: ['kines'], sage_femmes: ['autres'], dentistes: ['autres'], orthophonistes: ['autres'], podologues: ['autres'] };
+  return { a_valider: true, categories, correspondances };
+}
+
+// ---- Champs (règle de l'audit, docs/audit-champs-fiches.md, § 3.4) ----
+// Cinq dimensions : population, activite, etablissements (liste ou null), territoire, temps.
+// « temps » : « annee » = convention de l'onglet (situation en fin d'année de la vue, ou année),
+// alignée sur l'année du montant ; tout autre valeur diffère.
+const c = (population, activite, etablissements = null, territoire = 'france_entiere', temps = 'annee') => ({ population, activite, etablissements, territoire, temps });
+const PUB = ['public', 'armees'], DG = ['non_lucratif_ex_dg'], OQN = ['non_lucratif_ex_oqn'];
+export const CHAMPS = {
+  // montants des blocs
+  m_hop_public: c('etablissements', 'csbm', PUB), m_hop_chu: c('etablissements', 'csbm', PUB), m_hop_public_espic: c('etablissements', 'csbm', [...PUB, ...DG]),
+  m_entite: c('etablissements', 'toutes_activites', ['public']),
+  m_espic: c('etablissements', 'csbm', [...DG, 'armees']), m_clcc: c('etablissements', 'csbm', ['clcc']),
+  m_cliniques: c('etablissements_et_praticiens', 'csbm', ['lucratif', ...OQN]), m_cliniques_ondam: c('etablissements', 'csbm', ['lucratif', ...OQN]),
+  m_groupe: c('groupe', 'csbm', null, 'france'), m_groupe_canada: c('groupe', 'csbm', null, 'groupe_canada_compris'),
+  m_med_cabinet: c('liberaux_cabinet', 'csbm'), m_med_tous_lieux: c('liberaux_tous_lieux', 'csbm'), m_med_cabinet_salaries: c('liberaux_cabinet_et_salaries_des_cabinets', 'csbm'), m_med_cabinet_centres: c('liberaux_cabinet_et_centres', 'csbm'),
+  m_imagerie: c('actes_imagerie_toutes_specialites', 'csbm'),
+  m_paramed_cabinet: c('liberaux_cabinet', 'csbm'), m_ide: c('infirmiers_liberaux', 'csbm'), m_auxiliaires: c('liberaux_cabinet_et_centres', 'csbm'), m_audio: c('audioprothesistes', 'csbm'),
+  m_ipa: c('ipa_liberales', 'csbm', null, 'france_entiere', 'annee_traitement'),
+  m_officines: c('officines', 'medicaments'), m_laboratoires: c('laboratoires', 'csbm'), m_transport_sanitaire: c('transporteurs_sanitaires', 'csbm'), m_taxis: c('taxis_conventionnes', 'csbm'),
+  m_opticiens: c('opticiens', 'csbm'), m_distrib_dm: c('distributeurs_dm', 'csbm'), m_grossistes: c('grossistes_repartiteurs', 'csbm'),
+  m_msp: c('msp_aci', 'aci'), m_cpts: c('cpts_aci', 'aci'), m_centres_sante: c('centres_sante', 'csbm'), m_sld: c('sld_sanitaire_et_medico_social', 'dcsi'),
+  // métiers de la vue « Professions » : rémunérations au titre de la CSBM (revenus libéraux, salaires des établissements de santé)
+  m_metier_liberal: c('liberaux_remuneres', 'csbm'), m_metier_salarie: c('salaries_etablissements_sante', 'csbm', [...PUB, ...DG, 'lucratif', ...OQN]),
+  m_metier: c('liberaux_et_salaries_etablissements_sante', 'csbm', [...PUB, ...DG, 'lucratif', ...OQN]),
+  // éléments des onglets
+  sae_public: c('etablissements', 'csbm_et_usld', PUB), sae_chu: c('etablissements', 'toutes_activites', ['public']), sae_public_espic: c('etablissements', 'csbm_et_usld', [...PUB, ...DG, ...OQN]),
+  sae_espic: c('etablissements', 'csbm_et_usld', [...DG, ...OQN]), sae_clcc: c('etablissements', 'csbm', ['clcc']), sae_lucratif: c('etablissements', 'csbm', ['lucratif']),
+  sae_metier: c('salaries_etablissements_sante', 'csbm_et_usld', [...PUB, ...DG, 'lucratif', ...OQN]),
+  rpps_med_liberaux: c('liberaux_tous_lieux', 'csbm'), rpps_liberaux_hors_csbm: c('liberaux_tous_lieux', 'csbm_et_hors_csbm'), rpps_liberaux_clinique: c('liberaux_tous_lieux', 'csbm'),
+  rpps_spec_tous_modes: c('medecins_tous_modes', 'csbm'), rpps_imagerie: c('radiologues_et_nucleaires_tous_modes', 'csbm'),
+  snds_ide: c('infirmiers_liberaux', 'csbm_et_hors_csbm'), adeli_liberaux: c('liberaux_tous_lieux', 'csbm'), rpps_audio: c('audioprothesistes', 'csbm'),
+  ordre_ipa: c('ipa_inscrites', 'csbm', null, 'france_entiere', 'date_non_precisee'),
+  rpps_officines: c('officines', 'toutes_activites'), esane_officines: c('officines', 'toutes_activites'), rpps_labo: c('pharmaciens_de_laboratoire', 'toutes_activites'), esane_labos: c('laboratoires', 'toutes_activites'),
+  esane_ambulances: c('transporteurs_sanitaires', 'toutes_activites'), cdc_taxis: c('taxis_conventionnes', 'csbm'), esane_taxis: c('taxis', 'toutes_activites'),
+  esane_optique: c('opticiens', 'toutes_activites'), esane_articles_medicaux: c('commerce_articles_medicaux', 'toutes_activites'),
+  ansm_grossistes: c('grossistes_repartiteurs', 'csbm'), esane_grossistes: c('commerce_gros_pharmaceutique', 'toutes_activites'),
+  structures_msp: c('msp_aci', 'aci'), structures_cpts: c('cpts_aci', 'aci'), structures_cds: c('centres_sante', 'csbm'), structures_usld: c('usld', 'csbm_et_usld'),
+  groupe: c('groupe', 'toutes_activites', null, 'france'), groupe_almaviva: c('groupe', 'toutes_activites', null, 'variable_selon_annee'),
+  // vue « Professions », métiers
+  rpps_metier_liberal: c('liberaux_tous_lieux', 'csbm_et_hors_csbm'), rpps_metier_hospitalier: c('salaries_hospitaliers_exclusifs', 'csbm_et_hors_csbm', [...PUB, ...DG, 'lucratif', ...OQN]),
+  snds_metier: c('infirmiers_liberaux', 'csbm_et_hors_csbm'), bts_hopital: c('salaries_etablissements_sante', 'csbm_et_usld', [...PUB, ...DG, 'lucratif', ...OQN], 'france_hors_mayotte'),
+  esane_metier: c('entreprises_et_salaries_sous_classe', 'toutes_activites'), adeli_metier: c('liberaux_tous_lieux', 'csbm_et_hors_csbm'),
+  rpps_metier_tous: c('liberaux_et_salaries_hospitaliers_exclusifs', 'csbm_et_hors_csbm', [...PUB, ...DG, 'lucratif', ...OQN]),
+  m_esane_metier: c('entreprises_et_salaries_sous_classe', 'csbm'), m_administratifs: c('salaries_etablissements_et_cabinets', 'csbm', [...PUB, ...DG, 'lucratif', ...OQN]),
+  m_sous_hosp: c('salaries', 'csbm', [...PUB, ...DG]), m_sous_clin: c('salaries', 'csbm', ['lucratif', ...OQN]), m_sous_tous: c('salaries', 'csbm', [...PUB, ...DG, 'lucratif', ...OQN]),
+  m_sous_hosp_medecins: c('medecins_salaries', 'csbm', [...PUB, ...DG]), m_sous_clin_medecins: c('medecins_salaries', 'csbm', ['lucratif', ...OQN]),
+  sae_sous_hosp: c('salaries', 'csbm_et_usld', [...PUB, ...DG, ...OQN]), sae_sous_clin: c('salaries', 'csbm', ['lucratif']), sae_sous_tous: c('salaries', 'csbm_et_usld', [...PUB, ...DG, 'lucratif', ...OQN]),
+  sae_sous_hosp_pm: c('personnel_medical_salarie', 'csbm_et_usld', [...PUB, ...DG, ...OQN]), sae_sous_clin_pm: c('personnel_medical_salarie', 'csbm', ['lucratif']),
+  ameli_honoraires: c('liberaux_tous_lieux', 'csbm'),
+  m_officines_titulaires: c('pharmaciens_titulaires', 'csbm'), m_officines_salaries: c('pharmaciens_salaries_officines', 'csbm'), m_labo_liberaux: c('biologistes_liberaux', 'csbm'), m_labo_salaries: c('biologistes_salaries', 'csbm'),
 };
+const MED = Object.fromEntries(['agg_med', 'mg', 'ms', 'spec_ophtalmologie', 'spec_orl', 'spec_anesthesie', 'spec_cardiologie', 'spec_dermatologie', 'spec_gynecologie', 'spec_pediatrie', 'spec_psychiatrie', 'spec_orthopedie', 'spec_radiotherapie'].map(id => [id, { defaut: 'm_med_cabinet', ondam: 'm_med_tous_lieux', professions: 'm_med_cabinet_salaries', organisme: 'm_med_cabinet_centres' }]));
+const CHU = Object.fromEntries(['chu_chr', 'autres.chu_chr', 'chu_aphp', 'chu_hcl', 'chu_aphm', 'chu_lille', 'chu_bordeaux', 'chu_montpellier', 'chu_nice', 'chu_dijon'].map(id => [id, { defaut: 'm_hop_chu', organisme: 'm_entite' }]));
+const m = defaut => ({ defaut });
+export const MONTANTS = {
+  agg_es_pub: { defaut: 'm_hop_public', ondam: 'm_hop_public_espic' }, ch: m('m_hop_public'), ...CHU,
+  agg_espic: m('m_espic'), espic: m('m_espic'), espic_hors_clcc: m('m_espic'), clcc: m('m_clcc'),
+  agg_es_priv: { defaut: 'm_cliniques', ondam: 'm_cliniques_ondam' }, cliniques: { defaut: 'm_cliniques', ondam: 'm_cliniques_ondam' },
+  ramsay_sante: m('m_groupe'), elsan: m('m_groupe'), vivalto_sante: m('m_groupe'), almaviva_sante: m('m_groupe_canada'),
+  ...MED, imagerie: { defaut: 'm_imagerie' },
+  mk: m('m_paramed_cabinet'), dentistes: m('m_paramed_cabinet'), sage_femmes: m('m_paramed_cabinet'), orthophonistes: m('m_paramed_cabinet'), podologues: m('m_paramed_cabinet'), agg_paramed: m('m_paramed_cabinet'),
+  ide: m('m_ide'), ipa: m('m_ipa'), orthoptistes: m('m_auxiliaires'), autres_auxiliaires: m('m_auxiliaires'), autres_ps: m('m_auxiliaires'), audio: m('m_audio'),
+  pharmacies: m('m_officines'), agg_pharma: m('m_officines'), labos: m('m_laboratoires'), agg_biologie: m('m_laboratoires'),
+  ambulances_vsl: m('m_transport_sanitaire'), taxis: m('m_taxis'), opticiens: m('m_opticiens'), distrib_dm: m('m_distrib_dm'), grossistes: m('m_grossistes'),
+  msp: m('m_msp'), cpts: m('m_cpts'), cds_medicaux: m('m_centres_sante'), cds_dentaires: m('m_centres_sante'), cds_infirmiers: m('m_centres_sante'), sld: m('m_sld'),
+  // métiers : montant de la profession, de l'exercice, ou de la sous-profession (selon son exercice)
+  metier: m('m_metier'), metier_liberal: m('m_metier_liberal'), metier_salarie: m('m_metier_salarie'),
+  ...Object.fromEntries(['met_transports', 'met_transports@liberal', 'met_transports@salarie', 'met_tr_entrepreneurs', 'met_tr_salaries', 'met_distribution', 'met_distribution@liberal', 'met_distribution@salarie', 'met_dis_independants', 'met_dis_salaries'].map(id => [id, m('m_esane_metier')])),
+  met_administratifs: m('m_administratifs'),
+  ...Object.fromEntries(['met_sf_hospitalieres', 'met_ide_hospitaliers', 'met_as_hospitaliers', 'met_aps_hospitaliers', 'met_adm_hospitaliers', 'met_cd_hospitaliers', 'met_ph_hospitaliers'].map(id => [id, m('m_sous_hosp')])),
+  ...Object.fromEntries(['met_sf_cliniques', 'met_ide_cliniques', 'met_as_cliniques', 'met_aps_cliniques', 'met_adm_cliniques'].map(id => [id, m('m_sous_clin')])),
+  met_med_hospitaliers: m('m_sous_hosp_medecins'), met_med_cliniques: m('m_sous_clin_medecins'), met_med_internes: m('m_sous_tous'),
+  met_ph_titulaires: m('m_officines_titulaires'), met_ph_officines: m('m_officines_salaries'), met_ph_biologistes_liberaux: m('m_labo_liberaux'), met_ph_laboratoires: m('m_labo_salaries'),
+};
+
+// ---- Encarts « Champ différent du bloc » (textes à valider par l'auteur) ----
+// textes : par périmètre (defaut, csbm, dcsi, ondam, professions, organisme ; null : pas d'encart) ;
+// dimensions : dimensions de champ que la phrase nomme (src/champs.js), par périmètre si elles diffèrent.
+const E = (textes, dimensions) => ({ textes, dimensions: Array.isArray(dimensions) ? { defaut: dimensions } : dimensions });
+const ENCARTS = {
+  hopitaux_publics: E({ defaut: 'les effectifs comprennent les unités de soins de longue durée, dont les soins sont comptés hors de la CSBM.', dcsi: 'les effectifs comprennent les unités de soins de longue durée, dont les soins sont comptés dans le bloc « Soins de longue durée ».', professions: 'les effectifs comprennent le personnel des unités de soins de longue durée, dont les salaires ne sont pas dans le bloc.' }, ['activite']),
+  hopitaux_chu: E({ defaut: 'les effectifs comprennent les unités de soins de longue durée, dont les soins sont comptés hors de la CSBM ; le montant comprend en outre une part estimée des hôpitaux des armées, que ces effectifs ne comptent pas.', dcsi: 'les effectifs comprennent les unités de soins de longue durée, dont les soins sont comptés dans le bloc « Soins de longue durée » ; le montant comprend en outre une part estimée des hôpitaux des armées, que ces effectifs ne comptent pas.', professions: 'les effectifs comprennent le personnel des unités de soins de longue durée, dont les salaires ne sont pas dans le bloc ; le montant comprend en outre une part estimée des salaires des hôpitaux des armées, que ces effectifs ne comptent pas.' }, ['activite', 'etablissements']),
+  hopitaux_publics_ondam: E({ defaut: 'les effectifs comprennent les unités de soins de longue durée, hors de l’assiette du bloc, et les établissements non lucratifs financés comme les cliniques, comptés dans « Établissements privés ».' }, ['activite', 'etablissements']),
+  non_lucratifs: E({ defaut: 'le montant ne couvre que les établissements non lucratifs financés comme le secteur public ; les effectifs comprennent aussi ceux financés comme les cliniques (dialyse, soins médicaux et de réadaptation…), comptés avec les cliniques, et les unités de soins de longue durée, comptées hors de la CSBM.', dcsi: 'le montant ne couvre que les établissements non lucratifs financés comme le secteur public ; les effectifs comprennent aussi ceux financés comme les cliniques (dialyse, soins médicaux et de réadaptation…), comptés avec les cliniques, et les unités de soins de longue durée, comptées dans le bloc « Soins de longue durée ».', professions: 'le montant ne couvre que les salaires des établissements non lucratifs financés comme le secteur public ; les effectifs comprennent aussi ceux financés comme les cliniques et le personnel des unités de soins de longue durée.' }, ['activite', 'etablissements']),
+  cliniques: E({ defaut: 'le montant comprend les établissements non lucratifs financés comme les cliniques et les honoraires des praticiens libéraux ; les effectifs salariés ne comptent que les établissements à but lucratif.', ondam: 'le montant comprend les établissements non lucratifs financés comme les cliniques ; les effectifs ne comptent que les établissements à but lucratif.', professions: 'le montant comprend les rémunérations versées par les établissements non lucratifs financés comme les cliniques et les honoraires des praticiens libéraux ; les effectifs salariés ne comptent que les établissements à but lucratif.' }, { defaut: ['population', 'etablissements'], ondam: ['etablissements'] }),
+  groupes_cliniques: E({ defaut: 'chiffres publiés par le groupe pour toutes ses activités ; le montant du bloc est une part estimée des soins hospitaliers privés.', professions: 'chiffres publiés par le groupe pour toutes ses activités ; le montant du bloc est une part estimée des rémunérations versées par les cliniques.' }, ['activite']),
+  groupe_almaviva: E({ defaut: 'chiffres publiés par le groupe pour toutes ses activités, Canada compris certaines années et non d’autres, alors que le montant du bloc rapporte au groupe entier une part estimée des soins hospitaliers privés.', professions: 'chiffres publiés par le groupe pour toutes ses activités, Canada compris certaines années et non d’autres, alors que le montant du bloc rapporte au groupe entier une part estimée des rémunérations versées par les cliniques.' }, ['activite', 'territoire']),
+  medecins_cliniques: E({ defaut: 'l’effectif compte tous les libéraux, y compris pour leur activité en clinique, dont les honoraires sont comptés avec les cliniques privées.', professions: 'l’effectif compte tous les libéraux, y compris pour leur activité en clinique, dont les honoraires sont rattachés au bloc des cliniques ; le montant comprend les salaires du personnel des cabinets, qui ne sont pas comptés.', organisme: 'l’effectif compte les libéraux, y compris pour leur activité en clinique ; le montant retient les soins en cabinet et en centre de santé.' }, ['population']),
+  specialite_tous_modes: E({ defaut: 'l’effectif compte tous les médecins de la spécialité, libéraux et salariés, le RPPS ne publiant pas le mode d’exercice par spécialité détaillée ; le montant ne retient que l’activité libérale.' }, ['population']),
+  imagerie: E({ defaut: 'le montant couvre les actes et forfaits techniques d’imagerie libérale de toutes les spécialités ; l’effectif compte les radiologues et les médecins nucléaires, libéraux et salariés, le RPPS ne publiant pas le mode d’exercice par spécialité détaillée.' }, ['population']),
+  kines: E({ defaut: 'l’effectif comprend l’activité en clinique, comptée avec les cliniques privées, et la kinésithérapie à domicile classée hors CSBM.', dcsi: 'l’effectif comprend l’activité en clinique, comptée avec les cliniques privées, et la kinésithérapie à domicile classée en soins de longue durée.' }, ['population', 'activite']),
+  dentistes: E({ defaut: 'l’effectif comprend l’activité en clinique et les examens de prévention, comptés hors de ce bloc.' }, ['population', 'activite']),
+  paramed_clinique: E({ defaut: 'l’effectif comprend l’activité en clinique, comptée avec les cliniques privées.' }, ['population']),
+  paramed: E({ defaut: 'les effectifs sont ceux des professions publiées une à une ; ils comprennent aussi l’activité en clinique et les soins classés hors CSBM.', dcsi: 'les effectifs sont ceux des professions publiées une à une ; ils comprennent aussi l’activité en clinique et les soins classés en soins de longue durée.' }, ['population', 'activite']),
+  infirmiers: E({ defaut: 'l’effectif comprend l’activité de ces infirmiers auprès des personnes dépendantes, que les comptes de la santé classent en soins de longue durée, hors CSBM.', dcsi: 'l’effectif comprend l’activité de ces infirmiers auprès des personnes dépendantes, comptée dans le bloc « Soins de longue durée ».' }, ['activite']),
+  ipa: E({ defaut: 'le bloc ne couvre que les IPA libérales, en année de traitement des remboursements ; l’Ordre publie aussi l’ensemble des IPA inscrites, et la date de ses chiffres n’est pas précisée.' }, ['population', 'temps']),
+  auxiliaires: E({ defaut: 'l’effectif compte les libéraux inscrits au répertoire, y compris pour leur activité en clinique ; le montant retient les soins en cabinet et en centre de santé.' }, ['population']),
+  autres_auxiliaires: E({ defaut: 'le poste réunit des professions que les comptes de la santé détaillent dans leur fiche des auxiliaires médicaux (psychologues, ergothérapeutes, psychomotriciens, diététiciens) ; l’effectif compte leurs libéraux inscrits au répertoire, y compris pour leur activité en clinique.' }, ['population']),
+  pharmacies: E({ defaut: 'les officines, leurs pharmaciens et leurs salariés vendent aussi des dispositifs médicaux et des produits hors CSBM ; le montant ne retient que les médicaments.', professions: 'les officines et leurs pharmaciens vendent aussi des dispositifs médicaux et des produits hors CSBM, alors que le bloc ne retient que les rémunérations au titre des médicaments.' }, ['activite']),
+  laboratoires: E({ defaut: 'les médecins biologistes ne sont pas comptés, le RPPS ne les isolant pas par mode d’exercice, et les entreprises comptent toute leur activité, y compris les analyses facturées en clinique et les dépistages, comptés hors de ce bloc.' }, ['population', 'activite']),
+  esane_activite: E({ defaut: 'les entreprises et leurs salariés couvrent toute l’activité de la sous-classe, au-delà de la consommation de soins et de biens médicaux.' }, ['activite']),
+  distrib_dm: E({ defaut: 'les entreprises et leurs salariés couvrent toute l’activité de la sous-classe, au-delà de la consommation de soins et de biens médicaux, y compris la vente de prothèses auditives, comptée dans le bloc des audioprothésistes.' }, ['population', 'activite']),
+  taxis_esane: E({ defaut: 'Ésane compte toutes les entreprises de taxi, conventionnées ou non, et toute leur activité.' }, ['population', 'activite']),
+  grossistes_esane: E({ defaut: 'Ésane compte tout le commerce de gros de produits pharmaceutiques, dépositaires et autres grossistes compris, et toute son activité.' }, ['population', 'activite']),
+  usld: E({ defaut: 'le bloc couvre aussi les soins aux personnes âgées et handicapées des établissements et services médico-sociaux ; les chiffres ne comptent que les unités de soins de longue durée des établissements de santé.' }, ['population', 'activite']),
+  // vue « Professions », métiers
+  metier_rpps: E({ defaut: 'le RPPS ne compte pas les internes, dont la rémunération est dans le bloc, et compte toute l’activité des libéraux et des salariés hospitaliers, y compris hors CSBM ; les autres salariés ne sont pas retenus.' }, ['population', 'activite']),
+  metier_liberal: E({ defaut: 'l’effectif compte tous les libéraux et mixtes inscrits, pour toute leur activité, y compris hors CSBM.' }, ['population', 'activite']),
+  metier_salarie: E({ defaut: 'le RPPS ne compte que les salariés exclusivement hospitaliers, sans les internes, et pour toute leur activité.' }, ['population', 'activite', 'etablissements']),
+  metier_infirmiers: E({ defaut: 'le bloc réunit les infirmiers libéraux et les salariés des établissements de santé ; chaque tableau n’en compte qu’une partie : les libéraux pour toute leur activité, y compris auprès des personnes dépendantes hors CSBM, et les salariées des hôpitaux publics et privés, en France hors Mayotte, unités de soins de longue durée comprises.' }, ['population', 'activite', 'etablissements', 'territoire']),
+  metier_sae: E({ defaut: 'les ETP de la SAE comprennent le personnel des unités de soins de longue durée, dont les salaires ne sont pas dans le bloc.' }, ['activite']),
+  metier_autres_ps: E({ defaut: 'les salariés des officines et des laboratoires (préparateurs, techniciens) ne sont pas comptés ; les libéraux sont ceux des professions publiées une à une, pour toute leur activité ; les ETP hospitaliers comprennent les unités de soins de longue durée.' }, ['population', 'activite', 'etablissements']),
+  metier_esane: E({ defaut: 'les entreprises et leurs salariés couvrent toute l’activité des sous-classes, au-delà de la consommation de soins et de biens médicaux.' }, ['population', 'activite', 'etablissements']),
+  metier_administratifs: E({ defaut: 'les secrétaires et assistants des cabinets libéraux, compris dans le bloc, ne sont pas comptés ; les ETP comprennent le personnel des unités de soins de longue durée.' }, ['population', 'activite']),
+  sous_sae: E({ defaut: 'les ETP de la SAE comprennent le personnel des unités de soins de longue durée ; pour le personnel médical, ils comprennent aussi les pharmaciens et les chirurgiens-dentistes salariés ; les établissements non lucratifs y comprennent ceux financés comme les cliniques, les cliniques n’y comprennent pas ces derniers.' }, ['population', 'activite', 'etablissements']),
+  honoraires_ameli: E({ defaut: 'les honoraires et l’effectif de l’Assurance Maladie comprennent l’activité en clinique, que le montant du bloc ne retient pas.' }, ['population']),
+  metier_officines: E({ defaut: 'les pharmaciens d’officine exercent aussi pour des produits hors CSBM.' }, ['population', 'activite']),
+};
+// Note de champ identique (aucun écart) : fiche d'organisme des CHU nommés.
+const NOTES_CHAMP = { meme_entite: 'Même entité juridique que le montant de cette fiche, toutes activités comprises.' };
 
 export function construire() {
   const S = structures();
@@ -246,7 +371,17 @@ export function construire() {
       ipa: { champ: 'Infirmiers en pratique avancée : libéraux en exercice (Cour des comptes, fin août 2022), puis libéraux et mixtes inscrits au tableau de l’Ordre national des infirmiers, et ensemble des IPA inscrites (chiffres de l’Ordre cités par le Sénat en avril 2025).', exercice: 'liberal', lignes: [{ libelle: 'IPA libérales ou mixtes', suite: S.ipa_liberales }, ligne('Ensemble des IPA inscrites', S.ipa_toutes)] },
       usld: { champ: 'Unités de soins de longue durée des établissements de santé (SAE, DREES), France entière, service de santé des armées compris : lits installés au 31 décembre (publiés) ; unités : entités répondant au bordereau avec au moins un lit (calcul du site).', lignes: [{ libelle: 'Lits', suite: S.usld_lits }, ligne('Unités (entités répondantes)', S.usld_unites)] },
     },
-    encarts: Object.fromEntries(Object.entries(ENCARTS).map(([k, textes]) => [k, { textes, a_valider: true }])),
+    infirmieres_hopital: infirmieresHopital(),
+    clinique: clinique(),
+    champs: CHAMPS,
+    // onglet Détail : champ déclaré du ratio par professionnel (RPPS, 1er janvier N+1) et des honoraires par praticien (data.ameli)
+    elements_detail: {
+      professionnel: { agg_med: { declaration: 'rpps_med_liberaux', encart: 'medecins_cliniques' }, mg: { declaration: 'rpps_med_liberaux', encart: 'medecins_cliniques' }, ms: { declaration: 'rpps_med_liberaux', encart: 'medecins_cliniques' }, mk: { declaration: 'rpps_liberaux_hors_csbm', encart: 'kines' }, sage_femmes: { declaration: 'rpps_liberaux_clinique', encart: 'paramed_clinique' }, dentistes: { declaration: 'rpps_liberaux_hors_csbm', encart: 'dentistes' } },
+      honoraires: { '*': { declaration: 'ameli_honoraires', encart: 'honoraires_ameli' } },
+    },
+    montants: MONTANTS,
+    encarts: Object.fromEntries(Object.entries(ENCARTS).map(([k, e]) => [k, { ...e, a_valider: true }])),
+    notes_champ: { textes: NOTES_CHAMP, a_valider: true },
   };
 }
 

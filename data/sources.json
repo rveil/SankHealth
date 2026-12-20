@@ -1116,8 +1116,8 @@
       "titre": "Les dépenses de santé en 2025 — Résultats des comptes de la santé — Édition 2026 (Panoramas de la DREES)",
       "edition": "Édition 2026, parue le 1er octobre 2026 (PDF de 265 pages, créé le 30 septembre 2026)",
       "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-09/Les%20d%C3%A9penses%20de%20sant%C3%A9%20en%202025_1.pdf",
-      "date_consultation": "2026-12-08",
-      "consultations": ["2026-12-07", "2026-12-08"],
+      "date_consultation": "2026-12-20",
+      "consultations": ["2026-12-07", "2026-12-08", "2026-12-20"],
       "note": "Décomposition de chaque offreur par mode de rémunération : fiches 9, 11 à 16 et 18 à 21 (tableaux cités par chaque valeur, numéros de page du PDF de l’ouvrage). Extrait des pages dans sources/drees-fiches/cns-2026-ouvrage-remunerations-extrait.txt (voir LISEZMOI). Licence Ouverte 2.0 (Etalab)."
     },
     "plfss_2026_annexe6": {

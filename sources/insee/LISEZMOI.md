@@ -94,3 +94,7 @@ Mentions légales du site de l'Insee (https://www.insee.fr/fr/information/200846
 ## `esane-2023-4932Z-4646Z-extrait.txt` (version 0.78.0)
 
 Même fichier que `esane-2023-caracteristiques-extrait.csv` (https://www.insee.fr/fr/statistiques/fichier/8611562/DD_esane23m23ep_caracteristiques.xlsx, SHA-256 `566d44b2d794e1432e328ac5fcaa1e74499db3d0ea45222a43df16938d7de8b7`, téléchargé de nouveau le 20 décembre 2026), onglet `princ_caract` : lignes 1, 3, 7, 8, 10, 12 (en-têtes, champ, source), 893 (4646Z, commerce de gros de produits pharmaceutiques) et 1051 (4932Z, transports de voyageurs par taxis), préfixées de leur numéro, cellules séparées par « ; ». Empreinte de l'extrait : `be0c45cd73c480c19a370ae39834fc373054c386d5ae1c6272355d448b55e4a8`. Licence Ouverte v2.0 (Etalab), mention « Source : Insee ».
+
+## `naf-47-74Z-extrait.txt` (version 0.78.0)
+
+Page de la sous-classe 47.74Z de la NAF rév. 2 (https://www.insee.fr/fr/metadonnees/nafr2/sousClasse/47.74Z, « Dernière mise à jour le : 19/12/2025 »), téléchargée le 20 décembre 2026 (empreinte de la page HTML : `bc044842c8fdd0a5bdb3397fe33b1e932a0b8f68182b4fec5efad414479913b4`) ; texte de la page sans balises, de l'intitulé de la sous-classe à sa définition. La sous-classe comprend « la vente au détail de prothèses auditives » : les entreprises et salariés Ésane 4774Z comptent donc aussi les audioprothésistes. Empreinte de l'extrait : `7a8f7c46edb7e6911a9009bab563ad631dfb24fc3f718ab5efa248b2cbeca459`. Licence Ouverte v2.0 (Etalab).
