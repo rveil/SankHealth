@@ -1341,8 +1341,9 @@
       "titre": "La complémentaire santé — Acteurs, bénéficiaires, garanties — édition 2026 : fiche 14 « Le reste à charge des personnes après remboursement par l’assurance maladie complémentaire » ; fiche 15 « Le poids de la santé dans le revenu des ménages »",
       "edition": "Édition 2026 (5 novembre 2026), modèle de microsimulation Ines-Omar 2023",
       "url": "https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse/panoramas-de-la-drees/261105_complementaire-sante",
-      "date_consultation": "2026-12-11",
-      "note": "PDF des fiches 14 à 16 fourni par l’auteur. Champ : France métropolitaine, ménages ordinaires, dépense de santé individualisable et présentée au remboursement de l’assurance maladie obligatoire. Valeurs relevées dans sources/drees-complementaire/ (voir LISEZMOI). Licence Ouverte 2.0."
+      "date_consultation": "2026-12-20",
+      "consultations": ["2026-12-11", "2026-12-20"],
+      "note": "Consultation du 20 décembre 2026 : fichiers de données XLSX des fiches 14 et 15 (page du panorama, rubrique « Données »), dont la fiche 14, graphique 6 (reste à charge après complémentaire par poste et dixième de niveau de vie), extrait dans sources/drees-complementaire/. PDF des fiches 14 à 16 fourni par l’auteur. Champ : France métropolitaine, ménages ordinaires, dépense de santé individualisable et présentée au remboursement de l’assurance maladie obligatoire. Valeurs relevées dans sources/drees-complementaire/ (voir LISEZMOI). Licence Ouverte 2.0."
     },
     "dgddi_historique_a129": {
       "libelle": "Douanes (DGDDI) — Le chiffre du commerce extérieur : séries longues annuelles par produit (A129)",

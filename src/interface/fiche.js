@@ -25,6 +25,8 @@ import { encartElement, elementDetail } from '../encarts.js';
 import { prescriptionsDuBloc, depassementsDuBloc } from '../reperes.js';
 import { comptesBranche } from '../branche-maladie.js';
 import { ComptesBranche } from './branche-maladie.js';
+import { racParPoste, tsa, rapprochementSpecialistes } from '../reperes-financeurs.js';
+import { RacParPoste, RapprochementSpecialistes } from './reperes-financeurs.js';
 import { Panneau } from './panneau.js';
 import { PRORATA } from '../filtres.js';
 import { estOrganisme, decomposerEntite, idEntiteOrganisme } from '../organismes.js';
@@ -160,7 +162,10 @@ export function contenuFiche(app, id) {
     reperes: amontCsbm(S.perimetre) && !niveau2 ? reperesDuNoeud(donnees, id, S.year, n.value) : null,
     // comptes de la branche maladie (lot 0.79) : fiche de la Sécurité sociale
     branche: comptesBranche(donnees, S.year, { id, perimetre: S.perimetre }),
-    sources: [...new Set([...(metier ? metier.sources : []), ...(effectifs ? effectifs.sources : []), ...(['cliniques', 'agg_es_priv'].includes(id) && ['csbm', 'dcsi', 'etablissements'].includes(S.perimetre) && donnees.effectifs && donnees.effectifs.non_lucratifs_ex_oqn ? [donnees.effectifs.non_lucratifs_ex_oqn.source] : []), ...(['csbm', 'dcsi', 'professions', 'etablissements'].includes(S.perimetre) ? ((remunerationsClinique(donnees, id, S.year) || {}).sources || []) : []), ...((prescriptionsDuBloc(donnees, id, S.year, S.perimetre) || {}).sources || []), ...((structureFinancement(donnees, id, S.perimetre) || {}).sources || []), ...((depassementsDuBloc(donnees, id, S.year, S.perimetre) || {}).sources || []), ...[(comptesBranche(donnees, S.year, { id, perimetre: S.perimetre }) || {}).source].filter(Boolean), ...(secteurs ? secteurs.sources : []), ...(niveau2 ? niveau2.sources : []), ...(amontCsbm(S.perimetre) ? sourcesDesReperes(donnees, id) : []), ...(finInfo ? finInfo.sources : []), ...(modes && modes.source ? [modes.source] : []), ...sourcesFiche(modele, n, texte, S.perimetre), ...sourcesOrganismes])].map(s => ({ id: s, ...donnees.sources.sources[s], ecran: s === 'ameli_prescriptions' && !texte.sources.includes(s) })).filter(s => s.libelle),
+    // reste à charge après complémentaire par poste (fiche des ménages) ; rapprochement des honoraires (spécialistes)
+    racPoste: id === 'menages' ? racParPoste(donnees, S.perimetre) : null,
+    rapprochement: rapprochementSpecialistes(donnees, id, S.perimetre),
+    sources: [...new Set([...(metier ? metier.sources : []), ...(effectifs ? effectifs.sources : []), ...(['cliniques', 'agg_es_priv'].includes(id) && ['csbm', 'dcsi', 'etablissements'].includes(S.perimetre) && donnees.effectifs && donnees.effectifs.non_lucratifs_ex_oqn ? [donnees.effectifs.non_lucratifs_ex_oqn.source] : []), ...(['csbm', 'dcsi', 'professions', 'etablissements'].includes(S.perimetre) ? ((remunerationsClinique(donnees, id, S.year) || {}).sources || []) : []), ...((prescriptionsDuBloc(donnees, id, S.year, S.perimetre) || {}).sources || []), ...((structureFinancement(donnees, id, S.perimetre) || {}).sources || []), ...((depassementsDuBloc(donnees, id, S.year, S.perimetre) || {}).sources || []), ...[(comptesBranche(donnees, S.year, { id, perimetre: S.perimetre }) || {}).source].filter(Boolean), ...[id === 'menages' ? (racParPoste(donnees, S.perimetre) || {}).source : null, id === 'amc' ? (tsa(donnees, S.year, S.perimetre) || {}).source : null].filter(Boolean), ...((rapprochementSpecialistes(donnees, id, S.perimetre) || {}).sources || []), ...(secteurs ? secteurs.sources : []), ...(niveau2 ? niveau2.sources : []), ...(amontCsbm(S.perimetre) ? sourcesDesReperes(donnees, id) : []), ...(finInfo ? finInfo.sources : []), ...(modes && modes.source ? [modes.source] : []), ...sourcesFiche(modele, n, texte, S.perimetre), ...sourcesOrganismes])].map(s => ({ id: s, ...donnees.sources.sources[s], ecran: s === 'ameli_prescriptions' && !texte.sources.includes(s) })).filter(s => s.libelle),
     // sources de vérification (version 0.28.0) et écarts signalés sur la page « Écarts et incohérences »
     verifications: verificationsDuBloc(donnees, id, S.year),
     ecartsSignales: ecartsDuBloc(donnees, id),
@@ -458,6 +463,12 @@ function mettreEnForme(app, x) {
     texte: `${fmt(dp.valeur)} en ${dp.annee}${dp.exacte ? '' : ' (dernière année publiée)'}, ${pct(dp.part, 1)} des honoraires (${pct(dp.serie[0].part, 1)} en ${dp.serie[0].annee})`,
     note: `Dépassements perçus en cabinet et en clinique, tous secteurs conventionnels, par ${dp.categories.length > 1 ? 'ces catégories de médecins' : 'cette catégorie de médecins'} libéraux : ${dp.serie.map(s => `${s.annee} : ${fmt(s.valeur)} (${pct(s.part, 1)})`).join(' ; ')}. Part rapportée aux honoraires totaux, dépassements compris (calculée). Assurance Maladie, data.ameli.fr, jeu « honoraires ».`,
     statut: dp.statut });
+  // repère hors champ (lot 0.79) : taxe de solidarité additionnelle, fiche des complémentaires
+  const ts = x.idEntite === 'amc' ? tsa(app.props.donnees, S.year, S.perimetre) : null;
+  if (ts) lignes.push({ id: 'tsa', libelle: 'Taxe de solidarité additionnelle', encart: ts.encart,
+    texte: `${fmt(ts.valeur)} en ${ts.annee}${ts.exacte ? '' : ' (dernière année publiée)'}${ts.premiere.annee < ts.annee ? ` (${fmt(ts.premiere.valeur)} en ${ts.premiere.annee})` : ''}`,
+    note: `Taxe sur les cotisations des contrats de complémentaire santé : ligne « Taxe de solidarité additionnelle » des produits nets de la CNAM-Maladie, Commission des comptes de la sécurité sociale (${ts.reference}).`,
+    statut: ts.statut });
   const ho = ra.honoraires;
   if (ho) for (const [i, h] of ho.lignes.entries()) {
     lignes.push({ encart: i ? null : encartDe('honoraires'),
@@ -598,6 +609,8 @@ export function contenusOnglets(fiche, app) {
     fiche.reperes ? html`<${Reperes} r=${fiche.reperes} sources=${app ? app.props.donnees.sources : {}} annee=${app ? app.state.year : null} />` : null,
     fiche.organismes && app ? html`<${ParOrganisme} dec=${fiche.organismes} app=${app} />` : null,
     fiche.branche && app ? html`<${ComptesBranche} b=${fiche.branche} sources=${app.props.donnees.sources} />` : null,
+    fiche.racPoste && app ? html`<${RacParPoste} r=${fiche.racPoste} sources=${app.props.donnees.sources} />` : null,
+    fiche.rapprochement && app ? html`<${RapprochementSpecialistes} r=${fiche.rapprochement} sources=${app.props.donnees.sources} />` : null,
     fluxFinance ? null : flux,
   ];
   const sources = [

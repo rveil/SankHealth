@@ -1,5 +1,5 @@
 {
-  "description": "Repères hors champ du lot 0.79 (outils/importer-reperes.mjs, docs/contenus-non-affiches.md) : prescriptions des médecins libéraux par poste et dépassements d’honoraires par spécialité (data.ameli) ; champs et encarts de ces éléments (règle de l’audit des champs).",
+  "description": "Repères hors champ du lot 0.79 (outils/importer-reperes.mjs, docs/contenus-non-affiches.md) : prescriptions des médecins libéraux par poste et dépassements d’honoraires par spécialité (data.ameli) ; reste à charge après complémentaire par poste et dixième de niveau de vie (DREES) ; champs et encarts de ces éléments (règle de l’audit des champs).",
   "a_valider": true,
   "prescriptions": {
     "postes": {
@@ -1434,7 +1434,202 @@
       }
     }
   },
+  "rac_par_poste": {
+    "categories": ["ensemble", "D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8", "D9", "D10"],
+    "postes": {
+      "optique": {
+        "libelle": "Optique",
+        "valeurs": {
+          "ensemble": 32.08,
+          "D1": 22.33,
+          "D2": 19.6,
+          "D3": 27.78,
+          "D4": 24.4,
+          "D5": 28.78,
+          "D6": 34.48,
+          "D7": 35.79,
+          "D8": 39.56,
+          "D9": 38.41,
+          "D10": 49.61
+        },
+        "unite": "€ par personne",
+        "annee": 2023,
+        "statut": "officiel",
+        "source": "drees_complementaire_2026",
+        "reference": "DREES, La complémentaire santé, édition 2026, fiche 14, graphique 6 (p. 109), série « Optique » : fichier de données de la fiche (XLSX, onglet « Fiche 14 - Graphique 6 »), extrait sources/drees-complementaire/cs26-fiche14-graphique6.csv",
+        "date_controle": "2026-12-20"
+      },
+      "medecins": {
+        "libelle": "Médecins",
+        "valeurs": {
+          "ensemble": 27.55,
+          "D1": 10.57,
+          "D2": 15.57,
+          "D3": 19.03,
+          "D4": 23.06,
+          "D5": 23.65,
+          "D6": 27.23,
+          "D7": 27.81,
+          "D8": 31.54,
+          "D9": 36.72,
+          "D10": 60.3
+        },
+        "unite": "€ par personne",
+        "annee": 2023,
+        "statut": "officiel",
+        "source": "drees_complementaire_2026",
+        "reference": "DREES, La complémentaire santé, édition 2026, fiche 14, graphique 6 (p. 109), série « Médecins » : fichier de données de la fiche (XLSX, onglet « Fiche 14 - Graphique 6 »), extrait sources/drees-complementaire/cs26-fiche14-graphique6.csv",
+        "date_controle": "2026-12-20"
+      },
+      "protheses_dentaires": {
+        "libelle": "Prothèses dentaires",
+        "valeurs": {
+          "ensemble": 24.49,
+          "D1": 7.31,
+          "D2": 15.13,
+          "D3": 17.04,
+          "D4": 18.59,
+          "D5": 20.98,
+          "D6": 31.36,
+          "D7": 27.36,
+          "D8": 30.21,
+          "D9": 32.27,
+          "D10": 44.67
+        },
+        "unite": "€ par personne",
+        "annee": 2023,
+        "statut": "officiel",
+        "source": "drees_complementaire_2026",
+        "reference": "DREES, La complémentaire santé, édition 2026, fiche 14, graphique 6 (p. 109), série « Prothèses dentaires » : fichier de données de la fiche (XLSX, onglet « Fiche 14 - Graphique 6 »), extrait sources/drees-complementaire/cs26-fiche14-graphique6.csv",
+        "date_controle": "2026-12-20"
+      },
+      "autres": {
+        "libelle": "Autres (médicaments, etc.)",
+        "valeurs": {
+          "ensemble": 29.76,
+          "D1": 19.2,
+          "D2": 27.78,
+          "D3": 31.09,
+          "D4": 29.96,
+          "D5": 27.97,
+          "D6": 31.24,
+          "D7": 31.76,
+          "D8": 28.2,
+          "D9": 33.83,
+          "D10": 36.57
+        },
+        "unite": "€ par personne",
+        "annee": 2023,
+        "statut": "officiel",
+        "source": "drees_complementaire_2026",
+        "reference": "DREES, La complémentaire santé, édition 2026, fiche 14, graphique 6 (p. 109), série « Autres (médicaments, etc.) » : fichier de données de la fiche (XLSX, onglet « Fiche 14 - Graphique 6 »), extrait sources/drees-complementaire/cs26-fiche14-graphique6.csv",
+        "date_controle": "2026-12-20"
+      },
+      "hopital": {
+        "libelle": "Hôpital public et privé",
+        "valeurs": {
+          "ensemble": 13.27,
+          "D1": 8.34,
+          "D2": 10.51,
+          "D3": 6.8,
+          "D4": 12.75,
+          "D5": 11.41,
+          "D6": 14.21,
+          "D7": 14.28,
+          "D8": 11.73,
+          "D9": 16.44,
+          "D10": 26.28
+        },
+        "unite": "€ par personne",
+        "annee": 2023,
+        "statut": "officiel",
+        "source": "drees_complementaire_2026",
+        "reference": "DREES, La complémentaire santé, édition 2026, fiche 14, graphique 6 (p. 109), série « Hôpital public et privé » : fichier de données de la fiche (XLSX, onglet « Fiche 14 - Graphique 6 »), extrait sources/drees-complementaire/cs26-fiche14-graphique6.csv",
+        "date_controle": "2026-12-20"
+      },
+      "protheses_auditives": {
+        "libelle": "Prothèses auditives",
+        "valeurs": {
+          "ensemble": 10.56,
+          "D1": 2.96,
+          "D2": 7.36,
+          "D3": 7.04,
+          "D4": 4.55,
+          "D5": 12.61,
+          "D6": 6.64,
+          "D7": 9.89,
+          "D8": 17.66,
+          "D9": 17.47,
+          "D10": 19.44
+        },
+        "unite": "€ par personne",
+        "annee": 2023,
+        "statut": "officiel",
+        "source": "drees_complementaire_2026",
+        "reference": "DREES, La complémentaire santé, édition 2026, fiche 14, graphique 6 (p. 109), série « Prothèses auditives » : fichier de données de la fiche (XLSX, onglet « Fiche 14 - Graphique 6 »), extrait sources/drees-complementaire/cs26-fiche14-graphique6.csv",
+        "date_controle": "2026-12-20"
+      },
+      "orthodontie": {
+        "libelle": "Orthodontie",
+        "valeurs": {
+          "ensemble": 8.59,
+          "D1": 9.73,
+          "D2": 8.94,
+          "D3": 10.88,
+          "D4": 8.41,
+          "D5": 5.59,
+          "D6": 7.78,
+          "D7": 8.1,
+          "D8": 8.13,
+          "D9": 7.61,
+          "D10": 10.74
+        },
+        "unite": "€ par personne",
+        "annee": 2023,
+        "statut": "officiel",
+        "source": "drees_complementaire_2026",
+        "reference": "DREES, La complémentaire santé, édition 2026, fiche 14, graphique 6 (p. 109), série « Orthodontie » : fichier de données de la fiche (XLSX, onglet « Fiche 14 - Graphique 6 »), extrait sources/drees-complementaire/cs26-fiche14-graphique6.csv",
+        "date_controle": "2026-12-20"
+      },
+      "total": {
+        "libelle": "Total",
+        "valeurs": {
+          "ensemble": 146.3,
+          "D1": 80.44,
+          "D2": 104.9,
+          "D3": 119.66,
+          "D4": 121.71,
+          "D5": 130.99,
+          "D6": 152.94,
+          "D7": 154.99,
+          "D8": 167.03,
+          "D9": 182.74,
+          "D10": 247.6
+        },
+        "unite": "€ par personne",
+        "annee": 2023,
+        "statut": "officiel",
+        "source": "drees_complementaire_2026",
+        "reference": "DREES, La complémentaire santé, édition 2026, fiche 14, graphique 6 (p. 109), série « Total » : fichier de données de la fiche (XLSX, onglet « Fiche 14 - Graphique 6 »), extrait sources/drees-complementaire/cs26-fiche14-graphique6.csv",
+        "date_controle": "2026-12-20"
+      }
+    }
+  },
   "champs": {
+    "drees_ines_omar_rac_amc": {
+      "population": "menages_ordinaires",
+      "activite": "depense_individualisable_presentee_amo",
+      "etablissements": null,
+      "territoire": "france_metropolitaine",
+      "temps": "annee_2023"
+    },
+    "ccss_tsa": {
+      "population": "assures_complementaire",
+      "activite": "taxe_sur_cotisations",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
     "ccss_branche_maladie": {
       "population": "assures_puma",
       "activite": "charges_branche_maladie",
@@ -1471,6 +1666,26 @@
         "ondam": ["activite"]
       },
       "declaration": "ccss_branche_maladie",
+      "a_valider": true
+    },
+    "rac_par_poste": {
+      "textes": {
+        "defaut": "repère : reste à charge moyen par personne en 2023, estimé par microsimulation sur les ménages ordinaires de métropole et la seule dépense individualisable présentée au remboursement ; il ne se rapporte pas au montant de l’année affichée."
+      },
+      "dimensions": {
+        "defaut": ["population", "activite", "territoire", "temps"]
+      },
+      "declaration": "drees_ines_omar_rac_amc",
+      "a_valider": true
+    },
+    "tsa": {
+      "textes": {
+        "defaut": "repère hors champ : taxe sur les cotisations des contrats de complémentaire santé, versée à l’assurance maladie ; ce n’est pas une dépense de soins et elle ne s’ajoute pas au montant."
+      },
+      "dimensions": {
+        "defaut": ["activite"]
+      },
+      "declaration": "ccss_tsa",
       "a_valider": true
     },
     "depassements": {

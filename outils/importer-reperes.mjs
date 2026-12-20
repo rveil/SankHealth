@@ -87,12 +87,39 @@ function depassements() {
   return { par_bloc };
 }
 
+// ---- Reste à charge après complémentaire par poste et dixième de niveau de vie (DREES, CS 2026, fiche 14, graphique 6) ----
+const RAC = 'sources/drees-complementaire/cs26-fiche14-graphique6.csv';
+// libellés de la DREES → identifiants
+export const POSTES_RAC = { 'Optique': 'optique', 'Médecins': 'medecins', 'Prothèses dentaires': 'protheses_dentaires', 'Autres (médicaments, etc.)': 'autres', 'Hôpital public et privé': 'hopital', 'Prothèses auditives': 'protheses_auditives', 'Orthodontie': 'orthodontie', 'Total': 'total' };
+function racParPoste() {
+  const lignes = csv(RAC);
+  const categories = lignes.map(l => (l.categorie === 'Ensemble' ? 'ensemble' : l.categorie));
+  const postes = {};
+  for (const [lib, id] of Object.entries(POSTES_RAC)) {
+    postes[id] = {
+      libelle: lib === 'Autres (médicaments, etc.)' ? 'Autres (médicaments, etc.)' : lib,
+      valeurs: Object.fromEntries(lignes.map((l, i) => [categories[i], Number(l[lib])])),
+      unite: '€ par personne', annee: 2023, statut: 'officiel', source: 'drees_complementaire_2026',
+      reference: `DREES, La complémentaire santé, édition 2026, fiche 14, graphique 6 (p. 109), série « ${lib} » : fichier de données de la fiche (XLSX, onglet « Fiche 14 - Graphique 6 »), extrait ${RAC}`,
+      date_controle: DATE_CONTROLE,
+    };
+  }
+  return { categories, postes };
+}
+
+// ---- Taxe de solidarité additionnelle (data/organismes.json, ensemble « complementaires », CCSS) : lue par src/reperes-financeurs.js ----
+// ---- Rapprochement des honoraires des spécialistes (data/organismes.json, ensemble « medecins_specialistes ») : idem ----
+
 // ---- Champs et encarts des éléments de ce fichier (règle de l'audit des champs) ----
 const c = (population, activite, etablissements = null, territoire = 'france_entiere', temps = 'annee') => ({ population, activite, etablissements, territoire, temps });
 export const CHAMPS = {
   // dépense prescrite par les médecins libéraux et exécutée par d'autres professionnels, en base de remboursement ;
   // France entière : métropole et cinq DROM, Mayotte comprise (fiche du jeu ; docs/recherche/data-ameli.md), hors COM
   // comptes de la branche maladie tous régimes (CCSS, data/organismes.json) : champ de la PUMa
+  // reste à charge après complémentaire (Ines-Omar 2023) : ménages ordinaires, dépense individualisable, métropole
+  drees_ines_omar_rac_amc: c('menages_ordinaires', 'depense_individualisable_presentee_amo', null, 'france_metropolitaine', 'annee_2023'),
+  // taxe de solidarité additionnelle : recette de la CNAM-Maladie, flux hors CSBM
+  ccss_tsa: c('assures_complementaire', 'taxe_sur_cotisations'),
   ccss_branche_maladie: c('assures_puma', 'charges_branche_maladie'),
   ameli_prescriptions: c('prescriptions_des_medecins_liberaux', 'prescriptions_executees_base_remboursement'),
 };
@@ -109,6 +136,12 @@ export const ENCARTS = {
     defaut: 'comptes de la branche maladie de tous les régimes de base : outre les soins, ils comprennent les indemnités journalières, les pensions d’invalidité, les transferts à d’autres organismes et les frais de gestion ; ils ne s’ajoutent pas au diagramme.',
     ondam: 'comptes de la branche maladie seulement : l’ONDAM comprend aussi des dépenses financées par d’autres branches (autonomie, accidents du travail et maladies professionnelles) ; les prestations dans le champ de l’ONDAM n’en sont qu’une partie.',
   }, dimensions: { defaut: ['activite'], ondam: ['activite'] }, declaration: 'ccss_branche_maladie', a_valider: true },
+  rac_par_poste: { textes: {
+    defaut: 'repère : reste à charge moyen par personne en 2023, estimé par microsimulation sur les ménages ordinaires de métropole et la seule dépense individualisable présentée au remboursement ; il ne se rapporte pas au montant de l’année affichée.',
+  }, dimensions: { defaut: ['population', 'activite', 'territoire', 'temps'] }, declaration: 'drees_ines_omar_rac_amc', a_valider: true },
+  tsa: { textes: {
+    defaut: 'repère hors champ : taxe sur les cotisations des contrats de complémentaire santé, versée à l’assurance maladie ; ce n’est pas une dépense de soins et elle ne s’ajoute pas au montant.',
+  }, dimensions: { defaut: ['activite'] }, declaration: 'ccss_tsa', a_valider: true },
   depassements: E({ defaut: 'repère : les dépassements recensés par l’Assurance Maladie comprennent ceux perçus en clinique, que le montant du bloc ne retient pas.' }, ['population']),
 };
 export const ELEMENTS_DETAIL = {
@@ -119,10 +152,11 @@ export const ELEMENTS_DETAIL = {
 
 export function construire() {
   return {
-    description: 'Repères hors champ du lot 0.79 (outils/importer-reperes.mjs, docs/contenus-non-affiches.md) : prescriptions des médecins libéraux par poste et dépassements d’honoraires par spécialité (data.ameli) ; champs et encarts de ces éléments (règle de l’audit des champs).',
+    description: 'Repères hors champ du lot 0.79 (outils/importer-reperes.mjs, docs/contenus-non-affiches.md) : prescriptions des médecins libéraux par poste et dépassements d’honoraires par spécialité (data.ameli) ; reste à charge après complémentaire par poste et dixième de niveau de vie (DREES) ; champs et encarts de ces éléments (règle de l’audit des champs).',
     a_valider: true,
     prescriptions: prescriptions(),
     depassements: depassements(),
+    rac_par_poste: racParPoste(),
     champs: CHAMPS,
     encarts: ENCARTS,
     elements_detail: ELEMENTS_DETAIL,
