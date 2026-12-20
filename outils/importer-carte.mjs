@@ -196,22 +196,30 @@ const enr = (indic, par_annee, statut, reference, methode) => ({ par_annee, unit
 // Nombre d'établissements (entités géographiques de la SAE) par catégorie, département, région et
 // France entière ; extrait de outils/extraire-sae-etablissements.py.
 const SAE = 'sources/drees-sae/sae-etablissements-departements-2021-2025.csv';
+// Catégories (version 0.78.0, décision de l'auteur) : celles des blocs du diagramme, par secteur de
+// financement des comptes de la santé (tarifs publics ou privés), et non par statut juridique ; chaque
+// feuille garde son statut juridique, filtre secondaire de la fenêtre (outils/extraire-sae-etablissements.py).
+export const FEUILLES_ETAB = { chu_chr: 'public', ch: 'public', clcc: 'prive_non_lucratif', pnl_tarifs_publics_autres: 'prive_non_lucratif', pnl_tarifs_prives: 'prive_non_lucratif', lucratif: 'prive_lucratif' };
 export const CATEGORIES_ETAB = [
-  { id: 'ensemble', libelle: 'Tous les établissements', feuilles: ['chu_chr', 'ch', 'clcc', 'espic_hors_clcc', 'prive_lucratif'] },
+  { id: 'ensemble', libelle: 'Tous les établissements', feuilles: Object.keys(FEUILLES_ETAB) },
   { id: 'public', libelle: 'Publics', feuilles: ['chu_chr', 'ch'], famille: 'agg_es_pub' },
   { id: 'chu_chr', libelle: 'CHU et CHR', parent: 'public', feuilles: ['chu_chr'], famille: 'agg_es_pub' },
   { id: 'ch', libelle: 'Centres hospitaliers et autres publics', parent: 'public', feuilles: ['ch'], famille: 'agg_es_pub' },
-  { id: 'prive_non_lucratif', libelle: 'Privés non lucratifs (dont ESPIC)', feuilles: ['clcc', 'espic_hors_clcc'], famille: 'agg_espic' },
-  { id: 'clcc', libelle: 'Centres de lutte contre le cancer', parent: 'prive_non_lucratif', feuilles: ['clcc'], famille: 'agg_espic' },
-  { id: 'espic_hors_clcc', libelle: 'Autres privés non lucratifs', parent: 'prive_non_lucratif', feuilles: ['espic_hors_clcc'], famille: 'agg_espic' },
-  { id: 'prive_lucratif', libelle: 'Cliniques privées (lucratives)', feuilles: ['prive_lucratif'], famille: 'agg_es_priv' },
+  { id: 'pnl_tarifs_publics', libelle: 'Privé non lucratif aux tarifs publics (surtout ESPIC, dont CLCC)', court: 'Privé non lucratif aux tarifs publics', feuilles: ['clcc', 'pnl_tarifs_publics_autres'], famille: 'agg_espic' },
+  { id: 'clcc', libelle: 'Centres de lutte contre le cancer', parent: 'pnl_tarifs_publics', feuilles: ['clcc'], famille: 'agg_espic' },
+  { id: 'pnl_tarifs_publics_autres', libelle: 'Autres privés non lucratifs aux tarifs publics', parent: 'pnl_tarifs_publics', feuilles: ['pnl_tarifs_publics_autres'], famille: 'agg_espic' },
+  { id: 'tarifs_prives', libelle: 'Cliniques et autres privés aux tarifs privés', court: 'Privés aux tarifs privés', feuilles: ['pnl_tarifs_prives', 'lucratif'], famille: 'agg_es_priv' },
+];
+export const STATUTS_JURIDIQUES = [
+  { id: 'public', libelle: 'Public' }, { id: 'prive_non_lucratif', libelle: 'Privé non lucratif' }, { id: 'prive_lucratif', libelle: 'Privé lucratif' },
 ];
 function etablissements(f) {
   const lignes = lire(SAE).replace(/\r/g, '').trim().split('\n').slice(1).map(l => l.split(';'));
   const annees = [...new Set(lignes.map(l => l[0]))].sort();
   const regionDe = c => (f.departements[c] || {}).region;
   const indicateurs = {};
-  for (const cat of CATEGORIES_ETAB) {
+  // une série par feuille (catégorie élémentaire) ; catégories regroupées et statuts juridiques sommés à l'affichage
+  for (const cat of Object.keys(FEUILLES_ETAB).map(id => ({ id, feuilles: [id] }))) {
     const par = { france: {}, regions: {}, departements: {} };
     for (const a of annees) { par.france[a] = { FR: 0 }; par.regions[a] = {}; par.departements[a] = {}; for (const c of Object.keys(f.departements)) par.departements[a][c] = 0; for (const r of Object.keys(f.regions)) par.regions[a][r] = 0; }
     for (const [a, dep, c, n] of lignes) {
@@ -220,10 +228,10 @@ function etablissements(f) {
       if (f.departements[dep]) { par.departements[a][dep] += +n; par.regions[a][regionDe(dep)] += +n; }
     }
     const ref = `DREES, Statistique annuelle des établissements de santé, bases statistiques, table ID (extrait ${SAE})`;
-    const methode = 'Comptage des établissements (entités géographiques) de la table ID par statut juridique regroupé et catégorie regroupée (outils/extraire-sae-etablissements.py) ; Saint-Pierre-et-Miquelon compté en France entière seulement.';
+    const methode = 'Comptage des établissements (entités géographiques) de la table ID par secteur de financement (statut juridique regroupé et mode de fixation des tarifs) et catégorie regroupée (outils/extraire-sae-etablissements.py) ; Saint-Pierre-et-Miquelon compté en France entière seulement.';
     indicateurs[cat.id] = Object.fromEntries(Object.entries(par).map(([n, v]) => [n, { par_annee: v, unite: 'établissements', annee: null, statut: 'calcule', source: 'drees_sae_bases', reference: ref, date_controle: DATE_CONTROLE, methode }]));
   }
-  return { a_valider: true, annees, situation: 'fin_annee', categories: CATEGORIES_ETAB.map(({ feuilles, ...c }) => c), feuilles: Object.fromEntries(CATEGORIES_ETAB.map(c => [c.id, c.feuilles])), indicateurs, capacites: capacites(f) };
+  return { a_valider: true, annees, situation: 'fin_annee', categories: CATEGORIES_ETAB.map(({ feuilles, ...c }) => c), feuilles: Object.fromEntries(CATEGORIES_ETAB.map(c => [c.id, c.feuilles])), statuts: STATUTS_JURIDIQUES, statut_des_feuilles: FEUILLES_ETAB, indicateurs, capacites: capacites(f) };
 }
 
 // Lits et places (version 0.78.0) : par activité, capacité (lits, places) et catégorie élémentaire, pour les
@@ -239,7 +247,7 @@ export const ACTIVITES_ETAB = [
 function capacites(f) {
   const lignes = lire(SAE_LITS).replace(/\r/g, '').trim().split('\n').slice(1).map(l => l.split(';'));
   const annees = [...new Set(lignes.map(l => l[0]))].sort();
-  const feuilles = ['chu_chr', 'ch', 'clcc', 'espic_hors_clcc', 'prive_lucratif'];
+  const feuilles = Object.keys(FEUILLES_ETAB);
   const indicateurs = {};
   for (const act of ACTIVITES_ETAB) for (const cap of ['lits', 'places']) {
     if (cap === 'places' && !act.places) continue;

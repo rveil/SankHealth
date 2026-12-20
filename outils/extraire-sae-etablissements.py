@@ -8,17 +8,29 @@
 # formats SAS-CSV.7z ».
 #
 # Unité : établissement au sens de la SAE (entité géographique, FINESS
-# géographique), une ligne de la table ID. Catégories, comme les blocs du site
-# (outils/extraire-sae.py) : statut juridique regroupé « stjr » (1 public,
-# 3 privé à but non lucratif, 2 privé à but lucratif), puis catégorie regroupée
-# « catr » : PUB1 (CHU et CHR) ou autres établissements publics (centres
-# hospitaliers et autres) ; PNL6 (centres de lutte contre le cancer) ou autres
-# établissements privés non lucratifs. Département : variable « dep » ; les
+# géographique), une ligne de la table ID. Catégories : voir categorie() ci-dessous.
+# Département : variable « dep » ; les
 # départements d'outre-mer, codés 9A à 9F, prennent leur code INSEE (971 à
 # 976) ; Saint-Pierre-et-Miquelon (9E) est gardé sous le code 975.
 import sys, csv, os, re, collections
 
-CAT = {('1', True): 'chu_chr', ('1', False): 'ch', ('3', True): 'clcc', ('3', False): 'espic_hors_clcc', ('2', False): 'prive_lucratif', ('2', True): 'prive_lucratif'}
+# Catégorie (version 0.78.0, décision de l'auteur : secteur de financement des comptes de la santé, et non
+# statut juridique). Variables de la table ID : statut juridique regroupé « stjr » (1 public, 2 privé
+# lucratif, 3 privé non lucratif), mode de fixation des tarifs « mft » (0 public, 1 dotation globale ou
+# ex-DG, 3 tarif d'autorité, 4 ex-OQN, 5 autres, 9 indéterminé), catégorie regroupée « catr ».
+#   - publics (stjr 1) : CHU et CHR (PUB1) ou autres publics ;
+#   - privé non lucratif aux tarifs publics (stjr 3 et mft 1, ex-DG) : CLCC (PNL6) ou autres ;
+#   - privés aux tarifs privés : non lucratifs hors ex-DG (ex-OQN, tarif d'autorité, autres, indéterminé)
+#     et tous les lucratifs, y compris la vingtaine sous dotation (les comptes de la santé rangent tout le
+#     lucratif dans le secteur privé).
+# Chaque feuille garde son statut juridique (filtre secondaire de la fenêtre).
+def categorie(r):
+    stjr, mft = r['stjr'], r.get('mft', '')
+    if stjr == '1': return 'chu_chr' if r['catr'] == 'PUB1' else 'ch'
+    if stjr == '3' and mft == '1': return 'clcc' if r['catr'] == 'PNL6' else 'pnl_tarifs_publics_autres'
+    if stjr == '3': return 'pnl_tarifs_prives'
+    if stjr == '2': return 'lucratif'
+    raise SystemExit(f"statut inconnu : {r['fi']} {stjr}")
 DOM = {'9A': '971', '9B': '972', '9C': '973', '9D': '974', '9E': '975', '9F': '976'}
 
 def lire(dossier):
@@ -41,9 +53,7 @@ sortie, dossiers = sys.argv[1], sys.argv[2:]
 n = collections.Counter()
 for d in dossiers:
     for r in lire(d):
-        stjr = r['stjr']
-        if stjr not in ('1', '2', '3'): raise SystemExit(f"statut inconnu : {r['fi']} {stjr}")
-        cat = CAT[(stjr, r['catr'] == ('PUB1' if stjr == '1' else 'PNL6'))]
+        cat = categorie(r)
         dep = DOM.get(r['dep'], r['dep'])
         n[(r['an'], dep, cat)] += 1
 with open(sortie, 'w', newline='', encoding='utf-8') as f:
