@@ -101,8 +101,9 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 /* version 0.78.0 (décision de l'auteur) : toutes les cases du bandeau ont la même largeur ; chaque
    famille prend autant de parts que de cases (familles « Par finalités » et « Par offreur de soins ») */
 .hf-famille.finalites { flex: 1 1 0; }
-.hf-famille.offreurs { flex: var(--hf-cases, 1) 1 0; }
-.hf-famille.indicateurs { flex: 2 1 0; }
+.hf-famille.metiers { flex: 1 1 0; }
+/* version 0.80.0 : reste à charge, importations et établissements */
+.hf-famille.indicateurs { flex: 3 1 0; }
 .hf-famille-intitule { padding: 3px 12px 0; font-size: 11px; line-height: 13px; min-height: 16px; box-sizing: border-box; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .hf-pourquoi { border: 0; background: none; padding: 0; font: inherit; font-size: 11px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
 .hf-pourquoi:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
@@ -116,7 +117,7 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 /* écrans moyens et tablettes : intitulés et libellés resserrés, sans « Par » */
 @media (max-width: 1439px) {
   .hf-famille-intitule { letter-spacing: .02em; }
-  .hf-famille.offreurs .hf-par { display: none; }
+  .hf-famille.metiers .hf-par { display: none; }
   .hf-famille .hf-indicateur { padding-left: 9px; padding-right: 7px; }
   .hf-famille-intitule { padding-left: 9px; padding-right: 6px; }
   .hf-famille.indicateurs .hf-indicateur .libelle { flex-wrap: wrap; }
@@ -375,6 +376,7 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-barre-fin { display: grid; grid-template-columns: minmax(8em, 1.3fr) 2fr auto; align-items: center; gap: 8px; font-size: 12.5px; padding: 3px 0; }
 .hf-barre-fin .jauge { height: 8px; background: var(--bg2); border-radius: 4px; overflow: hidden; }
 .hf-barre-fin .jauge span { display: block; height: 100%; }
+.hf-composition .hf-lien { text-align: left; }
 /* Lecture par organisme (lot 5) */
 .hf-explorer-section h4 { font-size: 12.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 10px 0 2px; }
 .hf-explorer-ligne .part.champ { color: var(--muted); font-size: 12px; text-align: right; }
@@ -466,6 +468,11 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-ariane li { display: inline; }
 .hf-ariane li + li::before { content: "›"; content: "›" / ""; margin: 0 5px; color: var(--muted); }
 .hf-ariane li[aria-current] { font-weight: 700; }
+/* fil long (version 0.80.0) : au téléphone, les premiers niveaux se replient en « … » (libellé gardé pour les lecteurs d'écran) */
+@media (max-width: 767px) {
+  .hf-ariane-replie .hf-ariane-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .hf-ariane-replie .hf-lien::before { content: "…"; content: "…" / ""; }
+}
 .hf-ariane .hf-lien { font-size: inherit; position: relative; }
 /* cible des liens du fil d'Ariane : 24 px de haut, 44 px au toucher (le bandeau s'agrandit d'autant), sans changer la hauteur des lignes */
 .hf-ariane .hf-lien::after { content: ''; position: absolute; inset: -5px -3px; }
@@ -1082,7 +1089,7 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
   .hf-ruban::-webkit-scrollbar { display: none; }
   /* groupes dans le ruban : l'intitulé au-dessus de ses tuiles, serré */
   .hf-famille { flex: none; }
-  .hf-famille.agregats, .hf-famille.finalites, .hf-famille.offreurs, .hf-famille.indicateurs { flex: none; }
+  .hf-famille.agregats, .hf-famille.finalites, .hf-famille.metiers, .hf-famille.indicateurs { flex: none; }
   .hf-famille-intitule { padding: 3px 12px 0; height: 16px; letter-spacing: .06em; }
   .hf-perimetres, .hf-famille-tuiles { flex: 1 0 auto; }
   .hf-ruban .hf-indicateur { flex: none; min-width: 0; padding: 2px 12px 4px; border-bottom-width: 3px; scroll-snap-align: start; }
@@ -1643,7 +1650,7 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
   .hf-ruban > .hf-famille, .hf-famille > .hf-perimetres, .hf-famille > .hf-famille-tuiles { display: contents; }
   .hf-ruban .hf-famille-intitule { grid-row: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; border-right: 1px solid var(--line); }
   .hf-ruban .hf-famille.agregats .hf-famille-intitule { grid-column: span 3; }
-  .hf-ruban .hf-famille.indicateurs .hf-famille-intitule { grid-column: span 2; }
+  .hf-ruban .hf-famille.indicateurs .hf-famille-intitule { grid-column: span 3; }
   .hf-ruban .hf-famille .hf-indicateur { grid-row: 2; min-width: 0; }
   .hf-ruban .hf-famille .hf-indicateur:last-child { border-right: 1px solid var(--line); }
   /* mêmes marges dans toutes les cases (la première garde l'alignement sur la marge de la page) */

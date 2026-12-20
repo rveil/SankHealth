@@ -2,7 +2,7 @@
 // éclairent un bloc sans s'ajouter à son montant.
 
 // Vues où le repère des prescriptions s'affiche (pas la fiche d'un organisme).
-const VUES_PRESCRIPTIONS = ['csbm', 'dcsi', 'ondam', 'professions', 'etablissements'];
+const VUES_PRESCRIPTIONS = ['csbm', 'dcsi', 'ondam', 'professions'];
 
 // Prescriptions des médecins libéraux du bloc, par poste (data.ameli, base de
 // remboursement) : année affichée, sinon la dernière publiée avant elle.

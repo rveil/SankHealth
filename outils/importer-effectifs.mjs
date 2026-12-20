@@ -407,6 +407,7 @@ export function construire() {
       ipa: { champ: 'Infirmiers en pratique avancée : libéraux en exercice (Cour des comptes, fin août 2022), puis libéraux et mixtes inscrits au tableau de l’Ordre national des infirmiers, et ensemble des IPA inscrites (chiffres de l’Ordre cités par le Sénat en avril 2025).', exercice: 'liberal', lignes: [{ libelle: 'IPA libérales ou mixtes', suite: S.ipa_liberales }, ligne('Ensemble des IPA inscrites', S.ipa_toutes)] },
       usld: { champ: 'Unités de soins de longue durée des établissements de santé (SAE, DREES), France entière, service de santé des armées compris : lits installés au 31 décembre (publiés) ; unités : entités répondant au bordereau avec au moins un lit (calcul du site).', lignes: [{ libelle: 'Lits', suite: S.usld_lits }, ligne('Unités (entités répondantes)', S.usld_unites)] },
     },
+    etablissements_france: etablissementsFrance(),
     etablissements_mft: etablissementsMft(),
     non_lucratifs_ex_oqn: nonLucratifsExOqn(),
     infirmieres_hopital: infirmieresHopital(),
@@ -421,6 +422,24 @@ export function construire() {
     montants: MONTANTS,
     encarts: Object.fromEntries(Object.entries(ENCARTS).map(([k, e]) => [k, { ...e, a_valider: true }])),
     notes_champ: { textes: NOTES_CHAMP, a_valider: true },
+  };
+}
+
+// Case « Établissements » du bandeau (version 0.80.0) : nombre d'établissements et lits et places,
+// France entière, sommes des catégories de data/carte.json (SAE, mêmes chiffres que la carte de la fenêtre).
+function etablissementsFrance() {
+  const E = JSON.parse(lire('data/carte.json')).etablissements, I = E.capacites.indicateurs;
+  const fr = (x, a) => ((x.france.par_annee[a] || {}).FR || 0);
+  const etab = {}, lp = {};
+  for (const a of E.capacites.annees) {
+    etab[a] = Object.values(E.indicateurs).reduce((s, x) => s + fr(x, a), 0);
+    lp[a] = Object.values(I).flatMap(t => Object.values(t)).flatMap(c => Object.values(c)).reduce((s, x) => s + fr(x, a), 0);
+  }
+  const ref = 'DREES, Statistique annuelle des établissements de santé, bases statistiques (data/carte.json, somme des catégories, France entière)';
+  return {
+    a_valider: true,
+    etablissements: enr(etab, 'établissements', 'calcule', 'drees_sae_bases', ref + ' : établissements (entités géographiques) de la table ID', { methode: 'Somme, pour la France entière, des établissements des six catégories de la carte (CHU et CHR, centres hospitaliers, CLCC, autres privés non lucratifs aux tarifs publics, privés non lucratifs aux tarifs privés, privés lucratifs).' }),
+    lits_places: enr(lp, 'lits et places', 'calcule', 'drees_sae_bases', ref + ' : lits et places au 31 décembre, MCO, SMR, psychiatrie et USLD, hors hospitalisation à domicile', { methode: 'Somme, pour la France entière, des lits et des places des quatre activités (MCO, SMR, psychiatrie, USLD) et des six catégories de la carte.' }),
   };
 }
 

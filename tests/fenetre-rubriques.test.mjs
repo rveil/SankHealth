@@ -100,11 +100,11 @@ test('fenêtre « i » : rubriques, colonne des indicateurs, accès, lisibilité
 
     await t.test('bande du sous-titre et raccourci depuis l’onglet « Sources » des fiches', async () => {
       const { page, contexte } = await ouvrir(env, { viewport: { width: 1440, height: 900 }, volet: 'replie', reducedMotion: 'reduce' });
-      await page.goto(`${env.adresse}?perimetre=etablissements`);
+      await page.goto(`${env.adresse}?perimetre=professions`);
       await page.waitForSelector('[data-noeud]');
       await page.locator('.hf-sous-titre-fenetre').click();
       await page.getByRole('dialog').waitFor();
-      assert.equal(await page.locator('[data-info-onglet="etablissements"]').getAttribute('aria-selected'), 'true');
+      assert.equal(await page.locator('[data-info-onglet="professions"]').getAttribute('aria-selected'), 'true');
       assert.equal(await page.locator('#hf-info-panneau').getAttribute('data-rubrique'), 'definition');
       await page.keyboard.press('Escape');
       await page.goto(`${env.adresse}?entite=mg`);

@@ -35,7 +35,7 @@ test('navigation : gestes de la pile (croix, bascule, clic dans le vide, Échap)
     const ariane = () => page.locator('.hf-ariane li').allTextContents();
 
     await t.test('fiche sans « Retour » ni « Zoomer » (version 0.71.0) : fil d’Ariane et historique du navigateur', async () => {
-      await page.goto(env.adresse);
+      await page.goto(env.adresse + '?detail=off'); // cran des dix blocs (version 0.80.0)
       await page.waitForSelector('[data-noeud]');
       await noeud('agg_es_pub').click();
       await dessinAJour(page);
@@ -59,7 +59,7 @@ test('navigation : gestes de la pile (croix, bascule, clic dans le vide, Échap)
     });
 
     await t.test('croix de la fiche : toujours la vue d’ensemble (sélection retirée, zoom annulé)', async () => {
-      await page.goto(env.adresse);
+      await page.goto(env.adresse + '?detail=off'); // cran des dix blocs (version 0.80.0)
       await page.waitForSelector('[data-noeud]');
       await noeud('agg_es_pub').click();
       await noeud('agg_es_pub').click();
@@ -80,7 +80,7 @@ test('navigation : gestes de la pile (croix, bascule, clic dans le vide, Échap)
     });
 
     await t.test('clic sur un autre nœud : bascule de la sélection, sans cran inutile', async () => {
-      await page.goto(env.adresse);
+      await page.goto(env.adresse + '?detail=off'); // cran des dix blocs (version 0.80.0)
       await page.waitForSelector('[data-noeud]');
       await noeud('agg_es_pub').click();
       await noeud('agg_pharma').click();
@@ -92,7 +92,7 @@ test('navigation : gestes de la pile (croix, bascule, clic dans le vide, Échap)
     });
 
     await t.test('clic dans le vide : un cran du fil d’Ariane à chaque clic', async () => {
-      await page.goto(env.adresse);
+      await page.goto(env.adresse + '?detail=off'); // cran des dix blocs (version 0.80.0)
       await page.waitForSelector('[data-noeud]');
       // sélection : la fiche se ferme
       await noeud('agg_pharma').click();
@@ -111,7 +111,7 @@ test('navigation : gestes de la pile (croix, bascule, clic dans le vide, Échap)
       await dessinAJour(page);
       await noeud('ch_70_150').click();
       await page.waitForURL(/selection=ch_70_150/);
-      assert.deepEqual((await ariane()).slice(0, 3), ['Vue d’ensemble', 'Hôpitaux publics', 'Centres hospitaliers']);
+      assert.deepEqual((await ariane()).slice(0, 4), ['Vue d’ensemble', 'Établissements de santé', 'Hôpitaux publics', 'Centres hospitaliers']);
       // 1. le bloc sélectionné est désélectionné : on retombe sur la fiche du bloc zoomé, sans dézoomer
       await dessinAJour(page);
       await clicVide();
@@ -124,7 +124,12 @@ test('navigation : gestes de la pile (croix, bascule, clic dans le vide, Échap)
       await page.waitForURL(/entite=agg_es_pub&/);
       assert.equal(p().get('selection'), null);
       assert.match(await titre(), /^Hôpitaux publics$/);
-      // 3. au sommet : la vue d'ensemble
+      // 3. la famille d'offreurs (version 0.80.0), cran du fil d'Ariane au-dessus du bloc
+      await dessinAJour(page);
+      await clicVide();
+      await page.waitForURL(/entite=fam_etablissements&/);
+      assert.match(await titre(), /^Établissements de santé$/);
+      // 4. au sommet : la vue d'ensemble
       await dessinAJour(page);
       await clicVide();
       await sans('entite');
@@ -136,7 +141,7 @@ test('navigation : gestes de la pile (croix, bascule, clic dans le vide, Échap)
       assert.equal(page.url(), avant);
       // chaque cran est une entrée d'historique : précédent le restaure
       await page.goBack();
-      await page.waitForURL(/entite=agg_es_pub&isoler=1/);
+      await page.waitForURL(/entite=fam_etablissements&isoler=1/);
     });
 
     await t.test('ne comptent pas comme un clic dans le vide : glisser, libellé, bouton, « i », panneau, double-clic', async () => {
@@ -185,7 +190,7 @@ test('navigation : gestes de la pile (croix, bascule, clic dans le vide, Échap)
     });
 
     await t.test('Échap : même règle que le clic dans le vide ; une fenêtre ouverte d’abord', async () => {
-      await page.goto(env.adresse);
+      await page.goto(env.adresse + '?detail=off'); // cran des dix blocs (version 0.80.0)
       await page.waitForSelector('[data-noeud]');
       await noeud('agg_es_pub').click();
       await noeud('agg_es_pub').click();
@@ -195,6 +200,8 @@ test('navigation : gestes de la pile (croix, bascule, clic dans le vide, Échap)
       await page.keyboard.press('Escape');
       await sans('selection');
       assert.equal(p().get('entite'), 'agg_es_pub');
+      await page.keyboard.press('Escape');
+      await page.waitForURL(/entite=fam_etablissements/);
       await page.keyboard.press('Escape');
       await sans('entite');
       assert.equal(await panneau.count(), 0);
@@ -236,7 +243,7 @@ test('navigation : gestes au doigt (téléphone)', { skip: SAUT, timeout: 120000
       assert.ok(pt, 'un point du fond existe');
       await page.touchscreen.tap(pt.x, pt.y);
     };
-    await page.goto(env.adresse);
+    await page.goto(env.adresse + '?detail=off'); // cran des dix blocs (version 0.80.0)
     await page.waitForSelector('[data-noeud]');
     await toucher('agg_es_pub');
     await fiche.waitFor();

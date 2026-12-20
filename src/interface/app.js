@@ -224,7 +224,7 @@ export class App extends Component {
     const apres = isoler && entite ? entite : null;
     const change = avant !== apres;
     if (!change) transitionFondu(this);
-    else if (apres && !(avant && cheminDe(M, avant).some(c => c.id === apres))) transitionZoom(this, id || apres, true);
+    else if (apres && !(avant && cheminDe(M, avant, S.perimetre).some(c => c.id === apres))) transitionZoom(this, id || apres, true);
     else transitionZoom(this, null, false);
     this.setState({ ...e, hoverNode: null, yOver: {}, ...(change ? { z: 1, px: 0, py: 0 } : {}) });
   }
@@ -264,7 +264,7 @@ export class App extends Component {
         if (S.year === this.anneeAvantPathologies.forcee) year = this.anneeAvantPathologies.avant;
         this.anneeAvantPathologies = null;
       }
-      this.setState({ perimetre: p, year, ...VUE_ENSEMBLE, comparer: null, hoverNode: null, yOver: {}, z: 1, px: 0, py: 0 });
+      this.setState({ perimetre: p, year, detail: DETAIL_VIDE, ...VUE_ENSEMBLE, comparer: null, hoverNode: null, yOver: {}, z: 1, px: 0, py: 0 });
       return;
     }
     // bande d'un secteur (chemin par secteur) : en ONDAM, son bloc
@@ -273,7 +273,8 @@ export class App extends Component {
       : p === 'ondam' && estMode(M, e0) ? M.MODES.mode(e0).parent : e0;
     const secteurs = S.secteurs && secteursPossibles(M, entite, p);
     const selection = (p === 'ondam' && (estMembre(M, S.selection) || estMode(M, S.selection))) || (p === 'ondam' && estBandeSecteur(M, S.selection)) ? null : S.selection;
-    this.setState({ perimetre: p, entite, selection, detailler: S.detailler && detaillable(M, entite, p), modes: S.modes && modesPossibles(M, entite, p), secteurs, intermediaires: S.intermediaires && (p === 'csbm' || p === 'etablissements') });
+    // version 0.80.0 : on arrive dans une vue au niveau le plus élevé de chaque colonne
+    this.setState({ perimetre: p, detail: DETAIL_VIDE, entite, selection, detailler: S.detailler && detaillable(M, entite, p), modes: S.modes && modesPossibles(M, entite, p), secteurs, intermediaires: S.intermediaires && p === 'csbm' });
   };
 
   componentDidMount() {
@@ -651,7 +652,7 @@ export class App extends Component {
   basculerColonne = cle => {
     const b = this.basculesColonnes();
     if (!b || !b[cle] || !b[cle].possible) return;
-    this.setState({ detail: { ...this.state.detail, [cle]: !b[cle].detaille }, yOver: {}, hoverNode: null });
+    this.setState({ detail: { ...this.state.detail, [cle]: b[cle].suivant }, yOver: {}, hoverNode: null });
   };
 
   // ---- Couleurs et opacités ----

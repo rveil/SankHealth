@@ -37,14 +37,16 @@ test('évolution : montrée pour les financeurs et les offreurs, pas pour l’av
 
 test('rang et part : cohérents avec la vue', () => {
   const g = grapheDeLaVue(modele, E).graphe;
-  const r = rang(g, 'agg_es_pub');
-  assert.deepEqual(r, { rang: 1, sur: Object.values(g.nodes).filter(n => n.col === 1).length });
+  // vue d'ensemble (version 0.80.0) : les familles d'offreurs ; au cran des blocs, les dix blocs
+  assert.deepEqual(rang(g, 'fam_etablissements'), { rang: 1, sur: 3 });
+  const b = grapheDeLaVue(modele, { ...E, detail: { fin: false, off: true, dest: false } }).graphe;
+  assert.deepEqual(rang(b, 'agg_es_pub'), { rang: 1, sur: Object.values(b.nodes).filter(n => n.col === 1).length });
 });
 
 test('décomposition par financeur : somme = montant de l’entité, prorata signalé en aval', () => {
   // intermédiaires masqués, sauf quand le bloc choisi en est un (0.22.0)
   assert.ok(!Object.values(grapheDeLaVue(modele, E).graphe.nodes).some(n => n.kind === 'interm'));
-  const g = grapheDeLaVue(modele, { ...E, entite: 'grossistes', detail: { fin: false, off: true, dest: false } }).graphe;
+  const g = grapheDeLaVue(modele, { ...E, entite: 'grossistes', detail: { fin: false, off: 2, dest: false } }).graphe; // détail des blocs (version 0.80.0)
   for (const id of ['mk', 'grossistes', 'agg_salaires', 'agg_revenus']) {
     const f = parFinanceur(modele, g, id);
     const s = f.lignes.reduce((x, l) => x + l.valeur, 0);

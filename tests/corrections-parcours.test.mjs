@@ -89,7 +89,8 @@ test('fil d’Ariane : libellé lisible d’un écart de l’ONDAM, libellés de
       assert.doesNotMatch(c[c.length - 1].libelle, /^ecart_/);
     }
     assert.equal(cheminAffiche(modele, 'secu', g, 'ondam')[0].libelle, g.nodes.secu.label);
-    assert.equal(cheminAffiche(modele, 'agg_es_pub', g, 'ondam')[0].libelle, g.nodes.agg_es_pub.label);
+    // familles d'offreurs (version 0.80.0) : le bloc suit sa famille
+    assert.equal(cheminAffiche(modele, 'agg_es_pub', g, 'ondam').slice(-1)[0].libelle, g.nodes.agg_es_pub.label);
   }
   // CSBM : la hiérarchie garde ses libellés
   const g = modele.buildGraph(modele.DEFAULT_YEAR, { perimetre: 'csbm' });

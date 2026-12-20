@@ -1,5 +1,6 @@
 {
   "description": "Textes éditoriaux : fiches des nœuds, note méthodologique, aide, pied de page et panneau « Limites ». Un texte marqué « a_valider » attend la validation de l’auteur.",
+  "familles_offreurs": {"a_valider": true, "note_ondam_ville": "En vue ONDAM, cette famille n’est pas le sous-objectif « Soins de ville » : elle ne comprend ni les médicaments et dispositifs médicaux (famille « Biens médicaux ») ni les indemnités journalières (bloc propre), que le sous-objectif inclut ; l’accolade du sous-objectif, à droite, les réunit."},
   "fiches": {
     "categories": {
       "hop_pub": {
@@ -60,6 +61,9 @@
       }
     },
     "noeuds": {
+      "fam_etablissements": {"texte": "Famille des établissements de santé : hôpitaux publics (CHU et CHR, centres hospitaliers), privé non lucratif aux tarifs publics (surtout des ESPIC, dont les centres de lutte contre le cancer), cliniques et autres privés aux tarifs privés. Son montant est la somme exacte de ces trois blocs : soins hospitaliers de court séjour, de soins médicaux et de réadaptation et de psychiatrie, y compris les honoraires des praticiens libéraux exerçant en clinique. Financée surtout par l’assurance maladie, par dotations et par tarification à l’activité. Cliquer à nouveau pour zoomer sur ses trois blocs.", "sources": ["drees_cns", "drees_sae_bases"], "a_valider": true},
+      "fam_ville": {"texte": "Famille des soins de ville : médecins, auxiliaires médicaux et dentistes libéraux, structures d’exercice coordonné et centres de santé, laboratoires de biologie, transports sanitaires. Son montant est la somme exacte de ces blocs. Elle ne comprend ni les médicaments ni les dispositifs médicaux délivrés en ville, rangés dans la famille « Biens médicaux ». Les transports sanitaires y sont rangés, comme dans l’ONDAM. Cliquer à nouveau pour zoomer sur ses blocs.", "sources": ["drees_cns", "cnam"], "a_valider": true},
+      "fam_biens": {"texte": "Famille des biens médicaux délivrés en ville : médicaments des pharmacies d’officine, optique, audioprothèses et autres dispositifs médicaux. Son montant est la somme exacte de ces deux blocs ; les médicaments et dispositifs consommés à l’hôpital restent dans les établissements de santé. Cliquer à nouveau pour zoomer sur ses blocs.", "sources": ["drees_cns"], "a_valider": true},
       "agg_espic": {"texte": "Établissements de santé privés à but non lucratif financés comme le secteur public : dotation globale puis tarification à l’activité de l’échelle publique (secteur dit « ex-DG », pour ex-dotation globale). Ce sont surtout des ESPIC (établissements de santé privés d’intérêt collectif), dont les centres de lutte contre le cancer. Le découpage est celui des comptes de la santé et de l’ONDAM, par mode de financement, et non par statut juridique : les non lucratifs financés comme les cliniques (secteur « ex-OQN », surtout dialyse et hospitalisation à domicile), même ESPIC, sont comptés avec les cliniques.", "sources": ["drees_cns", "drees_cns_2026_ouvrage", "plfss_2026_annexe6"], "a_valider": true},
       "agg_es_priv": {"texte": "Établissements privés financés sur l’échelle tarifaire du privé (secteur dit « ex-OQN », pour ex-objectif quantifié national) : cliniques à but lucratif, et établissements privés à but non lucratif sur cette grille, surtout de dialyse, d’hospitalisation à domicile et de soins médicaux et de réadaptation, dont des ESPIC. Le découpage est celui des comptes de la santé et de l’ONDAM, par mode de financement. Le montant comprend les honoraires des médecins libéraux qui y exercent, facturés en sus. La part des non lucratifs, publiée par la DREES, figure dans l’onglet Détail.", "sources": ["drees_cns", "drees_cns_2026_ouvrage", "plfss_2026_annexe6"], "a_valider": true},
       "espic": {"texte": "Établissements de santé privés à but non lucratif financés comme le secteur public : dotation globale puis tarification à l’activité de l’échelle publique (secteur dit « ex-DG », pour ex-dotation globale). Ce sont surtout des ESPIC (établissements de santé privés d’intérêt collectif), dont les centres de lutte contre le cancer. Le découpage est celui des comptes de la santé et de l’ONDAM, par mode de financement, et non par statut juridique : les non lucratifs financés comme les cliniques (secteur « ex-OQN », surtout dialyse et hospitalisation à domicile), même ESPIC, sont comptés avec les cliniques.", "sources": ["drees_cns", "drees_cns_2026_ouvrage", "plfss_2026_annexe6"], "a_valider": true},
@@ -563,16 +567,17 @@
       },
       "etablissements": {
         "a_valider": true,
-        "nature": "Soins des établissements de santé · consommation de soins et de biens médicaux",
-        "definition": "Soins des établissements de santé dans la consommation de soins et de biens médicaux (CSBM) : hôpitaux publics (CHU et CHR, centres hospitaliers), privé non lucratif aux tarifs publics (surtout ESPIC, dont centres de lutte contre le cancer) et cliniques et autres privés aux tarifs privés. Le diagramme suit leurs financeurs et l’emploi de leurs ressources jusqu’aux destinations, avec les mêmes montants que ces blocs dans la vue CSBM.",
-        "usages": "Voir qui finance les hôpitaux et les cliniques et ce que deviennent leurs recettes (salaires, achats, prélèvements, investissement) ; comparer les statuts ; situer les établissements sur le territoire.",
+        "titre": "Établissements — établissements de santé, lits et places",
+        "nature": "Établissements de santé · nombre, capacités et activité (statistique annuelle des établissements de santé)",
+        "definition": "Établissements de santé de France entière, au sens de la statistique annuelle des établissements de santé (SAE) de la DREES : chaque site géographique compte pour un. La case donne leur nombre et leurs lits et places au trente et un décembre de l’année : lits d’hospitalisation complète et places d’hospitalisation partielle en médecine, chirurgie et obstétrique, en soins médicaux et de réadaptation et en psychiatrie, lits de soins de longue durée. Les catégories suivent les trois blocs hospitaliers du diagramme : hôpitaux publics (CHU et CHR, centres hospitaliers) ; privé non lucratif aux tarifs publics, surtout des ESPIC, dont les centres de lutte contre le cancer ; cliniques et autres privés aux tarifs privés. Leurs dépenses se lisent dans le diagramme, en zoomant sur « Établissements de santé ».",
+        "usages": "Situer les établissements sur le territoire ; comparer leurs capacités et leur activité par catégorie ; rapprocher ces volumes des montants du bloc « Établissements de santé » du diagramme.",
         "comprend": [
-          "les soins hospitaliers des établissements publics, privés non lucratifs et privés lucratifs, au sens des comptes de la santé",
-          "les honoraires des praticiens libéraux exerçant en clinique, comptés par les comptes de la santé avec les cliniques"
+          "les établissements publics, privés non lucratifs et privés lucratifs qui répondent à la SAE, y compris les centres de dialyse, d’hospitalisation à domicile ou de santé mentale",
+          "les lits d’hospitalisation complète et les places d’hospitalisation partielle, au trente et un décembre"
         ],
         "ne_comprend_pas": [
-          "les soins de ville, les médicaments et dispositifs délivrés en officine, les transports sanitaires",
-          "le médico-social (EHPAD, établissements pour personnes handicapées) et les autres dépenses hors CSBM"
+          "les capacités d’hospitalisation à domicile, publiées par la SAE seulement depuis la base de l’année deux mille vingt-trois",
+          "le médico-social (EHPAD, établissements pour personnes handicapées)"
         ],
         "graphique": {
           "titre": "Établissements de santé par catégorie et par territoire",

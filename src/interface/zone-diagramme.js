@@ -182,7 +182,8 @@ function FilAriane({ app, filtres, fiche }) {
       <ol>
         <li><button type="button" class="hf-lien" title="Revenir au diagramme complet, sans sélection" onClick=${app.vueEnsemble}>Vue d’ensemble</button></li>
         ${chemin.map((c, i) => i < chemin.length - 1
-          ? html`<li key=${c.id}><button type="button" class="hf-lien" title=${(isole ? 'Remonter à « ' : 'Sélectionner « ') + c.libelle + ' »'} onClick=${() => (isole ? app.remonter(c.id) : app.selectionner(c.id))}>${c.libelle}</button></li>`
+          // fil long (version 0.80.0, famille d'offreurs en tête) : au téléphone, les premiers niveaux se replient en « … »
+          ? (replie => html`<li key=${c.id} class=${replie ? 'hf-ariane-replie' : null}><button type="button" class="hf-lien" title=${(isole ? 'Remonter à « ' : 'Sélectionner « ') + c.libelle + ' »'} onClick=${() => (isole ? app.remonter(c.id) : app.selectionner(c.id))}>${replie ? html`<span class="hf-ariane-long">${c.libelle}</span>` : c.libelle}</button></li>`)(chemin.length + (interieure ? 1 : 0) >= 3 && i < chemin.length + (interieure ? 1 : 0) - 2)
           : interieure
             ? html`<li key=${c.id}><button type="button" class="hf-lien" title=${'Revenir au zoom sur « ' + c.libelle + ' », sans sélection'} onClick=${app.deselectionner}>${c.libelle}</button></li>`
             : html`<li key=${c.id} aria-current="location">${c.libelle}</li>`)}
@@ -274,7 +275,6 @@ const CONSIGNES = {
   ondam: 'qui paie → quels sous-objectifs et postes',
   pathologies: 'pathologies → grands postes → postes de soins',
   professions: 'qui paie → où et comment ils exercent → quel métier',
-  etablissements: 'qui paie → quels établissements → à quoi sert l’argent',
 };
 const NB = '\u00a0';
 
