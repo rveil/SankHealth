@@ -108,12 +108,11 @@ export const FILTRES_DESTINATION = ['salaires', 'revenus', 'charges', 'biens', '
 const DETAILS = ['fin', 'off', 'dest'];
 // Colonnes détaillées (version 0.70.0 : bascule du titre de la colonne) ;
 // « fin3 » (version de travail) se lit comme « fin ». Colonne des offreurs à
-// trois crans (version 0.80.0, src/vue.js) : sans « off », les familles
+// un seul cran (version 0.81, src/vue.js) : sans « off », les familles
 // d'offreurs ; « off », les 10 blocs (niveau d'avant la version 0.80.0, où
 // « off » ouvrait les types : un ancien lien s'ouvre ainsi un niveau plus
-// haut) ; « off2 », le détail des blocs (types). Hors familles (filtre d'un
-// offreur, zoom sur un bloc, ONDAM détaillé), « off2 » vaut « off ».
-const lireNiveau = t => { const m = /^(fin|off|dest)([23]?)$/.exec(t); return m ? [m[1], m[1] === 'off' && m[2] ? 2 : true] : null; };
+// haut). « off2 » (troisième cran de la version 0.80.0) se lit comme « off ».
+const lireNiveau = t => { const m = /^(fin|off|dest)([23]?)$/.exec(t); return m ? [m[1], true] : null; };
 // Nœuds filtrables de chaque colonne (identifiants connus du modèle).
 function filtreValide(modele, cle, id) {
   if (!id) return false;
@@ -398,7 +397,7 @@ export function ecrireEtat(e, modele) {
   // vue « Pathologies » (version 0.72.1) : l'année par défaut est la dernière publiée par la cartographie
   if (e.year !== anneeDesDonnees(modele, e.perimetre, d.year)) p.set('annee', String(e.year));
   if (e.perimetre !== d.perimetre) p.set('perimetre', e.perimetre);
-  const det = DETAILS.filter(k => e.detail && e.detail[k]).map(k => (k === 'off' && e.detail[k] === 2 ? 'off2' : k));
+  const det = DETAILS.filter(k => e.detail && e.detail[k]);
   if (det.length) p.set('detail', det.join(','));
   if (e.colorMode !== d.colorMode) p.set('couleurs', e.colorMode);
   if (e.theme !== d.theme) p.set('style', e.theme);

@@ -31,7 +31,8 @@ export function installerRecherche(zone, glossaire) {
       e.hidden = !ok;
       if (ok) n++;
     }
-    for (const c of chapitres) c.hidden = !c.querySelector('section.entree:not([hidden])');
+    // chapitre sans résultat masqué pendant la recherche ; champ vide : les onglets (version 0.81) décident
+    for (const c of chapitres) { if (mots.length) c.hidden = !c.querySelector('section.entree:not([hidden])'); else if (c.getAttribute('role') !== 'tabpanel') c.hidden = false; }
     etat.textContent = mots.length ? (n ? `${accorder(n)} sur ${total}.` : `Aucune entrée ne correspond à « ${champ.value.trim()} ».`) : `${accorder(total)}.`;
     // le sommaire suit : entrées et chapitres masqués avec elles
     for (const a of document.querySelectorAll('.doc-sommaire a[href^="#"]')) {
@@ -42,6 +43,7 @@ export function installerRecherche(zone, glossaire) {
     document.dispatchEvent(new CustomEvent('sommaire:recherche', { detail: { active: mots.length > 0 } }));
   }
   champ.addEventListener('input', filtrer);
-  champ.addEventListener('keydown', e => { if (e.key === 'Escape' && champ.value) { champ.value = ''; filtrer(); } });
+  // Échap vide le champ ; l'événement « input » prévient aussi les onglets (version 0.81)
+  champ.addEventListener('keydown', e => { if (e.key === 'Escape' && champ.value) { champ.value = ''; champ.dispatchEvent(new Event('input')); } });
   return { champ, filtrer };
 }

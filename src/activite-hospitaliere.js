@@ -6,11 +6,12 @@
 // branchement à l'intégration. Catégories : mêmes feuilles que les capacités
 // (data/carte.json, etablissements.categories et feuilles ; outils/categorie_sae.py).
 
-// Colonnes par défaut : les trois familles du diagramme et l'ensemble (libellés courts de data/carte.json).
+// Colonnes par défaut : les trois familles du diagramme et l'ensemble. Libellés : noms courts du
+// lexique (data/lexique.json, entité « lexique ») quand il est chargé, sinon ceux-ci, identiques.
 export const COLONNES_ACTIVITE = [
   { id: 'public', libelle: 'Publics', feuilles: ['chu_chr', 'ch'] },
-  { id: 'pnl_tarifs_publics', libelle: 'Privé non lucratif aux tarifs publics', feuilles: ['clcc', 'pnl_tarifs_publics_autres'] },
-  { id: 'tarifs_prives', libelle: 'Privés aux tarifs privés', feuilles: ['pnl_tarifs_prives', 'lucratif'] },
+  { id: 'pnl_tarifs_publics', libelle: 'Non lucratif, tarifs publics', lexique: 'agg_espic', feuilles: ['clcc', 'pnl_tarifs_publics_autres'] },
+  { id: 'tarifs_prives', libelle: 'Cliniques, tarifs privés', lexique: 'agg_es_priv', feuilles: ['pnl_tarifs_prives', 'lucratif'] },
   { id: 'ensemble', libelle: 'Ensemble', feuilles: ['chu_chr', 'ch', 'clcc', 'pnl_tarifs_publics_autres', 'pnl_tarifs_prives', 'lucratif'] },
 ];
 
@@ -20,6 +21,8 @@ export const COLONNES_ACTIVITE = [
 export function activiteHospitaliere(donnees, annee, colonnes = COLONNES_ACTIVITE) {
   const A = (donnees.reperes || {}).activite_hospitaliere;
   if (!A) return null;
+  const entites = (donnees.lexique || {}).entites || [];
+  colonnes = colonnes.map(c => { const e = c.lexique && entites.find(x => x.ids.includes(c.lexique)); return e && e.court ? { ...c, libelle: e.court } : c; });
   const ans = A.annees.map(Number).filter(a => a <= annee);
   if (!ans.length) return null;
   const a = String(Math.max(...ans));

@@ -125,8 +125,6 @@ const H = {
   cout_salarie_cabinet: null,
   // Coût annuel moyen d'un salarié d'officine (k€ par ETP), référence : Ésane 8610Z (FP / ETP), ± 20 %.
   cout_salarie_officine: null,
-  // Cotisations personnelles du praticien en part de son revenu avant cotisations.
-  cotisations_exploitant: [0.30, 0.25, 0.35],
   // Marge brute des grossistes-répartiteurs en part de leur chiffre d'affaires :
   // barème réglementé (voir BAREME_REPARTITEURS), fourchette de 5 à 7 %.
   marge_grossistes: null,
@@ -177,10 +175,12 @@ function structureCI(g) {
 // d'arrondi (au plus quelques millionièmes) sur la plus grande part, pour que
 // le total soit exactement 100 %.
 // Les prélèvements obligatoires d'une composante (cotisations patronales,
-// cotisations des libéraux, impôts et taxes) sont arrondis d'un bloc, puis
-// partagés entre leurs destinations : leur total reste celui de l'ancienne
-// destination unique.
-const PRELEVEMENTS = ['cot_employeurs', 'cot_liberaux', 'impots_production'];
+// impôts et taxes) sont arrondis d'un bloc, puis partagés entre leurs
+// destinations : leur total reste celui de l'ancienne destination unique.
+// Version 0.81 (décision de l'auteur) : les revenus libéraux sont comptés avant
+// cotisations sociales personnelles, comme le revenu mixte de la comptabilité
+// nationale ; il n'y a plus de destination « Cotisations des libéraux ».
+const PRELEVEMENTS = ['cot_employeurs', 'impots_production'];
 function arrondirProfil(composantes) {
   const cles = [];
   for (const c of composantes) if (c.valeurs) {
@@ -223,7 +223,6 @@ function profilLiberal({ code, groupeCI, revenu, achat, cout = H.cout_salarie_ca
   const r = rho('861');
   const sal = c => (S.ETP * c) / CA; // coût des salariés en part du CA
   const [c0, cBas, cHaut] = cout;
-  const [t0, tBas, tHaut] = H.cotisations_exploitant;
   const s0 = sal(c0), sBas = sal(cBas), sHaut = sal(cHaut);
   const avant = s => fp - s + rcai; // revenu du praticien avant cotisations personnelles
   return [
@@ -234,9 +233,9 @@ function profilLiberal({ code, groupeCI, revenu, achat, cout = H.cout_salarie_ca
     enr({ sal_prive: s0 * (1 - r), cot_employeurs: s0 * r }, estime('insee_esane_2023', `${REF.esane(code)} ; ${REF.groupe('861')}`,
       `Coût des salariés = effectifs salariés en ETP (${Math.round(S.ETP).toLocaleString('fr-FR')}) × coût moyen par ETP (${(c0 * 1000).toFixed(1).replace('.', ',')} k€, ${libCout}, fourchette ± 20 %), partagé entre salaires et cotisations patronales selon le ratio du groupe Ésane 861 (charges patronales = ${pct(r)} des frais de personnel).`,
       { fourchette: { sal_prive: [sBas * (1 - r), sHaut * (1 - r)], cot_employeurs: [sBas * r, sHaut * r] } })),
-    enr({ [revenu]: (1 - t0) * avant(s0), cot_liberaux: t0 * avant(s0) }, estime('insee_esane_2023', REF.esane(code),
-      `Revenu du praticien avant cotisations personnelles = frais de personnel − coût des salariés + résultat courant avant impôts = ${pct(avant(s0))} du chiffre d'affaires (Ésane comptabilise les cotisations personnelles de l'exploitant dans les frais de personnel, et la rémunération des gérants de sociétés d'exercice dans les salaires). Cotisations personnelles supposées égales à ${pct(t0)} de ce revenu (fourchette ${pct(tBas)} à ${pct(tHaut)}) ; le reste est le revenu, avant impôt sur le revenu.`,
-      { fourchette: { [revenu]: [(1 - tHaut) * avant(sHaut), (1 - tBas) * avant(sBas)], cot_liberaux: [tBas * avant(sHaut), tHaut * avant(sBas)] } })),
+    enr({ [revenu]: avant(s0) }, estime('insee_esane_2023', REF.esane(code),
+      `Revenu du praticien avant cotisations sociales personnelles = frais de personnel − coût des salariés + résultat courant avant impôts = ${pct(avant(s0))} du chiffre d'affaires (Ésane comptabilise les cotisations personnelles de l'exploitant dans les frais de personnel, et la rémunération des gérants de sociétés d'exercice dans les salaires). Recettes moins charges professionnelles, avant cotisations sociales personnelles et impôt sur le revenu, comme le revenu mixte de la comptabilité nationale (version 0.81) ; fourchette : celle du coût des salariés.`,
+      { fourchette: { [revenu]: [avant(sHaut), avant(sBas)] } })),
   ];
 }
 
@@ -457,15 +456,13 @@ function profilCpts() {
   // « autres professionnels de santé libéraux » (le modèle n'affiche pas les
   // flux de moins de 1 M€, que donnerait un partage plus fin).
   const parts = { rev_mg: I.presidents.rev_mg / 100, rev_autres_ps: 1 - I.presidents.rev_mg / 100 };
-  const [t0, tBas, tHaut] = H.cotisations_exploitant;
-  const rev = t => Object.fromEntries(Object.entries(parts).map(([k, v]) => [k, I.indemnisations * v * (1 - t)]));
-  const r0 = rev(t0), rBas = rev(tHaut), rHaut = rev(tBas);
+  // revenus avant cotisations sociales personnelles (version 0.81)
+  const r0 = Object.fromEntries(Object.entries(parts).map(([k, v]) => [k, I.indemnisations * v]));
   const fmt = x => x.toLocaleString('fr-FR', { maximumFractionDigits: 1 });
   const refIgas = 'Rapport IGAS n° 2026-037R : note 72, p. 50 du PDF (« Les indemnisations et rémunérations représentent 26 % des dépenses des CPTS selon les réponses à l’enquête IGAS ») ; professions des présidents de CPTS, p. 40 du PDF ; dépenses de fonctionnement, immobilier et trésorerie, p. 34 à 36 du PDF';
   return [
-    enr({ ...r0, cot_liberaux: I.indemnisations * t0 }, estime('igas_cpts_2026', refIgas,
-      `Indemnisations et rémunérations des professionnels de santé (temps consacré aux missions, animation, gouvernance) = ${pct(I.indemnisations)} des dépenses des CPTS (enquête de l’IGAS, juillet 2026). Partage entre professions selon la profession des présidents de CPTS, faute de mieux : médecins généralistes ${fmt(I.presidents.rev_mg)} % ; autres professions ${fmt(100 - I.presidents.rev_mg)} % (infirmiers ${fmt(I.presidents.rev_ide)} %, pharmaciens ${fmt(I.presidents.rev_pharma)} %, masseurs-kinésithérapeutes ${fmt(I.presidents.rev_mk)} %, autres ${fmt(autresPresidents)} %), regroupées dans les revenus des autres professionnels de santé libéraux. Cotisations personnelles supposées égales à ${pct(t0)} de ces sommes (fourchette ${pct(tBas)} à ${pct(tHaut)}), comme pour les autres professionnels libéraux.`,
-      { fourchette: { ...Object.fromEntries(Object.keys(r0).map(k => [k, [rBas[k], rHaut[k]]])), cot_liberaux: [I.indemnisations * tBas, I.indemnisations * tHaut] } })),
+    enr(r0, estime('igas_cpts_2026', refIgas,
+      `Indemnisations et rémunérations des professionnels de santé (temps consacré aux missions, animation, gouvernance) = ${pct(I.indemnisations)} des dépenses des CPTS (enquête de l’IGAS, juillet 2026), comptées en revenus avant cotisations sociales personnelles (version 0.81). Partage entre professions selon la profession des présidents de CPTS, faute de mieux : médecins généralistes ${fmt(I.presidents.rev_mg)} % ; autres professions ${fmt(100 - I.presidents.rev_mg)} % (infirmiers ${fmt(I.presidents.rev_ide)} %, pharmaciens ${fmt(I.presidents.rev_pharma)} %, masseurs-kinésithérapeutes ${fmt(I.presidents.rev_mk)} %, autres ${fmt(autresPresidents)} %), regroupées dans les revenus des autres professionnels de santé libéraux.`)),
     enr({ autres: 1 - I.indemnisations }, estime('igas_cpts_2026', refIgas,
       `Reste des financements (${pct(1 - I.indemnisations)}), non ventilé par les sources : salaires et charges des équipes salariées (deux à trois salariés dans six CPTS sur dix en 2026 ; salaire moyen d’un coordonnateur, 45 560 euros bruts annuels, enquête de la FCPTS citée par l’IGAS), fonctionnement (dont immobilier, 6,4 % des dépenses de fonctionnement), actions des missions, et trésorerie accumulée (223 K€ de disponibilités en moyenne en 2025 : les dépenses restent inférieures aux financements). L’IGAS note que les comptes des CPTS ne détaillent pas leurs dépenses. Montré tel quel, vers « Autres ».`)),
   ];

@@ -14,9 +14,9 @@
 // familles d'offreurs (src/familles-offreurs.js), un cran au-dessus de ces
 // niveaux (bascules de src/vue.js) ; le titre des groupes de pathologies et
 // celui des métiers ont aussi un niveau plus fin.
-// Adresse : « detail=fin,off » (les colonnes détaillées), « off2 » pour le
-// troisième cran des offreurs ; « fin3 », écrit par une version de travail,
-// se lit comme « fin ».
+// Adresse : « detail=fin,off » (les colonnes détaillées) ; « off2 » (version
+// 0.80.0) et « fin3 », écrit par une version de travail, se lisent comme
+// « off » et « fin ».
 //
 // Filtres : un nœud par colonne, à n'importe quel niveau de son arborescence
 // (la même que src/arborescences.js, reconstruite ici depuis le modèle pour

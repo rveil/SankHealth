@@ -207,10 +207,11 @@ test('navigation : zoom sur chaque niveau, sélection, fil d’Ariane, Échap, o
     const col0 = Object.values(v.graphe.nodes).filter(n => n.col === 0).map(n => n.id).sort();
     assert.deepEqual(col0, composantes(p).sort(), `${p} : composantes seules`);
     assert.ok(proche(v.graphe.total, v.entite.value), `${p} : total du zoom = montant du bloc`);
-    // un clic sur une composante la sélectionne dans le zoom ; un second zoome
+    // un clic sur une composante la sélectionne dans le zoom ; un second zoome si elle se décompose, sinon ne
+    // fait rien (niveau le plus fin, retouche de l'auteur 0.81)
     const enfant = col0[0];
     assert.deepEqual(etatSelection({ ...DEF, ...z }, enfant), { selection: enfant });
-    assert.ok(zoomUtile(modele, { ...DEF, ...z }, v.graphe, enfant), `${enfant} : zoom utile`);
+    assert.equal(zoomUtile(modele, { ...DEF, ...z }, v.graphe, enfant), aDesComposantes(modele, enfant, 'csbm'), `${enfant} : zoom utile seulement avec une décomposition`);
   }
   // feuilles : zoom sur leurs seuls flux, parmi les composantes de leur parent
   for (const id of ['amo_rg_atmp', 'amo_rg_maladie', 'amo_msa_exploitants', 'amo_rs_senat', 'etat_ame', 'etat_autres', 'amc_ip_btp', 'amc_ip_autres', 'amc_ea_axa']) {

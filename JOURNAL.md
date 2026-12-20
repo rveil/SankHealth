@@ -2,6 +2,18 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.81.0 — 20 décembre 2026
+
+Revenus libéraux avant cotisations, retouches d’ergonomie, documentation en onglets et relecture (demandes de l’auteur).
+
+- **Revenus libéraux avant cotisations** : les cotisations sociales personnelles des libéraux sont rattachées à leurs revenus, comme les salaires bruts le sont pour les salariés ; la destination « cotisations des libéraux » disparaît ; le périmètre « Professionnels » et les prélèvements obligatoires changent en conséquence ; les repères DREES de revenu libéral moyen, nets de cotisations, portent un encart ; sous-titre « Professionnels » raccourci.
+- **Ergonomie** : la colonne des offreurs se détaille d’un seul cran (familles ↔ blocs) ; au niveau le plus fin, le second clic ne fait plus rien et « Revenir » disparaît ; « 2025 (prov.) » dans le bouton de l’année, qui ne décale plus la rangée ; le « i » des indicateurs clés suit le nom de la case.
+- **Documentation** : Données, Guide, Écarts et Glossaire en onglets, avec recherche sur toutes les entrées du Glossaire ; dates admises dans les textes du bandeau ; colonnes d’activité aux noms courts du lexique.
+- **Effectifs** : note « Lisez-moi » de la DREES versée aux sources (extraction du RPPS 2024 au 30 septembre, ADELI limité aux moins de 62 ans, paramédicaux comptés « en exercice » au RPPS) et rappelée dans le champ des blocs de l’onglet Effectifs.
+- **Relecture** : document et outil de relecture des textes à valider ; décisions de l’auteur appliquées (159 passages validés).
+- **Tests** : 955.
+- **À valider par l’auteur** : 19 passages du document de relecture (dont les phrases sur le champ des répertoires) ; libellés de champ « Personnes en activité » des paramédicaux passés au RPPS. Vidéo de présentation à réenregistrer à la fin des chantiers.
+
 ## 0.80.0 — 20 décembre 2026
 
 Familles d’offreurs, ergonomie, lexique et documentation réorganisée (demandes de l’auteur, revue d’ergonomie).

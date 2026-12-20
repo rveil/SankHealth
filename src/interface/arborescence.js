@@ -79,8 +79,8 @@ export function FenetreColonne({ app, fermer }) {
         ${contenu.intro ? html`<p class="hf-perspective-note">${contenu.intro}</p>` : null}
         <p class="hf-perspective-note" data-bascule-explication="">${arbre
           ? (c.id === 'offreurs' && contenu.niveaux[0] === 'famille d’offreurs'
-            // familles d'offreurs (version 0.80.0) : trois crans
-            ? 'Le titre de la colonne, au-dessus du diagramme, est un bouton à crans : un clic passe des familles aux blocs, un deuxième au détail des blocs, un troisième revient aux familles (chevron › tant qu’un niveau plus fin existe, ⌄ au dernier cran ; en ONDAM, deux crans). Sans niveau plus fin dans la vue, c’est un titre simple : zoomez ou filtrez pour aller plus loin.'
+            // familles d'offreurs (version 0.80.0 ; un seul cran depuis la 0.81)
+            ? 'Le titre de la colonne, au-dessus du diagramme, est un bouton : un clic passe des familles aux dix blocs (chevron ⌄), un second revient aux familles (chevron ›). Le détail d’un bloc s’ouvre en zoomant sur lui ; dans un zoom, ou quand un bloc est choisi ou filtré, le titre est un titre simple.'
             : 'Le titre de la colonne, au-dessus du diagramme, est un bouton : un clic détaille la colonne d’un niveau par rapport à la vue affichée (chevron ⌄), un second clic revient au niveau précédent (chevron ›). Sans niveau plus fin dans la vue, c’est un titre simple : zoomez ou filtrez pour aller plus loin.')
           : 'L’en-tête de la colonne n’apparaît, au-dessus du diagramme, que dans les vues où elle peut s’afficher (sélection ou zoom d’un des blocs ci-dessous) : c’est un bouton, un clic l’insère (chevron ⌄), un second clic la retire (chevron ›). Ailleurs, la colonne et son en-tête sont masqués, et leur place revient aux libellés des autres colonnes.'}</p>
       </div>

@@ -24,14 +24,14 @@ const proche = (a, b, eps = 1e-9) => Math.abs(a - b) <= eps * Math.max(1, Math.a
 const colonne = g => Object.values(g.nodes).filter(n => n.col === 1 && n.kind !== 'financeur' && n.kind !== 'dest');
 const vue = q => grapheDeLaVue(modele, lireEtat(q, modele));
 
-test('nomenclature : trois familles, chaque bloc dans une seule, textes à valider', () => {
+test('nomenclature : trois familles, chaque bloc dans une seule, textes validés', () => {
   assert.deepEqual(F.familles.map(f => f.id), ['fam_etablissements', 'fam_ville', 'fam_biens']);
-  assert.equal(F.a_valider, true);
+  assert.equal(F.a_valider, undefined, 'validé par l’auteur (tri de la relecture, 0.81)');
   const tous = F.familles.flatMap(f => f.blocs);
   assert.equal(new Set(tous).size, tous.length, 'un bloc dans une seule famille');
   for (const id of modele.AGG_ACTEURS.map(a => a.id)) assert.ok(tous.includes(id), `${id} rangé dans une famille`);
-  for (const f of F.familles) assert.ok(donnees.textes.fiches.noeuds[f.id] && donnees.textes.fiches.noeuds[f.id].a_valider, `texte de ${f.id}`);
-  assert.ok(donnees.textes.familles_offreurs.a_valider);
+  for (const f of F.familles) assert.ok(donnees.textes.fiches.noeuds[f.id] && donnees.textes.fiches.noeuds[f.id].texte && donnees.textes.fiches.noeuds[f.id].a_valider === undefined, `texte de ${f.id}`);
+  assert.equal(donnees.textes.familles_offreurs.a_valider, undefined, 'validé par l’auteur (tri de la relecture, 0.81)');
 });
 
 test('conservation : familles = somme exacte de leurs blocs, flux et totaux inchangés, chaque année et chaque vue', () => {
@@ -72,15 +72,14 @@ test('hors CSBM : blocs propres en DCSi et en ONDAM ; sous-objectifs de l’ONDA
 
 test('titres de colonnes : crans des offreurs, autres titres cliquables seulement avec un niveau plus fin', () => {
   const b = q => bascules(modele, lireEtat(q, modele));
-  // CSBM, DCSi, Professionnels : familles → blocs → détail → familles
-  for (const p of ['csbm', 'dcsi', 'professions']) {
+  // un seul cran (retouche de l'auteur, 0.81) : familles ↔ 10 blocs, partout ; « off2 » vaut « off »
+  for (const p of ['csbm', 'dcsi', 'professions', 'ondam']) {
     const q = `perimetre=${p}`;
-    assert.deepEqual([b(q).off.suivant, b(q + '&detail=off').off.suivant, b(q + '&detail=off2').off.suivant], [true, 2, false], p);
-    assert.deepEqual([b(q).off.plus, b(q + '&detail=off').off.plus, b(q + '&detail=off2').off.plus], [true, true, false], p + ' : chevrons');
+    assert.deepEqual([b(q).off.possible, b(q).off.suivant, b(q).off.detaille], [true, true, false], p);
+    assert.deepEqual([b(q + '&detail=off').off.suivant, b(q + '&detail=off').off.detaille], [false, true], p + ' : retour aux familles');
+    assert.deepEqual(b(q + '&detail=off2').off, b(q + '&detail=off').off, p + ' : ancien « off2 »');
+    assert.equal(b(q + '&detail=off').off.plus, undefined, p + ' : chevron ordinaire (⌄ détaillé, › sinon)');
   }
-  // ONDAM : deux crans (les postes ne se décomposent pas), titre « Postes de dépenses » cliquable
-  assert.deepEqual([b('perimetre=ondam').off.possible, b('perimetre=ondam').off.suivant, b('perimetre=ondam&detail=off').off.suivant], [true, true, false]);
-  assert.equal(b('perimetre=ondam&detail=off').off.plus, false);
   // sans niveau plus fin : titres inertes
   assert.equal(b('perimetre=ondam').fin.possible, false, 'Financeurs en ONDAM');
   assert.equal(b('perimetre=dcsi').dest.possible, false, 'DCSi : pas de destinations');
@@ -96,18 +95,21 @@ test('titres de colonnes : crans des offreurs, autres titres cliquables seulemen
   const dest = g => Object.values(g.nodes).filter(n => n.kind === 'dest');
   assert.ok(dest(m1).length > dest(m0).length);
   assert.ok(proche(dest(m0).reduce((t, n) => t + n.value, 0), dest(m1).reduce((t, n) => t + n.value, 0)), 'Métiers : total conservé');
-  // zoom sur une famille : deux crans (blocs → détail)
-  assert.deepEqual([b('entite=fam_ville&isoler=1').off.suivant, b('entite=fam_ville&isoler=1&detail=off2').off.suivant], [2, false]);
+  // zoom sur une famille (déjà au niveau de ses blocs), bloc zoomé ou filtré : titre inerte ; le détail passe par le zoom
+  for (const q of ['entite=fam_ville&isoler=1', 'entite=agg_med&isoler=1', 'offreur=agg_med', 'detail=off&entite=agg_med']) assert.equal(b(q).off.possible, false, q);
 });
 
 test('adresse : crans, anciens liens, redirection de l’ancien périmètre Établissements', () => {
   assert.ok(!PERIMETRES.includes('etablissements'));
-  for (const q of ['detail=off', 'detail=off2', 'perimetre=ondam&detail=off', 'detail=fin%2Coff2%2Cdest']) assert.equal(ecrireEtat(lireEtat(q, modele), modele), q, q);
+  for (const q of ['detail=off', 'perimetre=ondam&detail=off', 'detail=fin%2Coff%2Cdest']) assert.equal(ecrireEtat(lireEtat(q, modele), modele), q, q);
+  // « off2 » (troisième cran de la version 0.80.0) : les dix blocs
+  assert.equal(ecrireEtat(lireEtat('detail=off2', modele), modele), 'detail=off');
+  assert.equal(colonne(vue('detail=off2').graphe).length, 10);
   // ancien lien « off » : les dix blocs
   assert.equal(colonne(vue('detail=off').graphe).length, 10);
   assert.equal(colonne(vue('').graphe).length, 3);
-  // « off3 » (version de travail) se lit comme le détail
-  assert.equal(lireEtat('detail=off3', modele).detail.off, 2);
+  // « off3 » (version de travail) se lit comme « off »
+  assert.equal(lireEtat('detail=off3', modele).detail.off, true);
   const e = lireEtat('perimetre=etablissements', modele);
   assert.equal(e.perimetre, 'csbm');
   assert.equal(e.panneau, 'info-etablissements');
@@ -160,7 +162,7 @@ test('case « Établissements » : nombre et lits et places de la SAE, cohérent
     assert.equal(c.nombre, Object.values(carte.indicateurs).reduce((t, x) => t + (x.france.par_annee[a] || {}).FR, 0), `${a} : établissements`);
     assert.ok(c.litsPlaces > 400000 && c.litsPlaces < 500000, `${a} : lits et places`);
   }
-  assert.equal(donnees.effectifs.etablissements_france.a_valider, true);
+  assert.equal(donnees.effectifs.etablissements_france.a_valider, undefined, 'validé par l’auteur (tri de la relecture, 0.81)');
   // année sans SAE : la dernière publiée, signalée
   const d = caseEtablissements(donnees, 2030);
   assert.ok(d.decalee && d.annee === Math.max(...carte.capacites.annees.map(Number)));
@@ -173,16 +175,22 @@ test('navigateur : clavier sur le titre des offreurs, fiche de famille, case « 
     const { page, journal } = await ouvrir(env, { viewport: { width: 1440, height: 900 } });
     await page.goto(env.adresse);
     await page.waitForSelector('[data-noeud="fam_ville"]');
-    // titre des offreurs : trois crans au clavier, adresse à jour
+    // titre des offreurs : un seul cran au clavier, adresse à jour
     const titre = page.locator('[data-bascule="off"][role="button"]');
     const crans = [];
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < 2; i++) {
       await titre.focus();
       await page.keyboard.press('Enter');
       await dessinAJour(page);
       crans.push([new URL(page.url()).searchParams.get('detail'), await page.locator('[data-noeud="fam_ville"]').count(), await page.locator('[data-noeud="agg_med"]').count()]);
     }
-    assert.deepEqual(crans, [['off', 0, 1], ['off2', 0, 0], [null, 1, 0]]);
+    assert.deepEqual(crans, [['off', 0, 1], [null, 1, 0]]);
+    // au cran des blocs : chevron ouvert et mention « détaillé »
+    await titre.focus(); await page.keyboard.press('Enter'); await dessinAJour(page);
+    assert.match(await titre.textContent(), /\u2304/);
+    assert.equal(await titre.getAttribute('aria-label'), 'Revenir au niveau précédent des offreurs de soins');
+    assert.equal(await page.locator('[data-detaille="off"]').count(), 1);
+    await titre.focus(); await page.keyboard.press('Enter'); await dessinAJour(page);
     assert.equal(await titre.getAttribute('aria-label'), 'Détailler les offreurs de soins d’un niveau');
     // ONDAM : « Postes de dépenses » cliquable, deux crans
     await page.goto(env.adresse + '?perimetre=ondam');

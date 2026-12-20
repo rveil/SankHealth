@@ -39,7 +39,8 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
     page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') erreurs.push(`console.${m.type()} : ${m.text()}`); });
     await page.route(url => !url.href.startsWith(origine + '/'), route => route.abort());
 
-    const puce = nom => page.getByRole('button', { name: nom, exact: true });
+    // année provisoire (0.81) : nom accessible « 2025, données provisoires »
+    const puce = nom => /^\d{4}$/.test(String(nom)) ? page.getByRole('button', { name: new RegExp(`^${nom}(, données provisoires)?$`) }) : page.getByRole('button', { name: nom, exact: true });
     const enfonce = async nom => (await puce(nom).getAttribute('aria-pressed')) === 'true';
     const noeud = id => page.locator(`[data-noeud="${id}"]`);
     const indicateur = libelle => page.locator('.hf-indicateur', { hasText: libelle }).locator('.valeur');
@@ -163,12 +164,11 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       assert.match(await page.locator('[data-bascule="fin"][role="button"] text').textContent(), /\u2304$/, 'chevron ouvert');
       for (const id of ['amo_rg', 'amo_msa', 'amo_rs', 'etat', 'amc_mutuelles', 'amc_ip', 'amc_ea', 'menages']) assert.equal(await noeud(id).count(), 1, id);
       assert.equal(await noeud('amo').count(), 0);
-      // offreurs à trois crans (version 0.80.0) : familles → blocs → détail
+      // offreurs : un seul cran (version 0.81) : familles → dix blocs ; le détail des blocs passe par le zoom
       await basculer(page, 'off');
-      assert.equal(await noeud('agg_med').count(), 1, 'deuxième cran : les dix blocs');
-      await basculer(page, 'off');
-      assert.equal(await noeud('dentistes').count(), 1);
-      for (const id of ['espic_hors_clcc', 'clcc', 'ambulances_vsl', 'taxis', 'cliniques', 'chu_chr', 'ch']) assert.equal(await noeud(id).count(), 1, id);
+      assert.equal(await noeud('agg_med').count(), 1, 'second cran : les dix blocs');
+      for (const id of ['agg_es_pub', 'agg_espic', 'agg_es_priv', 'agg_paramed', 'agg_transport']) assert.equal(await noeud(id).count(), 1, id);
+      assert.equal(await noeud('chu_chr').count(), 0, 'pas de troisième cran');
       await basculer(page, 'dest');
       assert.equal(await noeud('sal_med_hosp').count(), 1);
       assert.equal(await page.locator('[data-bascule="dest"][role="button"]').getAttribute('aria-label'), 'Revenir au niveau précédent des destinations');
@@ -264,7 +264,10 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
 
     await t.test('lot 1 : données provisoires, édition, ONDAM, report des sages-femmes, révision', async () => {
       if (AG[DEF].donnees_provisoires) {
-        assert.match(await page.locator('.reglage-note').textContent(), new RegExp('Données ' + DEF + ' provisoires'));
+        // retouche 0.81 : « 2025 (prov.) » dans le bouton de l'année, nom accessible « 2025, données provisoires »
+        const b = page.locator('.hf-annees .hf-puce', { hasText: String(DEF) });
+        assert.match(await b.textContent(), new RegExp(DEF + ' \\(prov\\.\\)'));
+        assert.equal(await b.getAttribute('aria-label'), DEF + ', données provisoires');
       }
       // sources de la vue : panneau « Sources » de la bande de consigne (version 0.71.0)
       await page.locator('[data-bande="sources"]').click();
@@ -279,18 +282,15 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
         assert.equal(textes.filter(x => x === poste.libelle).length, poste.libelle === so.libelle ? 1 : 0, `${so.id} : libellé du poste en double`);
       }
       await puce('CSBM').click();
-      // report du reste à charge négatif lisible dans les fiches des deux offreurs concernés (troisième cran)
-      await basculer(page, 'off');
-      await basculer(page, 'off');
+      // report du reste à charge négatif lisible dans les fiches des deux offreurs concernés (dans le zoom de
+      // leur bloc, un seul cran de colonne depuis la version 0.81)
       for (const id of ['sage_femmes', 'autres_ps']) {
-        await noeud(id).click();
+        await page.goto(origine + PREFIXE + '?entite=' + id);
         await panneau.locator('#hf-fiche-titre').filter({ hasText: id === 'sage_femmes' ? /Sages-femmes/i : /auxiliaires/i }).waitFor();
         assert.match(await panneau.textContent(), /Montant :.*(négatif)/s, id);
-        await page.keyboard.press('Escape');
-        await panneau.waitFor({ state: 'detached' });
       }
-      await page.keyboard.press('Escape');
-      await basculer(page, 'off');
+      await page.goto(origine + PREFIXE);
+      await page.waitForSelector('[data-noeud]');
       // révision de la CSBM signalée dans la note de méthode ; les limites renvoient à son ampleur, sur la page des écarts (version 0.28.0)
       assert.match(await page.locator('.hf-legende .methodo').textContent(), /révisions de méthode et de champ.*Écarts et incohérences/);
       await page.getByRole('button', { name: /^Prototype/ }).click();

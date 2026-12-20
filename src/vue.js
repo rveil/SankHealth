@@ -85,9 +85,8 @@ function optionsDesProfessions(modele, e) {
 
 export function optionsDeLaVue(modele, e) {
   if (e.perimetre === PERIMETRE_PROFESSIONS) return optionsDesProfessions(modele, e);
-  // colonne des offreurs à trois crans (version 0.80.0) : familles, 10 blocs
-  // (« detail=off »), détail (« detail=off2 ») ; le graphe n'est détaillé qu'au troisième
-  // (sens constant hors zoom sur un bloc de la colonne : sélection et filtre compris)
+  // colonne des offreurs (version 0.80.0 ; un seul cran depuis la 0.81) : familles, 10 blocs (« detail=off ») ;
+  // le graphe n'est détaillé (types) que par le zoom sur un bloc, ou en interne (off: 2, tests)
   if (crans(modele, e)) e = { ...e, detail: { ...e.detail, off: typeof e.detail.off === 'number' && e.detail.off >= 2 } };
   const vs = vueDesSecteurs(modele, e);
   e = vs.e;
@@ -208,24 +207,13 @@ export function bascules(modele, e) {
     r[cle] = { possible: avec !== sans, detaille: avec !== sans && !!(e.detail && e.detail[cle]) };
     r[cle].suivant = !r[cle].detaille;
   }
-  // colonne des offreurs à trois crans (version 0.80.0) : familles → 10 blocs → détail → familles
-  if (r.off && colonneMacro(modele, e)) {
-    const d = e.detail && e.detail.off;
-    const o = v => JSON.stringify(optionsDeLaVue(modele, { ...e, detail: { ...e.detail, off: v } }).opts);
-    const fin = o(2) !== o(true);
-    // zoom sur une famille (déjà au niveau de ses blocs) : deux crans, blocs → détail
-    if (e.isoler && estFamilleOffreurs(modele, e.entite)) r.off = d ? { possible: fin, detaille: fin, suivant: false, plus: false } : { possible: fin, detaille: false, suivant: 2, plus: true };
-    else r.off = d === 2 ? { possible: true, detaille: true, suivant: false, plus: false }
-      : d ? { possible: true, detaille: true, suivant: fin ? 2 : false, plus: fin }
-        : { possible: true, detaille: false, suivant: true, plus: true };
-  } else if (r.off && crans(modele, e)) {
-    // bloc sélectionné ou zoomé, filtre (colonne au niveau des blocs, du bloc zoomé ou du nœud filtré) :
-    // deux crans, ce niveau → un niveau de plus
-    const d = e.detail && e.detail.off;
-    const o = v => JSON.stringify(optionsDeLaVue(modele, { ...e, detail: { ...e.detail, off: v } }).opts);
-    const fin = o(2) !== o(true);
-    r.off = d === 2 ? { possible: fin, detaille: fin, suivant: false, plus: false } : { possible: fin, detaille: false, suivant: 2, plus: true };
-  }
+  // colonne des offreurs (retouche de l'auteur, 0.81) : un seul cran, familles ↔ 10 blocs ; le détail des
+  // blocs passe par le zoom sur un bloc. Zoom sur une famille (déjà au niveau de ses blocs), bloc choisi,
+  // filtre : titre inerte
+  if (r.off && colonneMacro(modele, e) && !(e.isoler && estFamilleOffreurs(modele, e.entite))) {
+    const d = !!(e.detail && e.detail.off);
+    r.off = { possible: true, detaille: d, suivant: !d };
+  } else if (r.off && crans(modele, e)) r.off = { possible: false, detaille: false, suivant: false };
   return r;
 }
 
@@ -388,8 +376,8 @@ export function colonneMacro(modele, e) {
   return !(e.entite && !estFamilleOffreurs(modele, e.entite) && dansLaColonne(modele, e.entite));
 }
 // La colonne des offreurs suit-elle ses crans (version 0.80.0) ? Dans les périmètres qui ont des
-// familles, « detail=off » (cran des dix blocs) n'ajoute aucun niveau au-delà des blocs ; seul « off2 »
-// détaille d'un niveau, quelle que soit la vue (sélection, filtre ou zoom sur un bloc compris).
+// familles, « detail=off » (cran des dix blocs) n'ajoute aucun niveau au-delà des blocs, quelle que soit
+// la vue (sélection, filtre ou zoom sur un bloc compris).
 export function crans(modele, e) {
   return perimetreAvecFamilles(modele, e.perimetre === PERIMETRE_PROFESSIONS ? 'professions' : e.perimetre);
 }

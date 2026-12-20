@@ -1,0 +1,15 @@
+Extrait de : DREES, « La démographie des professionnels de santé depuis 2012 », note « Lisez-moi » accompagnant les tableaux de data.drees (fichier drees-lisez-moi-demographie-ps.pdf, transmis par l'auteur le 20 décembre 2026 ; SHA-256 85b054cd88ceaf84fcaed2021dc6513203632af5adf2de36b16208663ac75c7a).
+
+p. 6, « Traitement des données par la Drees » :
+« Chaque année, la Drees dresse le bilan démographique à partir d’une extraction du RPPS au 1er janvier sur le site de l’ANS, à partir des données en accès restreint (plus complètes que les données en accès libre, avec par exemple l’âge des professionnels).
+Note : En 2024, l'extraction a été réalisée au 30 septembre. La Drees a reconstruit l’activité des professionnels de santé au 1er janvier en utilisant les dates de début et de fin d'activité. »
+
+p. 1, « Sources utilisées » :
+« Pour ces dernières professions, des professions paramédicales, cette bascule a une conséquence sur les données disponibles. Pour les professions paramédicales, nous comptabilisons les professionnels en exercice, et non plus en activité comme précédemment avec Adeli ou comme les professions médicales. […] L’effectif de professionnels en exercice est plus important que celui des professionnels en activité. »
+Note 1 : « Les effectifs RPPS au 1er janvier de l’année n sont redressés avec les effectifs SAE au 31 décembre de l’année n-1. Pour la dernière année diffusée, les effectifs SAE n'étant pas disponibles, le redressement est fait à partir des effectifs SAE au 31 décembre de l’année n-2, puis révisé l’année suivante. »
+
+p. 3, « Champ » (professions à ordre) :
+« Le champ pris en compte dans les tableaux est l’ensemble des professionnels ayant déclaré au moins une activité en cours libérale ou salariée, remplaçante ou non, en France. Il exclut les bénévoles, les étudiants, internes ou docteurs juniors, et les professionnels travaillant exclusivement pour les Services de santé de Armées (SSA). »
+
+p. 5, ADELI :
+« Pour limiter le biais lié à la sous-déclaration des cessations d'activité au répertoire, seuls les effectifs de moins de 62 ans sont considérés dans les fichiers. »

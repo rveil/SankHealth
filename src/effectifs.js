@@ -324,9 +324,26 @@ function modesOffreur(donnees, modele, id, annee) {
 // montant du bloc (ou de sa composante, dans un regroupement) pour le périmètre, il porte
 // les dimensions qui diffèrent (ecartChamp) ; s'il n'y en a aucune, pas d'encart.
 // Encarts : [{ texte, dimensions }], en tête de l'onglet, une fois chacun.
+// Champ des répertoires (data/effectifs.json, « champs_repertoires », version 0.81, d'après la note
+// « Lisez-moi » de la DREES) : ajouté au champ des blocs ADELI et RPPS, une seule fois par onglet
+// (« dits » : phrases déjà ajoutées à un bloc précédent).
+function completerChamp(donnees, b, dits) {
+  const R = (donnees.effectifs || {}).champs_repertoires;
+  if (!R || typeof b.champ !== 'string') return;
+  const phrases = [];
+  if (b.champ.startsWith(CHAMP_ADELI)) phrases.push(R.adeli, R.rpps_paramedicaux);
+  else if (b.champ.includes('(orthophonistes : depuis le 1er janvier 2025)') || /^Orthophonistes /.test(b.titre || '')) phrases.push(R.rpps_paramedicaux);
+  // champ des professions à ordre : sur le total publié, tous modes d'exercice (onglet imprimable en trois pages au plus)
+  else if (b.champ.startsWith(CHAMP_RPPS_TOUS)) phrases.push(R.rpps_ordres);
+  const ajout = phrases.filter(p => p && !dits.has(p)).map(p => (dits.add(p), p)).join(' ');
+  if (ajout) b.champ = `${b.champ} ${ajout}`;
+}
+
 function resultat(donnees, liste, perimetre, idMontant) {
   liste = liste.filter(Boolean);
   if (!liste.length) return null;
+  const dits = new Set();
+  for (const b of liste) completerChamp(donnees, b, dits);
   const encarts = new Map();
   for (const b of liste) {
     const m = champMontant(donnees, b.composante || idMontant, perimetre), e = b.declaration && champNomme(donnees, b.declaration);

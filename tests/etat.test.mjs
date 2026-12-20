@@ -25,9 +25,9 @@ test('aller-retour de tous les réglages', () => {
   assert.match(q, /detail=fin%2Cdest|detail=fin,dest/);
   assert.deepEqual(lireEtat('?' + q, modele), e);
   // colonnes détaillées (version 0.70.0 : titres-bascules) ; « fin3 » d'une version de travail se lit comme « fin »
-  // version 0.80.0 : « off2 », troisième cran de la colonne des offreurs (détail des blocs)
-  assert.deepEqual(lireEtat('?detail=fin3,off2', modele).detail, { fin: true, off: 2, dest: false });
-  assert.equal(ecrireEtat(lireEtat('?detail=fin3,off2', modele), modele), 'detail=fin%2Coff2');
+  // « off2 » (troisième cran de la version 0.80.0 ; un seul cran depuis la 0.81) se lit comme « off »
+  assert.deepEqual(lireEtat('?detail=fin3,off2', modele).detail, { fin: true, off: true, dest: false });
+  assert.equal(ecrireEtat(lireEtat('?detail=fin3,off2', modele), modele), 'detail=fin%2Coff');
   // filtres à tout niveau ; anciennes adresses : famille de destinations, profession
   assert.equal(lireEtat('?destination=salaires', modele).activeGroup, 'agg_salaires');
   assert.equal(lireEtat('?destination=sal_ide', modele).activeGroup, 'sal_ide');

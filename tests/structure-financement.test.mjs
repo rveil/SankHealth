@@ -40,7 +40,7 @@ test('structure du financement : vues de la CSBM seulement ; statut ; textes à 
   assert.equal(chu.partsDuPoste, true);
   assert.equal(structureFinancement(donnees, 'mg', 'csbm').statut, 'estime');
   const T = donnees.textes.structure_financement;
-  assert.equal(T.a_valider, true);
+  assert.equal(T.a_valider, undefined, 'validé par l’auteur (tri de la relecture, 0.81)');
   for (const k of ['note', 'note_poste', 'note_estime']) assert.doesNotMatch(T[k], /\d[\d\s ]*(,\d+)?\s*(%|€|M€|Md€)/);
 });
 

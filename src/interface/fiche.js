@@ -926,6 +926,7 @@ function ReperesMetier({ m }) {
       <span class="flux-nom">${l.libelle}</span>
       <span class="flux-valeur">${l.texte}</span>
     </div>
+    ${l.encart ? html`<${EncartChamp} encarts=${[l.encart]} />` : null}
     <p class="hf-perspective-note">${l.note}</p>`)}</div>
   </div>`;
 }

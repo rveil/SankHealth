@@ -169,7 +169,7 @@ function variablesAjouts(modele, donnees, annee, { agr, det, debut }) {
   }
   // destinations détaillées : prélèvements obligatoires, dont impôts et taxes du secteur public hospitalier
   const dd = modele.buildGraph(annee, { perimetre: 'csbm', detailDest: true });
-  for (const [id, nom] of [['cot_employeurs', 'cot_employeurs'], ['cot_liberaux', 'cot_liberaux'], ['impots_production', 'impots']]) if (dd.nodes[id]) v[nom] = fmt(dd.nodes[id].value);
+  for (const [id, nom] of [['cot_employeurs', 'cot_employeurs'], ['impots_production', 'impots']]) if (dd.nodes[id]) v[nom] = fmt(dd.nodes[id].value);
   for (const [id, nom] of [['agg_prelev', 'prelev'], ['agg_charges', 'charges'], ['agg_autres', 'amort']]) if (agr.nodes[id]) { v[nom] = fmt(agr.nodes[id].value); v[nom + '_part'] = pct(agr.nodes[id].value, Y.csbm); }
   if (agr.nodes.agg_salaires) v.salaires_part = pct(agr.nodes.agg_salaires.value, Y.csbm);
   if (agr.nodes.agg_revenus) v.revenus_part = pct(agr.nodes.agg_revenus.value, Y.csbm);

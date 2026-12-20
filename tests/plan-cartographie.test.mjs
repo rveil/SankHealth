@@ -158,6 +158,10 @@ test('navigateur : plan, cartographie (deux formes, filtre) et barre sur une lig
       assert.ok(await page.locator('#plan a[href^="index.html?panneau=info-"]').count() >= 20);
       await page.goto(env.adresse + 'cartographie.html');
       await page.waitForSelector('html[data-charge="oui"]');
+      // onglets (version 0.81) : Vue d'ensemble, Tableau des sources, Producteurs, Sources sans usage
+      assert.deepEqual(await page.locator('[role="tab"]').allTextContents(), ['Vue d’ensemble', 'Tableau des sources', 'Producteurs', 'Sources sans usage']);
+      assert.equal(await page.locator('#onglet-vue-ensemble').isVisible(), true);
+      await page.locator('#tab-tableau-sources').click();
       const lignes = page.locator('#carto-tableau tbody tr:not([hidden])');
       const toutes = await lignes.count();
       assert.equal(toutes, C.utilisees.length);
@@ -167,9 +171,9 @@ test('navigateur : plan, cartographie (deux formes, filtre) et barre sur une lig
       await page.locator('#carto-producteur').selectOption('');
       await page.locator('#carto-filtre').fill('cns_financement');
       assert.ok(await lignes.count() >= 1);
-      // diagramme de flux en tête, tableau, puis cartes : cinq ouvertes, les autres repliées
-      assert.deepEqual(await page.locator('main h2').evaluateAll(hs => hs.map(h => h.id)), ['flux', 'tableau', 'schema', 'non-utilisees']);
-      assert.equal(await page.locator('.sm-onglets').count(), 0);
+      // diagramme de flux, tableau, cartes (cinq ouvertes, les autres repliées), sources sans usage : un onglet chacun
+      assert.deepEqual(await page.locator('main [role="tabpanel"] > h2').evaluateAll(hs => hs.map(h => h.id)), ['flux', 'tableau', 'schema', 'non-utilisees']);
+      await page.locator('#tab-vue-ensemble').click();
       assert.equal(await page.locator('#carto-schema .carto-schema > .carto-producteur').count(), 5);
       assert.equal(await page.locator('#carto-schema details.carto-autres .carto-producteur').count(), C.producteurs.length - 5);
       assert.equal(await page.locator('svg.carto-flux .carto-noeud[data-producteur]').count(), donneesFlux(C).gauche.length);

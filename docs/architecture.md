@@ -175,14 +175,16 @@ Un **profil d'emploi** répartit les recettes d'un offreur ou d'un intermédiair
   "composantes": [
     { "valeurs": { "impots_production": 0.036, "amortissements": 0.038 }, "unite": "part", "annee": 2023,
       "statut": "calcule", "source": "insee_esane_2023", "reference": "…", "date_controle": "2026-12-06", "methode": "…" },
-    { "valeurs": { "rev_mg": 0.448, "cot_liberaux": 0.192 }, "unite": "part", "annee": 2023,
+    { "valeurs": { "rev_mg": 0.64 }, "unite": "part", "annee": 2023,
       "statut": "estime", "source": "insee_esane_2023", "reference": "…", "date_controle": null, "methode": "…",
-      "fourchette": { "rev_mg": [0.405, 0.493], "cot_liberaux": [0.156, 0.230] } }
+      "fourchette": { "rev_mg": [0.624, 0.657] } }
   ]
 }
 ```
 
-**Prélèvements obligatoires.** La famille `prelevements` (regroupement `agg_prelev`) compte trois destinations : `cot_employeurs` (cotisations patronales sur les salaires versés), `cot_liberaux` (cotisations et contributions sociales personnelles des libéraux) et `impots_production` (impôts et taxes nets de subventions, d'après Ésane ; pour les cliniques, les impôts sur les bénéfices y sont rangés, faute de destination propre ; pour le secteur public hospitalier, part estimée du poste « impôts nets de subventions et autres charges » des comptes de la santé, d'après le poids de la taxe sur les salaires et des autres impôts dans les charges des hôpitaux publics, IGAS-IGF 2025). Les salaires restent bruts : cotisations salariales et CSG y sont comprises. Le script arrondit d'un bloc les prélèvements d'une composante avant de les partager, de sorte que leur total est celui de l'ancienne destination unique, augmenté seulement de la part d'impôts et taxes du secteur public hospitalier, prise sur « Résultat et autres charges » (test `prelevements`).
+**Prélèvements obligatoires.** La famille `prelevements` (regroupement `agg_prelev`) compte deux destinations : `cot_employeurs` (cotisations patronales sur les salaires versés) et `impots_production` (impôts et taxes nets de subventions, d'après Ésane ; pour les cliniques, les impôts sur les bénéfices y sont rangés, faute de destination propre ; pour le secteur public hospitalier, part estimée du poste « impôts nets de subventions et autres charges » des comptes de la santé, d'après le poids de la taxe sur les salaires et des autres impôts dans les charges des hôpitaux publics, IGAS-IGF 2025). Les salaires restent bruts : cotisations salariales et CSG y sont comprises. Le script arrondit d'un bloc les prélèvements d'une composante avant de les partager, de sorte que leur total est celui de l'ancienne destination unique, augmenté seulement de la part d'impôts et taxes du secteur public hospitalier, prise sur « Résultat et autres charges » (test `prelevements`).
+
+**Revenus libéraux avant cotisations personnelles** (version 0.81, décision de l'auteur). Comme le revenu mixte de la comptabilité nationale, et comme les salaires, comptés bruts, les revenus libéraux (`rev_*`) sont comptés avant cotisations sociales personnelles : l'ancienne destination `cot_liberaux` a été supprimée et son flux réaffecté aux revenus libéraux de chaque offreur, sans nouvelle estimation (référence figée : `tests/reference/cotisations-liberaux-0.80.json`, test `tests/prelevements.test.mjs`). Les revenus moyens publiés (DREES, CARMF) sont nets des cotisations : la vue Professionnels les affiche avec un encart de champ.
 
 Une même destination peut apparaître dans plusieurs composantes : ses parts s'additionnent, ses bornes aussi. L'ordre des clés fixe l'ordre des flux. Chaque profil totalise 100 % (test de conservation) ; si un profil s'en écartait, l'écart serait affiché (§ 4.3), jamais absorbé.
 
