@@ -21,13 +21,16 @@ test('colonnes optionnelles masquées, en-têtes à la demande, mention « déta
     assert.deepEqual(await entetes(), []);
     assert.deepEqual(await mentions(), []);
     // colonnes détaillées : la mention « détaillé » à côté du chevron des trois titres
-    // (version 0.80.0 : « off2 », troisième cran des offreurs, celui des types)
+    // (version 0.80.0 : « off2 », troisième cran des offreurs, celui des types ; mesuré à 1 920 px, la colonne
+    // de la fiche étant réservée dès 1 024 px)
+    await page.setViewportSize({ width: 1920, height: 1000 });
     await page.goto(env.adresse + '?detail=fin,off2,dest');
     await page.waitForSelector('[data-noeud]');
     assert.deepEqual(await mentions(), ['fin', 'off', 'dest']);
     // la place des intermédiaires revient aux libellés des offreurs : un nom long tient en entier
     const libelles = await page.$$eval('.hf-diagramme svg text', l => l.map(t => t.textContent));
     assert.ok(libelles.includes('Privé non lucratif aux tarifs publics hors centres de lutte contre le cancer'), 'libellé long en entier');
+    await page.setViewportSize({ width: 1440, height: 900 });
     // un offreur qui a des modes et dont les flux passent par des intermédiaires : les deux en-têtes apparaissent
     await page.goto(env.adresse + '?entite=agg_pharma');
     await page.waitForSelector('[data-entete="intermediaires"]');

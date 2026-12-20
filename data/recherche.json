@@ -21,7 +21,7 @@
     {"termes": ["CHU de Nice"], "entites": ["chu_nice", "chu_chr"]},
     {"termes": ["CHU de Dijon", "CHU Dijon Bourgogne"], "entites": ["chu_dijon", "chu_chr"]},
     {"termes": ["autres CHU", "autres CHR"], "entites": ["chu_chr"]},
-    {"termes": ["clinique", "cliniques", "hôpital privé", "privé lucratif"], "entites": ["cliniques", "agg_es_priv"]},
+    {"termes": ["clinique", "cliniques", "hôpital privé", "privé lucratif", "cliniques privées", "clinique privée", "hospitalisation privée", "établissements privés", "ex-OQN"], "entites": ["cliniques", "agg_es_priv"]},
     {"termes": ["CLCC", "centre de lutte contre le cancer", "Unicancer"], "entites": ["clcc"]},
     {"termes": ["privé non lucratif", "ESPIC", "EBNL", "établissement privé d’intérêt collectif"], "entites": ["espic", "espic_hors_clcc"]},
     {"termes": ["labo", "labos", "laboratoire", "analyses", "biologie médicale", "prise de sang"], "entites": ["labos", "agg_biologie"]},

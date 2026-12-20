@@ -171,10 +171,11 @@ test('commandes masquées : bandeau et barre d’outils repliés, contexte de la
     await page.waitForFunction(() => /commandes=masquees/.test(location.search));
     assert.equal(await bouton.getAttribute('aria-label'), 'Afficher les commandes');
     assert.equal(await bouton.getAttribute('title'), 'Afficher les commandes');
-    // masqués : tuiles et barre d'outils ; visibles : titre et boutons, comparaison, fil d'Ariane, consigne
+    // masqués : tuiles et barre d'outils ; visibles : titre et boutons, comparaison, fil d'Ariane (à la place
+    // de la consigne, version 0.80.0), boutons de la bande
     assert.equal(await page.locator('.hf-indicateurs').count(), 0);
     assert.ok(!(await page.locator('.hf-outils').isVisible()));
-    for (const s of ['.hf-entete h1', '.hf-entete >> text=Démo', '.hf-comparaison', '.hf-ariane', '.hf-consigne-texte', '[data-bande="legende"]']) assert.ok(await page.locator(s).first().isVisible(), s);
+    for (const s of ['.hf-entete h1', '.hf-entete >> text=Démo', '.hf-comparaison', '.hf-ariane', '[data-bande="legende"]']) assert.ok(await page.locator(s).first().isVisible(), s);
     // contexte en tête du fil d'Ariane
     assert.equal(await page.locator('.hf-bandeau-vue .hf-contexte-vue').textContent(), 'CSBM 2025 comparée à 2021');
     await page.waitForTimeout(400);

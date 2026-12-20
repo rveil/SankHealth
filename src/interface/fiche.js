@@ -12,6 +12,7 @@
 // (Essentiel, Évolution, Détail, Sources) ; l'impression est une icône à côté
 // de la croix.
 
+import { Component } from 'preact';
 import { html } from './html.js';
 import { amontCsbm } from '../etat.js';
 import { fmt, fmtPrecis, fmtFourchette, pct, pctFourchette, fmtEuros, fmtEcart, pctEcart } from '../format.js';
@@ -33,6 +34,8 @@ import { situationFinanciere } from '../situation-financiere.js';
 import { SituationFinanciere } from './situation-financiere.js';
 import { Panneau } from './panneau.js';
 import { PRORATA } from '../filtres.js';
+import { encreSur } from './contraste.js';
+import { zoomUtile } from '../navigation.js';
 import { estOrganisme, decomposerEntite, idEntiteOrganisme } from '../organismes.js';
 import { ParOrganisme, BlocOrganisme, contenuFicheOrganisme } from './organismes.js';
 import { verificationsDuBloc, regrouperVerifications } from '../sources-methodes.js';
@@ -149,6 +152,7 @@ export function contenuFiche(app, id) {
   const effectifs = n.famille ? null : effectifsNoeud(donnees, modele, n, S.year, S.perimetre);
   return {
     composition,
+    ceQueFinance: ceQueFinance(app, id),
     id, titre: n.label, nature, role, aValider: metier ? metier.aValider : !!texte.a_valider, organismes, metier,
     // méthode du montant (répartition estimée, somme de postes, report d'un montant négatif…)
     modes,
@@ -348,6 +352,21 @@ function modesDeLOffreur(app, id) {
   };
 }
 
+// « Ce que finance ce bloc » (lot ergonomie, retour de l'auteur) : pour un financeur (colonne de gauche),
+// sa répartition entre les offreurs, au niveau affiché dans le diagramme (familles par défaut, blocs selon
+// le cran de la colonne) ; flux directs du dessin, en parts de son montant.
+function ceQueFinance(app, id) {
+  const g = app.graph, n = g && g.nodes[id];
+  if (!n || n.col !== 0 || n.kind !== 'financeur') return null;
+  const liens = g.links.filter(l => l.a === id && l.value > 1e-9 && g.nodes[l.b] && g.nodes[l.b].col === 1);
+  const total = liens.reduce((t, l) => t + l.value, 0);
+  if (liens.length < 2 || !total) return null;
+  return {
+    total,
+    lignes: liens.sort((a, b) => b.value - a.value).map(l => ({ id: l.b, label: g.nodes[l.b].label, valeur: l.value, part: l.value / total, couleur: app.nodeColor(g.nodes[l.b]) })),
+  };
+}
+
 // Mise en perspective (lot 3) : rang, financeurs, évolution, ratios.
 function perspectiveDuNoeud(app, id, base) {
   const { modele, donnees } = app.props, S = app.state;
@@ -513,7 +532,7 @@ function mettreEnForme(app, x) {
   const manques = ra.manques.length ? `Non disponible pour ${ra.annee} : ${ra.manques.join(', ')} (source non intégrée ou non publiée).` : null;
   const fin = x.financeurs && x.financeurs.lignes.length ? {
     prorata: x.financeurs.prorata,
-    lignes: x.financeurs.lignes.map(l => ({ label: l.label, valeur: fmt(l.valeur), part: pct(l.part, 1), largeur: Math.max(1, Math.round(100 * l.part)), couleur: app.nodeColor({ kind: 'financeur', id: l.id }) })),
+    lignes: x.financeurs.lignes.map(l => ({ id: l.id, label: l.label, valeur: l.valeur, part: l.part, couleur: app.nodeColor({ kind: 'financeur', id: l.id }) })),
   } : null;
   void modele; void S;
   return { lignes, financeurs: fin, manques, tableau, bloc: x.bloc || null, structure: x.structure || null };
@@ -599,9 +618,10 @@ export function contenusOnglets(fiche, app) {
       </div>`)}
     </div>` : null;
   const essentiel = [
-    fiche.role ? html`<p class="texte">${avecSigles(fiche.role)}</p>` : null,
+    fiche.role ? html`<${TexteRepliable} key=${'texte-' + (fiche.id || fiche.titre)} texte=${avecSigles(fiche.role)} tout=${!!(app && app.state.impression)} />` : null,
     fiche.aValider ? html`<p class="a-valider">Texte provisoire, en attente de validation.</p>` : null,
     p && p.financeurs ? html`<${Financeurs} f=${p.financeurs} />` : null,
+    fiche.ceQueFinance ? html`<${CeQueFinance} c=${fiche.ceQueFinance} id=${fiche.id} app=${app} />` : null,
     fluxFinance ? flux : null,
     fiche.secteurs ? html`<${ParSecteur} s=${fiche.secteurs} app=${app} />` : null,
     fiche.metier && fiche.metier.lignes.length ? html`<${ReperesMetier} m=${fiche.metier} />` : null,
@@ -716,7 +736,7 @@ export function Fiche({ fiche, fermer, app, filtre = null, repliee = false, depl
   };
   // barre repliée : un appui sur l'en-tête (hors boutons et liens) la déplie
   const appuiTete = e => {
-    if (repliee && deplier && matchMedia('(max-width: 1100px)').matches && !(e.target instanceof Element && e.target.closest('button, a, [role="tab"]'))) deplier();
+    if (repliee && deplier && matchMedia('(max-width: 1023px)').matches && !(e.target instanceof Element && e.target.closest('button, a, [role="tab"]'))) deplier();
   };
   return html`<${Panneau} id="hf-panneau-fiche" titreId="hf-fiche-titre" app=${app} repliee=${repliee}>
       <div class="tete" onClick=${appuiTete}>
@@ -780,6 +800,29 @@ function LignesPerspective({ lignes }) {
   </dl>`;
 }
 
+// Texte de l'onglet « Essentiel » (version 0.80.0, revue d'ergonomie M5) : replié sur deux lignes, avec
+// « Lire la suite », pour que le financement soit visible à l'ouverture de la fiche ; entier à l'impression.
+class TexteRepliable extends Component {
+  constructor(p) { super(p); this.state = { ouvert: false, long: true }; }
+  componentDidMount() { this.mesurer(); }
+  componentDidUpdate() { this.mesurer(); }
+  // un texte de deux lignes au plus n'a pas de bouton
+  mesurer() {
+    const el = this.ref;
+    if (!el || this.state.ouvert) return;
+    const long = el.scrollHeight > el.clientHeight + 2;
+    if (long !== this.state.long) this.setState({ long });
+  }
+  render({ texte, tout }, { ouvert, long }) {
+    const replie = !ouvert && !tout;
+    return html`<div class="hf-texte-repliable">
+      <p class=${'texte' + (replie ? ' replie' : '')} id="hf-fiche-texte" ref=${el => { this.ref = el; }}>${texte}</p>
+      ${!tout && (long || ouvert) ? html`<button type="button" class="hf-lien hf-lire-suite" aria-expanded=${ouvert ? 'true' : 'false'} aria-controls="hf-fiche-texte"
+        onClick=${() => this.setState({ ouvert: !ouvert })}>${ouvert ? 'Réduire' : 'Lire la suite'}</button>` : null}
+    </div>`;
+  }
+}
+
 // Composition d'une famille d'offreurs (version 0.80.0, onglet « Détail ») : ses blocs, montant et part ;
 // chaque bloc ouvre sa fiche.
 function CompositionFamille({ c, app }) {
@@ -793,17 +836,39 @@ function CompositionFamille({ c, app }) {
   </div>`;
 }
 
+// Parts qui font 100 % (lot ergonomie, retour de l'auteur) : une barre empilée unique, segments aux couleurs
+// des blocs, part inscrite dans les segments assez larges ; légende sous la barre (part et montant de
+// chaque segment), qui porte aussi le nom accessible de la figure.
+const SEUIL_ETIQUETTE = 0.12;
+const encre = c => (/^#[0-9a-f]{6}$/i.test(c || '') ? encreSur(c) : '#ffffff');
+function BarreParts({ cle, titre, lignes, note = null, lien = null, classe = '' }) {
+  const idTitre = 'hf-parts-' + cle;
+  const resume = lignes.map(l => `${l.label} : ${pct(l.part, 1)} (${fmt(l.valeur)})`).join(' ; ');
+  return html`<section class=${'hf-parts ' + classe} data-parts=${cle} aria-labelledby=${idTitre}>
+    <div class="rubrique" id=${idTitre}>${titre}</div>
+    ${note}
+    <div class="hf-parts-barre" role="img" aria-label=${`${titre} : ${resume}`}>
+      ${lignes.map(l => html`<span class="hf-parts-seg" key=${l.id || l.label} data-part=${l.id || null} style=${{ flexGrow: l.part, background: l.couleur, color: encre(l.couleur) }}
+        title=${`${l.label} : ${pct(l.part, 1)} · ${fmt(l.valeur)}`}>${l.part >= SEUIL_ETIQUETTE ? html`<span class="hf-num">${Math.round(100 * l.part)}\u00a0%</span>` : null}</span>`)}
+    </div>
+    <ul class="hf-parts-legende" aria-hidden="true">
+      ${lignes.map(l => html`<li key=${l.id || l.label}><span class="pastille" style=${{ background: l.couleur }}></span><span class="nom">${l.label}</span> <span class="hf-num valeur">${pct(l.part, 1)} · ${fmt(l.valeur)}</span></li>`)}
+    </ul>
+    ${lien}
+  </section>`;
+}
+
 // Financement du bloc, en parts : « qui finance » (onglet « Essentiel »).
 function Financeurs({ f }) {
-  return html`<div class="hf-financeurs">
-    <div class="rubrique">Financement${f.prorata ? ' (au prorata)' : ''}</div>
-    ${f.prorata ? html`<p class="hf-perspective-note"><span class="hf-statut calcule">Calculé</span> ${PRORATA}</p>` : null}
-    ${f.lignes.map(l => html`<div class="hf-barre-fin">
-      <span class="nom">${l.label}</span>
-      <span class="jauge" aria-hidden="true"><span style=${{ width: l.largeur + '%', background: l.couleur }}></span></span>
-      <span class="hf-num valeur">${l.part} · ${l.valeur}</span>
-    </div>`)}
-  </div>`;
+  return html`<${BarreParts} cle="financement" classe="hf-financeurs" titre=${'Financement' + (f.prorata ? ' (au prorata)' : '')} lignes=${f.lignes}
+    note=${f.prorata ? html`<p class="hf-perspective-note"><span class="hf-statut calcule">Calculé</span> ${PRORATA}</p>` : null} />`;
+}
+
+// Ce que finance un financeur, entre les offreurs du niveau affiché ; lien pour zoomer sur ses flux.
+function CeQueFinance({ c, id, app }) {
+  const zoom = app && !app.state.integre && !app.state.impression && zoomUtile(app.props.modele, app.state, app.graph, id);
+  return html`<${BarreParts} cle="finance" classe="hf-ce-que-finance" titre="Ce que finance ce bloc" lignes=${c.lignes}
+    lien=${zoom ? html`<button type="button" class="hf-lien hf-parts-zoom" onClick=${() => app.zoomerSur(id)}>Zoomer sur ses flux</button>` : null} />`;
 }
 
 // Honoraires par spécialité (médecins spécialistes).

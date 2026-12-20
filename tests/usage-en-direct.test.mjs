@@ -67,9 +67,10 @@ test('téléphone et tablette', { skip: SAUT, timeout: 240000 }, async t => {
         await page.locator('.hf-filtre-retirer').first().tap();
         if (telephone) await page.getByRole('button', { name: /^Filtres/ }).tap();
 
-        // diagramme réduit pour tenir dans la largeur
+        // diagramme réduit pour tenir dans la largeur ; dès 1 024 px (version 0.80.0), à côté de la colonne de la fiche
         const boite = await page.locator('.hf-diagramme svg').boundingBox();
-        assert.ok(boite.width <= largeur + 0.5 && boite.width > largeur * 0.9, `largeur du diagramme ${boite.width}`);
+        const utile = largeur >= 1024 ? largeur - 360 : largeur;
+        assert.ok(boite.width <= utile + 0.5 && boite.width > utile * 0.9, `largeur du diagramme ${boite.width}`);
 
         // toucher un nœud : sélection (infobulle, bandeau), fiche repliée en barre au bas de l'écran
         // (version 0.80.0 : la famille « Établissements de santé », premier niveau des offreurs)
@@ -96,6 +97,18 @@ test('téléphone et tablette', { skip: SAUT, timeout: 240000 }, async t => {
         const fiche = page.locator('.hf-panneau');
         const hauteur = page.viewportSize().height;
         await fiche.waitFor();
+        // dès 1 024 px (version 0.80.0, revue d'ergonomie M7) : panneau latéral, pas de feuille basse ; le second
+        // toucher au même endroit zoome
+        if (largeur >= 1024) {
+          assert.notEqual(await fiche.evaluate(e => getComputedStyle(e).position), 'fixed', 'panneau latéral');
+          await toucher();
+          await page.waitForSelector('[data-noeud="agg_es_pub"]');
+          assert.equal(new URL(page.url()).searchParams.get('isoler'), '1');
+          assert.deepEqual(journal.horsOrigine, []);
+          assert.deepEqual(journal.erreurs, []);
+          await contexte.close();
+          return;
+        }
         assert.match(await fiche.getAttribute('class'), /repliee/, 'fiche repliée');
         let f = await fiche.boundingBox();
         assert.ok(Math.abs(f.y + f.height - hauteur) < 1 && f.height <= 100, `barre repliée en bas (${f.y}, ${f.height})`);
@@ -224,7 +237,7 @@ test('clavier, tableau des flux, exports, présentation, légende', { skip: SAUT
       await fiche.waitFor();
       assert.match(await fiche.textContent(), /Sécurité sociale, État et collectivités/);
       assert.equal((await actif()).noeud, 'secu', 'le focus reste sur le bloc');
-      assert.match(await page.locator('p[role="status"].hf-invisible').textContent(), /Sécurité sociale, État et collectivités » sélectionné ; Entrée à nouveau pour zoomer\./);
+      assert.match(await page.locator('p[role="status"].hf-invisible').textContent(), /Sécurité sociale, État et collectivités » \([^)]+\) sélectionné ; Entrée à nouveau pour zoomer\./);
       // le panneau de la fiche ne piège pas le focus : Tab y entre, puis en sort
       let entre = false, sorti = false;
       for (let i = 0; i < 200 && !sorti; i++) {
@@ -334,7 +347,7 @@ test('clavier, tableau des flux, exports, présentation, légende', { skip: SAUT
         return t.getBoundingClientRect().height;
       });
       const avant = await taillePolice();
-      assert.match(await page.locator('.hf-aide').textContent(), /P : mode présentation/);
+      assert.match(await page.locator('.hf-aide').textContent(), /P\s:\smode présentation/);
       await page.keyboard.press('p');
       await page.waitForFunction(() => document.querySelector('.hf-root').classList.contains('presentation'));
       assert.ok(!(await page.locator('.hf-entete').isVisible()), 'en-tête masqué');
@@ -574,17 +587,16 @@ test('page d’arrivée : un seul écran, volet replié, étiquettes, menu, lég
       assert.deepEqual(await valeurs(), ['Ménages', 'Tous', 'Salaires'], 'libellés courts (version 0.72.0)');
       assert.equal(parametres().get('destination'), 'agg_salaires', 'ancienne adresse : famille de destinations');
       assert.equal(await page.locator('#hf-comparer').inputValue(), '2021');
-      // bandeau de la vue : une puce par filtre actif, avec sa croix, et le montant de la vue filtrée
-      assert.deepEqual(await page.locator('.hf-puce-filtre').evaluateAll(l => l.map(x => x.title)), ['Financeurs : Ménages (reste à charge)', 'Destinations : Salaires'], 'libellé complet au survol');
-      // libellé court affiché quand les données en ont un
-      assert.equal((await page.locator('.hf-puce-filtre[data-puce-filtre="fin"] [aria-hidden="true"]').textContent()).trim(), 'Ménages');
-      assert.match(await page.locator('.hf-filtre-resume').textContent(), /Vue filtrée.*Md€.*% de la CSBM/s);
-      await page.locator('.hf-puce-filtre[data-puce-filtre="fin"] .hf-puce-retirer').click();
+      // version 0.80.0 (revue d'ergonomie, B1) : le montant de la vue filtrée dans la barre d'outils, à droite
+      // des menus ; chaque menu a sa croix (les puces ne reviennent que commandes masquées)
+      assert.match(await page.locator('.hf-outils .hf-filtre-resume').textContent(), /Vue filtrée.*Md€.*% de la CSBM/s);
+      assert.equal(await page.locator('.hf-puce-filtre').count(), 0);
+      await page.locator('[data-filtre="fin"] .hf-filtre-retirer').click();
       assert.equal(parametres().get('financeur'), null);
       assert.equal(parametres().get('destination'), 'agg_salaires');
       await page.locator('#hf-comparer').selectOption('');
       assert.equal(parametres().get('comparer'), null);
-      await page.getByRole('button', { name: /^Retirer le filtre Destinations/ }).first().click();
+      await page.locator('[data-filtre="dest"] .hf-filtre-retirer').click();
       assert.equal(await page.locator('.hf-filtre').count(), 0, 'plus de vue filtrée');
       await page.goto(env.adresse + '?profession=medecins');
       await page.waitForSelector('[data-noeud]');
@@ -653,7 +665,10 @@ test('page d’arrivée : un seul écran, volet replié, étiquettes, menu, lég
         const svg = document.querySelector('.hf-diagramme svg');
         const titres = [...svg.querySelectorAll('text[letter-spacing]')].map(t => ({ texte: t.textContent.replace(/\s[\u203a\u2304]$/, '').replace(/^RÉMUNÉRATION$/, 'MODES DE RÉMUNÉRATION'), x: t.getBoundingClientRect().left }));
         const colonnes = [0, 1, 2, 3].map(c => Math.min(...[...svg.querySelectorAll(`[data-noeud][data-col="${c}"] rect`)].map(r => r.getBoundingClientRect().left)));
-        return { titre: g('.hf-entete h1'), outils: g('.hf-section-filtrer'), legende: g('.hf-consigne-texte'), pied: g('.hf-pied .signature'), choix: g('.hf-choix'), titres, colonnes };
+        // début du texte de la bande (consigne, ou fil d'Ariane à sa place, version 0.80.0)
+        const bande = [...document.querySelectorAll('.hf-consigne-texte, .hf-bandes > .hf-bandeau-vue')].find(e => e.offsetParent);
+        const debutBande = bande.getBoundingClientRect().left + parseFloat(getComputedStyle(bande).paddingLeft);
+        return { titre: g('.hf-entete h1'), outils: g('.hf-section-filtrer'), legende: debutBande, pied: g('.hf-pied .signature'), choix: g('.hf-choix'), titres, colonnes };
       });
       for (const k of ['outils', 'legende', 'pied', 'choix']) assert.ok(Math.abs(m[k] - m.titre) <= 0.5, `${k} : ${m[k]} ; titre : ${m.titre}`);
       assert.ok(Math.abs(m.colonnes[0] - m.titre) <= 1, `premier nœud : ${m.colonnes[0]} ; titre de la page : ${m.titre}`);

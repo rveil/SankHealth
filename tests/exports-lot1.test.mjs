@@ -228,7 +228,9 @@ test('images : cadrées sur le dessin, marges régulières, pied dans l’image 
         assert.ok(m.marges.droite >= 20, `${nom} : marge droite ${m.marges.droite}`);
         assert.ok(m.marges.bas >= 20 && m.marges.bas <= 40, `${nom} : marge basse ${m.marges.bas}`);
         // l'image n'est pas plus large que la fenêtre de dessin, et recadrée (pas de vide à droite)
-        assert.ok(m.w <= largeurVue, `${nom} : image ${m.w} ≤ dessin ${largeurVue}`);
+        // version 0.80.0 : à 1 024 px, la colonne de la fiche est réservée ; le dessin garde sa largeur utile
+        // (1 000 unités) et défile, l'image le montre entier
+        assert.ok(m.w <= Math.max(largeurVue, 1000 + 48), `${nom} : image ${m.w} ≤ dessin ${largeurVue}`);
         assert.ok(m.marges.droite <= 130 || m.w <= 600, `${nom} : pas de vide à droite (${m.marges.droite})`);
         assert.match(texte, /Les flux financiers du système de santé français/);
         assert.ok(m.lignesPied >= 2, 'pied : sources et signature');

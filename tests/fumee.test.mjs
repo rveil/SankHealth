@@ -124,7 +124,8 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       // version 0.80.0 : « Postes de dépenses » cliquable (familles → postes), « Financeurs » titre simple
       assert.equal(await page.locator('[data-bascule="off"][role="button"]').count(), 1, 'postes de l’ONDAM : des familles aux postes');
       assert.equal(await page.locator('[data-bascule="fin"][role="button"]').count(), 0, 'financeurs de l’ONDAM : titre simple');
-      assert.match(await page.locator('.hf-diagramme').textContent(), /Régimes obligatoires d’assurance maladie/, 'financeur de la vue ONDAM');
+      // libellé affiché, ou sa forme courte (dessin plus étroit, version 0.80.0) ; le nom complet dans le nom accessible
+      assert.match(await page.locator('[data-noeud="secu"]').getAttribute('aria-label'), /^Régimes obligatoires d’assurance maladie/, 'financeur de la vue ONDAM');
       assert.match(await texteDuPerimetre(), new RegExp(md(AG[DEF].ondam.valeur).source + ' en ' + DEF), 'ONDAM de l’année dans le bandeau');
       await puce('2024').click();
       assert.equal(await noeud('ecart_arrondi_ondam').count(), 1, 'écart d’arrondi des sous-objectifs 2024 affiché');
