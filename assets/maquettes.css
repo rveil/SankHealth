@@ -1,0 +1,164 @@
+/* Maquettes de design des rangées du haut et du groupe flottant (temporaire).
+   Chargée par src/main.js seulement avec « ?maquette=a », « b » ou « c » ;
+   sans ce paramètre, rien ne change. Diagnostic, options et recommandation :
+   docs/maquettes-design/LISEZMOI.md. Aucun contenu, donnée ni libellé n'est
+   modifié : seulement les fonds, les tailles, les alignements et les intitulés
+   de groupes déjà présents dans le document (masqués jusqu'ici à l'écran).
+
+   Socle commun aux trois options, puis A (fonds alternés), B (deux plans :
+   commandes teintées, lecture sur blanc), C (barre en trois sections, rythme
+   de la 0.77.0). Les couleurs viennent des jetons des quatre styles
+   (assets/styles.css) ; deux jetons dérivés : --m-bord (contour des
+   commandes) et --m-survol (fond au survol). */
+
+/* ================= Socle commun ================= */
+:root[data-maquette] .hf-root {
+  --m-bord: color-mix(in srgb, var(--ink) 30%, var(--panel));
+  --m-survol: color-mix(in srgb, var(--ink) 6%, var(--panel));
+  --m-h: 30px;
+  --m-commandes: var(--bg2);
+  --m-lecture: var(--panel);
+}
+:root[data-maquette] .hf-root[data-style="contraste"] { --m-bord: #000000; --m-survol: #e8eef6; }
+
+/* fond et contour communs à toutes les largeurs (téléphone compris) */
+:root[data-maquette] .hf-root :is(.hf-outils, .hf-consigne, .hf-bandes) :is(.hf-outil, .hf-select):not([aria-pressed="true"]) { background: var(--panel); border-color: var(--m-bord); }
+/* une seule famille de commandes de niveau 2 (filtres, menus, listes, Légende, Sources) :
+   même hauteur, même fond, même contour, survol visible */
+@media (min-width: 768px) {
+  :root[data-maquette] .hf-root :is(.hf-outils, .hf-consigne) :is(.hf-outil, .hf-select) {
+    box-sizing: border-box; height: var(--m-h); min-height: var(--m-h); padding-top: 0; padding-bottom: 0; font-size: 12px;
+  }
+  :root[data-maquette] .hf-root :is(.hf-outils, .hf-consigne) .hf-filtre-retirer { height: var(--m-h); }
+  :root[data-maquette] .hf-root .hf-bandes .hf-consigne-boutons .hf-outil { min-height: var(--m-h); }
+}
+:root[data-maquette] .hf-root :is(.hf-outils, .hf-consigne, .hf-entete) .hf-outil:not(:disabled):not([aria-pressed="true"]):not(.hf-video-bouton):hover {
+  background: var(--m-survol); border-color: color-mix(in srgb, var(--ink) 55%, var(--panel));
+}
+:root[data-maquette] .hf-root .hf-filtre-menu.actif .hf-filtre-bouton { background: var(--accentSoft); border-color: var(--accent); }
+:root[data-maquette] .hf-root .hf-outil[aria-expanded="true"] { border-color: var(--ink); }
+
+/* années : contrôle segmenté (un contour, des cases jointives, l'année choisie en plein) */
+:root[data-maquette] .hf-root .hf-outils .hf-annees .hf-puces {
+  gap: 0; height: var(--m-h); min-height: 0; border: 1px solid var(--m-bord); border-radius: 7px; overflow: hidden; background: var(--panel);
+}
+:root[data-maquette] .hf-root .hf-outils .hf-annees .hf-puce {
+  height: 100%; border: 0; border-radius: 0; background: transparent; padding: 0 10px; font-size: 12.5px;
+}
+:root[data-maquette] .hf-root .hf-outils .hf-annees .hf-puce + .hf-puce { border-left: 1px solid var(--line); }
+:root[data-maquette] .hf-root .hf-outils .hf-annees .hf-puce:hover:not([aria-pressed="true"]) { background: var(--m-survol); }
+:root[data-maquette] .hf-root .hf-outils .hf-annees .hf-puce[aria-pressed="true"] { background: var(--chipActive); color: var(--chipActiveInk); }
+:root[data-maquette] .hf-root .hf-outils .hf-annees .hf-puce:focus-visible { outline-offset: -3px; }
+
+/* intitulés de groupes visibles dès 1024 px : Filtrer, Année, Comparer à (Apparence selon l'option) */
+@media (min-width: 1024px) {
+  :root[data-maquette] .hf-root .hf-outils :is(.hf-section-titre, .hf-annees .libelle) {
+    position: static; width: auto; height: auto; overflow: visible; clip: auto; margin: 0 4px 0 0;
+    font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 700; white-space: nowrap; min-height: 0;
+  }
+  :root[data-maquette] .hf-root .hf-outils .hf-annees .hf-comparer label,
+  :root[data-maquette] .hf-root .hf-outils .hf-annees .hf-comparer > span:first-child {
+    font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 700; white-space: nowrap;
+  }
+  :root[data-maquette] .hf-root .hf-outils .hf-annees .hf-comparer { gap: 6px; margin-left: 10px; }
+  :root[data-maquette] .hf-root .hf-outils .hf-annees { gap: 6px; }
+}
+
+/* bandeau des périmètres : de 768 à 1279 px, le bouton « i » passe sur la ligne du montant,
+   à droite : le libellé ne passe plus à la ligne et les montants restent alignés d'une case à l'autre */
+@media (min-width: 768px) and (max-width: 1279px) {
+  :root[data-maquette] .hf-root .hf-indicateurs .hf-indicateur .libelle { flex-wrap: nowrap; }
+  :root[data-maquette] .hf-root .hf-indicateurs .hf-indicateur .hf-tuile-info { position: absolute; right: 7px; top: 27px; margin: 0; }
+  :root[data-maquette] .hf-root .hf-indicateurs .hf-famille.indicateurs .hf-indicateur .libelle > span { white-space: nowrap; }
+}
+
+/* fil d'Ariane et rangée d'information : même retrait que la consigne */
+:root[data-maquette] .hf-root .hf-bandes .hf-bandeau-vue { min-height: 34px; }
+
+/* groupe flottant : trois sous-groupes visuels séparés par un filet (Diffuser : Télécharger, Partager ;
+   Affichage : Plein écran, Masquer les commandes ; Naviguer : +, −, ⟲, ?), sans changer l'ordre
+   des boutons ni l'ordre de tabulation ; icônes à l'encre du texte */
+:root[data-maquette] .hf-root .hf-zoom-flottant { --icone: var(--ink); gap: 0; }
+:root[data-maquette] .hf-root .hf-flottant-diffuser { border: 0; padding: 0; }
+:root[data-maquette] .hf-root .hf-flottant-diffuser > *, :root[data-maquette] .hf-root .hf-flottant-navigation > * { order: 3; }
+:root[data-maquette] .hf-root .hf-flottant-diffuser > .hf-menu { order: 1; }
+:root[data-maquette] .hf-root .hf-flottant-navigation > .hf-bascule-barre { order: 1; }
+:root[data-maquette] .hf-root :is(.hf-flottant-diffuser, .hf-flottant-navigation)::after {
+  content: ''; order: 2; flex: none; align-self: stretch; height: 1px; margin: 4px 5px; background: var(--line);
+}
+:root[data-maquette] .hf-root .hf-bascule-barre { margin: 0; }
+@media (max-width: 1100px), (min-width: 1101px) and (max-height: 600px) {
+  :root[data-maquette] .hf-root .hf-flottant-diffuser { border: 0; padding: 0; }
+  :root[data-maquette] .hf-root :is(.hf-flottant-diffuser, .hf-flottant-navigation)::after { width: 1px; height: auto; margin: 5px 4px; }
+}
+
+/* téléphone : cibles tactiles d'au moins 44 px (Légende, Sources, icônes du groupe flottant, « i » des cases) */
+@media (max-width: 767px) {
+  :root[data-maquette] .hf-root .hf-bandes .hf-consigne-boutons .hf-outil { min-height: 44px; }
+  :root[data-maquette] .hf-root .hf-icone { width: 44px; height: 44px; }
+  :root[data-maquette] .hf-root .hf-tuile-info::after { content: ''; position: absolute; inset: -10px; }
+  :root[data-maquette] .hf-root .hf-bandes { height: auto; min-height: 54px; }
+  :root[data-maquette] .hf-root .hf-bandes > .hf-bandeau-vue { height: 54px; }
+}
+
+/* ================= Option A : fonds alternés =================
+   blanc (titre) · teinté (périmètres) · blanc (barre d'outils) · teinté (lecture : information,
+   fil d'Ariane, consigne) · fond du diagramme */
+:root[data-maquette="a"] .hf-root .hf-indicateurs { background: var(--bg2); }
+:root[data-maquette="a"] .hf-root .hf-indicateur.choix:hover { background: color-mix(in srgb, var(--panel) 60%, var(--bg2)); }
+:root[data-maquette="a"] .hf-root .hf-indicateur.choix.actif { background: var(--panel); }
+:root[data-maquette="a"] .hf-root .hf-indicateurs .hf-puce:not([aria-pressed="true"]) { background: var(--panel); border-color: var(--m-bord); }
+:root[data-maquette="a"] .hf-root .hf-outils { background: var(--panel); }
+:root[data-maquette="a"] .hf-root :is(.hf-consigne, .hf-bandeau-vue, .hf-bandes) { background: var(--bg2); }
+/* l'année reste au centre de la barre (comme aujourd'hui) */
+:root[data-maquette="a"] .hf-root .hf-zoom-flottant { background: transparent; }
+
+/* ================= Option B : deux plans =================
+   plan des commandes teinté et continu (périmètres + barre d'outils : ce qui choisit les données),
+   plan de lecture blanc (information, fil d'Ariane, consigne : ce qui explique la vue), puis le
+   diagramme ; titre blanc. Année à droite de la barre (sa place de la 0.77.0). */
+:root[data-maquette="b"] .hf-root .hf-indicateurs { background: var(--m-commandes); border-bottom-color: transparent; }
+:root[data-maquette="b"] .hf-root .hf-indicateur.choix:hover { background: color-mix(in srgb, var(--panel) 55%, var(--bg2)); }
+:root[data-maquette="b"] .hf-root .hf-indicateur.choix.actif { background: var(--panel); }
+:root[data-maquette="b"] .hf-root .hf-indicateurs .hf-puce:not([aria-pressed="true"]) { background: var(--panel); border-color: var(--m-bord); }
+:root[data-maquette="b"] .hf-root .hf-outils { background: var(--m-commandes); border-top: 1px dotted var(--line); }
+:root[data-maquette="b"] .hf-root .hf-outils .hf-annees { margin: 0 0 0 auto; }
+:root[data-maquette="b"] .hf-root :is(.hf-consigne, .hf-bandeau-vue, .hf-bandes) { background: var(--m-lecture); }
+/* rangée d'information : encadré blanc à filet d'accent, plutôt qu'une bande de couleur */
+:root[data-maquette="b"] .hf-root .hf-principal > .hf-bandeau:not(.hf-comparaison) { background: var(--m-lecture); box-shadow: inset 4px 0 0 var(--accent); }
+/* plan de lecture d'un seul tenant : filets pointillés à l'intérieur, filet plein en bas */
+:root[data-maquette="b"] .hf-root .hf-bandes > .hf-bandeau-vue { border-bottom: 1px dotted var(--line); }
+:root[data-maquette="b"] .hf-root .hf-principal > .hf-bandeau:not(.hf-comparaison) { border-bottom: 1px dotted var(--line); }
+/* plein écran : la ligne du titre appartient au plan de lecture */
+:root[data-maquette="b"] .hf-root.presentation:not(.commandes-visibles) .hf-outils { background: var(--m-lecture); border-top: 0; }
+/* groupe flottant : une carte (fond, contour, ombre légère), lisible au-dessus des flux */
+:root[data-maquette="b"] .hf-root .hf-zoom-flottant,
+:root[data-maquette="c"] .hf-root .hf-zoom-flottant {
+  padding: 3px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
+}
+@media (min-width: 1101px) and (min-height: 601px) {
+  :root[data-maquette="b"] .hf-root .hf-dessin > .hf-diagramme,
+  :root[data-maquette="c"] .hf-root .hf-dessin > .hf-diagramme { margin-right: 52px; }
+}
+
+/* ================= Option C : une barre, trois sections (rythme de la 0.77.0) =================
+   blanc (titre, périmètres) · teinté (barre : Filtrer à gauche, Année au centre, Apparence à droite)
+   · blanc (lecture : information, fil d'Ariane, consigne avec Légende et Sources) */
+:root[data-maquette="c"] .hf-root .hf-outils { background: var(--bg2); }
+:root[data-maquette="c"] .hf-root .hf-outils .hf-section-apparence { margin-left: auto; flex-wrap: nowrap; }
+:root[data-maquette="c"] .hf-root :is(.hf-consigne, .hf-bandeau-vue, .hf-bandes) { background: var(--panel); }
+:root[data-maquette="c"] .hf-root .hf-bandes > .hf-bandeau-vue { border-bottom: 1px dotted var(--line); }
+@media (min-width: 1280px) {
+  :root[data-maquette="c"] .hf-root .hf-outils .hf-section-apparence .hf-section-titre.hf-invisible {
+    position: static !important; width: auto; height: auto; margin: 0 4px 0 0; overflow: visible; clip: auto;
+  }
+}
+@media (min-width: 768px) and (max-width: 1279px) {
+  :root[data-maquette="c"] .hf-root .hf-outils .hf-section-titre { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  :root[data-maquette="c"] .hf-root .hf-outils .hf-section-apparence .hf-filtre-valeur { max-width: 5.5em; }
+}
+
+/* bandeau de comparaison d'années : il explique la vue, il suit donc le plan de lecture */
+:root[data-maquette="a"] .hf-root .hf-bandeau.hf-comparaison { background: var(--bg2); }
+:root[data-maquette="b"] .hf-root .hf-bandeau.hf-comparaison,
+:root[data-maquette="c"] .hf-root .hf-bandeau.hf-comparaison { background: var(--panel); border-bottom: 1px dotted var(--line); }

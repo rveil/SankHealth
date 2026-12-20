@@ -679,7 +679,12 @@ export class App extends Component {
   commandesMasquees() { const S = this.state; return !!S.barreMasquee && !S.presentation && !S.integre; }
   // Couleur des flux et Style (version 0.78.0) : dans la bande de consigne ; au téléphone, commandes affichées,
   // dans la rangée du bouton « Filtres » (la bande garde une seule ligne et le dessin reste dans le premier écran)
-  apparenceDansBarre() { const S = this.state; return !!S.telephone && !S.presentation && !this.commandesMasquees(); }
+  apparenceDansBarre() {
+    const S = this.state;
+    // maquette C (temporaire, docs/maquettes-design/) : Couleur des flux et Style dans la barre d'outils, comme en 0.77.0
+    const barre = !!S.telephone || (typeof document !== 'undefined' && document.documentElement.dataset.maquette === 'c');
+    return barre && !S.presentation && !this.commandesMasquees();
+  }
   // Habillage des couleurs d'écart : celui de la palette du diagramme.
   habillageEcart() { return habillageDuStyle(this.styleDessin()); }
   // Comparaison d'années : la couleur d'un flux dit le sens de son écart, y

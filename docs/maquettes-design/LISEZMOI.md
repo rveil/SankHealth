@@ -1,0 +1,98 @@
+# Maquettes de design — rangées du haut et groupe flottant
+
+Proposition de design (décembre 2026, base : branche `claude/base-design`, 0.78.0 en préparation et lot « Établissements »). Trois options, sélectionnables par un paramètre d’adresse temporaire, sans changement de contenu, de données ni de libellé :
+
+- `index.html?maquette=a` : fonds alternés ;
+- `index.html?maquette=b` : deux plans, commandes teintées et lecture sur blanc (**recommandée**) ;
+- `index.html?maquette=c` : une barre en trois sections, rythme de la 0.77.0.
+
+Sans le paramètre, la page est identique à l’actuelle : `src/main.js` ne charge `assets/maquettes.css` et ne marque la racine (`data-maquette`) que si le paramètre vaut `a`, `b` ou `c`. Le paramètre est lu une fois au chargement, puis disparaît de l’adresse (comme tout champ non retenu par `src/etat.js`) ; rien n’est conservé dans le navigateur. Seule autre modification du code : `apparenceDansBarre()` (`src/interface/app.js`) et la barre d’outils (`src/interface/outils.js`) placent Couleur des flux et Style dans la barre d’outils pour l’option C.
+
+Captures : Chromium, `deviceScaleFactor` 1, fenêtre de 900 px de haut ; téléphone : iPhone 13 (390 × 664 utiles). Images réduites à 256 couleurs pour limiter le poids.
+
+## 1. Diagnostic : état actuel comparé à la 0.77.0
+
+Captures : `077-*` (branche `main`, 0.77.0) et `actuel-*` (base de travail), à 1440, 1280 et 1024 px, vue CSBM, zoom (CHU et CHR), plein écran ; téléphone 390 px.
+
+| Rangée | 0.77.0 | Actuel | Règle |
+|---|---|---|---|
+| Fonds | blanc (titre) · blanc (périmètres + année) · teinté (barre : Filtrer, Apparence, Diffuser) · blanc (lecture) · fond du diagramme. Une seule surface teintée, celle des commandes. | blanc · blanc · teinté (barre) · bleu (information) · **teinté** (fil d’Ariane) · **blanc** (consigne) · fond. Le fil d’Ariane prend la teinte de la barre d’outils et s’y soude, alors qu’il décrit la vue ; la consigne blanche se trouve prise en sandwich entre deux teintes. | Gestalt (similarité, région commune) : la même teinte doit signaler la même fonction. |
+| Barre d’outils | trois sections réparties : Filtrer à gauche, Apparence au centre, Diffuser à droite. | Filtrer à gauche, Année au centre, droite vide. Déséquilibre, le regard ne trouve pas de fin de ligne. | Équilibre et alignement sur la grille. |
+| Intitulés de groupes | visibles au-delà de 1500 px seulement (« Filtrer », « Apparence », « Diffuser ») ; à 1440 px, aucun. | « Filtrer » et « Année » masqués de 768 à 1699 px : à toutes les largeurs courantes, aucun groupe n’est nommé. | Libellés de groupes visibles. |
+| Même composant, deux fonds | — | Couleur des flux et Style (menus de la même famille que les filtres) sont dans la rangée blanche de lecture, les filtres dans la barre teintée. | Une famille de commandes par niveau, au même endroit. |
+| Années | puces dans le bandeau, à droite. | puces dans la barre : fond `#efebe0` sur `#efece3` (contraste 1,01:1), contour `#e4ddcf` (1,14:1) : les années non choisies ne se distinguent presque pas du fond. | Affordance ; WCAG 1.4.11 (non bloquant pour un bouton texte, mais la commande ne se voit pas). |
+| Hauteurs | 31, 24, 26 px. | cinq hauteurs : 31 (titre), 24 (cases, années), 26 (filtres, Légende, Sources), 30 (icônes), 40 (rangée de lecture de 768 à 1100 px : à 1024 px, Légende est 54 % plus haute que Financeurs). | Une famille de boutons par niveau. |
+| États | — | aucun état de survol sur les boutons de commande (`.hf-outil`), hors listes des menus ; le focus est visible (contour de 2 px). | États survol, actif, focus visibles. |
+| Bandeau des périmètres | 6 cases. | 8 cases de même largeur ; de 768 à 1279 px, le bouton « i » passe sous le libellé dans Professionnels, Établissements et Reste à charge : leur montant descend d’une ligne. | Alignement sur la grille, stabilité. |
+| Groupe flottant | navigation seule (☰, +, −, ⟲, ?). | Diffuser (Télécharger, Partager, Plein écran), filet, Naviguer (☰, +, −, ⟲, ?) : icônes seules en gris moyen, sans surface, au-dessus des flux. Plein écran et Masquer les commandes, deux réglages d’affichage, sont de part et d’autre du filet. | Proximité (Gestalt) ; lisibilité. |
+| Téléphone | — | correct dans l’ensemble ; Légende et Sources font 40 px de haut, les icônes du groupe 44 × 40 px. | Cibles tactiles ≥ 44 px. |
+| Plein écran, commandes masquées | — | sain : le titre de la vue, la rangée de lecture et le dessin. | — |
+
+Contrastes du texte : conformes AA partout (gris des intitulés `#5c6773` sur la teinte : 4,88:1 ; accent sur blanc : 5,39:1). Ce qui ne va pas tient au rythme des fonds, à la barre d’outils et à l’hétérogénéité des commandes, plus qu’à une faute de contraste.
+
+## 2. Socle commun aux trois options
+
+Valable quelle que soit l’option retenue :
+
+- **une famille de commandes de niveau 2** (filtres, menus, listes, Légende, Sources) : hauteur de 30 px à partir de 768 px, fond blanc, contour `--m-bord` (30 % de l’encre sur le fond des panneaux, 1,87:1 en style Sobre ; noir en Contraste élevé), survol visible (fond `--m-survol`, contour renforcé) ; filtre actif en bleu clair, menu ouvert à contour d’encre ;
+- **années en contrôle segmenté** : un contour, des cases jointives, l’année choisie en plein ;
+- **intitulés de groupes visibles** dès 1024 px : « Filtrer », « Année », « Comparer à » (déjà présents dans le document, masqués à l’écran jusqu’ici) ;
+- **bandeau des périmètres** : de 768 à 1279 px, le bouton « i » passe à droite de la ligne du montant ; les libellés ne passent plus à la ligne et les montants restent alignés ;
+- **groupe flottant en trois sous-groupes visuels**, sans changer l’ordre des boutons ni l’ordre de tabulation : Diffuser (Télécharger, Partager) · Affichage (Plein écran, Masquer les commandes) · Naviguer (+, −, ⟲, ?), icônes à l’encre du texte ;
+- **téléphone** : Légende, Sources et icônes du groupe à 44 px ; zone tactile du « i » étendue à 44 px.
+
+## 3. Les trois options
+
+### Option A — fonds alternés
+
+blanc (titre) · teinté (périmètres) · blanc (barre d’outils) · teinté (lecture : information en bleu, fil d’Ariane, consigne) · fond du diagramme. Année au centre de la barre. Groupe flottant sans surface.
+
+- Avantages : répond littéralement à l’idée d’alternance ; chaque rangée se détache de sa voisine.
+- Inconvénients : l’alternance dépend du nombre de rangées, qui varie (information, fil d’Ariane, comparaison, filtres actifs, plein écran, commandes masquées) : selon la vue, la même rangée change de fond (la barre d’outils blanche disparaît en plein écran, la rangée d’information s’insère ou non) ; la lecture teintée se confond avec le fond du diagramme (deux beiges voisins, en plein écran surtout) ; le bandeau teinté éteint le bleu clair de la case active. La couleur ne dit plus la fonction, seulement la position.
+
+Captures : `a-1440-*`, `a-1024-*`, `a-390-*`.
+
+### Option B — deux plans (recommandée)
+
+blanc (titre) · **plan des commandes teinté et continu** (périmètres et barre d’outils, séparés par un pointillé : ce qui choisit les données) · **plan de lecture blanc** (information, fil d’Ariane, comparaison, consigne avec Légende, Couleur des flux, Style, Sources : ce qui explique la vue) · fond du diagramme.
+
+- Rangée d’information : encadré blanc à filet d’accent de 4 px plutôt qu’une bande bleue (le titre reste en bleu).
+- Barre d’outils : Filtrer à gauche ; Année et Comparer à à droite (la place de l’année en 0.77.0, en fin de ligne).
+- Case active du bandeau : blanche, soulignée de l’accent, « ouverte » sur la teinte, comme un onglet.
+- Groupe flottant : carte blanche (contour, ombre légère), lisible au-dessus des flux ; le dessin lui réserve sa colonne.
+
+- Avantages : la teinte signifie « commande », le blanc « lecture », quelles que soient les rangées affichées ; en plein écran et commandes masquées, le plan teinté disparaît d’un bloc et il reste le titre et la lecture blanche, sans rupture ; au téléphone, même logique (cases et filtres teintés, bande de lecture blanche) ; fonctionne dans les quatre styles (`b-1440-style-*`).
+- Inconvénients : en style Éditorial, la teinte et le blanc sont très proches (le plan des commandes se voit surtout par les pointillés) ; Couleur des flux et Style restent dans la rangée de lecture (décision de la 0.78.0), ce qui est cohérent avec « comment lire » mais les éloigne des filtres.
+
+Captures : `b-1440-*`, `b-1024-*`, `b-390-*`, `b-1440-style-editorial`, `b-1440-style-contraste`, `b-1440-style-daltonisme`.
+
+### Option C — une barre, trois sections (rythme de la 0.77.0)
+
+blanc (titre, périmètres) · teinté (barre : Filtrer à gauche, Année et Comparer à au centre, Apparence à droite) · blanc (lecture : information en bleu, fil d’Ariane, consigne avec Légende et Sources). Groupe flottant en carte.
+
+- Avantages : le plus proche de la 0.77.0 que l’auteur jugeait correcte ; barre équilibrée en trois sections nommées ; rangée de lecture allégée.
+- Inconvénients : revient sur la décision de la 0.78.0 (Apparence dans la consigne) ; à 1024 px avec un filtre actif et une comparaison, la barre passe sur deux lignes (`c-1024-filtre-comparaison`) ; les intitulés de section restent masqués sous 1280 px faute de place ; en plein écran, la ligne du titre reste teintée et Couleur et Style repassent dans la rangée de lecture : ils changent de place selon le mode.
+
+Captures : `c-1440-*`, `c-1024-*`, `c-390-*`.
+
+## 4. Recommandation
+
+**Option B.** C’est la seule où la couleur de fond porte une fonction stable (commandes ou lecture) au lieu d’une position : elle reste juste quand des rangées apparaissent ou disparaissent, en plein écran, commandes masquées et au téléphone. Elle garde les choix de la 0.78.0 (Apparence dans la lecture, Diffuser dans le groupe flottant) tout en rendant les groupes nommés et les commandes homogènes.
+
+Points à valider par l’auteur :
+
+1. Fond des cases du bandeau : teinté (B) ou blanc (C) ? La case active blanche « en onglet » est l’élément le plus visible de B.
+2. Rangée d’information : encadré blanc à filet bleu (B) ou bande bleue (actuel) ?
+3. Contour des commandes à 1,87:1 (discret) ou renforcé à 3:1 (45 % d’encre, plus lourd) ?
+4. Pour la version définitive : déplacer dans le document le bouton Plein écran vers un groupe « Affichage » avec Masquer les commandes (aujourd’hui le regroupement n’est que visuel), et intégrer les règles de `assets/maquettes.css` dans `assets/styles.css` en supprimant les règles qu’elles remplacent, puis retirer le paramètre `maquette`.
+
+## 5. Liste des captures
+
+| Préfixe | Contenu |
+|---|---|
+| `077-` | 0.77.0 : `1440`, `1280`, `1024` × `csbm`, `zoom`, `plein-ecran` ; `390-csbm`, `390-professions`, `390-zoom` |
+| `actuel-` | base de travail : `1440`, `1280`, `1024` × `csbm`, `professions`, `zoom`, `plein-ecran` ; `390-csbm`, `390-professions`, `390-zoom` |
+| `a-`, `b-`, `c-` | chaque option : `1440` et `1024` × `csbm`, `professions` (rangée d’information), `zoom` (fil d’Ariane et fiche), `plein-ecran`, `filtre-comparaison` (filtre Complémentaires et comparaison avec 2021) ; `390-csbm`, `390-professions`, `390-zoom` |
+| `b-1440-style-` | option B, vue zoomée, styles `editorial`, `contraste`, `daltonisme` |
+
+Pour refaire les captures : serveur local (`node outils/serveur.mjs`), puis ouvrir `http://localhost:8000/SankHealth/?maquette=b` (ajouter `&perimetre=professions`, `&entite=chu_chr&isoler=1`, `&style=editorial`…).

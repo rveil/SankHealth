@@ -24,10 +24,11 @@ export function BarreOutils({ app, filtres }) {
     <span class="hf-titre-presentation">${perim.libelle} ${S.year} · Les flux financiers du système de santé français</span>
     <div class="hf-outils-telephone">
       ${bascule('filtresOuverts', 'hf-filtres', `Filtres${n ? ` (${n})` : ''}`, n ? ` : ${n} filtre${n > 1 ? 's' : ''} actif${n > 1 ? 's' : ''}` : '')}
-      ${app.apparenceDansBarre() ? html`<${SectionCouleurs} app=${app} />` : null}
+      ${app.apparenceDansBarre() && S.telephone ? html`<${SectionCouleurs} app=${app} />` : null}
     </div>
     <${SectionFiltrer} app=${app} filtres=${filtres} />
     <${Annees} app=${app} />
+    ${app.apparenceDansBarre() && !S.telephone ? html`<${SectionCouleurs} app=${app} />` : null}
     ${S.presentation ? html`<button type="button" class="hf-outil hf-presentation" aria-pressed="true" onClick=${() => app.basculerPresentation(false)}>Quitter le plein écran</button>` : null}
   </div>`;
 }
