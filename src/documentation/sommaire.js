@@ -31,7 +31,7 @@ export function identifiant(texte, pris = new Set()) {
 // Cible d'un titre : la section qu'il ouvre si elle a un identifiant (ancres
 // historiques du guide et des écarts), sinon le titre lui-même.
 function cible(titre, pris) {
-  const s = titre.closest('section[id]');
+  const s = titre.closest('section[id]:not([role="tabpanel"])'); // un onglet n'est pas la section de son premier titre
   if (s && s.querySelector('h2, h3') === titre) return s;
   if (!titre.id) titre.id = identifiant(texteTitre(titre), pris);
   return titre;
@@ -64,9 +64,29 @@ function creer(tag, attrs = {}, ...enfants) {
   return e;
 }
 
+// Sommaire en place (version 0.80) : reconstruit quand la partie lue de la page
+// change (onglets de « Sources et méthodes ») ; ses écouteurs sont alors retirés.
+let enPlace = null;
+export function detruireSommaire() {
+  if (!enPlace) return;
+  const { main, nav, corps, controleur, io } = enPlace;
+  controleur.abort();
+  if (io) io.disconnect();
+  main.append(...corps.childNodes);
+  nav.remove(); corps.remove();
+  main.classList.remove('avec-sommaire');
+  enPlace = null;
+}
+export function reconstruireSommaire() {
+  detruireSommaire();
+  return construireSommaire();
+}
+
 export function construireSommaire() {
   const main = document.querySelector('main');
   if (!main || document.body.dataset.sommaire === 'non' || main.querySelector('.doc-sommaire')) return null;
+  const controleur = new AbortController();
+  const signal = controleur.signal;
   const noeuds = arbre(titresDeLaPage(main));
   if (!noeuds.length) return null;
 
@@ -103,7 +123,7 @@ export function construireSommaire() {
     return ul;
   };
   const SEUIL_LETTRES = 20;
-  const branche = (liste, niveau) => (niveau === 2 && liste.length > SEUIL_LETTRES) ? parLettres(liste) : creer('ul', { class: 'doc-sommaire-niveau' + niveau }, liste.map(x => {
+  const branche = (liste, niveau) => (niveau === 2 && liste.length > SEUIL_LETTRES && document.body.dataset.sommaireLettres !== 'non') ? parLettres(liste) : creer('ul', { class: 'doc-sommaire-niveau' + niveau }, liste.map(x => {
     const a = creer('a', { href: '#' + x.cible.id }, x.texte);
     liens.push({ a, noeud: x });
     const li = creer('li', {}, a);
@@ -148,7 +168,7 @@ export function construireSommaire() {
       b.classList.toggle('courante', cle === lettreCourante);
     }
   }
-  document.addEventListener('sommaire:recherche', e => { nav.dataset.recherche = e.detail && e.detail.active ? 'oui' : 'non'; appliquerLettres(); });
+  document.addEventListener('sommaire:recherche', e => { nav.dataset.recherche = e.detail && e.detail.active ? 'oui' : 'non'; appliquerLettres(); }, { signal });
   const liste = branche(noeuds, 1);
   liste.id = 'doc-sommaire-liste';
   const courantTexte = creer('span', { class: 'doc-sommaire-courant' });
@@ -180,8 +200,8 @@ export function construireSommaire() {
   nav.addEventListener('keydown', e => {
     if (e.key === 'Escape' && !large.matches && nav.classList.contains('ouvert')) { ouvrirMenu(false); appliquerLargeur(); bouton.focus(); }
   });
-  document.addEventListener('click', e => { if (!large.matches && nav.classList.contains('ouvert') && !nav.contains(e.target)) { ouvrirMenu(false); appliquerLargeur(); } });
-  large.addEventListener?.('change', appliquerLargeur);
+  document.addEventListener('click', e => { if (!large.matches && nav.classList.contains('ouvert') && !nav.contains(e.target)) { ouvrirMenu(false); appliquerLargeur(); } }, { signal });
+  large.addEventListener?.('change', appliquerLargeur, { signal });
   appliquerLargeur();
 
   // Un lien suivi : l'ancre est mise à jour par le navigateur ; un contenu
@@ -233,14 +253,16 @@ export function construireSommaire() {
       if (r.top < n2.top || r.bottom > n2.bottom) nav.scrollTop += r.top - n2.top - n2.height / 3;
     }
   }
+  let io = null;
   if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(majCourant, { rootMargin: `-${hauteurEntete()}px 0px -50% 0px`, threshold: [0, 1] });
+    io = new IntersectionObserver(majCourant, { rootMargin: `-${hauteurEntete()}px 0px -50% 0px`, threshold: [0, 1] });
     for (const l of liens) io.observe(l.noeud.cible);
   }
-  addEventListener('scroll', () => { if (!('IntersectionObserver' in window)) majCourant(); }, { passive: true });
-  addEventListener('hashchange', () => { ouvrirDetails(document.getElementById(decodeURIComponent(location.hash.slice(1)))); requestAnimationFrame(majCourant); });
-  addEventListener('resize', majCourant);
+  addEventListener('scroll', () => { if (!('IntersectionObserver' in window)) majCourant(); }, { passive: true, signal });
+  addEventListener('hashchange', () => { ouvrirDetails(document.getElementById(decodeURIComponent(location.hash.slice(1)))); requestAnimationFrame(majCourant); }, { signal });
+  addEventListener('resize', majCourant, { signal });
   majCourant();
+  enPlace = { main, nav, corps, controleur, io };
   return nav;
 }
 

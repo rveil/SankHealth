@@ -858,7 +858,7 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
   const organismes = [];
   // clé de financement des blocs (vue financière, version 0.40.0) : mesure « cle_financement »
   const refCle = a => `CCSS, rapport de ${EDITIONS[a].rapport}, colonne ${a} : fiche 4.3, ${EDITIONS[a].tabCnam.split(', colonne')[0]}, ligne « Prestations sociales nettes » (p. ${EDITIONS[a].pages.cnam} du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante »${EQUILIBRAGE[a].canssm == null ? '' : ', « Dont CANSSM »'} et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. ${EDITIONS[a].pages.regimes})${EQUILIBRAGE[a].canssm == null ? ` ; gestion de la CANSSM : rapport d’octobre 2024, fiche 4.16, tableau 1, ligne « Dont CANSSM », colonne ${CANSSM_REPORT[a]} (p. ${EDITIONS[CANSSM_REPORT[a]].pages.regimes} du PDF), reportée` : ''}.`;
-  const METHODE_CLE = 'Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout.';
+  const METHODE_CLE = 'Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes du compte « CNAM-Maladie », qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout.';
   const recCle = (a, valeurs, ij = null) => enr({
     objet: 'cle_financement', valeurs, unite: 'Md€', annee: a, statut: EQUILIBRAGE[a].canssm == null || ij ? 'estime' : 'calcule', source: EDITIONS[a].source,
     reference: refCle(a) + (ij ? ` Indemnités journalières des exploitants (IJ Amexa) : MSA, bilan démographique et financier ${ij.bilan} du régime des non-salariés agricoles, feuille « NSA1 », tableau 4, ligne « IJ AMEXA » ; hors intégration financière : CCSS, rapport d’octobre 2026, fiche 4.1 (p. 158 du PDF).` : ''),
@@ -868,7 +868,7 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
   });
   const CLES = Object.fromEntries(ANNEES.map(a => [a, cleFinancement(a)]));
   const mdc = x => r6(x / 1000);
-  const champRegime = 'Charges nettes de la branche maladie du régime, en millions d’euros convertis en Md€ : charges de droit commun (« PUMa »), déjà comprises dans les charges nettes de la CNAM, et prestations spécifiques du régime ; hors dotations d’équilibrage. Champ de la Commission des comptes de la sécurité sociale, distinct de la part « Sécurité sociale » de la CSBM.';
+  const champRegime = 'Charges nettes de la branche maladie du régime, en millions d’euros convertis en Md€ : charges de droit commun (« PUMa »), déjà comprises dans les charges nettes de l’Assurance Maladie, et prestations spécifiques du régime ; hors dotations d’équilibrage. Champ de la Commission des comptes de la sécurité sociale, distinct de la part « Sécurité sociale » de la CSBM.';
 
   const refBase = a => `CCSS, rapport de ${EDITIONS[a].rapport}, colonne ${a} : fiche 4.3, tableau 2, ligne « Charges nettes » (p. ${EDITIONS[a].pages.cnam} du PDF) ; fiche 4.16, tableau 2 (p. ${EDITIONS[a].pages.regimes}) ; fiche 4.16, encadré 1 (p. ${EDITIONS[a].pages.invalidite}).`;
   const recPart = (a, valeur, formule) => enr({
@@ -878,27 +878,27 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
 
   // Régime général
   organismes.push({
-    id: 'regime_general', libelle: 'Régime général (hors régimes distincts listés) et assurés rattachés à la CNAM', court: 'Régime général', type: 'regime',
+    id: 'regime_general', libelle: 'Régime général (hors régimes distincts listés) et assurés rattachés à l’Assurance Maladie', court: 'Régime général', type: 'regime',
     // vue financière (version 0.40.0) : le bloc du diagramme « Régime général et régimes intégrés »
     // porte aussi le droit commun des régimes intégrés financièrement (mesure « cle_financement »)
     noeuds: ['secu'], noeud_detail: 'amo', caisse: 'cnam',
-    champ: 'Reste des charges nettes du compte de la CNAM-Maladie (champ élargi de la PUMa) après déduction des charges « PUMa » des autres régimes de la fiche 4.16 : régime général, sections locales mutualistes, et assurés d’autres régimes rattachés à la CNAM pour le risque maladie (fonctionnaires, Banque de France, etc.). Comprend aussi les transferts aux fonds de l’ONDAM et les charges de gestion de la CNAM, que la source ne ventile pas par régime. Dérivé par soustraction : à lire comme un ordre de grandeur.',
-    note: 'Lecture du champ de la PUMa (le compte de la CNAM retrace les charges de droit commun des autres régimes, équilibrés par dotation ; les charges « PUMa » de la fiche 4.16 en sont donc une part, déjà comprise dans les charges de la CNAM). Le montant obtenu par soustraction contient, en plus des prestations du régime général, les transferts aux fonds de l’ONDAM, les charges de gestion de la CNAM et les prestations des assurés rattachés à la CNAM dont le régime n’est pas listé. Ce montant est la lecture par caisse gestionnaire ; dans le diagramme, le bloc « Régime général et régimes intégrés » suit la lecture financière : le régime général finance aussi les prestations de droit commun des régimes intégrés financièrement depuis la LFSS pour 2016 (mesure « Clé de financement »).',
+    champ: 'Reste des charges nettes du compte « CNAM-Maladie » (champ élargi de la PUMa) après déduction des charges « PUMa » des autres régimes de la fiche 4.16 : régime général, sections locales mutualistes, et assurés d’autres régimes rattachés à l’Assurance Maladie pour le risque maladie (fonctionnaires, Banque de France, etc.). Comprend aussi les transferts aux fonds de l’ONDAM et les charges de gestion de l’Assurance Maladie, que la source ne ventile pas par régime. Dérivé par soustraction : à lire comme un ordre de grandeur.',
+    note: 'Lecture du champ de la PUMa (le compte « CNAM-Maladie » retrace les charges de droit commun des autres régimes, équilibrés par dotation ; les charges « PUMa » de la fiche 4.16 en sont donc une part, déjà comprise dans les charges de l’Assurance Maladie). Le montant obtenu par soustraction contient, en plus des prestations du régime général, les transferts aux fonds de l’ONDAM, les charges de gestion de l’Assurance Maladie et les prestations des assurés rattachés à l’Assurance Maladie dont le régime n’est pas listé. Ce montant est la lecture par caisse gestionnaire ; dans le diagramme, le bloc « Régime général et régimes intégrés » suit la lecture financière : le régime général finance aussi les prestations de droit commun des régimes intégrés financièrement depuis la LFSS pour 2016 (mesure « Clé de financement »).',
     mesures: ANNEES.map(a => enr({
       valeurs: { charges_cnam: md(CNAM[a].charges), puma_autres_regimes: md(base[a].puma), total: md(base[a].rg) },
       unite: 'Md€', annee: a, statut: 'calcule', source: EDITIONS[a].source,
       reference: `CCSS, rapport de ${EDITIONS[a].rapport}, colonne ${a} : fiche 4.3, tableau 2, ligne « Charges nettes » (p. ${EDITIONS[a].pages.cnam} du PDF) ; fiche 4.16, tableau 2, colonne « PUMA », somme des lignes des régimes (p. ${EDITIONS[a].pages.regimes}).`,
       date_controle: DATE,
-      methode: 'Charges nettes de la CNAM-Maladie (champ élargi de la PUMa) moins la somme des charges « PUMa » des autres régimes (fiche 4.16, tableau 2). La différence regroupe le régime général stricto sensu et les assurés rattachés à la CNAM pour la maladie ; les transferts aux fonds de l’ONDAM et les charges de gestion de la CNAM y figurent, faute de ventilation publiée.',
+      methode: 'Charges nettes du compte « CNAM-Maladie » (champ élargi de la PUMa) moins la somme des charges « PUMa » des autres régimes (fiche 4.16, tableau 2). La différence regroupe le régime général stricto sensu et les assurés rattachés à l’Assurance Maladie pour la maladie ; les transferts aux fonds de l’ONDAM et les charges de gestion de l’Assurance Maladie y figurent, faute de ventilation publiée.',
     })).concat(ANNEES.map(a => recCle(a, { prestations_cnam: md(CNAM[a].prestations), dotations_prestations: mdc(CLES[a].regime_general.dotations_prestations), cle: mdc(CLES[a].regime_general.cle) }))),
-    parts: ANNEES.map(a => recPart(a, base[a].rg / base[a].total, 'Charges du régime ÷ base de répartition de l’année (charges nettes de la CNAM-Maladie + charges spécifiques des autres régimes + invalidité spécifique classée en branche maladie) ; les parts de tous les régimes totalisent 100 %.')),
+    parts: ANNEES.map(a => recPart(a, base[a].rg / base[a].total, 'Charges du régime ÷ base de répartition de l’année (charges nettes du compte « CNAM-Maladie » + charges spécifiques des autres régimes + invalidité spécifique classée en branche maladie) ; les parts de tous les régimes totalisent 100 %.')),
   });
 
   // Autres régimes
   for (const [id, r] of Object.entries(REGIMES)) {
     organismes.push({
       id, libelle: r.libelle, court: r.court, type: 'regime', noeuds: ['secu'], noeud_detail: 'amo', ...(r.caisse ? { caisse: r.caisse } : {}),
-      champ: champRegime + (r.libelle.startsWith('Assemblée') || r.libelle === 'Sénat' ? ' Toutes les charges du régime sont classées « spécifiques » par la Commission des comptes : régime propre de l’assemblée, absent des régimes intégrés financièrement à la CNAM (rapport d’octobre 2026, fiche 5.3, tableau 1).' : ''),
+      champ: champRegime + (r.libelle.startsWith('Assemblée') || r.libelle === 'Sénat' ? ' Toutes les charges du régime sont classées « spécifiques » par la Commission des comptes : régime propre de l’assemblée, absent des régimes intégrés financièrement à l’Assurance Maladie (rapport d’octobre 2026, fiche 5.3, tableau 1).' : ''),
       note: 'Lecture par caisse gestionnaire (charges « PUMa » et spécifiques servies par le régime). Dans le diagramme, le bloc du régime suit la lecture financière : les charges de droit commun des régimes intégrés financièrement sont financées par le régime général depuis la LFSS pour 2016 ; le régime ne garde que la part de ses prestations spécifiques qu’il finance lui-même, hors gestion (mesure « Clé de financement »).',
       mesures: ANNEES.map(a => enr({
         valeurs: { puma: md(r[a][0]), specifique: md(r[a][1]), total: md(r[a][2]) },
@@ -920,7 +920,7 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
   for (const [id, r] of Object.entries(INVALIDITE)) {
     organismes.push({
       id, libelle: r.libelle, court: r.court, type: 'regime', noeuds: ['secu'], noeud_detail: 'amo',
-      champ: 'Pensions d’invalidité servies avant l’âge légal de départ en retraite par un régime vieillesse spécial, classées par analogie avec le régime général dans une branche maladie « fictive » : charges nettes. Ne comprend pas les soins, remboursés par la CNAM.',
+      champ: 'Pensions d’invalidité servies avant l’âge légal de départ en retraite par un régime vieillesse spécial, classées par analogie avec le régime général dans une branche maladie « fictive » : charges nettes. Ne comprend pas les soins, remboursés par l’Assurance Maladie.',
       mesures: ANNEES.map(a => enr({
         valeurs: { total: md(r[a]) }, unite: 'Md€', annee: a, statut: 'officiel', source: EDITIONS[a].source,
         reference: refInval(a, r.ligne), date_controle: DATE,
@@ -932,8 +932,8 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
   // --- caisses et opérateurs ---------------------------------------------
   const caisses = [];
   caisses.push({
-    id: 'cnam', libelle: 'Caisse nationale de l’assurance maladie et réseau des CPAM', court: 'Cnam / CPAM', type: 'caisse', noeuds: ['secu'], noeud_detail: 'amo',
-    champ: 'Compte de la CNAM-Maladie présenté sur le champ élargi de la protection universelle maladie (PUMa) : prestations de droit commun de tous les régimes qui lui sont intégrés financièrement, transferts aux fonds de l’ONDAM, charges de gestion courante. Ce montant recouvre celui du régime général et une partie de celui des autres régimes : ne pas l’additionner avec eux.',
+    id: 'cnam', libelle: 'Caisse nationale de l’assurance maladie et réseau des CPAM', court: 'Caisse nationale / CPAM', type: 'caisse', noeuds: ['secu'], noeud_detail: 'amo',
+    champ: 'Compte « CNAM-Maladie » présenté sur le champ élargi de la protection universelle maladie (PUMa) : prestations de droit commun de tous les régimes qui lui sont intégrés financièrement, transferts aux fonds de l’ONDAM, charges de gestion courante. Ce montant recouvre celui du régime général et une partie de celui des autres régimes : ne pas l’additionner avec eux.',
     mesures: ANNEES.map(a => enr({
       valeurs: { charges_nettes: md(CNAM[a].charges), prestations_sociales_nettes: md(CNAM[a].prestations), charges_gestion_courante: md(CNAM[a].gestion) },
       unite: 'Md€', annee: a, statut: 'officiel', source: EDITIONS[a].source,
@@ -981,8 +981,8 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
     }),
   });
   caisses.push({
-    id: 'cnam_atmp', libelle: 'Branche accidents du travail et maladies professionnelles du régime général (CNAM AT-MP)', court: 'Cnam AT-MP', type: 'caisse', noeuds: ['secu'], noeud_detail: 'amo',
-    champ: 'Soins pris en charge par la branche AT-MP du régime général : prestations en nature servies en ville et prestations exécutées en établissements (compte de la CNAM AT-MP). Hors indemnités journalières et rentes, hors AT-MP des régimes agricoles et des autres régimes. Les comptes de la santé comptent ces soins dans le financement « Sécurité sociale » de la CSBM, sans les distinguer.',
+    id: 'cnam_atmp', libelle: 'Branche accidents du travail et maladies professionnelles du régime général (compte « CNAM AT-MP »)', court: 'Branche AT-MP', type: 'caisse', noeuds: ['secu'], noeud_detail: 'amo',
+    champ: 'Soins pris en charge par la branche AT-MP du régime général : prestations en nature servies en ville et prestations exécutées en établissements (compte « CNAM AT-MP »). Hors indemnités journalières et rentes, hors AT-MP des régimes agricoles et des autres régimes. Les comptes de la santé comptent ces soins dans le financement « Sécurité sociale » de la CSBM, sans les distinguer.',
     mesures: ANNEES.map(a => enr({
       valeurs: { prestations_nature_ville: md(ATMP_RG[a].ville), prestations_etablissements: md(ATMP_RG[a].etablissements), soins: md(ATMP_RG[a].ville + ATMP_RG[a].etablissements) },
       unite: 'Md€', annee: a, statut: 'calcule', source: EDITIONS[a].source,
@@ -1142,8 +1142,8 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
     });
   }
   organismes.push({
-    id: 'cliniques', libelle: 'Cliniques privées', court: 'Cliniques privées', type: 'categorie_etablissements', noeuds: ['cliniques'],
-    champ: 'Soins hospitaliers privés de la CSBM (poste p12000), par financeur. Même champ que l’offreur « Cliniques privées » du diagramme ; les comptes financiers de l’ATIH ne couvrent pas les cliniques privées à but lucratif.',
+    id: 'cliniques', libelle: 'Cliniques et autres privés aux tarifs privés', court: 'Cliniques, tarifs privés', type: 'categorie_etablissements', noeuds: ['cliniques'],
+    champ: 'Soins hospitaliers privés de la CSBM (poste p12000), par financeur. Même champ que le bloc « Cliniques et autres privés aux tarifs privés » du diagramme ; les comptes financiers de l’ATIH ne couvrent pas les cliniques privées à but lucratif.',
     mesures: [enr({
       par_annee: Object.fromEntries(ANNEES.map(a => [a, { amo: csbm(a, 'p12000', 'f110'), etat: csbm(a, 'p12000', 'f120'), amc: csbm(a, 'p12000', 'f200'), menages: csbm(a, 'p12000', 'f300') }])),
       unite: 'Md€', annee: null, statut: 'officiel', source: 'drees_cns', reference: REF_DREES('p12000 « Soins hospitaliers privés »', 'f110, f120, f200, f300'), date_controle: DATE,
@@ -1265,15 +1265,15 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
   const amoNoeud = a => csbm(a, 'p00000', 'f110');
   const regimesMaladie = {
     id: 'regimes_maladie', libelle: 'Branche maladie, tous régimes de base', noeuds: ['secu'], noeud_detail: 'amo',
-    note: 'La base de répartition (CNAM + charges spécifiques + invalidité spécifique, moins dotations d’équilibrage) retrouve le total publié de la branche maladie à 0,03 Md€ près chaque année, ce qui étaye la lecture du champ de la PUMa.',
+    note: 'La base de répartition (compte « CNAM-Maladie » + charges spécifiques + invalidité spécifique, moins dotations d’équilibrage) retrouve le total publié de la branche maladie à 0,03 Md€ près chaque année, ce qui étaye la lecture du champ de la PUMa.',
     membres: [...new Set(organismes.filter(o => o.type === 'regime').map(o => o.id))],
-    champ: 'Charges nettes de la branche maladie tous régimes de base de la CCSS, consolidées (hors doubles comptes entre la CNAM et les autres régimes) : prestations (ONDAM et hors ONDAM), transferts, gestion courante.',
+    champ: 'Charges nettes de la branche maladie tous régimes de base de la CCSS, consolidées (hors doubles comptes entre l’Assurance Maladie et les autres régimes) : prestations (ONDAM et hors ONDAM), transferts, gestion courante.',
     base: ANNEES.map(a => enr({
       valeurs: { cnam: md(CNAM[a].charges), specifique_autres_regimes: md(base[a].spec), invalidite_specifique: md(base[a].inval), total: md(base[a].total) },
       unite: 'Md€', annee: a, statut: 'calcule', source: EDITIONS[a].source,
       reference: refBase(a),
       date_controle: DATE,
-      methode: 'Base de répartition des parts : charges nettes de la CNAM-Maladie (qui comprennent les charges « PUMa » des autres régimes) + charges spécifiques des autres régimes (somme des lignes) + invalidité spécifique classée en branche maladie (somme des lignes). Avant consolidation des dotations d’équilibrage.',
+      methode: 'Base de répartition des parts : charges nettes du compte « CNAM-Maladie » (qui comprennent les charges « PUMa » des autres régimes) + charges spécifiques des autres régimes (somme des lignes) + invalidité spécifique classée en branche maladie (somme des lignes). Avant consolidation des dotations d’équilibrage.',
     })),
     total_source: ANNEES.map(a => enr({
       valeurs: { total: md(BRANCHE[a].total) }, unite: 'Md€', annee: a, statut: 'officiel', source: EDITIONS[a].source,
@@ -1293,7 +1293,7 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
         unite: 'Md€', annee: a, statut: 'calcule', source: EDITIONS[a].source,
         reference: `CCSS, rapport de ${EDITIONS[a].rapport}, colonne ${a} : fiche 4.16, tableau 1, ligne « Transferts d’équilibrage » (p. ${EDITIONS[a].pages.regimes} du PDF) ; ${EDITIONS[a].tabBranche.split(', colonne')[0]}, ligne « Charges nettes » (p. ${EDITIONS[a].pages.branche}) ; base de répartition : voir « base ».`,
         date_controle: DATE,
-        methode: 'Base de répartition moins les dotations d’équilibrage versées par le régime général aux autres régimes (comptées à la fois dans les charges de la CNAM et dans celles des régimes bénéficiaires), comparée au total publié de la branche maladie. L’écart résiduel (révisions, arrondis, autres consolidations) n’est pas expliqué plus avant.',
+        methode: 'Base de répartition moins les dotations d’équilibrage versées par le régime général aux autres régimes (comptées à la fois dans les charges de l’Assurance Maladie et dans celles des régimes bénéficiaires), comparée au total publié de la branche maladie. L’écart résiduel (révisions, arrondis, autres consolidations) n’est pas expliqué plus avant.',
       });
     }),
     ecart_champ: ANNEES.map(a => enr({
@@ -1339,7 +1339,7 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
     taxe_solidarite_additionnelle: ANNEES.map(a => enr({
       valeur: md(CNAM[a].tsa), unite: 'Md€', annee: a, statut: 'officiel', source: EDITIONS[a].source,
       reference: ref(a, 'cnam', 'ligne « Taxe de solidarité additionnelle »'), date_controle: DATE,
-      note: 'Taxe sur les cotisations des contrats complémentaires santé, affectée à la CNAM (recette). Hors prestations : flux des organismes complémentaires vers l’assurance maladie, non compris dans la CSBM.',
+      note: 'Taxe sur les cotisations des contrats complémentaires santé, affectée à l’Assurance Maladie (recette). Hors prestations : flux des organismes complémentaires vers l’assurance maladie, non compris dans la CSBM.',
     })),
   };
 
@@ -1422,7 +1422,7 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
       return enr({
         valeurs: { total_source: total, montant_noeud: noeud, ecart: r6(total - noeud) }, unite: 'Md€', annee: a, statut: 'calcule', source: AMELI.source,
         reference: `${refAmeli(a, `ligne « ${AMELI.specialistes.libelle} »`)} Nœud : ${REF_DREES('p21120_p21412 et p22200', 'f110, f120, f200, f300', String(a))}`, date_controle: DATE_FICHES,
-        methode: 'Honoraires (sans dépassement + dépassements) de l’ensemble des médecins spécialistes libéraux publiés par l’Assurance Maladie, moins le montant du nœud. Champs différents : les honoraires comprennent l’activité en clinique (comptée dans « Cliniques privées » par la CSBM), les radiologues, médecins nucléaires, pathologistes et stomatologues ; ils excluent les centres de santé, les contrats non versés comme honoraires et la prise en charge des cotisations. Non repris dans les parts : voir le rapprochement de 2025.',
+        methode: 'Honoraires (sans dépassement + dépassements) de l’ensemble des médecins spécialistes libéraux publiés par l’Assurance Maladie, moins le montant du nœud. Champs différents : les honoraires comprennent l’activité en clinique (comptée dans « Cliniques et autres privés aux tarifs privés » par la CSBM), les radiologues, médecins nucléaires, pathologistes et stomatologues ; ils excluent les centres de santé, les contrats non versés comme honoraires et la prise en charge des cotisations. Non repris dans les parts : voir le rapprochement de 2025.',
       });
     }),
     rapprochement_assurance_maladie: (() => {
@@ -1512,10 +1512,10 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
   };
   // Libellé court du champ de la mesure principale, et clé(s) de cette mesure (somme) pour l'index.
   const CHAMPS_COURTS = {
-    regime_general: ['reste des charges de la Cnam (par soustraction)', ['total']],
+    regime_general: ['reste des charges de l’Assurance Maladie (par soustraction)', ['total']],
     cnracl: ['invalidité spécifique (branche maladie)', ['total']], fonctionnaires_etat: ['invalidité spécifique (branche maladie)', ['total']],
     cnieg: ['invalidité spécifique (branche maladie)', ['total']], fspoeie: ['invalidité spécifique (branche maladie)', ['total']],
-    cnam: ['compte de la Cnam-Maladie (champ PUMa)', ['charges_nettes']], ccmsa: ['régimes agricoles (PUMa + spécifique)', ['total']],
+    cnam: ['compte « CNAM-Maladie » (champ PUMa)', ['charges_nettes']], ccmsa: ['régimes agricoles (PUMa + spécifique)', ['total']],
     ...Object.fromEntries(SFCR.map(s => [s.id, ['sinistres santé en assurance directe (SFCR, R0310)', ['sinistres_frais_medicaux']]])),
     cnsa: ['dépenses de la branche autonomie', ['depenses_branche_autonomie']], cnam_atmp: ['soins de la branche AT-MP du régime général', ['soins']], etat_ame: ['crédits exécutés du programme 183', ['total_ame']],
     cliniques: ['soins hospitaliers privés de la CSBM', ['amo', 'etat', 'amc', 'menages']],
@@ -1545,7 +1545,7 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
     ensembles: [regimesMaladie, complementaires, hopitaux, medecinsSpecialistes, medecinsGeneralistes, groupesCliniques],
     lacunes: [
       { id: 'regimes_ccss_avant_2021', libelle: 'Régimes : avant 2021', motif: 'hors du périmètre demandé (2021 à 2025).' },
-      { id: 'regimes_maille_fine', libelle: 'Régime général : ventilation du reste de la CNAM (transferts aux fonds, gestion) et des assurés rattachés', motif: 'non publié à cette maille dans la CCSS.' },
+      { id: 'regimes_maille_fine', libelle: 'Régime général : ventilation du reste de l’Assurance Maladie (transferts aux fonds, gestion) et des assurés rattachés', motif: 'non publié à cette maille dans la CCSS.' },
       { id: 'ame_facturation', libelle: 'AME : dépense effective facturée par l’assurance maladie, par année', motif: 'non publié à cette maille dans les sources lues : la note d’exécution budgétaire de la Cour des comptes donne les crédits exécutés, et la facturation seulement pour certaines années.' },
       { id: 'amc_2025', libelle: 'Organismes complémentaires : cotisations, frais de gestion et résultat en 2025', motif: 'non publié : les comptes détaillés de la DREES s’arrêtent à 2024 (rapport annuel publié en décembre 2025).' },
       { id: 'amc_css', libelle: 'Organismes complémentaires : complémentaire santé solidaire par famille', motif: 'non publié à cette maille dans le jeu « comptes détaillés » lu.' },

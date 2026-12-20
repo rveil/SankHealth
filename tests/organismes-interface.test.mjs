@@ -39,7 +39,7 @@ test('organismes : fiches, index, recherche, clavier, accessibilité', { skip: S
       assert.match(texte, /champ de la CSBM/);
       assert.match(texte, /Sécurité sociale \(hors État et collectivités\)/);
       assert.match(texte, /État et collectivités/);
-      for (const nom of ['Régime général', 'MSA exploitants', 'Cnam / CPAM', 'CNSA', 'État (AME)', 'SNCF']) assert.match(texte, new RegExp(nom.replace(/[()/]/g, '\\$&')), nom);
+      for (const nom of ['Régime général', 'MSA exploitants', 'Caisse nationale / CPAM', 'CNSA', 'État (AME)', 'SNCF']) assert.match(texte, new RegExp(nom.replace(/[()/]/g, '\\$&')), nom);
       // l'écart de champ est donné sous le tableau, avec ses deux termes
       const ecart = page.locator('.hf-ecart-champ[data-ecart="ecart_champ"]').first();
       assert.match(await ecart.textContent(), /Écart de champ\..*Branche maladie.*Md€\scontre .*Md€\spour le nœud, soit \+\d+\sMd€.*n’est réparti entre aucun organisme/s);

@@ -87,7 +87,7 @@
           "annee": 2022,
           "statut": "officiel",
           "source": "cnam_aci_msp_2024",
-          "reference": "Présentation de la Cnam du 6 décembre 2024, p. 14 du PDF ; extrait sources/cnam-commissions-paritaires/aci-msp-2024-12-bilan-extrait.txt. Montant confirmé par la Cour des comptes (2024, p. 71 et 168 : 125 M€).",
+          "reference": "Présentation de l’Assurance Maladie du 6 décembre 2024, p. 14 du PDF ; extrait sources/cnam-commissions-paritaires/aci-msp-2024-12-bilan-extrait.txt. Montant confirmé par la Cour des comptes (2024, p. 71 et 168 : 125 M€).",
           "date_controle": "2026-12-08",
           "reprend": "consommation.regroupements_offreurs[id=agg_exercice_coordonne].reperes.series[id=aci_msp].valeurs.4.valeur"
         },
