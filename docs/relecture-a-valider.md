@@ -1,6 +1,6 @@
 # Relecture des textes à valider
 
-Document de relecture de la version 0.80.0, produit par `node outils/relecture.mjs --ecrire` à partir des marques du site (données `a_valider`, `libelle_a_valider`, `sous_titre_a_valider` ; pages `data-a-valider` et notes « texte provisoire »). 4 passages.
+Document de relecture de la version 0.80.0, produit par `node outils/relecture.mjs --ecrire` à partir des marques du site (données `a_valider`, `libelle_a_valider`, `sous_titre_a_valider` ; pages `data-a-valider` et notes « texte provisoire »). 5 passages.
 
 Mode d’emploi :
 
@@ -284,9 +284,58 @@ Correction :
 ```correction
 ```
 
+## Fiches des blocs
+
+### 4. Fiches, onglet « Effectifs » : champs_repertoires
+
+<!-- relecture {"f":"data/effectifs.json","p":["champs_repertoires"],"m":"a_valider"} -->
+Emplacement : `data/effectifs.json` › `champs_repertoires` (marque `a_valider`)
+
+- [ ] validé
+
+**`adeli`**
+
+<!-- champ ["adeli"] -->
+> L’ADELI ne retient que les professionnels de moins de 62 ans, pour limiter l’effet des cessations d’activité non déclarées.
+
+Correction :
+
+```correction
+```
+
+**`rpps_paramedicaux`**
+
+<!-- champ ["rpps_paramedicaux"] -->
+> Pour les professions paramédicales passées de l’ADELI au RPPS, le RPPS compte les professionnels en exercice, et non plus en activité : l’effectif est plus élevé.
+
+Correction :
+
+```correction
+```
+
+**`rpps_ordres`**
+
+<!-- champ ["rpps_ordres"] -->
+> Remplaçants compris ; hors bénévoles, étudiants, internes et docteurs juniors, et praticiens du seul service de santé des armées.
+
+Correction :
+
+```correction
+```
+
+**`rupture`**
+
+<!-- champ ["rupture"] -->
+> Rupture de série : à cette date, le RPPS remplace le répertoire ADELI pour cette profession et compte les professionnels en exercice, et non plus en activité ; l’écart avec l’année précédente n’est pas une évolution.
+
+Correction :
+
+```correction
+```
+
 ## Vue Professionnels
 
-### 4. Vue Professionnels : textes
+### 5. Vue Professionnels : textes
 
 <!-- relecture {"f":"data/textes.json","p":["professions"],"m":"a_valider"} -->
 Emplacement : `data/textes.json` › `professions` (marque `a_valider`)
