@@ -98,7 +98,7 @@
           "libelle": "Régime général et régimes intégrés",
           "court": "Régime général",
           "organismes": ["regime_general"],
-          "description": "Régime général et régimes intégrés financièrement : depuis la LFSS pour 2016, la branche maladie du régime général finance les prestations de droit commun des régimes agricoles et de la plupart des régimes spéciaux, qui en assurent la gestion, ainsi que celles des assurés rattachés à la Cnam (fonctionnaires, sections locales mutualistes…)."
+          "description": "Régime général et régimes intégrés financièrement : depuis la LFSS pour 2016, la branche maladie du régime général finance les prestations de droit commun des régimes agricoles et de la plupart des régimes spéciaux, qui en assurent la gestion, ainsi que celles des assurés rattachés à l’Assurance Maladie (fonctionnaires, sections locales mutualistes…)."
         },
         {
           "id": "amo_msa",
@@ -146,7 +146,7 @@
             }
           ],
           "ancre": true,
-          "description": "Soins pris en charge par la branche AT-MP du régime général (CNAM AT-MP) : prestations en nature servies en ville et prestations exécutées en établissements, hors indemnités journalières et rentes. L’AT-MP des régimes agricoles reste dans les régimes agricoles. Le montant de 2025 repose sur la seule édition d’octobre 2026 du rapport de la Commission des comptes de la sécurité sociale : à revoir avec l’édition suivante.",
+          "description": "Soins pris en charge par la branche AT-MP du régime général (compte « CNAM AT-MP ») : prestations en nature servies en ville et prestations exécutées en établissements, hors indemnités journalières et rentes. L’AT-MP des régimes agricoles reste dans les régimes agricoles. Le montant de 2025 repose sur la seule édition d’octobre 2026 du rapport de la Commission des comptes de la sécurité sociale : à revoir avec l’édition suivante.",
           "hypothese": "Hypothèse : les soins AT-MP se répartissent entre offreurs, dans chaque bloc (établissements de santé, ville), comme le financement « Sécurité sociale » du régime général ; la ventilation plus fine par poste n’est publiée que pour 2020, sur un autre champ."
         }
       ],
@@ -283,7 +283,7 @@
             "objet": "depenses_ame_executees",
             "cles": ["total_ame"]
           },
-          "description": "Aide médicale de l’État (programme 183 « Protection maladie » du budget de l’État) : AME de droit commun, soins urgents et « autres AME », crédits exécutés. Soins des étrangers en situation irrégulière résidant en France. La part avancée par la Cnam au-delà des crédits et le complément de soins urgents payé par l’assurance maladie sont supposés comptés en « Sécurité sociale ». Sa part est appliquée uniformément à tous les offreurs, faute de ventilation publiée par poste, alors que l’AME finance surtout des soins hospitaliers."
+          "description": "Aide médicale de l’État (programme 183 « Protection maladie » du budget de l’État) : AME de droit commun, soins urgents et « autres AME », crédits exécutés. Soins des étrangers en situation irrégulière résidant en France. La part avancée par l’Assurance Maladie au-delà des crédits et le complément de soins urgents payé par l’assurance maladie sont supposés comptés en « Sécurité sociale ». Sa part est appliquée uniformément à tous les offreurs, faute de ventilation publiée par poste, alors que l’AME finance surtout des soins hospitaliers."
         }
       ],
       "reste": {
@@ -869,7 +869,7 @@
                 "annee": 2018,
                 "statut": "officiel",
                 "source": "cnam_aci_msp_2024",
-                "reference": "Présentation de la Cnam du 6 décembre 2024, p. 14 du PDF (rémunération ACI MSP au titre de chaque exercice) ; extrait sources/cnam-commissions-paritaires/aci-msp-2024-12-bilan-extrait.txt.",
+                "reference": "Présentation de l’Assurance Maladie du 6 décembre 2024, p. 14 du PDF (rémunération ACI MSP au titre de chaque exercice) ; extrait sources/cnam-commissions-paritaires/aci-msp-2024-12-bilan-extrait.txt.",
                 "date_controle": "2026-12-08"
               },
               {
@@ -878,7 +878,7 @@
                 "annee": 2019,
                 "statut": "officiel",
                 "source": "cnam_aci_msp_2024",
-                "reference": "Présentation de la Cnam du 6 décembre 2024, p. 14 du PDF (rémunération ACI MSP au titre de chaque exercice) ; extrait sources/cnam-commissions-paritaires/aci-msp-2024-12-bilan-extrait.txt.",
+                "reference": "Présentation de l’Assurance Maladie du 6 décembre 2024, p. 14 du PDF (rémunération ACI MSP au titre de chaque exercice) ; extrait sources/cnam-commissions-paritaires/aci-msp-2024-12-bilan-extrait.txt.",
                 "date_controle": "2026-12-08"
               },
               {
@@ -887,7 +887,7 @@
                 "annee": 2020,
                 "statut": "officiel",
                 "source": "cnam_aci_msp_2024",
-                "reference": "Présentation de la Cnam du 6 décembre 2024, p. 14 du PDF (rémunération ACI MSP au titre de chaque exercice) ; extrait sources/cnam-commissions-paritaires/aci-msp-2024-12-bilan-extrait.txt.",
+                "reference": "Présentation de l’Assurance Maladie du 6 décembre 2024, p. 14 du PDF (rémunération ACI MSP au titre de chaque exercice) ; extrait sources/cnam-commissions-paritaires/aci-msp-2024-12-bilan-extrait.txt.",
                 "date_controle": "2026-12-08"
               },
               {
@@ -896,7 +896,7 @@
                 "annee": 2021,
                 "statut": "officiel",
                 "source": "cnam_aci_msp_2024",
-                "reference": "Présentation de la Cnam du 6 décembre 2024, p. 14 du PDF (rémunération ACI MSP au titre de chaque exercice) ; extrait sources/cnam-commissions-paritaires/aci-msp-2024-12-bilan-extrait.txt.",
+                "reference": "Présentation de l’Assurance Maladie du 6 décembre 2024, p. 14 du PDF (rémunération ACI MSP au titre de chaque exercice) ; extrait sources/cnam-commissions-paritaires/aci-msp-2024-12-bilan-extrait.txt.",
                 "date_controle": "2026-12-08"
               },
               {
@@ -905,7 +905,7 @@
                 "annee": 2022,
                 "statut": "officiel",
                 "source": "cnam_aci_msp_2024",
-                "reference": "Présentation de la Cnam du 6 décembre 2024, p. 14 du PDF (rémunération ACI MSP au titre de chaque exercice) ; extrait sources/cnam-commissions-paritaires/aci-msp-2024-12-bilan-extrait.txt.",
+                "reference": "Présentation de l’Assurance Maladie du 6 décembre 2024, p. 14 du PDF (rémunération ACI MSP au titre de chaque exercice) ; extrait sources/cnam-commissions-paritaires/aci-msp-2024-12-bilan-extrait.txt.",
                 "date_controle": "2026-12-08"
               },
               {
@@ -914,7 +914,7 @@
                 "annee": 2023,
                 "statut": "officiel",
                 "source": "cnam_aci_msp_2024",
-                "reference": "Présentation de la Cnam du 6 décembre 2024, p. 14 du PDF (rémunération ACI MSP au titre de chaque exercice) ; extrait sources/cnam-commissions-paritaires/aci-msp-2024-12-bilan-extrait.txt.",
+                "reference": "Présentation de l’Assurance Maladie du 6 décembre 2024, p. 14 du PDF (rémunération ACI MSP au titre de chaque exercice) ; extrait sources/cnam-commissions-paritaires/aci-msp-2024-12-bilan-extrait.txt.",
                 "date_controle": "2026-12-08"
               },
               {
@@ -932,7 +932,7 @@
                 "annee": 2025,
                 "statut": "estime",
                 "source": "ccomptes_2026_medecin_traitant",
-                "reference": "Exercice 2024 (Cour des comptes, septembre 2026, p. 91 du PDF : 181 M€) et exercice 2023 (présentation de la Cnam du 6 décembre 2024, p. 14 : 153,5 M€).",
+                "reference": "Exercice 2024 (Cour des comptes, septembre 2026, p. 91 du PDF : 181 M€) et exercice 2023 (présentation de l’Assurance Maladie du 6 décembre 2024, p. 14 : 153,5 M€).",
                 "date_controle": "2026-12-08",
                 "methode": "Exercice 2024 multiplié par la croissance de 2023 à 2024 (181 / 153,5). La dernière croissance annuelle est retenue parce que la croissance ralentit chaque année (39, 22 puis 18 %) : une moyenne sur 2022 à 2024 surpondérerait une année plus ancienne et plus rapide (arbitrage de l’auteur, version 0.37.0)."
               }
@@ -979,7 +979,7 @@
                 "annee": 2023,
                 "statut": "officiel",
                 "source": "senat_2025_cpts",
-                "reference": "p. 6 et 27 du PDF (« 121 millions d’euros en 2023 », chiffre transmis par la Cnam) ; extrait sources/senat/r25-032-cpts-extrait.txt.",
+                "reference": "p. 6 et 27 du PDF (« 121 millions d’euros en 2023 », chiffre transmis par l’Assurance Maladie) ; extrait sources/senat/r25-032-cpts-extrait.txt.",
                 "date_controle": "2026-12-08"
               },
               {
@@ -1266,7 +1266,7 @@
                 "annee": 2022,
                 "statut": "officiel",
                 "source": "ccomptes_2024_premier_recours",
-                "reference": "p. 168 du PDF et réponse de la Cnam, p. 174 (« 57 millions d’euros qui ont été accordés aux centres de santé polyvalents et médicaux ») ; extrait sources/ccomptes/premier-recours-2024-extrait.txt.",
+                "reference": "p. 168 du PDF et réponse de l’Assurance Maladie, p. 174 (« 57 millions d’euros qui ont été accordés aux centres de santé polyvalents et médicaux ») ; extrait sources/ccomptes/premier-recours-2024-extrait.txt.",
                 "date_controle": "2026-12-08"
               },
               {
@@ -2585,7 +2585,7 @@
             "statut": "officiel",
             "statut_par_annee": {"2025": "estime"},
             "source": "cnam_aci_msp_2024",
-            "reference": "Présentation de la Cnam du 6 décembre 2024, p. 14 du PDF (2021 à 2023) ; Cour des comptes, septembre 2026, p. 91 (2024) ; exercice 2025 non publié, estimé.",
+            "reference": "Présentation de l’Assurance Maladie du 6 décembre 2024, p. 14 du PDF (2021 à 2023) ; Cour des comptes, septembre 2026, p. 91 (2024) ; exercice 2025 non publié, estimé.",
             "methode": "Montants publiés ; exercice non publié estimé par la dernière croissance annuelle publiée (de 2023 à 2024), la croissance ralentissant chaque année.",
             "date_controle": "2026-12-08"
           },

@@ -1,0 +1,140 @@
+// « Sources et méthodes » en sous-onglets (version 0.80, décision D6) : une page
+// unique ; chaque onglet porte ses chapitres (h2) et sous-chapitres (h3), que le
+// sommaire latéral reprend pour l'onglet affiché. Les chiffres sont rangés par
+// onglet dans l'assembleur (ongletDe, ../sources-methodes.js). Les ancres
+// historiques restent valables : une ancre dans un onglet masqué l'affiche.
+// Sans JavaScript, tous les onglets restent visibles, l'un après l'autre.
+
+import { el, rendreDerivees, rendreNonControlees, rendreVerifications } from './rendu.js';
+import { ONGLETS_SOURCES, ONGLETS_CHIFFRES } from '../sources-methodes.js';
+import { LIBELLES_STATUT, STATUTS } from '../statut.js';
+
+const nombre = n => n.toLocaleString('fr-FR').replace(/\s/g, '\u202f');
+const pluriel = (n, un, plusieurs) => `${nombre(n)}\u00a0${n > 1 ? plusieurs : un}`;
+
+// Familles de valeurs dérivées (sous-chapitres) : préfixe du libellé (« Financement :
+// … »), libellés lisibles des préfixes techniques, sinon une famille par fichier.
+const PREFIXES = {
+  'ecart champ': 'Écarts de champ', 'ecart champ assurance maladie': 'Écarts de champ avec l’Assurance Maladie',
+  'ecart champ prestations oc': 'Écarts de champ des prestations des complémentaires', base: 'Bases de répartition',
+  consolidation: 'Consolidation', 'total source assurance maladie': 'Totaux publiés par l’Assurance Maladie',
+  'total source': 'Totaux publiés par la source', 'raccord editions': 'Raccords entre éditions',
+  'poids appliques': 'Poids appliqués', 'Écart de champ': 'Écarts de champ', 'rapprochement assurance maladie': 'Rapprochements avec l’Assurance Maladie',
+  'Écart de champ des modes de rémunération': 'Mode de rémunération', 'Explication de l’écart de champ des modes de rémunération': 'Mode de rémunération',
+  'Lits des établissements de santé': 'Lits et places', 'Places des établissements de santé': 'Lits et places',
+  Effectif: 'Effectifs et densités', 'Densité pour 100 000 habitants': 'Effectifs et densités', Densité: 'Effectifs et densités',
+};
+const CHEMINS = [
+  ['reperes.activite_hospitaliere', 'Activité hospitalière'], ['secteurs', 'Secteurs conventionnels'],
+  ['consommation.regroupements_offreurs', 'Repères des regroupements d’offreurs'], ['consommation.detail_offreurs', 'Financement du détail des offreurs'],
+  ['consommation.ondam', 'Sous-objectifs de l’ONDAM'],
+];
+export function familleDe(d) {
+  const i = d.libelle.indexOf(' : ');
+  if (i > 0 && !/^[a-z_]+\.[a-z_]/.test(d.libelle)) {
+    const p = d.libelle.slice(0, i).split(' — ')[0].replace(/^((Prescriptions|Dépassements d’honoraires) des médecins libéraux) \([^)]*\)$/, '$1');
+    return PREFIXES[p] || p;
+  }
+  const c = CHEMINS.find(([prefixe]) => d.chemin.startsWith(prefixe + '.'));
+  return c ? c[1] : (PREFIXES[d.libelle.split(' : ')[0]] || 'Autres valeurs');
+}
+
+// Valeurs regroupées par famille, de la plus fournie à la moins fournie.
+export function grouperParFamille(liste) {
+  const m = new Map();
+  for (const d of liste) { const f = familleDe(d); if (!m.has(f)) m.set(f, []); m.get(f).push(d); }
+  return [...m.entries()].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0], 'fr'));
+}
+
+const ancre = t => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+// Tableaux repliés au-delà de ce nombre de lignes : les méthodes sont longues
+// (plusieurs écrans pour dix lignes) ; à 0, chaque famille est repliée.
+export const SEUIL_REPLI = 0;
+const replier = (n, contenu) => (n > SEUIL_REPLI ? el('details', { class: 'sm-repli' }, el('summary', {}, n > 1 ? `Afficher les ${nombre(n)}\u00a0valeurs` : 'Afficher la valeur'), contenu) : contenu);
+
+function decompteOnglet(d) {
+  return el('p', { class: 'sm-decompte' }, `${pluriel(d.total, 'enregistrement chiffré', 'enregistrements chiffrés')}\u00a0: `,
+    STATUTS.filter(s => d.parStatut[s]).map(s => `${nombre(d.parStatut[s])}\u00a0${LIBELLES_STATUT[s].toLowerCase()}${d.parStatut[s] > 1 ? 's' : ''}`).join(', '),
+    ` ; ${nombre(d.controles)}\u00a0avec une date de contrôle.`);
+}
+
+// Contenu d'un onglet de chiffres : décompte, valeurs dérivées par famille,
+// vérifications, valeurs non contrôlées.
+export function rendreOngletChiffres(id, r) {
+  const derivees = r.derivees.filter(d => d.onglet === id);
+  const verifs = r.verifications.filter(v => v.onglet === id);
+  const nonCtrl = r.nonControlees.filter(v => v.onglet === id);
+  const d = r.parOnglet[id] || { total: 0, parStatut: {}, controles: 0 };
+  const familles = grouperParFamille(derivees);
+  return [
+    decompteOnglet(d),
+    el('h2', { id: `${id}-derivees` }, 'Valeurs calculées et estimées'),
+    derivees.length
+      ? [el('p', {}, `${pluriel(derivees.length, 'valeur', 'valeurs')}, en ${pluriel(familles.length, 'famille', 'familles')}. Une valeur calculée est dérivée de chiffres officiels par une règle explicite ; une valeur estimée est une hypothèse de l’auteur.`),
+        familles.map(([f, l]) => el('section', { class: 'sm-famille', id: `${id}-${ancre(f)}`, 'aria-labelledby': `${id}-${ancre(f)}-titre` },
+          el('h3', { id: `${id}-${ancre(f)}-titre` }, f, el('span', { class: 'sm-compte' }, ` (${l.length})`)),
+          replier(l.length, rendreDerivees(l))))]
+      : el('p', {}, 'Tous les chiffres de cet onglet sont officiels.'),
+    el('h2', { id: `${id}-verifications` }, 'Chiffres vérifiés avec une autre source'),
+    verifs.length ? replier(verifs.length, rendreVerifications(verifs, r.sources)) : el('p', {}, 'Aucun chiffre de cet onglet ne porte de source de vérification.'),
+    el('h2', { id: `${id}-non-controlees` }, 'Valeurs non contrôlées'),
+    rendreNonControlees(nonCtrl),
+  ].flat(Infinity);
+}
+
+// Synthèse par onglet (onglet « Principes ») : nombre de valeurs dérivées et non
+// contrôlées, avec un lien vers chaque onglet. Garde les ancres historiques.
+export function rendreSyntheseOnglets(r, cle) {
+  const listes = { derivees: r.derivees, 'non-controlees': r.nonControlees, verifications: r.verifications };
+  const lignes = ONGLETS_CHIFFRES.map(id => {
+    const o = ONGLETS_SOURCES.find(x => x.id === id);
+    const n = listes[cle].filter(d => d.onglet === id).reduce((t, d) => t + (d.nb || 1), 0);
+    return el('li', {}, el('a', { href: `#${id}-${cle}` }, o.libelle), `\u00a0: ${n}`);
+  });
+  return el('ul', { class: 'sm-synthese' }, lignes);
+}
+
+// Onglets : boutons (role="tab"), flèches gauche et droite, Début, Fin ; l'onglet
+// affiché suit l'adresse (#onglet-<id>, ou l'ancre d'un élément qu'il contient).
+export function installerOnglets({ surChangement } = {}) {
+  const liste = document.querySelector('.sm-onglets');
+  if (!liste) return null;
+  const boutons = [...liste.querySelectorAll('[role="tab"]')];
+  const panneaux = boutons.map(b => document.getElementById(b.getAttribute('aria-controls')));
+  const afficher = (i, { focus = false, adresse = true } = {}) => {
+    boutons.forEach((b, j) => {
+      const choisi = i === j;
+      b.setAttribute('aria-selected', String(choisi));
+      b.tabIndex = choisi ? 0 : -1;
+      panneaux[j].hidden = !choisi;
+    });
+    if (adresse) history.replaceState(null, '', '#' + panneaux[i].id);
+    // le sommaire reconstruit déplace le contenu de la page : le focus est rendu à l'onglet ensuite
+    if (surChangement) surChangement(panneaux[i]);
+    if (focus) boutons[i].focus({ preventScroll: true });
+  };
+  boutons.forEach((b, i) => {
+    b.addEventListener('click', () => { afficher(i, { focus: true }); scrollTo({ top: 0 }); });
+    b.addEventListener('keydown', e => {
+      const n = boutons.length;
+      const cible = { ArrowRight: (i + 1) % n, ArrowLeft: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
+      if (cible == null) return;
+      e.preventDefault();
+      afficher(cible, { focus: true });
+    });
+  });
+  // ancre de l'adresse : l'onglet qui la contient est affiché (redirection des ancres historiques)
+  const suivreAncre = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const cible = id && document.getElementById(id);
+    const panneau = cible && (cible.matches('[role="tabpanel"]') ? cible : cible.closest('[role="tabpanel"]'));
+    const i = panneau ? panneaux.indexOf(panneau) : -1;
+    if (i < 0) return false;
+    if (panneaux.some((x, j) => (j === i) === x.hidden)) afficher(i, { adresse: false });
+    if (cible !== panneau) requestAnimationFrame(() => cible.scrollIntoView());
+    return true;
+  };
+  addEventListener('hashchange', suivreAncre);
+  if (!suivreAncre()) afficher(0, { adresse: false });
+  return { afficher, suivreAncre };
+}

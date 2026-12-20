@@ -285,3 +285,26 @@ code { overflow-wrap: anywhere; }
 .glossaire-etat { display: inline; margin: 0 0 0 8px; }
 .glossaire-recherche input { margin: 4px 0 2px; }
 @media print { .glossaire-recherche { position: static; } }
+
+/* « Sources et méthodes » en sous-onglets (version 0.80) : une ligne d'onglets
+   qui défile horizontalement si elle déborde ; l'onglet choisi est souligné. */
+.sm-onglets { display: flex; gap: 2px; overflow-x: auto; border-bottom: 1px solid var(--line); margin: 1.2rem 0 1.4rem; scrollbar-width: thin; }
+.sm-onglets[hidden] { display: none; }
+.sm-onglets [role="tab"] {
+  font: inherit; font-size: 15px; font-weight: 600; color: var(--muted); background: none; border: 0;
+  border-bottom: 3px solid transparent; padding: 10px 12px 8px; min-height: 44px; white-space: nowrap; cursor: pointer;
+}
+.sm-onglets [role="tab"]:hover { color: var(--accent-fort); background: var(--accent-doux); }
+.sm-onglets [role="tab"][aria-selected="true"] { color: var(--accent-fort); border-bottom-color: var(--accent); }
+.sm-onglets [role="tab"]:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.sm-panneau:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+.sm-panneau[hidden] { display: none; }
+.sm-chapeau { color: var(--muted); max-width: 46rem; }
+.sm-decompte { font-weight: 600; }
+.sm-compte { color: var(--muted); font-weight: 400; }
+.sm-repli > summary { cursor: pointer; font-weight: 600; color: var(--accent-fort); padding: 6px 0; min-height: 24px; }
+.sm-synthese { columns: 2; max-width: 34rem; }
+@media print {
+  .sm-onglets { display: none; }
+  .sm-panneau[hidden] { display: block; }
+}
