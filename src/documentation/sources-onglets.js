@@ -119,7 +119,8 @@ export function chapitresEnOnglets(racine) {
     b.textContent = h2.textContent.replace(/\s+/g, ' ').trim();
     liste.append(b);
     s.setAttribute('role', 'tabpanel'); s.setAttribute('aria-labelledby', b.id); s.tabIndex = 0;
-    s.classList.add('sm-panneau');
+    // le h2 nomme l'onglet : le sommaire part des h3 (chapitres) et h4 (sections), version 0.82
+    s.classList.add('sm-panneau', 'onglet-chapitre');
   });
   chapitres[0].before(liste);
   return liste;

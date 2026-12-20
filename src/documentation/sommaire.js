@@ -1,6 +1,10 @@
 // Sommaire des pages de documentation (version 0.72) : généré depuis les
 // titres de la page, jamais écrit à la main. Deux niveaux (version 0.73) :
-// chapitres (h2) et sections (h3).
+// chapitres (h2) et sections (h3). Arborescence commune (version 0.82) :
+// Documentation → page → onglets → chapitres → sections ; dans un onglet né
+// d'un chapitre (data-onglets="chapitres"), le h2 nomme l'onglet, le sommaire
+// liste ses h3 (chapitres) et h4 (sections). Plus de rangée de lettres : le
+// sommaire liste les vrais chapitres (sigles et termes du glossaire compris).
 // - Ordinateur (fenêtre de 1080 px et plus) : colonne collante à gauche, sous
 //   le bandeau figé ; sections repliables ; la section lue est surlignée
 //   (aria-current) et sa branche dépliée.
@@ -32,7 +36,7 @@ export function identifiant(texte, pris = new Set()) {
 // historiques du guide et des écarts), sinon le titre lui-même.
 function cible(titre, pris) {
   const s = titre.closest('section[id]:not([role="tabpanel"])'); // un onglet n'est pas la section de son premier titre
-  if (s && s.querySelector('h2, h3') === titre) return s;
+  if (s && s.querySelector('h2, h3, h4') === titre) return s;
   if (!titre.id) titre.id = identifiant(texteTitre(titre), pris);
   return titre;
 }
@@ -40,17 +44,30 @@ function cible(titre, pris) {
 // Titres retenus : dans <main>, hors h1, hors sommaires écrits à la main et
 // hors contenu repliable (le détail des versions, par exemple).
 export function titresDeLaPage(main) {
-  return [...main.querySelectorAll('h2, h3')].filter(e =>
-    !e.closest('.sommaire, .doc-sommaire, details, [hidden], noscript'));
+  return [...main.querySelectorAll('h2, h3, h4')].filter(e =>
+    !e.closest('.sommaire, .doc-sommaire, .doc-bande, details, [hidden], noscript') && niveauDe(e) > 0);
 }
 
-// Arbre [{ titre, cible, enfants: [...] }] : un h3 se range sous le h2 qui le précède.
+// Niveau d'un titre dans le sommaire : 1 (chapitre), 2 (section), 0 (absent).
+// Dans un onglet né d'un chapitre, le h2 est le nom de l'onglet (affiché dans
+// la bande) : h3 et h4 montent d'un cran. Pendant une recherche qui affiche
+// tous les onglets (glossaire), les h2 redeviennent des chapitres. Un h4 qui
+// n'ouvre pas de section reste hors sommaire.
+export function niveauDe(t) {
+  // un h4 n'entre que s'il ouvre une section (les rubriques internes d'un écart, « Constat »…, restent hors sommaire)
+  if (t.tagName === 'H4' && t.closest('section')?.querySelector('h2, h3, h4') !== t) return 0;
+  const decale = t.closest('.onglet-chapitre') && document.body.dataset.rechercheTous !== 'oui';
+  const n = { H2: 1, H3: 2, H4: 3 }[t.tagName] - (decale ? 1 : 0);
+  return n >= 1 && n <= 2 ? n : 0;
+}
+
+// Arbre [{ titre, cible, enfants: [...] }] : une section se range sous le chapitre qui la précède.
 export function arbre(titres, pris = new Set()) {
   const racine = [];
   let parent = null;
   for (const t of titres) {
     const noeud = { titre: t, texte: texteTitre(t), cible: cible(t, pris), enfants: [] };
-    const niveau = t.tagName === 'H3' ? 2 : 1;
+    const niveau = niveauDe(t);
     if (niveau === 2 && parent) parent.enfants.push(noeud);
     else { racine.push(noeud); parent = noeud; }
   }
@@ -87,7 +104,10 @@ export function construireSommaire() {
   if (!main || document.body.dataset.sommaire === 'non' || main.querySelector('.doc-sommaire')) return null;
   const controleur = new AbortController();
   const signal = controleur.signal;
-  const noeuds = arbre(titresDeLaPage(main));
+  let titres = titresDeLaPage(main);
+  // onglet sans chapitre (h3) : son titre seul, pour que la colonne ne disparaisse pas d'un onglet à l'autre
+  if (!titres.length) { const h2 = main.querySelector('.onglet-chapitre:not([hidden]) h2'); if (h2) titres = [h2]; }
+  const noeuds = arbre(titres);
   if (!noeuds.length) return null;
 
   // Les sommaires écrits dans le HTML (lisibles sans JavaScript) font doublon.
@@ -96,34 +116,7 @@ export function construireSommaire() {
   const liens = [];
   const ouvertsALaMain = new Set();
   let n = 0;
-  // Longue liste de sections (les sigles du glossaire, version 0.74.2) : une rangée
-  // de lettres cliquables, puis les entrées de chaque lettre, repliées sauf la
-  // lettre en cours et celles ouvertes à la main.
-  const lettresOuvertes = new Set();
-  const lettreDe = t => { const c = String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().charAt(0).toUpperCase(); return /[A-Z]/.test(c) ? c : '#'; };
-  const parLettres = (liste) => {
-    const groupes = new Map();
-    for (const x of liste) { const l = lettreDe(x.texte); if (!groupes.has(l)) groupes.set(l, []); groupes.get(l).push(x); }
-    const ul = creer('ul', { class: 'doc-sommaire-niveau2 doc-sommaire-par-lettres' });
-    const rangee = creer('div', { class: 'doc-sommaire-lettres', role: 'group', 'aria-label': 'Lettres' });
-    ul.append(creer('li', { class: 'doc-sommaire-rangee' }, rangee));
-    for (const [l, xs] of groupes) {
-      const id = 'doc-sommaire-lettre-' + (++n);
-      const b = creer('button', { type: 'button', class: 'doc-sommaire-lettre-bouton', 'data-lettre': l, 'aria-expanded': 'false', 'aria-controls': id, 'aria-label': `Lettre ${l} (${xs.length})` }, l);
-      const li = creer('li', { class: 'doc-sommaire-lettre', id, 'data-lettre': l }, branche(xs, 3));
-      li.hidden = true;
-      b.addEventListener('click', () => {
-        const ouvrir = b.getAttribute('aria-expanded') !== 'true';
-        if (ouvrir) lettresOuvertes.add(id); else lettresOuvertes.delete(id);
-        appliquerLettres();
-      });
-      rangee.append(b);
-      ul.append(li);
-    }
-    return ul;
-  };
-  const SEUIL_LETTRES = 20;
-  const branche = (liste, niveau) => (niveau === 2 && liste.length > SEUIL_LETTRES && document.body.dataset.sommaireLettres !== 'non') ? parLettres(liste) : creer('ul', { class: 'doc-sommaire-niveau' + niveau }, liste.map(x => {
+  const branche = (liste, niveau) => creer('ul', { class: 'doc-sommaire-niveau' + niveau }, liste.map(x => {
     const a = creer('a', { href: '#' + x.cible.id }, x.texte);
     liens.push({ a, noeud: x });
     const li = creer('li', {}, a);
@@ -152,34 +145,30 @@ export function construireSommaire() {
     sous.hidden = !ouvrir;
   }
 
-  let lettreCourante = null;
-  // Lettres dépliées : la lettre en cours, celles ouvertes à la main ; pendant
-  // une recherche dans la page, celles qui ont des entrées retenues.
-  function appliquerLettres() {
-    const recherche = nav && nav.dataset.recherche === 'oui';
-    for (const li of liste.querySelectorAll('.doc-sommaire-lettre')) {
-      const cle = li.id;
-      const visibles = [...li.querySelectorAll('li')].some(x => !x.hidden);
-      const ouvert = recherche ? visibles : (cle === lettreCourante || lettresOuvertes.has(cle));
-      li.hidden = !ouvert;
-      const b = liste.querySelector(`.doc-sommaire-lettre-bouton[aria-controls="${cle}"]`);
-      b.setAttribute('aria-expanded', String(ouvert));
-      b.hidden = recherche && !visibles;
-      b.classList.toggle('courante', cle === lettreCourante);
+  // recherche dans la page (glossaire) : le sommaire est filtré par recherche-glossaire.js
+  // pendant une recherche, les chapitres qui gardent des entrées sont dépliés ; ensuite, la lecture reprend la main
+  document.addEventListener('sommaire:recherche', e => {
+    const active = !!(e.detail && e.detail.active);
+    nav.dataset.recherche = active ? 'oui' : 'non';
+    for (const li of liste.querySelectorAll(':scope > li.a-enfants')) {
+      if (active) deplier(li, [...li.querySelectorAll(':scope > ul > li')].some(x => !x.hidden));
     }
-  }
-  document.addEventListener('sommaire:recherche', e => { nav.dataset.recherche = e.detail && e.detail.active ? 'oui' : 'non'; appliquerLettres(); }, { signal });
+    if (!active) { courant = null; majCourant(); }
+  }, { signal });
   const liste = branche(noeuds, 1);
   liste.id = 'doc-sommaire-liste';
   const courantTexte = creer('span', { class: 'doc-sommaire-courant' });
   const bouton = creer('button', { type: 'button', class: 'doc-sommaire-bouton', 'aria-expanded': 'false', 'aria-controls': 'doc-sommaire-liste' },
     creer('span', { class: 'doc-sommaire-mot' }, 'Sommaire'), courantTexte, creer('span', { class: 'doc-sommaire-fleche', 'aria-hidden': 'true' }, '▾'));
-  const titreLarge = creer('p', { class: 'doc-sommaire-titre', 'aria-hidden': 'true' }, 'Sur cette page');
+  // titre de la colonne : l'onglet affiché, sinon « Sur cette page »
+  const onglet = document.body.dataset.rechercheTous === 'oui' ? null : document.querySelector('.doc-bande [role="tab"][aria-selected="true"]');
+  const titreLarge = creer('p', { class: 'doc-sommaire-titre', 'aria-hidden': 'true' }, onglet ? onglet.textContent : 'Sur cette page');
   const nav = creer('nav', { class: 'doc-sommaire', 'aria-label': 'Sommaire de la page' }, bouton, titreLarge, liste);
 
   // Mise en page : le sommaire, puis le corps du texte, dans <main>.
+  // La bande (titre et onglets, version 0.82) reste en tête de <main>, au-dessus des deux colonnes.
   const corps = creer('div', { class: 'doc-corps' });
-  corps.append(...main.childNodes);
+  corps.append(...[...main.childNodes].filter(x => !(x.classList && x.classList.contains('doc-bande'))));
   main.append(nav, corps);
   main.classList.add('avec-sommaire');
 
@@ -217,7 +206,7 @@ export function construireSommaire() {
   // de la hauteur de lecture). Recalculée quand un titre franchit la bande
   // observée (IntersectionObserver), et à chaque changement d'ancre.
   let courant = null;
-  const hauteurEntete = () => (document.querySelector('.doc-entete')?.offsetHeight || 0) + (large.matches ? 0 : bouton.offsetHeight + 1) + (document.querySelector('.glossaire-recherche')?.offsetHeight || 0); // la liste dépliée ne compte pas
+  const hauteurEntete = () => (document.querySelector('.doc-entete')?.offsetHeight || 0) + (document.querySelector('.doc-bande')?.offsetHeight || 0) + (large.matches ? 0 : bouton.offsetHeight + 1) + (document.querySelector('.glossaire-recherche')?.offsetHeight || 0); // la liste dépliée ne compte pas
   function majCourant() {
     const ligne = hauteurEntete() + Math.min(160, innerHeight / 4);
     let choisi = liens[0];
@@ -238,11 +227,8 @@ export function construireSommaire() {
     choisi.a.setAttribute('aria-current', 'location');
     const liRacine = choisi.a.closest('.doc-sommaire-niveau1 > li');
     // seul le chapitre en cours se déplie de lui-même ; ceux ouverts à la main restent ouverts
-    for (const li of liste.querySelectorAll(':scope > li.a-enfants')) deplier(li, li === liRacine || ouvertsALaMain.has(li));
-    // lettre de la section en cours dépliée (glossaire)
-    const liLettre = choisi.a.closest('.doc-sommaire-lettre');
-    lettreCourante = liLettre ? liLettre.id : null;
-    appliquerLettres();
+    // (pendant une recherche, les chapitres restent dépliés selon leurs entrées retenues)
+    if (nav.dataset.recherche !== 'oui') for (const li of liste.querySelectorAll(':scope > li.a-enfants')) deplier(li, li === liRacine || ouvertsALaMain.has(li));
     // chapitre de la section en cours signalé ; au téléphone, « Chapitre › Section »
     for (const li of liste.querySelectorAll(':scope > li')) li.classList.toggle('chapitre-courant', li === liRacine);
     const chapitre = liRacine.querySelector(':scope > a').textContent;

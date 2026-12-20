@@ -18,17 +18,26 @@ import { installerRecherche } from './recherche-glossaire.js';
 // Bandeau toujours visible (0.30.2) : les ancres s'arrêtent sous lui (hauteur
 // mesurée) ; au téléphone, l'onglet de la page est amené dans la ligne
 // d'onglets qui défile horizontalement.
+// Bande de la page (version 0.82) : titre et onglets, collée sous le bandeau.
 function ajusterBandeau() {
   const entete = document.querySelector('.doc-entete');
-  // au téléphone, la ligne du sommaire, figée sous le bandeau, s'y ajoute
+  const bande = document.querySelector('.doc-bande');
+  const hBande = bande ? bande.offsetHeight : 0;
+  // aux largeurs étroites, la ligne du sommaire, figée sous la bande, s'y ajoute
   const ligne = document.querySelector('.doc-sommaire-bouton');
   const sousBandeau = ligne && ligne.offsetParent ? ligne.closest('.doc-sommaire').offsetHeight : 0;
   if (entete) {
-    document.documentElement.style.setProperty('--hauteur-entete', entete.offsetHeight + sousBandeau + 8 + 'px');
-    document.documentElement.style.setProperty('--hauteur-entete-seule', entete.offsetHeight + 'px');
-    // recherche du glossaire, collée sous le bandeau (version 0.74.2) : les ancres s'arrêtent sous elle
+    const racine = document.documentElement.style;
+    racine.setProperty('--hauteur-entete', entete.offsetHeight + hBande + sousBandeau + 8 + 'px');
+    racine.setProperty('--hauteur-entete-seule', entete.offsetHeight + 'px');
+    racine.setProperty('--hauteur-bande', hBande + 'px');
+    // pied et marge basse de <main> : la colonne du sommaire, plus courte d'autant, ne remonte pas sous la bande en fin de page
+    const pied = document.querySelector('.doc-pied'), main = document.querySelector('main');
+    racine.setProperty('--hauteur-pied', (pied ? pied.offsetHeight : 0) + (main ? parseFloat(getComputedStyle(main).paddingBottom) || 0 : 0) + 'px');
+    // recherche du glossaire, collée sous la bande (version 0.74.2) quand elle l'est : les ancres s'arrêtent sous elle
     const recherche = document.querySelector('.glossaire-recherche');
-    document.documentElement.style.setProperty('--hauteur-recherche', (recherche ? recherche.offsetHeight : 0) + 'px');
+    const collee = recherche && getComputedStyle(recherche).position === 'sticky';
+    racine.setProperty('--hauteur-recherche', (collee ? recherche.offsetHeight : 0) + 'px');
   }
   const liste = document.querySelector('.doc-nav ul'), courant = document.querySelector('.doc-nav [aria-current="page"]');
   if (liste && courant && liste.scrollWidth > liste.clientWidth) {
@@ -39,6 +48,24 @@ function ajusterBandeau() {
 }
 ajusterBandeau();
 addEventListener('resize', ajusterBandeau);
+
+// Bande de la page (version 0.82) : le titre (h1) et la rangée d'onglets, s'il
+// y en a, réunis en tête de <main> ; collée sous le bandeau, sur toute la
+// largeur (documentation.css). Sans JavaScript, le titre reste à sa place.
+function installerBande(main) {
+  const h1 = main && main.querySelector(':scope > h1');
+  if (!h1 || main.querySelector('.doc-bande')) return null;
+  const bande = document.createElement('div');
+  bande.className = 'doc-bande';
+  const interieur = document.createElement('div');
+  interieur.className = 'doc-bande-interieur';
+  interieur.append(h1);
+  const onglets = main.querySelector('.sm-onglets');
+  if (onglets) { interieur.append(onglets); bande.classList.add('avec-onglets'); }
+  bande.append(interieur);
+  main.prepend(bande);
+  return bande;
+}
 
 // Espaces insécables de la typographie française (version 0.80) dans les
 // textes générés des pages nouvelles : avant « : ; ? ! » et à l'intérieur des guillemets.
@@ -125,6 +152,7 @@ try {
   // onglets de « Sources et méthodes » (version 0.80) : le sommaire suit l'onglet affiché
   // pages longues en onglets par chapitre (version 0.81)
   if (document.body.dataset.onglets === 'chapitres') chapitresEnOnglets(document.querySelector('main'));
+  installerBande(document.querySelector('main'));
   const liste = document.querySelector('.sm-onglets');
   if (liste) {
     liste.hidden = false;
