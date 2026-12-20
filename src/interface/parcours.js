@@ -152,6 +152,21 @@ export function FenetreParcours({ app, fermer }) {
   <//>`;
 }
 
+// La pastille recouvre-t-elle une commande (bouton, lien, liste, case) autre que la commande désignée ?
+const COMMANDES = 'button, a[href], select, input, [role="button"], [role="tab"]';
+function recouvreCommande(p, cible) {
+  if (!p) return false;
+  const r = p.getBoundingClientRect();
+  if (r.left < 2 || r.right > innerWidth - 2) return true;
+  for (const [px, py] of [[r.left + 2, r.top + 2], [r.right - 2, r.top + 2], [r.left + 2, r.bottom - 2], [r.right - 2, r.bottom - 2], [(r.left + r.right) / 2, (r.top + r.bottom) / 2]]) {
+    for (const e of document.elementsFromPoint(px, py)) {
+      const c = e.closest(COMMANDES);
+      if (c && c !== cible && !cible.contains(c) && !c.contains(cible)) return true;
+    }
+  }
+  return false;
+}
+
 // Halo animé autour de la commande de l'étape, et flèche qui la désigne. Calque
 // décoratif (masqué aux lecteurs d'écran : la commande est dite par le texte de
 // l'étape) qui ne capte aucun clic : la commande reste utilisable. Il suit la
@@ -209,7 +224,20 @@ export class Repere extends Component {
     const haut = y + h + 54 > bas && y > 54;
     b.classList.toggle('haut', haut);
     const cx = x + w / 2;
-    b.style.setProperty('--decalage', Math.min(Math.max(cx, 56), innerWidth - 56) - cx + 'px');
+    const base = Math.min(Math.max(cx, 56), innerWidth - 56) - cx;
+    b.style.setProperty('--decalage', base + 'px');
+    // version 0.80.0 (revue d'ergonomie, M6) : la pastille ne recouvre jamais une autre commande ; on essaie
+    // l'autre côté, puis des décalages horizontaux croissants
+    const essais = [[haut, 0]];
+    for (const d of [48, -48, 96, -96, 144, -144, 200, -200]) essais.push([haut, d]);
+    if (y > 54) for (const d of [0, 48, -48, 96, -96]) essais.push([!haut, d]);
+    for (const [cote, d] of essais) {
+      b.classList.toggle('haut', cote);
+      b.style.setProperty('--decalage', base + d + 'px');
+      if (!recouvreCommande(b.querySelector('.hf-fleche-texte'), el)) return;
+    }
+    b.classList.toggle('haut', haut);
+    b.style.setProperty('--decalage', base + 'px');
   }
   render() {
     return html`<div class="hf-repere" aria-hidden="true" ref=${el => { this.boite = el; }}>

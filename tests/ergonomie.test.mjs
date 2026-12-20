@@ -1,0 +1,220 @@
+// Lot « ergonomie » (version 0.80.0, revue docs/revue-ergonomie.md, décisions de l'auteur) : fil d'Ariane à
+// la place de la consigne (B1), infobulle d'action et toucher (B2/D3), onglet « Essentiel » (M5), panneau
+// latéral dès 1 024 px (M7), annonces (M3), cibles du pied (M8), retour du focus (M9), démo (M6),
+// recherche (M2).
+
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { chargerTout } from './aides.mjs';
+import { SAUT, demarrer, ouvrir, dessinAJour, filtrer, playwright } from './navigateur.mjs';
+import { indexDesEntites, rechercher } from '../src/index-entites.js';
+
+const { modele, donnees } = await chargerTout();
+const LARGEURS = [[1024, 768], [1280, 720], [1440, 900]];
+
+test('recherche : « cliniques privées » propose d’abord le bloc du diagramme (M2)', () => {
+  const idx = indexDesEntites(modele, donnees, modele.DEFAULT_YEAR);
+  for (const q of ['cliniques privées', 'hospitalisation privée', 'ex-OQN', 'clinique']) assert.equal(rechercher(idx, q, 5)[0].id, 'agg_es_priv', q);
+});
+
+test('B1 : le dessin ne bouge pas à la sélection ; le second clic au même endroit zoome (1024, 1280, 1440 px)', { skip: SAUT, timeout: 300000 }, async t => {
+  const env = await demarrer(t);
+  if (!env) return;
+  try {
+    for (const [w, h] of LARGEURS) {
+      const { page, contexte, journal } = await ouvrir(env, { viewport: { width: w, height: h }, volet: 'replie', reducedMotion: 'reduce' });
+      for (const [q, ids] of [['', ['fam_ville', 'fam_biens', 'secu']], ['?detail=off', ['agg_med', 'agg_transport', 'agg_pharma']]]) {
+        for (const id of ids) {
+          await page.goto(env.adresse + q);
+          await page.waitForSelector(`[data-noeud="${id}"]`);
+          await dessinAJour(page);
+          const bande0 = await page.locator('.hf-bandes').boundingBox();
+          const r0 = await page.locator(`[data-noeud="${id}"] rect`).first().boundingBox();
+          const cx = r0.x + r0.width / 2, cy = r0.y + Math.min(r0.height / 2, 20);
+          await page.mouse.click(cx, cy);
+          await page.waitForFunction(i => new URLSearchParams(location.search).get('entite') === i, id);
+          await dessinAJour(page);
+          const r1 = await page.locator(`[data-noeud="${id}"] rect`).first().boundingBox();
+          const bande1 = await page.locator('.hf-bandes').boundingBox();
+          assert.ok(Math.abs(r1.x + r1.width / 2 - cx) <= 1.5 && Math.abs(r1.y - r0.y) <= 1.5, `${w} ${id} : bloc immobile (${r0.x},${r0.y} → ${r1.x},${r1.y})`);
+          assert.equal(Math.round(bande1.height), Math.round(bande0.height), `${w} ${id} : bande de hauteur fixe`);
+          assert.ok(await page.locator('.hf-bandes .hf-ariane').isVisible(), 'le fil d’Ariane à la place de la consigne');
+          assert.ok(!(await page.locator('.hf-consigne-texte').isVisible()), 'consigne masquée');
+          await page.mouse.click(cx, cy);
+          await page.waitForFunction(() => new URLSearchParams(location.search).get('isoler') === '1');
+        }
+      }
+      // filtres actifs : dans la barre d'outils, à droite de la section « Filtrer » ; la bande ne change pas
+      await page.goto(env.adresse);
+      await page.waitForSelector('[data-noeud]');
+      const b0 = await page.locator('.hf-bandes').boundingBox();
+      await filtrer(page, 'fin', 'amc');
+      await page.locator('.hf-outils > .hf-filtres-actifs').waitFor();
+      assert.match(await page.locator('.hf-outils > .hf-filtres-actifs').textContent(), /Vue filtrée/);
+      const s = await page.locator('.hf-section-filtrer').boundingBox(), f = await page.locator('.hf-outils > .hf-filtres-actifs').boundingBox();
+      assert.ok(f.x >= s.x + s.width - 8 && Math.abs(f.y + f.height / 2 - (s.y + s.height / 2)) < 12, `${w} : résumé à droite des menus`);
+      const b1 = await page.locator('.hf-bandes').boundingBox();
+      assert.deepEqual([Math.round(b1.y), Math.round(b1.height)], [Math.round(b0.y), Math.round(b0.height)], `${w} : barre d'outils d'une ligne, bande immobile`);
+      assert.deepEqual(journal.erreurs, []);
+      await contexte.close();
+    }
+  } finally { await env.fermer(); }
+});
+
+test('B2/D3 : infobulle de l’action du prochain clic (survol, focus) ; « Revenir » sur le bloc zoomé', { skip: SAUT, timeout: 120000 }, async t => {
+  const env = await demarrer(t);
+  if (!env) return;
+  try {
+    const { page, journal } = await ouvrir(env, { viewport: { width: 1440, height: 900 }, volet: 'replie', reducedMotion: 'reduce' });
+    const action = () => page.locator('[data-action-clic]').getAttribute('data-action-clic');
+    const texte = () => page.locator('[data-action-clic] text').textContent();
+    await page.waitForSelector('[data-noeud="fam_ville"]');
+    const r = await page.locator('[data-noeud="fam_ville"] rect').first().boundingBox();
+    await page.mouse.move(r.x + r.width / 2, r.y + 20);
+    assert.equal(await action(), 'fiche'); assert.equal(await texte(), 'Voir la fiche');
+    await page.mouse.click(r.x + r.width / 2, r.y + 20);
+    await page.waitForFunction(() => new URLSearchParams(location.search).get('entite') === 'fam_ville');
+    await page.mouse.move(r.x + r.width / 2, r.y + 21);
+    assert.equal(await action(), 'zoom'); assert.equal(await texte(), 'Zoomer');
+    assert.equal(await page.locator('.hf-infobulle-action').getAttribute('pointer-events'), 'none', 'ne capte aucun clic');
+    await page.mouse.click(r.x + r.width / 2, r.y + 21);
+    await page.waitForFunction(() => new URLSearchParams(location.search).get('isoler') === '1');
+    await dessinAJour(page);
+    // bloc zoomé et dessiné (sans composantes : les pharmacies) : « Revenir », un clic remonte d'un cran
+    await page.goto(env.adresse + '?entite=agg_pharma&isoler=1');
+    await page.waitForSelector('[data-noeud="agg_pharma"]');
+    await dessinAJour(page);
+    const z = await page.locator('[data-noeud="agg_pharma"] rect').first().boundingBox();
+    await page.mouse.move(z.x + z.width / 2, z.y + 10);
+    assert.equal(await action(), 'revenir'); assert.equal(await texte(), 'Revenir');
+    await page.mouse.click(z.x + z.width / 2, z.y + 10);
+    await page.waitForFunction(() => new URLSearchParams(location.search).get('entite') === 'fam_biens', 'un cran : la famille');
+    // focus clavier : la même infobulle ; pas dans l'image exportée
+    await page.goto(env.adresse);
+    await page.waitForSelector('[data-noeud]');
+    await page.locator('[data-noeud="secu"]').focus();
+    assert.equal(await action(), 'fiche');
+    // la pastille « Zoom » distingue le zoom de la sélection (M4)
+    await page.goto(env.adresse + '?entite=fam_ville');
+    await page.waitForSelector('.hf-ariane');
+    assert.equal(await page.locator('.hf-pastille-zoom').count(), 0);
+    await page.goto(env.adresse + '?entite=fam_ville&isoler=1');
+    await page.waitForSelector('.hf-ariane');
+    assert.equal(await page.locator('.hf-pastille-zoom').count(), 1);
+    assert.deepEqual(journal.erreurs, []);
+  } finally { await env.fermer(); }
+});
+
+test('M7 et M5 : panneau latéral à 1 024 px ; « Essentiel » : texte replié, financement visible sans défiler', { skip: SAUT, timeout: 180000 }, async t => {
+  const env = await demarrer(t);
+  if (!env) return;
+  try {
+    for (const [w, h] of [[1024, 768], [1440, 900]]) {
+      const { page, contexte, journal } = await ouvrir(env, { viewport: { width: w, height: h }, volet: 'replie', reducedMotion: 'reduce' });
+      // sans sélection, la colonne garde le mode d'emploi
+      await page.goto(env.adresse);
+      await page.waitForSelector('[data-noeud]');
+      assert.ok(await page.locator('.hf-accueil').isVisible(), `${w} : mode d’emploi dans la colonne réservée`);
+      for (const q of ['?entite=agg_med&detail=off', '?entite=fam_ville', '?perimetre=ondam&entite=fam_ville']) {
+        await page.goto(env.adresse + q);
+        await page.waitForSelector('#hf-panneau-fiche .hf-financeurs');
+        const m = await page.evaluate(() => {
+          const f = document.getElementById('hf-panneau-fiche'), r = f.getBoundingClientRect();
+          const barres = [...f.querySelectorAll('[data-onglet-panneau="essentiel"] .hf-financeurs .hf-barre-fin, .hf-onglet-panneau:not([hidden]) .hf-financeurs .hf-barre-fin')].filter(b => b.offsetParent);
+          const d = document.querySelector('.hf-diagramme').getBoundingClientRect();
+          return { fixe: getComputedStyle(f).position === 'fixed', bas: r.bottom, gauche: r.left, barres: barres.map(b => b.getBoundingClientRect().bottom), dessin: d.right, texte: getComputedStyle(f.querySelector('#hf-fiche-texte')).webkitLineClamp };
+        });
+        assert.equal(m.fixe, false, `${w} ${q} : panneau latéral, pas de feuille basse`);
+        assert.ok(m.dessin <= m.gauche + 1 && m.dessin >= 600, `${w} ${q} : dessin à gauche du panneau (${m.dessin} px)`);
+        assert.ok(m.barres.length >= 1 && m.barres.every(b => b <= m.bas), `${w} ${q} : financement visible sans défiler`);
+        assert.equal(m.texte, '2', 'texte replié sur deux lignes');
+      }
+      // « Lire la suite » déplie le texte
+      await page.locator('.hf-lire-suite').click();
+      assert.equal(await page.locator('.hf-lire-suite').getAttribute('aria-expanded'), 'true');
+      assert.equal(await page.locator('#hf-fiche-texte').evaluate(e => getComputedStyle(e).webkitLineClamp), 'none');
+      assert.deepEqual(journal.erreurs, []);
+      await contexte.close();
+    }
+  } finally { await env.fermer(); }
+});
+
+test('M3, M8, M9 : annonces, cibles du pied, focus rendu au bloc à la fermeture de la fiche', { skip: SAUT, timeout: 120000 }, async t => {
+  const env = await demarrer(t);
+  if (!env) return;
+  try {
+    const { page, journal } = await ouvrir(env, { viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+    const annonce = () => page.locator('#hf-annonce-vue').textContent();
+    await page.waitForSelector('[data-noeud="fam_ville"]');
+    await page.getByRole('button', { name: '2023', exact: true }).click();
+    await page.waitForFunction(() => document.getElementById('hf-annonce-vue').textContent.includes('Année 2023'));
+    await page.getByRole('button', { name: 'ONDAM', exact: true }).click();
+    await page.waitForFunction(() => /Vue ONDAM/.test(document.getElementById('hf-annonce-vue').textContent));
+    await page.getByRole('button', { name: 'CSBM', exact: true }).click();
+    await filtrer(page, 'fin', 'amc');
+    await page.waitForFunction(() => /Filtre financeur : Organismes complémentaires/.test(document.getElementById('hf-annonce-vue').textContent));
+    await page.goto(env.adresse);
+    await page.waitForSelector('[data-noeud="fam_ville"]');
+    // sélection (région de la sélection), puis zoom (région de la vue)
+    await page.locator('[data-noeud="fam_ville"]').focus();
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(() => [...document.querySelectorAll('p[role="status"]')].some(p => /« Soins de ville » sélectionné.*Fiche ouverte/.test(p.textContent)));
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(() => /Zoom sur « Soins de ville »/.test(document.getElementById('hf-annonce-vue').textContent));
+    assert.match(await annonce(), /Zoom sur/);
+    // M9 : la croix de la fiche rend le focus au bloc
+    await page.goto(env.adresse + '?entite=fam_biens');
+    await page.locator('#hf-panneau-fiche').waitFor();
+    await page.locator('#hf-panneau-fiche').getByRole('button', { name: /^Fermer la fiche/ }).click();
+    await page.waitForFunction(() => document.activeElement && document.activeElement.dataset.noeud === 'fam_biens');
+    // M8 : liens du pied d'au moins 24 px de haut, sans chevauchement
+    const cibles = await page.locator('.hf-pied a, .hf-pied button').evaluateAll(l => l.map(e => e.getBoundingClientRect()).map(r => [r.height, r.top, r.left, r.right]));
+    assert.ok(cibles.length >= 5 && cibles.every(([hh]) => hh >= 24), JSON.stringify(cibles.map(c => c[0])));
+    assert.deepEqual(journal.erreurs, []);
+  } finally { await env.fermer(); }
+});
+
+test('B2 au téléphone et M6 : la feuille ne recouvre pas le bloc touché, le second toucher zoome ; démo sans chevauchement', { skip: SAUT, timeout: 180000 }, async t => {
+  const env = await demarrer(t);
+  if (!env) return;
+  try {
+    const { page, journal } = await ouvrir(env, { ...playwright.devices['iPhone 13'], volet: 'replie', reducedMotion: 'reduce' });
+    for (const id of ['fam_biens', 'menages']) {
+      await page.goto(env.adresse);
+      await page.waitForSelector(`[data-noeud="${id}"]`);
+      const el = page.locator(`[data-noeud="${id}"] rect`).first();
+      await el.evaluate(e => e.scrollIntoView({ block: 'end' }));
+      await dessinAJour(page);
+      let r = await el.boundingBox();
+      await page.touchscreen.tap(r.x + r.width / 2, r.y + Math.min(r.height / 2, 20));
+      await page.locator('#hf-panneau-fiche').waitFor();
+      await page.waitForTimeout(300);
+      r = await el.boundingBox();
+      const f = await page.locator('#hf-panneau-fiche').boundingBox();
+      assert.ok(Math.min(r.y + r.height, r.y + 40) <= f.y, `${id} : bloc au-dessus de la feuille (${r.y} ; ${f.y})`);
+      await page.touchscreen.tap(r.x + r.width / 2, r.y + Math.min(r.height / 2, 20));
+      await page.waitForFunction(() => new URLSearchParams(location.search).get('isoler') === '1');
+    }
+    // démo : la carte laisse voir le diagramme ; la pastille « À essayer » ne recouvre aucune autre commande
+    await page.goto(env.adresse + '?demo=1');
+    await page.locator('.hf-carte-parcours').waitFor();
+    const hauteur = await page.locator('.hf-carte-parcours').evaluate(e => e.getBoundingClientRect().height / innerHeight);
+    assert.ok(hauteur <= 0.33, `carte : ${Math.round(hauteur * 100)} % de l’écran`);
+    for (let i = 0; i < 6; i++) {
+      await page.waitForTimeout(1700);
+      const recouvre = await page.evaluate(() => {
+        const p = document.querySelector('.hf-repere .hf-fleche-texte');
+        if (!p || !p.offsetParent || document.querySelector('.hf-repere').style.display === 'none') return null;
+        const r = p.getBoundingClientRect();
+        const points = [[r.left + 2, r.top + 2], [r.right - 2, r.bottom - 2], [(r.left + r.right) / 2, (r.top + r.bottom) / 2]];
+        const commandes = points.flatMap(([x, y]) => document.elementsFromPoint(x, y)).map(e => e.closest('button, a[href], select, input, [role="button"]')).filter(Boolean);
+        return [...new Set(commandes)].map(e => e.textContent.trim().slice(0, 30));
+      });
+      if (recouvre) assert.ok(recouvre.length <= 1, `étape ${i + 1} : la pastille recouvre ${recouvre.join(', ')}`);
+      const suivant = page.getByRole('button', { name: 'Suivant →' });
+      if (!(await suivant.count())) break;
+      await suivant.click();
+    }
+    assert.deepEqual(journal.erreurs, []);
+  } finally { await env.fermer(); }
+});

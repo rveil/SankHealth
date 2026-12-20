@@ -43,10 +43,10 @@ import { fmt } from '../format.js';
 import { gabarit } from '../donnees.js';
 import { anneeDesDonnees, estMembre, detaillable, estMode, modesPossibles, estIntermediaire, secteursPossibles, estBandeSecteur } from '../etat.js';
 import {
-  VUE_ENSEMBLE, blocSelectionne, idFiche, etatSelection, etatModes, cibleModes, modesAffiches, intermediairesAffiches, etatIntermediaires,
+  VUE_ENSEMBLE, blocSelectionne, dejaZoome, idFiche, etatSelection, etatModes, cibleModes, modesAffiches, intermediairesAffiches, etatIntermediaires,
   cibleIntermediaires, etatIntermediairesDe, etatZoom, cheminDe, etatRemonter, etatClicVide, etatOuverture, etatFermeture, blocDesFiltres, zoomUtile, etatSecteurs,
 } from '../navigation.js';
-import { filtresActifs, bascules } from '../vue.js';
+import { filtresActifs, bascules, libelleNoeudFiltre } from '../vue.js';
 import { estPerimetre } from '../perspective.js';
 import { estOrganisme } from '../organismes.js';
 import { colonneDuPanneau } from '../arborescences.js';
@@ -87,6 +87,8 @@ export class App extends Component {
   onAdresse = () => restaurerLAdresse(this);
   componentDidUpdate(prevProps, prevState) {
     this.apresRendu();
+    this.annoncerVue(prevState);
+    if (this.ancrage) this.garderVisible(this.ancrage);
     // couleurs d'écart rendues avec la palette de repli : relues dans le style affiché
     if (this.ecartProvisoire) { this.ecartProvisoire = false; this.forceUpdate(); }
     // changement de niveau de zoom : survol suspendu sur le bloc où le pointeur a atterri
@@ -173,7 +175,15 @@ export class App extends Component {
     if (!e) return;
     const sortie = S.isoler && e.isoler === false;
     if (sortie) transitionZoom(this, null, false);
-    this.setState({ ...e, hoverNode: null, ...(sortie ? { yOver: {}, z: 1, px: 0, py: 0 } : {}) });
+    // version 0.80.0 (revue d'ergonomie, M9) : le focus revient au bloc de la fiche, s'il est dessiné ;
+    // sinon au diagramme (jamais à un élément sans rôle)
+    const id = idFiche(S);
+    const focusApres = () => requestAnimationFrame(() => {
+      if (!this.conteneur || (document.activeElement && document.activeElement !== document.body && !document.activeElement.closest('#hf-panneau-fiche') && document.contains(document.activeElement))) return;
+      const n = id && this.conteneur.querySelector(`[data-noeud="${CSS.escape(id)}"]`);
+      (n || this.conteneur).focus({ preventScroll: true });
+    });
+    this.setState({ ...e, hoverNode: null, ...(sortie ? { yOver: {}, z: 1, px: 0, py: 0 } : {}) }, focusApres);
   };
   // Zoomer sur un bloc : ses flux seuls et sa décomposition par défaut.
   zoomerSur = (id, { clavier = false } = {}) => {
@@ -506,13 +516,59 @@ export class App extends Component {
   onNodeFocus = id => () => { if (this.typeAppui !== 'touch') this.survoler(id); };
   onNodeBlur = id => () => this.quitter(id);
   // Clic, toucher ou Entrée sur un bloc : le sélectionner, ou zoomer s'il l'est déjà.
+  // Annonce aux lecteurs d'écran (version 0.80.0, revue d'ergonomie, M3) : zoom, retour, filtres, année,
+  // périmètre et comparaison, dans une région « status » ; la sélection a la sienne (src/interface/zone-diagramme.js).
+  // Le texte est écrit directement dans la région, que le rendu laisse vide.
+  annoncerVue(avant) {
+    const S = this.state, M = this.props.modele;
+    const el = typeof document !== 'undefined' && document.getElementById('hf-annonce-vue');
+    if (!el || S.integre) return;
+    const nom = id => { const n = (this.graph && this.graph.nodes[id]) || (this.vue && this.vue.entite && this.vue.entite.id === id && this.vue.entite); return n ? n.label : libelleNoeudFiltre(M, id); };
+    const msgs = [];
+    if (avant.perimetre !== S.perimetre) msgs.push(`Vue ${M.PERIMETRES[S.perimetre].libelle}, ${this.anneeVue()}.`);
+    else if (avant.year !== S.year) msgs.push(`Année ${S.year}.`);
+    const zoom = s => (s.isoler && s.entite ? s.entite : null);
+    if (zoom(avant) !== zoom(S)) msgs.push(zoom(S) ? `Zoom sur « ${nom(zoom(S))} ».` : 'Vue d’ensemble, sans zoom.');
+    for (const [champ, titre] of [['activeFin', 'financeur'], ['activeOff', 'offreur'], ['activeGroup', 'destination']]) {
+      if (avant[champ] !== S[champ]) msgs.push(S[champ] ? `Filtre ${titre} : ${libelleNoeudFiltre(M, S[champ])}.` : `Filtre ${titre} retiré.`);
+    }
+    if (avant.comparer !== S.comparer) msgs.push(S.comparer ? `Comparaison avec ${S.comparer}.` : 'Comparaison retirée.');
+    if (msgs.length) el.textContent = msgs.join(' ');
+  }
+  // Feuille basse (en deçà de 1 024 px, version 0.80.0, revue d'ergonomie B2) : la page défile pour que le
+  // bloc sélectionné reste au-dessus de la feuille (le second toucher l'atteint et zoome).
+  garderVisible(id) {
+    this.ancrage = null;
+    if (typeof window === 'undefined' || !this.conteneur) return;
+    requestAnimationFrame(() => {
+      const n = this.conteneur.querySelector(`[data-noeud="${CSS.escape(id)}"] rect`), f = document.getElementById('hf-panneau-fiche');
+      if (!n || !f || getComputedStyle(f).position !== 'fixed') return;
+      const r = n.getBoundingClientRect(), haut = f.getBoundingClientRect().top;
+      const bas = Math.min(r.bottom, r.top + 40);
+      if (bas > haut - 12) window.scrollBy({ top: bas - haut + 24, behavior: 'instant' });
+    });
+  }
+  // Effet du prochain clic sur un bloc (version 0.80.0, revue d'ergonomie, B2) : « fiche » (sélection),
+  // « zoom » (bloc sélectionné qui se décompose), « revenir » (bloc zoomé : un cran du fil d'Ariane),
+  // null (bloc sélectionné sans zoom possible : le clic ne change rien).
+  actionDuClic(id) {
+    const S = this.state, M = this.props.modele;
+    if (S.integre || !id) return null;
+    if (dejaZoome(S, id) && !S.selection) return 'revenir';
+    if (blocSelectionne(S) === id) return zoomUtile(M, S, this.graph, id) ? 'zoom' : null;
+    return 'fiche';
+  }
   activer(id, { clavier = false, toucher = false } = {}) {
     const S = this.state;
     // mode intégrable : le survol et l'infobulle seulement, ni fiche ni zoom
     if (S.integre) { this.setState({ hoverNode: id }); return; }
+    // bloc zoomé, rien de sélectionné : un cran du fil d'Ariane (« Revenir »)
+    if (this.actionDuClic(id) === 'revenir') { this.remonterUnCran(); return; }
     if (blocSelectionne(S) === id && zoomUtile(this.props.modele, S, this.graph, id)) { this.zoomerSur(id, { clavier }); return; }
     this.survolTactile = toucher;
     this.derniereSelection = { id, t: Date.now() };
+    // au toucher, la feuille basse ne doit pas recouvrir le bloc : le second toucher, au même endroit, zoome
+    if (toucher) this.ancrage = id;
     // au toucher (version 0.71.0), pas d'infobulle : la fiche s'ouvre et porte l'indice du zoom
     this.selectionner(id, { hoverNode: clavier ? id : toucher ? null : S.hoverNode });
   }
@@ -809,7 +865,7 @@ export class App extends Component {
           <p>${descriptionVue(this)}${S.impression === 'fiche' ? ' · fiche d’un bloc' : ''}</p>
         </div>
         ${!S.impression && !S.integre && !S.presentation ? html`<${SousTitrePerimetre} app=${this} bandeau=${bandeau} />` : null}
-        <${BarreOutils} app=${this} filtres=${filtres} />
+        <${BarreOutils} app=${this} filtres=${filtres} dePerim=${dePerim} />
         ${!S.impression && !S.integre && S.presentation ? html`<${SousTitrePerimetre} app=${this} bandeau=${bandeau} />` : null}
 
         ${S.impression ? html`<${BandeauPerimetre} bandeau=${bandeau} pathos=${pathos} />` : null}

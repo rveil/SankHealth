@@ -189,9 +189,10 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-carte-texte { flex: 0 1 auto; min-height: 0; overflow: auto; padding: 0 18px 4px; }
 .hf-carte-texte:focus { outline: none; }
 .hf-carte-parcours .hf-carte-actions { flex: none; margin-top: auto; padding: 10px 18px 12px; border-top: 1px solid var(--line); background: var(--panel); }
-@media (max-width: 1100px) {
-  /* ancrée en bas de l'écran (pied toujours au même endroit), hauteur de son texte dans la limite de 45 vh */
-  .hf-carte-parcours { position: fixed; right: 16px; bottom: 16px; z-index: 40; width: min(420px, calc(100vw - 32px)); max-height: 45vh; height: auto;
+@media (max-width: 1023px) {
+  /* ancrée en bas de l'écran (pied toujours au même endroit), hauteur de son texte dans la limite de 45 vh ;
+     dès 1 024 px (version 0.80.0), dans la colonne réservée à côté du dessin */
+  .hf-carte-parcours, .hf-cote .hf-carte-parcours { position: fixed; right: 16px; bottom: 16px; z-index: 40; width: min(420px, calc(100vw - 32px)); max-height: 45vh; height: auto;
     border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; box-shadow: 0 6px 24px rgba(0,0,0,.18); }
 }
 .hf-carte-parcours h2 { font-family: 'Spectral', serif; font-size: 17px; margin: 4px 0 6px; }
@@ -201,7 +202,9 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-fermer.petit { width: 28px; height: 28px; font-size: 16px; }
 .hf-carte-actions { display: flex; justify-content: space-between; gap: 8px; }
 .hf-carte-actions .suivant { border-color: var(--accent); color: var(--accent); font-weight: 700; }
-@media (max-width: 767px) { .hf-root.avec-parcours { padding-bottom: 44vh; } .hf-carte-parcours { left: 8px; right: 8px; bottom: 8px; width: auto; max-height: 42vh; height: 42vh; } }
+/* téléphone (version 0.80.0, revue d'ergonomie M6) : carte plus basse, à la hauteur de son texte dans la
+   limite de 32 vh ; le diagramme commenté reste visible au-dessus */
+@media (max-width: 767px) { .hf-root.avec-parcours { padding-bottom: 34vh; } .hf-carte-parcours, .hf-cote .hf-carte-parcours { left: 8px; right: 8px; bottom: 8px; width: auto; max-height: 32vh; height: auto; } }
 .hf-root.presentation .hf-carte-parcours { font-size: 15px; }
 
 /* ---- Démo : commande mise en évidence, fenêtres flottantes ---- */
@@ -246,9 +249,19 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
    colonne est celui de l'écran : le pied (Précédent, Suivant) reste au même endroit, d'une étape à l'autre et
    quand un bandeau s'ajoute au-dessus du diagramme. Sans fiche, la bulle prend la hauteur de son texte, dans la
    limite de la colonne ; avec une fiche, dans la limite de 60 %. Seul le texte défile. */
-.hf-cote .hf-carte-parcours { order: 2; width: auto; flex: 0 1 auto; margin-top: auto; max-height: 100%; min-height: 0; border-top: 1px solid var(--line); }
-.hf-cote.double .hf-carte-parcours { flex-shrink: 0; max-height: 40%; }
+@media (min-width: 1024px) {
+  .hf-cote .hf-carte-parcours { order: 2; width: auto; flex: 0 1 auto; margin-top: auto; max-height: 100%; min-height: 0; border-top: 1px solid var(--line); }
+  .hf-cote.double .hf-carte-parcours { flex-shrink: 0; max-height: 40%; }
+}
 .hf-cote .hf-fenetre.hf-panneau { order: 1; }
+/* colonne réservée (version 0.80.0) : mode d'emploi tant que rien n'est sélectionné */
+.hf-accueil { padding: 16px 18px; font-size: 13px; color: var(--muted); overflow: auto; }
+.hf-accueil h2 { margin: 14px 0 6px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.hf-accueil-vue { margin: 0; font-size: 13px; color: var(--ink); }
+.hf-accueil-vue strong { font-size: 18px; }
+.hf-accueil ol { margin: 0; padding-left: 18px; line-height: 1.5; }
+.hf-accueil li + li { margin-top: 6px; }
+.hf-accueil .a-valider { margin-top: 12px; }
 .hf-fenetre.hf-panneau { flex: 1 1 auto; min-height: 0; width: auto; max-height: none; overflow: auto; border: 0; border-radius: 0; box-shadow: none; }
 .hf-panneau .tete { padding: 14px 18px 12px; }
 /* lecture guidée : la fiche, rangée sous la carte, est courte ; son en-tête défile avec elle (version 0.56.0) */
@@ -272,8 +285,10 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-panneau .chiffres { gap: 18px; }
 .hf-panneau .chiffre { font-size: 21px; }
 .hf-root.presentation .hf-panneau { font-size: 15px; }
-@media (max-width: 1100px) {
+/* version 0.80.0 (revue d'ergonomie, M7) : panneau latéral dès 1 024 px ; feuille basse en deçà */
+@media (max-width: 1023px) {
   .hf-cote { display: contents; }
+  .hf-cote.accueil, .hf-accueil { display: none; }
   .hf-fenetre.hf-panneau { position: fixed; z-index: 44; left: 0; right: 0; bottom: 0; max-height: 50vh;
     border-top: 1px solid var(--line); border-radius: 12px 12px 0 0; box-shadow: 0 -8px 28px rgba(0,0,0,.18); }
   .hf-root.avec-fiche { padding-bottom: 50vh; }
@@ -452,12 +467,20 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
   .hf-organismes-table .rapporte + .rapporte::before { content: " ; "; }
   .hf-organismes-table tr.courante th, .hf-organismes-table tr.courante td { background: none; }
   .hf-perspective-ligne { grid-template-columns: 1fr; }
-  .hf-barre-fin { grid-template-columns: 1fr 1fr; }
-  .hf-barre-fin .valeur { grid-column: 1 / -1; }
+  /* version 0.80.0 : nom et valeur sur une ligne, la jauge en dessous (le financement tient sans défiler) */
+  .hf-barre-fin { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "nom valeur" "jauge jauge"; row-gap: 3px; column-gap: 10px; }
+  .hf-barre-fin .nom { grid-area: nom; }
+  .hf-barre-fin .valeur { grid-area: valeur; text-align: right; }
+  .hf-barre-fin .jauge { grid-area: jauge; height: 6px; }
 }
 /* Bandeau de l'entité : fil d'Ariane des niveaux de détail (famille › type ›
    membre), suivi du montant et du statut du dernier bloc (0.22.0) */
 .hf-ariane { display: inline; }
+.hf-pastille-zoom { display: inline-block; margin-right: 8px; padding: 1px 7px; border-radius: 9px; background: var(--accent); color: var(--panel); font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; vertical-align: 1px; }
+/* texte en contenu généré : le nom du fil (« Niveaux de zoom ») le dit aux lecteurs d'écran */
+.hf-pastille-zoom::before { content: "Zoom"; }
+/* téléphone : la place manque dans la bande ; le nom du fil (« Niveaux de zoom ») le dit */
+@media (max-width: 767px) { .hf-pastille-zoom { display: none; } }
 .hf-ariane-montant { white-space: nowrap; }
 .hf-ariane-montant .hf-num { font-weight: 700; }
 /* case « Par secteur conventionnel » (version 0.53.0), au bout du fil d'Ariane, à la ligne si la place manque */
@@ -547,6 +570,9 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-doc a, .hf-entete .chapo a, .hf-fenetre .corps a { color: var(--accent); font-weight: 600; }
 .hf-pied .infos { margin-left: auto; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; }
 .hf-pied .prototype { color: var(--accent); font-weight: 600; }
+/* version 0.80.0 (revue d'ergonomie, M8) : liens et boutons du pied, cibles d'au moins 24 px de haut
+   (marge intérieure verticale, sans changer la hauteur du pied) */
+.hf-pied a, .hf-pied button { display: inline-block; padding-top: 6px; padding-bottom: 6px; margin-top: -6px; margin-bottom: -6px; line-height: 12px; }
 .hf-lien {
   font: inherit; color: var(--accent); font-weight: 600; background: none; border: 0; padding: 0;
   cursor: pointer; text-decoration: underline; text-underline-offset: 2px;
@@ -611,6 +637,26 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-fenetre .chiffre-fourchette { font-size: 12px; color: var(--muted); margin-top: 2px; }
 .hf-fenetre .corps { padding: 16px 24px 22px; }
 .hf-fenetre .texte { font-size: 14px; line-height: 1.55; color: var(--ink); margin: 0 0 16px; }
+/* onglet « Essentiel » (version 0.80.0) : texte replié sur deux lignes, « Lire la suite » */
+.hf-texte-repliable { margin: 0 0 14px; }
+.hf-fenetre .hf-texte-repliable .texte { margin: 0; }
+.hf-fenetre .texte.replie { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.hf-lire-suite { margin-top: 4px; font-size: 13px; }
+/* panneau latéral sur un écran peu haut (1 024 × 768, version 0.80.0) : en-tête compact, pour que le
+   financement soit visible à l'ouverture de la fiche, sans défiler */
+@media (min-width: 1024px) and (max-height: 860px) {
+  .hf-cote .hf-panneau .tete { padding-top: 8px; padding-bottom: 10px; }
+  .hf-cote .hf-panneau .nature .type { display: none; }
+  .hf-cote .hf-panneau h2 { font-size: 17px; margin-top: 2px; }
+  .hf-cote .hf-panneau .chiffres { margin-top: 4px; gap: 14px; }
+  .hf-cote .hf-panneau .chiffre { font-size: 18px; }
+  .hf-cote .hf-panneau .chiffre-libelle { font-size: 11px; }
+  .hf-cote .hf-panneau .tete .hf-fiche-onglets { margin-top: 6px; }
+  .hf-cote .hf-panneau .corps { padding-top: 10px; }
+  .hf-cote .hf-panneau .hf-texte-repliable { margin-bottom: 8px; }
+  .hf-cote .hf-panneau .a-valider { margin: 0 0 6px; }
+  .hf-cote .hf-panneau .hf-financeurs .rubrique { margin-top: 0; }
+}
 .hf-fenetre .a-valider { font-size: 11.5px; color: var(--muted); font-style: italic; margin: -10px 0 16px; }
 .hf-fenetre .ecart {
   font-size: 13px; line-height: 1.5; color: var(--ink); margin: 0 0 16px; padding: 9px 12px;
@@ -658,7 +704,7 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 /* ==== Lot 4 : usage en direct ==== */
 
 /* Texte réservé aux lecteurs d'écran */
-.hf-invisible {
+.hf-invisible, .hf-annonce-vue {
   position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
@@ -1017,14 +1063,29 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 /* Téléphone (version 0.71.0) : bandeau de la vue et bande de consigne en une
    seule bande de hauteur fixe ; la consigne à l'arrivée, le fil d'Ariane (ou
    les filtres actifs) ensuite, les boutons « Légende » et « Sources » à droite */
+/* Version 0.80.0 (revue d'ergonomie, B1) : à toutes les largeurs, une seule bande de hauteur fixe ; le
+   fil d'Ariane remplace la consigne de lecture, rien ne bouge à la sélection (le second clic au même
+   endroit zoome) ; les filtres actifs sont dans la barre d'outils */
+.hf-bandes { --h-bandes: 40px; position: relative; z-index: 6; display: grid; grid-template-columns: minmax(0, 1fr) auto; height: var(--h-bandes); background: var(--bg2); border-bottom: 1px solid var(--line); }
+.hf-bandes > .hf-bandeau-vue { grid-column: 1; grid-row: 1; box-sizing: border-box; height: var(--h-bandes); min-height: 0 !important; padding: 0 8px 0 24px !important; border-bottom: 0;
+  position: relative; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; white-space: nowrap; scrollbar-width: none; }
+.hf-bandes > .hf-bandeau-vue::-webkit-scrollbar { display: none; }
+.hf-bandes .hf-consigne { display: contents; }
+.hf-bandes .hf-consigne-texte { grid-column: 1; grid-row: 1; align-self: center; min-width: 0; padding: 0 8px 0 24px; }
+@media (min-width: 768px) { .hf-bandes .hf-consigne-texte { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } }
+.hf-bandes:has(> .hf-bandeau-vue) .hf-consigne-texte { display: none; }
+.hf-bandes .hf-consigne-boutons { grid-column: 2; grid-row: 1; align-self: center; padding-right: 24px; }
+.hf-root .hf-bandes:has(> .hf-bandeau-vue) { background: var(--etat); border-bottom-color: var(--etat-bord); box-shadow: inset 4px 0 0 var(--etat-trait), inset 0 1px 0 var(--etat-bord); }
+.hf-root .hf-bandes > .hf-bandeau-vue { border: 0; box-shadow: none; background: transparent; }
+@media (max-width: 1100px) {
+  .hf-bandes > .hf-bandeau-vue { padding-left: 16px !important; }
+  .hf-bandes .hf-consigne-texte { padding-left: 16px; }
+  .hf-bandes .hf-consigne-boutons { padding-right: 16px; }
+}
 @media (max-width: 767px) {
-  .hf-bandes { position: relative; z-index: 6; display: grid; grid-template-columns: minmax(0, 1fr) auto; height: 50px; background: var(--bg2); border-bottom: 1px solid var(--line); }
-  .hf-bandes > .hf-bandeau-vue { grid-column: 1; grid-row: 1; box-sizing: border-box; height: 50px; padding: 0 8px 0 16px !important; border-bottom: 0;
-    position: relative; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; white-space: nowrap; scrollbar-width: none; }
-  .hf-bandes .hf-consigne { display: contents; }
-  .hf-bandes .hf-consigne-texte { grid-column: 1; grid-row: 1; align-self: center; padding: 0 8px 0 16px; }
-  .hf-bandes:has(> .hf-bandeau-vue) .hf-consigne-texte { display: none; }
-  .hf-bandes .hf-consigne-boutons { grid-column: 2; grid-row: 1; align-self: center; padding-right: 16px; }
+  .hf-bandes { --h-bandes: 50px; }
+  .hf-bandes .hf-consigne-texte { padding: 0 8px 0 16px; }
+  .hf-bandes .hf-consigne-boutons { padding-right: 16px; }
   /* version 0.78.0 : commandes masquées, « Couleur des flux » et « Style » rejoignent la bande, sur une seconde ligne */
   .hf-bandes:has(.hf-section-apparence) { height: auto; grid-template-rows: 50px auto; }
   .hf-bandes:has(.hf-section-apparence) .hf-consigne-boutons { grid-column: 1 / -1; grid-row: 2; padding: 0 16px 4px; flex-wrap: wrap; }
@@ -1052,6 +1113,14 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
   .hf-bandeau-vue .hf-ariane .hf-lien::after { inset: -16px -4px; }
 }
 .hf-filtres-actifs { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 4px 8px; }
+/* version 0.80.0 : résumé de la vue filtrée dans la barre d'outils, juste après les menus « Filtrer » */
+.hf-outils > .hf-filtres-actifs { margin: 0 auto 0 -4px; flex: none; justify-content: flex-start; font-size: 12.5px; white-space: nowrap; }
+@media (max-width: 1279px) { .hf-outils > .hf-filtres-actifs :is(.hf-filtre-part, .hf-filtre-statut) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+/* téléphone : le résumé dans le panneau « Filtres », quand il est ouvert */
+@media (max-width: 767px) {
+  .hf-outils > .hf-filtres-actifs { display: none; }
+  .hf-outils:has(.hf-section-filtrer.ouverte) > .hf-filtres-actifs { display: flex; margin: 0; }
+}
 .hf-filtre-resume .hf-statut { margin-left: 2px; }
 .hf-puces-filtres { display: flex; flex-wrap: wrap; gap: 4px 6px; list-style: none; margin: 0; padding: 0; }
 .hf-puce-filtre { display: inline-flex; align-items: center; gap: 2px; padding: 1px 2px 1px 9px; border: 1px solid var(--accent); border-radius: 12px; background: var(--accentSoft); font-weight: 600; color: var(--ink); }
@@ -1250,6 +1319,7 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
   .hf-root, .hf-root.impression { display: block !important; height: auto !important; min-height: 0 !important; overflow: visible !important; padding: 0 !important; background: #fff; color: #1c2530; font-size: 10pt; }
   .hf-evitement, .hf-entete, .hf-indicateurs, .hf-reglages, .hf-outils, .hf-zoom-flottant, .hf-pied, .hf-voile, .hf-fenetre:not(.hf-panneau),
   .hf-carte-parcours, .hf-repere, .hf-consigne, .hf-integre-pied { display: none !important; }
+  .hf-root .hf-bandes { display: block; height: auto; border: 0; background: none; box-shadow: none; }
   .hf-impression-entete { display: block; margin: 0 0 4mm; }
   .hf-impression-entete h2 { font-family: 'Spectral', serif; font-size: 16pt; line-height: 1.2; margin: 0; color: #1c2530; }
   .hf-impression-entete p { margin: 1mm 0 0; font-size: 10pt; color: #394552; }
@@ -1287,7 +1357,8 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
   .hf-root.impression-fiche .hf-scene { display: block !important; }
   .hf-root.impression-fiche .hf-diagramme,
   .hf-root.impression-fiche .hf-legende,
-  .hf-root.impression-fiche .hf-bandeau { display: none !important; }
+  .hf-root.impression-fiche .hf-bandeau,
+  .hf-root.impression-fiche .hf-bandes, .hf-root.impression-fiche .hf-accueil { display: none !important; }
   .hf-root.impression-fiche .hf-cote { display: block !important; position: static !important; width: auto !important; contain: none !important; border: 0 !important; background: none !important; }
   .hf-root.impression-fiche .hf-fenetre.hf-panneau { position: static !important; display: block !important; width: auto !important; height: auto !important; max-height: none !important; overflow: visible !important;
     border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: none !important; font-size: 9.5pt; }

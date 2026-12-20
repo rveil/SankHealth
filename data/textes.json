@@ -1,6 +1,7 @@
 {
   "description": "Textes éditoriaux : fiches des nœuds, note méthodologique, aide, pied de page et panneau « Limites ». Un texte marqué « a_valider » attend la validation de l’auteur.",
   "familles_offreurs": {"a_valider": true, "note_ondam_ville": "En vue ONDAM, cette famille n’est pas le sous-objectif « Soins de ville » : elle ne comprend ni les médicaments et dispositifs médicaux (famille « Biens médicaux ») ni les indemnités journalières (bloc propre), que le sous-objectif inclut ; l’accolade du sous-objectif, à droite, les réunit."},
+  "panneau_accueil": {"a_valider": true, "titre": "Mode d’emploi", "etapes": ["Survolez un bloc : ses flux et leurs montants s’affichent.", "Cliquez sur un bloc : sa fiche s’affiche ici.", "Cliquez-le à nouveau : le diagramme zoome sur son contenu ; un clic dans le vide remonte d’un cran.", "Cliquez sur le titre d’une colonne pour la détailler, sans zoomer."]},
   "fiches": {
     "categories": {
       "hop_pub": {
