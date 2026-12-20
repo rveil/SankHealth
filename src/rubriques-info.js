@@ -16,13 +16,14 @@ const SOURCES = R('sources', 'Sources', 'sources');
 
 export const RUBRIQUES = {
   // « Pourquoi 3 agrégats ? » (décision de l'auteur) : en rubriques comme les autres ; la première s'appelle « Explication »
-  agregats: [R('explication', 'Explication', 'definition'), R('recouvrement', 'Recouvrement', 'comparaisons'), SOURCES],
+  // retour de l'auteur : le schéma de recouvrement sous le texte de « Explication »
+  agregats: [R('explication', 'Explication', 'definition'), SOURCES],
   csbm: [DEFINITION, R('financement', 'Financement', 'chiffres'), R('evolution', 'Évolution', 'evolution'), SOURCES],
   ondam: [DEFINITION, R('depense_publique', 'Dépense publique', 'contexte'), R('evolution', 'Évolution', 'evolution'), R('vote', 'Voté et réalisé', 'evolution'), SOURCES],
   dcsi: [DEFINITION, R('evolution', 'Évolution', 'evolution'), R('international', 'International', 'comparaisons'), R('par_habitant', 'Par habitant', 'detail'), SOURCES],
   pathologies: [DEFINITION, R('repartition', 'Répartition', 'chiffres'), R('rapprochement', 'Rapprochement ONDAM', 'comparaisons'), R('couts', 'Coûts par patient', 'detail'), SOURCES],
   professions: [DEFINITION, R('remuneration', 'Rémunération', 'chiffres'), R('demographie', 'Démographie', 'comparaisons'), SOURCES],
-  reste_a_charge: [DEFINITION, R('complementaire', 'Complémentaire', 'chiffres'), R('distribution', 'Distribution', 'comparaisons'), R('par_poste', 'Par poste', 'detail'), SOURCES],
+  reste_a_charge: [DEFINITION, R('complementaire', 'Part des complémentaires', 'chiffres'), R('distribution', 'Distribution', 'comparaisons'), R('par_poste', 'Par poste', 'detail'), SOURCES],
   importations: [DEFINITION, R('ensemble_biens', 'Ensemble des biens', 'contexte'), R('evolution', 'Évolution', 'evolution'), SOURCES],
   etablissements: [DEFINITION, R('capacites', 'Capacités', 'chiffres'), R('activite', 'Activité', 'detail'), SOURCES],
 };
@@ -31,7 +32,7 @@ export const RUBRIQUES_A_VALIDER = true;
 
 // Anciennes rubriques (versions 0.79 et 0.80) : redirigées vers celle qui porte désormais leur contenu
 export const ANCIENNES_RUBRIQUES = {
-  agregats: { definition: 'explication' },
+  agregats: { definition: 'explication', recouvrement: 'explication' },
   csbm: { donnees: 'financement' },
   ondam: { donnees: 'evolution' },
   dcsi: { donnees: 'evolution' },

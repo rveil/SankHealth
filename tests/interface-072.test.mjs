@@ -43,9 +43,8 @@ test('bandeau en groupes, fenêtre « i » à onglets regroupés, « Pourquoi 3 
       // (groupe « Par métier », version 0.75.0), et entre Professions et Reste à charge
       const ordre = await fenetre.locator('.hf-info-onglets > *').evaluateAll(l => l.map(x => x.dataset.infoOnglet || '|'));
       assert.deepEqual(ordre, ['agregats', 'csbm', 'ondam', 'dcsi', '|', 'pathologies', '|', 'professions', '|', 'reste_a_charge', 'importations', 'etablissements']);
-      // version 0.81 : « Pourquoi 3 agrégats ? » en rubriques (Explication, Recouvrement, Sources) ; le schéma dans « Recouvrement »
+      // version 0.82 : « Pourquoi 3 agrégats ? » en rubriques (Explication, Sources) ; le schéma sous le texte d'« Explication »
       assert.equal(await fenetre.locator('#hf-info-panneau').getAttribute('data-rubrique'), 'explication');
-      await fenetre.locator('[data-info-rubrique="recouvrement"]').click();
       assert.ok(await fenetre.locator('#hf-info-panneau .g-libelle, #hf-info-panneau svg').first().isVisible(), 'schéma d’emboîtement');
       // flèche droite : onglet suivant, sans fermer, le focus suit
       await fenetre.locator('[data-info-onglet="agregats"]').focus();

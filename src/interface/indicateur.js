@@ -290,8 +290,9 @@ const RubriqueSources = ({ app, c, tuile }) => html`${c.textes.licence ? html`<p
 const D_ = app => app.props.donnees;
 export const RENDUS = {
   agregats: {
-    explication: ({ c }) => html`<p class="hf-info-nature">${c.textes.nature}</p><p class="texte">${c.textes.introduction}</p>`,
-    recouvrement: ({ c }) => html`<${SchemaEmboitement} e=${c.emboitement} textes=${c.textes.schema} message=${messageEmboitement(c.emboitement)} />`,
+    // texte, puis le schéma de recouvrement des trois agrégats (retour de l'auteur, 0.82)
+    explication: ({ c }) => html`<p class="hf-info-nature">${c.textes.nature}</p><p class="texte">${c.textes.introduction}</p>
+      <${SchemaEmboitement} e=${c.emboitement} textes=${c.textes.schema} message=${messageEmboitement(c.emboitement)} />`,
   },
   csbm: {
     financement: ({ app, c, tuile }) => {

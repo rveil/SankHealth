@@ -27,7 +27,7 @@ test('gabarit : ordre commun, première rubrique « Définition » (« Explicati
   }
   // anciennes adresses : la rubrique qui porte désormais leur contenu ; inconnue : ignorée
   for (const [tuile, ancien, nouveau] of [['csbm', 'donnees', 'financement'], ['ondam', 'donnees', 'evolution'], ['dcsi', 'donnees', 'evolution'], ['pathologies', 'donnees', 'repartition'],
-    ['reste_a_charge', 'donnees', 'distribution'], ['importations', 'donnees', 'evolution'], ['agregats', 'definition', 'explication'], ['professions', 'demographie', 'demographie'], ['csbm', 'inconnue', null]]) {
+    ['reste_a_charge', 'donnees', 'distribution'], ['importations', 'donnees', 'evolution'], ['agregats', 'definition', 'explication'], ['agregats', 'recouvrement', 'explication'], ['professions', 'demographie', 'demographie'], ['csbm', 'inconnue', null]]) {
     assert.equal(rubriqueNormalisee(tuile, ancien), nouveau, `${tuile} ${ancien}`);
   }
 });
