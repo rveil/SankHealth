@@ -42,7 +42,7 @@ test('filtres : nom long tronqué, libellé du menu sur une ligne, barre de mêm
       const bouton = page.locator('[data-filtre="off"] .hf-filtre-bouton');
       assert.match(await bouton.getAttribute('title'), /hors centres de lutte contre le cancer$/);
       assert.match(await bouton.textContent(), /hors centres de lutte contre le cancer/, 'nom complet dans le nom accessible');
-      if (w > 767) assert.equal(await bouton.locator('.hf-filtre-valeur').textContent(), 'ESPIC hors CLCC', 'libellé court');
+      if (w > 767) assert.equal(await bouton.locator('.hf-filtre-valeur').textContent(), 'Non lucratif hors CLCC', 'libellé court');
       const v = await page.locator('[data-filtre="dest"] .hf-filtre-valeur').evaluate(e => ({ tronque: e.scrollWidth > e.clientWidth + 1, texte: e.textContent }));
       assert.ok(!/\(/.test(v.texte), `${w} px : sans la précision entre parenthèses (${v.texte})`);
       assert.equal(await debordement(page), 0, `${w} px : aucun débordement`);

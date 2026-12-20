@@ -4698,8 +4698,8 @@
     },
     {
       "id": "espic_hors_clcc",
-      "libelle": "Établissements privés à but non lucratif hors centres de lutte contre le cancer",
-      "court": "ESPIC hors CLCC",
+      "libelle": "Privé non lucratif aux tarifs publics hors centres de lutte contre le cancer",
+      "court": "Non lucratif hors CLCC",
       "type": "categorie_etablissements",
       "noeuds": ["espic"],
       "champ": "Produits versés par l’assurance maladie (titre 1 des comptes financiers, y compris forfaits et dotations, donc au-delà des seuls soins de la CSBM : MIGAC, aide à la contractualisation, etc.), établissements répondants de la catégorie. Champ de l’ATIH, distinct de la dépense hospitalière publique de la CSBM.",

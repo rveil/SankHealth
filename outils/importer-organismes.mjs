@@ -312,7 +312,7 @@ export const CATEGORIES_ATIH = [
   { id: 'ch_20_70', libelle: 'Centres hospitaliers de 20 à 70 M€ de produits', court: 'CH 20-70 M€', noeuds: ['ch'], ligne: 'dont 20M<CH<70M' },
   { id: 'ch_70_150', libelle: 'Centres hospitaliers de 70 à 150 M€ de produits', court: 'CH 70-150 M€', noeuds: ['ch'], ligne: 'dont 70M<CH<150M' },
   { id: 'ch_plus_150', libelle: 'Centres hospitaliers de plus de 150 M€ de produits', court: 'CH > 150 M€', noeuds: ['ch'], ligne: 'dont CH>150M' },
-  { id: 'espic_hors_clcc', libelle: 'Établissements privés à but non lucratif hors centres de lutte contre le cancer', court: 'ESPIC hors CLCC', noeuds: ['espic'], ligne: 'dont EBNL hors CLCC' },
+  { id: 'espic_hors_clcc', libelle: 'Privé non lucratif aux tarifs publics hors centres de lutte contre le cancer', court: 'Non lucratif hors CLCC', noeuds: ['espic'], ligne: 'dont EBNL hors CLCC' },
   { id: 'clcc', libelle: 'Centres de lutte contre le cancer (CLCC)', court: 'CLCC', noeuds: ['espic'], ligne: 'dont CLCC' },
 ];
 

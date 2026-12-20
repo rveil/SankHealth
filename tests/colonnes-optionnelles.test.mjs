@@ -26,7 +26,7 @@ test('colonnes optionnelles masquées, en-têtes à la demande, mention « déta
     assert.deepEqual(await mentions(), ['fin', 'off', 'dest']);
     // la place des intermédiaires revient aux libellés des offreurs : un nom long tient en entier
     const libelles = await page.$$eval('.hf-diagramme svg text', l => l.map(t => t.textContent));
-    assert.ok(libelles.includes('Établissements privés à but non lucratif hors centres de lutte contre le cancer'), 'libellé long en entier');
+    assert.ok(libelles.includes('Privé non lucratif aux tarifs publics hors centres de lutte contre le cancer'), 'libellé long en entier');
     // un offreur qui a des modes et dont les flux passent par des intermédiaires : les deux en-têtes apparaissent
     await page.goto(env.adresse + '?entite=agg_pharma');
     await page.waitForSelector('[data-entete="intermediaires"]');

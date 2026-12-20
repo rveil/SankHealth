@@ -2067,8 +2067,8 @@
       "membres": [
         {
           "id": "espic_hors_clcc",
-          "libelle": "Établissements privés à but non lucratif hors centres de lutte contre le cancer",
-          "court": "ESPIC hors CLCC",
+          "libelle": "Privé non lucratif aux tarifs publics hors centres de lutte contre le cancer",
+          "court": "Non lucratif hors CLCC",
           "organisme": "espic_hors_clcc"
         },
         {
