@@ -1,0 +1,172 @@
+===== Page 1 du PDF =====
+                       Les capacités d’accueil
+    02                 en hospitalisations complète
+                       et partielle
+
+Fin 2024, 367 100 lits d’hospitalisation complète sont en mesure d’accueillir des patients,
+soit une diminution de 2 300 lits sur un an (-0,6 %) et de 45 700 lits depuis fin 2013 (-11,1 %).
+A contrario, les capacités d’accueil en hospitalisation partielle se sont développées
+pour atteindre un total de 91 000 places fin 2024, soit une hausse de 2 600 places
+sur un an (+2,9 %) et de 23 200 places depuis fin 2013 (+34,2 %). Des disparités de densités
+de lits et de places subsistent entre les départements.
+
+
+Une diminution régulière                                        tandis qu’elles ont augmenté de 2 100 lits dans
+des capacités d’hospitalisation                                 les établissements privés à but lucratif (cliniques
+complète sur longue période
+                                                                privées) [tableau complémentaire A].
+Au 31 décembre 2024, 367 100 lits d’hospitali-                  En onze ans, le nombre de lits en moyen séjour
+sation complète sont en mesure d’accueillir des                 (SMR) a diminué lui aussi (-2 300 lits, soit -2,2 %),
+patients, tous établissements, toutes disciplines               principalement en raison de la forte baisse des
+et tous secteurs confondus (graphique 1). Ces                   capacités d’accueil des établissements publics
+capacités ont diminué de 45 700 lits depuis 2013                (-4 300 lits au cours de la période) et des établis-
+(soit -11,1 %) et de 2 300 lits sur un an (-0,6 %). Ce          sements privés à but non lucratif (-1 700 lits), tan-
+recul s’explique principalement par une évolu-                  dis que les capacités des cliniques privées aug-
+tion structurelle des formes de prises en charge,               mentaient pour leur part (+3 700 lits). Après avoir
+de plus en plus tournées vers des alternatives à                progressé régulièrement jusqu’en 2015, les capa-
+l’hospitalisation complète. La baisse du nombre                 cités d’accueil en SMR se sont ensuite infléchies.
+de lits concerne toutes les disciplines, où elle
+s’est effectuée à des rythmes assez réguliers,                  Une poursuite du recul du nombre de lits
+sauf pour les soins médicaux et de réadapta-                    en 2024
+tion (SMR), où elle n’a commencé qu’à partir du                 Fin 2024, les capacités d’accueil en hospitalisa-
+milieu des années 2010.                                         tion complète reculent de 2 300 lits sur un an
+Ce sont les capacités d’accueil en court séjour                 (-0,6 %), une diminution moindre que celle des
+(médecine, chirurgie, obstétrique et odonto­                    trois années précédentes (-1,2 % en 2023, -1,8 %
+logie [MCO]) qui ont subi la plus forte diminu-                 en 2022 et -1,4 % en 2021), et inférieure égale-
+tion entre 2013 et 2024 (-33 400 lits, soit -15,2 %).           ment à celle observée entre 2013 et 2019, au
+En psychiatrie, où des alternatives à l’hospitalisa-            cours de la période précédant la crise sanitaire
+tion ont été développées dès les années 1970,                   liée au Covid-19 (-0,9 % en moyenne annuelle).
+le nombre de lits a moins reculé au cours de                    La diminution entre 2023 et 2024 est plus mar-
+la période (-7 100 lits, soit -12,3 %) 1. Mais cette            quée en psychiatrie, où le nombre de lits d’hos-
+évolution est contrastée selon le statut des éta-               pitalisation à temps plein diminue de 1,1 % fin
+blissements : les capacités d’accueil en hospi-                 2024 (après -2,6 % en 2023 et -0,9 % par an en
+talisation complète en psychiatrie ont diminué                  moyenne entre 2013 et 2019). Cette baisse pro-
+de 8 400 lits dans les établissements publics,                  vient quasi exclusivement du secteur public
+
+
+
+1. Pour la psychiatrie (disciplines de psychiatrie de l’adulte, de l’enfant et de l’adolescent, et pénitentiaire), il s’agit
+des capacités d’hospitalisation à temps plein : les capacités des autres formes de prises en charge à temps complet,
+telles que l’accueil familial thérapeutique ou en appartement thérapeutique, ne sont pas comptabilisées dans cette
+fiche (pour ces prises en charge, voir la fiche 11 « L’offre de soins de psychiatrie dans les établissements de santé »).
+
+
+
+
+                          Les établissements de santé en 2024 > Édition 2026 > Drees                                     31
+===== Page 2 du PDF =====
+02     Les capacités d’accueil en hospitalisations complète et partielle
+
+
+
+     (-700 lits, pour une baisse totale de 600 lits).             secteur public est en partie compensé par l’ou-
+     Dans les cliniques privées, au contraire, le nombre          verture de lits en cliniques privées (+100 lits en
+     de lits de psychiatrie augmente (+100 lits). En              2024, pour un total de 900 lits en cliniques pri-
+     MCO, le nombre de lits d’hospi­talisation com-               vées sur 29 000 lits d’USLD).
+     plète recule de 0,7 % en 2024 (après -1,3 % en
+     2023 et -1,5 % par an en moyenne entre fin 2013              Un rebond des capacités d’hospitalisation
+     et fin 2019). Ce repli est très majoritairement              partielle, dès 2021, après un ralentissement
+                                                                  dû à la crise sanitaire
+     porté par les cliniques privées (-1 400 lits, pour
+     une baisse totale de 1 400 lits). En SMR, le nombre          Depuis la seconde moitié des années 1980, des
+     de lits est pratiquement stable en 2024 (-0,1 %,             innovations médicales ont permis d’effectuer
+     soit -100 lits, après -0,2 % en 2023, soit -200 lits).       un nombre croissant d’interventions en hospi-
+     Le nombre de lits en unités de soins de longue               talisation partielle plutôt qu’en hospitalisation
+     durée (USLD) décroît moins lui aussi : -0,9 %                complète (nouvelles procédures anesthésiques
+     en 2024, après -1,1 % en 2023 et -2,2 % en 2022              et chirurgicales, explorations endoscopiques,
+     (contre -0,5 % en moyenne entre 2013 et 2019).               etc.). Ce virage dans les prises en charge a, par
+     Cette baisse est aussi portée par le secteur public          ailleurs, été fortement encouragé par les auto-
+     (-400 lits pour une baisse globale de 200 lits),             rités sanitaires. Les capacités totales d’hospita-
+     qui représente 88 % des lits de la discipline fin            lisation partielle atteignent ainsi 91 000 places
+     2024. Le recul du nombre de lits d’USLD dans le              fin 2024, soit 23 200 places de plus que fin 2013
+
+
+
+     Graphique 1 Évolution du nombre de lits d’hospitalisation complète depuis 2013
+                        Ensemble (échelle de gauche)       MCO (court séjour)         SMR (moyen séjour)
+                         Psychiatrie1      USLD (long séjour)
+     450 000                                                                                                      225 000
+
+
+     400 000                                                                                                      200 000
+
+
+     350 000                                                                                                      175 000
+
+
+     300 000                                                                                                      150 000
+
+
+     250 000                                                                                                      125 000
+
+
+     200 000                                                                                                      100 000
+
+
+     150 000                                                                                                      75 000
+
+
+     100 000                                                                                                      50 000
+
+
+      50 000                                                                                                      25 000
+
+
+            0                                                                                                     0
+                2013    2014     2015    2016    2017    2018    2019     2020    2021    2022    2023     2024
+     MCO : médecine, chirurgie, obstétrique et odontologie ; SMR : soins médicaux et de réadaptation ; USLD : unité
+     de soins de longue durée.
+     1. Psychiatrie : disciplines de psychiatrie de l’adulte, de l’enfant et de l’adolescent, et pénitentiaire. Il s’agit
+     des capacités d’hospitalisation à temps plein : les capacités des autres formes de prises en charge à temps complet
+     (accueil familial thérapeutique, appartement thérapeutique…) ne sont pas comptabilisées dans ce graphique.
+     Champ > France (incluant Saint-Martin et Saint-Barthélemy), y compris le SSA.
+     Sources > Drees, SAE 2013-2024, traitements Drees.
+
+
+
+
+     32                        Les établissements de santé en 2024 > Édition 2026 > Drees
+===== Page 6 du PDF =====
+02    Les capacités d’accueil en hospitalisations complète et partielle
+
+
+
+
+      > Hospitalisation partielle : elle concerne l’hospitalisation de jour et les unités ayant des activités
+      d’anesthésie, de chirurgie ambulatoire ou de médecine ambulatoire, ainsi que l’hospitalisation de
+      nuit ou l’accueil1 en atelier thérapeutique en psychiatrie. Elle fait partie des alternatives à l’hospitali-
+      sation complète. Elle ne comprend pas l’hospitalisation à domicile (HAD) [voir fiche 04 : « Les autres
+      grandes prises en charge hospitalières »].
+      > Capacités d’accueil des établissements de santé : elles sont comptabilisées en nombre de lits (dont
+      les berceaux et les couveuses agréés) pour l’hospitalisation complète et en nombre de places pour
+      l’hospitalisation partielle (soit le nombre de patients pouvant être accueillis en même temps). Il s’agit
+      des lits et des places installés au 31 décembre, c’est-à-dire en état d’accueillir des patients. Ceux fer-
+      més temporairement (pour manque de personnel notamment) sont exclus, sauf si cette fermeture
+      est de très courte durée, et pour cause de travaux ou de désinfection. Ces chiffres peuvent différer
+      du nombre de lits ou de places autorisés, ces derniers n’étant pas toujours créés intégralement.
+      > Statuts juridiques des établissements : les établissements, leurs modes de financement et les grandes
+      disciplines d’équipement sont présentés dans l’annexe 2, « Cadre juridique et institutionnel des établis-
+      sements de santé ».
+
+      1. Ce dernier est cependant hors champ de cette fiche, car ses capacités ne sont pas mesurées en places.
+
+
+
+
+      Pour en savoir plus
+      > Bert, T., et al. (2014, juillet). Perspectives du développement de la chirurgie ambulatoire en France.
+      Rapport, Igas et IGF.
+      > Boisguérin, B., Marre, M., Mellot, R. (2025, novembre). Dans les établissements de santé en 2024,
+      la baisse du nombre de lits ralentit et les alternatives à l’hospitalisation complète poursuivent
+      leur progression. Drees, Études et Résultats, 1353.
+      > Cour des comptes (2024, mai). La réduction du nombre de lits à l’hôpital, entre stratégie et
+      contraintes. Rapport sur l’application des lois de financement de la Sécurité sociale, chapitre VIII.
+      > Delaporte, A., et al. (2022, juillet). La base ARES : agrégats régionaux sur les établissements
+      de santé. Méthodologie de constructions de séries régionales de la SAE depuis 2013. Drees,
+      Drees Méthodes, 2.
+
+
+
+
+     36                      Les établissements de santé en 2024 > Édition 2026 > Drees
+

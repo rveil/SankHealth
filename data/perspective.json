@@ -137,14 +137,31 @@
         "dentistes_liberal": 35464,
         "dentistes_mixte": 3672,
         "dentistes_total": 47636
+      },
+      "2026": {
+        "generalistes_liberal": 55281,
+        "generalistes_mixte": 11225,
+        "generalistes_total": 100974,
+        "specialistes_liberal": 45807,
+        "specialistes_mixte": 20864,
+        "specialistes_total": 141211,
+        "kines_liberal": 90084,
+        "kines_mixte": 2812,
+        "kines_total": 111384,
+        "sages_femmes_liberal": 6925,
+        "sages_femmes_mixte": 2690,
+        "sages_femmes_total": 26428,
+        "dentistes_liberal": 36259,
+        "dentistes_mixte": 3824,
+        "dentistes_total": 48690
       }
     },
     "unite": "personnes",
     "annee": null,
     "statut": "officiel",
     "source": "drees_demographie_ps",
-    "reference": "DREES, « La démographie des professionnels de santé depuis 2012 », pièces jointes RPPS 2012-2026 (médecins, masseurs-kinésithérapeutes, sages-femmes, chirurgiens-dentistes), onglet Effectifs, France entière, ensemble des âges et des sexes ; actifs occupés au 1er janvier ; clés *_liberal : exercice libéral exclusif ; *_mixte : exercice mixte (libéral et salarié) ; *_total : tous modes d'exercice.",
-    "date_controle": "2026-12-06",
+    "reference": "DREES, « La démographie des professionnels de santé depuis 2012 », pièces jointes RPPS 2012-2026 (médecins, masseurs-kinésithérapeutes, sages-femmes, chirurgiens-dentistes), onglet Effectifs, France entière, ensemble des âges et des sexes ; actifs occupés au 1er janvier (2026 relevé le 20 décembre 2026 dans les extraits sources/drees-professions/demographie-*-2021-2026.csv) ; clés *_liberal : exercice libéral exclusif ; *_mixte : exercice mixte (libéral et salarié) ; *_total : tous modes d'exercice.",
+    "date_controle": "2026-12-20",
     "champ": "actifs au 1er janvier",
     "note": "Pas d'effectif infirmier au 1er janvier publié par la DREES (données RPPS jugées de qualité insuffisante) : aucun ratio par professionnel pour les infirmiers. Pharmaciens : pas de modalité « titulaire d'officine » ; aucun ratio pour les pharmacies. 2024 : extraction RPPS au 30 septembre, activité reconstruite au 1er janvier par la DREES."
   },

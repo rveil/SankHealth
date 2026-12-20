@@ -145,6 +145,14 @@ export const DESCRIPTEURS = {
     const niv = { france: 'France entière', regions: 'régions', departements: 'départements' }[p[5]] || humaniser(p[5]);
     return { libelle: `Densité pour 100 000 habitants : ${pr.libelle} (${ex.toLowerCase()}), ${niv}`, annee: null };
   },
+  // Onglet « Effectifs » des fiches, extension (version 0.78.0) : RPPS, ADELI, Ésane, groupes de cliniques, structures.
+  effectifs: (p, donnees) => {
+    const X = donnees.effectifs || {};
+    const R = { rpps_exercices: 'Effectifs par mode d’exercice (RPPS)', specialites: 'Effectifs par spécialité détaillée (RPPS)', auxiliaires: 'Effectifs (ADELI, RPPS)', esane: 'Entreprises et salariés (Ésane)', groupes: 'Groupe de cliniques', structures: 'Nombre de structures' }[p[1]];
+    if (!R) return null;
+    const nom = p[1] === 'groupes' ? ((X.groupes || {})[p[2]] || {}).titre || humaniser(p[2]) : humaniser(p[2]);
+    return { libelle: `${R} : ${nom}${p[3] && !/^\d+$/.test(p[3]) && p[3] !== 'lignes' ? ` (${humaniser(p[3])})` : ''}`, annee: null };
+  },
   secteurs: (p, donnees) => {
     const S = donnees.secteurs || {};
     const nom = id => ({ ms: 'Médecins spécialistes', mg: 'Médecins généralistes', agg_med: 'Médecins libéraux', 'autres.ms': 'Autres spécialités' }[id]
@@ -183,7 +191,7 @@ export function verificationsDe(enr) {
 // entre que dans une vue qui la montre (option « secteurs », décision de
 // l'auteur du 13 décembre 2026).
 function enregistrementsDuDiagramme(donnees, { secteurs = false } = {}) {
-  return FICHIERS_CHIFFRES.filter(f => donnees[f] && f !== 'pathologies' && f !== 'contexte' && f !== 'revalorisations' && f !== 'professions' && f !== 'carte' && (secteurs || f !== 'secteurs')).flatMap(f => listerEnregistrements(donnees[f], f));
+  return FICHIERS_CHIFFRES.filter(f => donnees[f] && f !== 'pathologies' && f !== 'contexte' && f !== 'revalorisations' && f !== 'professions' && f !== 'effectifs' && f !== 'carte' && (secteurs || f !== 'secteurs')).flatMap(f => listerEnregistrements(donnees[f], f));
 }
 
 // Nom court d'un organisme du registre (« organismes »), sinon son nom.
@@ -276,7 +284,7 @@ function ratiosCalcules(donnees, libelles) {
   if (P.ipc) liste.push(ratio('repere_inflation', 'Repère « si la dépense avait suivi l’inflation » (courbes d’évolution, comparaison d’années)', { annees: anneesDeSerie(P.ipc), source: P.ipc.source, reference: P.ipc.reference },
     'Ligne grise en pointillés tracée à côté de la courbe d\'un montant : montant de la première année affichée multiplié par l\'indice des prix à la consommation de l\'année (Insee, ensemble des ménages, moyenne annuelle), divisé par celui de la première année. Dans la comparaison d\'années, l\'inflation de la période est le rapport des indices des deux années, moins un. C\'est un repère, non une correction : tous les montants du site restent en euros courants ; l\'indice mesure les prix de la consommation des ménages, pas ceux des soins.'));
   if (P.effectifs) liste.push(ratio('par_professionnel', 'Montant par professionnel (fiches)', { annees: anneesDeSerie(P.effectifs), source: P.effectifs.source, reference: P.effectifs.reference },
-    `Montant d'une entité dans la vue affichée, divisé par l'effectif de professionnels de la profession correspondante au 1er janvier de l'année affichée${profs.length ? ' (' + profs.join(', ') + ')' : ''}. C'est une dépense rapportée à un effectif, et non un revenu : elle couvre aussi les charges, les prélèvements et les achats. Aucun ratio pour les professions dont l'effectif n'est pas publié au 1er janvier. Pour les médecins spécialistes (et l'ensemble des médecins), le montant ne comprend pas les honoraires perçus en clinique, que les comptes de la santé rangent dans les soins hospitaliers privés : le ratio sous-estime l'activité des spécialistes qui opèrent, endorment ou accouchent en clinique.`));
+    `Montant d'une entité dans la vue affichée, divisé par l'effectif de professionnels de la profession correspondante au 1er janvier de l'année suivant l'année affichée (situation en fin d'année, même convention que l'onglet Effectifs)${profs.length ? ' (' + profs.join(', ') + ')' : ''}. C'est une dépense rapportée à un effectif, et non un revenu : elle couvre aussi les charges, les prélèvements et les achats. Aucun ratio pour les professions dont l'effectif n'est pas publié au 1er janvier. Pour les médecins spécialistes (et l'ensemble des médecins), le montant ne comprend pas les honoraires perçus en clinique, que les comptes de la santé rangent dans les soins hospitaliers privés : le ratio sous-estime l'activité des spécialistes qui opèrent, endorment ou accouchent en clinique.`));
   if (P.honoraires_liberaux && P.effectifs_liberaux) {
     const H = P.honoraires_liberaux, N = P.effectifs_liberaux;
     liste.push(ratio('honoraires_par_professionnel', 'Honoraires par professionnel libéral (fiches)', { annees: anneesDeSerie(H), source: H.source, reference: `${H.reference} Effectifs : ${N.reference}` },
