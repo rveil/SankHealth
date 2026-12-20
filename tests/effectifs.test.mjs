@@ -542,3 +542,35 @@ test('champ des répertoires (note « Lisez-moi » de la DREES) : ADELI, paramé
   // la rupture de série des auxiliaires reprend le même texte
   assert.equal(donnees.effectifs.auxiliaires.orthoptistes.ensemble_rpps.rupture.texte, C.rupture);
 });
+
+// Version 0.82 (décision de l'auteur) : pour les paramédicaux passés de l'ADELI au RPPS
+// (orthophonistes, pédicures-podologues ; auxiliaires après le passage), le RPPS compte les
+// professionnels « en exercice » (note « Lisez-moi » de la DREES) ; « en activité » reste pour
+// les professions à ordre au RPPS et pour l'ADELI avant le passage.
+test('libellés de champ : « en exercice » pour les paramédicaux au RPPS, « en activité » ailleurs', () => {
+  const champs = r => (r ? r.blocs || r : []).map(b => b.champ);
+  const premier = c => c.split(/[.;]/)[0];
+  for (const id of ['orthophonistes', 'podologues']) {
+    const c = champs(effectifsOffreur(donnees, id, 2025, 'csbm'));
+    assert.ok(c.length && c.every(x => x.startsWith('Personnes en exercice, RPPS')), `${id} : ${c.map(premier)}`);
+  }
+  const autres = champs(effectifsOffreur(donnees, 'autres_ps', 2025, 'csbm'));
+  assert.ok(autres[0].startsWith('Personnes en exercice, RPPS'), 'autres_ps : orthophonistes et podologues en exercice');
+  const agg = champs(effectifsOffreur(donnees, 'agg_paramed', 2025, 'csbm'))[0];
+  assert.match(agg, /^Personnes en activité \(masseurs-kinésithérapeutes, chirurgiens-dentistes, sages-femmes\) ou en exercice \(orthophonistes, pédicures-podologues\), RPPS/);
+  // auxiliaires : en activité dans l'ADELI, en exercice dans le RPPS
+  const aux = champs(effectifsOffreur(donnees, 'orthoptistes', 2024, 'csbm'))[0];
+  assert.match(aux, /^Personnes en activité dans le répertoire ADELI au 1er janvier jusqu’en 2024, puis en exercice dans le RPPS/);
+  // professions à ordre au RPPS : en activité
+  for (const id of ['agg_med', 'mk', 'dentistes', 'sage_femmes']) {
+    const c = champs(effectifsOffreur(donnees, id, 2025, 'csbm'));
+    assert.ok(c.length && c.every(x => !x.includes('en exercice,') && x.startsWith('Personnes en activité')), `${id} : ${c.map(premier)}`);
+  }
+  for (const m of ['met_medecins', 'met_kines']) {
+    const c = champs(effectifsMetier(donnees, m, 2025)).filter(x => /^Personnes/.test(x));
+    assert.ok(c.length && c.every(x => x.startsWith('Personnes en activité')), m);
+  }
+  // vue métier des auxiliaires : orthophonistes et podologues en exercice
+  const aps = champs(effectifsMetier(donnees, 'met_aps_liberaux', 2025));
+  assert.ok(aps.length && aps[0].startsWith('Personnes en exercice, RPPS'), `met_aps_liberaux : ${aps.map(premier)}`);
+});

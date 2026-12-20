@@ -50,7 +50,11 @@ test('bande collante : titre et onglets sous le bandeau, sommaire dessous, ancre
         const onglets = await page.locator('[role="tab"]').count();
         assert.equal(await bande.locator('[role="tab"]').count(), onglets, `${nom} ${p} : onglets dans la bande`);
         // fond étendu à toute la largeur de la fenêtre, sans débordement
-        assert.match(await bande.evaluate(e => getComputedStyle(e).boxShadow), /\d{3,}px/, `${nom} ${p} : fond pleine largeur`);
+        // version 0.82 (retour de l'auteur) : la bande prend le fond de la page, opaque ; seul le bandeau reste blanc
+        const [fondBande, fondPage, fondEntete, debord] = await page.evaluate(() => [getComputedStyle(document.querySelector('.doc-bande')).backgroundColor, getComputedStyle(document.body).backgroundColor, getComputedStyle(document.querySelector('.doc-entete')).backgroundColor, getComputedStyle(document.querySelector('.doc-bande')).borderImageOutset]);
+        assert.equal(fondBande, fondPage, `${nom} ${p} : fond de la page`);
+        assert.equal(fondEntete, 'rgb(255, 255, 255)', `${nom} ${p} : bandeau blanc`);
+        assert.match(debord, /\d{3,}px/, `${nom} ${p} : fond pleine largeur`);
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), 0, `${nom} ${p} : débordement horizontal`);
         // après défilement : bandeau en haut, bande juste dessous, sommaire sous la bande
         await page.evaluate(() => scrollTo(0, Math.min(1500, document.documentElement.scrollHeight - innerHeight - 400)));

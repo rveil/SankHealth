@@ -366,10 +366,17 @@ code { overflow-wrap: anywhere; }
    par une ombre, sans débordement horizontal). Arborescence : Documentation
    (bandeau) → page (titre) → onglets → chapitres et sections (sommaire). */
 .doc-bande {
-  position: sticky; top: var(--hauteur-entete-seule, 0px); z-index: 18; background: var(--panel);
-  /* fond et filet du bas étendus par deux ombres, découpées à la hauteur de la bande */
-  box-shadow: 0 0 0 100vmax var(--panel), 0 1px 0 100vmax var(--line); clip-path: inset(0 -100vmax -1px);
+  /* fond de la page (seul le bandeau des pages reste blanc, version 0.82), opaque : le texte défile dessous */
+  position: sticky; top: var(--hauteur-entete-seule, 0px); z-index: 18; background: var(--bg);
+  /* fond et filet du bas étendus à toute la largeur par une image de bordure débordante
+     (débordement visuel seulement : pas de défilement horizontal) */
+  border-image: linear-gradient(to bottom, var(--bg) calc(100% - 1px), var(--line) calc(100% - 1px)) fill 0 / 0 / 0 100vmax;
   margin: -24px 0 1.2rem; padding: 14px 0 0;
+}
+/* ombre légère sous la bande : le texte qui défile dessous s'en distingue */
+.doc-bande::after {
+  content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 6px; pointer-events: none;
+  border-image: linear-gradient(rgba(28, 37, 48, .10), rgba(28, 37, 48, 0)) fill 0 / 0 / 0 100vmax;
 }
 .doc-bande:not(.avec-onglets) { padding-bottom: 10px; }
 .doc-bande h1 { font-size: 1.7rem; margin: 0 0 4px; }
@@ -384,5 +391,6 @@ main.avec-sommaire > .doc-bande { grid-column: 1 / -1; }
   .doc-bande .sm-onglets [role="tab"] { font-size: 14px; padding: 8px 10px 6px; min-height: 40px; }
 }
 @media print {
-  .doc-bande { position: static; box-shadow: none; clip-path: none; margin: 0; padding: 0; background: none; }
+  .doc-bande { position: static; border-image: none; margin: 0; padding: 0; background: none; }
+  .doc-bande::after { display: none; }
 }
