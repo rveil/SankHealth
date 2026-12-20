@@ -66,8 +66,8 @@ test('accessibilité : axe-core (WCAG 2.1 AA) et contrastes du diagramme', { ski
             const r = contraste(x.couleur, x.fond);
             if (r < 4.5) fautes.push(`${vue.join('+')} : « ${x.texte} » ${x.couleur} sur ${x.fond} = ${r.toFixed(2)}`);
           }
-          // retour au premier niveau ; la colonne des offreurs a trois crans (version 0.80.0)
-          if (vue.length > 1) for (const b of vue.slice(1)) { await basculer(page, DETAIL[b]); if (DETAIL[b] === 'off') await basculer(page, 'off'); }
+          // retour au premier niveau (un seul cran par colonne depuis la version 0.81)
+          if (vue.length > 1) for (const b of vue.slice(1)) await basculer(page, DETAIL[b]);
         }
         assert.deepEqual(fautes, []);
       });

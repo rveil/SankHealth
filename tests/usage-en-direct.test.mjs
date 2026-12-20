@@ -389,10 +389,16 @@ test('clavier, tableau des flux, exports, présentation, légende', { skip: SAUT
       else assert.doesNotMatch(await legende.textContent(), /écart de répartition/, 'symbole d’écart absent quand aucun écart n’est dessiné');
       assert.match(await legende.textContent(), /Destinations\s:/);
       assert.doesNotMatch(await legende.textContent(), /Optique médicale/);
-      // offreurs à trois crans (version 0.80.0) : le détail au troisième, retour aux familles ensuite
+      // détail des offreurs par le zoom (un seul cran depuis la version 0.81) : la légende suit
       await basculer(page, 'off');
-      await basculer(page, 'off');
+      await page.locator('[data-noeud="agg_biens"]').click();
+      await page.locator('[data-noeud="agg_biens"]').click();
+      await page.waitForFunction(() => new URLSearchParams(location.search).get('isoler') === '1');
+      await page.waitForTimeout(500);
       assert.match(await legende.textContent(), /Optique médicale/);
+      await page.keyboard.press('Escape');
+      await page.keyboard.press('Escape');
+      await page.waitForFunction(() => !new URLSearchParams(location.search).get('entite'));
       await basculer(page, 'off');
       await page.getByRole('button', { name: 'ONDAM', exact: true }).click();
       const t = await legende.textContent();
@@ -447,7 +453,8 @@ test('mise en page : pied sous la légende, libellés sans chevauchement entre c
       await t.test(`libellés sans chevauchement entre colonnes (${w} × ${h})`, async () => {
         const { page, contexte } = await ouvrir(env, { viewport: { width: w, height: h }, reducedMotion: 'reduce' });
         await page.evaluate(() => document.fonts.ready);
-        const puce = nom => page.getByRole('button', { name: nom, exact: true });
+        // année provisoire (0.81) : nom accessible « 2025, données provisoires »
+        const puce = nom => /^\d{4}$/.test(String(nom)) ? page.getByRole('button', { name: new RegExp(`^${nom}(, données provisoires)?$`) }) : page.getByRole('button', { name: nom, exact: true });
         const fautes = [];
         for (const vue of [['CSBM'], ['Financeurs', 'Offreurs de soins', 'Destinations'], ['ONDAM'], ['DCSi']]) {
           for (const b of vue) await (DETAIL[b] ? basculer(page, DETAIL[b]) : puce(b).click());
@@ -529,7 +536,8 @@ test('page d’arrivée : un seul écran, volet replié, étiquettes, menu, lég
 
     const { page, journal } = await ouvrir(env, { volet: 'replie', viewport: { width: 1440, height: 900 } });
     const parametres = () => new URL(page.url()).searchParams;
-    const visible = nom => page.getByRole('button', { name: nom, exact: true }).isVisible();
+    // année provisoire (0.81) : nom accessible « 2025, données provisoires »
+    const visible = nom => page.getByRole('button', { name: /^\d{4}$/.test(nom) ? new RegExp(`^${nom}(, données provisoires)?$`) : nom, exact: !/^\d{4}$/.test(nom) }).isVisible();
 
     await t.test('toujours visibles : périmètre, année, Explorer, Démo, filtres, couleurs', async () => {
       for (const nom of ['CSBM', 'ONDAM', 'DCSi', String(DEF), 'Démo', 'Explorer', 'Thématiques', 'Télécharger', 'Partager', 'Plein écran', 'Style : Sobre', 'Masquer les commandes', 'Zoom avant', 'Zoom arrière', 'Recentrer le diagramme']) assert.ok(await visible(nom), nom);

@@ -137,7 +137,7 @@ test('fenêtres « i » : clavier, contenu de l’année, données accessibles, 
       await ouvrirFenetre(page, 'reste_a_charge');
       assert.match(await page.locator('.hf-indicateur-fenetre .hf-graphique-titre').first().textContent(), /2023/);
       await page.keyboard.press('Escape');
-      await page.getByRole('button', { name: '2025', exact: true }).click();
+      await page.getByRole('button', { name: '2025, données provisoires', exact: true }).click();
     });
     for (const style of ['Sobre', 'Éditorial']) {
       await t.test(`axe-core, style ${style}`, async () => {

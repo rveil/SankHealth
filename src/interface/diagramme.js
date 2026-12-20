@@ -372,7 +372,6 @@ export function rendreDiagramme(app) {
       finTitre[c] = g.colX(c) + largeurTitre(titresAffiches[c]) + 22 * F;
       return;
     }
-    // colonne des offreurs à trois crans (version 0.80.0) : › tant qu'un niveau plus fin existe
     const plus = b.plus != null ? b.plus : !b.detaille;
     const texte = titresAffiches[c] + (plus ? ' \u203a' : ' \u2304');
     const x = g.colX(c), w = largeurTitre(texte) + 12, grise = false, enfonce = b.detaille;

@@ -16,7 +16,8 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
   if (!env) return;
   try {
     const { page, contexte, journal } = await ouvrir(env, { viewport: { width: 1440, height: 900 } });
-    const enfonce = async nom => (await page.getByRole('button', { name: nom, exact: true }).first().getAttribute('aria-pressed')) === 'true';
+    // année provisoire (0.81) : nom accessible « 2025, données provisoires »
+    const enfonce = async nom => (await page.getByRole('button', { name: new RegExp(`^${nom}(, données provisoires)?$`) }).first().getAttribute('aria-pressed')) === 'true';
     const parametres = () => new URL(page.url()).searchParams;
     // fenêtres (tableau, limites, « Explorer », aide) : le panneau de la fiche n'en est pas une
     const fenetre = page.locator('.hf-fenetre:not(.hf-panneau)');

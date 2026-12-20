@@ -164,7 +164,7 @@ test('navigateur : boutons « i » des titres de colonnes, fenêtre, bloc ouvert
     await fenetre.waitFor();
     assert.equal(parametres().get('panneau'), 'colonne-offreurs');
     assert.match(await fenetre.textContent(), /Jusqu’à quatre niveaux de zoom : famille d’offreurs › bloc/);
-    assert.match(await fenetre.textContent(), /bouton à crans/);
+    assert.match(await fenetre.textContent(), /un clic passe des familles aux dix blocs/);
     await page.keyboard.press('Escape');
     await fenetre.waitFor({ state: 'detached' });
     await page.waitForFunction(() => document.activeElement && document.activeElement.dataset.info === 'offreurs');
