@@ -557,6 +557,7 @@
           "tendance": "Tendance : évolution annuelle moyenne de la densité sur la période choisie, en dégradé continu centré sur zéro (ou sur l’évolution de la France entière), du bleu (baisse) à l’orange-brun (hausse), comme la comparaison du diagramme. Par rapport à la France entière, l’écart est compté en points d’évolution annuelle.",
           "bornes": "Pour que quelques valeurs extrêmes n’écrasent pas les autres, le dégradé est borné entre le cinquième et le quatre-vingt-quinzième centile des territoires affichés (pour la tendance, symétriquement autour du centre) ; au-delà, la couleur sature. La valeur exacte de chaque territoire s’affiche au survol et dans le tableau.",
           "choisir": "Cliquez un territoire de la carte pour afficher sa courbe et son tableau.",
+          "choisir_tendance": "Cliquez un territoire de la carte : sa courbe d’évolution s’affiche, superposée à celle de la France entière.",
           "mise_en_garde": "La densité dit où exercent les professionnels, non l’accès aux soins : elle ne tient compte ni du temps de travail, ni de l’âge de la population, ni des déplacements entre départements. Les infirmiers sont comptés à part, libéraux et salariés, sur une période plus courte."
         }
       },

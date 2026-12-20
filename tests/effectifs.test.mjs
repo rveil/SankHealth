@@ -496,3 +496,32 @@ test('navigateur : onglet « Effectifs » à 1440 et 390 px, absent sans source,
     });
   } finally { await env.fermer(); }
 });
+
+// Retouche de l'auteur (0.78.0) : unité commune à toutes les lignes d'un tableau dans l'en-tête de la
+// colonne des chiffres, sans colonne « Unité » ; unités différentes : la colonne reste, cadrée à droite.
+test('onglet Effectifs : unité dans l’en-tête quand elle est commune, colonne cadrée à droite sinon', { skip: SAUT, timeout: 120000 }, async t => {
+  const env = await demarrer(t);
+  if (!env) return;
+  try {
+    const { page, contexte } = await ouvrir(env, { viewport: { width: 1440, height: 900 }, volet: 'replie' });
+    const entetes = async id => {
+      await page.goto(env.adresse + '?entite=' + id);
+      await page.waitForSelector('[data-noeud]');
+      await page.locator('.hf-panneau [data-onglet="effectifs"]').click();
+      await page.waitForSelector('.hf-effectifs-table');
+      return page.evaluate(() => [...document.querySelectorAll('.hf-effectifs-table')].map(tb => ({
+        entetes: [...tb.querySelectorAll('thead th')].map(h => h.textContent),
+        unites: [...new Set([...tb.querySelectorAll('td.hf-effectifs-unite')].map(td => td.textContent))],
+        cadrage: [...new Set([...tb.querySelectorAll('td.hf-effectifs-unite')].map(td => getComputedStyle(td).textAlign))],
+      })));
+    };
+    const chu = await entetes('chu_chr');
+    assert.deepEqual(chu.map(x => x.entetes.slice(1)), [['Nombre (établissements)'], ['Effectif (ETP)'], ['Effectif (personnes)']]);
+    assert.ok(chu.every(x => x.unites.length === 0), 'pas de colonne « Unité »');
+    const mg = await entetes('mg');
+    const mixte = mg.find(x => x.entetes.includes('Unité'));
+    assert.ok(mixte && mixte.unites.length > 1, 'unités différentes : la colonne reste');
+    assert.deepEqual(mixte.cadrage, ['right']);
+    await contexte.close();
+  } finally { await env.fermer(); }
+});

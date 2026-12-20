@@ -344,7 +344,7 @@ export function BandeConsigne({ app }) {
     onClick=${() => app.setState({ panneauBande: ouvert === cle ? null : cle })}>${libelle} <span aria-hidden="true">${ouvert === cle ? '▴' : '▾'}</span></button>`;
   return html`<div class="hf-consigne">
     <p class="hf-consigne-texte">${app.commandesMasquees() && !(S.entite && app.vue && app.vue.entite) ? html`<span class="hf-contexte-vue">${contexteVue(app)}</span>` : null}<span class="hf-consigne-long">Lire de gauche à droite${NB}: </span><span class="hf-consigne-coeur">${CONSIGNES[S.perimetre] || CONSIGNES.csbm}</span><span class="hf-consigne-long"> · <a href="lisez-moi.html">Comment lire ce diagramme</a></span></p>
-    <div class="hf-consigne-boutons">${bouton('legende', 'Légende')}${app.apparenceDansBarre() ? null : html`<${SectionCouleurs} app=${app} />`}${bouton('sources', 'Sources')}</div>
+    <div class="hf-consigne-boutons">${app.apparenceDansBarre() ? null : html`<${SectionCouleurs} app=${app} />`}${bouton('legende', 'Légende')}${bouton('sources', 'Sources')}</div>
     <div class="hf-bande-panneau hf-legende-panneau" id="hf-panneau-legende" role="region" aria-label="Légende de la vue" hidden=${ouvert !== 'legende'}>
       ${ouvert === 'legende' ? html`<${ContenuLegende} app=${app} />` : null}
     </div>

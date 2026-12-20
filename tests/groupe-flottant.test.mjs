@@ -57,7 +57,7 @@ test('groupe flottant : diffuser puis naviguer, menus vers la gauche, clavier, c
       assert.ok(m.boutons.every((b, i) => i === 0 || b.y > m.boutons[i - 1].y), 'groupe vertical');
       assert.ok(m.filet, 'filet entre les sous-groupes');
       assert.ok(m.barreSansDiffuser, 'barre d’outils sans Diffuser ni Apparence');
-      assert.deepEqual(m.ordreConsigne, ['Légende', 'Couleur', 'Style', 'Sources']);
+      assert.deepEqual(m.ordreConsigne, ['Couleur', 'Style', 'Légende', 'Sources']);
       // menu « Télécharger » : à gauche du groupe, dans la fenêtre
       const bouton = page.locator('.hf-menu-bouton[data-menu-bouton="telecharger"]');
       await bouton.focus();
@@ -115,7 +115,7 @@ test('groupe flottant : diffuser puis naviguer, menus vers la gauche, clavier, c
   } finally { await env.fermer(); }
 });
 
-test('bande de consigne : Légende, Couleur des flux, Style, Sources sans recouvrement, de 1920 à 1024 px et au téléphone', { skip: SAUT, timeout: 240000 }, async t => {
+test('bande de consigne : Couleur des flux, Style, Légende, Sources sans recouvrement, de 1920 à 1024 px et au téléphone', { skip: SAUT, timeout: 240000 }, async t => {
   const env = await demarrer(t);
   if (!env) return;
   try {
@@ -131,7 +131,7 @@ test('bande de consigne : Légende, Couleur des flux, Style, Sources sans recouv
         assert.deepEqual(m.horsFenetre, [], `${q || 'csbm'} ${w}`);
         assert.equal(m.debord, 0, `${q || 'csbm'} ${w}`);
         // au téléphone (commandes affichées), « Couleurs » et « Style » sont dans la rangée du bouton « Filtres »
-        if (w > 767) assert.deepEqual(m.ordreConsigne, ['Légende', 'Couleur', 'Style', 'Sources'], `${q || 'csbm'} ${w}`);
+        if (w > 767) assert.deepEqual(m.ordreConsigne, ['Couleur', 'Style', 'Légende', 'Sources'], `${q || 'csbm'} ${w}`);
         else {
           assert.deepEqual(m.ordreConsigne, ['Légende', 'Sources'], `${q || 'csbm'} ${w}`);
           assert.equal(await page.locator('.hf-outils-telephone [data-filtre="flux"]').isVisible(), true);
@@ -144,7 +144,7 @@ test('bande de consigne : Légende, Couleur des flux, Style, Sources sans recouv
     await page.goto(env.adresse + '?commandes=masquees');
     await page.waitForSelector('[data-noeud]');
     const m = await mesures(page);
-    assert.deepEqual(m.ordreConsigne, ['Légende', 'Couleur', 'Style', 'Sources']);
+    assert.deepEqual(m.ordreConsigne, ['Couleur', 'Style', 'Légende', 'Sources']);
     assert.deepEqual(m.recouvrements, []);
     assert.equal(m.debord, 0);
     assert.deepEqual(journal.erreurs, []);

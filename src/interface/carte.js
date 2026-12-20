@@ -89,6 +89,9 @@ export class CarteProfessions extends Component {
     const base = couleurMode(d.mode, { salaires: couleurs.salaires || '#2b6e9e', revenus: couleurs.revenus || '#3a9b5c' });
     // dégradé continu borné aux centiles (densité, tendance) ; effectif : fond neutre et cercles proportionnels
     const cercles = d.echelle.type === 'cercles';
+    // tendance (retouche de l'auteur, 0.78.0) : la carte occupe la place ; la courbe n'apparaît qu'après le
+    // choix d'un territoire, superposée à la France entière ; une phrase invite à cliquer
+    const seule = d.indicateur === 'tendance' && !d.territoire;
     const arrets = d.echelle.type === 'divergent' ? arretsDivergents(couleurs.ecart) : arretsSequentiels(base);
     const couleurDe = t => (!t || t.valeur == null ? (cercles ? 'var(--bg2)' : SANS) : cercles ? 'var(--bg2)' : interpoler(arrets, t.position));
     const titre = t => `${t.nom} : ${formaterValeur(t.valeur, d.format)}${t.valeur != null && d.indicateur === 'densite' ? ' pour 100 000 habitants' : ''}${t.valeur != null && d.format === 'ecart' ? ' (écart à la France entière)' : ''}`;
@@ -122,8 +125,9 @@ export class CarteProfessions extends Component {
         ${d.indicateur === 'tendance' ? html`<label class="hf-carte-reference"><input type="checkbox" data-carte-choix="reference" checked=${d.reference === 'france'} onChange=${e => this.choisir('reference', e.target.checked ? 'france' : 'absolue')} /> par rapport à l’évolution France entière</label>` : null}
       </div>
       <figcaption class="hf-graphique-titre" id=${idTitre}>${messageCarte(d)}</figcaption>
-      <div class="hf-carte-vues">
+      <div class=${'hf-carte-vues' + (seule ? ' hf-carte-seule' : '')}>
         <div class="hf-carte-gauche">
+          ${seule ? html`<p class="hf-carte-invite" data-carte-invite>${textes.choisir_tendance || textes.choisir || ''}</p>` : null}
           <div class="hf-carte-niveaux" role="group" aria-label="Découpage">
             ${Object.entries(NIVEAUX).map(([k, l]) => html`<button type="button" key=${k} class="hf-puce" data-carte-niveau=${k} aria-pressed=${d.niveau === k ? 'true' : 'false'} onClick=${() => this.choisir('niveau', k)}>${l}</button>`)}
           </div>
@@ -166,7 +170,7 @@ export class CarteProfessions extends Component {
           ${d.indicateur === 'tendance' && textes.tendance ? html`<p class="hf-graphique-note">${textes.tendance}</p>` : null}
           ${d.niveau === 'departements' ? html`<p class="hf-graphique-note">${textes.encart || ''}</p>` : null}
         </div>
-        <div class="hf-carte-droite">
+        <div class="hf-carte-droite" hidden=${seule}>
           <div class="hf-carte-territoire">
             <strong>${d.nomTerritoire}</strong>
             ${d.territoire ? html`<button type="button" class="hf-puce" data-carte-france onClick=${() => this.choisir('territoire', null)}>France entière</button>` : html`<span class="hf-graphique-note">${textes.choisir || ''}</span>`}
