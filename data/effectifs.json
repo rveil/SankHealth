@@ -1755,6 +1755,20 @@
       "territoire": "france_entiere",
       "temps": "annee"
     },
+    "rpps_tous_modes_publie": {
+      "population": "tous_modes_dont_autres_salaries",
+      "activite": "csbm_et_hors_csbm",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "clinique_categorie": {
+      "population": "praticiens_de_la_categorie_en_clinique",
+      "activite": "csbm",
+      "etablissements": ["lucratif", "non_lucratif_ex_oqn"],
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
     "rpps_metier_tous": {
       "population": "liberaux_et_salaries_hospitaliers_exclusifs",
       "activite": "csbm_et_hors_csbm",
@@ -1893,6 +1907,9 @@
     },
     "honoraires": {
       "*": {"declaration": "ameli_honoraires", "encart": "honoraires_ameli"}
+    },
+    "clinique": {
+      "*": {"declaration": "clinique_categorie", "encart": "clinique_detail"}
     }
   },
   "montants": {
@@ -2144,6 +2161,17 @@
       },
       "a_valider": true
     },
+    "medecins_cliniques_detail": {
+      "textes": {
+        "defaut": "l’effectif compte tous les libéraux, y compris pour leur activité en clinique, dont les honoraires sont comptés avec les cliniques privées (voir l’onglet Détail).",
+        "professions": "l’effectif compte tous les libéraux, y compris pour leur activité en clinique, dont les honoraires sont rattachés au bloc des cliniques (voir l’onglet Détail) ; le montant comprend les salaires du personnel des cabinets, qui ne sont pas comptés.",
+        "organisme": "l’effectif compte les libéraux, y compris pour leur activité en clinique ; le montant retient les soins en cabinet et en centre de santé."
+      },
+      "dimensions": {
+        "defaut": ["population"]
+      },
+      "a_valider": true
+    },
     "specialite_tous_modes": {
       "textes": {
         "defaut": "l’effectif compte tous les médecins de la spécialité, libéraux et salariés, le RPPS ne publiant pas le mode d’exercice par spécialité détaillée ; le montant ne retient que l’activité libérale."
@@ -2374,6 +2402,33 @@
     "sous_sae": {
       "textes": {
         "defaut": "les ETP de la SAE comprennent le personnel des unités de soins de longue durée ; pour le personnel médical, ils comprennent aussi les pharmaciens et les chirurgiens-dentistes salariés ; les établissements non lucratifs y comprennent ceux financés comme les cliniques, les cliniques n’y comprennent pas ces derniers."
+      },
+      "dimensions": {
+        "defaut": ["population", "activite", "etablissements"]
+      },
+      "a_valider": true
+    },
+    "clinique_detail": {
+      "textes": {
+        "defaut": "rémunérations perçues en clinique par les praticiens de la catégorie de la DREES qui comprend ce bloc, comptées avec les cliniques privées et non dans ce montant."
+      },
+      "dimensions": {
+        "defaut": ["population", "etablissements"]
+      },
+      "a_valider": true
+    },
+    "metier_total_publie": {
+      "textes": {
+        "defaut": "le total publié comprend aussi les salariés hors hôpital (centres de santé, médico-social, industrie, enseignement…), dont les salaires ne sont pas dans le montant du bloc."
+      },
+      "dimensions": {
+        "defaut": ["population", "activite", "etablissements"]
+      },
+      "a_valider": true
+    },
+    "metier_total_publie_kines": {
+      "textes": {
+        "defaut": "le total publié comprend aussi tous les kinésithérapeutes salariés, dont les salaires ne sont pas dans le montant du bloc, qui ne retient que les libéraux."
       },
       "dimensions": {
         "defaut": ["population", "activite", "etablissements"]

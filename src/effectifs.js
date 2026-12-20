@@ -210,7 +210,9 @@ function blocsOffreur(donnees, id, A, perimetre) {
     [{ libelle: 'Pharmaciens libéraux ou mixtes', enr: s.liberal }, { libelle: 'Pharmaciens salariés', enr: s.salarie }], A, { exercice: 'mixte', champ, encart, composante });
   if (perimetre === 'ondam' && ETAB_ONDAM[id]) { const [b, t, c, e, d] = ETAB_ONDAM[id]; return blocsEtablissements(b.map(k => H.etablissements && H.etablissements[k]), t, c, A, e, false, d); }
   if (ETAB[id]) { const [b, t, c, e, d] = ETAB[id]; return blocsEtablissements(H.etablissements && H.etablissements[b], t, c, A, e, b === 'prive_lucratif', d); }
-  if (SPEC[id]) return [blocLiberaux(L[id], SPEC[id][0], A, null, SPEC[id][1], 'medecins_cliniques')];
+  // médecins : l'encart renvoie à l'onglet Détail quand celui-ci affiche les rémunérations en clinique de la catégorie
+  const encMed = (((X.clinique || {}).correspondances || {})[id]) ? 'medecins_cliniques_detail' : 'medecins_cliniques';
+  if (SPEC[id]) return [blocLiberaux(L[id], SPEC[id][0], A, null, SPEC[id][1], encMed)];
   // composantes d'un regroupement : chaque tableau se compare au montant de sa composante
   const ambulances = () => blocEsane(H.esane.ambulances, 'Ambulances (sous-classe 8690A)', A, 'esane_activite', undefined, 'esane_ambulances', 'ambulances_vsl');
   const taxisCdc = () => blocStructure(ST.taxis_conventionnes, 'Taxis conventionnés', 'annee', A, null, 'cdc_taxis', 'taxis');
@@ -225,9 +227,9 @@ function blocsOffreur(donnees, id, A, perimetre) {
   const cds = (k, titre, comp) => blocStructure(ST[k], titre, 'annee', A, null, 'structures_cds', comp);
   const auxiliaires = (encart = 'auxiliaires') => blocAuxiliairesLiberaux(AX, ['orthoptistes', 'psychologues', 'ergotherapeutes', 'psychomotriciens', 'dieteticiens'], 'Orthoptistes et autres auxiliaires : libéraux ou mixtes', A, encart);
   const f = {
-    agg_med: () => [blocLiberaux(L.medecins, 'Médecins libéraux', A, dens(R.medecins), 'Toutes spécialités, médecine générale comprise.', 'medecins_cliniques')],
-    mg: () => [blocLiberaux(L.generalistes, 'Médecins généralistes libéraux', A, dens(sp.generalistes), 'Spécialité agrégée du RPPS « médecine générale ».', 'medecins_cliniques')],
-    ms: () => [blocLiberaux(L.specialistes, 'Médecins spécialistes libéraux', A, dens(sp.specialistes), 'Toutes spécialités hors médecine générale.', 'medecins_cliniques')],
+    agg_med: () => [blocLiberaux(L.medecins, 'Médecins libéraux', A, dens(R.medecins), 'Toutes spécialités, médecine générale comprise.', encMed)],
+    mg: () => [blocLiberaux(L.generalistes, 'Médecins généralistes libéraux', A, dens(sp.generalistes), 'Spécialité agrégée du RPPS « médecine générale ».', encMed)],
+    ms: () => [blocLiberaux(L.specialistes, 'Médecins spécialistes libéraux', A, dens(sp.specialistes), 'Toutes spécialités hors médecine générale.', encMed)],
     spec_orthopedie: () => [bloc('Chirurgiens orthopédistes', CHAMP_SPEC_DETAIL, 'rpps', [{ libelle: 'Chirurgie orthopédique et traumatologie', enr: S.orthopedie }], A, { exercice: 'liberal', encart: 'specialite_tous_modes', champ: 'rpps_spec_tous_modes' })],
     spec_radiotherapie: () => [bloc('Oncologues radiothérapeutes', CHAMP_SPEC_DETAIL, 'rpps', [
       { libelle: 'Oncologie, option radiothérapie', enr: S.oncologie_radiotherapie }, { libelle: 'Radiothérapie (ancienne qualification)', enr: S.radiotherapie },
@@ -338,14 +340,12 @@ export function effectifsOffreur(donnees, id, annee, perimetre = 'csbm', modele 
     if (!modes) return null;
     liste = liste.filter(b => b.exercice === 'mixte' || modes.has(b.exercice));
   }
-  const r = resultat(donnees, liste, perimetre, id);
-  if (r && r.encarts.length) r.clinique = remunerationsClinique(donnees, id, +annee);
-  return r;
+  return resultat(donnees, liste, perimetre, id);
 }
 
 // Médecins et professions de ville : rémunérations des praticiens de la catégorie perçues en clinique
-// (DREES, comptes de la santé, fiche 09, tableau 2), affichées à côté de l'encart ; année du montant,
-// ou la plus proche publiée. Aucun ratio.
+// (DREES, comptes de la santé, fiche 09, tableau 2), affichées dans l'onglet Détail (décision de
+// l'auteur : l'onglet Effectifs ne montre que des effectifs) ; année du montant, ou la plus proche publiée.
 export function remunerationsClinique(donnees, id, annee) {
   const C = (donnees.effectifs || {}).clinique;
   const cats = C && C.correspondances[id];
@@ -383,6 +383,7 @@ function blocRppsModes(E, titre, annee, modes, encart, champ) {
   return bloc(titre, CHAMP_RPPS_MODES, 'rpps', [...modes.map(m => ({ libelle: LIB_MODES[m], enr: E[m] })), ...(modes.length > 1 ? [{ libelle: modes.length === 3 ? 'Ensemble des trois modes' : 'Ensemble (libéraux ou mixtes)', somme: modes.map(m => E[m]), total: true }] : [])], annee,
     { exercice: modes.includes('salarie_hospitalier') ? (modes.length > 1 ? 'mixte' : 'salarie') : 'liberal', encart, champ });
 }
+const CHAMP_RPPS_TOUS = 'Personnes en activité, RPPS (DREES), France entière, tous modes d’exercice : libéraux, mixtes, salariés hospitaliers et autres salariés (centres de santé, médico-social, industrie, enseignement…).';
 const RPPS_METIERS = { medecins: 'Médecins', dentistes: 'Chirurgiens-dentistes', sages_femmes: 'Sages-femmes', pharmaciens: 'Pharmaciens', kines: 'Masseurs-kinésithérapeutes' };
 const MODES = { tous: ['liberal', 'mixte', 'salarie_hospitalier'], liberal: ['liberal', 'mixte'], salarie: ['salarie_hospitalier'] };
 const AUX_LIB = ['orthoptistes', 'psychologues', 'ergotherapeutes', 'psychomotriciens', 'dieteticiens'];
@@ -398,7 +399,10 @@ function blocsMetier(donnees, prof, ex, A) {
     const mode = prof === 'kines' ? 'liberal' : ex || 'tous';
     const sfx = mode === 'tous' ? 'par mode d’exercice' : mode === 'liberal' ? 'libéraux ou mixtes' : 'salariés hospitaliers';
     const champ = { tous: 'rpps_metier_tous', liberal: 'rpps_metier_liberal', salarie: 'rpps_metier_hospitalier' }[mode];
-    return [blocRppsModes(RM[prof], `${RPPS_METIERS[prof]} : ${sfx}`, A, MODES[mode], { tous: 'metier_rpps', liberal: 'metier_liberal', salarie: 'metier_salarie' }[mode], champ)];
+    const E = RM[prof];
+    // total publié, tous modes d'exercice : tableau distinct, jamais additionné aux autres (décision de l'auteur)
+    const publie = !ex && E && E.ensemble ? bloc(`${RPPS_METIERS[prof]} : ensemble publié, tous modes d’exercice`, `${CHAMP_RPPS_TOUS} Total publié par la DREES, autres salariés compris.`, 'rpps', [{ libelle: 'Ensemble publié (tous modes d’exercice)', enr: E.ensemble }], A, { exercice: 'mixte', encart: prof === 'kines' ? 'metier_total_publie_kines' : 'metier_total_publie', champ: 'rpps_tous_modes_publie' }) : null;
+    return [blocRppsModes(E, `${RPPS_METIERS[prof]} : ${sfx}`, A, MODES[mode], { tous: 'metier_rpps', liberal: 'metier_liberal', salarie: 'metier_salarie' }[mode], champ), publie];
   }
   const f = {
     infirmiers: () => [

@@ -13,7 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { chargerTout, RACINE } from './aides.mjs';
 import { SAUT, demarrer, ouvrir } from './navigateur.mjs';
-import { effectifsOffreur, effectifsMetier, effectifsNoeud, anneePubliee, OFFREURS_AVEC_EFFECTIFS, UNITES_AFFICHEES } from '../src/effectifs.js';
+import { effectifsOffreur, effectifsMetier, effectifsNoeud, remunerationsClinique, anneePubliee, OFFREURS_AVEC_EFFECTIFS, UNITES_AFFICHEES } from '../src/effectifs.js';
 import { texteEncart, encartsDe, LIBELLE_ENCART, dimensionsEncart, encartElement } from '../src/encarts.js';
 import { ecartDeChamp, champMontant, champNomme, DIMENSIONS } from '../src/champs.js';
 import { construire, DOCUMENTS, SORTIE } from '../outils/importer-effectifs.mjs';
@@ -187,6 +187,12 @@ test('vue « Professions » : offreurs (mode d’exercice rémunéré) et métie
   // salariés restreints aux salariés hospitaliers (décision de l'auteur) ; total : somme des trois modes, même source et même unité
   assert.deepEqual(m.blocs[0].lignes.map(l => l.libelle), ['Libéraux exclusifs', 'Exercice mixte (libéral et salarié)', 'Salariés hospitaliers', 'Ensemble des trois modes']);
   assert.equal(m.blocs[0].lignes.at(-1).valeur, nf(RM.liberal.valeurs[2025] + RM.mixte.valeurs[2025] + RM.salarie_hospitalier.valeurs[2025]));
+  // total publié tous modes : tableau distinct, non additionné, avec son encart (salariés hors hôpital)
+  assert.deepEqual(m.blocs[1].lignes.map(l => [l.libelle, l.valeur]), [['Ensemble publié (tous modes d’exercice)', nf(RM.ensemble.valeurs[2025])]]);
+  assert.deepEqual(m.blocs[1].ecartChamp, ['population', 'activite', 'etablissements']);
+  assert.ok(m.encarts.some(e => /salariés hors hôpital/.test(e.texte)));
+  assert.equal(effectifsMetier(donnees, 'met_kines', 2024).blocs.length, 2);
+  assert.equal(effectifsMetier(donnees, 'met_medecins@salarie', 2024).blocs.length, 1);
   assert.equal(RM.liberal.valeurs[2025] + RM.mixte.valeurs[2025] + RM.salarie_hospitalier.valeurs[2025] + RM.autre_salarie.valeurs[2025], RM.ensemble.valeurs[2025]);
   assert.equal(RM.ensemble.valeurs[2025], R.medecins.effectifs.total.valeurs[2025]);
   assert.equal(m.blocs[0].date, 'au 1er janvier 2025');
@@ -323,12 +329,18 @@ test('règle de champ, cas de l’audit : médecins, anesthésie, infirmiers, ph
   assert.equal(effectifsOffreur(donnees, 'spec_cardiologie', 2024, 'organisme').encarts[0].texte, X.encarts.medecins_cliniques.textes.organisme);
   assert.ok(dims('clcc').every(d => d === ''));
   assert.equal(effectifsOffreur(donnees, 'clcc', 2024).encarts.length, 0);
-  // médecins : rémunérations perçues en clinique de la catégorie, à côté de l'encart (DREES, fiche 09, tableau 2)
-  const c = effectifsOffreur(donnees, 'mg', 2025).clinique;
+  // médecins : rémunérations perçues en clinique de la catégorie, dans l'onglet Détail (DREES, fiche 09, tableau 2) ;
+  // l'onglet Effectifs ne montre que des effectifs, et son encart y renvoie
+  const c = remunerationsClinique(donnees, 'mg', 2025);
   assert.equal(c.valeur, nf(X.clinique.categories.generalistes.valeurs[2025]));
   assert.equal(c.unite, 'M€');
-  assert.equal(effectifsOffreur(donnees, 'agg_med', 2025, 'ondam').clinique, undefined);
-  assert.equal(effectifsOffreur(donnees, 'ms', 2025).clinique.statut, 'calcule');
+  assert.equal(remunerationsClinique(donnees, 'ms', 2025).statut, 'calcule');
+  assert.equal(effectifsOffreur(donnees, 'mg', 2025).clinique, undefined);
+  assert.match(effectifsOffreur(donnees, 'mg', 2025).encarts[0].texte, /voir l’onglet Détail/);
+  assert.doesNotMatch(effectifsOffreur(donnees, 'spec_anesthesie', 2025).encarts[0].texte, /Détail/, 'pas de rémunérations en clinique rattachées à l’anesthésie');
+  assert.doesNotMatch(effectifsOffreur(donnees, 'mg', 2025, 'organisme').encarts[0].texte, /Détail/);
+  const cl = X.elements_detail.clinique['*'];
+  assert.deepEqual(encartElement(donnees, 'mg', 'csbm', cl.declaration, cl.encart).dimensions, ['population', 'etablissements']);
 });
 
 test('onglet Détail : effectif du RPPS au 1er janvier N+1, encart de champ du ratio et des honoraires', () => {
@@ -429,6 +441,17 @@ test('navigateur : onglet « Effectifs » à 1440 et 390 px, absent sans source,
       assert.ok(d, 'ratio par professionnel');
       assert.equal(d.dims, 'population activite');
       assert.match(d.texte, /au 1er janvier 2025/);
+      // rémunérations en clinique : onglet Détail, avec encart ; pas dans l'onglet Effectifs
+      await page.goto(env.adresse + '?annee=2024&perimetre=csbm&entite=mg');
+      await page.waitForSelector('#hf-panneau-fiche');
+      if (await deplier.count() && await deplier.first().isVisible()) await deplier.first().click();
+      await page.locator('[data-onglet="detail"]').click();
+      const cl = await page.evaluate(() => { const l = document.querySelector('[data-onglet-panneau="detail"] [data-ratio="clinique"]'); return l ? { dims: (l.querySelector('.hf-encart-champ p') || { dataset: {} }).dataset.ecartChamp, texte: l.textContent } : null; });
+      assert.ok(cl, 'rémunérations en clinique dans Détail');
+      assert.equal(cl.dims, 'population etablissements');
+      assert.match(cl.texte, /M€ en 2024/);
+      await page.locator('[data-onglet="effectifs"]').click();
+      assert.doesNotMatch(await page.locator('[data-onglet-panneau="effectifs"]').textContent(), /M€/);
       assert.deepEqual(journal.erreurs, []);
       await contexte.close();
     });
