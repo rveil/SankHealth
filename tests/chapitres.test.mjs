@@ -162,7 +162,8 @@ test('sommaire à deux niveaux : chapitres puis sections, rubriques internes exc
     const contexte = await env.navigateur.newContext({ viewport: { width: 1440, height: 900 } });
     const page = await contexte.newPage();
     const attendus = {
-      guide: 7, 'lisez-moi': 3, limites: L.chapitres.length, ecarts: lireJson('data/ecarts.json').rubriques.length,
+      // Guide et Écarts en onglets (version 0.81) : le sommaire reprend le chapitre de l'onglet affiché
+      guide: 1, 'lisez-moi': 3, limites: L.chapitres.length, ecarts: 1,
       // sous-onglets (version 0.80) : le sommaire suit l'onglet affiché, « Principes » à l'ouverture
       'sources-et-methodes': ['Lire cette page', 'Statuts et décompte', 'Source initiale et sources de vérification', 'Valeurs calculées et estimées', 'Valeurs non contrôlées'],
     };
@@ -177,6 +178,8 @@ test('sommaire à deux niveaux : chapitres puis sections, rubriques internes exc
       assert.equal(niveau1.length, h2, `${p} : chapitres`);
       assert.equal(await page.locator('.doc-sommaire-niveau2 a').count(), h3, `${p} : sections`);
       assert.equal(await page.locator('.doc-sommaire a', { hasText: /^(À quoi ça sert|À la souris|Au clavier|Au toucher|À savoir)/ }).count(), 0, p);
+      if (p === 'guide') assert.equal(await page.locator('[role="tab"]').count(), 7, 'un onglet par chapitre du Guide');
+      if (p === 'ecarts') assert.equal(await page.locator('[role="tab"]').count(), lireJson('data/ecarts.json').rubriques.length, 'un onglet par rubrique des écarts');
     }
     // limites : vrais titres de section, un par point
     await page.goto(`${env.adresse}limites.html`);
