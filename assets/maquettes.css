@@ -13,13 +13,19 @@
 
 /* ================= Socle commun ================= */
 :root[data-maquette] .hf-root {
-  --m-bord: color-mix(in srgb, var(--ink) 30%, var(--panel));
+  /* contour des commandes : discret (1,9:1 en Sobre) ou conforme WCAG 1.4.11 (au moins 3:1 sur le blanc
+     et sur la teinte, dans les styles Sobre, Éditorial et Daltonisme). Pour basculer une option, une
+     ligne : --m-bord: var(--m-bord-discret) ou var(--m-bord-aa). */
+  --m-bord-discret: color-mix(in srgb, var(--ink) 30%, var(--panel));
+  --m-bord-aa: color-mix(in srgb, var(--ink) 58%, var(--panel));
+  --m-bord: var(--m-bord-discret);
+  --m-bord-survol: color-mix(in srgb, var(--ink) 55%, var(--panel));
   --m-survol: color-mix(in srgb, var(--ink) 6%, var(--panel));
   --m-h: 30px;
   --m-commandes: var(--bg2);
   --m-lecture: var(--panel);
 }
-:root[data-maquette] .hf-root[data-style="contraste"] { --m-bord: #000000; --m-survol: #e8eef6; }
+:root[data-maquette] .hf-root[data-style="contraste"] { --m-bord-discret: #000000; --m-bord-aa: #000000; --m-survol: #e8eef6; }
 
 /* fond et contour communs à toutes les largeurs (téléphone compris) */
 :root[data-maquette] .hf-root :is(.hf-outils, .hf-consigne, .hf-bandes) :is(.hf-outil, .hf-select):not([aria-pressed="true"]) { background: var(--panel); border-color: var(--m-bord); }
@@ -33,7 +39,7 @@
   :root[data-maquette] .hf-root .hf-bandes .hf-consigne-boutons .hf-outil { min-height: var(--m-h); }
 }
 :root[data-maquette] .hf-root :is(.hf-outils, .hf-consigne, .hf-entete) .hf-outil:not(:disabled):not([aria-pressed="true"]):not(.hf-video-bouton):hover {
-  background: var(--m-survol); border-color: color-mix(in srgb, var(--ink) 55%, var(--panel));
+  background: var(--m-survol); border-color: var(--m-bord-survol);
 }
 :root[data-maquette] .hf-root .hf-filtre-menu.actif .hf-filtre-bouton { background: var(--accentSoft); border-color: var(--accent); }
 :root[data-maquette] .hf-root .hf-outil[aria-expanded="true"] { border-color: var(--ink); }
@@ -162,3 +168,30 @@
 :root[data-maquette="a"] .hf-root .hf-bandeau.hf-comparaison { background: var(--bg2); }
 :root[data-maquette="b"] .hf-root .hf-bandeau.hf-comparaison,
 :root[data-maquette="c"] .hf-root .hf-bandeau.hf-comparaison { background: var(--panel); border-bottom: 1px dotted var(--line); }
+
+/* ================= Option D : fonds alternés inversés =================
+   teinté (titre) · blanc (périmètres) · teinté (barre d'outils) · blanc (lecture : information,
+   fil d'Ariane, comparaison, consigne) · fond du diagramme. Contour des commandes à 3:1.
+   Plein écran et commandes masquées : la ligne du titre (teintée) puis la lecture (blanche). */
+:root[data-maquette="d"] .hf-root { --m-bord: var(--m-bord-aa); --m-bord-survol: var(--ink); }
+:root[data-maquette="d"] .hf-root .hf-entete { background: var(--bg2); }
+:root[data-maquette="d"] .hf-root .hf-entete .hf-outil:not(.hf-video-bouton) { background: var(--panel); border-color: var(--m-bord); }
+:root[data-maquette="d"] .hf-root .hf-indicateurs { background: var(--panel); }
+:root[data-maquette="d"] .hf-root .hf-indicateurs .hf-puce:not([aria-pressed="true"]) { background: var(--panel); border-color: var(--m-bord); }
+/* case active sur blanc : trois repères redondants, du plus fort au plus discret : libellé en
+   plein (encre), filet bas de 3 px à l'accent (5,4:1 sur blanc, au-delà du 3:1 de WCAG 1.4.11),
+   fond bleu très clair qui délimite la case ; survol : fond teinté, sans filet */
+:root[data-maquette="d"] .hf-root .hf-indicateur.choix:hover { background: var(--bg2); }
+:root[data-maquette="d"] .hf-root .hf-indicateur.choix.actif { background: var(--accentSoft); border-bottom-color: var(--accent); }
+:root[data-maquette="d"] .hf-root .hf-outils { background: var(--bg2); }
+:root[data-maquette="d"] .hf-root .hf-outils .hf-annees { margin: 0 0 0 auto; }
+:root[data-maquette="d"] .hf-root :is(.hf-consigne, .hf-bandeau-vue, .hf-bandes) { background: var(--panel); }
+:root[data-maquette="d"] .hf-root .hf-bandes > .hf-bandeau-vue { border-bottom: 1px dotted var(--line); }
+:root[data-maquette="d"] .hf-root .hf-principal > .hf-bandeau:not(.hf-comparaison) { background: var(--panel); box-shadow: inset 4px 0 0 var(--accent); border-bottom: 1px dotted var(--line); }
+:root[data-maquette="d"] .hf-root .hf-bandeau.hf-comparaison { background: var(--panel); border-bottom: 1px dotted var(--line); }
+:root[data-maquette="d"] .hf-root .hf-zoom-flottant {
+  padding: 3px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
+}
+@media (min-width: 1101px) and (min-height: 601px) {
+  :root[data-maquette="d"] .hf-root .hf-dessin > .hf-diagramme { margin-right: 52px; }
+}

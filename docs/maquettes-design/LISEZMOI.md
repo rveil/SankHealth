@@ -1,12 +1,13 @@
 # Maquettes de design — rangées du haut et groupe flottant
 
-Proposition de design (décembre 2026, base : branche `claude/base-design`, 0.78.0 en préparation et lot « Établissements »). Trois options, sélectionnables par un paramètre d’adresse temporaire, sans changement de contenu, de données ni de libellé :
+Proposition de design (décembre 2026, base : branche `claude/base-design`, 0.78.0 en préparation et lot « Établissements »). Quatre options (D ajoutée à la demande de l’auteur après examen de A, B et C), sélectionnables par un paramètre d’adresse temporaire, sans changement de contenu, de données ni de libellé :
 
 - `index.html?maquette=a` : fonds alternés ;
 - `index.html?maquette=b` : deux plans, commandes teintées et lecture sur blanc (**recommandée**) ;
-- `index.html?maquette=c` : une barre en trois sections, rythme de la 0.77.0.
+- `index.html?maquette=c` : une barre en trois sections, rythme de la 0.77.0 ;
+- `index.html?maquette=d` : fonds alternés inversés par rapport à A, contour des commandes à 3:1.
 
-Sans le paramètre, la page est identique à l’actuelle : `src/main.js` ne charge `assets/maquettes.css` et ne marque la racine (`data-maquette`) que si le paramètre vaut `a`, `b` ou `c`. Le paramètre est lu une fois au chargement, puis disparaît de l’adresse (comme tout champ non retenu par `src/etat.js`) ; rien n’est conservé dans le navigateur. Seule autre modification du code : `apparenceDansBarre()` (`src/interface/app.js`) et la barre d’outils (`src/interface/outils.js`) placent Couleur des flux et Style dans la barre d’outils pour l’option C.
+Sans le paramètre, la page est identique à l’actuelle : `src/main.js` ne charge `assets/maquettes.css` et ne marque la racine (`data-maquette`) que si le paramètre vaut `a`, `b`, `c` ou `d`. Le paramètre est lu une fois au chargement, puis disparaît de l’adresse (comme tout champ non retenu par `src/etat.js`) ; rien n’est conservé dans le navigateur. Seule autre modification du code : `apparenceDansBarre()` (`src/interface/app.js`) et la barre d’outils (`src/interface/outils.js`) placent Couleur des flux et Style dans la barre d’outils pour l’option C.
 
 Captures : Chromium, `deviceScaleFactor` 1, fenêtre de 900 px de haut ; téléphone : iPhone 13 (390 × 664 utiles). Images réduites à 256 couleurs pour limiter le poids.
 
@@ -30,7 +31,7 @@ Captures : `077-*` (branche `main`, 0.77.0) et `actuel-*` (base de travail), à 
 
 Contrastes du texte : conformes AA partout (gris des intitulés `#5c6773` sur la teinte : 4,88:1 ; accent sur blanc : 5,39:1). Ce qui ne va pas tient au rythme des fonds, à la barre d’outils et à l’hétérogénéité des commandes, plus qu’à une faute de contraste.
 
-## 2. Socle commun aux trois options
+## 2. Socle commun aux options
 
 Valable quelle que soit l’option retenue :
 
@@ -41,7 +42,7 @@ Valable quelle que soit l’option retenue :
 - **groupe flottant en trois sous-groupes visuels**, sans changer l’ordre des boutons ni l’ordre de tabulation : Diffuser (Télécharger, Partager) · Affichage (Plein écran, Masquer les commandes) · Naviguer (+, −, ⟲, ?), icônes à l’encre du texte ;
 - **téléphone** : Légende, Sources et icônes du groupe à 44 px ; zone tactile du « i » étendue à 44 px.
 
-## 3. Les trois options
+## 3. Les options
 
 ### Option A — fonds alternés
 
@@ -75,15 +76,31 @@ blanc (titre, périmètres) · teinté (barre : Filtrer à gauche, Année et Com
 
 Captures : `c-1440-*`, `c-1024-*`, `c-390-*`.
 
+### Option D — fonds alternés inversés (demande de l’auteur)
+
+teinté (titre) · blanc (périmètres) · teinté (barre d’outils) · blanc (lecture : information, fil d’Ariane, comparaison, consigne) · fond du diagramme. Socle commun ; année et « Comparer à » à droite de la barre ; rangée d’information en encadré blanc à filet d’accent ; groupe flottant en carte à trois sous-groupes.
+
+- **Case active du bandeau** : fond bleu très clair (`--accentSoft`) et filet bas de 3 px à l’accent. Sur blanc, le fond seul ne suffirait pas (1,14:1) ; le filet porte le repère (5,39:1, au-delà du 3:1 de WCAG 1.4.11) et le libellé passe en plein (encre), soit trois repères redondants, dont un qui ne dépend pas de la couleur (le plein du libellé). Le survol d’une autre case prend la teinte, sans filet : il ne se confond pas avec la sélection. Le filet bas relie visuellement la case choisie à la barre d’outils teintée juste dessous.
+- **Contour des commandes à 3:1** (WCAG 1.4.11) : jeton `--m-bord-aa` (58 % de l’encre sur le fond des panneaux) : `#7b8187` en Sobre, 3,94:1 sur blanc et 3,33:1 sur la teinte ; Daltonisme 3,94 et 3,42:1 ; Éditorial 5,72 et 5,98:1 ; noir en Contraste élevé. Bascule en une ligne dans `assets/maquettes.css` : `--m-bord: var(--m-bord-aa)` ou `var(--m-bord-discret)` (1,87:1), pour n’importe quelle option.
+- **Plein écran** : bandeau et barre masqués ; la ligne du titre de la vue reste teintée, puis la lecture blanche, puis le diagramme (`d-1440-plein-ecran`, `d-1024-plein-ecran`). **Commandes masquées** : titre teinté, puis lecture blanche (`d-1440-commandes-masquees`). Le rythme est le même dans les deux cas.
+- **Téléphone** : titre teinté, ruban des cases blanc, filtres et année teintés, bande de lecture blanche ; cibles de 44 px (`d-390-*`).
+
+- Avantages : le bandeau blanc de la 0.77.0 est conservé et la case active s’y lit mieux que sur une teinte ; la lecture reste blanche et d’un seul tenant, comme en B ; l’alternance se lit dès le haut de page et ne se rompt pas en plein écran (titre teinté, lecture blanche).
+- Inconvénients : la teinte désigne deux choses différentes, l’identité (titre) et les commandes (barre) ; les deux rangées de choix des données (cases, barre) sont sur deux fonds différents ; le contour à 3:1 alourdit un peu la barre et les cases, surtout en Contraste élevé où il était déjà noir.
+
+Captures : `d-1440-*`, `d-1024-*`, `d-390-*`, `d-1440-commandes-masquees`, `d-1440-style-editorial`, `d-1440-style-contraste`, `d-1440-style-daltonisme`.
+
 ## 4. Recommandation
 
 **Option B.** C’est la seule où la couleur de fond porte une fonction stable (commandes ou lecture) au lieu d’une position : elle reste juste quand des rangées apparaissent ou disparaissent, en plein écran, commandes masquées et au téléphone. Elle garde les choix de la 0.78.0 (Apparence dans la lecture, Diffuser dans le groupe flottant) tout en rendant les groupes nommés et les commandes homogènes.
+
+Après l’ajout de D : **B et D se valent sur l’essentiel** (lecture blanche d’un seul tenant, socle commun, même comportement en plein écran). B donne à la teinte un sens unique (commandes) ; D garde le bandeau blanc de la 0.77.0, qui rend la case active plus lisible. Si l’auteur tient au bandeau blanc, D est la bonne option ; le contour à 3:1 est recommandé dans les deux cas.
 
 Points à valider par l’auteur :
 
 1. Fond des cases du bandeau : teinté (B) ou blanc (C) ? La case active blanche « en onglet » est l’élément le plus visible de B.
 2. Rangée d’information : encadré blanc à filet bleu (B) ou bande bleue (actuel) ?
-3. Contour des commandes à 1,87:1 (discret) ou renforcé à 3:1 (45 % d’encre, plus lourd) ?
+3. Contour des commandes à 1,87:1 (discret) ou à 3:1 (jeton `--m-bord-aa`, appliqué en D) ?
 4. Pour la version définitive : déplacer dans le document le bouton Plein écran vers un groupe « Affichage » avec Masquer les commandes (aujourd’hui le regroupement n’est que visuel), et intégrer les règles de `assets/maquettes.css` dans `assets/styles.css` en supprimant les règles qu’elles remplacent, puis retirer le paramètre `maquette`.
 
 ## 5. Liste des captures
@@ -94,5 +111,6 @@ Points à valider par l’auteur :
 | `actuel-` | base de travail : `1440`, `1280`, `1024` × `csbm`, `professions`, `zoom`, `plein-ecran` ; `390-csbm`, `390-professions`, `390-zoom` |
 | `a-`, `b-`, `c-` | chaque option : `1440` et `1024` × `csbm`, `professions` (rangée d’information), `zoom` (fil d’Ariane et fiche), `plein-ecran`, `filtre-comparaison` (filtre Complémentaires et comparaison avec 2021) ; `390-csbm`, `390-professions`, `390-zoom` |
 | `b-1440-style-` | option B, vue zoomée, styles `editorial`, `contraste`, `daltonisme` |
+| `d-` | option D : `1440` et `1024` × `csbm`, `professions`, `zoom`, `plein-ecran`, `filtre-comparaison` ; `390-csbm`, `390-professions`, `390-zoom` ; `1440-commandes-masquees` ; `1440-style-editorial`, `1440-style-contraste`, `1440-style-daltonisme` |
 
 Pour refaire les captures : serveur local (`node outils/serveur.mjs`), puis ouvrir `http://localhost:8000/SankHealth/?maquette=b` (ajouter `&perimetre=professions`, `&entite=chu_chr&isoler=1`, `&style=editorial`…).
