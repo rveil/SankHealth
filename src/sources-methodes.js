@@ -167,6 +167,7 @@ export const DESCRIPTEURS = {
   // Repères hors champ des fiches (lot 0.79) : prescriptions des médecins libéraux par poste.
   reperes: (p, donnees) => {
     const P = (donnees.reperes || {}).prescriptions || {};
+    if (p[1] === 'depassements' && p[2] === 'par_bloc') return { libelle: `Dépassements d’honoraires des médecins libéraux (${humaniser(p[3])})${p[4] === 'sans_depassement' ? ' : honoraires sans dépassement' : ''}`, annee: null };
     if (p[1] !== 'prescriptions' || p[2] !== 'par_bloc') return null;
     return { libelle: `Prescriptions des médecins libéraux (${humaniser(p[3])}) : ${(P.postes || {})[p[5]] || humaniser(p[5])}`, annee: null };
   },

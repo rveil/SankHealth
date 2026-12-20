@@ -1,5 +1,5 @@
 {
-  "description": "Repères hors champ du lot 0.79 (outils/importer-reperes.mjs, docs/contenus-non-affiches.md) : prescriptions des médecins libéraux par poste (data.ameli) ; champs et encarts de ces éléments (règle de l’audit des champs).",
+  "description": "Repères hors champ du lot 0.79 (outils/importer-reperes.mjs, docs/contenus-non-affiches.md) : prescriptions des médecins libéraux par poste et dépassements d’honoraires par spécialité (data.ameli) ; champs et encarts de ces éléments (règle de l’audit des champs).",
   "a_valider": true,
   "prescriptions": {
     "postes": {
@@ -1155,7 +1155,293 @@
       }
     }
   },
+  "depassements": {
+    "par_bloc": {
+      "agg_med": {
+        "categories": ["Ensemble des médecins"],
+        "depassements": {
+          "valeurs": {"2021": 3.446261, "2022": 3.678537, "2023": 4.131801, "2024": 4.544675, "2025": 4.869613},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "ameli_honoraires",
+          "reference": "Assurance Maladie, data.ameli.fr, jeu « honoraires », France entière (région 99, département 999), « Ensemble des médecins », « depassements_totaux » (extrait sources/data-ameli/extraits/honoraires-france-2021-2025-toutes-professions.csv)",
+          "date_controle": "2026-12-12"
+        },
+        "sans_depassement": {
+          "valeurs": {"2021": 24.02402, "2022": 24.08668, "2023": 24.832801, "2024": 25.970577, "2025": 27.200683},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "ameli_honoraires",
+          "reference": "Assurance Maladie, data.ameli.fr, jeu « honoraires », France entière (région 99, département 999), « Ensemble des médecins », « hono_sans_depassement_totaux » (extrait sources/data-ameli/extraits/honoraires-france-2021-2025-toutes-professions.csv)",
+          "date_controle": "2026-12-12"
+        }
+      },
+      "mg": {
+        "categories": ["Ensemble des médecins généralistes"],
+        "depassements": {
+          "valeurs": {"2021": 0.162409, "2022": 0.158045, "2023": 0.16816, "2024": 0.187525, "2025": 0.165616},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "ameli_honoraires",
+          "reference": "Assurance Maladie, data.ameli.fr, jeu « honoraires », France entière (région 99, département 999), « Ensemble des médecins généralistes », « depassements_totaux » (extrait sources/data-ameli/extraits/honoraires-france-2021-2025-toutes-professions.csv)",
+          "date_controle": "2026-12-12"
+        },
+        "sans_depassement": {
+          "valeurs": {"2021": 9.682377, "2022": 9.480707, "2023": 9.398073, "2024": 9.871587, "2025": 10.392232},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "ameli_honoraires",
+          "reference": "Assurance Maladie, data.ameli.fr, jeu « honoraires », France entière (région 99, département 999), « Ensemble des médecins généralistes », « hono_sans_depassement_totaux » (extrait sources/data-ameli/extraits/honoraires-france-2021-2025-toutes-professions.csv)",
+          "date_controle": "2026-12-12"
+        }
+      },
+      "ms": {
+        "categories": ["Ensemble des médecins spécialistes (hors généralistes)"],
+        "depassements": {
+          "valeurs": {"2021": 3.283852, "2022": 3.520492, "2023": 3.963641, "2024": 4.35715, "2025": 4.703997},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "ameli_honoraires",
+          "reference": "Assurance Maladie, data.ameli.fr, jeu « honoraires », France entière (région 99, département 999), « Ensemble des médecins spécialistes (hors généralistes) », « depassements_totaux » (extrait sources/data-ameli/extraits/honoraires-france-2021-2025-toutes-professions.csv)",
+          "date_controle": "2026-12-12"
+        },
+        "sans_depassement": {
+          "valeurs": {"2021": 14.341643, "2022": 14.605973, "2023": 15.434728, "2024": 16.098991, "2025": 16.808451},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "ameli_honoraires",
+          "reference": "Assurance Maladie, data.ameli.fr, jeu « honoraires », France entière (région 99, département 999), « Ensemble des médecins spécialistes (hors généralistes) », « hono_sans_depassement_totaux » (extrait sources/data-ameli/extraits/honoraires-france-2021-2025-toutes-professions.csv)",
+          "date_controle": "2026-12-12"
+        }
+      },
+      "spec_ophtalmologie": {
+        "categories": ["Ophtalmologues"],
+        "depassements": {
+          "valeurs": {"2021": 0.578322, "2022": 0.610563, "2023": 0.684711, "2024": 0.749244, "2025": 0.793421},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "ameli_honoraires",
+          "reference": "Assurance Maladie, data.ameli.fr, jeu « honoraires », France entière (région 99, département 999), « Ophtalmologues », « depassements_totaux » (extrait sources/data-ameli/extraits/honoraires-france-2021-2025-toutes-professions.csv)",
+          "date_controle": "2026-12-12"
+        },
+        "sans_depassement": {
+          "valeurs": {"2021": 1.514659, "2022": 1.54889, "2023": 1.636161, "2024": 1.718121, "2025": 1.79281},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "ameli_honoraires",
+          "reference": "Assurance Maladie, data.ameli.fr, jeu « honoraires », France entière (région 99, département 999), « Ophtalmologues », « hono_sans_depassement_totaux » (extrait sources/data-ameli/extraits/honoraires-france-2021-2025-toutes-professions.csv)",
+          "date_controle": "2026-12-12"
+        }
+      },
+      "spec_orl": {
+        "categories": ["Oto-rhino-laryngologistes"],
+        "depassements": {
+          "valeurs": {"2021": 0.11821, "2022": 0.125495, "2023": 0.139101, "2024": 0.151075, "2025": 0.157266},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "ameli_honoraires",
+          "reference": "Assurance Maladie, data.ameli.fr, jeu « honoraires », France entière (région 99, département 999), « Oto-rhino-laryngologistes », « depassements_totaux » (extrait sources/data-ameli/extraits/honoraires-france-2021-2025-toutes-professions.csv)",
+          "date_controle": "2026-12-12"
+        },
+        "sans_depassement": {
+          "valeurs": {"2021": 0.393822, "2022": 0.398545, "2023": 0.414646, "2024": 0.423466, "2025": 0.43308},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "ameli_honoraires",
+          "reference": "Assurance Maladie, data.ameli.fr, jeu « honoraires », France entière (région 99, département 999), « Oto-rhino-laryngologistes », « hono_sans_depassement_totaux » (extrait sources/data-ameli/extraits/honoraires-france-2021-2025-toutes-professions.csv)",
+          "date_controle": "2026-12-12"
+        }
+      },
+      "spec_anesthesie": {
+        "categories": ["Anesthésistes-réanimateurs"],
+        "depassements": {
+          "valeurs": {"2021": 0.380708, "2022": 0.424345, "2023": 0.493854, "2024": 0.546063, "2025": 0.598751},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "ameli_honoraires",
+          "reference": "Assurance Maladie, data.ameli.fr, jeu « honoraires », France entière (région 99, département 999), « Anesthésistes-réanimateurs », « depassements_totaux » (extrait sources/data-ameli/extraits/honoraires-france-2021-2025-toutes-professions.csv)",
+          "date_controle": "2026-12-12"
+        },
+        "sans_depassement": {
+          "valeurs": {"2021": 1.118375, "2022": 1.134985, "2023": 1.198366, "2024": 1.233579, "2025": 1.305827},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "ameli_honoraires",
+          "reference": "Assurance Maladie, data.ameli.fr, jeu « honoraires », France entière (région 99, département 999), « Anesthésistes-réanimateurs », « hono_sans_depassement_totaux » (extrait sources/data-ameli/extraits/honoraires-france-2021-2025-toutes-professions.csv)",
+          "date_controle": "2026-12-12"
+        }
+      },
+      "spec_cardiologie": {
+        "categories": ["Cardiologues"],
+        "depassements": {
+          "valeurs": {"2021": 0.073595, "2022": 0.079522, "2023": 0.093268, "2024": 0.110745, "2025": 0.127672},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "ameli_honoraires",
+          "reference": "Assurance Maladie, data.ameli.fr, jeu « honoraires », France entière (région 99, département 999), « Cardiologues », « depassements_totaux » (extrait sources/data-ameli/extraits/honoraires-france-2021-2025-toutes-professions.csv)",
+          "date_controle": "2026-12-12"
+        },
+        "sans_depassement": {
+          "valeurs": {"2021": 1.368925, "2022": 1.390929, "2023": 1.475027, "2024": 1.535709, "2025": 1.597832},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "ameli_honoraires",
+          "reference": "Assurance Maladie, data.ameli.fr, jeu « honoraires », France entière (région 99, département 999), « Cardiologues », « hono_sans_depassement_totaux » (extrait sources/data-ameli/extraits/honoraires-france-2021-2025-toutes-professions.csv)",
+          "date_controle": "2026-12-12"
+        }
+      },
+      "spec_dermatologie": {
+        "categories": ["Dermatologues"],
+        "depassements": {
+          "valeurs": {"2021": 0.094321, "2022": 0.096852, "2023": 0.106838, "2024": 0.117151, "2025": 0.125793},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "ameli_honoraires",
+          "reference": "Assurance Maladie, data.ameli.fr, jeu « honoraires », France entière (région 99, département 999), « Dermatologues », « depassements_totaux » (extrait sources/data-ameli/extraits/honoraires-france-2021-2025-toutes-professions.csv)",
+          "date_controle": "2026-12-12"
+        },
+        "sans_depassement": {
+          "valeurs": {"2021": 0.368863, "2022": 0.365053, "2023": 0.378435, "2024": 0.387904, "2025": 0.411029},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "ameli_honoraires",
+          "reference": "Assurance Maladie, data.ameli.fr, jeu « honoraires », France entière (région 99, département 999), « Dermatologues », « hono_sans_depassement_totaux » (extrait sources/data-ameli/extraits/honoraires-france-2021-2025-toutes-professions.csv)",
+          "date_controle": "2026-12-12"
+        }
+      },
+      "spec_gynecologie": {
+        "categories": ["Gynécologues médicaux et obstétriciens"],
+        "depassements": {
+          "valeurs": {"2021": 0.334559, "2022": 0.337569, "2023": 0.356402, "2024": 0.371914, "2025": 0.383249},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "ameli_honoraires",
+          "reference": "Assurance Maladie, data.ameli.fr, jeu « honoraires », France entière (région 99, département 999), « Gynécologues médicaux et obstétriciens », « depassements_totaux » (extrait sources/data-ameli/extraits/honoraires-france-2021-2025-toutes-professions.csv)",
+          "date_controle": "2026-12-12"
+        },
+        "sans_depassement": {
+          "valeurs": {"2021": 0.788134, "2022": 0.767498, "2023": 0.771951, "2024": 0.78295, "2025": 0.794263},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "ameli_honoraires",
+          "reference": "Assurance Maladie, data.ameli.fr, jeu « honoraires », France entière (région 99, département 999), « Gynécologues médicaux et obstétriciens », « hono_sans_depassement_totaux » (extrait sources/data-ameli/extraits/honoraires-france-2021-2025-toutes-professions.csv)",
+          "date_controle": "2026-12-12"
+        }
+      },
+      "spec_pediatrie": {
+        "categories": ["Pédiatres"],
+        "depassements": {
+          "valeurs": {"2021": 0.07812, "2022": 0.083105, "2023": 0.086109, "2024": 0.093758, "2025": 0.097173},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "ameli_honoraires",
+          "reference": "Assurance Maladie, data.ameli.fr, jeu « honoraires », France entière (région 99, département 999), « Pédiatres », « depassements_totaux » (extrait sources/data-ameli/extraits/honoraires-france-2021-2025-toutes-professions.csv)",
+          "date_controle": "2026-12-12"
+        },
+        "sans_depassement": {
+          "valeurs": {"2021": 0.347764, "2022": 0.363116, "2023": 0.367122, "2024": 0.384437, "2025": 0.400292},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "ameli_honoraires",
+          "reference": "Assurance Maladie, data.ameli.fr, jeu « honoraires », France entière (région 99, département 999), « Pédiatres », « hono_sans_depassement_totaux » (extrait sources/data-ameli/extraits/honoraires-france-2021-2025-toutes-professions.csv)",
+          "date_controle": "2026-12-12"
+        }
+      },
+      "spec_psychiatrie": {
+        "categories": ["Psychiatres"],
+        "depassements": {
+          "valeurs": {"2021": 0.154343, "2022": 0.159862, "2023": 0.175153, "2024": 0.191645, "2025": 0.203308},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "ameli_honoraires",
+          "reference": "Assurance Maladie, data.ameli.fr, jeu « honoraires », France entière (région 99, département 999), « Psychiatres », « depassements_totaux » (extrait sources/data-ameli/extraits/honoraires-france-2021-2025-toutes-professions.csv)",
+          "date_controle": "2026-12-12"
+        },
+        "sans_depassement": {
+          "valeurs": {"2021": 0.676364, "2022": 0.696121, "2023": 0.732229, "2024": 0.758142, "2025": 0.80339},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "ameli_honoraires",
+          "reference": "Assurance Maladie, data.ameli.fr, jeu « honoraires », France entière (région 99, département 999), « Psychiatres », « hono_sans_depassement_totaux » (extrait sources/data-ameli/extraits/honoraires-france-2021-2025-toutes-professions.csv)",
+          "date_controle": "2026-12-12"
+        }
+      },
+      "spec_radiotherapie": {
+        "categories": ["Radiothérapeutes"],
+        "depassements": {
+          "valeurs": {"2021": 0.00976, "2022": 0.009821, "2023": 0.010149, "2024": 0.011671, "2025": 0.012904},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "ameli_honoraires",
+          "reference": "Assurance Maladie, data.ameli.fr, jeu « honoraires », France entière (région 99, département 999), « Radiothérapeutes », « depassements_totaux » (extrait sources/data-ameli/extraits/honoraires-france-2021-2025-toutes-professions.csv)",
+          "date_controle": "2026-12-12"
+        },
+        "sans_depassement": {
+          "valeurs": {"2021": 0.950133, "2022": 0.999445, "2023": 1.101191, "2024": 1.201386, "2025": 1.246411},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "ameli_honoraires",
+          "reference": "Assurance Maladie, data.ameli.fr, jeu « honoraires », France entière (région 99, département 999), « Radiothérapeutes », « hono_sans_depassement_totaux » (extrait sources/data-ameli/extraits/honoraires-france-2021-2025-toutes-professions.csv)",
+          "date_controle": "2026-12-12"
+        }
+      },
+      "imagerie": {
+        "categories": ["Radiologues", "Médecins nucléaires"],
+        "depassements": {
+          "valeurs": {"2021": 0.309718, "2022": 0.353468, "2023": 0.422758, "2024": 0.499668, "2025": 0.579333},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "calcule",
+          "source": "ameli_honoraires",
+          "reference": "Assurance Maladie, data.ameli.fr, jeu « honoraires », France entière (région 99, département 999), « Radiologues » + « Médecins nucléaires », « depassements_totaux » (extrait sources/data-ameli/extraits/honoraires-france-2021-2025-toutes-professions.csv)",
+          "date_controle": "2026-12-12",
+          "methode": "Somme des catégories de professionnels publiées."
+        },
+        "sans_depassement": {
+          "valeurs": {"2021": 2.903584, "2022": 2.902907, "2023": 3.040821, "2024": 3.142788, "2025": 3.220604},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "calcule",
+          "source": "ameli_honoraires",
+          "reference": "Assurance Maladie, data.ameli.fr, jeu « honoraires », France entière (région 99, département 999), « Radiologues » + « Médecins nucléaires », « hono_sans_depassement_totaux » (extrait sources/data-ameli/extraits/honoraires-france-2021-2025-toutes-professions.csv)",
+          "date_controle": "2026-12-12",
+          "methode": "Somme des catégories de professionnels publiées."
+        }
+      }
+    }
+  },
   "champs": {
+    "ccss_branche_maladie": {
+      "population": "assures_puma",
+      "activite": "charges_branche_maladie",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
     "ameli_prescriptions": {
       "population": "prescriptions_des_medecins_liberaux",
       "activite": "prescriptions_executees_base_remboursement",
@@ -1174,11 +1460,35 @@
         "defaut": ["population", "activite"]
       },
       "a_valider": true
+    },
+    "branche_maladie": {
+      "textes": {
+        "defaut": "comptes de la branche maladie de tous les régimes de base : outre les soins, ils comprennent les indemnités journalières, les pensions d’invalidité, les transferts à d’autres organismes et les frais de gestion ; ils ne s’ajoutent pas au diagramme.",
+        "ondam": "comptes de la branche maladie seulement : l’ONDAM comprend aussi des dépenses financées par d’autres branches (autonomie, accidents du travail et maladies professionnelles) ; les prestations dans le champ de l’ONDAM n’en sont qu’une partie."
+      },
+      "dimensions": {
+        "defaut": ["activite"],
+        "ondam": ["activite"]
+      },
+      "declaration": "ccss_branche_maladie",
+      "a_valider": true
+    },
+    "depassements": {
+      "textes": {
+        "defaut": "repère : les dépassements recensés par l’Assurance Maladie comprennent ceux perçus en clinique, que le montant du bloc ne retient pas."
+      },
+      "dimensions": {
+        "defaut": ["population"]
+      },
+      "a_valider": true
     }
   },
   "elements_detail": {
     "prescriptions": {
       "*": {"declaration": "ameli_prescriptions", "encart": "prescriptions"}
+    },
+    "depassements": {
+      "*": {"declaration": "ameli_honoraires", "encart": "depassements"}
     }
   }
 }

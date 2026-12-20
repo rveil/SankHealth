@@ -12,7 +12,7 @@ import { chargerTout, RACINE } from './aides.mjs';
 import { SAUT, demarrer, ouvrir } from './navigateur.mjs';
 import { construire, SORTIE } from '../outils/importer-reperes.mjs';
 import { versTexte } from '../outils/json.mjs';
-import { prescriptionsDuBloc } from '../src/reperes.js';
+import { prescriptionsDuBloc, depassementsDuBloc } from '../src/reperes.js';
 import { encartElement, elementDetail } from '../src/encarts.js';
 import { DIMENSIONS } from '../src/champs.js';
 
@@ -66,6 +66,26 @@ test('prescriptions : repère hors champ, avec encart de champ dans chaque vue, 
   assert.equal(prescriptionsDuBloc(donnees, 'mg', 2020, 'csbm'), null);
 });
 
+test('dépassements : égaux à l’extrait data.ameli ; part dans les honoraires ; encart de champ', () => {
+  const lignes = fs.readFileSync(path.join(RACINE, 'sources/data-ameli/extraits/honoraires-france-2021-2025-toutes-professions.csv'), 'utf8').trim().split('\n').slice(1).map(l => l.split(';'));
+  const brut = (a, cat, i) => +lignes.find(l => l[0] === String(a) && l[1] === cat && l[2] === '99')[i];
+  const D = donnees.reperes.depassements.par_bloc;
+  assert.equal(D.spec_anesthesie.depassements.valeurs[2025], Math.round(brut(2025, 'Anesthésistes-réanimateurs', 5) / 1e3) / 1e6);
+  assert.equal(D.mg.depassements.statut, 'officiel');
+  assert.equal(D.imagerie.depassements.statut, 'calcule');
+  const d = depassementsDuBloc(donnees, 'spec_anesthesie', 2025, 'csbm');
+  assert.ok(Math.abs(d.part - brut(2025, 'Anesthésistes-réanimateurs', 5) / (brut(2025, 'Anesthésistes-réanimateurs', 4) + brut(2025, 'Anesthésistes-réanimateurs', 5))) < 1e-6);
+  assert.equal(d.serie.length, 5);
+  assert.equal(depassementsDuBloc(donnees, 'mg', 2026, 'csbm').exacte, false);
+  assert.equal(depassementsDuBloc(donnees, 'mg', 2025, 'organisme'), null);
+  for (const per of ['csbm', 'dcsi', 'professions', 'etablissements']) for (const id of Object.keys(D)) {
+    const e = encartElement(donnees, id, per, 'ameli_honoraires', 'depassements');
+    assert.ok(e && e.dimensions.join() === 'population', `${per} ${id}`);
+  }
+  // vue ONDAM : le montant compte aussi la clinique, pas d'encart
+  assert.equal(encartElement(donnees, 'spec_anesthesie', 'ondam', 'ameli_honoraires', 'depassements'), null);
+});
+
 test('prescriptions : onglet Détail de la fiche des généralistes', { skip: SAUT }, async t => {
   const env = await demarrer(t);
   if (!env) return;
@@ -82,6 +102,10 @@ test('prescriptions : onglet Détail de la fiche des généralistes', { skip: SA
   assert.match(l.texte, /Md€ prescrits en 2024/);
   assert.match(l.texte, /médicaments/);
   assert.match(await page.locator('#hf-panneau-fiche').textContent(), /prescriptions/i);
+  const dp = await page.evaluate(() => { const x = document.querySelector('[data-onglet-panneau="detail"] [data-ratio="depassements"]'); return x ? { dims: (x.querySelector('.hf-encart-champ p') || { dataset: {} }).dataset.ecartChamp, texte: x.textContent } : null; });
+  assert.ok(dp, 'ligne des dépassements');
+  assert.equal(dp.dims, 'population');
+  assert.match(dp.texte, /en 2024, \d+,\d\s% des honoraires \(\d+,\d\s% en 2021\)/);
   assert.deepEqual(journal.erreurs, []);
   await contexte.close();
 });

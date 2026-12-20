@@ -22,7 +22,9 @@ import { ficheMetier } from '../professions-vue.js';
 import { effectifsNoeud, remunerationsClinique } from '../effectifs.js';
 import { EncartChamp } from './encart-champ.js';
 import { encartElement, elementDetail } from '../encarts.js';
-import { prescriptionsDuBloc } from '../reperes.js';
+import { prescriptionsDuBloc, depassementsDuBloc } from '../reperes.js';
+import { comptesBranche } from '../branche-maladie.js';
+import { ComptesBranche } from './branche-maladie.js';
 import { Panneau } from './panneau.js';
 import { PRORATA } from '../filtres.js';
 import { estOrganisme, decomposerEntite, idEntiteOrganisme } from '../organismes.js';
@@ -156,7 +158,9 @@ export function contenuFiche(app, id) {
     flux, fluxTitre, couleur: app.nodeColor(n),
     // structures d'exercice coordonné : totaux publiés et repères hors champ (version 0.31.0)
     reperes: amontCsbm(S.perimetre) && !niveau2 ? reperesDuNoeud(donnees, id, S.year, n.value) : null,
-    sources: [...new Set([...(metier ? metier.sources : []), ...(effectifs ? effectifs.sources : []), ...(['cliniques', 'agg_es_priv'].includes(id) && ['csbm', 'dcsi', 'etablissements'].includes(S.perimetre) && donnees.effectifs && donnees.effectifs.non_lucratifs_ex_oqn ? [donnees.effectifs.non_lucratifs_ex_oqn.source] : []), ...(['csbm', 'dcsi', 'professions', 'etablissements'].includes(S.perimetre) ? ((remunerationsClinique(donnees, id, S.year) || {}).sources || []) : []), ...((prescriptionsDuBloc(donnees, id, S.year, S.perimetre) || {}).sources || []), ...((structureFinancement(donnees, id, S.perimetre) || {}).sources || []), ...(secteurs ? secteurs.sources : []), ...(niveau2 ? niveau2.sources : []), ...(amontCsbm(S.perimetre) ? sourcesDesReperes(donnees, id) : []), ...(finInfo ? finInfo.sources : []), ...(modes && modes.source ? [modes.source] : []), ...sourcesFiche(modele, n, texte, S.perimetre), ...sourcesOrganismes])].map(s => ({ id: s, ...donnees.sources.sources[s], ecran: s === 'ameli_prescriptions' && !texte.sources.includes(s) })).filter(s => s.libelle),
+    // comptes de la branche maladie (lot 0.79) : fiche de la Sécurité sociale
+    branche: comptesBranche(donnees, S.year, { id, perimetre: S.perimetre }),
+    sources: [...new Set([...(metier ? metier.sources : []), ...(effectifs ? effectifs.sources : []), ...(['cliniques', 'agg_es_priv'].includes(id) && ['csbm', 'dcsi', 'etablissements'].includes(S.perimetre) && donnees.effectifs && donnees.effectifs.non_lucratifs_ex_oqn ? [donnees.effectifs.non_lucratifs_ex_oqn.source] : []), ...(['csbm', 'dcsi', 'professions', 'etablissements'].includes(S.perimetre) ? ((remunerationsClinique(donnees, id, S.year) || {}).sources || []) : []), ...((prescriptionsDuBloc(donnees, id, S.year, S.perimetre) || {}).sources || []), ...((structureFinancement(donnees, id, S.perimetre) || {}).sources || []), ...((depassementsDuBloc(donnees, id, S.year, S.perimetre) || {}).sources || []), ...[(comptesBranche(donnees, S.year, { id, perimetre: S.perimetre }) || {}).source].filter(Boolean), ...(secteurs ? secteurs.sources : []), ...(niveau2 ? niveau2.sources : []), ...(amontCsbm(S.perimetre) ? sourcesDesReperes(donnees, id) : []), ...(finInfo ? finInfo.sources : []), ...(modes && modes.source ? [modes.source] : []), ...sourcesFiche(modele, n, texte, S.perimetre), ...sourcesOrganismes])].map(s => ({ id: s, ...donnees.sources.sources[s], ecran: s === 'ameli_prescriptions' && !texte.sources.includes(s) })).filter(s => s.libelle),
     // sources de vérification (version 0.28.0) et écarts signalés sur la page « Écarts et incohérences »
     verifications: verificationsDuBloc(donnees, id, S.year),
     ecartsSignales: ecartsDuBloc(donnees, id),
@@ -351,11 +355,12 @@ function ficheDuPerimetre(app, p) {
     part: ra.partPib ? pct(ra.partPib.valeur, 1) : '—', partLibelle: 'Part du PIB',
     ecarts: null, flux: lignesFin, fluxTitre: lignesFin.length ? 'Financement (publié)' : '', couleur: 'var(--accent)',
     perspective: mettreEnForme(app, { rang: null, financeurs: null, evolution: ev, bloc, ratios: ra, sourcesContexte: sourcesContexte(donnees, ra) }),
-    sources: [p === 'ondam' ? Y.enr.ondam.source : 'drees_cns', ...sourcesContexte(donnees, ra)]
+    sources: [...new Set([p === 'ondam' ? Y.enr.ondam.source : 'drees_cns', ...sourcesContexte(donnees, ra), ...[(comptesBranche(donnees, S.year, { perimetre: p, fichePerimetre: true }) || {}).source].filter(Boolean)])]
       .map(s => ({ id: s, ...(donnees.sources.sources[s] || {}) })).filter(s => s.libelle),
     verifications: regrouperVerifications(donnees, [Y.enr[p]].filter(Boolean)),
     ecartsSignales: ecartsDuBloc(donnees, PREFIXE_PERIMETRE + p),
     ondamVote: p === 'ondam' ? { v: ondamVote(donnees, S.year), renvoi: null } : null,
+    branche: comptesBranche(donnees, S.year, { perimetre: p, fichePerimetre: true }),
     perimetre: p,
   };
   void textes;
@@ -447,6 +452,12 @@ function mettreEnForme(app, x) {
     texte: `${fmt(pr.total)} prescrits en ${pr.annee}${pr.exacte ? '' : ' (dernière année publiée)'}, dont ${pr.postes.slice().sort((a, b) => b.valeur - a.valeur).slice(0, 3).map(p => `${p.libelle} ${fmt(p.valeur)}`).join(', ')}`,
     note: `Montants prescrits par ${pr.categories.length > 1 ? 'ces catégories de médecins' : 'cette catégorie de médecins'} libéraux et exécutés par d’autres professionnels, en base de remboursement : ${pr.postes.map(p => `${p.libelle} ${fmt(p.valeur)}`).join(' ; ')}. Assurance Maladie, data.ameli.fr, jeu « prescriptions ».`,
     statut: pr.statut });
+  // repère (lot 0.79) : dépassements d'honoraires de la catégorie, cabinet et clinique (data.ameli)
+  const dp = depassementsDuBloc(app.props.donnees, x.idEntite, S.year, S.perimetre);
+  if (dp) lignes.push({ id: 'depassements', libelle: 'Dépassements d’honoraires', encart: encartDe('depassements'), ecran: true,
+    texte: `${fmt(dp.valeur)} en ${dp.annee}${dp.exacte ? '' : ' (dernière année publiée)'}, ${pct(dp.part, 1)} des honoraires (${pct(dp.serie[0].part, 1)} en ${dp.serie[0].annee})`,
+    note: `Dépassements perçus en cabinet et en clinique, tous secteurs conventionnels, par ${dp.categories.length > 1 ? 'ces catégories de médecins' : 'cette catégorie de médecins'} libéraux : ${dp.serie.map(s => `${s.annee} : ${fmt(s.valeur)} (${pct(s.part, 1)})`).join(' ; ')}. Part rapportée aux honoraires totaux, dépassements compris (calculée). Assurance Maladie, data.ameli.fr, jeu « honoraires ».`,
+    statut: dp.statut });
   const ho = ra.honoraires;
   if (ho) for (const [i, h] of ho.lignes.entries()) {
     lignes.push({ encart: i ? null : encartDe('honoraires'),
@@ -586,6 +597,7 @@ export function contenusOnglets(fiche, app) {
     </div>` : null,
     fiche.reperes ? html`<${Reperes} r=${fiche.reperes} sources=${app ? app.props.donnees.sources : {}} annee=${app ? app.state.year : null} />` : null,
     fiche.organismes && app ? html`<${ParOrganisme} dec=${fiche.organismes} app=${app} />` : null,
+    fiche.branche && app ? html`<${ComptesBranche} b=${fiche.branche} sources=${app.props.donnees.sources} />` : null,
     fluxFinance ? null : flux,
   ];
   const sources = [

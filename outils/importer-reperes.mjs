@@ -58,11 +58,42 @@ function prescriptions() {
   return { postes: POSTES, par_bloc };
 }
 
+// ---- Dépassements d'honoraires des médecins libéraux (data.ameli, jeu « honoraires ») ----
+const HONO = 'sources/data-ameli/extraits/honoraires-france-2021-2025-toutes-professions.csv';
+// mêmes blocs que les prescriptions ; généralistes : ligne « Ensemble » publiée
+export const CORRESPONDANCES_HONORAIRES = { ...CORRESPONDANCES, mg: ['Ensemble des médecins généralistes'] };
+function depassements() {
+  const lignes = csv(HONO).filter(l => l.region === '99' && l.departement === '999');
+  const par_bloc = {};
+  for (const [id, cats] of Object.entries(CORRESPONDANCES_HONORAIRES)) {
+    const serie = champ => {
+      const v = {};
+      for (const a of ['2021', '2022', '2023', '2024', '2025']) {
+        const xs = cats.map(c => lignes.find(l => l.annee === a && l.profession_sante === c));
+        if (xs.some(x => !x || x[champ] === '')) throw new Error(`honoraires : ${id} ${champ} ${a} absent`);
+        v[a] = arrondi(xs.reduce((t, x) => t + Number(x[champ]), 0) / 1e9);
+      }
+      return v;
+    };
+    const ref = quoi => `Assurance Maladie, data.ameli.fr, jeu « honoraires », France entière (région 99, département 999), ${cats.map(c => `« ${c} »`).join(' + ')}, ${quoi} (extrait ${HONO})`;
+    // extrait de la consultation du 12 décembre 2026 (registre, ameli_honoraires)
+    const plusieurs = { date_controle: '2026-12-12', ...(cats.length > 1 ? { methode: 'Somme des catégories de professionnels publiées.' } : {}) };
+    par_bloc[id] = {
+      categories: cats,
+      depassements: enr(serie('depassements_totaux'), 'Md€', cats.length > 1 ? 'calcule' : 'officiel', 'ameli_honoraires', ref('« depassements_totaux »'), plusieurs),
+      sans_depassement: enr(serie('hono_sans_depassement_totaux'), 'Md€', cats.length > 1 ? 'calcule' : 'officiel', 'ameli_honoraires', ref('« hono_sans_depassement_totaux »'), plusieurs),
+    };
+  }
+  return { par_bloc };
+}
+
 // ---- Champs et encarts des éléments de ce fichier (règle de l'audit des champs) ----
 const c = (population, activite, etablissements = null, territoire = 'france_entiere', temps = 'annee') => ({ population, activite, etablissements, territoire, temps });
 export const CHAMPS = {
   // dépense prescrite par les médecins libéraux et exécutée par d'autres professionnels, en base de remboursement ;
   // France entière : métropole et cinq DROM, Mayotte comprise (fiche du jeu ; docs/recherche/data-ameli.md), hors COM
+  // comptes de la branche maladie tous régimes (CCSS, data/organismes.json) : champ de la PUMa
+  ccss_branche_maladie: c('assures_puma', 'charges_branche_maladie'),
   ameli_prescriptions: c('prescriptions_des_medecins_liberaux', 'prescriptions_executees_base_remboursement'),
 };
 const E = (textes, dimensions) => ({ textes, dimensions: { defaut: dimensions }, a_valider: true });
@@ -73,14 +104,25 @@ export const ENCARTS = {
     // la DCSi, comme la CSBM, les exclut
     ondam: 'repère hors champ : dépense prescrite par ces médecins et exécutée par d’autres (pharmacies, infirmiers, kinésithérapeutes, laboratoires, transporteurs…), en base de remboursement ; elle est déjà comptée dans les blocs de ces exécutants et, pour les indemnités journalières, dans le leur ; elle ne s’ajoute pas au montant de ce bloc.',
   }, ['population', 'activite']),
+  // comptes de la branche maladie (src/branche-maladie.js) : fiche de la Sécurité sociale (défaut) et du périmètre ONDAM
+  branche_maladie: { textes: {
+    defaut: 'comptes de la branche maladie de tous les régimes de base : outre les soins, ils comprennent les indemnités journalières, les pensions d’invalidité, les transferts à d’autres organismes et les frais de gestion ; ils ne s’ajoutent pas au diagramme.',
+    ondam: 'comptes de la branche maladie seulement : l’ONDAM comprend aussi des dépenses financées par d’autres branches (autonomie, accidents du travail et maladies professionnelles) ; les prestations dans le champ de l’ONDAM n’en sont qu’une partie.',
+  }, dimensions: { defaut: ['activite'], ondam: ['activite'] }, declaration: 'ccss_branche_maladie', a_valider: true },
+  depassements: E({ defaut: 'repère : les dépassements recensés par l’Assurance Maladie comprennent ceux perçus en clinique, que le montant du bloc ne retient pas.' }, ['population']),
 };
-export const ELEMENTS_DETAIL = { prescriptions: { '*': { declaration: 'ameli_prescriptions', encart: 'prescriptions' } } };
+export const ELEMENTS_DETAIL = {
+  prescriptions: { '*': { declaration: 'ameli_prescriptions', encart: 'prescriptions' } },
+  // champ des honoraires de l'Assurance Maladie (data/effectifs.json, « ameli_honoraires » : libéraux, tous lieux)
+  depassements: { '*': { declaration: 'ameli_honoraires', encart: 'depassements' } },
+};
 
 export function construire() {
   return {
-    description: 'Repères hors champ du lot 0.79 (outils/importer-reperes.mjs, docs/contenus-non-affiches.md) : prescriptions des médecins libéraux par poste (data.ameli) ; champs et encarts de ces éléments (règle de l’audit des champs).',
+    description: 'Repères hors champ du lot 0.79 (outils/importer-reperes.mjs, docs/contenus-non-affiches.md) : prescriptions des médecins libéraux par poste et dépassements d’honoraires par spécialité (data.ameli) ; champs et encarts de ces éléments (règle de l’audit des champs).',
     a_valider: true,
     prescriptions: prescriptions(),
+    depassements: depassements(),
     champs: CHAMPS,
     encarts: ENCARTS,
     elements_detail: ELEMENTS_DETAIL,
