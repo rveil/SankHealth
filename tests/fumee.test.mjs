@@ -65,7 +65,8 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       assert.ok(await liens.count() > 20);
       // trois périmètres et la vue « Pathologies » (version 0.46.0), deux indicateurs
       // sept depuis la version 0.75.0 : case « Professions » (groupe « Par métier »)
-      assert.equal(await page.locator('.hf-indicateur').count(), 7);
+      // huit depuis la version 0.78.0 : case « Établissements »
+      assert.equal(await page.locator('.hf-indicateur').count(), 8);
       assert.match(await indicateur('CSBM').textContent(), md(AG[DEF].csbm.valeur));
       assert.match(await indicateur('Importations').textContent(), md(modele.importations(+DEF)));
       assert.match(await page.locator('.hf-indicateurs').textContent(), /Réalisé/, 'ONDAM réalisé annoncé dans le bandeau');

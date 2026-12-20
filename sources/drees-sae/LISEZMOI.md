@@ -23,3 +23,27 @@ Champ : établissements de santé répondant à la SAE (entités géographiques)
 ## `sae-usld-lits-unites-2021-2025.csv` (version 0.78.0)
 
 Agrégats calculés le 20 décembre 2026 dans les bases statistiques de la SAE 2021 à 2025 (mêmes archives que ci-dessus, mêmes empreintes) : tables `USLD_{année}r.csv` (variable `LIT`, lits installés au 31 décembre) et `ID_{année}r.csv` (statut `STJR`), par année et statut (public, privé non lucratif, privé lucratif, total) ; indicateurs `LIT` (lits), `lignes` (entités répondant au bordereau USLD), `lignes_LIT_pos` (entités avec au moins un lit, retenu comme nombre d'unités, calculé) et leurs valeurs dans les DROM. Empreinte : `8175fbfe7e1da48c9caf764603de213fb35bcee72c5e2dab947d9b17227a1026`. Les lits calculés égalent les lits publiés de 2022 et 2024 (fiche 02 de l'édition 2026) ; en 2023 et 2025, la base actuelle diffère de quelques dizaines de lits des chiffres publiés, que le site retient. Une entité peut répondre pour plusieurs établissements géographiques : aucun décompte des USLD n'est publié.
+
+## Nombre d'établissements par département et catégorie (version 0.78.0)
+
+Fenêtre « i » du périmètre « Établissements » : table ID des mêmes archives (2021 à 2025), une ligne par établissement (entité géographique). Catégories : statut juridique regroupé `stjr` (1 public, 3 privé à but non lucratif, 2 privé à but lucratif), puis catégorie regroupée `catr` : PUB1 (CHU et CHR) ou autres publics ; PNL6 (centres de lutte contre le cancer) ou autres privés non lucratifs. Département : variable `dep` ; les codes 9A à 9F des départements d'outre-mer deviennent 971 à 976 (Saint-Pierre-et-Miquelon, 9E, sous 975, compté en France entière seulement).
+
+- extraction : `outils/extraire-sae-etablissements.py` (SHA-256 `d4ab366df6c3450e695c178fe58d7388b2fd4ed1d57f4d46979dc60594d0d493`) ;
+- extrait : `sae-etablissements-departements-2021-2025.csv` (année, département, catégorie, nombre d'établissements ; SHA-256 `d856e44e367185ebb9977bf11e6d5f449c7589e146c2ae5d93f0b9324952a630`), lu par `outils/importer-carte.mjs`, qui produit la partie « etablissements » de `data/carte.json` (catégories agrégées, régions et France entière).
+
+## Lits et places par département, catégorie et activité (version 0.78.0)
+
+Tables MCO, SSR (SMR dans la base 2025), PSY et USLD des mêmes archives, rattachées à leur département et à leur catégorie par la table ID (mêmes règles que ci-dessus). Capacités au 31 décembre, une ligne par établissement géographique :
+
+| Activité | Table | Lits | Places |
+|---|---|---|---|
+| Médecine, chirurgie, obstétrique | MCO | `LIT_MCO` (hospitalisation complète) | `PLA_MCO` (hospitalisation partielle) |
+| Soins médicaux et de réadaptation | SSR, SMR en 2025 ; ligne `GDE = SSR_TOT` (total de l'établissement) | `LIT` | `PLA` |
+| Psychiatrie | PSY ; ligne `DIS = TOT` (toutes disciplines) | `CAP_HTP` (hospitalisation à temps plein) | `CAP_HDJ` + `CAP_HDN` (hospitalisation de jour et de nuit) |
+| Soins de longue durée | USLD | `LIT` | — |
+
+Ruptures et choix : la table SSR prend le nom SMR dans la base 2025 (réforme des autorisations), avec les mêmes variables et la même ligne totale ; les totaux nationaux ne montrent pas de saut (101 271 lits en 2024, 101 116 en 2025). L'hospitalisation à domicile n'est pas reprise : sa table (HAD, variable `PLATOT`) n'est publiée dans les bases statistiques qu'à partir de 2023. Les autres capacités de psychiatrie à temps plein (placement familial, appartements thérapeutiques, centres de crise : `CAP_PFT`, `CAP_AAT`, `CAP_ACP`, `CAP_CCU`) ne sont pas reprises.
+
+- extraction : `outils/extraire-sae-lits.py` (SHA-256 `7e0fc47f4ba7d6017814b753d7a73bbceb4ba29bcb3e7293bef5f0a9ff6327f5`) ; un contrôle arrête l'extraction si un établissement figure deux fois dans une table ou manque à la table ID ;
+- extrait : `sae-lits-places-departements-2021-2025.csv` (année, département, catégorie, activité, capacité, valeur ; SHA-256 `9b1f6ba6114c3dbacc95395c8a067110c564b99a581842a5086d15ff780de189`), lu par `outils/importer-carte.mjs` (partie « etablissements › capacites » de `data/carte.json`).
+

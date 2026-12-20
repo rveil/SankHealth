@@ -137,13 +137,24 @@ export const DESCRIPTEURS = {
     }
     return null;
   },
-  // Carte de la fenêtre « i » (version 0.75.0, lot 4) : densités par profession, mode d'exercice et découpage.
+  // Carte des fenêtres « i » (version 0.75.0, lot 4 ; 0.78.0) : effectifs et densités par profession, mode
+  // d'exercice et découpage ; nombre d'établissements de santé par catégorie et découpage.
   carte: (p, donnees) => {
-    const pr = p[1] === 'professions' ? ((donnees.carte || {}).professions || [])[+p[2]] : null;
-    if (!pr || p[3] !== 'exercices') return null;
-    const ex = ({ ...(donnees.carte.exercices || {}), ...(pr.libelles_exercices || {}) })[p[4]] || humaniser(p[4]);
-    const niv = { france: 'France entière', regions: 'régions', departements: 'départements' }[p[5]] || humaniser(p[5]);
-    return { libelle: `Densité pour 100 000 habitants : ${pr.libelle} (${ex.toLowerCase()}), ${niv}`, annee: null };
+    const C = donnees.carte || {};
+    const niv = x => ({ france: 'France entière', regions: 'régions', departements: 'départements' }[x] || humaniser(x));
+    if (p[1] === 'etablissements' && p[2] === 'indicateurs') {
+      const cat = ((C.etablissements || {}).categories || []).find(c => c.id === p[3]);
+      return { libelle: `Nombre d’établissements de santé : ${cat ? cat.libelle.toLowerCase() : humaniser(p[3])}, ${niv(p[4])}`, annee: null };
+    }
+    // lits et places (version 0.78.0) : activité, capacité, catégorie élémentaire, découpage
+    if (p[1] === 'etablissements' && p[2] === 'capacites' && p[3] === 'indicateurs') {
+      const E = C.etablissements || {}, act = ((E.capacites || {}).activites || []).find(a => a.id === p[4]), cat = (E.categories || []).find(c => c.id === p[6]);
+      return { libelle: `${p[5] === 'places' ? 'Places' : 'Lits'} des établissements de santé : ${act ? act.libelle : humaniser(p[4])}, ${cat ? cat.libelle.toLowerCase() : humaniser(p[6])}, ${niv(p[7])}`, annee: null };
+    }
+    const pr = p[1] === 'professions' ? (C.professions || [])[+p[2]] : null;
+    if (!pr || p[3] !== 'indicateurs') return null;
+    const ex = ({ ...(C.exercices || {}), ...(pr.libelles_exercices || {}) })[p[5]] || humaniser(p[5]);
+    return { libelle: `${p[4] === 'effectif' ? 'Effectif' : 'Densité pour 100 000 habitants'} : ${pr.libelle} (${ex.toLowerCase()}), ${niv(p[6])}`, annee: null };
   },
   // Onglet « Effectifs » des fiches, extension (version 0.78.0) : RPPS, ADELI, Ésane, groupes de cliniques, structures.
   effectifs: (p, donnees) => {

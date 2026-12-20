@@ -28,7 +28,7 @@ const proche = (a, b, tol = 1e-6) => Math.abs(a - b) <= tol;
 
 test('modèle : quatrième périmètre, données chargées, graphe au format du site', () => {
   assert.ok(FICHIERS.includes('pathologies') && FICHIERS_JSON.includes('pathologies'));
-  assert.deepEqual(Object.keys(modele.PERIMETRES), ['csbm', 'ondam', 'dcsi', 'pathologies', 'professions']);
+  assert.deepEqual(Object.keys(modele.PERIMETRES), ['csbm', 'ondam', 'dcsi', 'pathologies', 'professions', 'etablissements']);
   const g = modele.buildGraph(2024, { perimetre: 'pathologies' });
   assert.equal(g.year, 2024);
   assert.ok(proche(g.total, D.total.total.par_annee['2024'].total, 1e-4));

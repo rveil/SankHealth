@@ -179,17 +179,87 @@ function fond(regionsDep) {
 export function ecrire(c) {
   const J = JSON.stringify;
   const bloc = (o, r) => '{\n' + Object.entries(o).map(([k, v]) => `${r}  ${J(k)}: ${J(v)}`).join(',\n') + `\n${r}}`;
-  const { fond: f, professions, ...tete } = c;
+  const { fond: f, professions, etablissements, ...tete } = c;
   const { departements, regions, encart_paris, ...fondTete } = f;
   return '{\n' + Object.entries(tete).map(([k, v]) => `  ${J(k)}: ${J(v)},`).join('\n') + '\n'
     + '  "fond": {\n' + Object.entries(fondTete).map(([k, v]) => `    ${J(k)}: ${J(v)},`).join('\n') + '\n'
     + `    "departements": ${bloc(departements, '    ')},\n    "regions": ${bloc(regions, '    ')},\n    "encart_paris": ${bloc(encart_paris, '    ')}\n  },\n`
+    + (etablissements ? `  "etablissements": ${J(etablissements)},\n` : '')
     + '  "professions": [\n' + professions.map(p => '    ' + J(p)).join(',\n') + '\n  ]\n}\n';
 }
 
 // ---- Construction ----
 const UNITES = { effectif: 'personnes', densite: 'pour 100 000 habitants' };
 const enr = (indic, par_annee, statut, reference, methode) => ({ par_annee, unite: UNITES[indic], annee: null, statut, source: SOURCE, reference, date_controle: DATE_CONTROLE, ...(methode ? { methode } : {}) });
+
+// ---- Établissements de santé (version 0.78.0, fenêtre « i » du périmètre « Établissements ») ----
+// Nombre d'établissements (entités géographiques de la SAE) par catégorie, département, région et
+// France entière ; extrait de outils/extraire-sae-etablissements.py.
+const SAE = 'sources/drees-sae/sae-etablissements-departements-2021-2025.csv';
+export const CATEGORIES_ETAB = [
+  { id: 'ensemble', libelle: 'Tous les établissements', feuilles: ['chu_chr', 'ch', 'clcc', 'espic_hors_clcc', 'prive_lucratif'] },
+  { id: 'public', libelle: 'Publics', feuilles: ['chu_chr', 'ch'], famille: 'agg_es_pub' },
+  { id: 'chu_chr', libelle: 'CHU et CHR', parent: 'public', feuilles: ['chu_chr'], famille: 'agg_es_pub' },
+  { id: 'ch', libelle: 'Centres hospitaliers et autres publics', parent: 'public', feuilles: ['ch'], famille: 'agg_es_pub' },
+  { id: 'prive_non_lucratif', libelle: 'Privés non lucratifs (dont ESPIC)', feuilles: ['clcc', 'espic_hors_clcc'], famille: 'agg_espic' },
+  { id: 'clcc', libelle: 'Centres de lutte contre le cancer', parent: 'prive_non_lucratif', feuilles: ['clcc'], famille: 'agg_espic' },
+  { id: 'espic_hors_clcc', libelle: 'Autres privés non lucratifs', parent: 'prive_non_lucratif', feuilles: ['espic_hors_clcc'], famille: 'agg_espic' },
+  { id: 'prive_lucratif', libelle: 'Cliniques privées (lucratives)', feuilles: ['prive_lucratif'], famille: 'agg_es_priv' },
+];
+function etablissements(f) {
+  const lignes = lire(SAE).replace(/\r/g, '').trim().split('\n').slice(1).map(l => l.split(';'));
+  const annees = [...new Set(lignes.map(l => l[0]))].sort();
+  const regionDe = c => (f.departements[c] || {}).region;
+  const indicateurs = {};
+  for (const cat of CATEGORIES_ETAB) {
+    const par = { france: {}, regions: {}, departements: {} };
+    for (const a of annees) { par.france[a] = { FR: 0 }; par.regions[a] = {}; par.departements[a] = {}; for (const c of Object.keys(f.departements)) par.departements[a][c] = 0; for (const r of Object.keys(f.regions)) par.regions[a][r] = 0; }
+    for (const [a, dep, c, n] of lignes) {
+      if (!cat.feuilles.includes(c)) continue;
+      par.france[a].FR += +n;
+      if (f.departements[dep]) { par.departements[a][dep] += +n; par.regions[a][regionDe(dep)] += +n; }
+    }
+    const ref = `DREES, Statistique annuelle des établissements de santé, bases statistiques, table ID (extrait ${SAE})`;
+    const methode = 'Comptage des établissements (entités géographiques) de la table ID par statut juridique regroupé et catégorie regroupée (outils/extraire-sae-etablissements.py) ; Saint-Pierre-et-Miquelon compté en France entière seulement.';
+    indicateurs[cat.id] = Object.fromEntries(Object.entries(par).map(([n, v]) => [n, { par_annee: v, unite: 'établissements', annee: null, statut: 'calcule', source: 'drees_sae_bases', reference: ref, date_controle: DATE_CONTROLE, methode }]));
+  }
+  return { a_valider: true, annees, situation: 'fin_annee', categories: CATEGORIES_ETAB.map(({ feuilles, ...c }) => c), feuilles: Object.fromEntries(CATEGORIES_ETAB.map(c => [c.id, c.feuilles])), indicateurs, capacites: capacites(f) };
+}
+
+// Lits et places (version 0.78.0) : par activité, capacité (lits, places) et catégorie élémentaire, pour les
+// départements et la France entière ; les régions, les catégories regroupées et « toutes activités » sont
+// calculées à l'affichage (src/carte.js). Extrait de outils/extraire-sae-lits.py.
+const SAE_LITS = 'sources/drees-sae/sae-lits-places-departements-2021-2025.csv';
+export const ACTIVITES_ETAB = [
+  { id: 'mco', libelle: 'Médecine, chirurgie, obstétrique (MCO)', court: 'MCO', lits: 'LIT_MCO', places: 'PLA_MCO', table: 'MCO' },
+  { id: 'smr', libelle: 'Soins médicaux et de réadaptation (SMR)', court: 'SMR', lits: 'LIT', places: 'PLA', table: 'SSR (SMR en 2025), ligne SSR_TOT' },
+  { id: 'psy', libelle: 'Psychiatrie', court: 'psychiatrie', lits: 'CAP_HTP', places: 'CAP_HDJ + CAP_HDN', table: 'PSY, ligne TOT' },
+  { id: 'usld', libelle: 'Soins de longue durée (USLD)', court: 'USLD', lits: 'LIT', places: null, table: 'USLD' },
+];
+function capacites(f) {
+  const lignes = lire(SAE_LITS).replace(/\r/g, '').trim().split('\n').slice(1).map(l => l.split(';'));
+  const annees = [...new Set(lignes.map(l => l[0]))].sort();
+  const feuilles = ['chu_chr', 'ch', 'clcc', 'espic_hors_clcc', 'prive_lucratif'];
+  const indicateurs = {};
+  for (const act of ACTIVITES_ETAB) for (const cap of ['lits', 'places']) {
+    if (cap === 'places' && !act.places) continue;
+    for (const cat of feuilles) {
+      const dep = {}, fr = {};
+      // départements sans capacité : absents (zéro)
+      for (const a of annees) { dep[a] = {}; fr[a] = { FR: 0 }; }
+      for (const [a, d, c, ac, cp, v] of lignes) {
+        if (ac !== act.id || cp !== cap || c !== cat) continue;
+        fr[a].FR += +v;
+        if (f.departements[d]) dep[a][d] = (dep[a][d] || 0) + +v;
+      }
+      const ref = `DREES, Statistique annuelle des établissements de santé, bases statistiques, table ${act.table}, variable ${cap === 'lits' ? act.lits : act.places} (extrait ${SAE_LITS})`;
+      const methode = 'Somme des capacités au 31 décembre des établissements (entités géographiques) de la catégorie, rattachés à leur département par la table ID (outils/extraire-sae-lits.py).';
+      const e = par_annee => ({ par_annee, unite: cap, annee: null, statut: 'calcule', source: 'drees_sae_bases', reference: ref, date_controle: DATE_CONTROLE, methode });
+      ((indicateurs[act.id] = indicateurs[act.id] || {})[cap] = indicateurs[act.id][cap] || {})[cat] = { departements: e(dep), france: e(fr) };
+    }
+  }
+  return { annees, activites: ACTIVITES_ETAB.map(({ id, libelle, court, lits, places, table }) => ({ id, libelle, court, variables: { table, lits, places } })), indicateurs };
+}
 
 export function construire() {
   const regionsDep = {};
@@ -227,6 +297,7 @@ export function construire() {
     a_valider: true,
     exercices: LIB_EXERCICES,
     fond: f,
+    etablissements: etablissements(f),
     professions,
   };
 }

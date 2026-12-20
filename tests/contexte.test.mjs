@@ -213,7 +213,7 @@ test('fenêtres « i » : panneaux de l’adresse, aller-retour par le lien', ()
   }
   assert.equal(tuileDuPanneau('limites'), null);
   // onglet « 3 agrégats » de la fenêtre à onglets (version 0.72.0)
-  assert.deepEqual(PANNEAUX_INFO.map(tuileDuPanneau), ['agregats', 'csbm', 'ondam', 'dcsi', 'pathologies', 'professions', 'reste_a_charge', 'importations']);
+  assert.deepEqual(PANNEAUX_INFO.map(tuileDuPanneau), ['agregats', 'csbm', 'ondam', 'dcsi', 'pathologies', 'professions', 'etablissements', 'reste_a_charge', 'importations']);
 });
 
 test('textes des fenêtres : complets, sans chiffre écrit à la main, gabarits connus', () => {

@@ -273,7 +273,7 @@ export class App extends Component {
       : p === 'ondam' && estMode(M, e0) ? M.MODES.mode(e0).parent : e0;
     const secteurs = S.secteurs && secteursPossibles(M, entite, p);
     const selection = (p === 'ondam' && (estMembre(M, S.selection) || estMode(M, S.selection))) || (p === 'ondam' && estBandeSecteur(M, S.selection)) ? null : S.selection;
-    this.setState({ perimetre: p, entite, selection, detailler: S.detailler && detaillable(M, entite, p), modes: S.modes && modesPossibles(M, entite, p), secteurs, intermediaires: S.intermediaires && p === 'csbm' });
+    this.setState({ perimetre: p, entite, selection, detailler: S.detailler && detaillable(M, entite, p), modes: S.modes && modesPossibles(M, entite, p), secteurs, intermediaires: S.intermediaires && (p === 'csbm' || p === 'etablissements') });
   };
 
   componentDidMount() {

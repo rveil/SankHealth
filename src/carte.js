@@ -203,6 +203,128 @@ export function centreDuChemin(d) {
 // Rayon d'un cercle proportionnel (surface ∝ valeur).
 export const rayon = (v, max, rmax) => (v > 0 && max > 0 ? rmax * Math.sqrt(v / max) : 0);
 
+// ---- Établissements de santé (version 0.78.0, fenêtre « i » du périmètre « Établissements ») ----
+// Nombre d'établissements de la SAE par catégorie (publics : CHU et CHR, centres hospitaliers ;
+// privés non lucratifs : CLCC, autres ; cliniques privées), département, région et France entière,
+// de 2021 à 2025 (situation de fin d'année) ; ou ce nombre pour 100 000 habitants, la population
+// étant celle qu'emploie la DREES pour les densités des médecins (effectif ÷ densité, au 1er janvier
+// de l'année suivante).
+// Indicateurs (décision de l'auteur, version 0.78.0) : nombre d'établissements et nombre de lits et places
+// (cercles proportionnels), lits et places pour 1 000 habitants (dégradé continu borné aux centiles).
+export const INDICATEURS_ETAB = { nombre: 'Établissements', capacites: 'Lits et places', densite: 'Lits et places pour 1 000 habitants' };
+export const ACTIVITE_TOUTES = 'toutes';
+export const STATUTS_ETAB = ['public', 'prive_non_lucratif', 'prive_lucratif'];
+
+function populationDe(carte, niveau, code, annee) {
+  const med = (carte.professions || []).find(p => p.id === 'medecins');
+  if (!med) return null;
+  const e = valeurDe(med, 'effectif', 'ensemble', niveau, annee, code), d = valeurDe(med, 'densite', 'ensemble', niveau, annee, code);
+  return e > 0 && d > 0 ? e / d * 1e5 : null;
+}
+
+export function choixEtablissements(carte, choix = {}, anneeVue = null) {
+  const E = carte.etablissements;
+  const cats = E.categories;
+  const categorie = cats.some(c => c.id === choix.categorie) ? choix.categorie : 'ensemble';
+  const indicateur = INDICATEURS_ETAB[choix.indicateur] ? choix.indicateur : 'nombre';
+  const niveau = NIVEAUX[choix.niveau] ? choix.niveau : 'departements';
+  const annees = E.annees.map(Number);
+  const fin = annees.includes(+choix.fin) ? +choix.fin : annees.includes(+anneeVue) ? +anneeVue : annees[annees.length - 1];
+  const avant = annees.filter(a => a < fin);
+  const debut = avant.includes(+choix.debut) ? +choix.debut : avant.length ? avant[0] : fin;
+  const territoire = choix.territoire && carte.fond[niveau][choix.territoire] ? choix.territoire : null;
+  const activites = E.capacites ? E.capacites.activites : [];
+  const activite = activites.some(a => a.id === choix.activite) ? choix.activite : ACTIVITE_TOUTES;
+  return { categorie, indicateur, niveau, fin, debut, territoire, annees, activite, situation: E.situation || 'fin_annee' };
+}
+
+export function donneesEtablissements(carte, choix = {}, anneeVue = null) {
+  const c = choixEtablissements(carte, choix, anneeVue);
+  const E = carte.etablissements, cat = E.categories.find(x => x.id === c.categorie);
+  const fond = carte.fond[c.niveau];
+  const nombre = (categorie, niveau, annee, code) => {
+    const r = E.indicateurs[categorie][niveau];
+    const v = r && r.par_annee[annee] ? r.par_annee[annee][code] : null;
+    return v == null ? null : v;
+  };
+  // lits et places : somme des catégories élémentaires et des activités choisies ; régions = somme de leurs départements
+  const K = E.capacites;
+  const departementsDe = (niveau, code) => (niveau === 'regions' ? Object.keys(carte.fond.departements).filter(d => carte.fond.departements[d].region === code) : [code]);
+  const capacite = (categorie, niveau, annee, code, quoi = ['lits', 'places']) => {
+    if (!K) return null;
+    const acts = c.activite === ACTIVITE_TOUTES ? K.activites.map(a => a.id) : [c.activite];
+    let t = 0;
+    for (const a of acts) for (const q of quoi) for (const f of E.feuilles[categorie]) {
+      const r = K.indicateurs[a] && K.indicateurs[a][q] && K.indicateurs[a][q][f];
+      if (!r) continue;
+      if (niveau === 'france') t += (r.france.par_annee[annee] || {}).FR || 0;
+      else for (const d of departementsDe(niveau, code)) t += (r.departements.par_annee[annee] || {})[d] || 0;
+    }
+    return t;
+  };
+  // densité : lits et places pour 1 000 habitants, population au 1er janvier de l'année suivante (fin d'année de la SAE)
+  const valeur = (categorie, niveau, annee, code) => {
+    if (c.indicateur === 'nombre') return nombre(categorie, niveau, annee, code);
+    const n = capacite(categorie, niveau, annee, code);
+    if (c.indicateur === 'capacites' || n == null) return n;
+    const pop = populationDe(carte, niveau, code, annee + 1);
+    return pop ? n / pop * 1e3 : null;
+  };
+  const territoires = Object.entries(fond).map(([code, t]) => ({
+    code, nom: t.nom, valeur: valeur(c.categorie, c.niveau, c.fin, code),
+    parts: c.categorie === 'ensemble' ? STATUTS_ETAB.map(s => ({ id: s, valeur: c.indicateur === 'nombre' ? nombre(s, c.niveau, c.fin, code) : capacite(s, c.niveau, c.fin, code) })) : null,
+    lits: c.indicateur === 'nombre' ? null : capacite(c.categorie, c.niveau, c.fin, code, ['lits']),
+    places: c.indicateur === 'nombre' ? null : capacite(c.categorie, c.niveau, c.fin, code, ['places']),
+  }));
+  const vals = territoires.map(t => t.valeur);
+  let echelle;
+  if (c.indicateur !== 'densite') {
+    const max = Math.max(0, ...vals.filter(v => v != null));
+    const m = arrondiLisible(max);
+    echelle = { type: 'cercles', max, reperes: [m, arrondiLisible(m / 4), arrondiLisible(m / 16)].filter((v, i, a) => v > 0 && a.indexOf(v) === i) };
+  } else {
+    echelle = { type: 'sequentiel', min: centile(vals, CENTILES[0]), max: centile(vals, CENTILES[1]) };
+    echelle.graduations = [echelle.min, (echelle.min + echelle.max) / 2, echelle.max].map(v => ({ valeur: v, texte: nf1(v) }));
+  }
+  for (const t of territoires) {
+    t.position = echelle.type === 'cercles' ? null : position(t.valeur, echelle.min, echelle.max);
+    t.sature = echelle.type !== 'cercles' && t.valeur != null && (t.valeur < echelle.min || t.valeur > echelle.max);
+  }
+  const format = c.indicateur === 'densite' ? 'densite' : 'effectif';
+  const annees = c.annees.filter(a => a >= c.debut && a <= c.fin);
+  const [nivT, codeT] = c.territoire ? [c.niveau, c.territoire] : ['france', 'FR'];
+  const nomTerritoire = c.territoire ? fond[c.territoire].nom : 'France entière';
+  const serie = (niveau, code) => annees.map(a => ({ annee: a, valeur: valeur(c.categorie, niveau, a, code) })).filter(x => x.valeur != null);
+  // tableau catégories × années, pour le territoire choisi (France entière par défaut)
+  const tableau = {
+    territoire: nomTerritoire, annees: annees.map(a => ({ annee: a, date: dateSituation(a, c.situation, true) })),
+    lignes: E.categories.map(k => ({ id: k.id, libelle: k.libelle, niveau: k.parent ? 2 : k.id === 'ensemble' ? 0 : 1, valeurs: annees.map(a => formaterValeur(valeur(k.id, nivT, a, codeT), format)) })),
+  };
+  const enr = c.indicateur === 'nombre' || !K ? E.indicateurs[c.categorie][c.niveau] : { ...K.indicateurs.mco.lits.ch.departements,
+    methode: K.indicateurs.mco.lits.ch.departements.methode + (c.indicateur === 'densite' ? ' Rapportés à la population au 1er janvier de l’année suivante qu’emploie la DREES pour les densités des médecins.' : '') };
+  const tri = [...territoires].sort((a, b) => (a.valeur == null) - (b.valeur == null) || (b.valeur || 0) - (a.valeur || 0) || a.nom.localeCompare(b.nom, 'fr'));
+  return {
+    ...c, format, uniteNombre: c.indicateur === 'nombre' ? 'établissements' : 'lits et places', uniteDensite: 'lits et places pour 1 000 habitants', courbeDepuisZero: true, activites: K ? K.activites : [],
+    libelleActivite: c.activite === ACTIVITE_TOUTES ? 'toutes activités' : ((K.activites.find(a => a.id === c.activite) || {}).court || ''), libelle: cat.libelle, categories: E.categories, territoires, tableauCarte: tri, echelle, nomTerritoire, tableau,
+    dateFin: auDate(c.fin, c.situation), dateDebut: auDate(c.debut, c.situation), ruptures: [],
+    france: valeur(c.categorie, 'france', c.fin, 'FR'),
+    courbe: { indicateur: format, france: serie('france', 'FR'), territoire: c.territoire ? { nom: nomTerritoire, points: serie(c.niveau, c.territoire) } : null },
+    sansDonnee: territoires.filter(t => t.valeur == null).map(t => t.nom),
+    statut: enr.statut, source: enr.source, methode: enr.methode,
+    unite: c.indicateur === 'nombre' ? 'établissements' : c.indicateur === 'capacites' ? 'lits et places' : 'lits et places pour 1 000 habitants',
+    aValider: !!E.a_valider,
+  };
+}
+
+export function messageEtablissements(d) {
+  const v = d.tableauCarte.filter(t => t.valeur != null);
+  if (!v.length) return `${d.libelle} : aucune valeur publiée`;
+  const haut = v[0], bas = v[v.length - 1], f = x => formaterValeur(x, d.format);
+  const u = d.indicateur === 'nombre' ? ' établissements' : d.indicateur === 'capacites' ? ' lits et places' : ' lits et places pour 1 000 habitants';
+  const act = d.indicateur === 'nombre' ? '' : ` (${d.libelleActivite})`;
+  return `${d.libelle}${act}, ${d.dateFin} : de ${f(bas.valeur)} (${bas.nom}) à ${f(haut.valeur)} (${haut.nom})${u}${d.france != null ? `, ${f(d.france)} en France entière` : ''}`;
+}
+
 // Graduations « rondes » d'un axe (version 0.78.0) : pas de 1, 2, 2,5 ou 5 × 10^n,
 // de trois à cinq graduations, bornes arrondies qui englobent [min, max].
 export function graduationsRondes(min, max) {

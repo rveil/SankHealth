@@ -54,6 +54,11 @@ export function Bandeau({ app }) {
     const t = tuileProfessions(M, S.year);
     choixPerimetre.push({ id: 'professions', libelle: M.PERIMETRES.professions.libelle, value: fmt(t.valeur), sub: t.sous });
   }
+  // vue « Établissements » (version 0.78.0) : soins des établissements de santé dans la CSBM
+  if (M.PERIMETRES.etablissements) {
+    const p = M.PERIMETRES.etablissements;
+    choixPerimetre.push({ id: 'etablissements', libelle: p.libelle, value: fmt(Y.etablissements), sub: p.indicateur });
+  }
   // Indicateurs
   const imports = app.importationsDe(S.year);
   const kpis = [

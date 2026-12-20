@@ -48,6 +48,7 @@ export function dePerimetre(libelle) {
   // vue « Professions » (version 0.75.0, vue restreinte) : la part se rapporte au
   // total du diagramme, celui des rémunérations ; la part de la CSBM vient en seconde ligne
   if (libelle === 'Professions' || libelle === 'Professionnels') return 'des rémunérations';
+  if (libelle === 'Établissements') return 'des établissements';
   return /^[AEIOUYÉ]/i.test(libelle) ? `de l'${libelle}` : `de la ${libelle}`;
 }
 
