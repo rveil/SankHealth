@@ -120,7 +120,7 @@ export function BandeauComparaison({ app }) {
   const choixRef = (val, libelle, taux, detail = null) => html`<button type="button" class="hf-ref-choix" data-reference=${val} aria-pressed=${type === val ? 'true' : 'false'}
     title=${detail} aria-label=${detail ? `${detail}${taux != null ? ' (' + pctEcart(taux) + ')' : ''}` : null}
     disabled=${val === 'inflation' && inflation == null} onClick=${() => app.setState({ reference: val })}>${libelle}${taux != null ? html` (<span class="hf-num">${pctEcart(taux)}</span>)` : null}</button>`;
-  return html`<div class="hf-bandeau hf-comparaison" role="status">
+  return html`<div class="hf-bandeau hf-comparaison">
     <div class="hf-ref" role="group" aria-label="Couleur des flux\u00a0: croissance comparée à">
       <span class="hf-ref-titre">Couleur des flux\u00a0: croissance comparée à</span>
       ${choixRef('inflation', 'l’inflation', inflation)}${choixRef('total', noms.agregat.le, agregatPct)}${noms.filtre && C.agregatFiltre ? choixRef('filtre', noms.filtre.le, filtrePct, noms.filtre.detail) : null}
@@ -197,7 +197,7 @@ function FilAriane({ app, filtres, fiche }) {
         ${interieure ? html`<li key=${'sel-' + interieure.id} aria-current="location">${interieure.libelle}</li>` : null}
       </ol>
     </nav>${parSecteur && !interieure ? html`<span class="hf-ariane-secteur"> par secteur</span>` : null}
-    <span class="hf-ariane-montant" role="status"> : <span class="hf-num">${montantAriane}</span> <span class=${'hf-statut ' + statutAriane}>${LIBELLES_STATUT[statutAriane]}</span></span>
+    <span class="hf-ariane-montant"> : <span class="hf-num">${montantAriane}</span> <span class=${'hf-statut ' + statutAriane}>${LIBELLES_STATUT[statutAriane]}</span></span>
     ${caseSecteurs ? html`<label class="hf-case-secteurs" title="Remplace le découpage des médecins par leurs secteurs (secteur 1, secteur 2 Optam, secteur 2 hors Optam ; estimation)">
       <input type="checkbox" checked=${cocheeSecteurs} onChange=${app.basculerSecteurs} data-case="secteurs" /> Par secteur conventionnel</label>` : null}
   </div>`;
@@ -213,7 +213,7 @@ export function Scene({ app, diagramme, fiche, filtreFiche, ficheRepliee, dePeri
   const nSel = selId && g ? g.nodes[selId] || null : null;
   const zoomSel = !!selId && zoomUtile(M, S, g, selId);
   // annonce aux lecteurs d'écran : le focus reste sur le bloc sélectionné
-  const annonce = nSel ? `« ${nSel.label} » sélectionné${zoomSel ? ' ; Entrée à nouveau pour zoomer' : ''}.${fiche ? ' Fiche ouverte.' : ''}` : '';
+  const annonce = nSel ? `« ${nSel.label} »${nSel.value != null ? ` (${fmt(nSel.value)})` : ''} sélectionné${zoomSel ? ' ; Entrée à nouveau pour zoomer' : ''}.${fiche ? ' Fiche ouverte.' : ''}` : '';
   const tableau = S.panneau === 'tableau' && !S.integre;
   // version 0.80.0 (revue d'ergonomie, B1 et M7) : dès 1 024 px, la colonne de la fiche est réservée, avec
   // un mode d'emploi tant que rien n'est sélectionné : le dessin ne se redessine pas à la sélection

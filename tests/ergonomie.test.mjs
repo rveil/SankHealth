@@ -141,13 +141,14 @@ test('M7 et M5 : panneau latéral à 1 024 px ; « Essentiel » : texte replié,
         await page.waitForSelector('#hf-panneau-fiche .hf-financeurs');
         const m = await page.evaluate(() => {
           const f = document.getElementById('hf-panneau-fiche'), r = f.getBoundingClientRect();
-          const barres = [...f.querySelectorAll('[data-onglet-panneau="essentiel"] .hf-financeurs .hf-barre-fin, .hf-onglet-panneau:not([hidden]) .hf-financeurs .hf-barre-fin')].filter(b => b.offsetParent);
+          // barre empilée et sa légende (retour de l'auteur : une barre unique à 100 %)
+          const barres = [...f.querySelectorAll('.hf-onglet-panneau:not([hidden]) .hf-financeurs :is(.hf-parts-barre, .hf-parts-legende)')].filter(b => b.offsetParent);
           const d = document.querySelector('.hf-diagramme').getBoundingClientRect();
           return { fixe: getComputedStyle(f).position === 'fixed', bas: r.bottom, gauche: r.left, barres: barres.map(b => b.getBoundingClientRect().bottom), dessin: d.right, texte: getComputedStyle(f.querySelector('#hf-fiche-texte')).webkitLineClamp };
         });
         assert.equal(m.fixe, false, `${w} ${q} : panneau latéral, pas de feuille basse`);
         assert.ok(m.dessin <= m.gauche + 1 && m.dessin >= 600, `${w} ${q} : dessin à gauche du panneau (${m.dessin} px)`);
-        assert.ok(m.barres.length >= 1 && m.barres.every(b => b <= m.bas), `${w} ${q} : financement visible sans défiler`);
+        assert.ok(m.barres.length === 2 && m.barres.every(b => b <= m.bas), `${w} ${q} : financement visible sans défiler (${m.barres} ; ${m.bas})`);
         assert.equal(m.texte, '2', 'texte replié sur deux lignes');
       }
       // « Lire la suite » déplie le texte
@@ -179,10 +180,17 @@ test('M3, M8, M9 : annonces, cibles du pied, focus rendu au bloc à la fermeture
     // sélection (région de la sélection), puis zoom (région de la vue)
     await page.locator('[data-noeud="fam_ville"]').focus();
     await page.keyboard.press('Enter');
-    await page.waitForFunction(() => [...document.querySelectorAll('p[role="status"]')].some(p => /« Soins de ville » sélectionné.*Fiche ouverte/.test(p.textContent)));
+    await page.waitForFunction(() => [...document.querySelectorAll('p[role="status"]')].some(p => /« Soins de ville » \([^)]+\) sélectionné.*Fiche ouverte/.test(p.textContent)));
     await page.keyboard.press('Enter');
     await page.waitForFunction(() => /Zoom sur « Soins de ville »/.test(document.getElementById('hf-annonce-vue').textContent));
     assert.match(await annonce(), /Zoom sur/);
+    // arbitrages du 20 décembre : le montant du fil d'Ariane et le bandeau de comparaison ne sont plus des
+    // régions d'annonce ; la comparaison est dite en une phrase courte
+    assert.equal(await page.locator('.hf-ariane-montant[role], .hf-comparaison[role="status"]').count(), 0);
+    const comparer = page.locator('select').filter({ has: page.locator('option', { hasText: 'aucune' }) }).first();
+    await comparer.selectOption(await comparer.evaluate(e => [...e.options].find(o => /2021/.test(o.textContent)).value));
+    await page.waitForFunction(() => /^Comparaison 2021 → \d{4}( \(prov\.\))? : [+−-][\d,]+\s% ; référence : l’inflation\.$/.test(document.getElementById('hf-annonce-vue').textContent.trim()));
+    assert.equal(await page.locator('.hf-comparaison[role]').count(), 0);
     // M9 : la croix de la fiche rend le focus au bloc
     await page.goto(env.adresse + '?entite=fam_biens');
     await page.locator('#hf-panneau-fiche').waitFor();
@@ -216,26 +224,105 @@ test('B2 au téléphone et M6 : la feuille ne recouvre pas le bloc touché, le s
       await page.touchscreen.tap(r.x + r.width / 2, r.y + Math.min(r.height / 2, 20));
       await page.waitForFunction(() => new URLSearchParams(location.search).get('isoler') === '1');
     }
-    // démo : la carte laisse voir le diagramme ; la pastille « À essayer » ne recouvre aucune autre commande
+    // démo : la carte laisse voir le diagramme
     await page.goto(env.adresse + '?demo=1');
     await page.locator('.hf-carte-parcours').waitFor();
     const hauteur = await page.locator('.hf-carte-parcours').evaluate(e => e.getBoundingClientRect().height / innerHeight);
     assert.ok(hauteur <= 0.33, `carte : ${Math.round(hauteur * 100)} % de l’écran`);
-    for (let i = 0; i < 6; i++) {
-      await page.waitForTimeout(1700);
-      const recouvre = await page.evaluate(() => {
-        const p = document.querySelector('.hf-repere .hf-fleche-texte');
-        if (!p || !p.offsetParent || document.querySelector('.hf-repere').style.display === 'none') return null;
-        const r = p.getBoundingClientRect();
-        const points = [[r.left + 2, r.top + 2], [r.right - 2, r.bottom - 2], [(r.left + r.right) / 2, (r.top + r.bottom) / 2]];
-        const commandes = points.flatMap(([x, y]) => document.elementsFromPoint(x, y)).map(e => e.closest('button, a[href], select, input, [role="button"]')).filter(Boolean);
-        return [...new Set(commandes)].map(e => e.textContent.trim().slice(0, 30));
-      });
-      if (recouvre) assert.ok(recouvre.length <= 1, `étape ${i + 1} : la pastille recouvre ${recouvre.join(', ')}`);
-      const suivant = page.getByRole('button', { name: 'Suivant →' });
-      if (!(await suivant.count())) break;
-      await suivant.click();
+    assert.deepEqual(journal.erreurs, []);
+  } finally { await env.fermer(); }
+});
+
+test('M6 : à chaque étape de la démo, la pastille « À essayer », animée, ne recouvre aucune autre commande (390, 1024, 1440 px)', { skip: SAUT, timeout: 300000 }, async t => {
+  const env = await demarrer(t);
+  if (!env) return;
+  try {
+    for (const opt of [playwright.devices['iPhone 13'], { viewport: { width: 1024, height: 768 } }, { viewport: { width: 1440, height: 900 } }]) {
+      const { page, contexte, journal } = await ouvrir(env, { ...opt, volet: 'replie' });
+      const nom = opt.viewport ? opt.viewport.width : 'téléphone';
+      for (let i = 1; i <= 8; i++) {
+        await page.goto(env.adresse + '?demo=' + i);
+        await page.waitForSelector('[data-noeud]');
+        await page.waitForTimeout(1800);
+        // relevés sur une période de l'animation : la pastille oscille
+        for (let k = 0; k < 4; k++) {
+          const recouvre = await page.evaluate(() => {
+            const b = document.querySelector('.hf-repere'), p = b && b.querySelector('.hf-fleche-texte');
+            if (!p || b.style.display === 'none') return [];
+            const h = b.getBoundingClientRect(), r = p.getBoundingClientRect();
+            const touche = (a, c) => a.left < c.right && c.left < a.right && a.top < c.bottom && c.top < a.bottom;
+            const out = new Set();
+            for (let x = 0; x < 4; x++) for (let y = 0; y < 3; y++) {
+              for (const e of document.elementsFromPoint(r.left + 2 + (r.width - 4) * x / 3, r.top + 2 + (r.height - 4) * y / 2)) {
+                const c = e.closest('button, a[href], select, input, [role="button"], [role="tab"]');
+                // la commande désignée (sous le halo) n'est pas comptée
+                if (c && !c.closest('.hf-repere') && !touche(c.getBoundingClientRect(), h)) out.add((c.getAttribute('aria-label') || c.textContent).trim().slice(0, 40));
+              }
+            }
+            return [...out];
+          });
+          assert.deepEqual(recouvre, [], `${nom}, étape ${i} : la pastille recouvre ${recouvre.join(', ')}`);
+          await page.waitForTimeout(280);
+        }
+      }
+      assert.deepEqual(journal.erreurs, []);
+      await contexte.close();
+    }
+  } finally { await env.fermer(); }
+});
+
+test('Essentiel : financement en barre empilée à 100 % ; « Ce que finance ce bloc » pour un financeur ; espacement unique des sections', { skip: SAUT, timeout: 180000 }, async t => {
+  const env = await demarrer(t);
+  if (!env) return;
+  try {
+    const { page, contexte, journal } = await ouvrir(env, { viewport: { width: 1440, height: 900 }, volet: 'replie', reducedMotion: 'reduce' });
+    const parts = cle => page.evaluate(k => {
+      const s = document.querySelector(`#hf-panneau-fiche [data-parts="${k}"]`);
+      if (!s) return null;
+      const barre = s.querySelector('.hf-parts-barre'), segs = [...barre.querySelectorAll('.hf-parts-seg')];
+      const rb = barre.getBoundingClientRect();
+      return {
+        n: segs.length, largeurs: segs.map(x => x.getBoundingClientRect().width), total: rb.width, ecarts: segs.length - 1,
+        legende: s.querySelectorAll('.hf-parts-legende li').length, nom: barre.getAttribute('aria-label'), role: barre.getAttribute('role'),
+        anciennes: s.querySelectorAll('.hf-barre-fin').length, zoom: !!s.querySelector('.hf-parts-zoom'),
+      };
+    }, cle);
+    for (const [q, cle, min] of [['?entite=agg_med&detail=off', 'financement', 3], ['?entite=secu', 'finance', 3], ['?entite=amc', 'finance', 3], ['?entite=secu&detail=off', 'finance', 6]]) {
+      await page.goto(env.adresse + q);
+      await page.waitForSelector(`#hf-panneau-fiche [data-parts="${cle}"]`);
+      const p = await parts(cle);
+      assert.ok(p.n >= min, `${q} : ${p.n} segments`);
+      assert.equal(p.legende, p.n, `${q} : une ligne de légende par segment`);
+      assert.equal(p.anciennes, 0, `${q} : plus de barres séparées`);
+      assert.equal(p.role, 'img');
+      assert.match(p.nom, /: [\d,]+\s% \([\d,]+\s[MG]?[Md]*€?/, `${q} : nom accessible avec parts et montants`);
+      // la barre entière est remplie (100 %), aux écarts de 2 px près entre segments
+      const somme = p.largeurs.reduce((a, b) => a + b, 0) + 2 * p.ecarts;
+      assert.ok(Math.abs(somme - p.total) < 1.5, `${q} : segments = barre (${somme} ; ${p.total})`);
+      if (cle === 'finance') assert.ok(p.zoom, `${q} : lien pour zoomer`);
+    }
+    // le lien zoome sur le financeur
+    await page.goto(env.adresse + '?entite=amc');
+    await page.locator('.hf-parts-zoom').click();
+    await page.waitForFunction(() => new URLSearchParams(location.search).get('isoler') === '1' && new URLSearchParams(location.search).get('entite') === 'amc');
+    // un offreur n'a pas la section des financeurs
+    await page.goto(env.adresse + '?entite=agg_med&detail=off');
+    await page.waitForSelector('#hf-panneau-fiche [data-parts="financement"]');
+    assert.equal(await page.locator('#hf-panneau-fiche [data-parts="finance"]').count(), 0);
+    // espacement : un seul jeton entre les sections, dans tous les onglets
+    for (const onglet of ['essentiel', 'evolution', 'detail', 'effectifs']) {
+      const b = page.locator(`#hf-panneau-fiche [data-onglet="${onglet}"]`);
+      if (!(await b.count())) continue;
+      await b.click();
+      const ecarts = await page.evaluate(o => {
+        const p = document.querySelector(`[data-onglet-panneau="${o}"]`), jeton = parseFloat(getComputedStyle(p).getPropertyValue('--espace-section'));
+        const enfants = [...p.children].filter(e => e.offsetParent && !e.matches('.rubrique, .a-valider, .hf-onglet-titre-impression'));
+        return { jeton, marges: enfants.slice(1).filter(e => !(e.previousElementSibling && e.previousElementSibling.matches('.rubrique, .hf-onglet-titre-impression'))).map(e => parseFloat(getComputedStyle(e).marginTop)) };
+      }, onglet);
+      assert.ok(ecarts.jeton >= 20, `${onglet} : jeton d’espacement`);
+      assert.ok(ecarts.marges.every(m => m === ecarts.jeton), `${onglet} : marges ${ecarts.marges}`);
     }
     assert.deepEqual(journal.erreurs, []);
+    await contexte.close();
   } finally { await env.fermer(); }
 });

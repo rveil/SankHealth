@@ -39,7 +39,7 @@ import { etatDeLAdresse, restaurerLAdresse, completerLAdresse, suivreLAdresse } 
 import { FenetreColonne } from './arborescence.js';
 import { NEUTRE } from './couleurs.js';
 import { palette as paletteDuStyle, couleurDuStyle, neutreDuStyle, opaciteDuStyle, habillageDuStyle } from './styles-dessin.js';
-import { fmt } from '../format.js';
+import { fmt, pctEcart } from '../format.js';
 import { gabarit } from '../donnees.js';
 import { anneeDesDonnees, estMembre, detaillable, estMode, modesPossibles, estIntermediaire, secteursPossibles, estBandeSecteur } from '../etat.js';
 import {
@@ -532,7 +532,12 @@ export class App extends Component {
     for (const [champ, titre] of [['activeFin', 'financeur'], ['activeOff', 'offreur'], ['activeGroup', 'destination']]) {
       if (avant[champ] !== S[champ]) msgs.push(S[champ] ? `Filtre ${titre} : ${libelleNoeudFiltre(M, S[champ])}.` : `Filtre ${titre} retiré.`);
     }
-    if (avant.comparer !== S.comparer) msgs.push(S.comparer ? `Comparaison avec ${S.comparer}.` : 'Comparaison retirée.');
+    // comparaison (arbitrage du 20 décembre) : une annonce courte ; le détail du bandeau reste lisible au parcours
+    const C = this.comparaison;
+    if (avant.comparer !== S.comparer && !S.comparer) msgs.push('Comparaison retirée.');
+    else if (S.comparer && C && (avant.comparer !== S.comparer || avant.reference !== S.reference || avant.year !== S.year)) {
+      msgs.push(`Comparaison ${C.annee} → ${this.anneeVue()}${C.total && C.total.pct != null ? ` : ${pctEcart(C.total.pct)}` : ''}${C.reference ? ` ; référence : ${C.reference.type === 'inflation' ? 'l’inflation' : C.reference.nom.le}` : ''}.`);
+    }
     if (msgs.length) el.textContent = msgs.join(' ');
   }
   // Feuille basse (en deçà de 1 024 px, version 0.80.0, revue d'ergonomie B2) : la page défile pour que le
@@ -864,9 +869,11 @@ export class App extends Component {
           <h2>${TITRE_SITE}</h2>
           <p>${descriptionVue(this)}${S.impression === 'fiche' ? ' · fiche d’un bloc' : ''}</p>
         </div>
-        ${!S.impression && !S.integre && !S.presentation ? html`<${SousTitrePerimetre} app=${this} bandeau=${bandeau} />` : null}
+        ${/* bande du périmètre : entre le bandeau et la barre d'outils ; en présentation sans les commandes,
+            sous la barre, qui ne porte plus que le titre de la vue */ ''}
+        ${!S.impression && !S.integre && (!S.presentation || S.commandesPresentation) ? html`<${SousTitrePerimetre} app=${this} bandeau=${bandeau} />` : null}
         <${BarreOutils} app=${this} filtres=${filtres} dePerim=${dePerim} />
-        ${!S.impression && !S.integre && S.presentation ? html`<${SousTitrePerimetre} app=${this} bandeau=${bandeau} />` : null}
+        ${!S.impression && !S.integre && S.presentation && !S.commandesPresentation ? html`<${SousTitrePerimetre} app=${this} bandeau=${bandeau} />` : null}
 
         ${S.impression ? html`<${BandeauPerimetre} bandeau=${bandeau} pathos=${pathos} />` : null}
 

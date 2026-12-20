@@ -237,7 +237,7 @@ test('clavier, tableau des flux, exports, présentation, légende', { skip: SAUT
       await fiche.waitFor();
       assert.match(await fiche.textContent(), /Sécurité sociale, État et collectivités/);
       assert.equal((await actif()).noeud, 'secu', 'le focus reste sur le bloc');
-      assert.match(await page.locator('p[role="status"].hf-invisible').textContent(), /Sécurité sociale, État et collectivités » sélectionné ; Entrée à nouveau pour zoomer\./);
+      assert.match(await page.locator('p[role="status"].hf-invisible').textContent(), /Sécurité sociale, État et collectivités » \([^)]+\) sélectionné ; Entrée à nouveau pour zoomer\./);
       // le panneau de la fiche ne piège pas le focus : Tab y entre, puis en sort
       let entre = false, sorti = false;
       for (let i = 0; i < 200 && !sorti; i++) {

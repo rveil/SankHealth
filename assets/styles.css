@@ -218,16 +218,16 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
   0%, 100% { box-shadow: 0 0 0 2px var(--panel), 0 0 0 5px var(--accent), 0 0 0 5px transparent; }
   50% { box-shadow: 0 0 0 2px var(--panel), 0 0 0 5px var(--accent), 0 0 0 13px color-mix(in srgb, var(--accent) 28%, transparent); }
 }
-.hf-fleche { position: absolute; left: 50%; top: 100%; margin-top: 9px; transform: translateX(calc(-50% + var(--decalage, 0px))); white-space: nowrap;
+.hf-fleche { position: absolute; left: 50%; top: 100%; margin-top: calc(9px + var(--ecart, 0px)); transform: translateX(calc(-50% + var(--decalage, 0px))); white-space: nowrap;
   animation: hf-fleche 1.1s ease-in-out infinite; }
 .hf-fleche-texte { position: relative; display: block; padding: 3px 10px; border-radius: 12px; background: var(--accent); color: var(--chipActiveInk);
   font-size: 11.5px; font-weight: 700; letter-spacing: .02em; }
 .hf-fleche-texte::before { content: ''; position: absolute; left: 50%; bottom: 100%; margin-left: calc(-6px - var(--decalage, 0px)); border: 6px solid transparent; border-bottom-color: var(--accent); border-top-width: 0; }
-.hf-repere.haut .hf-fleche { top: auto; bottom: 100%; margin-top: 0; margin-bottom: 9px; }
+.hf-repere.haut .hf-fleche { top: auto; bottom: 100%; margin-top: 0; margin-bottom: calc(9px + var(--ecart, 0px)); }
 .hf-repere.haut .hf-fleche-texte::before { bottom: auto; top: 100%; border-bottom-width: 0; border-top-width: 6px; border-top-color: var(--accent); border-bottom-color: transparent; }
-@keyframes hf-fleche { 0%, 100% { margin-top: 9px; } 50% { margin-top: 15px; } }
+@keyframes hf-fleche { 0%, 100% { margin-top: calc(9px + var(--ecart, 0px)); } 50% { margin-top: calc(15px + var(--ecart, 0px)); } }
 .hf-repere.haut .hf-fleche { animation-name: hf-fleche-haut; }
-@keyframes hf-fleche-haut { 0%, 100% { margin-bottom: 9px; } 50% { margin-bottom: 15px; } }
+@keyframes hf-fleche-haut { 0%, 100% { margin-bottom: calc(9px + var(--ecart, 0px)); } 50% { margin-bottom: calc(15px + var(--ecart, 0px)); } }
 /* Fenêtre flottante (« Explorer », fiche pendant la démo) : à gauche, sans voile ;
    la carte de lecture reste à sa place. */
 .hf-fenetre.hf-flottante, .hf-fenetre.large.hf-flottante { position: fixed; z-index: 45; left: 24px; top: 150px; width: min(560px, calc(100vw - 340px - 72px)); max-height: calc(100vh - 170px); }
@@ -391,6 +391,24 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-courbe-legende .trait.plein { border-top: 1.6px solid var(--accent); }
 .hf-courbe-legende .trait.repere { border-top: 1.3px dashed var(--muted); }
 .hf-courbe-legende .cle { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; margin-right: 6px; }
+/* parts qui font 100 % (lot ergonomie) : barre empilée unique, légende dessous */
+.hf-parts-barre { display: flex; gap: 2px; height: 22px; border-radius: 4px; overflow: hidden; background: var(--panel); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.hf-parts-legende .pastille { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.hf-parts-seg { flex: 0 1 0; min-width: 3px; display: flex; align-items: center; justify-content: center; font-size: 11.5px; font-weight: 700; line-height: 1; overflow: hidden; white-space: nowrap; }
+.hf-parts-legende { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 3px; font-size: 12.5px; }
+.hf-parts-legende li { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; align-items: baseline; column-gap: 7px; }
+.hf-parts-legende .pastille { width: 10px; height: 10px; border-radius: 2px; align-self: center; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 18%, transparent); }
+.hf-parts-legende .valeur { color: var(--muted); text-align: right; }
+.hf-parts-zoom { margin-top: 8px; padding: 4px 0; font-size: 13px; }
+/* espacement des sections des fiches : un seul jeton, dans tous les onglets */
+.hf-panneau { --espace-section: 22px; }
+/* impression de la fiche : le même jeton, resserré (la fiche tient sur trois pages) */
+.hf-root.impression-fiche .hf-panneau { --espace-section: 8px; }
+.hf-root .hf-panneau .hf-onglet-panneau > * { margin-top: 0; margin-bottom: 0; }
+.hf-root .hf-panneau .hf-onglet-panneau > * + * { margin-top: var(--espace-section); }
+.hf-root .hf-panneau .hf-onglet-panneau > .rubrique { margin-bottom: 7px; }
+.hf-root .hf-panneau .hf-onglet-panneau > :is(.rubrique, .hf-onglet-titre-impression) + * { margin-top: 0; }
+.hf-root .hf-panneau .hf-onglet-panneau > .a-valider { margin-top: 6px; }
 .hf-barre-fin { display: grid; grid-template-columns: minmax(8em, 1.3fr) 2fr auto; align-items: center; gap: 8px; font-size: 12.5px; padding: 3px 0; }
 .hf-barre-fin .jauge { height: 8px; background: var(--bg2); border-radius: 4px; overflow: hidden; }
 .hf-barre-fin .jauge span { display: block; height: 100%; }
@@ -1759,6 +1777,9 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
   .hf-indicateurs .hf-ruban { flex: 1 1 100%; }
   /* huit cases (version 0.78.0) : sous 1024 px, colonnes d'au moins 118 px, le ruban défile horizontalement */
   .hf-indicateurs .hf-ruban { grid-auto-columns: minmax(118px, 1fr); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+  /* le ruban qui défile rogne ce qui dépasse : une rangée de plus, prise sur la bande, laisse passer la rangée
+     basse des congés de la case choisie (elle masque le contour haut de la bande) */
+  .hf-indicateurs .hf-ruban { padding-bottom: 1px; margin-bottom: -1px; }
   .hf-ruban .hf-famille.agregats .hf-indicateur:first-child, .hf-ruban .hf-famille.agregats .hf-famille-intitule { padding-left: 16px; }
 }
 /* la marge de page passe au ruban : toutes les cases ont les mêmes marges intérieures ; la ligne de
@@ -1924,11 +1945,20 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
    et Contraste élevé, leur contour), masque le contour haut de la bande sur toute leur largeur et le bas des
    contours latéraux de la case */
 .hf-root .hf-indicateurs .hf-indicateur.choix.actif { --conge: 8px; border-radius: var(--conge) var(--conge) 0 0; }
+/* écrans tactiles : les cases rognent ce qui dépasse (zone de toucher du « i ») ; la case choisie laisse
+   déborder ses congés */
+.hf-root .hf-indicateurs .hf-indicateur.choix.actif { overflow: visible; }
+/* dernière case d'une famille : son filet de séparation décalerait d'un pixel le contour de l'onglet */
+.hf-root .hf-indicateurs .hf-ruban .hf-famille .hf-indicateur.choix.actif { border-right-width: 0; border-left-width: 0; }
 .hf-root .hf-indicateurs .hf-indicateur.choix.actif::after {
-  content: ''; position: absolute; left: calc(-1 * var(--conge)); right: calc(-1 * var(--conge)); bottom: -1px; height: calc(var(--conge) + 1px); pointer-events: none;
+  /* ancré sous la bordure basse de la case (3 px, comptée hors de la boîte de positionnement) : les congés
+     finissent exactement sur la bande et la rangée du bas masque son contour haut */
+  content: ''; position: absolute; left: calc(-1 * var(--conge)); right: calc(-1 * var(--conge)); bottom: calc(-1px - var(--bord-case, 3px)); height: calc(var(--conge) + 1px); pointer-events: none;
   background:
-    radial-gradient(circle at 0 0, transparent calc(var(--conge) - 1px), var(--etat-bord) calc(var(--conge) - 1px), var(--etat-bord) var(--conge), var(--etat) var(--conge)) left top / var(--conge) var(--conge) no-repeat,
-    radial-gradient(circle at 100% 0, transparent calc(var(--conge) - 1px), var(--etat-bord) calc(var(--conge) - 1px), var(--etat-bord) var(--conge), var(--etat) var(--conge)) right top / var(--conge) var(--conge) no-repeat,
+    /* congés d'un pixel plus larges que --conge : leur arc part du contour latéral de la case (dernière
+       colonne) et arrive sur le contour haut de la bande (dernière rangée), sans rupture */
+    radial-gradient(circle at 0 0, transparent var(--conge), var(--etat-bord) var(--conge), var(--etat-bord) calc(var(--conge) + 1px), var(--etat) calc(var(--conge) + 1px)) left top / calc(var(--conge) + 1px) calc(var(--conge) + 1px) no-repeat,
+    radial-gradient(circle at 100% 0, transparent var(--conge), var(--etat-bord) var(--conge), var(--etat-bord) calc(var(--conge) + 1px), var(--etat) calc(var(--conge) + 1px)) right top / calc(var(--conge) + 1px) calc(var(--conge) + 1px) no-repeat,
     linear-gradient(var(--etat), var(--etat)) var(--conge) top / 1px var(--conge) no-repeat,
     linear-gradient(var(--etat), var(--etat)) calc(100% - var(--conge)) top / 1px var(--conge) no-repeat,
     linear-gradient(var(--etat), var(--etat)) left bottom / 100% 1px no-repeat;
@@ -2021,7 +2051,7 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 @media (max-width: 767px) {
   .hf-root .hf-ruban { border-bottom: 0; }
   .hf-root .hf-sous-titre { border-top: 0; }
-  .hf-root .hf-ruban .hf-indicateur:not(.actif) { background-image: linear-gradient(var(--etat-bord), var(--etat-bord)); background-size: 100% 1px; background-position: left bottom; background-repeat: no-repeat; }
+  .hf-root .hf-ruban .hf-indicateur:not(.actif) { background-image: linear-gradient(var(--etat-bord), var(--etat-bord)); background-size: 100% 1px; background-position: left bottom; background-repeat: no-repeat; background-origin: border-box; }
 }
 
 /* ==== Bandeau des périmètres et fenêtre « i » (version 0.79.0, option A retenue par l'auteur ;
