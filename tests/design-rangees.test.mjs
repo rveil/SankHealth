@@ -56,14 +56,18 @@ test('rangées du haut : sous-titre, consigne, état de la vue, contours, bandea
       }
     });
 
-    await t.test('« En savoir plus » : texte complet du périmètre, replié par défaut', async () => {
+    await t.test('« i » et « Tout savoir sur ce périmètre » : fenêtre sur la rubrique « Définition » (version 0.79.0)', async () => {
       const { contexte, page } = await ouvrirPage(env, { viewport: { width: 1440, height: 900 } }, 'perimetre=professions');
-      const bouton = page.locator('.hf-sous-titre-plus');
-      assert.equal(await bouton.getAttribute('aria-expanded'), 'false');
-      assert.ok(!(await page.locator('#hf-sous-titre-long').isVisible()));
-      await bouton.click();
-      assert.equal(await bouton.getAttribute('aria-expanded'), 'true');
-      assert.match(await page.locator('#hf-sous-titre-long').textContent(), /Salaires versés et revenus libéraux tirés des honoraires des professionnels de la CSBM \(.+Md€\sen\s\d{4}/);
+      for (const sel of ['.hf-sous-titre-info', '.hf-sous-titre-fenetre']) {
+        await page.locator(sel).click();
+        await page.getByRole('dialog').waitFor();
+        assert.equal(await page.locator('[data-info-onglet="professions"]').getAttribute('aria-selected'), 'true', sel);
+        assert.equal(await page.locator('[data-info-rubrique="definition"]').getAttribute('aria-selected'), 'true', sel);
+        assert.match(await page.locator('.hf-info-perimetre').textContent(), /Salaires versés et revenus libéraux tirés des honoraires des professionnels de la CSBM[\s\S]*\(\d+.+Md€\sen\s\d{4}/);
+        await page.keyboard.press('Escape');
+        await page.getByRole('dialog').waitFor({ state: 'detached' });
+      }
+      assert.equal(await page.locator('.hf-sous-titre-plus, #hf-sous-titre-long').count(), 0, 'plus de dépliant');
       await contexte.close();
     });
 
@@ -146,7 +150,8 @@ test('rangées du haut : sous-titre, consigne, état de la vue, contours, bandea
     });
 
     await t.test('bandeau allégé sous 1280 px : une ligne de détail par case, hauteur contenue', async () => {
-      for (const [largeur, max] of [[1024, 92], [1100, 92], [1279, 92], [1280, 122]]) {
+      // version 0.79.0 : familles en panneaux (marge de 3 à 6 px)
+      for (const [largeur, max] of [[1024, 96], [1100, 96], [1279, 96], [1280, 128]]) {
         const { contexte, page } = await ouvrirPage(env, { viewport: { width: largeur, height: 900 } });
         const r = await page.evaluate(() => ({
           h: document.querySelector('.hf-indicateurs').getBoundingClientRect().height,
@@ -196,7 +201,7 @@ test('rangées du haut : sous-titre, consigne, état de la vue, contours, bandea
         await aller(env, page, 'perimetre=' + per);
         const r = await page.evaluate(() => {
           const t = document.querySelector('.hf-sous-titre-texte');
-          const cibles = [...document.querySelectorAll('.hf-sous-titre-plus, .hf-bandes .hf-consigne-boutons .hf-outil, .hf-zoom-flottant .hf-icone')].filter(b => b.offsetParent).map(b => b.getBoundingClientRect()).filter(b => b.width < 43.5 || b.height < 43.5).length;
+          const cibles = [...document.querySelectorAll('.hf-sous-titre-fenetre, .hf-bandes .hf-consigne-boutons .hf-outil, .hf-zoom-flottant .hf-icone')].filter(b => b.offsetParent).map(b => b.getBoundingClientRect()).filter(b => b.width < 43.5 || b.height < 43.5).length;
           return { lignes: Math.round(t.getBoundingClientRect().height / parseFloat(getComputedStyle(t).lineHeight)), deborde: t.scrollWidth - t.clientWidth, petites: cibles };
         });
         assert.ok(r.lignes <= 2, `${per} : ${r.lignes} lignes`);

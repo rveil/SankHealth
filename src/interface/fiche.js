@@ -640,6 +640,9 @@ export function contenusOnglets(fiche, app) {
       <div class="rubrique">Écarts signalés</div>
       <ul>${fiche.ecartsSignales.map(e => html`<li><a href=${'ecarts.html#' + e.id}>${e.titre}</a> <span class="hf-perspective-note">(${e.rubrique.toLowerCase()})</span></li>`)}</ul>
     </div>` : null,
+    // raccourci vers la rubrique « Méthode et sources » de la fenêtre du périmètre (version 0.79.0)
+    app && !app.state.integre && app.props.modele.PERIMETRES[app.state.perimetre] ? html`<p class="hf-fiche-perimetre"><button type="button" class="hf-lien" aria-haspopup="dialog" data-fiche-perimetre=${app.state.perimetre}
+      onClick=${() => app.setState({ panneau: 'info-' + app.state.perimetre, rubrique: 'sources' })}>Méthode et sources du périmètre ${app.props.modele.PERIMETRES[app.state.perimetre].libelle} <span aria-hidden="true">›</span></button></p>` : null,
     // signaler une erreur sur ce bloc (version 0.74) : courriel prérempli
     app ? html`<${LienSignaler} app=${app} bloc=${fiche.titre} identifiant=${fiche.id} montant=${fiche.montant} statut=${fiche.statut ? LIBELLES_STATUT[fiche.statut] : ''} />` : null,
   ];

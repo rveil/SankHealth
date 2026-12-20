@@ -43,7 +43,7 @@ test('bandeau : aucun recouvrement entre cases, boutons « i » et intitulés de
         const { page, journal, contexte } = await ouvrir(env, { viewport: { width: w, height: 900 }, volet: 'replie', reducedMotion: 'reduce' });
         for (const q of ['', '?perimetre=professions', '?perimetre=etablissements']) {
           await page.goto(env.adresse + q);
-          await page.waitForSelector('.hf-indicateurs .hf-tuile-info');
+          await page.waitForSelector('.hf-indicateurs .hf-indicateur');
           await page.evaluate(() => document.fonts.ready);
           assert.deepEqual(await page.evaluate(mesurer), [], `${w} px ${q || 'arrivée'}`);
         }
@@ -71,7 +71,8 @@ test('bandeau : huit cases de même largeur à 1920, 1440, 1280 et 1024 px ; hau
       // huit depuis la version 0.78.0 : case « Établissements » (groupe « Par offreur de soins »)
       assert.equal(m.larg.length, 8, `${w} px : huit cases`);
       assert.ok(Math.max(...m.larg) - Math.min(...m.larg) <= 2, `${w} px : largeurs ${m.larg.map(Math.round).join(', ')}`);
-      if (w === 1440) assert.ok(m.h <= 107.5, `hauteur du bandeau à 1440 px : ${m.h}`);
+      // version 0.79.0 : familles en panneaux séparés par 6 px du fond de la page (au plus 112 px)
+      if (w === 1440) assert.ok(m.h <= 112, `hauteur du bandeau à 1440 px : ${m.h}`);
       await contexte.close();
     }
   } finally { await env.fermer(); }

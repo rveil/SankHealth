@@ -1,5 +1,7 @@
 # Design des rangées du haut et du groupe flottant (version 0.78.0)
 
+> Suite (version 0.79.0) : bandeau sans pastilles, « i » unique dans la bande, dépliant « En savoir plus » remplacé par la rubrique « Définition » de la fenêtre « i » ; voir `docs/design-079.md`.
+
 Décision de l’auteur (décembre 2026) : option **B3**, après des maquettes comparées (fonds alternés, deux plans, barre en trois sections, fonds alternés inversés, puis trois variantes de B). Les maquettes et leurs captures sont restées hors de l’historique de la branche principale (branche `claude/design-rangees`). Code : `assets/styles.css` (section « Rangées du haut »), `src/interface/zone-diagramme.js` (`SousTitrePerimetre`, groupe flottant), `src/interface/app.js` ; tests : `tests/design-rangees.test.mjs`.
 
 ## 1. Diagnostic (0.78.0 en préparation, comparée à la 0.77.0)
