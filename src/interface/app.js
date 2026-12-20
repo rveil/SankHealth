@@ -224,7 +224,7 @@ export class App extends Component {
     const apres = isoler && entite ? entite : null;
     const change = avant !== apres;
     if (!change) transitionFondu(this);
-    else if (apres && !(avant && cheminDe(M, avant).some(c => c.id === apres))) transitionZoom(this, id || apres, true);
+    else if (apres && !(avant && cheminDe(M, avant, S.perimetre).some(c => c.id === apres))) transitionZoom(this, id || apres, true);
     else transitionZoom(this, null, false);
     this.setState({ ...e, hoverNode: null, yOver: {}, ...(change ? { z: 1, px: 0, py: 0 } : {}) });
   }

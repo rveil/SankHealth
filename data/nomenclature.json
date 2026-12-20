@@ -37,6 +37,16 @@
     {"id": "ecart_ondam_so_etab_depasse", "libelle": "Déficit hospitalier et autres écarts", "court": "Déficit et autres", "colonne": 0},
     {"id": "ecart_non_reparti", "libelle": "Non réparti (profils < 100 %)", "colonne": 3}
   ],
+  "familles_offreurs": {
+    "a_valider": true,
+    "note": "Premier niveau de la colonne des offreurs de soins (version 0.80.0) : trois familles, sommes exactes des blocs qu’elles regroupent. Les transports sanitaires sont rangés en soins de ville, comme dans l’ONDAM.",
+    "perimetres": ["csbm", "dcsi", "ondam", "professions"],
+    "familles": [
+      {"id": "fam_etablissements", "libelle": "Établissements de santé", "court": "Établissements", "couleur": "#15807c", "blocs": ["agg_es_pub", "agg_espic", "agg_es_priv"]},
+      {"id": "fam_ville", "libelle": "Soins de ville", "court": "Ville", "couleur": "#7d5aa0", "blocs": ["agg_med", "agg_paramed", "agg_exercice_coordonne", "agg_biologie", "agg_transport", "ecart_ondam_so_ville_reste"]},
+      {"id": "fam_biens", "libelle": "Biens médicaux", "court": "Biens médicaux", "couleur": "#d98a3c", "blocs": ["agg_pharma", "agg_biens"]}
+    ]
+  },
   "perimetres": [
     {
       "id": "csbm",

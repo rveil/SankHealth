@@ -247,6 +247,8 @@ export function identifiantsConnus(modele) {
     // nœuds d'écart de la vue ONDAM (ancrage dans l'adresse des étapes des parcours, version 0.45.0)
     modele.ID_ECART_ONDAM, ...modele.SO.flatMap(so => ['reste', 'depasse'].map(sens => `ecart_ondam_${so.id}_${sens}`)),
     ...(modele.NIVEAUX ? Object.keys(modele.NIVEAUX.MEMBRES) : []),
+    // familles d'offreurs (version 0.80.0)
+    ...(modele.FAMILLES_OFFREURS ? modele.FAMILLES_OFFREURS.familles.map(f => f.id) : []),
     ...(modele.MODES ? Object.keys(modele.MODES.MODES) : []),
     ...(modele.FINANCEURS_NIV ? Object.keys(modele.FINANCEURS_NIV.NOEUDS) : []),
     ...(modele.PATHOLOGIES ? modele.PATHOLOGIES.ids() : []),

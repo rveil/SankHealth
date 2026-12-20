@@ -29,6 +29,7 @@
 // Chaque fonction renvoie les champs de l'état à changer. Module sans
 // dépendance au navigateur (testé par node --test).
 
+import { estFamilleOffreurs, familleOffreurs, familleDuBloc, perimetreAvecFamilles } from './familles-offreurs.js';
 import { filtreDe } from './niveaux-colonnes.js';
 import { estMembre, estMode, estIntermediaire, estSousFinanceur, detaillable, modesPossibles, estBandeSecteur, secteursPossibles, secteursActifs, amontCsbm } from './etat.js';
 import { intermediairesPossibles } from './vue.js';
@@ -39,7 +40,7 @@ export const VUE_ENSEMBLE = { entite: null, isoler: false, detailler: false, mod
 
 // Le bloc a-t-il des composantes (affichées d'office au zoom) ? Un membre de
 // niveau 2 et un mode n'en ont pas.
-export const aDesComposantes = (modele, id, perimetre) => !!id && !estMembre(modele, id) && !estMode(modele, id) && detaillable(modele, id, perimetre);
+export const aDesComposantes = (modele, id, perimetre) => !!id && (estFamilleOffreurs(modele, id) || (!estMembre(modele, id) && !estMode(modele, id) && detaillable(modele, id, perimetre)));
 
 // Les modes de rémunération sont-ils proposés pour ce bloc ? Offreur (ou
 // famille d'un seul offreur) qui a des modes, hors ONDAM ; pas un membre de
@@ -205,8 +206,15 @@ export function etatZoom(modele, etat, id) {
 // Chemin du bloc dans la hiérarchie de sa colonne (sans « Vue d'ensemble ») :
 // [{ id, libelle }]. Famille › type › membre ; offreur › mode ; financeur
 // composé › financeur détaillé ; famille de destinations › destination.
-export function cheminDe(modele, id) {
+export function cheminDe(modele, id, perimetre = null) {
   if (!id) return [];
+  // familles d'offreurs (version 0.80.0) : famille › bloc › type › membre, dans les périmètres qui les ont
+  if (estFamilleOffreurs(modele, id)) return [{ id, libelle: familleOffreurs(modele, id).libelle }];
+  const ch = cheminSansFamille(modele, id);
+  const fam = perimetre && perimetreAvecFamilles(modele, perimetre) && ch.length ? familleDuBloc(modele, ch[0].id) : null;
+  return fam ? [{ id: fam.id, libelle: fam.libelle }, ...ch] : ch;
+}
+function cheminSansFamille(modele, id) {
   // bande d'un secteur (version 0.54.0) : chemin par secteur, famille ›
   // secteur › type › membre (« Médecins libéraux › Secteur 2 Optam ›
   // Médecins spécialistes › Oto-rhino-laryngologie »)
@@ -227,7 +235,7 @@ export function cheminDe(modele, id) {
 // montrer le niveau quitté, qui reste sélectionné. Les intermédiaires
 // affichés le restent.
 export function etatRemonter(modele, etat, id) {
-  const ch = cheminDe(modele, etat.entite);
+  const ch = cheminDe(modele, etat.entite, etat.perimetre);
   const i = ch.findIndex(c => c.id === id);
   const enfant = i >= 0 && i < ch.length - 1 ? ch[i + 1].id : null;
   const modes = !!(enfant && estMode(modele, enfant) && modesProposes(modele, id, etat.perimetre));
@@ -251,7 +259,7 @@ export function etatRemonter(modele, etat, id) {
 export function etatClicVide(modele, etat) {
   if (etat.isoler && etat.entite) {
     if (etat.selection) return { selection: null };
-    const ch = cheminDe(modele, etat.entite);
+    const ch = cheminDe(modele, etat.entite, etat.perimetre);
     if (ch.length > 1) {
       const parent = ch[ch.length - 2].id;
       const modes = estMode(modele, etat.entite) && modesProposes(modele, parent, etat.perimetre);
@@ -313,7 +321,7 @@ export function zoomUtile(modele, etat, graphe, id) {
 // « Établissements publics et ESPIC »), comme sa fiche.
 export function cheminAffiche(modele, id, graphe, perimetre) {
   const nodes = graphe && graphe.nodes;
-  return cheminDe(modele, id).map(c => {
+  return cheminDe(modele, id, perimetre).map(c => {
     const n = nodes && nodes[c.id];
     return n && n.label && (perimetre === 'ondam' || n.kind === 'ecart' || c.libelle === c.id) ? { ...c, libelle: n.label } : c;
   });

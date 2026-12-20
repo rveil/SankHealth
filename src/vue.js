@@ -50,6 +50,7 @@ import { filtrerGraphe, contraintesDeLaVue } from './filtres.js';
 import { combiner } from './statut.js';
 import { estIntermediaire, secteursActifs, secteursDuMembre, PERIMETRE_PROFESSIONS, estBlocMetier } from './etat.js';
 import { niveauAffiche, filtreDe, noeudsDuFiltre, parentDansColonne, COLONNES_NIVEAUX } from './niveaux-colonnes.js';
+import { estFamilleOffreurs, familleOffreurs, perimetreAvecFamilles, regrouperEnFamilles } from './familles-offreurs.js';
 
 // Secteurs conventionnels : graphe à construire pour la vue (version 0.54.0).
 // Renvoie { e (état équivalent pour le reste des options), secteurs }.
@@ -218,6 +219,8 @@ function contraintesDesFiltres(modele, e, g, f) {
 // membre sans montant cette année est représenté par les membres de son offreur.
 export function noeudsDeLEntite(modele, g, id) {
   if (g.nodes[id] || !modele.NIVEAUX) return [id];
+  // famille d'offreurs (version 0.80.0) : ses blocs affichés
+  if (estFamilleOffreurs(modele, id)) { const b = familleOffreurs(modele, id).blocs.filter(x => g.nodes[x]); return b.length ? b : [id]; }
   // bloc décomposé de la colonne des professions : ses descendants affichés
   if (estBlocMetier(modele, id)) { const d = modele.METIERS.descendants(id, g); return d.length ? d : [id]; }
   const N = modele.NIVEAUX;
@@ -248,6 +251,12 @@ function noeudEntite(modele, base, baseEntite, id) {
   if (!id) return null;
   const n = base.nodes[id] || baseEntite.nodes[id];
   if (n) return n;
+  // famille d'offreurs zoomée (version 0.80.0) : somme de ses blocs
+  if (estFamilleOffreurs(modele, id)) {
+    const f = familleOffreurs(modele, id), ns = noeudsDeLEntite(modele, base, id).map(x => base.nodes[x]).filter(Boolean);
+    if (!ns.length) return null;
+    return { id, label: f.libelle, court: f.court, kind: 'acteur', col: 1, cat: ns[0].cat, color: f.couleur, famille: true, blocs: ns.map(x => x.id), value: ns.reduce((t, x) => t + x.value, 0), prov: combiner(...ns.map(x => x.prov)), synthese: true };
+  }
   // bloc ventilé par secteur : somme de ses bandes ; bande du chemin par
   // secteur : somme de ses composantes du même secteur
   const SE = modele.SECTEURS;
@@ -317,7 +326,27 @@ export function grapheDeLaVue(modele, e, annee = e.year) {
     ? modele.buildGraph(annee, optionsDeLaVue(modele, { ...e, entite: parentE, secteurs: true, selection: null }).opts)
     : e.entite && !base.nodes[e.entite] && (e.detailler || opts.secteurs)
       ? modele.buildGraph(annee, optionsDeLaVue(modele, { ...e, detailler: false, secteurs: false, sansSecteurs: true }).opts) : base;
-  return { base, baseEntite, graphe, entite: noeudEntite(modele, base, baseEntite, e.entite), filtres: f, filtre: actif, forces, opts, detail, niveaux };
+  const entite = noeudEntite(modele, base, baseEntite, e.entite);
+  // familles d'offreurs (version 0.80.0) : colonne des offreurs à son premier niveau (ni détaillée, ni
+  // filtrée sur un offreur, ni centrée sur un bloc de la colonne) : les blocs cèdent la place à leur famille
+  if (familles(modele, e, opts, f, base)) {
+    const r = regrouperEnFamilles.bind(null, modele);
+    return { base: r(base), baseEntite: baseEntite === base ? r(base) : r(baseEntite), graphe: r(graphe), entite: entite && base.nodes[entite.id] && estFamilleOffreurs(modele, entite.id) ? entite : (e.entite && estFamilleOffreurs(modele, e.entite) ? r(base).nodes[e.entite] || entite : entite), filtres: f, filtre: actif, forces, opts, detail, niveaux, familles: true };
+  }
+  return { base, baseEntite, graphe, entite, filtres: f, filtre: actif, forces, opts, detail, niveaux };
+}
+
+// La vue montre-t-elle les familles d'offreurs (version 0.80.0) ? Périmètre concerné, colonne des
+// offreurs non détaillée, sans filtre d'offreur, sans zoom ni sélection sur un bloc de la colonne
+// (un zoom sur une famille montre ses blocs).
+export function familles(modele, e, opts, f, base) {
+  if (!perimetreAvecFamilles(modele, e.perimetre) || opts.detailOff || f.offreur) return false;
+  const ent = e.entite;
+  if (!ent) return true;
+  if (estFamilleOffreurs(modele, ent)) return !e.isoler;
+  const N = modele.NIVEAUX, MO = modele.MODES;
+  const dansColonne = (N && N.niveauDe(ent) != null) || (MO && MO.estMode(ent)) || (base.nodes[ent] && base.nodes[ent].col === 1) || (modele.SECTEURS && modele.SECTEURS.bande(ent));
+  return !dansColonne;
 }
 
 // Vue « Pathologies » (lot 5, version 0.46.0, src/pathologies.js) : le graphe

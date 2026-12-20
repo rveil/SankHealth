@@ -139,6 +139,8 @@ export function creerModele(donnees) {
   // forme courte d'un nœud d'écart, quand la place manque (version 0.38.0)
   const COURT_ECART = Object.fromEntries(N.noeuds_ecart.filter(e => e.court).map(e => [e.id, e.court]));
   const PERIMETRES = Object.fromEntries(N.perimetres.map(p => [p.id, p]));
+  // familles d'offreurs (version 0.80.0) : premier niveau de la colonne des offreurs (src/familles-offreurs.js)
+  const FAMILLES_OFFREURS = N.familles_offreurs || null;
   const PROFESSIONS = N.professions.map(p => ({ id: p.id, label: p.libelle, actorIds: p.offreurs.slice() }));
   const IMPORTS = E.parts_importees.valeurs;
   const DESTINATIONS = E.destinations.map(d => ({ id: d.id, label: d.libelle, group: d.famille, importPart: IMPORTS[d.id] }));
@@ -828,7 +830,7 @@ export function creerModele(donnees) {
   }
 
   return {
-    YEARS, DEFAULT_YEAR, PATHOLOGIES, METIERS, NIVEAUX, MODES, SECTEURS, FINANCEURS_NIV, FINANCEURS, FIN_IDS, FIN_DETAIL, SECU_SET, CATS, GROUPS, DESTINATIONS, ACTEURS, PERIMETRES, PROFESSIONS,
+    YEARS, DEFAULT_YEAR, PATHOLOGIES, METIERS, NIVEAUX, MODES, SECTEURS, FINANCEURS_NIV, FINANCEURS, FIN_IDS, FIN_DETAIL, SECU_SET, CATS, GROUPS, DESTINATIONS, ACTEURS, PERIMETRES, PROFESSIONS, FAMILLES_OFFREURS,
     AGG_ACTEURS, AGG_DEST, AGG_ACTEUR_MAP, ANCIENNES_DEST, SO, ID_NON_REPARTI, ID_EXCEDENT, ID_ECART_ONDAM, estEcartOndam,
     IMPORTS, IMPORTS_F, PROFILS, ONDAM_FINANCEUR, TOTAL_REGROUPEMENT,
     buildGraph, buildBase, buildOndam, importations, importationsFourchette, ecartsProfils, sourcesEmploi,
