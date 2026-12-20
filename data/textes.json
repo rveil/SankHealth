@@ -260,7 +260,7 @@
     "gestes": [
       {"geste": "Survol ou Tab", "effet": "les flux du bloc et leurs montants", "essentiel": true, "a_valider": true},
       {"geste": "Clic, toucher ou Entrée", "effet": "sélectionner le bloc, sa fiche s’ouvre à côté du diagramme", "essentiel": true},
-      {"geste": "Second clic, double-clic ou Entrée à nouveau", "effet": "zoomer sur le bloc, ses flux et sa décomposition", "essentiel": true},
+      {"geste": "Second clic, double-clic ou Entrée à nouveau", "effet": "zoomer sur le bloc, ses flux et sa décomposition (au niveau le plus fin, rien de plus)", "essentiel": true, "a_valider": true},
       {"geste": "Clic dans le vide du diagramme, ou Échap", "effet": "remonter d’un cran (désélectionner, dézoomer d’un niveau, puis vue d’ensemble)", "essentiel": true},
       {"geste": "Titre d’une colonne marqué d’un chevron", "effet": "la détailler, sans zoomer", "essentiel": true, "a_valider": true},
       {"geste": "Molette ou deux doigts", "effet": "agrandir ou réduire le dessin"},

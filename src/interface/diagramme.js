@@ -499,7 +499,7 @@ export function rendreDiagramme(app) {
 // Infobulle d'action (version 0.80.0, revue d'ergonomie, B2/D3) : au survol d'un bloc (souris, stylet) et
 // au focus clavier, une pastille discrète au-dessus du bloc dit ce que fera le prochain clic. Pas au
 // toucher (la fiche porte l'indice), ni dans l'image exportée (calque marqué, retiré à l'export).
-const ACTIONS = { fiche: 'Voir la fiche', zoom: 'Zoomer', revenir: 'Revenir' };
+const ACTIONS = { fiche: 'Voir la fiche', zoom: 'Zoomer' };
 function infobulleAction(app, g, P, F) {
   const S = app.state, id = S.hoverNode, n = id && g.nodes[id];
   if (!n || app.survolTactile || S.impression || S.integre || app.action || !app.actionDuClic) return null;
