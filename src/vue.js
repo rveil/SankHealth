@@ -50,7 +50,7 @@ import { filtrerGraphe, contraintesDeLaVue } from './filtres.js';
 import { combiner } from './statut.js';
 import { estIntermediaire, secteursActifs, secteursDuMembre, PERIMETRE_PROFESSIONS, estBlocMetier } from './etat.js';
 import { niveauAffiche, filtreDe, noeudsDuFiltre, parentDansColonne, COLONNES_NIVEAUX } from './niveaux-colonnes.js';
-import { estFamilleOffreurs, familleOffreurs, perimetreAvecFamilles, regrouperEnFamilles } from './familles-offreurs.js';
+import { estFamilleOffreurs, familleOffreurs, familleDuBloc, perimetreAvecFamilles, regrouperEnFamilles } from './familles-offreurs.js';
 
 // Secteurs conventionnels : graphe à construire pour la vue (version 0.54.0).
 // Renvoie { e (état équivalent pour le reste des options), secteurs }.
@@ -63,7 +63,7 @@ function vueDesSecteurs(modele, e) {
   const SE = modele.SECTEURS;
   // « sansSecteurs » : graphe où un bloc ventilé figure entier (fiche, entité)
   if (!SE || e.sansSecteurs) return { e, secteurs: false };
-  const b = e.isoler && !e.modes && (e.perimetre === 'csbm' || e.perimetre === 'dcsi' || e.perimetre === 'etablissements') ? SE.bande(e.entite) : null;
+  const b = e.isoler && !e.modes && (e.perimetre === 'csbm' || e.perimetre === 'dcsi') ? SE.bande(e.entite) : null;
   if (b) return { e: { ...e, entite: b.base, detailler: SE.decoupable(b.base), secteurs: false }, secteurs: true };
   if (secteursActifs(modele, e)) return { e: { ...e, detailler: false }, secteurs: true };
   return { e, secteurs: secteursDuMembre(modele, e) };
@@ -78,18 +78,20 @@ function optionsDesProfessions(modele, e) {
   const r = optionsDeLaVue(modele, { ...e, perimetre: 'csbm', activeGroup: null, ...(metier ? { entite: null, isoler: false, detailler: false, selection: null } : {}) });
   const zoomMetier = metier && e.isoler ? (e.detailler ? e.entite : modele.METIERS.parentDe(e.entite)) : null;
   const { detailDest, ...opts } = r.opts;
-  return { ...r, opts: { ...opts, perimetre: PERIMETRE_PROFESSIONS, ...(zoomMetier ? { zoomMetier } : {}) }, detail: { ...r.detail, dest: false } };
+  // titre de la colonne des métiers (version 0.80.0) : hors zoom sur un métier, chaque métier cède la place à ses enfants
+  const detailMetiers = !!(e.detail && e.detail.dest) && !zoomMetier && !(metier && e.isoler);
+  return { ...r, opts: { ...opts, perimetre: PERIMETRE_PROFESSIONS, ...(zoomMetier ? { zoomMetier } : {}), ...(detailMetiers ? { detailMetiers } : {}) }, detail: { ...r.detail, dest: detailMetiers } };
 }
 
 export function optionsDeLaVue(modele, e) {
   if (e.perimetre === PERIMETRE_PROFESSIONS) return optionsDesProfessions(modele, e);
   // colonne des offreurs à trois crans (version 0.80.0) : familles, 10 blocs
   // (« detail=off »), détail (« detail=off2 ») ; le graphe n'est détaillé qu'au troisième
-  if (colonneMacro(modele, e)) e = { ...e, detail: { ...e.detail, off: e.detail.off === 2 } };
+  // (sens constant hors zoom sur un bloc de la colonne : sélection et filtre compris)
+  if (crans(modele, e)) e = { ...e, detail: { ...e.detail, off: typeof e.detail.off === 'number' && e.detail.off >= 2 } };
   const vs = vueDesSecteurs(modele, e);
   e = vs.e;
-  // établissements (version 0.78.0) : les niveaux de détail de la CSBM
-  const csbm = e.perimetre === 'csbm' || e.perimetre === 'etablissements';
+  const csbm = e.perimetre === 'csbm';
   // niveaux de détail des colonnes (version 0.70.0, src/niveaux-colonnes.js) :
   // celui de la vue (nœud filtré), plus un si la colonne est détaillée (bascule du titre)
   const niv = { fin: niveauAffiche(modele, e, 'fin'), off: niveauAffiche(modele, e, 'off'), dest: niveauAffiche(modele, e, 'dest') };
@@ -193,7 +195,12 @@ export function optionsDeLaVue(modele, e) {
 // graphe changent quand la colonne est détaillée), { detaille } si la colonne
 // est détaillée et que cela change la vue.
 export function bascules(modele, e) {
-  if (e.perimetre === 'pathologies') return null;
+  // vue « Pathologies » (version 0.80.0) : seul le titre des groupes a un niveau plus fin (hors zoom)
+  if (e.perimetre === 'pathologies') {
+    const possible = !(e.isoler && e.entite && modele.PATHOLOGIES && modele.PATHOLOGIES.estNoeud(e.entite));
+    const d = !!(e.detail && e.detail.fin);
+    return { fin: { possible, detaille: possible && d, suivant: !d }, off: { possible: false, detaille: false, suivant: false }, dest: { possible: false, detaille: false, suivant: false } };
+  }
   const r = {};
   for (const { cle } of COLONNES_NIVEAUX) {
     const avec = JSON.stringify(optionsDeLaVue(modele, { ...e, detail: { ...e.detail, [cle]: true } }).opts);
@@ -206,9 +213,18 @@ export function bascules(modele, e) {
     const d = e.detail && e.detail.off;
     const o = v => JSON.stringify(optionsDeLaVue(modele, { ...e, detail: { ...e.detail, off: v } }).opts);
     const fin = o(2) !== o(true);
-    r.off = d === 2 ? { possible: true, detaille: true, suivant: false, plus: false }
+    // zoom sur une famille (déjà au niveau de ses blocs) : deux crans, blocs → détail
+    if (e.isoler && estFamilleOffreurs(modele, e.entite)) r.off = d ? { possible: fin, detaille: fin, suivant: false, plus: false } : { possible: fin, detaille: false, suivant: 2, plus: true };
+    else r.off = d === 2 ? { possible: true, detaille: true, suivant: false, plus: false }
       : d ? { possible: true, detaille: true, suivant: fin ? 2 : false, plus: fin }
         : { possible: true, detaille: false, suivant: true, plus: true };
+  } else if (r.off && crans(modele, e)) {
+    // bloc sélectionné ou zoomé, filtre (colonne au niveau des blocs, du bloc zoomé ou du nœud filtré) :
+    // deux crans, ce niveau → un niveau de plus
+    const d = e.detail && e.detail.off;
+    const o = v => JSON.stringify(optionsDeLaVue(modele, { ...e, detail: { ...e.detail, off: v } }).opts);
+    const fin = o(2) !== o(true);
+    r.off = d === 2 ? { possible: fin, detaille: fin, suivant: false, plus: false } : { possible: fin, detaille: false, suivant: 2, plus: true };
   }
   return r;
 }
@@ -233,7 +249,13 @@ function contraintesDesFiltres(modele, e, g, f) {
 export function noeudsDeLEntite(modele, g, id) {
   if (g.nodes[id] || !modele.NIVEAUX) return [id];
   // famille d'offreurs (version 0.80.0) : ses blocs affichés
-  if (estFamilleOffreurs(modele, id)) { const b = familleOffreurs(modele, id).blocs.filter(x => g.nodes[x]); return b.length ? b : [id]; }
+  // (ou leurs types, membres et catégories, colonne détaillée)
+  if (estFamilleOffreurs(modele, id)) {
+    const f = familleOffreurs(modele, id), M = modele.AGG_ACTEUR_MAP;
+    const blocDe = n => M[n.id] || (n.membreDe && (M[n.membreDe] || n.membreDe)) || n.id;
+    const b = Object.values(g.nodes).filter(n => n.col === 1 && n.kind !== 'financeur' && n.kind !== 'dest' && f.blocs.includes(blocDe(n))).map(n => n.id);
+    return b.length ? b : [id];
+  }
   // bloc décomposé de la colonne des professions : ses descendants affichés
   if (estBlocMetier(modele, id)) { const d = modele.METIERS.descendants(id, g); return d.length ? d : [id]; }
   const N = modele.NIVEAUX;
@@ -301,7 +323,7 @@ function noeudEntite(modele, base, baseEntite, id) {
 // (en-tête « Intermédiaires » du diagramme). Mémorisé par modèle et par vue.
 const memoIntermediaires = new WeakMap();
 export function intermediairesPossibles(modele, e, annee = e.year) {
-  if ((e.perimetre !== 'csbm' && e.perimetre !== PERIMETRE_PROFESSIONS && e.perimetre !== 'etablissements') || !e.isoler || !e.entite) return false;
+  if ((e.perimetre !== 'csbm' && e.perimetre !== PERIMETRE_PROFESSIONS) || !e.isoler || !e.entite) return false;
   if (estIntermediaire(modele, e.entite)) return true;
   const cle = JSON.stringify([annee, e.entite, e.detailler, e.modes, e.detail, e.activeFin, e.activeOff, e.activeGroup]);
   if (!memoIntermediaires.has(modele)) memoIntermediaires.set(modele, new Map());
@@ -362,13 +384,18 @@ export function familles(modele, e, opts) {
 // qu'une famille (un bloc, un type, un membre, un mode ou une bande de secteur
 // fixent le niveau de la colonne).
 export function colonneMacro(modele, e) {
-  const per = e.perimetre === PERIMETRE_PROFESSIONS ? 'professions' : e.perimetre;
-  if (!perimetreAvecFamilles(modele, per) || filtreDe(modele, e, 'off')) return false;
-  const ent = e.entite;
-  if (!ent || estFamilleOffreurs(modele, ent)) return true;
+  if (!crans(modele, e) || filtreDe(modele, e, 'off')) return false;
+  return !(e.entite && !estFamilleOffreurs(modele, e.entite) && dansLaColonne(modele, e.entite));
+}
+// La colonne des offreurs suit-elle ses crans (version 0.80.0) ? Dans les périmètres qui ont des
+// familles, « detail=off » (cran des dix blocs) n'ajoute aucun niveau au-delà des blocs ; seul « off2 »
+// détaille d'un niveau, quelle que soit la vue (sélection, filtre ou zoom sur un bloc compris).
+export function crans(modele, e) {
+  return perimetreAvecFamilles(modele, e.perimetre === PERIMETRE_PROFESSIONS ? 'professions' : e.perimetre);
+}
+function dansLaColonne(modele, id) {
   const N = modele.NIVEAUX, MO = modele.MODES;
-  const dansColonne = (N && N.niveauDe(ent) != null) || (MO && MO.estMode(ent)) || modele.ACTEURS.some(a => a.id === ent) || (modele.SECTEURS && modele.SECTEURS.bande(ent));
-  return !dansColonne;
+  return !!((N && N.niveauDe(id) != null) || (MO && MO.estMode(id)) || modele.ACTEURS.some(a => a.id === id) || familleDuBloc(modele, id) || (modele.SECTEURS && modele.SECTEURS.bande(id)));
 }
 
 // Vue « Pathologies » (lot 5, version 0.46.0, src/pathologies.js) : le graphe
@@ -379,11 +406,13 @@ export function colonneMacro(modele, e) {
 function grapheDesPathologies(modele, e, annee) {
   const P = modele.PATHOLOGIES;
   const zoom = e.isoler && e.entite && P.estNoeud(e.entite) ? e.entite : null;
-  const graphe = modele.buildGraph(annee, { perimetre: 'pathologies', zoom });
+  // titre de la colonne des groupes (version 0.80.0) : hors zoom, les groupes cèdent la place à leurs enfants
+  const detailGroupes = !zoom && !!(e.detail && e.detail.fin);
+  const graphe = modele.buildGraph(annee, { perimetre: 'pathologies', zoom, ...(detailGroupes ? { detailGroupes } : {}) });
   const base = graphe; // graphe de la vue, zoom compris (pas de filtre dans cette vue)
   const entite = e.entite && P.estNoeud(e.entite) ? (graphe.nodes[e.entite] || P.noeudDe(e.entite, annee)) : null;
-  const opts = { perimetre: 'pathologies', ...(zoom ? { zoom } : {}) };
-  return { base, baseEntite: base, graphe, entite, filtres: filtresActifs(modele, e), filtre: !!zoom, forces: [], opts, detail: { fin: false, off: false, dest: false }, annee: graphe.year };
+  const opts = { perimetre: 'pathologies', ...(zoom ? { zoom } : {}), ...(detailGroupes ? { detailGroupes } : {}) };
+  return { base, baseEntite: base, graphe, entite, filtres: filtresActifs(modele, e), filtre: !!zoom, forces: [], opts, detail: { fin: detailGroupes, off: false, dest: false }, annee: graphe.year };
 }
 
 // Libellé des filtres actifs (« financeur : Ménages · destination : Salaires »).
@@ -400,6 +429,7 @@ export function libelleFiltres(modele, f, libelleEntite) {
 // Libellé court d'un nœud filtrable (puces des filtres actifs, version 0.70.0) :
 // forme courte des données quand elle existe, sinon le libellé.
 export function libelleCourtFiltre(modele, id) {
+  if (estFamilleOffreurs(modele, id)) return familleOffreurs(modele, id).court;
   const x = [...modele.FINANCEURS, ...modele.FIN_DETAIL, ...modele.ACTEURS].find(n => n.id === id);
   if (x && (x.short || x.court)) return x.short || x.court;
   const F = modele.FINANCEURS_NIV, N = modele.NIVEAUX;
@@ -415,6 +445,8 @@ export function libelleNoeudFiltre(modele, id) {
   if (modele.NIVEAUX && modele.NIVEAUX.estMembre(id)) return modele.NIVEAUX.libelleDe(id);
   // bloc de la colonne des professions (version 0.75.0)
   if (modele.METIERS && modele.METIERS.estNoeud(id)) return modele.METIERS.libelle(id);
+  // famille d'offreurs (version 0.80.0)
+  if (estFamilleOffreurs(modele, id)) return familleOffreurs(modele, id).libelle;
   return id;
 }
 
@@ -431,9 +463,6 @@ export const ARTICLES_PERIMETRES = {
     filtre: { le: 'les dépenses remboursées par pathologie filtrées', de: 'des dépenses remboursées par pathologie filtrées', a: 'aux dépenses remboursées par pathologie filtrées', court: 'Dépenses remboursées par pathologie filtrées' } },
   // vue « Professions » (version 0.75.0) : le total du diagramme est celui de la CSBM
   professions: { le: 'la CSBM', de: 'de la CSBM', a: 'à la CSBM', court: 'CSBM', accord: 'e', filtre: { le: 'la CSBM filtrée', de: 'de la CSBM filtrée', a: 'à la CSBM filtrée', court: 'CSBM filtrée' } },
-  // vue « Établissements » (version 0.78.0) : soins des établissements de santé dans la CSBM
-  etablissements: { le: 'les soins des établissements', de: 'des soins des établissements', a: 'aux soins des établissements', court: 'Établissements', accord: 's',
-    filtre: { le: 'les soins des établissements filtrés', de: 'des soins des établissements filtrés', a: 'aux soins des établissements filtrés', court: 'Établissements filtrés' } },
 };
 export function nomsReferences(modele, e) {
   const t = ARTICLES_PERIMETRES[e.perimetre] || ARTICLES_PERIMETRES.csbm;

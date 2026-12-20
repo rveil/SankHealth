@@ -154,8 +154,9 @@ test('remonter : fil d’Ariane (niveau quitté sélectionné) ; clic dans le vi
   assert.deepEqual(etatClicVide(M, avec({ entite: 'ch', isoler: true, detailler: true, selection: 'ch_70_150' })), { selection: null });
   // fiche du bloc zoomé : dézoom d'un niveau, avec la fiche du niveau au-dessus (rien n'est sélectionné)
   assert.deepEqual(etatClicVide(M, membre), { entite: 'ch', isoler: true, detailler: true, modes: false, intermediaires: false, selection: null });
-  // au sommet : la vue d'ensemble
-  assert.deepEqual(etatClicVide(M, avec({ entite: 'agg_es_pub', isoler: true, detailler: true })), VUE_ENSEMBLE);
+  // version 0.80.0 : la famille d'offreurs, cran au-dessus du bloc ; au sommet, la vue d'ensemble
+  assert.deepEqual(etatClicVide(M, avec({ entite: 'agg_es_pub', isoler: true, detailler: true })), { entite: 'fam_etablissements', isoler: true, modes: false, detailler: true, intermediaires: false, selection: null });
+  assert.deepEqual(etatClicVide(M, avec({ entite: 'fam_etablissements', isoler: true, detailler: true })), VUE_ENSEMBLE);
   // hors zoom : la fiche se ferme ; rien de sélectionné, rien à remonter
   assert.deepEqual(etatClicVide(M, avec({ entite: 'agg_es_pub' })), VUE_ENSEMBLE);
   assert.equal(etatClicVide(M, avec({})), null, 'rien de sélectionné : aucun changement');
@@ -252,6 +253,10 @@ test('navigateur : transition de zoom (décorative, brève, supprimée en mouvem
             }
           }))).observe(document.body, { childList: true, subtree: true });
         });
+        // au cran des dix blocs (version 0.80.0)
+        await page.locator('[data-bascule="off"][role="button"]').click();
+        await page.locator('[data-noeud="agg_es_pub"]').waitFor();
+        await page.evaluate(() => { window.__calques = []; });
         await page.locator('[data-noeud="agg_es_pub"]').click();
         await dessinAJour(page);
         await page.locator('[data-noeud="agg_es_pub"]').click();

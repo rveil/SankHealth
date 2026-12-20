@@ -10,8 +10,10 @@
 // indemnités journalières, médico-social, FIR, autres prises en charge)
 // restent des blocs propres. Un zoom sur une famille montre ses blocs, avec
 // leurs seuls flux (règle des entités représentées par leurs descendants,
-// src/vue.js) ; le zoom sur un bloc continue comme avant. Le périmètre
-// « Établissements » n'a pas ce niveau (une seule famille).
+// src/vue.js) ; le zoom sur un bloc continue comme avant. Le titre de la
+// colonne a trois crans : familles, dix blocs (« detail=off »), détail des
+// blocs (« detail=off2 ») ; deux en ONDAM, dont les postes ne se décomposent
+// pas. Le filtre des offreurs accepte une famille (ses blocs).
 //
 // Sans dépendance au navigateur.
 
@@ -28,13 +30,20 @@ export const estIdFamille = id => typeof id === 'string' && id.startsWith(PREFIX
 export function regrouperEnFamilles(modele, g) {
   const F = modele.FAMILLES_OFFREURS;
   if (!F) return g;
+  // nœud de la colonne des offreurs → sa famille : un bloc, ou un type, un membre ou une
+  // catégorie d'un bloc (colonne détaillée), par son bloc
   const vers = {};
-  for (const f of F.familles) for (const b of f.blocs) if (g.nodes[b] && g.nodes[b].col === 1) vers[b] = f.id;
+  const blocDe = n => (modele.AGG_ACTEUR_MAP[n.id] || (n.membreDe && (modele.AGG_ACTEUR_MAP[n.membreDe] || n.membreDe)) || n.id);
+  for (const n of Object.values(g.nodes)) {
+    if (n.col !== 1 || n.kind === 'financeur' || n.kind === 'dest') continue;
+    const f = F.familles.find(x => x.blocs.includes(n.id) || x.blocs.includes(blocDe(n)));
+    if (f) vers[n.id] = f.id;
+  }
   if (!Object.keys(vers).length) return g;
   const nodes = {};
   for (const [id, n] of Object.entries(g.nodes)) if (!vers[id]) nodes[id] = n;
   for (const f of F.familles) {
-    const ns = f.blocs.filter(b => vers[b]).map(b => g.nodes[b]);
+    const ns = Object.keys(vers).filter(id => vers[id] === f.id).map(id => g.nodes[id]);
     if (!ns.length) continue;
     const ordre = Math.min(...ns.map(n => n.order ?? 0)), bloc = Math.min(...ns.map(n => n.blockOrder ?? n.order ?? 0));
     nodes[f.id] = {
@@ -50,7 +59,8 @@ export function regrouperEnFamilles(modele, g) {
   for (const l of g.links) {
     const a = vers[l.a] || l.a, b = vers[l.b] || l.b;
     if (a === l.a && b === l.b) { parCle.set(Symbol('flux'), l); continue; }
-    const cle = [a, b, l.financeur ?? '', l.group ?? '', l.kind ?? ''].join('|');
+    // le financeur ne distingue que les flux de financement (les flux vers l'aval en portent un, sans objet)
+    const cle = [a, b, l.kind === 'fin' ? l.financeur ?? '' : '', l.group ?? '', l.kind ?? ''].join('|');
     const p = parCle.get(cle);
     if (!p) { parCle.set(cle, { ...l, a, b }); continue; }
     parCle.set(cle, {

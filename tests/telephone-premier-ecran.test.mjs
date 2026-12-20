@@ -20,11 +20,12 @@ test('téléphone : ruban des tuiles, listes de l’année, dessin dans le premi
       const r = document.querySelector('.hf-ruban'), tuiles = [...r.querySelectorAll('.hf-indicateur')];
       return { n: tuiles.length, lignes: new Set(tuiles.map(x => Math.round(x.getBoundingClientRect().bottom))).size, defile: r.scrollWidth > r.clientWidth, dernier: tuiles.at(-1).textContent };
     });
-    // huit tuiles depuis la version 0.78.0 (case « Établissements »)
+    // huit tuiles depuis la version 0.78.0 (case « Établissements », indicateur clé depuis la version 0.80.0)
     assert.equal(ruban.n, 8);
     assert.equal(ruban.lignes, 1, 'une seule ligne');
     assert.ok(ruban.defile, 'le ruban défile');
-    assert.match(ruban.dernier, /Importations/, 'reste à charge et importations au bout du ruban');
+    // version 0.80.0 : « Établissements », indicateur clé, au bout du ruban
+    assert.match(ruban.dernier, /Établissements/, 'indicateurs clés au bout du ruban');
     assert.equal(await debordement(page), 0);
     // année et comparaison : deux listes, les puces masquées
     const annee = page.locator('#hf-annee');
@@ -39,8 +40,8 @@ test('téléphone : ruban des tuiles, listes de l’année, dessin dans le premi
     assert.ok(await page.locator('.hf-consigne-texte').isVisible());
     assert.ok(await page.locator('[data-bande="legende"]').isVisible() && await page.locator('[data-bande="sources"]').isVisible());
     const reserve = await page.locator('.hf-bandes').boundingBox();
-    await page.locator('[data-noeud="agg_med"]').dispatchEvent('click');
-    await page.waitForFunction(() => new URLSearchParams(location.search).get('entite') === 'agg_med');
+    await page.locator('[data-noeud="fam_ville"]').dispatchEvent('click');
+    await page.waitForFunction(() => new URLSearchParams(location.search).get('entite') === 'fam_ville');
     // le fil d'Ariane remplace la consigne dans la même bande ; les boutons restent
     const bandeau = await page.locator('.hf-bandes').boundingBox();
     assert.equal(Math.round(bandeau.height), Math.round(reserve.height));

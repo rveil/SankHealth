@@ -67,8 +67,10 @@ for (const [nom, changes] of CAS) {
 
 test('filtre financeur : la colonne des financeurs égale son financement, son aval au prorata', () => {
   const y = modele.DEFAULT_YEAR;
-  const base = grapheDeLaVue(modele, etat()).graphe;
-  const g = grapheDeLaVue(modele, etat({ activeFin: 'menages' })).graphe;
+  // au cran des dix blocs (version 0.80.0 : la vue d'ensemble montre les familles d'offreurs)
+  const blocs = { detail: { fin: false, off: true, dest: false } };
+  const base = grapheDeLaVue(modele, etat(blocs)).graphe;
+  const g = grapheDeLaVue(modele, etat({ ...blocs, activeFin: 'menages' })).graphe;
   assert.ok(Math.abs(g.total - base.nodes.menages.value) < TOL, 'total = financement des ménages');
   // part des ménages dans les recettes d'un offreur appliquée à chacun de ses flux sortants
   const off = 'agg_pharma';

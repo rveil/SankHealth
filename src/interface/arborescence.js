@@ -46,7 +46,7 @@ export function Arbre({ noeuds, ouvrir, libelle, arbre = true }) {
 }
 
 // Titre d'une colonne : « Postes de dépenses » pour les offreurs hors CSBM.
-export const titreColonne = (c, perimetre) => (perimetre === 'professions' && c.id === 'offreurs' ? 'Lieu et mode d’exercice' : perimetre === 'professions' && c.id === 'destinations' ? 'Métiers (tous modes d’exercice)' : c.id === 'offreurs' && perimetre !== 'csbm' && perimetre !== 'etablissements' ? 'Postes de dépenses' : c.titre);
+export const titreColonne = (c, perimetre) => (perimetre === 'professions' && c.id === 'offreurs' ? 'Lieu et mode d’exercice' : perimetre === 'professions' && c.id === 'destinations' ? 'Métiers (tous modes d’exercice)' : c.id === 'offreurs' && perimetre !== 'csbm' ? 'Postes de dépenses' : c.titre);
 // Phrase des niveaux de zoom d'une arborescence de colonne.
 export function phraseNiveaux(contenu) {
   const n = contenu.niveaux.length;
@@ -78,7 +78,10 @@ export function FenetreColonne({ app, fermer }) {
         ${niveaux ? html`<p class="hf-colonne-niveaux">${niveaux}</p>` : null}
         ${contenu.intro ? html`<p class="hf-perspective-note">${contenu.intro}</p>` : null}
         <p class="hf-perspective-note" data-bascule-explication="">${arbre
-          ? 'Le titre de la colonne, au-dessus du diagramme, est un bouton : un clic détaille la colonne d’un niveau par rapport à la vue affichée (chevron ⌄), un second clic revient au niveau précédent (chevron ›). Sans niveau plus fin dans la vue, c’est un titre simple : zoomez ou filtrez pour aller plus loin.'
+          ? (c.id === 'offreurs' && contenu.niveaux[0] === 'famille d’offreurs'
+            // familles d'offreurs (version 0.80.0) : trois crans
+            ? 'Le titre de la colonne, au-dessus du diagramme, est un bouton à crans : un clic passe des familles aux blocs, un deuxième au détail des blocs, un troisième revient aux familles (chevron › tant qu’un niveau plus fin existe, ⌄ au dernier cran ; en ONDAM, deux crans). Sans niveau plus fin dans la vue, c’est un titre simple : zoomez ou filtrez pour aller plus loin.'
+            : 'Le titre de la colonne, au-dessus du diagramme, est un bouton : un clic détaille la colonne d’un niveau par rapport à la vue affichée (chevron ⌄), un second clic revient au niveau précédent (chevron ›). Sans niveau plus fin dans la vue, c’est un titre simple : zoomez ou filtrez pour aller plus loin.')
           : 'L’en-tête de la colonne n’apparaît, au-dessus du diagramme, que dans les vues où elle peut s’afficher (sélection ou zoom d’un des blocs ci-dessous) : c’est un bouton, un clic l’insère (chevron ⌄), un second clic la retire (chevron ›). Ailleurs, la colonne et son en-tête sont masqués, et leur place revient aux libellés des autres colonnes.'}</p>
       </div>
       <div class="corps">

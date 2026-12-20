@@ -376,6 +376,7 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-barre-fin { display: grid; grid-template-columns: minmax(8em, 1.3fr) 2fr auto; align-items: center; gap: 8px; font-size: 12.5px; padding: 3px 0; }
 .hf-barre-fin .jauge { height: 8px; background: var(--bg2); border-radius: 4px; overflow: hidden; }
 .hf-barre-fin .jauge span { display: block; height: 100%; }
+.hf-composition .hf-lien { text-align: left; }
 /* Lecture par organisme (lot 5) */
 .hf-explorer-section h4 { font-size: 12.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 10px 0 2px; }
 .hf-explorer-ligne .part.champ { color: var(--muted); font-size: 12px; text-align: right; }
@@ -467,6 +468,11 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-ariane li { display: inline; }
 .hf-ariane li + li::before { content: "›"; content: "›" / ""; margin: 0 5px; color: var(--muted); }
 .hf-ariane li[aria-current] { font-weight: 700; }
+/* fil long (version 0.80.0) : au téléphone, les premiers niveaux se replient en « … » (libellé gardé pour les lecteurs d'écran) */
+@media (max-width: 767px) {
+  .hf-ariane-replie .hf-ariane-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .hf-ariane-replie .hf-lien::before { content: "…"; content: "…" / ""; }
+}
 .hf-ariane .hf-lien { font-size: inherit; position: relative; }
 /* cible des liens du fil d'Ariane : 24 px de haut, 44 px au toucher (le bandeau s'agrandit d'autant), sans changer la hauteur des lignes */
 .hf-ariane .hf-lien::after { content: ''; position: absolute; inset: -5px -3px; }

@@ -438,8 +438,8 @@ function etablissementsFrance() {
   const ref = 'DREES, Statistique annuelle des établissements de santé, bases statistiques (data/carte.json, somme des catégories, France entière)';
   return {
     a_valider: true,
-    etablissements: enr(etab, 'établissements', 'calcule', 'drees_sae_bases', ref + ' : établissements (entités géographiques) de la table ID'),
-    lits_places: enr(lp, 'lits et places', 'calcule', 'drees_sae_bases', ref + ' : lits et places au 31 décembre, MCO, SMR, psychiatrie et USLD, hors hospitalisation à domicile'),
+    etablissements: enr(etab, 'établissements', 'calcule', 'drees_sae_bases', ref + ' : établissements (entités géographiques) de la table ID', { methode: 'Somme, pour la France entière, des établissements des six catégories de la carte (CHU et CHR, centres hospitaliers, CLCC, autres privés non lucratifs aux tarifs publics, privés non lucratifs aux tarifs privés, privés lucratifs).' }),
+    lits_places: enr(lp, 'lits et places', 'calcule', 'drees_sae_bases', ref + ' : lits et places au 31 décembre, MCO, SMR, psychiatrie et USLD, hors hospitalisation à domicile', { methode: 'Somme, pour la France entière, des lits et des places des quatre activités (MCO, SMR, psychiatrie, USLD) et des six catégories de la carte.' }),
   };
 }
 

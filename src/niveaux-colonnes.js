@@ -9,9 +9,14 @@
 //     complémentaires › branches, régimes, dispositifs, organismes) ;
 //     offreurs 3 (familles › types › détail de chaque type) ; destinations 2 ;
 //   - DCSi : offreurs 3 ; financeurs et destinations 1 ;
-//   - ONDAM, Pathologies : 1 (pas de détail).
-// Adresse : « detail=fin,off » (les colonnes détaillées) ; « fin3 », écrit
-// par une version de travail, se lit comme « fin ».
+//   - ONDAM, Pathologies : 1.
+// Version 0.80.0 : dans la vue d'ensemble, la colonne des offreurs part des
+// familles d'offreurs (src/familles-offreurs.js), un cran au-dessus de ces
+// niveaux (bascules de src/vue.js) ; le titre des groupes de pathologies et
+// celui des métiers ont aussi un niveau plus fin.
+// Adresse : « detail=fin,off » (les colonnes détaillées), « off2 » pour le
+// troisième cran des offreurs ; « fin3 », écrit par une version de travail,
+// se lit comme « fin ».
 //
 // Filtres : un nœud par colonne, à n'importe quel niveau de son arborescence
 // (la même que src/arborescences.js, reconstruite ici depuis le modèle pour
@@ -19,6 +24,8 @@
 // nœud choisi.
 //
 // Module sans dépendance au navigateur (testé par node --test).
+
+import { estFamilleOffreurs, familleOffreurs, perimetreAvecFamilles } from './familles-offreurs.js';
 
 export const COLONNES_NIVEAUX = [
   { cle: 'fin', colonne: 'financeurs', titre: 'Financeurs', objet: 'les financeurs' },
@@ -28,8 +35,6 @@ export const COLONNES_NIVEAUX = [
 
 const MAX = {
   csbm: { fin: 3, off: 3, dest: 2 },
-  // établissements (version 0.78.0) : les niveaux de la CSBM
-  etablissements: { fin: 3, off: 3, dest: 2 },
   dcsi: { fin: 1, off: 3, dest: 1 },
   ondam: { fin: 1, off: 1, dest: 1 },
   pathologies: { fin: 1, off: 1, dest: 1 },
@@ -82,6 +87,8 @@ function racinesDuPerimetre(modele, perimetre, cle, annee) {
 // Le nœud existe-t-il dans la colonne de ce périmètre, à un niveau qu'il propose ?
 export function noeudDuPerimetre(modele, e, cle, id) {
   if (!id || !filtrePossible(e.perimetre, cle)) return false;
+  // famille d'offreurs (version 0.80.0) : dans les périmètres qui en ont
+  if (cle === 'off' && estFamilleOffreurs(modele, id)) return perimetreAvecFamilles(modele, e.perimetre);
   const r = racinesDuPerimetre(modele, e.perimetre, cle, e.year);
   if (!(r.has(id) || ancetresDansColonne(modele, cle, id).some(a => r.has(a)))) return false;
   return profondeurDansColonne(modele, cle, id) <= niveauMax(e.perimetre, cle);
@@ -91,7 +98,7 @@ export function noeudDuPerimetre(modele, e, cle, id) {
 export function filtrePossible(perimetre, cle) {
   if (perimetre === 'pathologies') return false;
   if (cle === 'fin') return perimetre !== 'ondam';
-  if (cle === 'dest') return perimetre === 'csbm' || perimetre === 'etablissements';
+  if (cle === 'dest') return perimetre === 'csbm';
   return true;
 }
 
@@ -123,6 +130,11 @@ export function filtreDe(modele, e, cle) {
 // Nœuds du graphe couverts par le filtre id : lui-même et ses descendants (un
 // membre d'un offreur détaillé, une bande de secteur : par leur bloc).
 export function noeudsDuFiltre(modele, e, cle, g, id) {
+  // famille d'offreurs (version 0.80.0) : les nœuds de ses blocs (types, membres, bandes compris)
+  if (cle === 'off' && estFamilleOffreurs(modele, id)) {
+    const blocs = familleOffreurs(modele, id).blocs;
+    return Object.values(g.nodes).filter(n => [n.id, n.membreDe, n.secteurDe].some(x => x && (blocs.includes(x) || ancetresDansColonne(modele, cle, x).some(a => blocs.includes(a))))).map(n => n.id);
+  }
   const couvre = x => !!x && (x === id || ancetresDansColonne(modele, cle, x).includes(id));
   return Object.values(g.nodes).filter(n => couvre(n.id) || couvre(n.membreDe) || couvre(n.secteurDe) || couvre(n.membreDeFinanceur)).map(n => n.id);
 }

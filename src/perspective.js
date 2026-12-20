@@ -12,6 +12,7 @@
 
 import { combiner, provenance } from './statut.js';
 import { filtrerGraphe } from './filtres.js';
+import { estFamilleOffreurs, regrouperEnFamilles } from './familles-offreurs.js';
 import { optionsDeLaVue } from './vue.js';
 import { montantPerimetre, PERIMETRE as PERIMETRE_PROFESSIONS } from './professions-vue.js';
 
@@ -115,6 +116,14 @@ export function montantEntite(modele, e, id, annee) {
     if (p === PERIMETRE_PROFESSIONS) return modele.METIERS ? { valeur: montantPerimetre(modele, annee), prov: { statut: 'estime', controle: null } } : null;
     const enr = Y.enr[p];
     return { valeur: Y[p], prov: provenance(enr) };
+  }
+  // famille d'offreurs (version 0.80.0) : somme exacte de ses blocs dans la vue d'ensemble
+  if (estFamilleOffreurs(modele, id)) {
+    const { opts } = optionsDeLaVue(modele, { ...e, entite: null, isoler: false, detailler: false, selection: null, activeOff: null, detail: { ...e.detail, off: true } });
+    let g;
+    try { g = regrouperEnFamilles(modele, modele.buildGraph(annee, opts)); } catch { return null; }
+    const n = g.nodes[id];
+    return n ? { valeur: n.value, prov: n.prov } : null;
   }
   // vue isolée de l'entité, non détaillée : l'entité y figure comme un nœud
   // (un membre de niveau 2 parmi ceux de son offreur)

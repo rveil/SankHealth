@@ -87,12 +87,9 @@ const ANCIEN_PERIMETRE_ETABLISSEMENTS = 'etablissements';
 // dont la colonne des destinations cède la place aux professions ; en amont
 // (financeurs, offreurs, niveaux, secteurs, intermédiaires), il suit la CSBM.
 export const PERIMETRE_PROFESSIONS = 'professions';
-// Périmètre « Établissements » (version 0.78.0, src/etablissements.js) : la CSBM réduite aux offreurs
-// hospitaliers, jusqu'aux destinations ; il suit la CSBM en amont comme en aval.
-export const PERIMETRE_ETABLISSEMENTS = 'etablissements';
-export const amontCsbm = p => p === 'csbm' || p === PERIMETRE_PROFESSIONS || p === PERIMETRE_ETABLISSEMENTS;
-// Aval de la CSBM (intermédiaires et destinations) : CSBM et Établissements.
-export const avalCsbm = p => p === 'csbm' || p === PERIMETRE_ETABLISSEMENTS;
+export const amontCsbm = p => p === 'csbm' || p === PERIMETRE_PROFESSIONS;
+// Aval de la CSBM (intermédiaires et destinations) : CSBM seule.
+export const avalCsbm = p => p === 'csbm';
 // Bloc de la colonne des professions (« met_medecins », « met_medecins@salarie »…).
 export function estBlocMetier(modele, id) {
   return !!(id && modele.METIERS && modele.METIERS.estNoeud(id));
@@ -123,7 +120,8 @@ function filtreValide(modele, cle, id) {
   const F = modele.FINANCEURS_NIV, N = modele.NIVEAUX;
   if (cle === 'fin') return modele.FINANCEURS.some(f => f.id === id) || modele.FIN_DETAIL.some(f => f.id === id) || !!(F && F.estNoeud(id) && !F.transparent(id));
   if (cle === 'dest') return modele.AGG_DEST.some(d => d.id === id) || modele.DESTINATIONS.some(d => d.id === id);
-  return modele.AGG_ACTEURS.some(a => a.id === id) || modele.ACTEURS.some(a => a.id === id && !a.interm) || !!(N && N.estMembre(id)) || modele.SO.some(so => so.postes.includes(id));
+  // famille d'offreurs (version 0.80.0) : niveau de choix du filtre des offreurs
+  return modele.AGG_ACTEURS.some(a => a.id === id) || modele.ACTEURS.some(a => a.id === id && !a.interm) || !!(N && N.estMembre(id)) || modele.SO.some(so => so.postes.includes(id)) || !!(modele.FAMILLES_OFFREURS && modele.FAMILLES_OFFREURS.familles.some(f => f.id === id));
 }
 // Profession des adresses antérieures → nœud des offreurs qui la réunit.
 export function offreurDeLaProfession(modele, id) {
@@ -229,6 +227,7 @@ export function detaillable(modele, id, perimetre) {
   // vue « Professions » : une profession ou un exercice qui se décompose
   if (estBlocMetier(modele, id)) return perimetre === PERIMETRE_PROFESSIONS && modele.METIERS.decomposable(id);
   if (amontCsbm(perimetre) && financeurCompose(modele, id)) return true;
+
   return !!(id && modele.NIVEAUX && modele.NIVEAUX.detailDe(id, perimetre));
 }
 

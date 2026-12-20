@@ -121,7 +121,9 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       const menu = cle => page.locator(`[data-filtre="${cle}"] .hf-filtre-bouton`);
       assert.ok(await menu('fin').isDisabled(), 'filtre financeur inactif en ONDAM');
       assert.ok(!(await menu('off').isDisabled()), 'filtre des postes actif en ONDAM');
-      assert.equal(await page.locator('[data-bascule="off"][role="button"]').count(), 0, 'détail sans objet en ONDAM : titre simple');
+      // version 0.80.0 : « Postes de dépenses » cliquable (familles → postes), « Financeurs » titre simple
+      assert.equal(await page.locator('[data-bascule="off"][role="button"]').count(), 1, 'postes de l’ONDAM : des familles aux postes');
+      assert.equal(await page.locator('[data-bascule="fin"][role="button"]').count(), 0, 'financeurs de l’ONDAM : titre simple');
       assert.match(await page.locator('.hf-diagramme').textContent(), /Régimes obligatoires d’assurance maladie/, 'financeur de la vue ONDAM');
       assert.match(await texteDuPerimetre(), new RegExp(md(AG[DEF].ondam.valeur).source + ' en ' + DEF), 'ONDAM de l’année dans le bandeau');
       await puce('2024').click();
@@ -160,6 +162,9 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       assert.match(await page.locator('[data-bascule="fin"][role="button"] text').textContent(), /\u2304$/, 'chevron ouvert');
       for (const id of ['amo_rg', 'amo_msa', 'amo_rs', 'etat', 'amc_mutuelles', 'amc_ip', 'amc_ea', 'menages']) assert.equal(await noeud(id).count(), 1, id);
       assert.equal(await noeud('amo').count(), 0);
+      // offreurs à trois crans (version 0.80.0) : familles → blocs → détail
+      await basculer(page, 'off');
+      assert.equal(await noeud('agg_med').count(), 1, 'deuxième cran : les dix blocs');
       await basculer(page, 'off');
       assert.equal(await noeud('dentistes').count(), 1);
       for (const id of ['espic_hors_clcc', 'clcc', 'ambulances_vsl', 'taxis', 'cliniques', 'chu_chr', 'ch']) assert.equal(await noeud(id).count(), 1, id);
@@ -169,7 +174,7 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       for (const cle of ['fin', 'off', 'dest']) await basculer(page, cle);
       assert.equal(await page.locator('[data-bascule="fin"][role="button"]').getAttribute('aria-label'), 'Détailler les financeurs d’un niveau');
       assert.equal(await noeud('secu').count(), 1);
-      assert.equal(await noeud('agg_med').count(), 1);
+      assert.equal(await noeud('fam_ville').count(), 1, 'retour aux familles');
     });
 
     // Lot 3 : un filtre n'estompe plus les autres flux, il les retire et
@@ -220,6 +225,9 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
     });
 
     await t.test('survol : flux à la couleur du nœud et montants des flux, sans vignette (version 0.74.1)', async () => {
+      // au cran des dix blocs (version 0.80.0)
+      await basculer(page, 'off');
+      await noeud('agg_es_pub').waitFor();
       const couleurNoeud = await noeud('agg_es_pub').locator('rect').first().getAttribute('fill');
       assert.ok(!(await attributs(liens, 'stroke')).includes(couleurNoeud));
       await noeud('agg_es_pub').hover();
@@ -244,6 +252,7 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       await panneau.waitFor({ state: 'detached' });
       await page.waitForFunction(() => !location.search.includes('entite'));
       await puce('ONDAM').click();
+      await basculer(page, 'off'); // changer de vue revient aux familles d'offreurs (version 0.80.0)
       await noeud('agg_es_pub').click();
       assert.match(await panneau.textContent(), new RegExp('Montant · ONDAM ' + DEF + '.*Part de l\'ONDAM', 's'));
       await page.getByRole('button', { name: 'Fermer la fiche et revenir à la vue d’ensemble' }).click();
@@ -269,7 +278,8 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
         assert.equal(textes.filter(x => x === poste.libelle).length, poste.libelle === so.libelle ? 1 : 0, `${so.id} : libellé du poste en double`);
       }
       await puce('CSBM').click();
-      // report du reste à charge négatif lisible dans les fiches des deux offreurs concernés
+      // report du reste à charge négatif lisible dans les fiches des deux offreurs concernés (troisième cran)
+      await basculer(page, 'off');
       await basculer(page, 'off');
       for (const id of ['sage_femmes', 'autres_ps']) {
         await noeud(id).click();
@@ -322,7 +332,7 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
     });
 
     await t.test('glisser un nœud : déplacement vertical, sans ouvrir la fiche', async () => {
-      const rect = noeud('agg_med').locator('rect').first();
+      const rect = noeud('fam_ville').locator('rect').first();
       const y0 = +(await rect.getAttribute('y'));
       const boite = await rect.boundingBox();
       await page.mouse.move(boite.x + boite.width / 2, boite.y + boite.height / 2);

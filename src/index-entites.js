@@ -124,6 +124,11 @@ export function indexDesEntites(modele, donnees, annee) {
     const d = N && N.membresAnnee(parent, annee);
     if (d) for (const m of d.membres) ajouter('offreurs', m.id, m.libelle, m.valeur, 'csbm', { entite: parent, isoler: true, detailler: true, selection: m.id }, niveau, { parent });
   };
+  // familles d'offreurs (version 0.80.0) : sommes exactes de leurs blocs, au premier niveau de la colonne
+  for (const f of (modele.FAMILLES_OFFREURS || { familles: [] }).familles) {
+    const v = f.blocs.reduce((t, b) => t + (agr.nodes[b] ? agr.nodes[b].value : 0), 0);
+    if (v > 1e-9) ajouter('offreurs', f.id, f.libelle, v, 'csbm', {}, 0, { termes: [f.libelle, f.court, 'famille d’offreurs', ...(synonymes[f.id] || [])].map(normaliser) });
+  }
   for (const r of modele.AGG_ACTEURS) {
     const n = agr.nodes[r.id];
     if (!n) continue;

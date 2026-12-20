@@ -140,7 +140,9 @@ export function creerMetiers(donnees, combiner) {
   // les nœuds de la colonne des professions. Les flux sont agrégés par couple
   // (source, nœud) ; la provenance d'un flux réparti par une clé estimée est
   // estimée ; les fourchettes des flux suivent la part affectée.
-  function transformerGraphe(base, { zoom = null } = {}) {
+  // detail (version 0.80.0, titre de la colonne des métiers) : hors zoom, chaque métier cède la
+  // place à ses enfants (modes d'exercice, ou sous-professions), comme s'il était zoomé.
+  function transformerGraphe(base, { zoom = null, detail = false } = {}) {
     const z = zoom && estNoeud(zoom) ? zoom : null;
     const avant = base.links.map(l => ({ a: l.a, value: l.value }));
     const liens = new Map();
@@ -171,7 +173,7 @@ export function creerMetiers(donnees, combiner) {
       if (!parts) throw new Error(`Flux de rémunération sans règle : ${l.a} → ${l.b}`);
       const r = donnees.professions.regles.find(x => x.destination === l.b && (!x.offreurs || x.offreurs.includes(l.a)));
       const prov = r.cle ? combiner(l.prov, { statut: donnees.professions.cles[r.cle].statut, controle: donnees.professions.cles[r.cle].date_controle }) : l.prov;
-      for (const { sous, part } of parts) ajouter(l, cible(sous, z), part, prov);
+      for (const { sous, part } of parts) ajouter(l, cible(sous, z || (detail ? PREFIXE + sousParId[sous].profession : null)), part, prov);
     }
     base.links = [...autres, ...liens.values()];
     for (const n of Object.values(nodes)) if (n.kind === 'dest') n.value = 0;
