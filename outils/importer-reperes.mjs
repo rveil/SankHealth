@@ -141,6 +141,52 @@ function international() {
   return { indicateurs };
 }
 
+// ---- Activité hospitalière par catégorie (SAE, outils/extraire-sae-activite.py ; même classement que les capacités) ----
+const SAE_ACTIVITE = 'sources/drees-sae/sae-activite-departements-2021-2025.csv';
+// feuilles de catégorie (outils/categorie_sae.py ; data/carte.json, etablissements.feuilles)
+const FEUILLES_SAE = ['chu_chr', 'ch', 'clcc', 'pnl_tarifs_publics_autres', 'pnl_tarifs_prives', 'lucratif'];
+export const ACTIVITES_HOSPITALIERES = [
+  { id: 'mco', libelle: 'Médecine, chirurgie, obstétrique (MCO)', court: 'MCO', table: 'MCO', indicateurs: [
+    { id: 'sejours_hc', libelle: 'Séjours en hospitalisation complète', variables: 'SEJHC_MCO' },
+    { id: 'dont_sejours_0_jour', libelle: 'dont séjours de 0 jour', variables: 'SEJ0_MCO', dont: true },
+    { id: 'journees_hc', libelle: 'Journées en hospitalisation complète', variables: 'JOU_MCO' },
+    { id: 'sejours_hp', libelle: 'Séjours en hospitalisation partielle ou chirurgie ambulatoire', variables: 'SEJHP_MCO' },
+    { id: 'seances', libelle: 'Séances (dialyse, chimiothérapie, radiothérapie…)', variables: 'SEA_MCO' },
+  ] },
+  { id: 'smr', libelle: 'Soins médicaux et de réadaptation (SMR)', court: 'SMR', table: 'SSR (SMR en 2025), ligne SSR_TOT', indicateurs: [
+    { id: 'sejours_hc', libelle: 'Séjours en hospitalisation complète', variables: 'SEJHC' },
+    { id: 'journees_hc', libelle: 'Journées en hospitalisation complète', variables: 'JOUHC' },
+    { id: 'journees_hp', libelle: 'Journées en hospitalisation partielle', variables: 'JOUHP' },
+  ] },
+  { id: 'psy', libelle: 'Psychiatrie', court: 'psychiatrie', table: 'PSY, ligne TOT', indicateurs: [
+    { id: 'sejours_htp', libelle: 'Séjours à temps plein', variables: 'SEJ_HTP' },
+    { id: 'journees_htp', libelle: 'Journées à temps plein', variables: 'JOU_HTP' },
+    { id: 'venues_hp', libelle: 'Venues en hospitalisation de jour ou de nuit', variables: 'VEN_HDJ + VEN_HDN' },
+  ] },
+  { id: 'had', libelle: 'Hospitalisation à domicile (HAD)', court: 'HAD', table: 'HAD (publiée à partir de 2023)', indicateurs: [
+    { id: 'sejours', libelle: 'Séjours', variables: 'SEJ_HAD' },
+    { id: 'journees', libelle: 'Journées', variables: 'JOU_HAD' },
+  ] },
+];
+function activiteHospitaliere() {
+  const lignes = csv(SAE_ACTIVITE);
+  const annees = [...new Set(lignes.map(l => l.annee))].sort();
+  const indicateurs = {};
+  for (const act of ACTIVITES_HOSPITALIERES) for (const ind of act.indicateurs) for (const cat of FEUILLES_SAE) {
+    // années où la table existe (HAD : 2023 et après) ; zéro si la catégorie n'a pas d'activité
+    const ans = annees.filter(a => lignes.some(l => l.annee === a && l.activite === act.id));
+    const fr = Object.fromEntries(ans.map(a => [a, { FR: 0 }]));
+    for (const l of lignes) if (l.activite === act.id && l.indicateur === ind.id && l.categorie === cat) fr[l.annee].FR += Number(l.valeur);
+    (((indicateurs[act.id] ||= {})[ind.id] ||= {})[cat] = { france: {
+      par_annee: fr, unite: ind.id.startsWith('journees') ? 'journées' : ind.id === 'seances' ? 'séances' : ind.id === 'venues_hp' ? 'venues' : 'séjours', annee: null, statut: 'calcule', source: 'drees_sae_bases',
+      reference: `DREES, Statistique annuelle des établissements de santé, bases statistiques, table ${act.table}, variable ${ind.variables} (extrait ${SAE_ACTIVITE})`,
+      date_controle: DATE_CONTROLE,
+      methode: 'Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py).',
+    } });
+  }
+  return { annees, activites: ACTIVITES_HOSPITALIERES.map(({ indicateurs: i, ...a }) => ({ ...a, indicateurs: i })), indicateurs };
+}
+
 // ---- Champs et encarts des éléments de ce fichier (règle de l'audit des champs) ----
 const c = (population, activite, etablissements = null, territoire = 'france_entiere', temps = 'annee') => ({ population, activite, etablissements, territoire, temps });
 export const CHAMPS = {
@@ -183,12 +229,13 @@ export const ELEMENTS_DETAIL = {
 
 export function construire() {
   return {
-    description: 'Repères hors champ du lot 0.79 (outils/importer-reperes.mjs, docs/contenus-non-affiches.md) : prescriptions des médecins libéraux par poste et dépassements d’honoraires par spécialité (data.ameli) ; reste à charge après complémentaire par poste et dixième de niveau de vie (DREES) ; comparaisons internationales de la DCSi (DREES, fiche 29) ; champs et encarts de ces éléments (règle de l’audit des champs).',
+    description: 'Repères hors champ du lot 0.79 (outils/importer-reperes.mjs, docs/contenus-non-affiches.md) : prescriptions des médecins libéraux par poste et dépassements d’honoraires par spécialité (data.ameli) ; reste à charge après complémentaire par poste et dixième de niveau de vie (DREES) ; comparaisons internationales de la DCSi (DREES, fiche 29) ; activité hospitalière par catégorie (SAE) ; champs et encarts de ces éléments (règle de l’audit des champs).',
     a_valider: true,
     prescriptions: prescriptions(),
     depassements: depassements(),
     rac_par_poste: racParPoste(),
     international: international(),
+    activite_hospitaliere: activiteHospitaliere(),
     champs: CHAMPS,
     encarts: ENCARTS,
     elements_detail: ELEMENTS_DETAIL,

@@ -1,5 +1,5 @@
 {
-  "description": "Repères hors champ du lot 0.79 (outils/importer-reperes.mjs, docs/contenus-non-affiches.md) : prescriptions des médecins libéraux par poste et dépassements d’honoraires par spécialité (data.ameli) ; reste à charge après complémentaire par poste et dixième de niveau de vie (DREES) ; comparaisons internationales de la DCSi (DREES, fiche 29) ; champs et encarts de ces éléments (règle de l’audit des champs).",
+  "description": "Repères hors champ du lot 0.79 (outils/importer-reperes.mjs, docs/contenus-non-affiches.md) : prescriptions des médecins libéraux par poste et dépassements d’honoraires par spécialité (data.ameli) ; reste à charge après complémentaire par poste et dixième de niveau de vie (DREES) ; comparaisons internationales de la DCSi (DREES, fiche 29) ; activité hospitalière par catégorie (SAE) ; champs et encarts de ces éléments (règle de l’audit des champs).",
   "a_valider": true,
   "prescriptions": {
     "postes": {
@@ -1838,6 +1838,1489 @@
         "date_controle": "2026-12-20",
         "methode": "Valeurs du tableur arrondies au centième de point.",
         "note": "Données de la DREES pour la France ; OCDE, Eurostat et OMS (système international des comptes de la santé, SHA) pour les autres pays. Union européenne : moyenne des pays disponibles."
+      }
+    }
+  },
+  "activite_hospitaliere": {
+    "annees": ["2021", "2022", "2023", "2024", "2025"],
+    "activites": [
+      {
+        "id": "mco",
+        "libelle": "Médecine, chirurgie, obstétrique (MCO)",
+        "court": "MCO",
+        "table": "MCO",
+        "indicateurs": [
+          {"id": "sejours_hc", "libelle": "Séjours en hospitalisation complète", "variables": "SEJHC_MCO"},
+          {
+            "id": "dont_sejours_0_jour",
+            "libelle": "dont séjours de 0 jour",
+            "variables": "SEJ0_MCO",
+            "dont": true
+          },
+          {"id": "journees_hc", "libelle": "Journées en hospitalisation complète", "variables": "JOU_MCO"},
+          {
+            "id": "sejours_hp",
+            "libelle": "Séjours en hospitalisation partielle ou chirurgie ambulatoire",
+            "variables": "SEJHP_MCO"
+          },
+          {
+            "id": "seances",
+            "libelle": "Séances (dialyse, chimiothérapie, radiothérapie…)",
+            "variables": "SEA_MCO"
+          }
+        ]
+      },
+      {
+        "id": "smr",
+        "libelle": "Soins médicaux et de réadaptation (SMR)",
+        "court": "SMR",
+        "table": "SSR (SMR en 2025), ligne SSR_TOT",
+        "indicateurs": [
+          {"id": "sejours_hc", "libelle": "Séjours en hospitalisation complète", "variables": "SEJHC"},
+          {"id": "journees_hc", "libelle": "Journées en hospitalisation complète", "variables": "JOUHC"},
+          {"id": "journees_hp", "libelle": "Journées en hospitalisation partielle", "variables": "JOUHP"}
+        ]
+      },
+      {
+        "id": "psy",
+        "libelle": "Psychiatrie",
+        "court": "psychiatrie",
+        "table": "PSY, ligne TOT",
+        "indicateurs": [
+          {"id": "sejours_htp", "libelle": "Séjours à temps plein", "variables": "SEJ_HTP"},
+          {"id": "journees_htp", "libelle": "Journées à temps plein", "variables": "JOU_HTP"},
+          {
+            "id": "venues_hp",
+            "libelle": "Venues en hospitalisation de jour ou de nuit",
+            "variables": "VEN_HDJ + VEN_HDN"
+          }
+        ]
+      },
+      {
+        "id": "had",
+        "libelle": "Hospitalisation à domicile (HAD)",
+        "court": "HAD",
+        "table": "HAD (publiée à partir de 2023)",
+        "indicateurs": [
+          {"id": "sejours", "libelle": "Séjours", "variables": "SEJ_HAD"},
+          {"id": "journees", "libelle": "Journées", "variables": "JOU_HAD"}
+        ]
+      }
+    ],
+    "indicateurs": {
+      "mco": {
+        "sejours_hc": {
+          "chu_chr": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 2700364},
+                "2022": {"FR": 2661659},
+                "2023": {"FR": 2674339},
+                "2024": {"FR": 2737935},
+                "2025": {"FR": 2848696}
+              },
+              "unite": "séjours",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table MCO, variable SEJHC_MCO (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "ch": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 4431353},
+                "2022": {"FR": 4464465},
+                "2023": {"FR": 4459468},
+                "2024": {"FR": 4595921},
+                "2025": {"FR": 4667583}
+              },
+              "unite": "séjours",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table MCO, variable SEJHC_MCO (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "clcc": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 125501},
+                "2022": {"FR": 118749},
+                "2023": {"FR": 120368},
+                "2024": {"FR": 128939},
+                "2025": {"FR": 128222}
+              },
+              "unite": "séjours",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table MCO, variable SEJHC_MCO (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "pnl_tarifs_publics_autres": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 595679},
+                "2022": {"FR": 593210},
+                "2023": {"FR": 610691},
+                "2024": {"FR": 645893},
+                "2025": {"FR": 647210}
+              },
+              "unite": "séjours",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table MCO, variable SEJHC_MCO (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "pnl_tarifs_prives": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 128479},
+                "2022": {"FR": 125845},
+                "2023": {"FR": 145581},
+                "2024": {"FR": 131919},
+                "2025": {"FR": 131378}
+              },
+              "unite": "séjours",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table MCO, variable SEJHC_MCO (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "lucratif": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 2285137},
+                "2022": {"FR": 2210749},
+                "2023": {"FR": 2228607},
+                "2024": {"FR": 2253377},
+                "2025": {"FR": 2201590}
+              },
+              "unite": "séjours",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table MCO, variable SEJHC_MCO (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          }
+        },
+        "dont_sejours_0_jour": {
+          "chu_chr": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 293400},
+                "2022": {"FR": 285538},
+                "2023": {"FR": 285901},
+                "2024": {"FR": 299670},
+                "2025": {"FR": 326254}
+              },
+              "unite": "séjours",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table MCO, variable SEJ0_MCO (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "ch": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 588222},
+                "2022": {"FR": 602866},
+                "2023": {"FR": 618282},
+                "2024": {"FR": 658267},
+                "2025": {"FR": 710839}
+              },
+              "unite": "séjours",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table MCO, variable SEJ0_MCO (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "clcc": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 6650},
+                "2022": {"FR": 6656},
+                "2023": {"FR": 7445},
+                "2024": {"FR": 8817},
+                "2025": {"FR": 9872}
+              },
+              "unite": "séjours",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table MCO, variable SEJ0_MCO (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "pnl_tarifs_publics_autres": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 67555},
+                "2022": {"FR": 72129},
+                "2023": {"FR": 75943},
+                "2024": {"FR": 86244},
+                "2025": {"FR": 92559}
+              },
+              "unite": "séjours",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table MCO, variable SEJ0_MCO (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "pnl_tarifs_prives": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 12473},
+                "2022": {"FR": 13428},
+                "2023": {"FR": 17997},
+                "2024": {"FR": 17835},
+                "2025": {"FR": 18465}
+              },
+              "unite": "séjours",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table MCO, variable SEJ0_MCO (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "lucratif": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 274163},
+                "2022": {"FR": 266912},
+                "2023": {"FR": 264462},
+                "2024": {"FR": 279577},
+                "2025": {"FR": 273712}
+              },
+              "unite": "séjours",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table MCO, variable SEJ0_MCO (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          }
+        },
+        "journees_hc": {
+          "chu_chr": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 14919455},
+                "2022": {"FR": 14739332},
+                "2023": {"FR": 14668912},
+                "2024": {"FR": 14998001},
+                "2025": {"FR": 15392369}
+              },
+              "unite": "journées",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table MCO, variable JOU_MCO (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "ch": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 23701987},
+                "2022": {"FR": 24044799},
+                "2023": {"FR": 23886115},
+                "2024": {"FR": 24237395},
+                "2025": {"FR": 24189621}
+              },
+              "unite": "journées",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table MCO, variable JOU_MCO (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "clcc": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 657823},
+                "2022": {"FR": 632164},
+                "2023": {"FR": 635070},
+                "2024": {"FR": 664362},
+                "2025": {"FR": 671380}
+              },
+              "unite": "journées",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table MCO, variable JOU_MCO (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "pnl_tarifs_publics_autres": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 3024234},
+                "2022": {"FR": 3017035},
+                "2023": {"FR": 3072941},
+                "2024": {"FR": 3195616},
+                "2025": {"FR": 3139210}
+              },
+              "unite": "journées",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table MCO, variable JOU_MCO (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "pnl_tarifs_prives": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 485227},
+                "2022": {"FR": 437793},
+                "2023": {"FR": 500135},
+                "2024": {"FR": 429047},
+                "2025": {"FR": 424076}
+              },
+              "unite": "journées",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table MCO, variable JOU_MCO (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "lucratif": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 8216791},
+                "2022": {"FR": 7881131},
+                "2023": {"FR": 7783421},
+                "2024": {"FR": 7629167},
+                "2025": {"FR": 7433462}
+              },
+              "unite": "journées",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table MCO, variable JOU_MCO (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          }
+        },
+        "sejours_hp": {
+          "chu_chr": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 1435141},
+                "2022": {"FR": 1508079},
+                "2023": {"FR": 1624797},
+                "2024": {"FR": 1769901},
+                "2025": {"FR": 1956865}
+              },
+              "unite": "séjours",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table MCO, variable SEJHP_MCO (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "ch": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 1447807},
+                "2022": {"FR": 1557026},
+                "2023": {"FR": 1727161},
+                "2024": {"FR": 1891043},
+                "2025": {"FR": 2078180}
+              },
+              "unite": "séjours",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table MCO, variable SEJHP_MCO (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "clcc": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 103613},
+                "2022": {"FR": 113486},
+                "2023": {"FR": 125208},
+                "2024": {"FR": 153466},
+                "2025": {"FR": 175502}
+              },
+              "unite": "séjours",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table MCO, variable SEJHP_MCO (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "pnl_tarifs_publics_autres": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 482580},
+                "2022": {"FR": 517194},
+                "2023": {"FR": 583681},
+                "2024": {"FR": 638406},
+                "2025": {"FR": 680458}
+              },
+              "unite": "séjours",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table MCO, variable SEJHP_MCO (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "pnl_tarifs_prives": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 210707},
+                "2022": {"FR": 224501},
+                "2023": {"FR": 240606},
+                "2024": {"FR": 230700},
+                "2025": {"FR": 246997}
+              },
+              "unite": "séjours",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table MCO, variable SEJHP_MCO (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "lucratif": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 4045679},
+                "2022": {"FR": 4241682},
+                "2023": {"FR": 4617686},
+                "2024": {"FR": 4786414},
+                "2025": {"FR": 4979845}
+              },
+              "unite": "séjours",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table MCO, variable SEJHP_MCO (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          }
+        },
+        "seances": {
+          "chu_chr": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 2264753},
+                "2022": {"FR": 2382448},
+                "2023": {"FR": 2440902},
+                "2024": {"FR": 2501696},
+                "2025": {"FR": 2567202}
+              },
+              "unite": "séances",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table MCO, variable SEA_MCO (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "ch": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 3082399},
+                "2022": {"FR": 3089685},
+                "2023": {"FR": 3199692},
+                "2024": {"FR": 3307418},
+                "2025": {"FR": 3393491}
+              },
+              "unite": "séances",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table MCO, variable SEA_MCO (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "clcc": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 1263529},
+                "2022": {"FR": 1232736},
+                "2023": {"FR": 1246283},
+                "2024": {"FR": 1261598},
+                "2025": {"FR": 1256080}
+              },
+              "unite": "séances",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table MCO, variable SEA_MCO (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "pnl_tarifs_publics_autres": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 652053},
+                "2022": {"FR": 615129},
+                "2023": {"FR": 622888},
+                "2024": {"FR": 660709},
+                "2025": {"FR": 567778}
+              },
+              "unite": "séances",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table MCO, variable SEA_MCO (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "pnl_tarifs_prives": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 1077488},
+                "2022": {"FR": 928873},
+                "2023": {"FR": 428190},
+                "2024": {"FR": 33399},
+                "2025": {"FR": 52725}
+              },
+              "unite": "séances",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table MCO, variable SEA_MCO (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "lucratif": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 2857186},
+                "2022": {"FR": 2809877},
+                "2023": {"FR": 2491034},
+                "2024": {"FR": 2358276},
+                "2025": {"FR": 2230616}
+              },
+              "unite": "séances",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table MCO, variable SEA_MCO (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          }
+        }
+      },
+      "smr": {
+        "sejours_hc": {
+          "chu_chr": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 65236},
+                "2022": {"FR": 63361},
+                "2023": {"FR": 64901},
+                "2024": {"FR": 67369},
+                "2025": {"FR": 73386}
+              },
+              "unite": "séjours",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table SSR (SMR en 2025), ligne SSR_TOT, variable SEJHC (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "ch": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 270291},
+                "2022": {"FR": 262180},
+                "2023": {"FR": 266853},
+                "2024": {"FR": 284370},
+                "2025": {"FR": 285177}
+              },
+              "unite": "séjours",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table SSR (SMR en 2025), ligne SSR_TOT, variable SEJHC (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "clcc": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 184},
+                "2022": {"FR": 161},
+                "2023": {"FR": 104},
+                "2024": {"FR": 14},
+                "2025": {"FR": 0}
+              },
+              "unite": "séjours",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table SSR (SMR en 2025), ligne SSR_TOT, variable SEJHC (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "pnl_tarifs_publics_autres": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 209791},
+                "2022": {"FR": 205008},
+                "2023": {"FR": 210764},
+                "2024": {"FR": 215403},
+                "2025": {"FR": 218417}
+              },
+              "unite": "séjours",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table SSR (SMR en 2025), ligne SSR_TOT, variable SEJHC (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "pnl_tarifs_prives": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 19433},
+                "2022": {"FR": 20219},
+                "2023": {"FR": 21718},
+                "2024": {"FR": 19777},
+                "2025": {"FR": 19316}
+              },
+              "unite": "séjours",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table SSR (SMR en 2025), ligne SSR_TOT, variable SEJHC (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "lucratif": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 305264},
+                "2022": {"FR": 303240},
+                "2023": {"FR": 316210},
+                "2024": {"FR": 322601},
+                "2025": {"FR": 324986}
+              },
+              "unite": "séjours",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table SSR (SMR en 2025), ligne SSR_TOT, variable SEJHC (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          }
+        },
+        "journees_hc": {
+          "chu_chr": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 2364447},
+                "2022": {"FR": 2345764},
+                "2023": {"FR": 2320247},
+                "2024": {"FR": 2369955},
+                "2025": {"FR": 2483308}
+              },
+              "unite": "journées",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table SSR (SMR en 2025), ligne SSR_TOT, variable JOUHC (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "ch": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 8406001},
+                "2022": {"FR": 8395545},
+                "2023": {"FR": 8529174},
+                "2024": {"FR": 8824294},
+                "2025": {"FR": 9046481}
+              },
+              "unite": "journées",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table SSR (SMR en 2025), ligne SSR_TOT, variable JOUHC (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "clcc": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 4094},
+                "2022": {"FR": 4329},
+                "2023": {"FR": 2587},
+                "2024": {"FR": 332},
+                "2025": {"FR": 0}
+              },
+              "unite": "journées",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table SSR (SMR en 2025), ligne SSR_TOT, variable JOUHC (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "pnl_tarifs_publics_autres": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 6642924},
+                "2022": {"FR": 6566476},
+                "2023": {"FR": 6710903},
+                "2024": {"FR": 6965202},
+                "2025": {"FR": 7155898}
+              },
+              "unite": "journées",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table SSR (SMR en 2025), ligne SSR_TOT, variable JOUHC (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "pnl_tarifs_prives": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 683434},
+                "2022": {"FR": 705622},
+                "2023": {"FR": 787035},
+                "2024": {"FR": 688969},
+                "2025": {"FR": 702261}
+              },
+              "unite": "journées",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table SSR (SMR en 2025), ligne SSR_TOT, variable JOUHC (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "lucratif": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 10525746},
+                "2022": {"FR": 10926327},
+                "2023": {"FR": 11400226},
+                "2024": {"FR": 11392512},
+                "2025": {"FR": 11310878}
+              },
+              "unite": "journées",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table SSR (SMR en 2025), ligne SSR_TOT, variable JOUHC (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          }
+        },
+        "journees_hp": {
+          "chu_chr": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 274458},
+                "2022": {"FR": 301818},
+                "2023": {"FR": 321594},
+                "2024": {"FR": 352347},
+                "2025": {"FR": 374873}
+              },
+              "unite": "journées",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table SSR (SMR en 2025), ligne SSR_TOT, variable JOUHP (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "ch": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 590524},
+                "2022": {"FR": 663149},
+                "2023": {"FR": 754484},
+                "2024": {"FR": 841803},
+                "2025": {"FR": 903888}
+              },
+              "unite": "journées",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table SSR (SMR en 2025), ligne SSR_TOT, variable JOUHP (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "clcc": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 0},
+                "2022": {"FR": 0},
+                "2023": {"FR": 0},
+                "2024": {"FR": 0},
+                "2025": {"FR": 0}
+              },
+              "unite": "journées",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table SSR (SMR en 2025), ligne SSR_TOT, variable JOUHP (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "pnl_tarifs_publics_autres": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 1350186},
+                "2022": {"FR": 1429194},
+                "2023": {"FR": 1487175},
+                "2024": {"FR": 1644648},
+                "2025": {"FR": 1740439}
+              },
+              "unite": "journées",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table SSR (SMR en 2025), ligne SSR_TOT, variable JOUHP (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "pnl_tarifs_prives": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 178816},
+                "2022": {"FR": 195703},
+                "2023": {"FR": 240154},
+                "2024": {"FR": 184913},
+                "2025": {"FR": 187482}
+              },
+              "unite": "journées",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table SSR (SMR en 2025), ligne SSR_TOT, variable JOUHP (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "lucratif": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 1973832},
+                "2022": {"FR": 2304897},
+                "2023": {"FR": 2658374},
+                "2024": {"FR": 2890368},
+                "2025": {"FR": 3101381}
+              },
+              "unite": "journées",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table SSR (SMR en 2025), ligne SSR_TOT, variable JOUHP (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          }
+        }
+      },
+      "psy": {
+        "sejours_htp": {
+          "chu_chr": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 38597},
+                "2022": {"FR": 40705},
+                "2023": {"FR": 39329},
+                "2024": {"FR": 39489},
+                "2025": {"FR": 39655}
+              },
+              "unite": "séjours",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table PSY, ligne TOT, variable SEJ_HTP (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "ch": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 313401},
+                "2022": {"FR": 304954},
+                "2023": {"FR": 302323},
+                "2024": {"FR": 294492},
+                "2025": {"FR": 287321}
+              },
+              "unite": "séjours",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table PSY, ligne TOT, variable SEJ_HTP (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "clcc": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 0},
+                "2022": {"FR": 0},
+                "2023": {"FR": 0},
+                "2024": {"FR": 0},
+                "2025": {"FR": 0}
+              },
+              "unite": "séjours",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table PSY, ligne TOT, variable SEJ_HTP (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "pnl_tarifs_publics_autres": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 54700},
+                "2022": {"FR": 53570},
+                "2023": {"FR": 53156},
+                "2024": {"FR": 52399},
+                "2025": {"FR": 50174}
+              },
+              "unite": "séjours",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table PSY, ligne TOT, variable SEJ_HTP (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "pnl_tarifs_prives": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 2291},
+                "2022": {"FR": 2474},
+                "2023": {"FR": 5066},
+                "2024": {"FR": 5376},
+                "2025": {"FR": 4389}
+              },
+              "unite": "séjours",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table PSY, ligne TOT, variable SEJ_HTP (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "lucratif": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 124535},
+                "2022": {"FR": 124493},
+                "2023": {"FR": 125003},
+                "2024": {"FR": 123826},
+                "2025": {"FR": 124084}
+              },
+              "unite": "séjours",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table PSY, ligne TOT, variable SEJ_HTP (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          }
+        },
+        "journees_htp": {
+          "chu_chr": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 862119},
+                "2022": {"FR": 827985},
+                "2023": {"FR": 810624},
+                "2024": {"FR": 813525},
+                "2025": {"FR": 846018}
+              },
+              "unite": "journées",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table PSY, ligne TOT, variable JOU_HTP (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "ch": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 8845655},
+                "2022": {"FR": 8619426},
+                "2023": {"FR": 8430398},
+                "2024": {"FR": 8209470},
+                "2025": {"FR": 7986196}
+              },
+              "unite": "journées",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table PSY, ligne TOT, variable JOU_HTP (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "clcc": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 0},
+                "2022": {"FR": 0},
+                "2023": {"FR": 0},
+                "2024": {"FR": 0},
+                "2025": {"FR": 0}
+              },
+              "unite": "journées",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table PSY, ligne TOT, variable JOU_HTP (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "pnl_tarifs_publics_autres": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 1780966},
+                "2022": {"FR": 1690314},
+                "2023": {"FR": 1584793},
+                "2024": {"FR": 1592856},
+                "2025": {"FR": 1508719}
+              },
+              "unite": "journées",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table PSY, ligne TOT, variable JOU_HTP (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "pnl_tarifs_prives": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 130531},
+                "2022": {"FR": 130499},
+                "2023": {"FR": 215649},
+                "2024": {"FR": 215050},
+                "2025": {"FR": 210229}
+              },
+              "unite": "journées",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table PSY, ligne TOT, variable JOU_HTP (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "lucratif": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 4855242},
+                "2022": {"FR": 4946199},
+                "2023": {"FR": 5025934},
+                "2024": {"FR": 4981143},
+                "2025": {"FR": 4847486}
+              },
+              "unite": "journées",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table PSY, ligne TOT, variable JOU_HTP (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          }
+        },
+        "venues_hp": {
+          "chu_chr": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 235754},
+                "2022": {"FR": 194771},
+                "2023": {"FR": 213985},
+                "2024": {"FR": 222808},
+                "2025": {"FR": 219912}
+              },
+              "unite": "venues",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table PSY, ligne TOT, variable VEN_HDJ + VEN_HDN (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "ch": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 2070006},
+                "2022": {"FR": 2116130},
+                "2023": {"FR": 2218685},
+                "2024": {"FR": 2247644},
+                "2025": {"FR": 2181201}
+              },
+              "unite": "venues",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table PSY, ligne TOT, variable VEN_HDJ + VEN_HDN (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "clcc": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 0},
+                "2022": {"FR": 0},
+                "2023": {"FR": 0},
+                "2024": {"FR": 0},
+                "2025": {"FR": 0}
+              },
+              "unite": "venues",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table PSY, ligne TOT, variable VEN_HDJ + VEN_HDN (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "pnl_tarifs_publics_autres": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 684089},
+                "2022": {"FR": 696631},
+                "2023": {"FR": 641043},
+                "2024": {"FR": 677408},
+                "2025": {"FR": 658377}
+              },
+              "unite": "venues",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table PSY, ligne TOT, variable VEN_HDJ + VEN_HDN (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "pnl_tarifs_prives": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 50305},
+                "2022": {"FR": 59481},
+                "2023": {"FR": 140059},
+                "2024": {"FR": 77280},
+                "2025": {"FR": 85742}
+              },
+              "unite": "venues",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table PSY, ligne TOT, variable VEN_HDJ + VEN_HDN (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "lucratif": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 641340},
+                "2022": {"FR": 752145},
+                "2023": {"FR": 802374},
+                "2024": {"FR": 829823},
+                "2025": {"FR": 866027}
+              },
+              "unite": "venues",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table PSY, ligne TOT, variable VEN_HDJ + VEN_HDN (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          }
+        }
+      },
+      "had": {
+        "sejours": {
+          "chu_chr": {
+            "france": {
+              "par_annee": {
+                "2023": {"FR": 34951},
+                "2024": {"FR": 37616},
+                "2025": {"FR": 39919}
+              },
+              "unite": "séjours",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table HAD (publiée à partir de 2023), variable SEJ_HAD (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "ch": {
+            "france": {
+              "par_annee": {
+                "2023": {"FR": 47431},
+                "2024": {"FR": 52394},
+                "2025": {"FR": 60664}
+              },
+              "unite": "séjours",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table HAD (publiée à partir de 2023), variable SEJ_HAD (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "clcc": {
+            "france": {
+              "par_annee": {
+                "2023": {"FR": 10349},
+                "2024": {"FR": 10383},
+                "2025": {"FR": 10867}
+              },
+              "unite": "séjours",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table HAD (publiée à partir de 2023), variable SEJ_HAD (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "pnl_tarifs_publics_autres": {
+            "france": {
+              "par_annee": {
+                "2023": {"FR": 80300},
+                "2024": {"FR": 89473},
+                "2025": {"FR": 100828}
+              },
+              "unite": "séjours",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table HAD (publiée à partir de 2023), variable SEJ_HAD (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "pnl_tarifs_prives": {
+            "france": {
+              "par_annee": {
+                "2023": {"FR": 75067},
+                "2024": {"FR": 83336},
+                "2025": {"FR": 91871}
+              },
+              "unite": "séjours",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table HAD (publiée à partir de 2023), variable SEJ_HAD (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "lucratif": {
+            "france": {
+              "par_annee": {
+                "2023": {"FR": 49630},
+                "2024": {"FR": 56224},
+                "2025": {"FR": 62440}
+              },
+              "unite": "séjours",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table HAD (publiée à partir de 2023), variable SEJ_HAD (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          }
+        },
+        "journees": {
+          "chu_chr": {
+            "france": {
+              "par_annee": {
+                "2023": {"FR": 472419},
+                "2024": {"FR": 492886},
+                "2025": {"FR": 511785}
+              },
+              "unite": "journées",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table HAD (publiée à partir de 2023), variable JOU_HAD (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "ch": {
+            "france": {
+              "par_annee": {
+                "2023": {"FR": 1115573},
+                "2024": {"FR": 1146698},
+                "2025": {"FR": 1223985}
+              },
+              "unite": "journées",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table HAD (publiée à partir de 2023), variable JOU_HAD (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "clcc": {
+            "france": {
+              "par_annee": {
+                "2023": {"FR": 100679},
+                "2024": {"FR": 95325},
+                "2025": {"FR": 94316}
+              },
+              "unite": "journées",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table HAD (publiée à partir de 2023), variable JOU_HAD (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "pnl_tarifs_publics_autres": {
+            "france": {
+              "par_annee": {
+                "2023": {"FR": 1743652},
+                "2024": {"FR": 1843141},
+                "2025": {"FR": 2047934}
+              },
+              "unite": "journées",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table HAD (publiée à partir de 2023), variable JOU_HAD (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "pnl_tarifs_prives": {
+            "france": {
+              "par_annee": {
+                "2023": {"FR": 2233881},
+                "2024": {"FR": 2372655},
+                "2025": {"FR": 2478313}
+              },
+              "unite": "journées",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table HAD (publiée à partir de 2023), variable JOU_HAD (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          },
+          "lucratif": {
+            "france": {
+              "par_annee": {
+                "2023": {"FR": 1558121},
+                "2024": {"FR": 1713437},
+                "2025": {"FR": 1790938}
+              },
+              "unite": "journées",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table HAD (publiée à partir de 2023), variable JOU_HAD (extrait sources/drees-sae/sae-activite-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py)."
+            }
+          }
+        }
       }
     }
   },
