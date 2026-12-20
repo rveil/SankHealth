@@ -1,5 +1,5 @@
 {
-  "description": "Lexique des entités nommées du site (version 0.80) : pour chaque bloc ou financeur du diagramme, son nom long (libellé de la nomenclature, nom accessible, fiche), son nom court (place limitée : légende, téléphone, bloc estompé), ses formes grammaticales (« de » : complément du nom ; « le » : sujet ou objet ; questions des fiches, démo, thématiques), éventuellement propres à un périmètre, et ses synonymes (recherche de l’Explorer, ajoutés à data/recherche.json au chargement). « formes_courtes_proposees » : formes à employer dans les questions générées si l’auteur retient le nom court (proposition, non appliquée). « anciens » : noms qui ne doivent plus désigner l’entité (un test les refuse dans les données, le code et les pages) ; « ecarts_connus » : occurrences encore tolérées, à corriger (fichier et motif), que le test vérifie toujours présentes pour que la liste reste à jour. Les données de data/consommation.json doivent reprendre exactement le nom long et le nom court.",
+  "description": "Lexique des entités nommées du site (version 0.80) : pour chaque bloc ou financeur du diagramme, son nom long (libellé de la nomenclature, nom accessible, fiche), son nom court (place limitée : légende, téléphone, bloc estompé), ses formes grammaticales (« de » : complément du nom ; « le » : sujet ou objet ; questions des fiches, démo, thématiques), éventuellement propres à un périmètre, et ses synonymes (recherche de l’Explorer, ajoutés à data/recherche.json au chargement). Formes des questions (décision de l’auteur, version 0.80) : forme courte pour les cliniques, le privé non lucratif et l’exercice coordonné, où le nom long est lourd ; forme longue ailleurs. « anciens » : noms qui ne doivent plus désigner l’entité (un test les refuse dans les données, le code et les pages) ; « ecarts_connus » : occurrences encore tolérées, à corriger (fichier et motif), que le test vérifie toujours présentes pour que la liste reste à jour. Les données de data/consommation.json doivent reprendre exactement le nom long et le nom court.",
   "entites": [
     {
       "ids": [
@@ -25,11 +25,7 @@
         "régime obligatoire",
         "CPAM",
         "Cnam"
-      ],
-      "formes_courtes_proposees": {
-        "de": "de la Sécurité sociale et de l’État",
-        "le": "la Sécurité sociale et l’État"
-      }
+      ]
     },
     {
       "ids": [
@@ -50,11 +46,7 @@
         "OC",
         "assureurs",
         "institutions de prévoyance"
-      ],
-      "formes_courtes_proposees": {
-        "de": "des complémentaires",
-        "le": "les complémentaires"
-      }
+      ]
     },
     {
       "ids": [
@@ -72,11 +64,7 @@
         "patients",
         "ménages",
         "paiement direct"
-      ],
-      "formes_courtes_proposees": {
-        "de": "des ménages",
-        "le": "les ménages"
-      }
+      ]
     },
     {
       "ids": [
@@ -90,11 +78,7 @@
       },
       "synonymes": [
         "médecine du travail"
-      ],
-      "formes_courtes_proposees": {
-        "de": "des entreprises",
-        "le": "les entreprises"
-      }
+      ]
     },
     {
       "ids": [
@@ -121,11 +105,7 @@
         "hôpital local",
         "CHS",
         "psychiatrie publique"
-      ],
-      "formes_courtes_proposees": {
-        "de": "des hôpitaux publics",
-        "le": "les hôpitaux publics"
-      }
+      ]
     },
     {
       "ids": [
@@ -135,8 +115,8 @@
       "long": "Privé non lucratif aux tarifs publics (surtout ESPIC, dont CLCC)",
       "court": "Non lucratif, tarifs publics",
       "formes": {
-        "de": "des établissements privés non lucratifs (ESPIC)",
-        "le": "les établissements privés non lucratifs (ESPIC)"
+        "de": "du privé non lucratif (tarifs publics)",
+        "le": "le privé non lucratif (tarifs publics)"
       },
       "synonymes": [
         "privé non lucratif",
@@ -146,11 +126,7 @@
         "privé non lucratif aux tarifs publics",
         "CLCC",
         "centre de lutte contre le cancer"
-      ],
-      "formes_courtes_proposees": {
-        "de": "du privé non lucratif (tarifs publics)",
-        "le": "le privé non lucratif (tarifs publics)"
-      }
+      ]
     },
     {
       "ids": [
@@ -160,8 +136,8 @@
       "long": "Cliniques et autres privés aux tarifs privés",
       "court": "Cliniques, tarifs privés",
       "formes": {
-        "de": "des cliniques et autres privés aux tarifs privés",
-        "le": "les cliniques et autres privés aux tarifs privés"
+        "de": "des cliniques (tarifs privés)",
+        "le": "les cliniques (tarifs privés)"
       },
       "formes_par_perimetre": {
         "ondam": {
@@ -188,11 +164,7 @@
         "cliniques privées à but lucratif",
         "cliniques privées : autres groupes",
         "cliniques privées : produits"
-      ],
-      "formes_courtes_proposees": {
-        "de": "des cliniques (tarifs privés)",
-        "le": "les cliniques (tarifs privés)"
-      }
+      ]
     },
     {
       "ids": [
@@ -207,11 +179,7 @@
         "médecin",
         "médecins",
         "docteur"
-      ],
-      "formes_courtes_proposees": {
-        "de": "des médecins libéraux",
-        "le": "les médecins libéraux"
-      }
+      ]
     },
     {
       "ids": [
@@ -232,11 +200,7 @@
         "auxiliaires médicaux",
         "paramédicaux",
         "professionnels de santé libéraux"
-      ],
-      "formes_courtes_proposees": {
-        "de": "des autres professionnels de ville",
-        "le": "les autres professionnels de ville"
-      }
+      ]
     },
     {
       "ids": [
@@ -244,8 +208,8 @@
       ],
       "long": "Structures d’exercice coordonné",
       "formes": {
-        "de": "des structures d’exercice coordonné",
-        "le": "les structures d’exercice coordonné"
+        "de": "de l’exercice coordonné",
+        "le": "l’exercice coordonné"
       },
       "synonymes": [
         "exercice coordonné",
@@ -253,11 +217,7 @@
         "soins primaires coordonnés",
         "ACI",
         "accord conventionnel interprofessionnel"
-      ],
-      "formes_courtes_proposees": {
-        "de": "de l’exercice coordonné",
-        "le": "l’exercice coordonné"
-      }
+      ]
     },
     {
       "ids": [
@@ -276,11 +236,7 @@
         "analyses",
         "biologie médicale",
         "prise de sang"
-      ],
-      "formes_courtes_proposees": {
-        "de": "des laboratoires",
-        "le": "les laboratoires"
-      }
+      ]
     },
     {
       "ids": [
@@ -297,11 +253,7 @@
         "ambulances",
         "taxi conventionné",
         "VSL"
-      ],
-      "formes_courtes_proposees": {
-        "de": "des transports sanitaires",
-        "le": "les transports sanitaires"
-      }
+      ]
     },
     {
       "ids": [
@@ -324,11 +276,7 @@
         "officine",
         "pharmacien",
         "médicaments en ville"
-      ],
-      "formes_courtes_proposees": {
-        "de": "des pharmacies",
-        "le": "les pharmacies"
-      }
+      ]
     },
     {
       "ids": [
@@ -345,11 +293,7 @@
         "audioprothèses",
         "dispositifs médicaux",
         "DM"
-      ],
-      "formes_courtes_proposees": {
-        "de": "de l’optique et des dispositifs",
-        "le": "l’optique et les dispositifs"
-      }
+      ]
     },
     {
       "ids": [
@@ -363,11 +307,7 @@
       "note": "Famille de couleur de la légende qui réunit le privé non lucratif aux tarifs publics et les cliniques et autres privés aux tarifs privés (data/nomenclature.json, catégorie « hop_priv »). Nom appliqué en version 0.80, à valider.",
       "anciens": [
         "Hôpitaux privés"
-      ],
-      "formes_courtes_proposees": {
-        "de": "de l’hospitalisation privée",
-        "le": "l’hospitalisation privée"
-      }
+      ]
     },
     {
       "ids": [
@@ -383,11 +323,7 @@
         "établissements de santé",
         "hospitalisation",
         "hôpitaux et cliniques"
-      ],
-      "formes_courtes_proposees": {
-        "de": "des établissements",
-        "le": "les établissements"
-      }
+      ]
     },
     {
       "ids": [
@@ -404,11 +340,7 @@
         "ville",
         "soins ambulatoires",
         "médecine de ville"
-      ],
-      "formes_courtes_proposees": {
-        "de": "de la ville",
-        "le": "la ville"
-      }
+      ]
     },
     {
       "ids": [
@@ -423,11 +355,7 @@
         "biens médicaux",
         "médicaments et dispositifs",
         "produits de santé"
-      ],
-      "formes_courtes_proposees": {
-        "de": "des biens médicaux",
-        "le": "les biens médicaux"
-      }
+      ]
     }
   ]
 }

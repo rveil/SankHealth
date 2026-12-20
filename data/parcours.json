@@ -899,7 +899,7 @@
       "id": "cliniques-privees",
       "type": "question",
       "theme": "hopital",
-      "titre": "Que représentent les cliniques et autres privés aux tarifs privés ?",
+      "titre": "Que représentent les cliniques (tarifs privés) ?",
       "resume": "Le secteur hospitalier privé et l’origine de ses ressources.",
       "formulations": [
         "d’où vient l’argent des cliniques ?",
