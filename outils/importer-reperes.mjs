@@ -119,6 +119,7 @@ export const INDICATEURS_INTERNATIONAUX = {
   part_publique: { graphique: '5', serie: 'Part totale des administrations publiques', unite: '% de la DCSi', page: 'p. 188', libelle: 'part de la DCSi financée par les administrations publiques' },
   part_menages: { graphique: '5', serie: 'Ménages', unite: '% de la DCSi', page: 'p. 188', libelle: 'part de la DCSi financée par les ménages (reste à charge)' },
   soins_longue_duree: { graphique: '6-7', serie: 'Soins de longue durée', unite: '% de la DCSi', page: 'p. 189', libelle: 'part des soins de longue durée dans la DCSi' },
+  rac_par_habitant_ppa: { graphique: 'F30-2', fiche: 30, serie: 'rac_par_habitant_ppa', unite: '€ PPA santé par habitant (France = 1)', libelle: 'reste à charge des ménages par habitant en parité de pouvoir d’achat santé' },
 };
 function international() {
   const lignes = csv(INTER);
@@ -126,13 +127,17 @@ function international() {
   for (const [id, d] of Object.entries(INDICATEURS_INTERNATIONAUX)) {
     const par_annee = {};
     for (const l of lignes.filter(x => x.graphique === d.graphique && x.indicateur === d.serie)) {
+      // Malte (fiche 30 seulement) : absente de la liste des pays de la fenêtre (fiche 29, données manquantes)
+      if (l.pays === 'Malte') continue;
       const pays = PAYS[l.pays];
       if (!pays) throw new Error(`international : pays inconnu ${l.pays}`);
       (par_annee[l.annee] ||= {})[pays] = Math.round(Number(l.valeur) * (d.unite.startsWith('€') ? 1 : 100)) / (d.unite.startsWith('€') ? 1 : 100);
     }
     indicateurs[id] = {
       libelle: d.libelle, par_annee, unite: d.unite, annee: null, statut: 'officiel', source: 'drees_cns2026_panorama',
-      reference: `DREES, Les dépenses de santé en 2025, édition 2026, fiche 29, graphique ${d.graphique === '6-7' ? '6 et 7' : d.graphique} (${d.page}), série « ${d.serie === 'dcsi_par_habitant_ppa' ? 'DCSi par habitant en PPA santé' : d.serie} » : tableur « CNS2026 - Partie 4 Comparaisons internationales », extrait ${INTER}`,
+      reference: d.fiche === 30
+        ? `DREES, Les dépenses de santé en 2025, édition 2026, fiche 30, graphique 2 « Reste à charge par habitant en 2023 et 2024, aux prix des soins de santé observés en France » : tableur « CNS2026 - Partie 4 Comparaisons internationales », onglet « F30 - Graph 2 », extrait ${INTER}`
+        : `DREES, Les dépenses de santé en 2025, édition 2026, fiche 29, graphique ${d.graphique === '6-7' ? '6 et 7' : d.graphique} (${d.page}), série « ${d.serie === 'dcsi_par_habitant_ppa' ? 'DCSi par habitant en PPA santé' : d.serie} » : tableur « CNS2026 - Partie 4 Comparaisons internationales », extrait ${INTER}`,
       date_controle: DATE_CONTROLE,
       methode: d.unite.startsWith('€') ? 'Valeurs du tableur arrondies à l’euro.' : 'Valeurs du tableur arrondies au centième de point.',
       note: 'Données de la DREES pour la France ; OCDE, Eurostat et OMS (système international des comptes de la santé, SHA) pour les autres pays. Union européenne : moyenne des pays disponibles.',

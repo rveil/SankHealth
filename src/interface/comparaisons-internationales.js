@@ -11,7 +11,7 @@ const pastille = statut => statut ? html`<span class=${'hf-statut ' + statut}>${
 const valeur = (v, unite) => v == null ? '—' : unite.startsWith('€')
   ? `${Math.round(v).toLocaleString('fr-FR')}${ESPACE}€`
   : `${v.toFixed(1).replace('.', ',')}${ESPACE}%`;
-const ENTETES = { dcsi_par_habitant_ppa: 'Par habitant (€ PPA santé)', part_publique: 'Financement public', part_menages: 'Ménages', soins_longue_duree: 'Soins de longue durée' };
+const ENTETES = { dcsi_par_habitant_ppa: 'Par habitant (€ PPA santé)', part_publique: 'Financement public', part_menages: 'Ménages', rac_par_habitant_ppa: 'Reste à charge par habitant (€ PPA santé)', soins_longue_duree: 'Soins de longue durée' };
 
 export function ComparaisonsInternationales({ c, sources }) {
   if (!c) return null;
@@ -26,7 +26,7 @@ export function ComparaisonsInternationales({ c, sources }) {
         ${c.colonnes.map(x => html`<td class="hf-num">${valeur(l.valeurs[x.id], x.unite)}</td>`)}
       </tr>`)}</tbody>
     </table></div>
-    <p class="hf-perspective-note">${pastille(c.colonnes[0].statut)} Dépense courante de santé au sens international (DCSi). Par habitant : euros en parité de pouvoir d’achat santé, France = 1. Financement public : État et assurance maladie ; ménages : reste à charge ; parts en % de la DCSi. ${c.colonnes[0].note}
+    <p class="hf-perspective-note">${pastille(c.colonnes[0].statut)} Dépense courante de santé au sens international (DCSi). Par habitant : euros en parité de pouvoir d’achat santé, France = 1. Financement public : État et assurance maladie ; ménages : reste à charge ; parts en % de la DCSi ; reste à charge par habitant : fiche 30. ${c.colonnes[0].note}
       Source : ${ids.map((id, i) => html`${i ? ', ' : ''}${S[id] ? html`<a href=${S[id].url} target="_blank" rel="noopener">↗ ${S[id].libelle}<span class="hf-invisible"> (nouvel onglet)</span></a>` : id}`)}.</p>
   </div>`;
 }

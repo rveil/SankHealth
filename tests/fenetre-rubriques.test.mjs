@@ -12,9 +12,9 @@ import { SAUT, demarrer, ouvrir } from './navigateur.mjs';
 
 const AXE = path.join(RACINE, 'tests/outils/axe/axe.min.js');
 const RUBRIQUES = {
-  csbm: ['definition', 'donnees', 'sources'], ondam: ['definition', 'donnees', 'sources'], dcsi: ['definition', 'donnees', 'sources'],
+  csbm: ['definition', 'donnees', 'sources'], ondam: ['definition', 'donnees', 'sources'], dcsi: ['definition', 'donnees', 'international', 'sources'],
   pathologies: ['definition', 'donnees', 'sources'], professions: ['definition', 'remuneration', 'demographie', 'sources'],
-  etablissements: ['definition', 'capacites', 'sources'], reste_a_charge: ['definition', 'donnees', 'sources'], importations: ['definition', 'donnees', 'sources'],
+  etablissements: ['definition', 'capacites', 'activite', 'sources'], reste_a_charge: ['definition', 'donnees', 'par_poste', 'sources'], importations: ['definition', 'donnees', 'sources'],
 };
 const OUTILS_COULEUR = `
   window.__rgb = c => { const n = c.match(/[\\d.]+/g).map(Number); const srgb = /color\\(srgb/.test(c); return n.slice(0, 3).map(v => srgb ? v * 255 : v); };

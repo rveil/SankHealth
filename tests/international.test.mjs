@@ -25,6 +25,9 @@ test('international : valeurs de l’extrait, recoupées avec la lecture de la f
   assert.equal(I.part_publique.par_annee[2024].UE.toFixed(1), '74.3');
   assert.equal(I.part_menages.par_annee[2024].FR.toFixed(1), '9.8');
   assert.ok(I.soins_longue_duree.par_annee[2024].FR > 0);
+  // fiche 30, graphique 2 : « 490 euros PPA santé par habitant » en 2024, 470 en 2023
+  assert.equal(Math.round(I.rac_par_habitant_ppa.par_annee[2024].FR / 10) * 10, 490);
+  assert.equal(Math.round(I.rac_par_habitant_ppa.par_annee[2023].FR / 10) * 10, 470);
   // pays : ceux de la fenêtre de la DCSi (data/contexte.json)
   const ids = new Set(donnees.contexte.international.pays.map(p => p.id));
   for (const ind of Object.values(I)) for (const v of Object.values(ind.par_annee)) for (const p of Object.keys(v)) assert.ok(ids.has(p), p);
@@ -34,12 +37,13 @@ test('international : valeurs de l’extrait, recoupées avec la lecture de la f
 test('international : tableau par pays, dernière année publiée, tri par DCSi par habitant', () => {
   const c = comparaisonsInternationales(donnees, 2025);
   assert.deepEqual(c.colonnes.map(x => x.id), COLONNES_INTERNATIONALES);
-  assert.deepEqual(c.colonnes.map(x => x.annee), [2025, 2024, 2024, 2024]);
+  assert.deepEqual(c.colonnes.map(x => x.annee), [2025, 2024, 2024, 2024, 2024]);
   assert.equal(c.lignes[0].id, 'US');
   assert.ok(c.lignes.find(l => l.id === 'FR').france);
   assert.equal(c.lignes.find(l => l.id === 'RO').valeurs.dcsi_par_habitant_ppa, null, 'Roumanie : données manquantes en 2025');
   assert.equal(comparaisonsInternationales(donnees, 2024).colonnes[0].annee, 2024);
-  assert.equal(comparaisonsInternationales(donnees, 2023), null);
+  assert.deepEqual(comparaisonsInternationales(donnees, 2023).colonnes.map(x => x.id), ['rac_par_habitant_ppa'], '2023 : seule la fiche 30 publie l’année');
+  assert.equal(comparaisonsInternationales(donnees, 2022), null);
 });
 
 test('international : composant autonome rendu dans un navigateur', { skip: SAUT }, async t => {
@@ -62,7 +66,7 @@ test('international : composant autonome rendu dans un navigateur', { skip: SAUT
   });
   assert.equal(r.lignes, 34);
   assert.equal(r.france, 'FR');
-  assert.match(r.texte, /5\s119\s€.*77,4\s%.*9,8\s%.*19,5\s%/);
+  assert.match(r.texte, /5\s119\s€.*77,4\s%.*9,8\s%.*486\s€.*19,5\s%/);
   assert.deepEqual(journal.erreurs, []);
   await contexte.close();
 });

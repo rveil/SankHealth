@@ -469,9 +469,9 @@ function mettreEnForme(app, x) {
     statut: dp.statut });
   // repère hors champ (lot 0.79) : taxe de solidarité additionnelle, fiche des complémentaires
   const ts = x.idEntite === 'amc' ? tsa(app.props.donnees, S.year, S.perimetre) : null;
-  if (ts) lignes.push({ id: 'tsa', libelle: 'Taxe de solidarité additionnelle', encart: ts.encart,
+  if (ts) lignes.push({ id: 'tsa', libelle: 'Taxe de solidarité additionnelle (part affectée à la branche maladie)', encart: ts.encart,
     texte: `${fmt(ts.valeur)} en ${ts.annee}${ts.exacte ? '' : ' (dernière année publiée)'}${ts.premiere.annee < ts.annee ? ` (${fmt(ts.premiere.valeur)} en ${ts.premiere.annee})` : ''}`,
-    note: `Taxe sur les cotisations des contrats de complémentaire santé : ligne « Taxe de solidarité additionnelle » des produits nets de la CNAM-Maladie, Commission des comptes de la sécurité sociale (${ts.reference}).`,
+    note: `Taxe sur les cotisations des contrats de complémentaire santé : part affectée à la branche maladie, ligne « Taxe de solidarité additionnelle » des produits nets de la CNAM-Maladie, Commission des comptes de la sécurité sociale (${ts.reference}). Le rendement total de la taxe est plus élevé et réparti entre plusieurs affectataires ; seule la part de la branche maladie figure ici.`,
     statut: ts.statut });
   const ho = ra.honoraires;
   if (ho) for (const [i, h] of ho.lignes.entries()) {

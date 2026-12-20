@@ -6,10 +6,12 @@
 //   niveau 2 de la santé (07) et de la protection sociale (10), même tableau :
 //   sources/insee/cofog-t3301-niveau2-1995-2025.csv ;
 // - DREES, « Les dépenses de santé en 2025 », édition 2026, fiche 29,
-//   graphique 3 (DCSi en % du PIB, 2024 et 2025, lu dans la géométrie du PDF) :
-//   sources/drees-etat/cns-2026-fiche29-graphique3.csv ;
+//   graphique 3 (DCSi en % du PIB, 2024 et 2025 ; tableur « Partie 4 » de la DREES depuis le
+//   lot 0.79, qui remplace la lecture géométrique du PDF) : sources/drees-etat/cns-2026-partie4-graphique3.csv ;
 // - DREES, « La complémentaire santé », édition 2026, fiches 14 et 15
-//   (Ines-Omar 2023) : sources/drees-complementaire/cs26-fiches-14-15-valeurs.csv ;
+//   (Ines-Omar 2023) : sources/drees-complementaire/cs26-fiches-14-15-valeurs.csv (valeurs étiquetées) ;
+//   reste à charge en % du revenu : fichier de données XLSX de la fiche 15 (lot 0.79),
+//   sources/drees-complementaire/cs26-fiche15-graphique1.csv ;
 // - douanes, séries annuelles A129 brutes estimées 2011-2025 et repères de
 //   2000 et 2010 de l'analyse annuelle 2025 : sources/douanes/.
 //
@@ -30,7 +32,8 @@ export const ANNEES_SITE = ['2021', '2022', '2023', '2024', '2025'];
 export const EXTRAITS = {
   cofog: 'sources/insee/cofog-t3301-niveau1-1995-2025.csv',
   cofog2: 'sources/insee/cofog-t3301-niveau2-1995-2025.csv',
-  international: 'sources/drees-etat/cns-2026-fiche29-graphique3.csv',
+  international: 'sources/drees-etat/cns-2026-partie4-graphique3.csv',
+  fiche15: 'sources/drees-complementaire/cs26-fiche15-graphique1.csv',
   deciles: 'sources/drees-complementaire/cs26-fiches-14-15-valeurs.csv',
   douanes: 'sources/douanes/historique-produit-sante-2011-2025.csv',
   reperes: 'sources/douanes/analyse-annuelle-2025-reperes.csv',
@@ -107,19 +110,23 @@ function cofog() {
 
 function international() {
   const [, ...lignes] = lireCsv(EXTRAITS.international);
-  const pays = lignes.map(([zone, nom]) => ({ id: CODES_PAYS[nom], libelle: nom, zone }));
+  // zones du tableur : « hors-UE » → « Hors UE » ; moyenne de l'UE : « Ensemble »
+  const ZONES = { 'hors-UE': 'Hors UE', '': 'Ensemble' };
+  const pays = lignes.map(([zone, nom]) => ({ id: CODES_PAYS[nom], libelle: nom, zone: nom === 'Union européenne' ? 'Ensemble' : (ZONES[zone] ?? zone) }));
   const par_annee = { 2024: {}, 2025: {} };
+  // valeurs du tableur, arrondies au centième de point
+  const c = t => Math.round(nombre(t) * 100) / 100;
   for (const [, nom, a24, a25] of lignes) {
-    if (a24 !== '') par_annee[2024][CODES_PAYS[nom]] = nombre(a24);
-    if (a25 !== '') par_annee[2025][CODES_PAYS[nom]] = nombre(a25);
+    if (a24 !== '') par_annee[2024][CODES_PAYS[nom]] = c(a24);
+    if (a25 !== '') par_annee[2025][CODES_PAYS[nom]] = c(a25);
   }
   return {
     pays,
     part_pib: {
-      par_annee, unite: '% du PIB', annee: null, statut: 'estime', source: 'drees_cns2026_panorama',
-      reference: 'Fiche 29 « Comparaisons internationales de la dépense courante de santé en 2024 et 2025 », graphique 3 « DCSi en 2024 et 2025 », p. 187 de l’ouvrage (p. 189 du PDF).',
-      date_controle: DATE_CONTROLE, provisoires: ['2025'],
-      methode: 'Le graphique ne porte pas d’étiquettes : hauteur des barres (2025) et position des losanges (2024) lues dans la géométrie du PDF, rapportées au quadrillage (script sources/drees-etat/extraire-fiche29-graphique3.py), à environ 0,02 point près : chaque valeur est une estimation, à ± 0,02 point (fourchette non portée par les données, la série étant par année et par pays). Contrôles : valeurs citées dans le texte de la fiche retrouvées (France 11,8 % en 2025, États-Unis 17,6 %, Allemagne 12,7 %, UE 10,5 %) ; France 2024 égale à la DCSi rapportée au PIB par le site.',
+      par_annee, unite: '% du PIB', annee: null, statut: 'officiel', source: 'drees_cns2026_panorama',
+      reference: 'Fiche 29 « Comparaisons internationales de la dépense courante de santé en 2024 et 2025 », graphique 3 « DCSi en % du PIB en 2024 et 2025 », p. 187 de l’ouvrage : tableur « CNS2026 - Partie 4 Comparaisons internationales », onglet « F29 - Graph 3 » (extrait sources/drees-etat/cns-2026-partie4-graphique3.csv).',
+      date_controle: '2026-12-20', provisoires: ['2025'],
+      methode: 'Valeurs du tableur de la DREES arrondies au centième de point (lot 0.79 : remplacent la lecture géométrique du PDF, retrouvée à 0,02 point près).',
       note: 'DREES (comptes de la santé) pour la France ; OCDE, Eurostat et OMS (système international des comptes de la santé, SHA) pour les autres pays. 2025 : estimations provisoires, projetées par l’OCDE pour les pays qui n’en ont pas transmis. Moyenne de l’UE calculée sur les pays disponibles (Malte absente). Bulgarie, Chypre, Croatie et Roumanie : pas de donnée 2025.',
     },
   };
@@ -129,9 +136,9 @@ function deciles() {
   const [, ...lignes] = lireCsv(EXTRAITS.deciles);
   const serie = (fiche, graphique, indicateur) => Object.fromEntries(lignes
     .filter(l => l[0] === fiche && l[1] === graphique && l[3] === indicateur).map(l => [cleDecile(l[2]), nombre(l[4])]));
-  // bornes d'une valeur lue sur un graphique : ± precision, arrondies au centième
-  const fourchette = (v, precision) => Object.fromEntries(Object.entries(v).map(([k, x]) => [k, [Math.round((x - precision) * 100) / 100, Math.round((x + precision) * 100) / 100]]));
   const base = { annee: 2023, source: 'drees_complementaire_2026', date_controle: DATE_CONTROLE };
+  const [t15, ...l15] = lireCsv(EXTRAITS.fiche15);
+  const fiche15 = col => Object.fromEntries(l15.map(l => [cleDecile(l[0]), nombre(l[t15.indexOf(col)])]));
   const champ = 'Ines-Omar 2023 : France métropolitaine, ménages ordinaires ; dépense de santé individualisable et présentée au remboursement de l’assurance maladie obligatoire.';
   return {
     categories: ['D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'D8', 'D9', 'D10', 'ensemble'],
@@ -142,10 +149,9 @@ function deciles() {
     primes_revenu: { valeurs: serie('fiche 15', 'graphique 1', 'Primes'), unite: '% du revenu', statut: 'officiel', ...base,
       reference: 'Fiche 15, graphique 1 « Dépenses affectées au financement du système de santé et au paiement des soins », série « Primes », p. 112 (valeurs étiquetées).',
       note: champ + ' Primes : cotisations des complémentaires, taxe de solidarité additionnelle et contributions à la C2S participative comprises. Revenu : revenu disponible augmenté des primes des contrats d’entreprise et des prélèvements directs qui financent l’assurance maladie obligatoire.' },
-    rac_amc_revenu: { valeurs: serie('fiche 15', 'graphique 1', 'RAC AMC'), unite: '% du revenu', statut: 'estime', ...base,
-      reference: 'Fiche 15, graphique 1, série « RAC AMC », p. 112 (non étiquetée).',
-      methode: 'Hauteur des segments lue dans la géométrie du PDF, échelle étalonnée sur les segments étiquetés du financement de l’assurance maladie obligatoire (script sources/drees-complementaire/extraire-fiche15-graphique1.py) ; chaque segment étiqueté est retrouvé à 0,03 point près ; fourchette de ± 0,03 point.', note: champ,
-      fourchette: fourchette(serie('fiche 15', 'graphique 1', 'RAC AMC'), 0.03) },
+    // fichier de données XLSX de la fiche 15 (lot 0.79) : remplace la lecture géométrique du graphique 1
+    rac_amc_revenu: { valeurs: fiche15('RAC AMC (en % du revenu disponible avant financement de l\'AMO et de l\'AMC)'), unite: '% du revenu', statut: 'officiel', ...base, date_controle: '2026-12-20',
+      reference: 'Fiche 15, graphique 1, série « RAC AMC », p. 112 : fichier de données XLSX de la fiche 15, onglet « Fiche 15 - Graphique 1 », colonne « RAC AMC (en % du revenu disponible avant financement de l’AMO et de l’AMC) » (extrait sources/drees-complementaire/cs26-fiche15-graphique1.csv).', note: champ },
     effort_total: { valeurs: serie('fiche 15', 'graphique 4', 'Total'), unite: '% du revenu', statut: 'officiel', ...base,
       reference: 'Fiche 15, graphique 4 « Distribution des taux d’effort des ménages pour l’ensemble des dépenses de santé », totaux, p. 116 (valeurs étiquetées).',
       note: champ + ' Ménages classés par dixième de taux d’effort (et non de niveau de vie, malgré le libellé de l’axe : voir la lecture du graphique) ; effort : financement de l’assurance maladie obligatoire, primes et reste à charge après complémentaire.' },

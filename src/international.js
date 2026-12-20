@@ -5,7 +5,7 @@
 // autonome, destiné à la rubrique « Comparaisons internationales » de la
 // fenêtre « i » de la DCSi (branchement à l'intégration).
 
-export const COLONNES_INTERNATIONALES = ['dcsi_par_habitant_ppa', 'part_publique', 'part_menages', 'soins_longue_duree'];
+export const COLONNES_INTERNATIONALES = ['dcsi_par_habitant_ppa', 'part_publique', 'part_menages', 'rac_par_habitant_ppa', 'soins_longue_duree'];
 
 // Dernière année publiée au plus égale à « annee » pour un indicateur.
 function anneeDe(ind, annee) {

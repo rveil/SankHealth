@@ -34,6 +34,12 @@ import {
   TreemapPathologies, BullesPathologies,
 } from './graphiques-contexte.js';
 import { avecSigles } from './sigles.js';
+import { racParPoste } from '../reperes-financeurs.js';
+import { RacParPoste } from './reperes-financeurs.js';
+import { comparaisonsInternationales } from '../international.js';
+import { ComparaisonsInternationales } from './comparaisons-internationales.js';
+import { activiteHospitaliere } from '../activite-hospitaliere.js';
+import { ActiviteHospitaliere } from './activite-hospitaliere.js';
 import { LienSignaler } from './signaler.js';
 
 const pastille = statut => statut ? html`<span class=${'hf-statut ' + statut}>${LIBELLES_STATUT[statut]}</span>` : null;
@@ -64,7 +70,7 @@ export function contenuIndicateur(app, tuile) {
       // ONDAM voté, rectifié et réalisé, toutes les années (version 0.65.0)
       c.vote = serieOndamVote(D); c.sources.push(...c.vote.flatMap(v => v.sources));
     }
-    if (tuile === 'dcsi') { c.graphique = comparaisonInternationale(D); if (c.graphique) c.sources.push(...c.graphique.sources); }
+    if (tuile === 'dcsi') { c.graphique = comparaisonInternationale(D); if (c.graphique) c.sources.push(...c.graphique.sources); const ci = comparaisonsInternationales(D, S.year); if (ci) c.sources.push(...ci.colonnes.map(x => x.source)); }
   } else if (tuile === 'pathologies') {
     if (!M.PATHOLOGIES) return null;
     const p = tuilePathologies(M, S.year), perim = M.PERIMETRES.pathologies;
@@ -100,7 +106,7 @@ export function contenuIndicateur(app, tuile) {
     c.complement = `${fmt(Y.csbm * Y.fin.menages)} payés par les ménages`;
     c.statut = provenance(A.financement_csbm).statut;
     c.graphique = resteAChargeDeciles(D);
-    c.sources.push(A.financement_csbm.source, ...(c.graphique ? c.graphique.sources : []));
+    c.sources.push(A.financement_csbm.source, ...(c.graphique ? c.graphique.sources : []), ...[(racParPoste(D) || {}).source]);
   } else if (tuile === 'importations') {
     const imp = app.importationsDe(S.year);
     c.titre = t.titre;
@@ -263,7 +269,7 @@ function RubriqueEvolution({ app, c, tuile }) {
     const rac = g.lignes.find(l => String(l.annee) === String(S.year));
     graphique = html`<${GraphiqueCsbm} s=${g} annee=${S.year} message=${messageCsbm(g, S.year)} textes=${{ ...gt, mise_en_garde: gabarit(gt.mise_en_garde, { rac_part: rac ? points(100 * rac.racPart) : '', annee: S.year }) }} />`;
   } else if (g && tuile === 'ondam') graphique = html`<${TreemapDepenses} d=${g} textes=${gt} message=${messageCofog(g)} />`;
-  else if (g && tuile === 'dcsi') graphique = html`<${BarresPays} c=${g} textes=${gt} message=${messageInternational(g)} />`;
+  // DCSi : les comparaisons internationales sont dans la rubrique « International » (lot 0.79)
   return html`${c.serie && c.serie.length > 1 ? html`<div class="hf-evolution-agregat" data-evolution-agregat=${tuile}>
       <div class="rubrique">${tuile === 'ondam' ? 'ONDAM réalisé' : M.PERIMETRES[tuile].libelle}, ${c.serie[0].annee}-${c.serie.at(-1).annee}, euros courants</div>
       <${Courbe} serie=${c.serie} statut=${statutDeLaSerie(c.serie)} indices=${indicesPrix(D)} large=${260} />
@@ -299,6 +305,22 @@ function RubriqueCapacites({ app, c }) {
     couleurs=${Object.fromEntries(['agg_es_pub', 'agg_espic', 'agg_es_priv'].map(id => [id, famille(id)]))} />`;
 }
 
+// International (DCSi, lot 0.79) : part du PIB par pays, puis tableau par pays de la fiche 29 (et 30) de la DREES.
+function RubriqueInternational({ app, c }) {
+  const g = c.graphique, D = app.props.donnees;
+  return html`${g ? html`<${BarresPays} c=${g} textes=${c.textes.graphique} message=${messageInternational(g)} />` : null}
+    <div class="rubrique">Dépense par habitant, financement et soins de longue durée</div>
+    <${ComparaisonsInternationales} c=${comparaisonsInternationales(D, app.state.year)} sources=${D.sources} />`;
+}
+
+// Reste à charge par poste et niveau de vie (lot 0.79) : DREES, La complémentaire santé, fiche 14, graphique 6.
+const RubriqueRacParPoste = ({ app }) => html`<${RacParPoste} r=${racParPoste(app.props.donnees)} sources=${app.props.donnees.sources}
+  categories=${['ensemble', 'D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'D8', 'D9', 'D10']} />`;
+
+// Activité hospitalière (Établissements, lot 0.79) : SAE, par discipline et famille d'établissements.
+const RubriqueActivite = ({ app }) => html`<div class="rubrique">Activité hospitalière par catégorie d’établissements</div>
+  <${ActiviteHospitaliere} a=${activiteHospitaliere(app.props.donnees, app.state.year)} sources=${app.props.donnees.sources} />`;
+
 // Méthode et sources : licence, sources, signalement.
 const RubriqueSources = ({ app, c, tuile }) => html`${c.textes.licence ? html`<p class="hf-graphique-note hf-licence">${c.textes.licence}</p>` : null}
   <div class="rubrique">Sources</div>
@@ -310,11 +332,11 @@ const SOURCES_RUBRIQUE = { id: 'sources', libelle: 'Méthode et sources', rendu:
 export const RUBRIQUES_INFO = {
   csbm: [DEFINITION, { id: 'donnees', libelle: 'Évolution et contexte', rendu: RubriqueEvolution }, SOURCES_RUBRIQUE],
   ondam: [DEFINITION, { id: 'donnees', libelle: 'Évolution et contexte', rendu: RubriqueEvolution }, SOURCES_RUBRIQUE],
-  dcsi: [DEFINITION, { id: 'donnees', libelle: 'Évolution et contexte', rendu: RubriqueEvolution }, SOURCES_RUBRIQUE],
+  dcsi: [DEFINITION, { id: 'donnees', libelle: 'Évolution et contexte', rendu: RubriqueEvolution }, { id: 'international', libelle: 'International', rendu: RubriqueInternational }, SOURCES_RUBRIQUE],
   pathologies: [DEFINITION, { id: 'donnees', libelle: 'Données', rendu: RubriqueDonnees }, SOURCES_RUBRIQUE],
   professions: [DEFINITION, { id: 'remuneration', libelle: 'Rémunération', rendu: RubriqueRemuneration }, { id: 'demographie', libelle: 'Démographie', rendu: RubriqueDemographie }, SOURCES_RUBRIQUE],
-  etablissements: [DEFINITION, { id: 'capacites', libelle: 'Établissements et capacités', rendu: RubriqueCapacites }, SOURCES_RUBRIQUE],
-  reste_a_charge: [DEFINITION, { id: 'donnees', libelle: 'Données', rendu: RubriqueDonnees }, SOURCES_RUBRIQUE],
+  etablissements: [DEFINITION, { id: 'capacites', libelle: 'Établissements et capacités', rendu: RubriqueCapacites }, { id: 'activite', libelle: 'Activité', rendu: RubriqueActivite }, SOURCES_RUBRIQUE],
+  reste_a_charge: [DEFINITION, { id: 'donnees', libelle: 'Données', rendu: RubriqueDonnees }, { id: 'par_poste', libelle: 'Par poste et niveau de vie', rendu: RubriqueRacParPoste }, SOURCES_RUBRIQUE],
   importations: [DEFINITION, { id: 'donnees', libelle: 'Données', rendu: RubriqueDonnees }, SOURCES_RUBRIQUE],
 };
 export const rubriquesInfo = tuile => RUBRIQUES_INFO[tuile] || [DEFINITION, SOURCES_RUBRIQUE];
