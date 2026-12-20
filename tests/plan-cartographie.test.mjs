@@ -176,6 +176,12 @@ test('navigateur : plan, cartographie (deux formes, filtre) et barre sur une lig
       await page.locator('svg.carto-flux .carto-noeud[data-producteur]').first().focus();
       assert.ok(await page.locator('svg.carto-flux path.actif').count() > 0, 'flux du producteur mis en couleur');
       assert.equal(await page.locator('#carto-non-utilisees li').count(), 0);
+      // emplacements : trois visibles par source, les autres repliés sous « + n autres »
+      const visibles = await page.locator('#carto-tableau tbody tr').evaluateAll(trs => trs.map(tr => tr.querySelectorAll('td:last-child > ul.carto-liens > li').length));
+      assert.ok(visibles.every(n => n <= 3));
+      const longues = C.utilisees.filter(s => s.emplacements.length > 3).length;
+      assert.equal(await page.locator('#carto-tableau details.carto-plus').count(), longues);
+      assert.match(await page.locator('#carto-tableau details.carto-plus summary').first().textContent(), /^\+ \d+\u00a0autres? emplacements?$/);
       assert.deepEqual(erreurs, []);
       await contexte.close();
     }

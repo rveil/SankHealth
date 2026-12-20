@@ -363,3 +363,5 @@ code { overflow-wrap: anywhere; }
 .doc-corps { min-width: 0; }
 .carto-filtres select, .carto-filtres input { max-width: 100%; min-width: 0; }
 @media (max-width: 600px) { .carto-filtres select, .carto-filtres input { flex: 1 1 100%; } }
+.carto-plus > summary { position: relative; cursor: pointer; font-size: 14px; font-weight: 600; color: var(--accent-fort); min-height: 24px; padding: 2px 0 2px 1rem; }
+.lecteur-seul { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

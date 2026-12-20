@@ -214,6 +214,19 @@ const carte = p => el('section', { class: 'carto-producteur', 'aria-label': p.no
         el('span', { class: 'carto-fleche', 'aria-hidden': 'true' }, '→'),
         el('span', { class: 'carto-vues' }, s.vues.map(v => el('span', { class: 'carto-vue', 'data-vue': v.vue, title: libelleVue(v.vue) }, courtVue(v.vue))))))));
 
+// Emplacements d'une source : les trois premiers, puis « + n autres » repliés
+// (décision de l'auteur, version 0.80) ; le résumé dit au lecteur d'écran ce qu'il déplie
+// (« + 4 autres emplacements », le dernier mot n'étant lu que par lui).
+export const EMPLACEMENTS_VISIBLES = 3;
+function emplacements(liste) {
+  const li = e => el('li', {}, el('a', { href: e.adresse }, e.libelle));
+  const reste = liste.slice(EMPLACEMENTS_VISIBLES);
+  return [el('ul', { class: 'carto-liens' }, liste.slice(0, EMPLACEMENTS_VISIBLES).map(li)),
+    reste.length ? el('details', { class: 'carto-plus' },
+      el('summary', {}, `+ ${reste.length}\u00a0autre${reste.length > 1 ? 's' : ''}`, el('span', { class: 'lecteur-seul' }, ` emplacement${reste.length > 1 ? 's' : ''}`)),
+      el('ul', { class: 'carto-liens' }, reste.map(li))) : null];
+}
+
 // Tableau filtrable : texte libre, producteur, vue. Rien n'est stocké.
 export function rendreTableau(c) {
   const champ = el('input', { type: 'search', id: 'carto-filtre', placeholder: 'Source, organisme, jeu…', autocomplete: 'off' });
@@ -226,7 +239,7 @@ export function rendreTableau(c) {
       el('td', {}, el('strong', {}, s.url ? el('a', { href: s.url, rel: 'noopener' }, s.titre) : s.titre), s.edition ? [el('br'), s.edition] : null),
       el('td', {}, annees(s.annees)),
       el('td', {}, s.chiffres ? [pluriel(s.chiffres, 'chiffre', 'chiffres'), el('br'), statuts(s)] : '—', s.verifies ? [el('br'), `vérifie ${s.verifies}`] : null),
-      el('td', {}, el('ul', { class: 'carto-liens' }, s.emplacements.map(e => el('li', {}, el('a', { href: e.adresse }, e.libelle))))));
+      el('td', {}, emplacements(s.emplacements)));
     return tr;
   });
   const appliquer = () => {
