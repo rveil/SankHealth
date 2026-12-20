@@ -63,7 +63,7 @@ test('rangées du haut : sous-titre, consigne, état de la vue, contours, bandea
       assert.ok(!(await page.locator('#hf-sous-titre-long').isVisible()));
       await bouton.click();
       assert.equal(await bouton.getAttribute('aria-expanded'), 'true');
-      assert.match(await page.locator('#hf-sous-titre-long').textContent(), /Salaires et revenus libéraux versés par les offreurs de la CSBM \(.+Md€\sen\s\d{4}/);
+      assert.match(await page.locator('#hf-sous-titre-long').textContent(), /Salaires versés et revenus libéraux tirés des honoraires des professionnels de la CSBM \(.+Md€\sen\s\d{4}/);
       await contexte.close();
     });
 
