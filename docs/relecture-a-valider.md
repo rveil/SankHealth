@@ -601,7 +601,7 @@ Emplacement : `data/nomenclature.json` › `perimetres.4` (marque `sous_titre_a_
 **`sous_titre`**
 
 <!-- champ ["sous_titre"] -->
-> Salaires bruts et revenus libéraux avant cotisations, tous lieux et modes d’exercice.
+> Salaires bruts et revenus libéraux avant cotisations, par métier.
 
 Correction :
 
@@ -648,7 +648,7 @@ Correction :
 **`sous_titre`**
 
 <!-- champ ["sous_titre"] -->
-> Salaires bruts et revenus libéraux avant cotisations, tous lieux et modes d’exercice.
+> Salaires bruts et revenus libéraux avant cotisations, par métier.
 
 Correction :
 
