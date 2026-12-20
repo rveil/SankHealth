@@ -212,7 +212,7 @@
     },
     {
       "id": "cliniques",
-      "libelle": "Cliniques privées",
+      "libelle": "Cliniques et autres privés aux tarifs privés",
       "applique_a": ["cliniques"],
       "description": "Honoraires des praticiens libéraux (comptes de la santé) et rémunérations des cliniques réparties selon leurs comptes (DREES).",
       "composantes": [

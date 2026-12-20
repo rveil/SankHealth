@@ -7,7 +7,9 @@ import { assemblerSourcesMethodes, valeursDocumentation } from '../sources-metho
 import { rendreDecompte, rendreRegistre, rendreDerivees, rendreNonControlees, rendreLimites, rendreVerifications, rendreEcarts } from './rendu.js';
 import { assemblerEcarts } from '../ecarts.js';
 import { citer } from './citation.js';
-import { construireSommaire, ouvrirDetails } from './sommaire.js';
+import { construireSommaire, reconstruireSommaire, ouvrirDetails } from './sommaire.js';
+import { rendreOngletChiffres, rendreSyntheseOnglets, installerOnglets } from './sources-onglets.js';
+import { ONGLETS_CHIFFRES } from '../sources-methodes.js';
 import { baliserSigles } from './sigles.js';
 import { installerRecherche } from './recherche-glossaire.js';
 
@@ -59,9 +61,17 @@ try {
     const r = assemblerSourcesMethodes(donnees);
     remplir('decompte', rendreDecompte(r.decompte));
     remplir('registre', rendreRegistre(r.sources));
-    remplir('derivees', rendreDerivees(r.derivees));
-    remplir('non-controlees', rendreNonControlees(r.nonControlees));
-    remplir('verifications-liste', rendreVerifications(r.verifications, r.sources));
+    if (document.querySelector('.sm-onglets')) {
+      // page en sous-onglets (version 0.80) : synthèse dans « Principes », détail par onglet
+      remplir('derivees', rendreSyntheseOnglets(r, 'derivees'));
+      remplir('non-controlees', rendreSyntheseOnglets(r, 'non-controlees'));
+      remplir('verifications-liste', rendreSyntheseOnglets(r, 'verifications'));
+      for (const id of ONGLETS_CHIFFRES) remplir('contenu-' + id, rendreOngletChiffres(id, r));
+    } else {
+      remplir('derivees', rendreDerivees(r.derivees));
+      remplir('non-controlees', rendreNonControlees(r.nonControlees));
+      remplir('verifications-liste', rendreVerifications(r.verifications, r.sources));
+    }
   }
   if (document.getElementById('ecarts-texte')) {
     const e = assemblerEcarts(donnees);
@@ -87,6 +97,12 @@ try {
 // l'adresse est ensuite atteinte (lien d'une fiche du diagramme, version
 // repliée de la page « Versions »).
 try {
+  // onglets de « Sources et méthodes » (version 0.80) : le sommaire suit l'onglet affiché
+  const liste = document.querySelector('.sm-onglets');
+  if (liste) {
+    liste.hidden = false;
+    installerOnglets({ surChangement: () => { reconstruireSommaire(); ajusterBandeau(); } });
+  }
   construireSommaire();
   ajusterBandeau();
 } catch (erreur) { console.error(erreur); }

@@ -147,7 +147,7 @@ test('aucune adresse électronique, aucune fonction ni employeur, aucun identifi
   for (const f of FICHIERS_DOC) {
     const t = lireTexte(f);
     assert.ok(!/[\w.+-]+@[\w-]+\.[\w.-]+/.test(t), `${f} : adresse électronique`);
-    assert.ok(!/\bCnam\b|sous-directeur|Resti-PS|Assistant IA/i.test(t.replace(/« Cnam »/g, '')), `${f} : fonction ou employeur`);
+    assert.ok(!/\bCnam\b|sous-directeur|Resti-PS|Assistant IA/i.test(t.replace(/«[^»]*\bC[Nn][Aa][Mm]\b[^»]*»/g, '')), `${f} : fonction ou employeur`);
     assert.ok(!/claude|anthropic|sonnet|\bopus\b|haiku|\bfable\b|\bgpt\b/i.test(t), `${f} : identifiant de modèle`);
   }
   for (const [, hash, msg] of []) void hash, msg;
@@ -385,13 +385,13 @@ test('pages dans un navigateur : chargement, aucune requête externe, pas de dé
           assert.deepEqual(violations, []);
           if (p === 'sources-et-methodes.html') {
             assert.ok(await page.locator('#registre tbody tr').count() >= 10);
-            assert.ok(await page.locator('#derivees tbody tr').count() >= 10);
+            assert.ok(await page.locator('.sm-famille tbody tr').count() >= 10);
           }
           if (p === 'limites.html') assert.equal(await page.locator('#limites-texte section.limite-point h3').count(), lireJson('data/textes.json').limites.points.length);
           if (p === 'limites.html') assert.equal(await page.locator('#limites-texte section.limite-point > ul.limites-puces > li').count(), lireJson('data/textes.json').limites.points.reduce((n, x) => n + (x.puces || []).length, 0), 'puces des points');
           if (p === 'limites.html') assert.ok(await page.locator('#limites-texte a[href^="ecarts.html#"]').count() >= 1, 'renvoi vers les écarts');
           if (p === 'ecarts.html') assert.ok(await page.locator('#ecarts-texte section.ecart-point').count() >= 10);
-          if (p === 'sources-et-methodes.html') assert.ok(await page.locator('#verifications-liste tbody tr').count() >= 10);
+          if (p === 'sources-et-methodes.html') assert.ok(await page.locator('#csbm-verifications ~ details tbody tr').count() >= 10);
           if (p === 'versions.html') {
             // le journal, de la plus récente à la plus ancienne version ; la version en ligne signalée
             const site = lireJson('data/site.json');
@@ -474,4 +474,27 @@ test('page « Versions » : le journal régénéré, conforme à JOURNAL.md', as
   const { pageVersions } = await import('../src/documentation/journal.js');
   assert.equal(pageVersions(lireTexte('versions.html'), lireTexte('JOURNAL.md'), site.version, lireJson('data/etapes-versions.json').etapes), lireTexte('versions.html'),
     'versions.html ne correspond pas au journal : lancer node outils/generer-versions.mjs');
+});
+
+// Décision D8 (version 0.80) : l'acronyme de la caisse nationale n'apparaît que
+// dans l'intitulé exact d'un document ou d'un compte cité entre guillemets
+// (« CNAM-Maladie » de la Commission des comptes) ; ailleurs, « Assurance Maladie ».
+// Les termes de recherche (synonymes, formulations) et les variantes du glossaire
+// restent libres : ils servent à reconnaître ce que tape le lecteur.
+test('acronyme de la caisse nationale : seulement dans un intitulé cité entre guillemets', () => {
+  const LIBRES = new Set(['variantes', 'termes', 'formulations', 'synonymes']);
+  const fautes = [];
+  for (const f of fs.readdirSync(path.join(RACINE, 'data')).filter(x => x.endsWith('.json'))) {
+    (function voir(v, cle, chemin) {
+      if (LIBRES.has(cle)) return;
+      if (Array.isArray(v)) return v.forEach((x, i) => voir(x, cle, chemin + '.' + i));
+      if (v && typeof v === 'object') return Object.entries(v).forEach(([k, x]) => voir(x, k, chemin + '.' + k));
+      if (typeof v !== 'string') return;
+      for (const m of v.matchAll(/\bC[Nn][Aa][Mm]\b/g)) {
+        const avant = v.slice(0, m.index);
+        if (avant.split('«').length <= avant.split('»').length) fautes.push(`${chemin} : …${v.slice(Math.max(0, m.index - 40), m.index + 20)}…`);
+      }
+    })(lireJson('data/' + f), '', f);
+  }
+  assert.deepEqual(fautes, []);
 });

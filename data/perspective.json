@@ -175,13 +175,13 @@
       "cles": ["specialistes_liberal", "specialistes_mixte"],
       "libelle": "médecins spécialistes ayant une activité libérale",
       "champ": "exercice libéral exclusif ou mixte",
-      "note": "Le montant des médecins spécialistes ne comprend pas les honoraires perçus en clinique, que les comptes de la santé rangent dans les soins hospitaliers privés (offreur « Cliniques privées ») : ce ratio sous-estime l'activité des spécialistes qui opèrent, endorment ou accouchent en clinique. Les honoraires par spécialiste libéral (Assurance Maladie), affichés dessous, les comprennent."
+      "note": "Le montant des médecins spécialistes ne comprend pas les honoraires perçus en clinique, que les comptes de la santé rangent dans les soins hospitaliers privés (bloc « Cliniques et autres privés aux tarifs privés ») : ce ratio sous-estime l'activité des spécialistes qui opèrent, endorment ou accouchent en clinique. Les honoraires par spécialiste libéral (Assurance Maladie), affichés dessous, les comprennent."
     },
     "agg_med": {
       "cles": ["generalistes_liberal", "generalistes_mixte", "specialistes_liberal", "specialistes_mixte"],
       "libelle": "médecins ayant une activité libérale",
       "champ": "exercice libéral exclusif ou mixte",
-      "note": "Le montant des médecins ne comprend pas les honoraires perçus en clinique, que les comptes de la santé rangent dans les soins hospitaliers privés (offreur « Cliniques privées ») : ce ratio sous-estime l'activité des médecins qui opèrent, endorment ou accouchent en clinique. Les honoraires par médecin libéral (Assurance Maladie), affichés dessous, les comprennent."
+      "note": "Le montant des médecins ne comprend pas les honoraires perçus en clinique, que les comptes de la santé rangent dans les soins hospitaliers privés (bloc « Cliniques et autres privés aux tarifs privés ») : ce ratio sous-estime l'activité des médecins qui opèrent, endorment ou accouchent en clinique. Les honoraires par médecin libéral (Assurance Maladie), affichés dessous, les comprennent."
     },
     "mk": {
       "cles": ["kines_liberal", "kines_mixte"],
@@ -391,7 +391,7 @@
     "annee": null,
     "statut": "officiel",
     "source": "ameli_honoraires",
-    "reference": "Cnam, data.ameli.fr, jeu « honoraires », lignes France entière (région 99, département 999), années 2021 à 2025 : honoraires sans dépassement (hono_sans_depassement_totaux) + dépassements (depassements_totaux), en euros, convertis en Md€ ; une clé par catégorie de professionnels (profession_sante, libellé source dans categories_liberaux). Extrait conservé dans sources/data-ameli/extraits/honoraires-france-2021-2025-toutes-professions.csv.",
+    "reference": "Assurance Maladie, data.ameli.fr, jeu « honoraires », lignes France entière (région 99, département 999), années 2021 à 2025 : honoraires sans dépassement (hono_sans_depassement_totaux) + dépassements (depassements_totaux), en euros, convertis en Md€ ; une clé par catégorie de professionnels (profession_sante, libellé source dans categories_liberaux). Extrait conservé dans sources/data-ameli/extraits/honoraires-france-2021-2025-toutes-professions.csv.",
     "date_controle": "2026-12-08",
     "champ": "honoraires des professionnels libéraux, perçus en cabinet et en clinique, tous régimes, dépassements compris",
     "note": "Pédicures-podologues non repris : rupture de série en 2025 dans le jeu (honoraires et dépassements multipliés, cause non établie). Les honoraires couvrent les charges du cabinet, des équipements et les cotisations : ce ne sont pas des revenus. Voir docs/recherche/specialites.md."
@@ -588,10 +588,10 @@
     "annee": null,
     "statut": "officiel",
     "source": "ameli_demographie_liberaux",
-    "reference": "Cnam, data.ameli.fr, jeu « demographie-exercices-liberaux », France entière, années 2021 à 2025 : effectif libéral exclusif (type_exercice_liberal 1) + libéral mixte (2), par catégorie de professionnels (profession_sante, libellé source dans categories_liberaux). Extrait conservé dans sources/data-ameli/extraits/effectifs-exercices-liberaux-france-2020-2025.csv.",
+    "reference": "Assurance Maladie, data.ameli.fr, jeu « demographie-exercices-liberaux », France entière, années 2021 à 2025 : effectif libéral exclusif (type_exercice_liberal 1) + libéral mixte (2), par catégorie de professionnels (profession_sante, libellé source dans categories_liberaux). Extrait conservé dans sources/data-ameli/extraits/effectifs-exercices-liberaux-france-2020-2025.csv.",
     "date_controle": "2026-12-08",
     "champ": "libéraux exclusifs et mixtes ayant perçu au moins un euro d'honoraires, au 31 décembre",
-    "note": "Champ de la Cnam : actifs au 31 décembre, au moins un euro d'honoraires dans l'année, remplaçants non comptés, praticiens comptés à leur cabinet principal ; pour l'exercice mixte, seule la partie libérale est retenue. Effectif en personnes, non en équivalents temps plein. Effectifs inférieurs à ceux du répertoire RPPS de la DREES (docs/recherche/data-ameli.md, tableau 13)."
+    "note": "Champ de l’Assurance Maladie : actifs au 31 décembre, au moins un euro d'honoraires dans l'année, remplaçants non comptés, praticiens comptés à leur cabinet principal ; pour l'exercice mixte, seule la partie libérale est retenue. Effectif en personnes, non en équivalents temps plein. Effectifs inférieurs à ceux du répertoire RPPS de la DREES (docs/recherche/data-ameli.md, tableau 13)."
   },
   "categories_liberaux": {
     "medecins": {

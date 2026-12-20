@@ -446,7 +446,7 @@ export function appliquer(table, agregats, consommation) {
       msp: {
         libelle: 'ACI des maisons de santé, montant dû au titre de l’exercice', par_annee: serie('msp'), unite: 'Md€', annee: null, statut: 'officiel',
         statut_par_annee: statuts('statutMsp'), source: 'cnam_aci_msp_2024',
-        reference: 'Présentation de la Cnam du 6 décembre 2024, p. 14 du PDF (2021 à 2023) ; Cour des comptes, septembre 2026, p. 91 (2024) ; exercice 2025 non publié, estimé.',
+        reference: 'Présentation de l’Assurance Maladie du 6 décembre 2024, p. 14 du PDF (2021 à 2023) ; Cour des comptes, septembre 2026, p. 91 (2024) ; exercice 2025 non publié, estimé.',
         methode: 'Montants publiés ; exercice non publié estimé par la dernière croissance annuelle publiée (de 2023 à 2024), la croissance ralentissant chaque année.',
         date_controle: EC.DATE_CONTROLE_MEMBRES,
       },
