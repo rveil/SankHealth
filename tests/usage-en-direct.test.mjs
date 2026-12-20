@@ -56,7 +56,7 @@ test('téléphone et tablette', { skip: SAUT, timeout: 240000 }, async t => {
         if (telephone) assert.match(await bascule.textContent(), /Filtres \(1\)/);
         assert.equal(await debordement(page), 0, 'aucun débordement, filtre choisi');
         await ondam.tap();
-        assert.match(await page.locator('.hf-bandeau').textContent(), /ONDAM/);
+        assert.match(await page.locator('.hf-sous-titre').textContent(), /ONDAM/);
         assert.equal(await debordement(page), 0, 'aucun débordement, réglages ouverts, vue ONDAM');
         await page.getByRole('button', { name: 'CSBM', exact: true }).tap();
         // menu « Partager » ouvert : aucun débordement
@@ -479,8 +479,9 @@ test('page d’arrivée : un seul écran, volet replié, étiquettes, menu, lég
         // 37 depuis la version 0.72.0 : lien « Pourquoi 3 agrégats ? »
         // 38 depuis la version 0.73.1 : bouton « Vidéo de présentation » (quand une vidéo est déclarée)
         // 40 depuis la version 0.75.0 : case « Professions » et son bouton « i »
-        // 42 depuis la version 0.78.0 : case « Établissements » et son bouton « i »
-        assert.ok(m.commandes <= (videoDisponible() ? 42 : 41), `${m.commandes} commandes visibles à l’arrivée`);
+        // 42 depuis la version 0.78.0 : case « Établissements » et son bouton « i » ; 43 avec « En savoir plus »
+        // (sous-titre du périmètre, design des rangées)
+        assert.ok(m.commandes <= (videoDisponible() ? 43 : 42), `${m.commandes} commandes visibles à l’arrivée`);
         await contexte.close();
       });
     }

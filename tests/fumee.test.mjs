@@ -107,14 +107,14 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
     await t.test('périmètre, bandeau et filtres inactifs', async () => {
       assert.equal(await page.locator('.hf-bandeau').count(), 0);
       await puce('ONDAM').click();
-      assert.match(await page.locator('.hf-bandeau').textContent(), /ONDAM/);
+      assert.match(await page.locator('.hf-sous-titre').textContent(), /ONDAM/);
       assert.match(await page.locator('.hf-diagramme').textContent(), /SOUS-OBJECTIFS ONDAM/);
       const menu = cle => page.locator(`[data-filtre="${cle}"] .hf-filtre-bouton`);
       assert.ok(await menu('fin').isDisabled(), 'filtre financeur inactif en ONDAM');
       assert.ok(!(await menu('off').isDisabled()), 'filtre des postes actif en ONDAM');
       assert.equal(await page.locator('[data-bascule="off"][role="button"]').count(), 0, 'détail sans objet en ONDAM : titre simple');
       assert.match(await page.locator('.hf-diagramme').textContent(), /Régimes obligatoires d’assurance maladie/, 'financeur de la vue ONDAM');
-      assert.match(await page.locator('.hf-bandeau').textContent(), new RegExp(md(AG[DEF].ondam.valeur).source + ' en ' + DEF), 'ONDAM de l’année dans le bandeau');
+      assert.match(await page.locator('.hf-sous-titre').textContent(), new RegExp(md(AG[DEF].ondam.valeur).source + ' en ' + DEF), 'ONDAM de l’année dans le bandeau');
       await puce('2024').click();
       assert.equal(await noeud('ecart_arrondi_ondam').count(), 1, 'écart d’arrondi des sous-objectifs 2024 affiché');
       await puce(DEF).click();
@@ -122,11 +122,11 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       await puce('DCSi').click();
       assert.equal(await noeud('entreprises').count(), 1, 'financeur Entreprises en DCSi');
       assert.equal(await noeud('ij').count(), 0, 'indemnités journalières hors DCSi');
-      assert.match(await page.locator('.hf-bandeau').textContent(), new RegExp(md(AG[DEF].dcsi.valeur).source + ' en ' + DEF));
+      assert.match(await page.locator('.hf-sous-titre').textContent(), new RegExp(md(AG[DEF].dcsi.valeur).source + ' en ' + DEF));
       assert.ok(!(await menu('fin').isDisabled()), 'filtre financeur actif en DCSi');
       assert.ok(await menu('dest').isDisabled(), 'filtre destination inactif en DCSi');
       await puce('2021').click();
-      assert.match(await page.locator('.hf-bandeau').textContent(), new RegExp(md(AG['2021'].dcsi.valeur).source + ' en 2021'), 'montant du bandeau DCSi selon l’année');
+      assert.match(await page.locator('.hf-sous-titre').textContent(), new RegExp(md(AG['2021'].dcsi.valeur).source + ' en 2021'), 'montant du bandeau DCSi selon l’année');
       await puce(DEF).click();
       await puce('CSBM').click();
       assert.equal(await page.locator('.hf-bandeau').count(), 0);

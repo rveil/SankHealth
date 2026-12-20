@@ -946,8 +946,10 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-zoom-flottant { position: absolute; right: 8px; bottom: 8px; z-index: 7; display: flex; flex-direction: column; gap: 4px; }
 .hf-zoom-flottant[hidden] { display: none; }
 /* version 0.78.0 : « diffuser » en haut (télécharger, partager, plein écran), navigation dessous, séparés par un filet */
-.hf-flottant-diffuser, .hf-flottant-navigation { display: flex; flex-direction: column; gap: 2px; }
-.hf-flottant-diffuser { padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+/* version 0.78.0 (design des rangées) : trois sous-groupes séparés par un filet : Diffuser (Télécharger, Partager),
+   Affichage (Plein écran, Masquer les commandes), Naviguer (+, −, ⟲, ?) */
+.hf-flottant-diffuser, .hf-flottant-affichage, .hf-flottant-navigation { display: flex; flex-direction: column; gap: 2px; }
+.hf-flottant-diffuser, .hf-flottant-affichage { padding-bottom: 4px; margin-bottom: 4px; border-bottom: 1px solid var(--line); }
 .hf-zoom-flottant .hf-menu { position: relative; }
 .hf-zoom-flottant .hf-menu-bouton[aria-expanded="true"] { color: var(--ink); background: color-mix(in srgb, var(--ink) 7%, transparent); border-color: var(--line); }
 /* les listes s'ouvrent vers la gauche, alignées sur le bas du bouton : le diagramme reste visible au-dessus */
@@ -978,24 +980,21 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
   .hf-dessin { flex-direction: column; }
   .hf-dessin > .hf-diagramme { margin-right: 0; }
   .hf-zoom-flottant { position: relative; align-self: flex-end; flex-direction: row; margin: 2px 8px 4px; }
-  .hf-bascule-barre { margin: 0 6px 0 0; }
 }
 /* groupe horizontal (tablette, téléphone, fenêtre basse) : sous-groupes côte à côte, filet vertical ; listes vers le haut */
 @media (max-width: 1100px) {
-  .hf-flottant-diffuser, .hf-flottant-navigation { flex-direction: row; }
-  .hf-flottant-diffuser { padding: 0 4px 0 0; border-bottom: 0; border-right: 1px solid var(--line); }
+  .hf-flottant-diffuser, .hf-flottant-affichage, .hf-flottant-navigation { flex-direction: row; }
+  .hf-flottant-diffuser, .hf-flottant-affichage { padding: 0 4px 0 0; margin: 0 4px 0 0; border-bottom: 0; border-right: 1px solid var(--line); }
   /* liste alignée sur le groupe entier (et non sur son bouton) : elle reste dans la largeur */
   .hf-zoom-flottant { position: relative; }
   .hf-zoom-flottant .hf-menu { position: static; }
   .hf-zoom-flottant .hf-menu-liste { right: 0; bottom: calc(100% + 6px); max-width: calc(100vw - 32px); }
-  .hf-bandes .hf-consigne-boutons .hf-outil { min-height: 40px; }
 }
 @media (min-width: 1101px) and (max-height: 600px) {
   .hf-zoom-flottant { position: relative; }
   .hf-zoom-flottant .hf-menu { position: static; }
-  .hf-flottant-diffuser, .hf-flottant-navigation { flex-direction: row; }
-  .hf-flottant-diffuser { padding: 0 4px 0 0; border-bottom: 0; border-right: 1px solid var(--line); }
-  .hf-bascule-barre { margin: 0 6px 0 0; }
+  .hf-flottant-diffuser, .hf-flottant-affichage, .hf-flottant-navigation { flex-direction: row; }
+  .hf-flottant-diffuser, .hf-flottant-affichage { padding: 0 4px 0 0; margin: 0 4px 0 0; border-bottom: 0; border-right: 1px solid var(--line); }
 }
 
 /* écrans moyens : la barre d'outils tient sur une ligne (menus resserrés) */
@@ -1120,8 +1119,7 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
   .hf-dessin { flex-direction: column; }
   .hf-dessin > .hf-diagramme { margin-right: 0; }
   .hf-zoom-flottant { position: relative; align-self: flex-end; flex-direction: row; margin: 2px 8px 4px; }
-  .hf-bascule-barre { margin: 0 6px 0 0; }
-  .hf-icone { width: 44px; height: 40px; }
+  .hf-icone { width: 44px; height: 44px; }
   .hf-tableau-vue { padding: 8px 16px 12px; }
   .hf-groupe { flex-wrap: wrap; }
   .hf-select { max-width: calc(100vw - 32px); min-width: 0; text-overflow: ellipsis; }
@@ -1214,6 +1212,7 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 .hf-root.integre .hf-zoom-flottant,
 .hf-root.integre .hf-reglages,
 .hf-root.integre .hf-bandeau,
+.hf-root.integre .hf-sous-titre,
 .hf-root.integre .hf-legende,
 .hf-root.integre .hf-consigne,
 .hf-root.integre .hf-pied,
@@ -1444,7 +1443,6 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 }
 @media (min-width: 1024px) and (max-width: 1500px) {
   .hf-filtre-valeur { max-width: 9em; }
-  .hf-outils .hf-section-titre { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
 }
 @media (min-width: 1024px) and (max-width: 1280px) {
   .hf-filtre-valeur { max-width: 6.5em; }
@@ -1697,7 +1695,7 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
   .hf-outils .hf-annees .reglage-note:not(.decalee) { display: none; }
   .hf-outils .hf-annees .hf-puce { padding: 3px 6px; font-size: 12.5px; }
 }
-@media (min-width: 768px) and (max-width: 1439px) {
+@media (min-width: 768px) and (max-width: 1023px) {
   .hf-outils .hf-annees .libelle { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .hf-outils .hf-annees .hf-comparer label { font-size: 11px; }
 }
@@ -1731,7 +1729,6 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 }
 /* version 0.78.0 : titres courts des filtres et année sans intitulé jusqu'à 1699 px (l'année occupe la barre) */
 @media (min-width: 1024px) and (max-width: 1699px) {
-  .hf-outils .hf-annees .libelle { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .hf-outils .hf-titre-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .hf-outils .hf-titre-court { display: inline; }
 }
@@ -1745,3 +1742,156 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 }
 .hf-effectifs-note-champ { margin: 0 0 8px; font-size: 12px; color: var(--muted); }
 @media print { .hf-effectifs-note-champ { font-size: 9.5px; margin-bottom: 3px; } }
+
+/* ==== Rangées du haut (version 0.78.0, design B3 retenu par l'auteur ; docs/design-rangees.md) ====
+   Deux plans : les commandes qui choisissent les données (bandeau des périmètres, barre d'outils) sur la
+   teinte ; la lecture (consigne) sur blanc. Le bleu clair dit l'état de la vue : périmètre actif (case
+   reliée au sous-titre), fil d'Ariane, vue filtrée, comparaison. Une seule famille de commandes de
+   niveau 2 (30 px, fond blanc, contour à 3:1 au moins, survol visible). */
+.hf-root {
+  /* contour des commandes : 58 % de l'encre sur le fond des panneaux, au moins 3:1 sur le blanc et sur la
+     teinte (WCAG 1.4.11) ; en Sobre #7b8187 : 3,94:1 sur blanc, 3,33:1 sur la teinte */
+  --bord-commande: color-mix(in srgb, var(--ink) 58%, var(--panel));
+  --bord-commande-survol: var(--ink);
+  --survol: color-mix(in srgb, var(--ink) 6%, var(--panel));
+  --h-commande: 30px;
+  /* état de la vue : fond, contour (haut et bas des bandes, côtés de la case active), trait à gauche */
+  --etat: var(--accentSoft);
+  --etat-bord: color-mix(in srgb, var(--accent) 28%, var(--panel));
+  --etat-trait: transparent;
+}
+/* Daltonisme : le bleu clair a la luminance de la teinte ; Contraste élevé : un aplat presque blanc ne se
+   verrait pas. Le contour et le trait, à l'accent, portent la distinction (au moins 3:1). */
+.hf-root[data-style="daltonisme"] { --etat-bord: var(--accent); --etat-trait: var(--accent); }
+.hf-root[data-style="contraste"] { --bord-commande: #000000; --survol: #e8eef6; --etat: #ffffff; --etat-bord: var(--accent); --etat-trait: var(--accent); }
+
+/* commandes de niveau 2 : fond, contour, survol, ouvert, filtre actif */
+.hf-root :is(.hf-outils, .hf-consigne, .hf-bandes) :is(.hf-outil, .hf-select):not([aria-pressed="true"]) { background: var(--panel); border-color: var(--bord-commande); }
+.hf-root :is(.hf-outils, .hf-consigne, .hf-entete) .hf-outil:not(:disabled):not([aria-pressed="true"]):not(.hf-video-bouton):hover { background: var(--survol); border-color: var(--bord-commande-survol); }
+.hf-root .hf-entete .hf-outil:not(.hf-video-bouton) { border-color: var(--bord-commande); }
+.hf-root .hf-filtre-menu.actif .hf-filtre-bouton { background: var(--accentSoft); border-color: var(--accent); }
+.hf-root .hf-outil[aria-expanded="true"] { border-color: var(--ink); }
+@media (min-width: 768px) {
+  .hf-root :is(.hf-outils, .hf-consigne) :is(.hf-outil, .hf-select) {
+    box-sizing: border-box; height: var(--h-commande); min-height: var(--h-commande); padding-top: 0; padding-bottom: 0; font-size: 12px;
+  }
+  .hf-root :is(.hf-outils, .hf-consigne) .hf-filtre-retirer { height: var(--h-commande); }
+}
+
+/* années : contrôle segmenté (un contour, des cases jointives, l'année choisie en plein) */
+.hf-root .hf-outils .hf-annees .hf-puces {
+  gap: 0; height: var(--h-commande); min-height: 0; border: 1px solid var(--bord-commande); border-radius: 7px; overflow: hidden; background: var(--panel);
+}
+.hf-root .hf-outils .hf-annees .hf-puce { height: 100%; border: 0; border-radius: 0; background: transparent; padding: 0 10px; font-size: 12.5px; box-shadow: none; }
+.hf-root .hf-outils .hf-annees .hf-puce + .hf-puce { border-left: 1px solid var(--line); }
+.hf-root .hf-outils .hf-annees .hf-puce:hover:not([aria-pressed="true"]) { background: var(--survol); }
+.hf-root .hf-outils .hf-annees .hf-puce[aria-pressed="true"] { background: var(--chipActive); color: var(--chipActiveInk); }
+.hf-root .hf-outils .hf-annees .hf-puce:focus-visible { outline-offset: -3px; }
+
+/* barre d'outils : Filtrer à gauche, Année et Comparer à à droite ; intitulés de groupes visibles dès 1024 px */
+.hf-root .hf-outils .hf-annees { margin: 0 0 0 auto; }
+@media (min-width: 1024px) {
+  .hf-root .hf-outils :is(.hf-section-titre, .hf-annees .libelle) {
+    position: static; width: auto; height: auto; overflow: visible; clip: auto; margin: 0 4px 0 0;
+    font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 700; white-space: nowrap; min-height: 0;
+  }
+  .hf-root .hf-outils .hf-annees .hf-comparer label {
+    font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 700; white-space: nowrap;
+  }
+  .hf-root .hf-outils .hf-annees .hf-comparer { gap: 6px; margin-left: 10px; }
+  .hf-root .hf-outils .hf-annees { gap: 6px; }
+}
+
+/* plan des commandes : bandeau et barre d'outils sur la teinte ; pastilles des cases en blanc */
+.hf-root .hf-indicateurs { background: var(--bg2); border-bottom: 0; }
+.hf-root .hf-indicateur.choix:hover { background: color-mix(in srgb, var(--panel) 55%, var(--bg2)); }
+.hf-root .hf-indicateurs .hf-puce:not([aria-pressed="true"]) { background: var(--panel); border-color: var(--bord-commande); }
+.hf-root .hf-outils { background: var(--bg2); border-top: 0; }
+/* case active : même bleu que le sous-titre, sans filet bas ni interstice ; elle recouvre le contour haut
+   de la bande (onglet ouvert sur son panneau) ; libellé en plein */
+.hf-root .hf-indicateurs .hf-indicateur.choix.actif {
+  z-index: 1; background: var(--etat); border-bottom: 3px solid var(--etat);
+  box-shadow: inset 1px 0 0 var(--etat-bord), inset -1px 0 0 var(--etat-bord), inset 0 1px 0 var(--etat-bord);
+}
+.hf-root .hf-indicateurs .hf-indicateur.choix.actif::after { content: ''; position: absolute; left: 1px; right: 1px; bottom: -1px; height: 1px; background: var(--etat); pointer-events: none; }
+.hf-root .hf-indicateur.choix.actif:hover { background: var(--etat); }
+/* de 768 à 1279 px, le bouton « i » passe sur la ligne du montant : les montants restent alignés */
+@media (min-width: 768px) and (max-width: 1279px) {
+  .hf-root .hf-indicateurs .hf-indicateur .libelle { flex-wrap: nowrap; }
+  .hf-root .hf-indicateurs .hf-indicateur .hf-tuile-info { position: absolute; right: 7px; top: 27px; margin: 0; }
+  .hf-root .hf-indicateurs .hf-famille.indicateurs .hf-indicateur .libelle > span { white-space: nowrap; }
+}
+
+/* sous-titre du périmètre : entre le bandeau et la barre d'outils, sur une ligne ; « En savoir plus » */
+.hf-sous-titre {
+  position: relative; flex: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; padding: 5px 24px;
+  background: var(--etat); border-top: 1px solid var(--etat-bord); border-bottom: 1px solid var(--etat-bord); box-shadow: inset 4px 0 0 var(--etat-trait);
+  font-size: 12.5px; line-height: 18px; color: var(--ink);
+}
+.hf-sous-titre-texte { flex: 1 1 0; min-width: 0; margin: 0; white-space: nowrap; }
+.hf-sous-titre-texte strong { color: var(--accent); }
+.hf-sous-titre-annee { color: var(--muted); }
+.hf-sous-titre-plus { flex: none; font-size: 12px; white-space: nowrap; }
+.hf-sous-titre-long { flex: 1 1 100%; margin: 2px 0 0; font-size: 12px; line-height: 1.45; color: var(--ink); }
+.hf-root.presentation .hf-sous-titre { font-size: 14px; }
+@media (max-width: 1279px) { .hf-sous-titre { font-size: 12px; } }
+@media (max-width: 1100px) { .hf-sous-titre { padding-left: 16px; padding-right: 16px; } }
+/* tablette (768 à 1023 px) : le sous-titre peut passer à la ligne */
+@media (max-width: 1023px) { .hf-sous-titre-texte { white-space: normal; } }
+
+/* plan de lecture sur blanc ; fil d'Ariane, vue filtrée et comparaison : bandes d'état */
+.hf-root :is(.hf-consigne, .hf-bandes) { background: var(--panel); }
+.hf-root .hf-bandes .hf-bandeau-vue { min-height: 34px; }
+.hf-root .hf-bandes > .hf-bandeau-vue, .hf-root .hf-bandeau.hf-comparaison {
+  background: var(--etat); border-top: 1px solid var(--etat-bord); border-bottom: 1px solid var(--etat-bord); box-shadow: inset 4px 0 0 var(--etat-trait);
+}
+.hf-root .hf-bandeau.hf-comparaison + .hf-bandes > .hf-bandeau-vue, .hf-root .hf-outils + .hf-bandeau.hf-comparaison { border-top: 0; }
+.hf-root.presentation:not(.commandes-visibles) .hf-outils { background: var(--panel); }
+
+/* rangée de lecture de 768 à 1279 px : « Couleurs » au lieu de « Couleur des flux » ; « Lire de gauche à
+   droite : » reste lu par les lecteurs d'écran ; le lien « Comment lire ce diagramme » ne se coupe jamais */
+.hf-consigne-texte a { white-space: nowrap; }
+@media (min-width: 768px) and (max-width: 1279px) {
+  .hf-root .hf-consigne-boutons [data-filtre="flux"] .hf-titre-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .hf-root .hf-consigne-boutons [data-filtre="flux"] .hf-titre-court { display: inline; }
+  .hf-root .hf-consigne-texte > .hf-consigne-long:not(:has(a)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .hf-root .hf-consigne-texte > .hf-consigne-coeur { display: inline-block; }
+  .hf-root .hf-consigne-texte > .hf-consigne-coeur::first-letter { text-transform: uppercase; }
+}
+
+/* groupe flottant : carte (fond, contour, ombre légère), icônes à l'encre ; le dessin lui laisse sa colonne */
+.hf-root .hf-zoom-flottant {
+  --icone: var(--ink); gap: 0; padding: 3px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
+}
+@media (min-width: 1101px) and (min-height: 601px) { .hf-root .hf-dessin > .hf-diagramme { margin-right: 52px; } }
+/* groupe en bande sous le dessin (tablette, téléphone, fenêtre basse) : sans carte, la bande suffit */
+@media (max-width: 1100px), (max-height: 600px) { .hf-root .hf-zoom-flottant { padding: 0; background: transparent; border: 0; box-shadow: none; } }
+
+/* téléphone : cibles de 44 px ; sous-titre sans le nom complet (la case le porte), deux lignes au plus ;
+   quand le fil d'Ariane remplace la consigne dans la bande unique, toute la bande prend le bleu d'état */
+@media (max-width: 767px) {
+  .hf-root .hf-bandes .hf-consigne-boutons .hf-outil { min-height: 44px; }
+  .hf-root .hf-tuile-info::after { content: ''; position: absolute; inset: -10px; }
+  .hf-root .hf-bandes:has(> .hf-bandeau-vue) { background: var(--etat); border-bottom-color: var(--etat-bord); box-shadow: inset 4px 0 0 var(--etat-trait), inset 0 1px 0 var(--etat-bord); }
+  .hf-root .hf-bandes > .hf-bandeau-vue { border: 0; box-shadow: none; }
+  .hf-sous-titre { flex-wrap: nowrap; align-items: center; gap: 8px; padding-top: 2px; padding-bottom: 2px; }
+  .hf-sous-titre:has(.hf-sous-titre-long:not([hidden])) { flex-wrap: wrap; }
+  .hf-sous-titre-texte { white-space: normal; font-size: 11.5px; line-height: 15px; }
+  .hf-sous-titre-nom { display: none; }
+  .hf-sous-titre-plus { min-width: 44px; min-height: 44px; margin: -7px 0; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; font-size: 14px; }
+  .hf-sous-titre-plus-texte { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media print { .hf-sous-titre { display: none; } }
+/* bandeau allégé sous 1280 px (décision de l'auteur) : chaque case garde son libellé, son montant et une
+   ligne de détail ; la part du PIB et le montant par habitant sont dans la fenêtre « i ». De même sur
+   une fenêtre basse (800 px de haut au plus), pour laisser au diagramme la place du sous-titre */
+@media (min-width: 1024px) and (max-width: 1279px), (min-width: 1024px) and (max-height: 800px) {
+  .hf-root .hf-indicateurs .hf-indicateur .hf-contexte { display: none; }
+  .hf-root .hf-indicateurs .hf-indicateur.avec-contexte .detail:not(.hf-contexte):not(.hf-vote) { display: block; }
+  .hf-root .hf-indicateurs .hf-indicateur .detail { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -.01em; }
+}
+@media (min-width: 1024px) and (max-width: 1100px) {
+  .hf-root .hf-indicateurs .hf-famille .hf-indicateur { padding-left: 7px; padding-right: 3px; }
+  .hf-root .hf-indicateurs .hf-famille-intitule { padding-left: 7px; }
+  .hf-root .hf-indicateurs .hf-indicateur .detail { font-size: 10px; letter-spacing: -.01em; word-spacing: -.04em; }
+}

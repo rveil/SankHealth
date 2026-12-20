@@ -40,6 +40,26 @@ export function BandeauPerimetre({ bandeau, pathos }) {
     ${bandeau.rapprochement ? html`<span class="hf-rapprochement"> ${bandeau.rapprochement} <span class="hf-statut calcule">Calculé</span></span>` : null}</div>`;
 }
 
+// Sous-titre du périmètre (version 0.78.0, design des rangées : docs/design-rangees.md) : entre le
+// bandeau des périmètres et la barre d'outils, sur une ligne, dans le bleu de l'état de la vue ; nom
+// du périmètre en gras et phrase courte (data/nomenclature.json, « sous_titre ») ; le texte complet du
+// bandeau de périmètre (montants, rapprochement, année affichée) se déplie sous « En savoir plus ».
+// À l'impression, le bandeau de périmètre reste (BandeauPerimetre).
+export function SousTitrePerimetre({ app, bandeau }) {
+  const S = app.state, perim = app.props.modele.PERIMETRES[S.perimetre];
+  if (!perim || !perim.sous_titre) return null;
+  const ouvert = !!S.sousTitreLong;
+  const long = bandeau
+    ? html`${bandeau.note}${bandeau.decalage ? html` <strong class="hf-decalage">${bandeau.decalage}</strong>` : null}${bandeau.rapprochement ? html` <span class="hf-rapprochement">${bandeau.rapprochement} <span class="hf-statut calcule">Calculé</span></span>` : null}`
+    : perim.note;
+  return html`<div class="hf-sous-titre" data-sous-titre=${S.perimetre} data-bandeau=${bandeau ? (bandeau.perimetre || (S.perimetre === 'pathologies' ? 'pathologies' : null)) : null}>
+    <p class="hf-sous-titre-texte"><strong><span class="hf-sous-titre-lib">${perim.libelle}</span><span class="hf-sous-titre-nom"> — ${perim.nom_complet}</span></strong> · ${perim.sous_titre}${bandeau && bandeau.decalee ? html` <span class="hf-sous-titre-annee">· données ${bandeau.annee}</span>` : null}</p>
+    <button type="button" class="hf-lien hf-sous-titre-plus" aria-expanded=${ouvert ? 'true' : 'false'} aria-controls="hf-sous-titre-long"
+      onClick=${() => app.setState({ sousTitreLong: !ouvert })}><span class="hf-sous-titre-plus-texte">En savoir plus</span><span class="hf-invisible"> sur ce périmètre</span> <span aria-hidden="true">${ouvert ? '▴' : '▾'}</span></button>
+    <p class="hf-sous-titre-long" id="hf-sous-titre-long" hidden=${!ouvert}>${long}</p>
+  </div>`;
+}
+
 // Filtres actifs (version 0.70.0), à droite du bandeau de la vue : montant
 // de la vue filtrée et son statut, en bref, puis une puce par filtre, avec sa
 // croix (utile quand la barre d'outils est masquée).
@@ -196,15 +216,15 @@ export function Scene({ app, diagramme, fiche, filtreFiche, ficheRepliee, dePeri
       ${diagramme}
       ${(() => { const t = app.taille(); return t.Vw < t.W - 1 && S.px === 0 && S.py === 0 && S.z === 1 && !S.integre && !S.impression ? html`<p class="hf-indice-glisser" aria-hidden="true">Faites glisser pour voir la suite du diagramme →</p>` : null; })()}
     </div>
-    ${!S.integre && !S.impression ? html`<div class="hf-zoom-flottant" role="toolbar" aria-label="Diffuser et naviguer" aria-orientation="vertical" hidden=${tableau}>
+    ${!S.integre && !S.impression ? html`<div class="hf-zoom-flottant" role="toolbar" aria-label="Diffuser, afficher et naviguer" aria-orientation="vertical" hidden=${tableau}>
       <div class="hf-flottant-diffuser" role="group" aria-label="Diffuser">
         <${MenuTelecharger} app=${app} />
         <${MenuPartager} app=${app} />
+      </div>
+      <div class="hf-flottant-affichage" role="group" aria-label="Affichage">
         ${S.presentation
           ? html`<button type="button" class="hf-icone hf-plein-ecran" aria-pressed="true" aria-keyshortcuts="Escape" aria-label="Quitter le plein écran" title="Quitter le plein écran (Échap)" onClick=${() => app.basculerPresentation(false)}><span aria-hidden="true">⤡</span></button>`
           : html`<button type="button" class="hf-icone hf-plein-ecran" aria-keyshortcuts="P" aria-label="Plein écran" title="Diagramme en plein écran (touche P ; Échap pour sortir)" onClick=${() => app.basculerPresentation(true)}><span aria-hidden="true">⤢</span></button>`}
-      </div>
-      <div class="hf-flottant-navigation" role="group" aria-label="Naviguer">
       ${(() => {
         // plein écran (version 0.72.2) : les commandes, masquées par défaut, s'affichent sans quitter le plein écran
         const masquees = S.presentation ? !S.commandesPresentation : !!S.barreMasquee;
@@ -213,6 +233,8 @@ export function Scene({ app, diagramme, fiche, filtreFiche, ficheRepliee, dePeri
           aria-label=${libelle} title=${libelle}
           onClick=${() => app.setState(S.presentation ? { commandesPresentation: !S.commandesPresentation } : { barreMasquee: !S.barreMasquee })}><span aria-hidden="true">\u2630</span></button>`;
       })()}
+      </div>
+      <div class="hf-flottant-navigation" role="group" aria-label="Naviguer">
       <button type="button" class="hf-icone" aria-label="Zoom avant" title="Zoom avant" onClick=${() => app.zoomer(1.25)}><span aria-hidden="true">+</span></button>
       <button type="button" class="hf-icone" aria-label="Zoom arrière" title="Zoom arrière" onClick=${() => app.zoomer(1 / 1.25)}><span aria-hidden="true">−</span></button>
       <button type="button" class="hf-icone" aria-label="Recentrer le diagramme" title="Recentrer le diagramme" onClick=${app.recentrer}><span aria-hidden="true">⟲</span></button>

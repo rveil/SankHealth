@@ -33,7 +33,7 @@ import { descriptionVue } from './partager.js';
 import { BarreOutils } from './outils.js';
 import { Pied } from './pied.js';
 import { transitionZoom, transitionFondu } from './transitions.js';
-import { BandeauPerimetre, BandeauVue, BandeauComparaison, BandeConsigne, Scene, Legende } from './zone-diagramme.js';
+import { BandeauPerimetre, SousTitrePerimetre, BandeauVue, BandeauComparaison, BandeConsigne, Scene, Legende } from './zone-diagramme.js';
 import { suivreLaPile, appliquerCran } from './pile.js';
 import { etatDeLAdresse, restaurerLAdresse, completerLAdresse, suivreLAdresse } from './adresse.js';
 import { FenetreColonne } from './arborescence.js';
@@ -807,10 +807,11 @@ export class App extends Component {
           <h2>${TITRE_SITE}</h2>
           <p>${descriptionVue(this)}${S.impression === 'fiche' ? ' · fiche d’un bloc' : ''}</p>
         </div>
+        ${!S.impression && !S.integre && !S.presentation ? html`<${SousTitrePerimetre} app=${this} bandeau=${bandeau} />` : null}
         <${BarreOutils} app=${this} filtres=${filtres} />
+        ${!S.impression && !S.integre && S.presentation ? html`<${SousTitrePerimetre} app=${this} bandeau=${bandeau} />` : null}
 
-
-        <${BandeauPerimetre} bandeau=${bandeau} pathos=${pathos} />
+        ${S.impression ? html`<${BandeauPerimetre} bandeau=${bandeau} pathos=${pathos} />` : null}
 
         <${BandeauComparaison} app=${this} />
         <div class="hf-bandes">
