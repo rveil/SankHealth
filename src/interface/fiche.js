@@ -12,6 +12,7 @@
 // (Essentiel, Évolution, Détail, Sources) ; l'impression est une icône à côté
 // de la croix.
 
+import { Component } from 'preact';
 import { html } from './html.js';
 import { amontCsbm } from '../etat.js';
 import { fmt, fmtPrecis, fmtFourchette, pct, pctFourchette, fmtEuros, fmtEcart, pctEcart } from '../format.js';
@@ -599,7 +600,7 @@ export function contenusOnglets(fiche, app) {
       </div>`)}
     </div>` : null;
   const essentiel = [
-    fiche.role ? html`<p class="texte">${avecSigles(fiche.role)}</p>` : null,
+    fiche.role ? html`<${TexteRepliable} key=${'texte-' + (fiche.id || fiche.titre)} texte=${avecSigles(fiche.role)} tout=${!!(app && app.state.impression)} />` : null,
     fiche.aValider ? html`<p class="a-valider">Texte provisoire, en attente de validation.</p>` : null,
     p && p.financeurs ? html`<${Financeurs} f=${p.financeurs} />` : null,
     fluxFinance ? flux : null,
@@ -716,7 +717,7 @@ export function Fiche({ fiche, fermer, app, filtre = null, repliee = false, depl
   };
   // barre repliée : un appui sur l'en-tête (hors boutons et liens) la déplie
   const appuiTete = e => {
-    if (repliee && deplier && matchMedia('(max-width: 1100px)').matches && !(e.target instanceof Element && e.target.closest('button, a, [role="tab"]'))) deplier();
+    if (repliee && deplier && matchMedia('(max-width: 1023px)').matches && !(e.target instanceof Element && e.target.closest('button, a, [role="tab"]'))) deplier();
   };
   return html`<${Panneau} id="hf-panneau-fiche" titreId="hf-fiche-titre" app=${app} repliee=${repliee}>
       <div class="tete" onClick=${appuiTete}>
@@ -778,6 +779,29 @@ function LignesPerspective({ lignes }) {
       </dd>
     </div>`)}
   </dl>`;
+}
+
+// Texte de l'onglet « Essentiel » (version 0.80.0, revue d'ergonomie M5) : replié sur deux lignes, avec
+// « Lire la suite », pour que le financement soit visible à l'ouverture de la fiche ; entier à l'impression.
+class TexteRepliable extends Component {
+  constructor(p) { super(p); this.state = { ouvert: false, long: true }; }
+  componentDidMount() { this.mesurer(); }
+  componentDidUpdate() { this.mesurer(); }
+  // un texte de deux lignes au plus n'a pas de bouton
+  mesurer() {
+    const el = this.ref;
+    if (!el || this.state.ouvert) return;
+    const long = el.scrollHeight > el.clientHeight + 2;
+    if (long !== this.state.long) this.setState({ long });
+  }
+  render({ texte, tout }, { ouvert, long }) {
+    const replie = !ouvert && !tout;
+    return html`<div class="hf-texte-repliable">
+      <p class=${'texte' + (replie ? ' replie' : '')} id="hf-fiche-texte" ref=${el => { this.ref = el; }}>${texte}</p>
+      ${!tout && (long || ouvert) ? html`<button type="button" class="hf-lien hf-lire-suite" aria-expanded=${ouvert ? 'true' : 'false'} aria-controls="hf-fiche-texte"
+        onClick=${() => this.setState({ ouvert: !ouvert })}>${ouvert ? 'Réduire' : 'Lire la suite'}</button>` : null}
+    </div>`;
+  }
 }
 
 // Composition d'une famille d'offreurs (version 0.80.0, onglet « Détail ») : ses blocs, montant et part ;

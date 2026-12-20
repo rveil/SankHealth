@@ -59,25 +59,26 @@ export function SousTitrePerimetre({ app, bandeau }) {
   </div>`;
 }
 
-// Filtres actifs (version 0.70.0), à droite du bandeau de la vue : montant
-// de la vue filtrée et son statut, en bref, puis une puce par filtre, avec sa
-// croix (utile quand la barre d'outils est masquée).
-function FiltresActifs({ app, filtres, dePerim }) {
+// Filtres actifs (version 0.70.0) : montant de la vue filtrée et son statut, en bref, puis une puce par
+// filtre, avec sa croix. Version 0.80.0 (revue d'ergonomie, B1) : dans la barre d'outils, à droite de la
+// section « Filtrer », sans les puces (chaque menu a sa croix) ; dans la bande du fil d'Ariane seulement
+// quand les commandes sont masquées.
+export function FiltresActifs({ app, filtres, dePerim, puces = true }) {
   const S = app.state, M = app.props.modele, vue = app.vue, g = app.graph;
   const ids = filtres ? [['fin', filtres.financeur], ['off', filtres.offreur], ['dest', filtres.destination]].filter(([, id]) => id) : [];
   if (!(vue && vue.filtre && ids.length)) return null;
   const aval = vue.graphe.links.some(l => l.part < 1 - 1e-9);
   const libLong = libelleFiltres(M, { ...filtres, entite: null });
   return html`<div class="hf-filtre hf-filtres-actifs" role="status">
-    <span class="hf-filtre-resume" title=${`Vue filtrée : ${fmt(g ? g.total : 0)}, soit ${pct(g ? g.total : 0, g ? g.totalPerimetre : 1)} ${dePerim} ${app.anneeVue()}`}><strong>Vue filtrée</strong><span class="hf-invisible"> (${libLong})</span> : <span class="hf-num">${fmt(g ? g.total : 0)}</span> <span class="hf-num">(${pct(g ? g.total : 0, g ? g.totalPerimetre : 1)}<span class="hf-invisible"> ${dePerim} ${app.anneeVue()}</span>)</span>${aval ? html` <span class="hf-statut calcule" title=${PRORATA}>Calculé</span>` : null}</span>
-    <ul class="hf-puces-filtres" aria-label="Filtres actifs">
+    <span class="hf-filtre-resume" title=${`Vue filtrée : ${fmt(g ? g.total : 0)}, soit ${pct(g ? g.total : 0, g ? g.totalPerimetre : 1)} ${dePerim} ${app.anneeVue()}`}><strong>Vue filtrée</strong><span class="hf-invisible"> (${libLong})</span> : <span class="hf-num">${fmt(g ? g.total : 0)}</span> <span class="hf-num hf-filtre-part">(${pct(g ? g.total : 0, g ? g.totalPerimetre : 1)}<span class="hf-invisible"> ${dePerim} ${app.anneeVue()}</span>)</span>${aval ? html` <span class="hf-statut calcule hf-filtre-statut" title=${PRORATA}>Calculé</span>` : null}</span>
+    ${puces ? html`<ul class="hf-puces-filtres" aria-label="Filtres actifs">
       ${ids.map(([cle, id]) => {
         // libellé court dans la puce ; le libellé complet au survol et pour les lecteurs d'écran
         const lib = libelleNoeudFiltre(M, id), court = libelleCourtFiltre(M, id), titre = titreFiltre(cle, S.perimetre);
         return html`<li key=${cle}><span class="hf-puce-filtre" data-puce-filtre=${cle} title=${`${titre} : ${lib}`}><span class="hf-invisible">${titre} : </span>${court !== lib ? html`<span aria-hidden="true">${court}</span><span class="hf-invisible">${lib}</span>` : lib}<button type="button" class="hf-puce-retirer" aria-label=${`Retirer le filtre ${titre} : ${lib}`} title="Retirer ce filtre"
           onClick=${() => app.setState({ [CHAMP_FILTRE[cle]]: null, hoverNode: null })}>×</button></span></li>`;
       })}
-    </ul>
+    </ul>` : null}
   </div>`;
 }
 
@@ -85,7 +86,7 @@ function FiltresActifs({ app, filtres, dePerim }) {
 // fil d'Ariane à gauche, filtres actifs à droite (sous le fil au téléphone).
 export function BandeauVue({ app, filtres, fiche, dePerim }) {
   const ariane = FilAriane({ app, filtres, fiche });
-  const actifs = FiltresActifs({ app, filtres, dePerim });
+  const actifs = app.commandesMasquees() ? FiltresActifs({ app, filtres, dePerim }) : null;
   // téléphone (version 0.71.0) : le bandeau et la bande de consigne partagent
   // une seule bande, de hauteur fixe (.hf-bandes) ; à l'arrivée, la consigne y
   // tient la place du fil d'Ariane, qui la remplace ensuite : le premier toucher
@@ -177,7 +178,9 @@ function FilAriane({ app, filtres, fiche }) {
   const caseSecteurs = isole && secteursProposes(M, S);
   const cocheeSecteurs = caseSecteurs && secteursActifs(M, S);
   const parSecteur = cocheeSecteurs && !M.SECTEURS.estBande(S.entite);
+  // version 0.80.0 (revue d'ergonomie, M4) : la pastille « Zoom » distingue le zoom de la simple sélection
   return html`<div class="hf-bandeau-ariane">
+    ${isole ? html`<span class="hf-pastille-zoom" aria-hidden="true" title="Le diagramme est zoomé : Échap ou un clic dans le vide remonte d’un cran"></span>` : null}
     <nav class="hf-ariane" aria-label=${isole ? 'Niveaux de zoom' : 'Bloc sélectionné'}>
       <ol>
         <li><button type="button" class="hf-lien" title="Revenir au diagramme complet, sans sélection" onClick=${app.vueEnsemble}>Vue d’ensemble</button></li>
@@ -206,8 +209,11 @@ export function Scene({ app, diagramme, fiche, filtreFiche, ficheRepliee, dePeri
   const nSel = selId && g ? g.nodes[selId] || null : null;
   const zoomSel = !!selId && zoomUtile(M, S, g, selId);
   // annonce aux lecteurs d'écran : le focus reste sur le bloc sélectionné
-  const annonce = nSel ? `« ${nSel.label} » sélectionné${zoomSel ? ' ; Entrée à nouveau pour zoomer' : ''}.` : '';
+  const annonce = nSel ? `« ${nSel.label} » sélectionné${zoomSel ? ' ; Entrée à nouveau pour zoomer' : ''}.${fiche ? ' Fiche ouverte.' : ''}` : '';
   const tableau = S.panneau === 'tableau' && !S.integre;
+  // version 0.80.0 (revue d'ergonomie, B1 et M7) : dès 1 024 px, la colonne de la fiche est réservée, avec
+  // un mode d'emploi tant que rien n'est sélectionné : le dessin ne se redessine pas à la sélection
+  const accueil = !S.integre && !S.impression && !S.presentation;
   return html`<div class="hf-scene" onDblClick=${app.onDblClick}>
     <div class="hf-cadre">
     ${!S.integre && !S.impression && !tableau ? html`<button type="button" class="hf-evitement hf-alternative" onClick=${app.voirTableau}>Voir le tableau des flux, alternative textuelle du diagramme</button>` : null}
@@ -244,14 +250,31 @@ export function Scene({ app, diagramme, fiche, filtreFiche, ficheRepliee, dePeri
     ${tableau ? html`<${TableauFlux} app=${app} />` : null}
     </div>
     </div>
-    ${S.parcours || fiche ? html`<div class=${'hf-cote' + (S.parcours && fiche ? ' double' : '')}>
+    ${S.parcours || fiche || accueil ? html`<div class=${'hf-cote' + (S.parcours && fiche ? ' double' : '') + (!S.parcours && !fiche ? ' accueil' : '')}>
       ${S.parcours ? html`<${CarteParcours} app=${app} />` : null}
+      ${!fiche && !S.parcours ? html`<${PanneauAccueil} app=${app} />` : null}
       <${Fiche} fiche=${fiche} fermer=${app.fermerFiche} app=${app} indice=${app.survolTactile && zoomSel && fiche && fiche.id === selId ? 'Touchez à nouveau le bloc pour zoomer' : null}
         filtre=${filtreFiche ? filtreFiche.cle : null} repliee=${ficheRepliee} deplier=${() => app.setState({ ficheDepliee: !S.ficheDepliee })} />
     </div>` : null}
   </div>
   <p class="hf-aide hf-invisible" id="hf-diagramme-aide">${D.textes.aide_diagramme}</p>
-  <p class="hf-invisible" role="status">${annonce}</p>`;
+  <p class="hf-invisible" role="status">${annonce}</p>
+  <p class="hf-invisible" role="status" id="hf-annonce-vue" data-annonce-vue=""></p>`;
+}
+
+// Mode d'emploi de la colonne de la fiche, tant que rien n'est sélectionné (version 0.80.0) : le périmètre
+// affiché, son montant, et les gestes ; masqué en deçà de 1 024 px (la fiche y est une feuille basse).
+function PanneauAccueil({ app }) {
+  const S = app.state, M = app.props.modele, T = app.props.donnees.textes.panneau_accueil, g = app.graph;
+  if (!T) return null;
+  const perim = M.PERIMETRES[S.perimetre];
+  const total = g ? (g.totalPerimetre != null ? g.totalPerimetre : g.total) : null;
+  return html`<section class="hf-accueil" aria-labelledby="hf-accueil-titre">
+    <p class="hf-accueil-vue">${perim.libelle} ${app.anneeVue()}${total != null ? html` : <strong class="hf-num">${fmt(total)}</strong>` : null}</p>
+    <h2 id="hf-accueil-titre">${T.titre}</h2>
+    <ol>${T.etapes.map(t => html`<li>${t}</li>`)}</ol>
+    ${T.a_valider ? html`<p class="a-valider">Texte provisoire, en attente de validation.</p>` : null}
+  </section>`;
 }
 
 // Note méthodologique de l'année et de l'édition affichées.

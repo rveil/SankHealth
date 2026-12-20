@@ -492,6 +492,25 @@ export function rendreDiagramme(app) {
       <g aria-hidden="true">${titres}</g>
       <g>${[...pillules, ...entetes, ...infos].sort((a, b) => a.x - b.x).map(b => b.el)}</g>
       ${reperesVote.length ? html`<g class="hf-reperes-vote">${reperesVote}</g>` : null}
+      ${infobulleAction(app, g, P, F)}
     </g>
   </svg>`;
+}
+
+// Infobulle d'action (version 0.80.0, revue d'ergonomie, B2/D3) : au survol d'un bloc (souris, stylet) et
+// au focus clavier, une pastille discrète au-dessus du bloc dit ce que fera le prochain clic. Pas au
+// toucher (la fiche porte l'indice), ni dans l'image exportée (calque marqué, retiré à l'export).
+const ACTIONS = { fiche: 'Voir la fiche', zoom: 'Zoomer', revenir: 'Revenir' };
+function infobulleAction(app, g, P, F) {
+  const S = app.state, id = S.hoverNode, n = id && g.nodes[id];
+  if (!n || app.survolTactile || S.impression || S.integre || app.action || !app.actionDuClic) return null;
+  const action = ACTIONS[app.actionDuClic(id)];
+  if (!action) return null;
+  const t = 10.5 * F, w = largeurTexte(action, t, 600) + 14, h = 18 * F;
+  const dessus = n.y >= h + 6;
+  const x = n.x + n.w / 2 - w / 2, y = dessus ? n.y - h - 4 : n.y + n.h + 4;
+  return html`<g class="hf-infobulle-action" data-action-clic=${app.actionDuClic(id)} aria-hidden="true" pointer-events="none">
+    <rect x=${x} y=${y} width=${w} height=${h} rx=${h / 2} fill=${P.ink} opacity="0.88" />
+    <text x=${x + w / 2} y=${y + h / 2 + t * 0.36} text-anchor="middle" font-size=${t} font-weight="600" font-family=${POLICE} fill=${P.bg}>${action}</text>
+  </g>`;
 }

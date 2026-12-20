@@ -76,7 +76,7 @@ export async function svgAutonome(svg, { titre, sousTitre, legende, signature, f
   clone.removeAttribute('aria-label');
   clone.removeAttribute('aria-describedby');
   // boutons « i » des titres de colonnes : pas dans l'image
-  clone.querySelectorAll('[data-info]').forEach(el => el.remove());
+  clone.querySelectorAll('[data-info], .hf-infobulle-action').forEach(el => el.remove());
   // titres-bascules des colonnes (version 0.70.0) : titres simples dans l'image, sans cadre ni chevron
   // couleur d'un titre simple (en-tête grisé, ou titre de colonne), sinon celle d'un titre au repos
   const modele = clone.querySelector('.hf-entete-col.grise text') || clone.querySelector('[data-bascule][aria-pressed="false"] text');
