@@ -323,7 +323,7 @@
         "date_controle": "2026-12-20",
         "rupture": {
           "annee": 2025,
-          "texte": "Rupture de série : à cette date, le RPPS remplace le répertoire ADELI pour cette profession ; l’écart avec l’année précédente n’est pas une évolution."
+          "texte": "Rupture de série : à cette date, le RPPS remplace le répertoire ADELI pour cette profession et compte les professionnels en exercice, et non plus en activité ; l’écart avec l’année précédente n’est pas une évolution."
         }
       }
     },
@@ -356,7 +356,7 @@
         "date_controle": "2026-12-20",
         "rupture": {
           "annee": 2025,
-          "texte": "Rupture de série : à cette date, le RPPS remplace le répertoire ADELI pour cette profession ; l’écart avec l’année précédente n’est pas une évolution."
+          "texte": "Rupture de série : à cette date, le RPPS remplace le répertoire ADELI pour cette profession et compte les professionnels en exercice, et non plus en activité ; l’écart avec l’année précédente n’est pas une évolution."
         }
       },
       "liberal_rpps": {
@@ -370,7 +370,7 @@
         "methode": "Libéraux ou mixtes (RPPS) : somme des exercices « Libéral » et « Mixte » publiés (2025 non publié, moins de dix professionnels ou non renseigné).",
         "rupture": {
           "annee": 2026,
-          "texte": "Rupture de série : à cette date, le RPPS remplace le répertoire ADELI pour cette profession ; l’écart avec l’année précédente n’est pas une évolution."
+          "texte": "Rupture de série : à cette date, le RPPS remplace le répertoire ADELI pour cette profession et compte les professionnels en exercice, et non plus en activité ; l’écart avec l’année précédente n’est pas une évolution."
         }
       }
     },
@@ -423,7 +423,7 @@
         "date_controle": "2026-12-20",
         "rupture": {
           "annee": 2025,
-          "texte": "Rupture de série : à cette date, le RPPS remplace le répertoire ADELI pour cette profession ; l’écart avec l’année précédente n’est pas une évolution."
+          "texte": "Rupture de série : à cette date, le RPPS remplace le répertoire ADELI pour cette profession et compte les professionnels en exercice, et non plus en activité ; l’écart avec l’année précédente n’est pas une évolution."
         }
       },
       "liberal_rpps": {
@@ -437,7 +437,7 @@
         "methode": "Libéraux ou mixtes (RPPS) : somme des exercices « Libéral » et « Mixte » publiés (2025 non publié, moins de dix professionnels ou non renseigné).",
         "rupture": {
           "annee": 2025,
-          "texte": "Rupture de série : à cette date, le RPPS remplace le répertoire ADELI pour cette profession ; l’écart avec l’année précédente n’est pas une évolution."
+          "texte": "Rupture de série : à cette date, le RPPS remplace le répertoire ADELI pour cette profession et compte les professionnels en exercice, et non plus en activité ; l’écart avec l’année précédente n’est pas une évolution."
         }
       }
     },
@@ -470,7 +470,7 @@
         "date_controle": "2026-12-20",
         "rupture": {
           "annee": 2025,
-          "texte": "Rupture de série : à cette date, le RPPS remplace le répertoire ADELI pour cette profession ; l’écart avec l’année précédente n’est pas une évolution."
+          "texte": "Rupture de série : à cette date, le RPPS remplace le répertoire ADELI pour cette profession et compte les professionnels en exercice, et non plus en activité ; l’écart avec l’année précédente n’est pas une évolution."
         }
       }
     },
@@ -3575,5 +3575,12 @@
   },
   "notes_champ": {
     "textes": {"meme_entite": "Même entité juridique que le montant de cette fiche, toutes activités comprises."}
+  },
+  "champs_repertoires": {
+    "adeli": "L’ADELI ne retient que les professionnels de moins de 62 ans, pour limiter l’effet des cessations d’activité non déclarées.",
+    "rpps_paramedicaux": "Pour les professions paramédicales passées de l’ADELI au RPPS, le RPPS compte les professionnels en exercice, et non plus en activité : l’effectif est plus élevé.",
+    "rpps_ordres": "Remplaçants compris ; hors bénévoles, étudiants, internes et docteurs juniors, et praticiens du seul service de santé des armées.",
+    "rupture": "Rupture de série : à cette date, le RPPS remplace le répertoire ADELI pour cette profession et compte les professionnels en exercice, et non plus en activité ; l’écart avec l’année précédente n’est pas une évolution.",
+    "a_valider": true
   }
 }
