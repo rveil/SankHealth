@@ -18,6 +18,7 @@ import { Courbe } from './courbe.js';
 import { indicesPrix } from '../inflation.js';
 import { regrouperVerifications } from '../sources-methodes.js';
 import { listerEnregistrements } from '../donnees.js';
+import { effectifsOffreur } from '../effectifs.js';
 
 export const md = v => (v == null ? '—' : Math.abs(v) >= 1 ? fmt(v) : fmtPrecis(v));
 const pastille = statut => statut ? html`<span class=${'hf-statut ' + statut}>${LIBELLES_STATUT[statut]}</span>` : null;
@@ -193,7 +194,10 @@ export function contenuFicheOrganisme(app, idEntite) {
     const d = serie[0], a = serie[serie.length - 1];
     evolution = { de: d.annee, a: a.annee, md: a.valeur - d.valeur, pct: d.valeur ? (a.valeur - d.valeur) / d.valeur : null, serie };
   }
-  const sources = [...new Set(f.annees.flatMap(a => a.noeuds.flatMap(n => n.sources)))];
+  // onglet « Effectifs » (version 0.76.1) : établissement nommé, membre de niveau 2 qui le représente
+  const membre = (donnees.consommation.detail_offreurs || []).flatMap(g => g.membres).find(m => m.organisme === id);
+  const effectifs = membre ? effectifsOffreur(donnees, membre.id, S.year) : null;
+  const sources = [...new Set([...f.annees.flatMap(a => a.noeuds.flatMap(n => n.sources)), ...(effectifs ? effectifs.sources : [])])];
   const part = l0.part ? pct(l0.part.valeur, 1) : '—';
   return {
     titre: org.libelle, nature: LIBELLES_TYPE[org.type], role: org.champ, aValider: false,
@@ -202,7 +206,7 @@ export function contenuFicheOrganisme(app, idEntite) {
     montant: l0.montantChamp ? md(l0.montantChamp.valeur) : '—',
     montantLibelle: `Montant · ${org.champ_court} · ${anneeCourante}`,
     fourchette: null, part, partLibelle: org.type === 'organisme_complementaire' && org.detail_de ? `Part de la famille « ${(donnees.organismes.organismes.find(x => x.id === org.detail_de) || {}).libelle || org.detail_de} »` : `Part du nœud « ${noeuds[0].libelle} »`,
-    ecarts: null, flux: [], fluxTitre: '', perspective: null,
+    ecarts: null, flux: [], fluxTitre: '', perspective: null, effectifs,
     couleur: couleurNoeud(modele, org.noeud_detail || org.noeuds[0]) || 'var(--accent)',
     sources: sources.map(s => ({ id: s, ...donnees.sources.sources[s] })).filter(s => s.libelle),
     // sources de vérification des chiffres de l'organisme, toutes années (version 0.28.0)

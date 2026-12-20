@@ -2,6 +2,19 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.77.0 — 20 décembre 2026
+
+Onglet « Effectifs » des fiches des offreurs, revu à la demande de l’auteur.
+
+- **Effectifs du bloc cliqué** : chaque fiche montre l’effectif propre du bloc (médecins libéraux, généralistes, spécialités du RPPS, professions paramédicales ; hôpitaux publics, CHU et CHR, centres hospitaliers, CHU nommés dont l’AP-HP, non lucratifs, CLCC, cliniques), et non plus celui du regroupement.
+- **Une seule année, celle de la vue** : situation de fin d’année (RPPS au 1er janvier suivant, SAE en moyenne de l’année, praticiens libéraux de la SAE au 31 décembre, SNDS en décembre) ; l’année publiée la plus proche est signalée quand l’année choisie manque.
+- **Libéraux** : libéraux exclusifs, exercice mixte, ensemble et densité quand elle est publiée.
+- **Établissements** : nombre d’établissements, salariés par profession en équivalents temps plein, praticiens libéraux (tableau omis quand il n’y en a aucun). Les fiches hospitalières précisent que l’activité libérale des praticiens hospitaliers salariés n’est pas publiée par établissement.
+- **Champ** : le bloc « Centres hospitaliers » inclut psychiatrie publique, soins de longue durée et hôpitaux d’instruction des armées ; une phrase signale l’écart de champ entre effectifs et montant du bloc (soins de longue durée hors CSBM, hôpitaux des armées répartis au prorata, non lucratifs ex-OQN comptés avec les cliniques).
+- **Pas d’onglet** quand aucune source ne correspond exactement au bloc (IPA, groupes de cliniques, tranches de CH, MEP, taxis, audition, autres professions, orthopédie, radiothérapie, imagerie).
+- **Tests** : effectifs par bloc et par année, parties égales au tout, champs, absence d’onglet sans source.
+- **À valider par l’auteur** : phrases d’écart de champ, notamment la répartition de la part des hôpitaux des armées ; inclusion ou non des budgets annexes des USLD dans les produits de l’assurance maladie de l’ATIH (sans effet sur le montant affiché).
+
 ## 0.76.1 — 19 décembre 2026
 
 - **Bandeau** : les sept cases (CSBM, ONDAM, DCSi, Pathologies, Professions, reste à charge, importations) ont la même largeur ; le bloc « Année » reste plus large (demande de l’auteur). Hauteur inchangée ; entre 1 101 et 1 399 px, le sous-titre des agrégats cède la place à la part du PIB.
