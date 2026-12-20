@@ -1168,7 +1168,6 @@
     "prescriptions": {
       "textes": {
         "defaut": "repère hors champ : dépense prescrite par ces médecins et exécutée par d’autres (pharmacies, infirmiers, kinésithérapeutes, laboratoires, transporteurs…), en base de remboursement ; hors indemnités journalières, elle est déjà comptée dans les blocs de ces exécutants ; elle ne s’ajoute pas au montant de ce bloc.",
-        "dcsi": "repère hors champ : dépense prescrite par ces médecins et exécutée par d’autres (pharmacies, infirmiers, kinésithérapeutes, laboratoires, transporteurs…), en base de remboursement ; elle est déjà comptée dans les blocs de ces exécutants et, pour les indemnités journalières, dans le leur ; elle ne s’ajoute pas au montant de ce bloc.",
         "ondam": "repère hors champ : dépense prescrite par ces médecins et exécutée par d’autres (pharmacies, infirmiers, kinésithérapeutes, laboratoires, transporteurs…), en base de remboursement ; elle est déjà comptée dans les blocs de ces exécutants et, pour les indemnités journalières, dans le leur ; elle ne s’ajoute pas au montant de ce bloc."
       },
       "dimensions": {

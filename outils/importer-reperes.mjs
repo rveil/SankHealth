@@ -69,8 +69,8 @@ const E = (textes, dimensions) => ({ textes, dimensions: { defaut: dimensions },
 export const ENCARTS = {
   prescriptions: E({
     defaut: 'repère hors champ : dépense prescrite par ces médecins et exécutée par d’autres (pharmacies, infirmiers, kinésithérapeutes, laboratoires, transporteurs…), en base de remboursement ; hors indemnités journalières, elle est déjà comptée dans les blocs de ces exécutants ; elle ne s’ajoute pas au montant de ce bloc.',
-    // DCSi et ONDAM : les indemnités journalières y forment un bloc
-    dcsi: 'repère hors champ : dépense prescrite par ces médecins et exécutée par d’autres (pharmacies, infirmiers, kinésithérapeutes, laboratoires, transporteurs…), en base de remboursement ; elle est déjà comptée dans les blocs de ces exécutants et, pour les indemnités journalières, dans le leur ; elle ne s’ajoute pas au montant de ce bloc.',
+    // ONDAM : les indemnités journalières y forment un bloc (consommation.json, postes_hors_csbm « ij », périmètre ondam) ;
+    // la DCSi, comme la CSBM, les exclut
     ondam: 'repère hors champ : dépense prescrite par ces médecins et exécutée par d’autres (pharmacies, infirmiers, kinésithérapeutes, laboratoires, transporteurs…), en base de remboursement ; elle est déjà comptée dans les blocs de ces exécutants et, pour les indemnités journalières, dans le leur ; elle ne s’ajoute pas au montant de ce bloc.',
   }, ['population', 'activite']),
 };
