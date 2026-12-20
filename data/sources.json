@@ -8,7 +8,6 @@
     "Assistance publique – Hôpitaux de Paris (AP-HP)": {"court": "AP-HP"},
     "AXA France Vie": {"court": "AXA France Vie"},
     "BTP-Prévoyance": {"court": "BTP-Prévoyance"},
-    "Caisse autonome de retraite des chirurgiens-dentistes et des sages-femmes (CARCDSF)": {"court": "CARCDSF"},
     "Caisse autonome de retraite des médecins de France (CARMF)": {"court": "CARMF"},
     "Caisse autonome de retraite et de prévoyance des auxiliaires médicaux (CARPIMKO)": {"court": "CARPIMKO"},
     "Caisse nationale de l’Assurance Maladie": {"court": "Assurance Maladie"},
@@ -193,15 +192,6 @@
       "titre": "Revenus IDE/MK libéraux",
       "edition": null,
       "url": "https://www.carpimko.com",
-      "date_consultation": null,
-      "note": "Page d'accueil de l'organisme."
-    },
-    "ccsf": {
-      "libelle": "CARCDSF — Revenus dentistes & sages-femmes",
-      "organisme": "Caisse autonome de retraite des chirurgiens-dentistes et des sages-femmes (CARCDSF)",
-      "titre": "Revenus dentistes & sages-femmes",
-      "edition": null,
-      "url": "https://www.carcdsf.fr",
       "date_consultation": null,
       "note": "Page d'accueil de l'organisme."
     },
@@ -443,15 +433,6 @@
       "url": "https://www.atih.sante.fr/sites/default/files/content/documents/analyse_de_la_situation_financiere_2023.pdf",
       "date_consultation": "2026-12-07",
       "note": "Produits versés par l’assurance maladie (titre 1) des établissements publics et privés à but non lucratif du périmètre retenu : 86,0 Md€ (partie 7, p. 9 du PDF). Nouveau format : la note ne publie plus le tableau « Champ complet » par catégorie d’établissement. Extrait conservé dans sources/atih/ (voir LISEZMOI, conditions de réutilisation comprises)."
-    },
-    "drees_oc_2025": {
-      "libelle": "DREES — Rapport 2025 sur la situation financière des organismes complémentaires assurant une couverture santé",
-      "organisme": "Direction de la recherche, des études, de l’évaluation et des statistiques (DREES)",
-      "titre": "Rapport 2025 sur la situation financière des organismes complémentaires assurant une couverture santé",
-      "edition": null,
-      "url": "https://www.drees.solidarites-sante.gouv.fr/publications-communique-de-presse-documents-de-reference/rapports/251218-rapport-organismes-complementaires",
-      "date_consultation": null,
-      "note": "Non consulté : l’accès automatisé au site de la DREES est refusé depuis l’environnement de travail. Adresse relevée par une recherche. À consulter pour les frais de gestion, les contrats individuels et collectifs et la complémentaire santé solidaire par famille. La fiche 2.1, publiée à part, est consultée (source « drees_oc_2025_f21 »)."
     },
     "drees_oc_2025_f21": {
       "libelle": "DREES — Rapport 2025 sur les organismes complémentaires, fiche 2.1 « Les cotisations en santé ont été très dynamiques en 2024 »",

@@ -43,6 +43,13 @@ html { scroll-padding-top: calc(var(--hauteur-entete, 120px) + var(--hauteur-rec
   .doc-nav a { padding: 10px 7px; font-size: 14px; }
   .doc-nav li.doc-nav-groupe { margin-left: 4px; padding-left: 4px; }
 }
+/* de 601 à 1 023 px : une seule ligne, qui défile comme au téléphone (l'onglet de la page est amené à l'écran par page.js) */
+@media (min-width: 601px) and (max-width: 1023px) {
+  .doc-nav ul { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .doc-nav ul::-webkit-scrollbar { display: none; }
+  .doc-nav li { flex: none; }
+  .doc-nav a { white-space: nowrap; }
+}
 .doc-nav a[aria-current="page"] { border-bottom-color: var(--accent); color: var(--accent-fort); }
 
 /* ---- Contenu ---- */
@@ -351,3 +358,8 @@ code { overflow-wrap: anywhere; }
   .carto-jeux li { grid-template-columns: 1fr; gap: 2px; }
   .carto-fleche { display: none; }
 }
+/* diagramme de flux : défile dans son cadre, jamais la page (téléphone) */
+.carto-flux-cadre { overflow-x: auto; max-width: 100%; }
+.doc-corps { min-width: 0; }
+.carto-filtres select, .carto-filtres input { max-width: 100%; min-width: 0; }
+@media (max-width: 600px) { .carto-filtres select, .carto-filtres input { flex: 1 1 100%; } }

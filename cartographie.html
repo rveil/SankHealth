@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="assets/documentation.css">
   <script type="module" src="src/documentation/page.js"></script>
 </head>
-<body data-sommaire-lettres="non">
+<body>
   <a class="evitement" href="#contenu">Aller au contenu</a>
   <header class="doc-entete">
     <div class="doc-entete-interieur">
@@ -25,24 +25,20 @@
   <main id="contenu">
     <h1>Cartographie des données</h1>
     <p class="chapo">D’où viennent les données du site et où elles servent : pour chaque source du registre, son producteur, le jeu de données, les années, le statut des chiffres qui en viennent et les emplacements du site qui l’utilisent. La page est construite à partir des fichiers de données : elle ne peut pas s’en écarter.</p>
-    <p class="note provisoire">Deux présentations sont proposées à l’essai : un schéma accompagné d’un tableau filtrable, et un diagramme de flux. Ce texte est provisoire : il attend la validation de l’auteur.</p>
+    <p class="note provisoire">Ce texte est provisoire : il attend la validation de l’auteur.</p>
     <noscript><p class="note">Cette page lit les données du site : elle nécessite JavaScript.</p></noscript>
-    <div class="sm-onglets" role="tablist" aria-label="Présentation" hidden><button type="button" role="tab" id="tab-schema" aria-controls="onglet-schema" aria-selected="true">Schéma et tableau</button><button type="button" role="tab" id="tab-flux" aria-controls="onglet-flux" aria-selected="false" tabindex="-1">Diagramme de flux</button></div>
 
-    <section class="sm-panneau" id="onglet-schema" role="tabpanel" aria-labelledby="tab-schema" tabindex="0">
-      <h2 id="schema">Producteurs, jeux de données et vues</h2>
-      <p>Une carte par producteur, du plus utilisé au moins utilisé ; pour chaque jeu de données, les vues du site où il sert.</p>
-      <div id="carto-schema" aria-busy="true">Chargement…</div>
-      <h2 id="tableau">Tableau des sources</h2>
-      <p>Filtrer par texte, par producteur ou par vue ; chaque emplacement est un lien direct.</p>
-      <div id="carto-tableau" aria-busy="true">Chargement…</div>
-    </section>
+    <h2 id="flux">Des producteurs aux vues du site</h2>
+    <p>Épaisseur des flux : racine carrée du nombre de chiffres lus ou vérifiés, et des citations (écarts, textes). Survoler ou parcourir au clavier un producteur met ses flux en couleur ; le détail est dans le tableau qui suit.</p>
+    <div id="carto-flux" aria-busy="true">Chargement…</div>
 
-    <section class="sm-panneau" id="onglet-flux" role="tabpanel" aria-labelledby="tab-flux" tabindex="0">
-      <h2 id="flux">Des producteurs aux vues du site</h2>
-      <p>Épaisseur des flux : racine carrée du nombre de chiffres lus ou vérifiés, et des citations (écarts, textes). Survoler ou parcourir au clavier un producteur met ses flux en couleur ; le détail est dans le tableau de l’onglet « Schéma et tableau ».</p>
-      <div id="carto-flux" aria-busy="true">Chargement…</div>
-    </section>
+    <h2 id="tableau">Tableau des sources</h2>
+    <p>Filtrer par texte, par producteur ou par vue ; chaque emplacement est un lien direct.</p>
+    <div id="carto-tableau" aria-busy="true">Chargement…</div>
+
+    <h2 id="schema">Producteurs, jeux de données et vues</h2>
+    <p>Une carte par producteur, du plus utilisé au moins utilisé ; pour chaque jeu de données, les vues du site où il sert. Au-delà des cinq premiers, les cartes sont repliées.</p>
+    <div id="carto-schema" aria-busy="true">Chargement…</div>
 
     <h2 id="non-utilisees">Sources du registre sans usage</h2>
     <div id="carto-non-utilisees" aria-busy="true">Chargement…</div>

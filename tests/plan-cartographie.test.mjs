@@ -95,7 +95,8 @@ test('cartographie : toute source citée est cartographiée, avec au moins un em
   for (const s of C.utilisees) for (const v of s.vues) assert.ok(VUES.some(x => x.id === v.vue), `${s.id} : vue ${v.vue}`);
 });
 
-test('cartographie : les sources du registre sans usage sont signalées, et elles seules', () => {
+test('cartographie : aucune source du registre sans usage (décision de l’auteur, version 0.80)', () => {
+  assert.deepEqual(C.nonUtilisees.map(s => s.id), [], 'source du registre sans usage : la relier au chiffre qu’elle documente (source, vérification ou « sources_complementaires ») ou la retirer du registre');
   const ids = Object.keys(registre);
   const nommees = new Set();
   for (const f of fs.readdirSync(path.join(RACINE, 'data')).filter(x => x.endsWith('.json') && x !== 'sources.json')) {
@@ -140,7 +141,7 @@ test('navigateur : plan, cartographie (deux formes, filtre) et barre sur une lig
   const env = await demarrer(t);
   if (!env) return;
   try {
-    for (const largeur of [1024, 1440]) {
+    for (const largeur of [800, 1024, 1440]) {
       const contexte = await env.navigateur.newContext({ viewport: { width: largeur, height: 800 } });
       const page = await contexte.newPage();
       const erreurs = [];
@@ -149,6 +150,7 @@ test('navigateur : plan, cartographie (deux formes, filtre) et barre sur une lig
         await page.goto(env.adresse + p.fichier);
         const lignes = await page.evaluate(() => new Set([...document.querySelectorAll('.doc-nav a')].map(a => Math.round(a.getBoundingClientRect().top))).size);
         assert.equal(lignes, 1, `${largeur} px, ${p.fichier} : barre sur une ligne`);
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), true, `${largeur} px, ${p.fichier} : pas de défilement horizontal de la page`);
       }
       await page.goto(env.adresse + 'plan-du-site.html');
       await page.waitForSelector('html[data-charge="oui"]');
@@ -165,12 +167,15 @@ test('navigateur : plan, cartographie (deux formes, filtre) et barre sur une lig
       await page.locator('#carto-producteur').selectOption('');
       await page.locator('#carto-filtre').fill('cns_financement');
       assert.ok(await lignes.count() >= 1);
-      await page.locator('#tab-flux').click();
-      assert.equal(await page.locator('#onglet-flux').isVisible(), true);
+      // diagramme de flux en tête, tableau, puis cartes : cinq ouvertes, les autres repliées
+      assert.deepEqual(await page.locator('main h2').evaluateAll(hs => hs.map(h => h.id)), ['flux', 'tableau', 'schema', 'non-utilisees']);
+      assert.equal(await page.locator('.sm-onglets').count(), 0);
+      assert.equal(await page.locator('#carto-schema .carto-schema > .carto-producteur').count(), 5);
+      assert.equal(await page.locator('#carto-schema details.carto-autres .carto-producteur').count(), C.producteurs.length - 5);
       assert.equal(await page.locator('svg.carto-flux .carto-noeud[data-producteur]').count(), donneesFlux(C).gauche.length);
       await page.locator('svg.carto-flux .carto-noeud[data-producteur]').first().focus();
       assert.ok(await page.locator('svg.carto-flux path.actif').count() > 0, 'flux du producteur mis en couleur');
-      assert.equal(await page.locator('#carto-non-utilisees li').count(), C.nonUtilisees.length);
+      assert.equal(await page.locator('#carto-non-utilisees li').count(), 0);
       assert.deepEqual(erreurs, []);
       await contexte.close();
     }

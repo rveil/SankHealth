@@ -4,8 +4,8 @@
 // sert, avec un lien direct. Tout est calculé depuis les données : les chiffres
 // qui la citent (source initiale ou de vérification), les points de la page
 // « Écarts » et les autres fichiers qui la nomment (textes des fiches, fenêtres
-// « i »). Deux formes à comparer (décision de l'auteur en attente) : (a) schéma
-// producteurs → jeux → vues et tableau filtrable ; (b) diagramme de flux.
+// « i »). Présentation (décision de l'auteur, version 0.80) : diagramme de flux
+// en tête, puis tableau filtrable, puis cartes par producteur (cinq ouvertes).
 //
 // assemblerCartographie est sans DOM (testé par node --test) ; les fonctions
 // « rendre… » construisent la page.
@@ -17,13 +17,16 @@ import { LIBELLES_STATUT, STATUTS } from '../statut.js';
 
 // Vues du site (colonne de droite du diagramme de flux) : les onglets de
 // « Sources et méthodes », plus les pages et textes qui citent une source sans en lire de chiffre.
+// Depuis la version 0.80, « Établissements » n'est plus une vue mais un indicateur
+// clé : ses chiffres servent à sa fenêtre « i » et aux fiches hospitalières.
+const LIBELLES_VUES = { etablissements: 'Établissements (fenêtre « i » et fiches hospitalières)' };
 export const VUES = [
-  ...ONGLETS_SOURCES.filter(o => !['principes', 'sources'].includes(o.id)).map(o => ({ id: o.id, libelle: o.libelle })),
+  ...ONGLETS_SOURCES.filter(o => !['principes', 'sources'].includes(o.id)).map(o => ({ id: o.id, libelle: LIBELLES_VUES[o.id] || o.libelle, ...(LIBELLES_VUES[o.id] ? { court: o.id === 'etablissements' ? 'Établissements' : o.libelle } : {}) })),
   { id: 'textes', libelle: 'Textes des fiches et fenêtres' },
   { id: 'ecarts', libelle: 'Écarts et incohérences' },
 ];
 const PERIMETRE_VUE = { csbm: null, ondam: 'ondam', dcsi: 'dcsi', pathologies: 'pathologies', professionnels: 'professions', etablissements: null, indicateurs: null };
-const adresseVue = v => (PERIMETRE_VUE[v] ? `index.html?perimetre=${PERIMETRE_VUE[v]}` : 'index.html');
+const adresseVue = v => (v === 'etablissements' ? 'index.html?panneau=info-etablissements' : PERIMETRE_VUE[v] ? `index.html?perimetre=${PERIMETRE_VUE[v]}` : 'index.html');
 
 // Emplacement du site où sert un chiffre : { cle, libelle, adresse }.
 const CONTEXTE_FENETRE = { cofog: ['info-ondam', 'donnees', 'Fenêtre « i » de l’ONDAM'], international: ['info-dcsi', 'international', 'Fenêtre « i » de la DCSi, International'],
@@ -136,6 +139,8 @@ export function assemblerCartographie(donnees) {
       }
       ajouter(enr.source, vue, lieu);
       for (const v of verificationsDe(enr)) { ajouter(v.source, vue, lieu); if (fiches[v.source]) fiches[v.source].verifies++; }
+      // sources d'entrée d'une estimation (version 0.80), citées dans sa référence
+      for (const id of enr.sources_complementaires || []) ajouter(id, vue, lieu);
     }
   }
   const ecarts = sourcesDesEcarts(donnees);
@@ -181,6 +186,8 @@ export function assemblerCartographie(donnees) {
 const pluriel = (n, un, plusieurs) => `${n}\u00a0${n > 1 ? plusieurs : un}`;
 const annees = a => (a.length > 2 ? `${a[0]} à ${a[a.length - 1]}` : a.join(', ') || '—');
 const libelleVue = id => (VUES.find(v => v.id === id) || { libelle: id }).libelle;
+// nom court d'une vue dans le diagramme de flux (place limitée à droite)
+const courtVue = id => { const v = VUES.find(x => x.id === id) || { libelle: id }; return v.court || v.libelle; };
 
 function el(nom, attributs = {}, ...enfants) {
   const e = document.createElement(nom);
@@ -190,19 +197,24 @@ function el(nom, attributs = {}, ...enfants) {
 }
 const statuts = s => STATUTS.filter(k => s.parStatut[k]).map(k => el('span', { class: 'statut ' + k }, `${LIBELLES_STATUT[k]} ${s.parStatut[k]}`));
 
-// (a) Schéma : une carte par producteur, ses jeux de données et les vues où ils servent.
+// Schéma : une carte par producteur, ses jeux de données et les vues où ils servent ;
+// au-delà des cinq premiers producteurs, les cartes sont repliées (décision de l'auteur, version 0.80).
+export const CARTES_OUVERTES = 5;
 export function rendreSchema(c) {
   return el('div', { class: 'carto-schema' },
     el('div', { class: 'carto-colonnes', 'aria-hidden': 'true' }, el('span', {}, 'Producteur'), el('span', {}, 'Jeux de données'), el('span', {}, 'Vues du site')),
-    c.producteurs.map(p => el('section', { class: 'carto-producteur', 'aria-label': p.nom },
+    c.producteurs.slice(0, CARTES_OUVERTES).map(carte),
+    c.producteurs.length > CARTES_OUVERTES ? el('details', { class: 'sm-repli carto-autres' },
+      el('summary', {}, `Afficher les ${c.producteurs.length - CARTES_OUVERTES}\u00a0autres producteurs`), c.producteurs.slice(CARTES_OUVERTES).map(carte)) : null);
+}
+const carte = p => el('section', { class: 'carto-producteur', 'aria-label': p.nom },
       el('h3', {}, p.nom, el('span', { class: 'sm-compte' }, ` (${pluriel(p.sources.length, 'jeu', 'jeux')})`)),
       el('ul', { class: 'carto-jeux' }, p.sources.map(s => el('li', {},
         el('span', { class: 'carto-jeu' }, s.url ? el('a', { href: s.url, rel: 'noopener' }, s.titre) : s.titre, s.annees.length ? ` · ${annees(s.annees)}` : ''),
         el('span', { class: 'carto-fleche', 'aria-hidden': 'true' }, '→'),
-        el('span', { class: 'carto-vues' }, s.vues.map(v => el('span', { class: 'carto-vue', 'data-vue': v.vue }, libelleVue(v.vue))))))))));
-}
+        el('span', { class: 'carto-vues' }, s.vues.map(v => el('span', { class: 'carto-vue', 'data-vue': v.vue, title: libelleVue(v.vue) }, courtVue(v.vue))))))));
 
-// (a) Tableau filtrable : texte libre, producteur, vue. Rien n'est stocké.
+// Tableau filtrable : texte libre, producteur, vue. Rien n'est stocké.
 export function rendreTableau(c) {
   const champ = el('input', { type: 'search', id: 'carto-filtre', placeholder: 'Source, organisme, jeu…', autocomplete: 'off' });
   const prod = el('select', { id: 'carto-producteur' }, el('option', { value: '' }, 'Tous les producteurs'), c.producteurs.map(p => el('option', { value: p.nom }, p.nom)));
@@ -246,7 +258,7 @@ export function rendreNonUtilisees(c) {
     el('ul', {}, c.nonUtilisees.map(s => el('li', {}, el('strong', {}, s.titre), ` (${s.producteur}, identifiant « ${s.id} »)`)))];
 }
 
-// (b) Diagramme de flux producteurs → vues, dans le style du site (Sobre) :
+// Diagramme de flux producteurs → vues, dans le style du site (Sobre) :
 // nœuds pleins, flux gris translucides, libellés sur halo ; survol ou focus d'un
 // producteur : ses flux en couleur. Les dix premiers producteurs, puis « Autres ».
 // espace de noms SVG lu dans le navigateur (aucune adresse écrite dans le code de la documentation)
@@ -281,7 +293,7 @@ export function rendreFlux(c) {
     return ids.map(id => { const h = f.liens.filter(l => l[cle] === id).reduce((t, l) => t + poids(l.n), 0) * espace; const n = { id, y, h, decal: 0 }; y += h + pas; return n; });
   };
   const ng = place(f.gauche, 'g'), nd = place(f.droite, 'v');
-  const svg = s('svg', { viewBox: `0 0 ${L} ${H}`, class: 'carto-flux', role: 'img', 'aria-labelledby': 'carto-flux-titre' }, s('title', { id: 'carto-flux-titre' }, 'Diagramme de flux : producteurs de données vers les vues du site (épaisseur : racine carrée du nombre de chiffres et de citations). Le détail est dans le tableau de l’autre onglet.'));
+  const svg = s('svg', { viewBox: `0 0 ${L} ${H}`, class: 'carto-flux', role: 'group', 'aria-labelledby': 'carto-flux-titre' }, s('title', { id: 'carto-flux-titre' }, 'Diagramme de flux : producteurs de données vers les vues du site (épaisseur : racine carrée du nombre de chiffres et de citations). Le détail est dans le tableau de l’autre onglet.'));
   const gFlux = s('g', { class: 'carto-liens' });
   svg.append(gFlux);
   const tries = f.liens.slice().sort((a, b) => f.gauche.indexOf(a.g) - f.gauche.indexOf(b.g) || f.droite.indexOf(a.v) - f.droite.indexOf(b.v));
@@ -302,7 +314,7 @@ export function rendreFlux(c) {
     return g;
   };
   ng.forEach((n, i) => svg.append(noeud(n, xg, COULEURS[i % COULEURS.length], n.id, 'g', true)));
-  nd.forEach(n => svg.append(noeud(n, xd, '#6b7480', libelleVue(n.id), 'd', false)));
+  nd.forEach(n => svg.append(noeud(n, xd, '#6b7480', courtVue(n.id), 'd', false)));
   const surligner = p => { svg.classList.toggle('carto-surligne', !!p); for (const x of gFlux.children) x.classList.toggle('actif', x.dataset.producteur === p); };
   for (const g of svg.querySelectorAll('.carto-noeud[data-producteur]')) {
     for (const ev of ['mouseenter', 'focus']) g.addEventListener(ev, () => surligner(g.dataset.producteur));
