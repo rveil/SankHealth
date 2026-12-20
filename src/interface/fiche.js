@@ -31,8 +31,9 @@ import { verificationsDuBloc, regrouperVerifications } from '../sources-methodes
 import { ecartsDuBloc } from '../ecarts.js';
 import { Courbe } from './courbe.js';
 import { indicesPrix } from '../inflation.js';
-import { Croissance, PrixVolume } from './evolution.js';
+import { Croissance, PrixVolume, StructureFinancement } from './evolution.js';
 import { evolutionDeLaFiche, statutDeLaSerie } from '../evolution.js';
+import { structureFinancement } from '../structure-financement.js';
 import { reperesDuNoeud, sourcesDesReperes } from '../exercice-coordonne.js';
 import { questionsDuNoeud } from '../questions-noeud.js';
 import { contenuFichePathologie, fichePerimetrePathologies, PERIMETRE as PATHOLOGIES } from '../pathologies-vue.js';
@@ -155,7 +156,7 @@ export function contenuFiche(app, id) {
     flux, fluxTitre, couleur: app.nodeColor(n),
     // structures d'exercice coordonné : totaux publiés et repères hors champ (version 0.31.0)
     reperes: amontCsbm(S.perimetre) && !niveau2 ? reperesDuNoeud(donnees, id, S.year, n.value) : null,
-    sources: [...new Set([...(metier ? metier.sources : []), ...(effectifs ? effectifs.sources : []), ...(['cliniques', 'agg_es_priv'].includes(id) && ['csbm', 'dcsi', 'etablissements'].includes(S.perimetre) && donnees.effectifs && donnees.effectifs.non_lucratifs_ex_oqn ? [donnees.effectifs.non_lucratifs_ex_oqn.source] : []), ...(['csbm', 'dcsi', 'professions', 'etablissements'].includes(S.perimetre) ? ((remunerationsClinique(donnees, id, S.year) || {}).sources || []) : []), ...((prescriptionsDuBloc(donnees, id, S.year, S.perimetre) || {}).sources || []), ...(secteurs ? secteurs.sources : []), ...(niveau2 ? niveau2.sources : []), ...(amontCsbm(S.perimetre) ? sourcesDesReperes(donnees, id) : []), ...(finInfo ? finInfo.sources : []), ...(modes && modes.source ? [modes.source] : []), ...sourcesFiche(modele, n, texte, S.perimetre), ...sourcesOrganismes])].map(s => ({ id: s, ...donnees.sources.sources[s], ecran: s === 'ameli_prescriptions' && !texte.sources.includes(s) })).filter(s => s.libelle),
+    sources: [...new Set([...(metier ? metier.sources : []), ...(effectifs ? effectifs.sources : []), ...(['cliniques', 'agg_es_priv'].includes(id) && ['csbm', 'dcsi', 'etablissements'].includes(S.perimetre) && donnees.effectifs && donnees.effectifs.non_lucratifs_ex_oqn ? [donnees.effectifs.non_lucratifs_ex_oqn.source] : []), ...(['csbm', 'dcsi', 'professions', 'etablissements'].includes(S.perimetre) ? ((remunerationsClinique(donnees, id, S.year) || {}).sources || []) : []), ...((prescriptionsDuBloc(donnees, id, S.year, S.perimetre) || {}).sources || []), ...((structureFinancement(donnees, id, S.perimetre) || {}).sources || []), ...(secteurs ? secteurs.sources : []), ...(niveau2 ? niveau2.sources : []), ...(amontCsbm(S.perimetre) ? sourcesDesReperes(donnees, id) : []), ...(finInfo ? finInfo.sources : []), ...(modes && modes.source ? [modes.source] : []), ...sourcesFiche(modele, n, texte, S.perimetre), ...sourcesOrganismes])].map(s => ({ id: s, ...donnees.sources.sources[s], ecran: s === 'ameli_prescriptions' && !texte.sources.includes(s) })).filter(s => s.libelle),
     // sources de vérification (version 0.28.0) et écarts signalés sur la page « Écarts et incohérences »
     verifications: verificationsDuBloc(donnees, id, S.year),
     ecartsSignales: ecartsDuBloc(donnees, id),
@@ -323,7 +324,8 @@ function perspectiveDuNoeud(app, id, base) {
   const bloc = ev ? evolutionDeLaFiche(modele, donnees, S, id, nb.value) : null;
   const montant = { valeur: nb.value, prov: nb.prov };
   const ra = ratios(donnees, id, montant, S.year);
-  return mettreEnForme(app, { idEntite: id, rang: r, financeurs: fin, evolution: ev, bloc, ratios: ra, sourcesContexte: sourcesContexte(donnees, ra) });
+  const structure = structureFinancement(donnees, id, S.perimetre);
+  return mettreEnForme(app, { idEntite: id, rang: r, financeurs: fin, evolution: ev, bloc, structure, ratios: ra, sourcesContexte: sourcesContexte(donnees, ra) });
 }
 
 // Fiche d'un périmètre (CSBM, DCSi, ONDAM) : agrégat publié et contexte.
@@ -464,7 +466,7 @@ function mettreEnForme(app, x) {
     lignes: x.financeurs.lignes.map(l => ({ label: l.label, valeur: fmt(l.valeur), part: pct(l.part, 1), largeur: Math.max(1, Math.round(100 * l.part)), couleur: app.nodeColor({ kind: 'financeur', id: l.id }) })),
   } : null;
   void modele; void S;
-  return { lignes, financeurs: fin, manques, tableau, bloc: x.bloc || null };
+  return { lignes, financeurs: fin, manques, tableau, bloc: x.bloc || null, structure: x.structure || null };
 }
 
 // Mentions fixes des honoraires par professionnel libéral (lot 4).
@@ -570,6 +572,7 @@ export function contenusOnglets(fiche, app) {
     lignesEv.length ? html`<${LignesPerspective} lignes=${lignesEv} />` : null,
     fiche.metier && fiche.metier.evolution ? html`<p class="hf-perspective-note" data-evolution-metier="">${fiche.metier.evolution}</p>` : null,
     p && p.bloc && app ? html`<${Croissance} e=${p.bloc} app=${app} /><${PrixVolume} e=${p.bloc} app=${app} />` : null,
+    p && p.structure && app ? html`<${StructureFinancement} s=${p.structure} app=${app} />` : null,
     fiche.revalorisations && fiche.revalorisations.length && app ? html`<${Revalorisations} mesures=${fiche.revalorisations} textes=${app.props.donnees.textes.revalorisations} sources=${app.props.donnees.sources} />` : null,
     fiche.ondamVote && app ? html`<${OndamVote} b=${fiche.ondamVote} textes=${app.props.donnees.textes.ondam_vote} />` : null,
   ];

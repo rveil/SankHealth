@@ -659,5 +659,13 @@
     "description": "Revalorisations tarifaires (version 0.67.0) : textes de la rubrique de la fiche des offreurs et des marques des courbes. Aucun montant : tarifs et dates sont lus dans data/revalorisations.json.",
     "garde_fou": "Un repère situe une mesure dans le temps ; il n’explique pas à lui seul l’évolution d’une courbe annuelle, qui dépend aussi des volumes, des autres actes et de la date d’effet dans l’année. Tarifs de la métropole ; principales mesures seulement, liste non exhaustive ; coût indiqué seulement quand il est publié.",
     "cout": "Coût publié"
+  },
+  "structure_financement": {
+    "description": "Structure du financement d’un bloc dans le temps (lot 0.79) : textes de la rubrique de l’onglet Évolution. Aucun montant : les parts sont calculées à partir de data/consommation.json (offreurs[].financement.par_annee).",
+    "a_valider": true,
+    "titre": "Structure du financement",
+    "note": "Part de chaque financeur dans la consommation de soins et de biens médicaux du bloc, en euros courants : comptes de la santé de la DREES. La Sécurité sociale comprend ici l’État et les collectivités locales ; les ménages financent le reste à charge après complémentaire.",
+    "note_poste": "Pour les offreurs qui reçoivent une part fixe d’un poste de la DREES, les parts sont celles du poste : elles ne distinguent pas ces offreurs entre eux.",
+    "note_estime": "Ventilation entre financeurs en partie estimée (voir la méthode des sources) : à lire comme un ordre de grandeur."
   }
 }

@@ -33,6 +33,8 @@ src/
   modele.js             construction du graphe des flux
   remunerations.js      modes de rémunération d'un offreur : colonne entre financeurs et offreur dans sa vue isolée
   exercice-coordonne.js structures d'exercice coordonné : totaux publiés de la catégorie et repères hors champ des fiches (montants versés aux MSP, CPTS et centres de santé)
+  reperes.js            repères hors champ du lot 0.79 (data/reperes.json) : prescriptions des médecins libéraux par poste, onglet Détail
+  structure-financement.js  structure du financement d’un bloc de 2021 à 2025 (parts des financeurs, data/consommation.json), onglet Évolution
   financeurs.js         niveaux de la colonne des financeurs (régimes, AME, familles de complémentaires), à CSBM constante
   niveaux.js            trois niveaux de détail des offreurs (famille, type, membre) : membres de niveau 2, « Autres », fil d'Ariane
   navigation.js         navigation par zoom : sélection, zoom et sa décomposition, remontée (fil d'Ariane, Échap)
