@@ -37,12 +37,26 @@
 <!-- debut-journal -->
 <section class="etape" id="etape-8" aria-labelledby="etape-8-titre">
 <h2 id="etape-8-titre">Étape 8 · Ergonomie et documentation <span class="statut officiel">en cours</span></h2>
-<p class="etape-periode">Du 14 au 19 décembre 2026 · 18 versions, de 0.69.0 à 0.76.1</p>
+<p class="etape-periode">Du 14 au 20 décembre 2026 · 19 versions, de 0.69.0 à 0.77.0</p>
 <p class="etape-resume">Boutons de l’en-tête, refonte des filtres et de l’affichage, revue d’ergonomie de la version 0.70 et ses suites, pages de documentation.</p>
 <details class="etape-detail" open>
-<summary>Détail des 18 versions</summary>
+<summary>Détail des 19 versions</summary>
+<section class="version" id="v0-77-0" aria-labelledby="v0-77-0-titre">
+  <h3 id="v0-77-0-titre">0.77.0 — 20 décembre 2026 <span class="statut officiel">version en ligne</span></h3>
+  <p>Onglet « Effectifs » des fiches des offreurs, revu à la demande de l’auteur.</p>
+  <ul>
+    <li><strong>Effectifs du bloc cliqué</strong> : chaque fiche montre l’effectif propre du bloc (médecins libéraux, généralistes, spécialités du RPPS, professions paramédicales ; hôpitaux publics, CHU et CHR, centres hospitaliers, CHU nommés dont l’AP-HP, non lucratifs, CLCC, cliniques), et non plus celui du regroupement.</li>
+    <li><strong>Une seule année, celle de la vue</strong> : situation de fin d’année (RPPS au 1er janvier suivant, SAE en moyenne de l’année, praticiens libéraux de la SAE au 31 décembre, SNDS en décembre) ; l’année publiée la plus proche est signalée quand l’année choisie manque.</li>
+    <li><strong>Libéraux</strong> : libéraux exclusifs, exercice mixte, ensemble et densité quand elle est publiée.</li>
+    <li><strong>Établissements</strong> : nombre d’établissements, salariés par profession en équivalents temps plein, praticiens libéraux (tableau omis quand il n’y en a aucun). Les fiches hospitalières précisent que l’activité libérale des praticiens hospitaliers salariés n’est pas publiée par établissement.</li>
+    <li><strong>Champ</strong> : le bloc « Centres hospitaliers » inclut psychiatrie publique, soins de longue durée et hôpitaux d’instruction des armées ; une phrase signale l’écart de champ entre effectifs et montant du bloc (soins de longue durée hors CSBM, hôpitaux des armées répartis au prorata, non lucratifs ex-OQN comptés avec les cliniques).</li>
+    <li><strong>Pas d’onglet</strong> quand aucune source ne correspond exactement au bloc (IPA, groupes de cliniques, tranches de CH, MEP, taxis, audition, autres professions, orthopédie, radiothérapie, imagerie).</li>
+    <li><strong>Tests</strong> : effectifs par bloc et par année, parties égales au tout, champs, absence d’onglet sans source.</li>
+    <li><strong>À valider par l’auteur</strong> : phrases d’écart de champ, notamment la répartition de la part des hôpitaux des armées ; inclusion ou non des budgets annexes des USLD dans les produits de l’assurance maladie de l’ATIH (sans effet sur le montant affiché).</li>
+  </ul>
+</section>
 <section class="version" id="v0-76-1" aria-labelledby="v0-76-1-titre">
-  <h3 id="v0-76-1-titre">0.76.1 — 19 décembre 2026 <span class="statut officiel">version en ligne</span></h3>
+  <h3 id="v0-76-1-titre">0.76.1 — 19 décembre 2026</h3>
   <ul>
     <li><strong>Bandeau</strong> : les sept cases (CSBM, ONDAM, DCSi, Pathologies, Professions, reste à charge, importations) ont la même largeur ; le bloc « Année » reste plus large (demande de l’auteur). Hauteur inchangée ; entre 1 101 et 1 399 px, le sous-titre des agrégats cède la place à la part du PIB.</li>
     <li><strong>Tests</strong> : largeurs égales à 1 920, 1 440, 1 280 et 1 024 px, hauteur du bandeau, aucun recouvrement.</li>
