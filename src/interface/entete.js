@@ -31,16 +31,9 @@ export function Entete({ app }) {
 }
 
 // bandeau : bandeau de périmètre de la vue (pour l'année de la vue « Pathologies »).
-export function Bandeau({ app, bandeau }) {
+export function Bandeau({ app }) {
   const S = app.state, M = app.props.modele, D = app.props.donnees;
   const Y = M.YEARS[S.year];
-  const pathos = S.perimetre === 'pathologies';
-  const choisirAnnee = y => app.setState({ year: +y, yOver: {}, comparer: comparaisonPossible(M, S.perimetre, +y, S.comparer) ? S.comparer : null });
-  // puces des années ; au téléphone, une liste (version 0.71.0)
-  // vue « Pathologies » (version 0.72.1) : les années que la cartographie ne publie pas sont grisées
-  const nonPubliee = y => pathos && M.PATHOLOGIES && !M.PATHOLOGIES.annees().includes(+y);
-  const raison = y => `${y}\u00a0: pas encore publiée par la cartographie`;
-  const annees = Object.keys(M.YEARS).map(y => html`<${Puce} label=${y} actif=${String(S.year) === y} desactive=${nonPubliee(y)} titre=${nonPubliee(y) ? raison(y) : null} onClick=${() => choisirAnnee(y)} />`);
 
   // Périmètres : les trois agrégats, avec leur montant, sont le sélecteur ;
   // depuis la version 0.46.0, une quatrième tuile ouvre la vue « Pathologies »
@@ -61,6 +54,11 @@ export function Bandeau({ app, bandeau }) {
     const t = tuileProfessions(M, S.year);
     choixPerimetre.push({ id: 'professions', libelle: M.PERIMETRES.professions.libelle, value: fmt(t.valeur), sub: t.sous });
   }
+  // vue « Établissements » (version 0.78.0) : soins des établissements de santé dans la CSBM
+  if (M.PERIMETRES.etablissements) {
+    const p = M.PERIMETRES.etablissements;
+    choixPerimetre.push({ id: 'etablissements', libelle: p.libelle, value: fmt(Y.etablissements), sub: p.indicateur });
+  }
   // Indicateurs
   const imports = app.importationsDe(S.year);
   const kpis = [
@@ -73,16 +71,6 @@ export function Bandeau({ app, bandeau }) {
     aria-haspopup="dialog" aria-label=${`À propos : ${libelle}`} title=${`À propos : ${libelle} (définition, usages, champ, contexte)`}
     onClick=${() => app.setState({ panneau: 'info-' + id })}>i</button>`;
 
-  const anneesBloc = html`<div class="hf-annees" role="group" aria-labelledby="hf-titre-annee">
-      <div class="libelle" id="hf-titre-annee">Année</div>
-      <div class="hf-puces">${annees}</div>
-      ${S.integre ? null : html`<select class="hf-select hf-annee-liste" id="hf-annee" aria-labelledby="hf-titre-annee" value=${String(S.year)} onChange=${e => choisirAnnee(e.target.value)}>
-        ${Object.keys(M.YEARS).map(y => html`<option value=${y} disabled=${nonPubliee(y)} aria-label=${nonPubliee(y) ? raison(y) : null}>${y}${nonPubliee(y) ? ' (non publiée)' : M.YEARS[y].provisoire ? ' (prov.)' : ''}</option>`)}
-      </select>`}
-      <div class=${'reglage-note' + (pathos && bandeau.decalee ? ' decalee' : '')}>${pathos && bandeau.decalee ? `Pathologies : ${bandeau.annee}` : Y.provisoire ? `Données ${S.year} provisoires` : ESPACE}</div>
-      <${Comparer} app=${app} />
-    </div>`;
-
   // tuile d'un périmètre (sélecteur, avec son montant)
   const tuile = k => html`<div class=${'hf-indicateur choix' + (S.perimetre === k.id ? ' actif' : '') + (k.ctx ? ' avec-contexte' : '')} key=${k.id}>
         <div class="libelle"><button type="button" class="hf-puce hf-choix" aria-pressed=${S.perimetre === k.id ? 'true' : 'false'} aria-describedby=${'hf-ind-' + k.id} onClick=${() => app.choisirPerimetre(k.id)}>${k.libelle}</button>${boutonInfo(k.id, k.libelle)}</div>
@@ -93,7 +81,8 @@ export function Bandeau({ app, bandeau }) {
         </div>
       </div>`;
   const pathologies = choixPerimetre.find(k => k.id === 'pathologies');
-  const professions = choixPerimetre.find(k => k.id === 'professions');
+  // famille « Par offreur de soins » (version 0.78.0) : Professions, puis Établissements (lot 2)
+  const offreurs = choixPerimetre.filter(k => k.id === 'professions' || k.id === 'etablissements');
 
   // trois groupes (version 0.72.0, maquette A retenue par l'auteur) : agrégats
   // de dépense, finalités (pathologies), autres indicateurs ; au téléphone, un
@@ -103,15 +92,15 @@ export function Bandeau({ app, bandeau }) {
     <div class="hf-famille agregats" role="group" aria-labelledby="hf-famille-agregats">
       <div class="hf-famille-intitule"><span id="hf-famille-agregats">Par agrégats de dépenses</span>${S.integre ? null : html` · <button type="button" class="hf-pourquoi" data-tuile="agregats" aria-haspopup="dialog"
         title="CSBM, ONDAM et DCSi : ce qu’ils ont en commun et ce qui les distingue" onClick=${() => app.setState({ panneau: 'info-agregats' })}>Pourquoi 3 agrégats\u00a0?</button>`}</div>
-      <div class="hf-perimetres">${choixPerimetre.filter(k => k.id !== 'pathologies' && k.id !== 'professions').map(tuile)}</div>
+      <div class="hf-perimetres">${choixPerimetre.filter(k => !['pathologies', 'professions', 'etablissements'].includes(k.id)).map(tuile)}</div>
     </div>
     ${pathologies ? html`<div class="hf-famille finalites" role="group" aria-labelledby="hf-famille-finalites">
       <div class="hf-famille-intitule" id="hf-famille-finalites"><span class="hf-par">Par </span>finalités</div>
       <div class="hf-perimetres">${tuile(pathologies)}</div>
     </div>` : null}
-    ${professions ? html`<div class="hf-famille metiers" role="group" aria-labelledby="hf-famille-metiers">
-      <div class="hf-famille-intitule" id="hf-famille-metiers"><span class="hf-par">Par </span>métier</div>
-      <div class="hf-perimetres">${tuile(professions)}</div>
+    ${offreurs.length ? html`<div class="hf-famille offreurs metiers" role="group" aria-labelledby="hf-famille-offreurs" style=${`--hf-cases: ${offreurs.length}`}>
+      <div class="hf-famille-intitule" id="hf-famille-offreurs" title="Par offreur de soins"><span class="hf-par">Par </span>offreur de soins</div>
+      <div class="hf-perimetres">${offreurs.map(tuile)}</div>
     </div>` : null}
     <div class="hf-famille indicateurs" role="group" aria-labelledby="hf-famille-indicateurs">
       <div class="hf-famille-intitule" id="hf-famille-indicateurs">Autres indicateurs clés</div>
@@ -122,8 +111,31 @@ export function Bandeau({ app, bandeau }) {
       </div>`)}</div>
     </div>
     </div>
-    ${anneesBloc}
   </section>`;
+}
+
+
+// Année et comparaison (version 0.78.0, décision de l'auteur) : au centre de la barre
+// d'outils, entre les filtres et l'apparence ; puces au bureau, liste au téléphone.
+export function Annees({ app }) {
+  const S = app.state, M = app.props.modele;
+  const Y = M.YEARS[S.year];
+  const pathos = S.perimetre === 'pathologies';
+  const choisirAnnee = y => app.setState({ year: +y, yOver: {}, comparer: comparaisonPossible(M, S.perimetre, +y, S.comparer) ? S.comparer : null });
+  const nonPubliee = y => pathos && M.PATHOLOGIES && !M.PATHOLOGIES.annees().includes(+y);
+  const raison = y => `${y}\u00a0: pas encore publiée par la cartographie`;
+  const annees = Object.keys(M.YEARS).map(y => html`<${Puce} label=${y} actif=${String(S.year) === y} desactive=${nonPubliee(y)} titre=${nonPubliee(y) ? raison(y) : null} onClick=${() => choisirAnnee(y)} />`);
+  const decalee = pathos && M.PATHOLOGIES && !M.PATHOLOGIES.annees().includes(+S.year);
+  const note = decalee ? `Pathologies : ${app.anneeVue()}` : Y.provisoire ? `Données ${S.year} provisoires` : '';
+  return html`<div class="hf-annees" role="group" aria-labelledby="hf-titre-annee">
+      <div class="libelle" id="hf-titre-annee">Année</div>
+      <div class="hf-puces">${annees}</div>
+      ${S.integre ? null : html`<select class="hf-select hf-annee-liste" id="hf-annee" aria-labelledby="hf-titre-annee" value=${String(S.year)} onChange=${e => choisirAnnee(e.target.value)}>
+        ${Object.keys(M.YEARS).map(y => html`<option value=${y} disabled=${nonPubliee(y)} aria-label=${nonPubliee(y) ? raison(y) : null}>${y}${nonPubliee(y) ? ' (non publiée)' : M.YEARS[y].provisoire ? ' (prov.)' : ''}</option>`)}
+      </select>`}
+      <div class=${'reglage-note' + (decalee ? ' decalee' : '') + (note ? '' : ' vide')}>${note || ESPACE}</div>
+      <${Comparer} app=${app} />
+    </div>`;
 }
 
 // Comparaison d'années (version 0.70.0) : « Comparer à : [année ▾] » sous les

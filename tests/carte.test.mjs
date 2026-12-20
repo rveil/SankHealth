@@ -14,7 +14,7 @@ import { SAUT, demarrer, ouvrir } from './navigateur.mjs';
 import { construire, ecrire } from '../outils/importer-carte.mjs';
 import { listerEnregistrements } from '../src/donnees.js';
 import { STATUTS } from '../src/statut.js';
-import { donneesCarte, choixValides, classes, classeDe, messageCarte } from '../src/carte.js';
+import { donneesCarte, choixValides, centile, position, tcam, messageCarte, formaterValeur, couleurMode, melanger, interpoler, arretsSequentiels, arretsDivergents, centreDuChemin, rayon, dateSituation } from '../src/carte.js';
 
 const { donnees } = await chargerTout();
 const carte = JSON.parse(fs.readFileSync(path.join(RACINE, 'data/carte.json'), 'utf8'));
@@ -25,19 +25,20 @@ test('data/carte.json est à jour (outils/importer-carte.mjs)', () => {
   assert.equal(fs.readFileSync(path.join(RACINE, 'data/carte.json'), 'utf8'), ecrire(construire()));
 });
 
-test('enregistrements : densités par année, unité, statut, source au registre, méthode des valeurs calculées', () => {
+test('enregistrements : effectifs et densités par année, unité, statut, source au registre, méthode des valeurs calculées', () => {
   const enrs = listerEnregistrements(carte, 'carte');
-  assert.ok(enrs.length >= 60, `${enrs.length} enregistrements`);
+  assert.ok(enrs.length >= 120, `${enrs.length} enregistrements`);
   for (const { chemin, enr } of enrs) {
     assert.equal(enr.annee, null, chemin);
-    assert.equal(enr.unite, 'pour 100 000 habitants', chemin);
+    assert.ok(['pour 100 000 habitants', 'personnes', 'établissements', 'lits', 'places'].includes(enr.unite), chemin);
     assert.ok(STATUTS.includes(enr.statut), chemin);
     assert.ok(enr.source in REGISTRE, `${chemin} : ${enr.source}`);
     assert.ok(enr.reference && enr.date_controle, chemin);
     if (enr.statut === 'calcule') assert.ok((enr.methode || '').length > 20, `${chemin} : méthode`);
+    const max = ['personnes', 'lits', 'places'].includes(enr.unite) ? 1e6 : 5000;
     for (const [a, v] of Object.entries(enr.par_annee)) {
       assert.match(a, /^\d{4}$/);
-      for (const x of Object.values(v)) assert.ok(Number.isFinite(x) && x >= 0 && x < 5000, `${chemin}.${a}`);
+      for (const x of Object.values(v)) assert.ok(Number.isFinite(x) && x >= 0 && x < max, `${chemin}.${a}`);
     }
   }
   assert.ok(REGISTRE[carte.fond.source], 'source du fond de carte');
@@ -57,51 +58,122 @@ test('fond de carte embarqué : départements, régions, encart de Paris, aucune
   for (const fichier of ['src/carte.js', 'src/interface/carte.js']) assert.doesNotMatch(fs.readFileSync(path.join(RACINE, fichier), 'utf8'), /https?:\/\//, fichier);
 });
 
-test('densités conformes aux extraits de la DREES (publiées, sommes des modes, infirmiers calculés)', () => {
+test('séries depuis 2012 conformes aux extraits de la DREES (publiées, sommes des modes, infirmiers calculés), ruptures signalées', () => {
+  const T = 'territoires/medecins.csv', col = (l, a) => +l[ligne(T, /^indicateur;/).indexOf(String(a))];
   const med = carte.professions.find(p => p.id === 'medecins');
-  const fr = ligne('densites-medecins-2021-2026.csv', /^0-France entière;00-Ensemble;000-Ensemble;00-Ensemble;00-Ensemble;0-Ensemble;/);
-  assert.equal(med.exercices.ensemble.france.par_annee['2026'].FR, +fr.at(-1));
-  assert.equal(med.exercices.ensemble.departements.statut, 'officiel');
-  const lib = ligne('densites-medecins-2021-2026.csv', /;075 -Paris;00-Ensemble;00-Ensemble;1-Libéral;/), mix = ligne('densites-medecins-2021-2026.csv', /;075 -Paris;00-Ensemble;00-Ensemble;2-Mixte;/);
-  assert.ok(Math.abs(med.exercices.liberal.departements.par_annee['2026']['75'] - (+lib.at(-1) + +mix.at(-1))) < 0.006);
-  assert.equal(med.exercices.liberal.departements.statut, 'calcule');
+  assert.equal(med.annees[0], '2012');
+  const fr = ligne(T, /^effectif;0-France entière;00-Ensemble;000-Ensemble;00-Ensemble;0-Ensemble;/);
+  assert.equal(med.indicateurs.effectif.ensemble.france.par_annee['2012'].FR, col(fr, 2012));
+  assert.equal(med.indicateurs.effectif.ensemble.france.par_annee['2026'].FR, col(fr, 2026));
+  const dfr = ligne(T, /^densite;0-France entière;00-Ensemble;000-Ensemble;00-Ensemble;0-Ensemble;/);
+  assert.equal(med.indicateurs.densite.ensemble.france.par_annee['2026'].FR, col(dfr, 2026));
+  assert.equal(med.indicateurs.densite.ensemble.departements.statut, 'officiel');
+  const lib = ligne(T, /^effectif;[^;]*;[^;]*;075 -Paris;00-Ensemble;1-Libéral;/), mix = ligne(T, /^effectif;[^;]*;[^;]*;075 -Paris;00-Ensemble;2-Mixte;/);
+  assert.equal(med.indicateurs.effectif.liberal.departements.par_annee['2015']['75'], col(lib, 2015) + col(mix, 2015));
+  assert.equal(med.indicateurs.effectif.liberal.departements.statut, 'calcule');
   const kin = carte.professions.find(p => p.id === 'kines');
-  const ca = ligne('densites-kines-2021-2026.csv', /;02A -Corse-du-Sud;0-Ensemble;/);
-  assert.equal(kin.exercices.ensemble.departements.par_annee['2026']['2A'], +ca.at(-1));
-  // infirmiers : densité calculée, du même ordre que l'effectif national rapporté à la population
+  assert.equal(kin.annees[0], '2017');
+  const K = 'territoires/kines.csv', ca = ligne(K, /^densite;[^;]*;[^;]*;02A -Corse-du-Sud;0-Ensemble;/);
+  assert.equal(kin.indicateurs.densite.ensemble.departements.par_annee['2026']['2A'], +ca.at(-1));
+  // infirmiers : deux modes, densité calculée, du même ordre que l'effectif national rapporté à la population
   const inf = carte.professions.find(p => p.id === 'infirmiers');
-  assert.deepEqual(Object.keys(inf.exercices), ['liberal', 'salarie']);
-  const v = inf.exercices.liberal.france.par_annee['2023'].FR;
+  assert.deepEqual(inf.modes, ['liberal', 'salarie']);
+  const v = inf.indicateurs.densite.liberal.france.par_annee['2023'].FR;
   assert.ok(v > 100 && v < 200, `infirmières libérales : ${v}`);
-  for (const p of carte.professions) for (const ex of Object.values(p.exercices)) for (const a of p.annees) {
-    assert.ok(Object.keys(ex.departements.par_annee[a] || {}).length >= 95, `${p.id} ${a} : départements`);
-    assert.ok(Object.keys(ex.regions.par_annee[a] || {}).length >= 17, `${p.id} ${a} : régions`);
+  assert.equal(inf.indicateurs.densite.liberal.france.statut, 'calcule');
+  for (const p of carte.professions) {
+    assert.ok(p.ruptures.length && p.ruptures.every(r => r.texte && (r.annee == null || p.annees.includes(String(r.annee)))), `${p.id} : ruptures`);
+    for (const ind of Object.values(p.indicateurs)) for (const m of p.modes) for (const a of p.annees) {
+      if (p.id === 'infirmiers' && m === 'salarie' && a === '2012') continue; // Base Tous salariés depuis 2013
+      assert.ok(Object.keys(ind[m].departements.par_annee[a] || {}).length >= 95, `${p.id} ${m} ${a} : départements`);
+      assert.ok(Object.keys(ind[m].regions.par_annee[a] || {}).length >= 17, `${p.id} ${m} ${a} : régions`);
+      for (const c of Object.keys(ind[m].departements.par_annee[a] || {})) assert.ok(carte.fond.departements[c], `${p.id} : ${c} hors du fond`);
+    }
   }
 });
 
-test('classes, choix valides, tableau et message', () => {
-  const cl = classes([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
-  assert.equal(cl.length, 5);
-  assert.ok(cl.every((c, i) => c.min < c.max && (i === 0 || c.min === cl[i - 1].max)));
-  assert.equal(classeDe(cl, 1), 0); assert.equal(classeDe(cl, 10), cl.length - 1); assert.equal(classeDe(cl, null), null);
-  assert.deepEqual(classes([]), []);
-  assert.equal(classes([5, 5, 5]).length, 1);
-  const c = choixValides(carte, { profession: 'inconnue', exercice: 'x', niveau: 'y', annee: 1990 }, 2025);
-  assert.deepEqual([c.profession, c.exercice, c.niveau, c.annee], ['medecins', 'ensemble', 'departements', 2025]);
-  assert.equal(choixValides(carte, {}, 2019).annee, 2026, 'année absente : la dernière publiée');
-  const d = donneesCarte(carte, { niveau: 'regions', profession: 'infirmiers' }, 2025);
-  assert.equal(d.exercice, 'liberal'); assert.equal(d.annee, 2023); assert.equal(d.libelleExercice, 'Libéral');
-  assert.equal(d.tableau.length, 18);
-  assert.ok(d.tableau.every((t, i) => i === 0 || t.valeur == null || d.tableau[i - 1].valeur >= t.valeur), 'tableau trié');
-  for (const t of d.territoires) if (t.valeur != null) assert.ok(t.valeur >= d.classes[t.classe].min && t.valeur <= d.classes[t.classe].max, t.nom);
-  const m = messageCarte(donneesCarte(carte, {}, 2025));
-  assert.match(m, /^Médecins \(ensemble\) en 2025 : de .+ à .+ pour 100 000 habitants, .+ en France entière$/);
-  assert.doesNotMatch(m, /NaN|undefined/);
+test('dégradés continus bornés aux centiles, cercles, période par défaut, dates de situation, courbe, tableau et message', () => {
+  // centiles et position saturée (version 0.78.0 : plus de classes)
+  assert.equal(centile([1, 2, 3, 4, 5], 0.5), 3);
+  assert.ok(Math.abs(centile([0, 10], 0.95) - 9.5) < 1e-9);
+  assert.equal(centile([], 0.5), null);
+  assert.deepEqual([-5, 0, 5, 10, 20, null].map(v => position(v, 0, 10)), [0, 0, 0.5, 1, 1, null]);
+  assert.ok(Math.abs(tcam(100, 121, 2) - 10) < 1e-9);
+  assert.equal(tcam(0, 10, 2), null);
+  // dates de situation : RPPS au 1er janvier ; infirmières en fin d'année
+  assert.equal(dateSituation(2026, 'premier_janvier'), '1er janvier 2026');
+  assert.equal(dateSituation(2026, 'premier_janvier', true), '1er janv. 2026');
+  assert.equal(dateSituation(2023, 'fin_annee'), 'fin 2023');
+  // période par défaut : toute la série, jusqu'au 1er janvier N+1 de la vue N
+  const c = choixValides(carte, { profession: 'inconnue', mode: 'x', niveau: 'y', indicateur: 'z', fin: 1990 }, 2024);
+  assert.deepEqual([c.profession, c.mode, c.niveau, c.indicateur, c.fin, c.debut], ['medecins', 'ensemble', 'departements', 'densite', 2025, 2012]);
+  assert.equal(choixValides(carte, {}, 2025).fin, 2026, 'vue 2025 : situation au 1er janvier 2026');
+  assert.equal(choixValides(carte, {}, 2005).fin, 2026, 'année absente : la dernière publiée');
+  assert.equal(choixValides(carte, { profession: 'kines' }, 2025).debut, 2017, 'kinésithérapeutes : depuis 2017');
+  const d = donneesCarte(carte, { niveau: 'regions', profession: 'infirmiers' }, 2022);
+  assert.equal(d.mode, 'liberal'); assert.equal(d.fin, 2022, 'infirmières : fin de l’année de la vue'); assert.equal(d.debut, 2012); assert.equal(d.libelleMode, 'Libéral');
+  assert.equal(d.tableauCarte.length, 18);
+  assert.ok(d.tableauCarte.every((t, i) => i === 0 || t.valeur == null || d.tableauCarte[i - 1].valeur >= t.valeur), 'tableau trié');
+  // tableau années × modes : France entière, de la fin au début de la période, dates explicites
+  assert.deepEqual(d.tableau.modes.map(m => m.id), ['liberal', 'salarie']);
+  assert.deepEqual(d.tableau.lignes.map(l => l.annee), [2022, 2021, 2020, 2019, 2018, 2017, 2016, 2015, 2014, 2013, 2012]);
+  assert.equal(d.tableau.lignes[0].date, 'fin 2022');
+  assert.equal(d.tableau.territoire, 'France entière');
+  // densité : dégradé séquentiel borné aux 5e et 95e centiles, positions saturées au-delà
+  const dens0 = donneesCarte(carte, {}, 2025);
+  assert.equal(dens0.echelle.type, 'sequentiel');
+  const vals = dens0.territoires.map(t => t.valeur);
+  assert.ok(Math.abs(dens0.echelle.min - centile(vals, 0.05)) < 1e-9 && Math.abs(dens0.echelle.max - centile(vals, 0.95)) < 1e-9);
+  assert.ok(dens0.territoires.filter(t => t.valeur != null).every(t => t.position >= 0 && t.position <= 1));
+  assert.ok(dens0.territoires.some(t => t.sature), 'des valeurs saturées');
+  assert.equal(dens0.echelle.graduations.length, 3);
+  // territoire choisi : courbe en surimpression, tableau du territoire ; effectif en cercles
+  const p = donneesCarte(carte, { indicateur: 'effectif', territoire: '75', debut: 2012, fin: 2026 }, 2025);
+  assert.equal(p.echelle.type, 'cercles');
+  assert.ok(p.echelle.reperes.length >= 2 && p.echelle.reperes[0] <= p.echelle.max * 1.1);
+  assert.equal(p.courbe.france.length, 15); assert.equal(p.courbe.territoire.points.length, 15);
+  assert.equal(p.tableau.territoire, 'Paris');
+  const med = carte.professions.find(x => x.id === 'medecins');
+  assert.equal(p.tableau.lignes.at(-1).valeurs[0], formaterValeur(med.indicateurs.effectif.ensemble.departements.par_annee['2012']['75'], 'effectif'));
+  assert.ok(Math.abs(rayon(25, 100, 40) - 20) < 1e-9, 'surface proportionnelle');
+  // tendance : évolution annuelle moyenne de la densité, échelle divergente symétrique
+  const t = donneesCarte(carte, { indicateur: 'tendance', debut: 2016, fin: 2026 }, 2025);
+  const dens = med.indicateurs.densite.ensemble;
+  const attendu = tcam(dens.departements.par_annee['2016']['75'], dens.departements.par_annee['2026']['75'], 10);
+  assert.ok(Math.abs(t.territoires.find(x => x.code === '75').valeur - attendu) < 1e-9);
+  assert.equal(t.echelle.type, 'divergent');
+  assert.equal(t.echelle.min, -t.echelle.max);
+  const tv = t.territoires.map(x => x.valeur);
+  assert.ok(Math.abs(t.echelle.max - Math.max(Math.abs(centile(tv, 0.05)), Math.abs(centile(tv, 0.95)))) < 1e-9);
+  const r = donneesCarte(carte, { indicateur: 'tendance', debut: 2016, fin: 2026, reference: 'france' }, 2025);
+  assert.ok(Math.abs(r.territoires.find(x => x.code === '75').valeur - (attendu - t.france)) < 1e-9);
+  for (const x of [d, p, t, r]) {
+    const m = messageCarte(x);
+    assert.doesNotMatch(m, /NaN|undefined|null/, m);
+  }
+  assert.match(messageCarte(dens0), /^Médecins \(ensemble\) au 1er janvier 2026 : de .+ à .+ pour 100 000 habitants, .+ en France entière$/);
+  assert.match(messageCarte(t), /^Médecins \(ensemble\), densité du 1er janvier 2016 au 1er janvier 2026 : de .+ % par an .+ ; France entière .+ % par an$/);
+  // couleurs : dégradés continus, du clair au foncé ; divergent bleu → gris clair → orange-brun
+  const lum = h => [1, 3, 5].reduce((s, i) => s + parseInt(h.slice(i, i + 2), 16), 0);
+  const seq = arretsSequentiels('#2b6e9e');
+  assert.ok(lum(seq[0]) > lum(seq[1]) && lum(seq[1]) > lum(seq[2]), seq.join(' '));
+  assert.equal(interpoler(seq, 0), seq[0]); assert.equal(interpoler(seq, 1), seq[2]); assert.equal(interpoler(seq, 0.5), seq[1]);
+  const div = arretsDivergents(k => ({ 'moins-3': '#061f58', 'moins-1': '#1c66b8', comme: '#555d65', 'plus-1': '#a84f06', 'plus-3': '#640e00' })[k]);
+  assert.equal(div.length, 5);
+  assert.ok(lum(div[2]) > lum(div[1]) && lum(div[2]) > lum(div[3]), 'centre plus clair que les deux côtés');
+  assert.ok(lum(div[2]) < 3 * 0xf0, 'centre distinct d’un fond clair');
+  const C = { salaires: '#2b6e9e', revenus: '#3a9b5c' };
+  assert.equal(couleurMode('salarie', C), C.salaires); assert.equal(couleurMode('liberal', C), C.revenus);
+  assert.equal(couleurMode('ensemble', C), melanger(C.salaires, C.revenus, 0.5));
+  // centre d'un chemin : centroïde du plus grand anneau
+  const ctr = centreDuChemin('M0,0 10,0 10,10 0,10Z M100,100 101,100 101,101Z');
+  assert.ok(Math.abs(ctr.x - 5) < 1e-9 && Math.abs(ctr.y - 5) < 1e-9);
+  for (const [code, x] of Object.entries(carte.fond.departements)) assert.ok(centreDuChemin(x.d), code);
   const T = donnees.textes.bandeau.tuiles.professions.carte;
-  assert.ok(T.a_valider && T.lecture && T.mise_en_garde && T.encart);
+  assert.ok(T.a_valider && T.lecture && T.mise_en_garde && T.encart && T.tendance && T.choisir && T.bornes);
 });
 
-test('navigateur : carte de la fenêtre « i », bascule, profession, année, à 1440 et 390 px', { skip: SAUT, timeout: 240000 }, async t => {
+test('navigateur : vues liées de la fenêtre « i » (filtres, carte, courbe, tableau, territoire choisi), à 1440 et 390 px', { skip: SAUT, timeout: 240000 }, async t => {
   const env = await demarrer(t);
   if (!env) return;
   const AXE = path.join(RACINE, 'tests/outils/axe/axe.min.js');
@@ -113,28 +185,74 @@ test('navigateur : carte de la fenêtre « i », bascule, profession, année, à
         await page.waitForSelector('.hf-carte svg path');
         const etat = () => page.evaluate(() => ({
           debord: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-          chemins: document.querySelectorAll('.hf-carte svg path').length,
-          lignes: document.querySelectorAll('.hf-carte-table tbody tr').length,
+          debordCarte: [...document.querySelectorAll('.hf-carte, .hf-carte *')].some(e => e.getBoundingClientRect().right > document.documentElement.clientWidth + 1),
+          chemins: document.querySelectorAll('.hf-carte-dessin svg path').length,
+          lignes: document.querySelectorAll('#hf-carte-tableau tbody tr').length,
+          annees: [...document.querySelectorAll('.hf-carte-modes tbody th')].map(x => x.textContent),
+          colonnes: [...document.querySelectorAll('.hf-carte-modes thead th')].map(x => x.textContent),
+          series: [...document.querySelectorAll('.hf-carte-courbe [data-serie]')].map(x => x.dataset.serie),
+          territoire: document.querySelector('.hf-carte-territoire strong').textContent,
           titre: document.querySelector('.hf-carte figcaption').textContent,
-          titres: [...document.querySelectorAll('.hf-carte svg path title')].map(x => x.textContent),
+          titres: [...document.querySelectorAll('.hf-carte-dessin svg path title')].map(x => x.textContent),
+          legende: (document.querySelector('.hf-carte-legende-continue') || {}).dataset?.echelle || (document.querySelector('.hf-carte-legende-cercles') ? 'cercles' : ''),
+          cercles: document.querySelectorAll('.hf-carte-cercles circle').length,
+          couleurs: [...new Set([...document.querySelectorAll('.hf-carte-territoires path')].map(x => x.getAttribute('fill')))],
         }));
         let e = await etat();
         assert.equal(e.debord, 0, 'débordement horizontal');
+        assert.equal(e.debordCarte, false, 'contenu de la fenêtre dans la largeur');
         assert.equal(e.chemins, 101 + 4, 'départements et encart');
         assert.equal(e.lignes, 101 + 1, 'tableau : départements et France entière');
-        assert.match(e.titre, /^Médecins \(ensemble\) en 2025/);
+        assert.match(e.titre, /^Médecins \(ensemble\) au 1er janvier 2026/);
+        assert.equal(e.legende, 'sequentiel');
         assert.ok(e.titres.every(x => /pour 100 000 habitants|non publié/.test(x)), 'valeur de chaque territoire');
+        assert.deepEqual(e.colonnes, ['Au', 'Ensemble', 'Libéral ou mixte', 'Salarié']);
+        assert.equal(e.annees.length, 15, 'toute la série publiée');
+        assert.deepEqual([e.annees[0], e.annees.at(-1)], ['1er janv. 2026', '1er janv. 2012']);
+        assert.deepEqual(e.series, ['france']);
+        assert.equal(e.territoire, 'France entière');
+        // effectif, période longue, territoire choisi : courbe et tableau filtrés, retour à la France entière
+        await page.locator('[data-carte-indicateur="effectif"]').click();
+        await page.locator('[data-carte-choix="debut"]').selectOption('2013');
+        await page.locator('.hf-carte-territoires path[data-territoire="13"]').click();
+        e = await etat();
+        assert.match(e.titre, /^Médecins \(ensemble\) au 1er janvier 2026 : de .+ à .+, .+ en France entière$/);
+        assert.equal(e.legende, 'cercles');
+        assert.ok(e.cercles >= 100, `cercles proportionnels (${e.cercles})`);
+        assert.equal(e.territoire, 'Bouches-du-Rhône');
+        assert.deepEqual(e.series, ['france', 'territoire']);
+        assert.equal(e.annees.length, 14, "du 1er janvier 2013 au 1er janvier 2026");
+        assert.equal(await page.locator('.hf-carte-territoires path[data-territoire="13"]').getAttribute('aria-pressed'), 'true');
+        await page.locator('[data-carte-france]').click();
+        e = await etat();
+        assert.equal(e.territoire, 'France entière'); assert.deepEqual(e.series, ['france']);
+        // tendance : dégradé divergent continu, référence France entière
+        await page.locator('[data-carte-indicateur="tendance"]').click();
+        e = await etat();
+        assert.equal(e.legende, 'divergent');
+        assert.equal(e.cercles, 0);
+        assert.match(e.titre, /densité du 1er janvier 2013 au 1er janvier 2026 : de .+ % par an/);
+        await page.locator('[data-carte-choix="reference"]').check();
+        e = await etat();
+        assert.match(e.titre, /par rapport à la France entière/);
+        // couleurs par mode : salariés et libéraux de teintes différentes
+        await page.locator('[data-carte-indicateur="densite"]').click();
+        await page.locator('[data-carte-choix="mode"]').selectOption('salarie');
+        const sal = (await etat()).couleurs;
+        await page.locator('[data-carte-choix="mode"]').selectOption('liberal');
+        const lib = (await etat()).couleurs;
+        assert.ok(sal.filter(c => lib.includes(c) && !c.startsWith('url')).length <= 2, 'teintes distinctes');
         await page.locator('[data-carte-niveau="regions"]').click();
         await page.locator('[data-carte-choix="profession"]').selectOption('kines');
-        await page.locator('[data-carte-choix="annee"]').selectOption('2021');
         e = await etat();
         assert.equal(e.chemins, 18);
-        assert.match(e.titre, /^Masseurs-kinésithérapeutes \(ensemble\) en 2021/);
+        assert.match(e.titre, /^Masseurs-kinésithérapeutes \(libéral ou mixte\) au 1er janvier 2026/);
         assert.equal(await page.locator('[data-carte-niveau="regions"]').getAttribute('aria-pressed'), 'true');
+        assert.equal(e.debord, 0);
         if (w === 1440) {
           await page.locator('.hf-carte-details summary').click();
           await page.addScriptTag({ path: AXE });
-          const fautes = await page.evaluate(async () => (await window.axe.run(document.querySelector('.hf-carte'), { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa'] }, resultTypes: ['violations'] })).violations.map(v => v.id));
+          const fautes = await page.evaluate(async () => (await window.axe.run(document.querySelector('.hf-carte'), { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa'] }, resultTypes: ['violations'] })).violations.map(v => v.id + ' ' + v.nodes.slice(0, 2).map(n => n.target).join(',')));
           assert.deepEqual(fautes, []);
         }
         assert.deepEqual(journal.erreurs, []);
@@ -142,4 +260,23 @@ test('navigateur : carte de la fenêtre « i », bascule, profession, année, à
       });
     }
   } finally { await env.fermer(); }
+});
+
+test('courbe : graduations rondes (pas 1, 2, 2,5 ou 5 × 10^n, trois à cinq), bornes englobantes, séparateur français', async () => {
+  const { graduationsRondes, formaterGraduation } = await import('../src/carte.js');
+  const rond = p => { const e = 10 ** Math.floor(Math.log10(p)); return [1, 2, 2.5, 5, 10].some(k => Math.abs(p - k * e) < 1e-9 * p); };
+  const cas = [[213305, 244811], [329, 353], [98, 127], [0, 3998], [0.03, 0.05], [5.8, 5.9], [100, 100], [0, 27], [1.2, 1.25]];
+  for (const [a, b] of cas) {
+    const t = graduationsRondes(a, b);
+    assert.ok(t.length >= 3 && t.length <= 5, `${a}–${b} : ${t.length} graduations`);
+    const pas = t[1] - t[0];
+    assert.ok(rond(pas), `${a}–${b} : pas ${pas}`);
+    assert.ok(t.every((v, i) => i === 0 || Math.abs(v - t[i - 1] - pas) < 1e-9 * Math.max(1, Math.abs(v))), `${a}–${b} : pas régulier`);
+    assert.ok(t[0] <= a && t.at(-1) >= b, `${a}–${b} : bornes englobantes`);
+    assert.ok(Math.abs(t[0] / pas - Math.round(t[0] / pas)) < 1e-6, `${a}–${b} : borne ronde`);
+    const libelles = t.map(v => formaterGraduation(v, pas));
+    assert.equal(new Set(libelles).size, t.length, `${a}–${b} : libellés distincts ${libelles}`);
+  }
+  assert.deepEqual(graduationsRondes(213305, 244811).map(v => formaterGraduation(v, 10000)), ['210\u202f000', '220\u202f000', '230\u202f000', '240\u202f000', '250\u202f000']);
+  assert.deepEqual(graduationsRondes(329, 353), [320, 330, 340, 350, 360]);
 });

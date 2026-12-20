@@ -60,6 +60,10 @@
       }
     },
     "noeuds": {
+      "agg_espic": {"texte": "Établissements de santé privés à but non lucratif financés comme le secteur public : dotation globale puis tarification à l’activité de l’échelle publique (secteur dit « ex-DG », pour ex-dotation globale). Ce sont surtout des ESPIC (établissements de santé privés d’intérêt collectif), dont les centres de lutte contre le cancer. Le découpage est celui des comptes de la santé et de l’ONDAM, par mode de financement, et non par statut juridique : les non lucratifs financés comme les cliniques (secteur « ex-OQN », surtout dialyse et hospitalisation à domicile), même ESPIC, sont comptés avec les cliniques.", "sources": ["drees_cns", "drees_cns_2026_ouvrage", "plfss_2026_annexe6"], "a_valider": true},
+      "agg_es_priv": {"texte": "Établissements privés financés sur l’échelle tarifaire du privé (secteur dit « ex-OQN », pour ex-objectif quantifié national) : cliniques à but lucratif, et établissements privés à but non lucratif sur cette grille, surtout de dialyse, d’hospitalisation à domicile et de soins médicaux et de réadaptation, dont des ESPIC. Le découpage est celui des comptes de la santé et de l’ONDAM, par mode de financement. Le montant comprend les honoraires des médecins libéraux qui y exercent, facturés en sus. La part des non lucratifs, publiée par la DREES, figure dans l’onglet Détail.", "sources": ["drees_cns", "drees_cns_2026_ouvrage", "plfss_2026_annexe6"], "a_valider": true},
+      "espic": {"texte": "Établissements de santé privés à but non lucratif financés comme le secteur public : dotation globale puis tarification à l’activité de l’échelle publique (secteur dit « ex-DG », pour ex-dotation globale). Ce sont surtout des ESPIC (établissements de santé privés d’intérêt collectif), dont les centres de lutte contre le cancer. Le découpage est celui des comptes de la santé et de l’ONDAM, par mode de financement, et non par statut juridique : les non lucratifs financés comme les cliniques (secteur « ex-OQN », surtout dialyse et hospitalisation à domicile), même ESPIC, sont comptés avec les cliniques.", "sources": ["drees_cns", "drees_cns_2026_ouvrage", "plfss_2026_annexe6"], "a_valider": true},
+      "cliniques": {"texte": "Établissements privés financés sur l’échelle tarifaire du privé (secteur dit « ex-OQN », pour ex-objectif quantifié national) : cliniques à but lucratif, et établissements privés à but non lucratif sur cette grille, surtout de dialyse, d’hospitalisation à domicile et de soins médicaux et de réadaptation, dont des ESPIC. Le découpage est celui des comptes de la santé et de l’ONDAM, par mode de financement. Le montant comprend les honoraires des médecins libéraux qui y exercent, facturés en sus. La part des non lucratifs, publiée par la DREES, figure dans l’onglet Détail.", "sources": ["drees_cns", "drees_cns_2026_ouvrage", "plfss_2026_annexe6"], "a_valider": true},
       "fir": {
         "texte": "Fonds d’intervention régional : enveloppe gérée par les ARS — permanence des soins, prévention, coordination, investissement. Sous-objectif ONDAM à part entière, qui comprend depuis 2022 le soutien national à l’investissement.",
         "sources": ["ccss_2026_10"]
@@ -528,9 +532,9 @@
       },
       "professions": {
         "a_valider": true,
-        "nature": "Salaires et revenus libéraux par profession · consommation de soins et de biens médicaux",
-        "definition": "Rémunération versée par les offreurs de la consommation de soins et de biens médicaux (CSBM) : salaires bruts de leurs salariés et revenus de leurs praticiens libéraux, avant cotisations personnelles, répartis par profession. Ce sont les destinations « Salaires » et « Revenus libéraux » du diagramme, regroupées par métier.",
-        "usages": "Voir à quelles professions va l’argent des soins, et sous quelle forme (salaire ou revenu libéral) ; comparer le poids des métiers et suivre leur évolution ; situer une profession entre l’hôpital, les cliniques et la ville.",
+        "nature": "Rémunération par métier · consommation de soins et de biens médicaux",
+        "definition": "Rémunération des professionnels de la consommation de soins et de biens médicaux (CSBM) : salaires bruts versés aux salariés des offreurs, et revenus que les libéraux tirent de leurs honoraires après charges professionnelles, avant cotisations personnelles, regroupés par métier, quels que soient le statut, le lieu et le mode d’exercice. Ce sont les destinations « Salaires » et « Revenus libéraux » du diagramme.",
+        "usages": "Voir à quels métiers va l’argent des soins, et sous quelle forme (salaire ou revenu libéral) ; comparer le poids des métiers et suivre leur évolution ; situer une profession entre l’hôpital, les cliniques et la ville.",
         "comprend": [
           "les salaires des établissements de santé, des cliniques, des officines, des laboratoires, des transports sanitaires, de la distribution et des cabinets libéraux",
           "les revenus des médecins, chirurgiens-dentistes, pharmaciens titulaires, infirmiers, masseurs-kinésithérapeutes, sages-femmes et autres professionnels libéraux, au titre de la CSBM",
@@ -549,8 +553,40 @@
         "carte": {
           "a_valider": true,
           "encart": "Paris et la petite couronne (Hauts-de-Seine, Seine-Saint-Denis, Val-de-Marne) sont repris en encart agrandi, en haut à gauche ; les départements et régions d’outre-mer, en encarts à gauche (la Guyane au quart de son échelle).",
-          "lecture": "Densité : professionnels en activité au premier janvier, pour cent mille habitants, selon le lieu de leur activité la plus récente. Les couleurs vont du plus clair (densité la plus faible) au plus foncé ; chaque classe regroupe à peu près le même nombre de territoires.",
+          "lecture": "Effectif et densité : professionnels en activité, au premier janvier (RPPS) ou en fin d’année (infirmières), selon le lieu de leur activité la plus récente. L’effectif se lit en cercles de surface proportionnelle au nombre de professionnels ; la densité, pour cent mille habitants, en dégradé continu du plus clair au plus foncé : bleu pour l’exercice salarié, vert pour l’exercice libéral ou mixte, bleu-vert pour l’ensemble.",
+          "tendance": "Tendance : évolution annuelle moyenne de la densité sur la période choisie, en dégradé continu centré sur zéro (ou sur l’évolution de la France entière), du bleu (baisse) à l’orange-brun (hausse), comme la comparaison du diagramme. Par rapport à la France entière, l’écart est compté en points d’évolution annuelle.",
+          "bornes": "Pour que quelques valeurs extrêmes n’écrasent pas les autres, le dégradé est borné entre le cinquième et le quatre-vingt-quinzième centile des territoires affichés (pour la tendance, symétriquement autour du centre) ; au-delà, la couleur sature. La valeur exacte de chaque territoire s’affiche au survol et dans le tableau.",
+          "choisir": "Cliquez un territoire de la carte pour afficher sa courbe et son tableau.",
           "mise_en_garde": "La densité dit où exercent les professionnels, non l’accès aux soins : elle ne tient compte ni du temps de travail, ni de l’âge de la population, ni des déplacements entre départements. Les infirmiers sont comptés à part, libéraux et salariés, sur une période plus courte."
+        }
+      },
+      "etablissements": {
+        "a_valider": true,
+        "nature": "Soins des établissements de santé · consommation de soins et de biens médicaux",
+        "definition": "Soins des établissements de santé dans la consommation de soins et de biens médicaux (CSBM) : hôpitaux publics (CHU et CHR, centres hospitaliers), privé non lucratif aux tarifs publics (surtout ESPIC, dont centres de lutte contre le cancer) et cliniques et autres privés aux tarifs privés. Le diagramme suit leurs financeurs et l’emploi de leurs ressources jusqu’aux destinations, avec les mêmes montants que ces blocs dans la vue CSBM.",
+        "usages": "Voir qui finance les hôpitaux et les cliniques et ce que deviennent leurs recettes (salaires, achats, prélèvements, investissement) ; comparer les statuts ; situer les établissements sur le territoire.",
+        "comprend": [
+          "les soins hospitaliers des établissements publics, privés non lucratifs et privés lucratifs, au sens des comptes de la santé",
+          "les honoraires des praticiens libéraux exerçant en clinique, comptés par les comptes de la santé avec les cliniques"
+        ],
+        "ne_comprend_pas": [
+          "les soins de ville, les médicaments et dispositifs délivrés en officine, les transports sanitaires",
+          "le médico-social (EHPAD, établissements pour personnes handicapées) et les autres dépenses hors CSBM"
+        ],
+        "graphique": {
+          "titre": "Établissements de santé par catégorie et par territoire",
+          "lecture": "La carte, la courbe et le tableau comptent les établissements de santé, publics, privés non lucratifs et privés lucratifs, d’après la statistique annuelle des établissements de santé.",
+          "mise_en_garde": "Un nombre d’établissements ne dit ni leur taille ni leur activité ; les montants du diagramme, eux, sont ceux des comptes de la santé."
+        },
+        "carte": {
+          "a_valider": true,
+          "encart": "Paris et la petite couronne (Hauts-de-Seine, Seine-Saint-Denis, Val-de-Marne) sont repris en encart agrandi, en haut à gauche ; les départements et régions d’outre-mer, en encarts à gauche (la Guyane au quart de son échelle).",
+          "lecture": "Établissements au sens de la statistique annuelle des établissements de santé : chaque site géographique compte pour un, y compris les centres de dialyse, d’hospitalisation à domicile ou de santé mentale qui y répondent. Le nombre d’établissements et le nombre de lits et places se lisent en cercles de surface proportionnelle, partagés entre les trois blocs du diagramme quand toutes les catégories sont affichées ; les lits et places pour mille habitants, en dégradé continu (population au premier janvier de l’année suivante, celle qu’emploie la DREES pour les densités des médecins).",
+          "categories": "Les catégories sont celles des blocs du diagramme, par secteur de financement des comptes de la santé : établissements publics ; privés non lucratifs aux tarifs publics (dotation, ex-DG), surtout des ESPIC, dont les centres de lutte contre le cancer ; cliniques et autres privés aux tarifs privés (ex-OQN), y compris les non lucratifs qui en relèvent (dialyse, hospitalisation à domicile, soins de réadaptation) et les rares lucratifs sous dotation. Le filtre « Statut juridique » découpe ces catégories en public, privé non lucratif et privé lucratif.",
+          "capacites": "Lits et places au trente et un décembre, par activité : médecine, chirurgie et obstétrique, lits d’hospitalisation complète et places d’hospitalisation partielle ; soins médicaux et de réadaptation, lits et places de l’ensemble de l’établissement ; psychiatrie, toutes disciplines, lits d’hospitalisation à temps plein et places d’hospitalisation de jour et de nuit ; soins de longue durée, lits. L’hospitalisation à domicile n’est pas comptée : sa table n’est publiée qu’à partir de la base de l’année deux mille vingt-trois. La table des soins de suite et de réadaptation a pris le nom de soins médicaux et de réadaptation dans la dernière base, sans changement des variables reprises (tables et variables : page Sources et méthodes et dossier des sources).",
+          "bornes": "Pour que quelques valeurs extrêmes n’écrasent pas les autres, le dégradé est borné entre le cinquième et le quatre-vingt-quinzième centile des territoires affichés ; au-delà, la couleur sature. La valeur exacte de chaque territoire s’affiche au survol et dans le tableau.",
+          "choisir": "Cliquez un territoire de la carte pour afficher sa courbe et son tableau.",
+          "mise_en_garde": "Un nombre d’établissements ne dit ni leur taille ni leur activité : un centre hospitalier universitaire et un petit centre de dialyse comptent chacun pour un. La population rapportée est celle qu’emploie la DREES pour les densités des médecins."
         }
       },
       "reste_a_charge": {

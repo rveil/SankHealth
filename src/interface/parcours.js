@@ -56,7 +56,7 @@ export function allerEtape(app, parcours, i) {
 export function lancerLecture(app, p) {
   if (!p) return;
   // volets dans l'état où le lecteur les avait laissés : la lecture les ouvre et les referme, puis les rend
-  if (!app.state.parcours) app.voletsAvantDemo = { filtresOuverts: app.state.filtresOuverts, reglagesOuverts: app.state.reglagesOuverts };
+  if (!app.state.parcours) app.voletsAvantDemo = { filtresOuverts: app.state.filtresOuverts };
   allerEtape(app, p, 0);
 }
 export const lancerDemo = app => lancerLecture(app, lectures(app).find(x => x.id === DEMO));
@@ -78,7 +78,7 @@ export function avancer(app, pas) {
 export function quitterLecture(app) {
   const p = lectureCourante(app);
   const demo = avecReperes(p);
-  app.setState({ parcours: null, etape: 0, ...(!demo ? {} : { panneau: null, menuPartager: false, ...(app.voletsAvantDemo || { filtresOuverts: false, reglagesOuverts: false }) }) },
+  app.setState({ parcours: null, etape: 0, ...(!demo ? {} : { panneau: null, menuPartager: false, ...(app.voletsAvantDemo || { filtresOuverts: false }) }) },
     () => {
       // le bouton qui a lancé la lecture : « Démo » ou « Thématiques » (version 0.69.0)
       const ou = !p || p.type === 'question' ? null : p.type === 'demo' ? '.hf-demo-bouton' : '.hf-thematiques-bouton';
@@ -174,8 +174,12 @@ export class Repere extends Component {
     // Ensuite, le lecteur reste maître du défilement.
     if (this.vue !== el) { this.vue = el; this.depuis = performance.now(); }
     const boite = el.closest('.hf-fenetre');
-    if (performance.now() - this.depuis < 1500 && !boite && (r.bottom > bas - 8 || r.top < 0)) {
-      scrollBy({ top: r.top - Math.min(120, bas / 3), behavior: 'auto' });
+    // haut de la partie visible : sous la fiche repliée, fixée en haut de l'écran pendant une lecture (téléphone)
+    const fiche = document.querySelector('.hf-root.avec-parcours .hf-fenetre.hf-panneau');
+    const fr = fiche && getComputedStyle(fiche).position === 'fixed' ? fiche.getBoundingClientRect() : null;
+    const hautVisible = fr && fr.top < innerHeight / 3 && !el.closest('.hf-panneau') ? fr.bottom : 0;
+    if (performance.now() - this.depuis < 1500 && !boite && (r.bottom > bas - 8 || r.top < hautVisible)) {
+      scrollBy({ top: r.top - Math.max(hautVisible + 8, Math.min(120, bas / 3)), behavior: 'auto' });
       r = el.getBoundingClientRect();
     }
     // commande dans le ruban des tuiles du téléphone (version 0.71.0) : le ruban

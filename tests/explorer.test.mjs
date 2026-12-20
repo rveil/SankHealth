@@ -318,7 +318,7 @@ test('navigateur : onglet « Arborescences », choix de l’arbre par puces, à 
         assert.equal(await groupe.locator('[aria-pressed="true"]').count(), 1, 'une seule puce enfoncée');
         assert.equal(await puce('Financeurs').getAttribute('aria-pressed'), 'true', 'Financeurs par défaut');
         const fautes = [];
-        for (const n of ['Périmètres', 'Financeurs', 'Modes', 'Offreurs', 'Intermédiaires', 'Destinations', 'Pathologies', 'Professions']) {
+        for (const n of ['Périmètres', 'Financeurs', 'Modes', 'Offreurs', 'Intermédiaires', 'Destinations', 'Pathologies', 'Métiers']) {
           await puce(n).click();
           assert.equal(await groupe.locator('[aria-pressed="true"]').textContent(), n);
           assert.ok(await page.locator('#hf-explorer-panneau .hf-arbre-ligne, #hf-explorer-panneau .hf-pastille').count() > 0, `${n} : un arbre`);

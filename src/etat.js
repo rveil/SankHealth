@@ -64,7 +64,7 @@ import { videoDisponible } from './video.js';
 export const PANNEAUX_COLONNES = ['colonne-financeurs', 'colonne-modes', 'colonne-offreurs', 'colonne-intermediaires', 'colonne-destinations'];
 // Fenêtres « i » des tuiles du bandeau (lot 6, version 0.47.0) : src/contexte.js.
 // fenêtre « i » à onglets (version 0.72.0) : « info-agregats » ouvre l'onglet « 3 agrégats »
-export const PANNEAUX_INFO = ['info-agregats', 'info-csbm', 'info-ondam', 'info-dcsi', 'info-pathologies', 'info-professions', 'info-reste_a_charge', 'info-importations'];
+export const PANNEAUX_INFO = ['info-agregats', 'info-csbm', 'info-ondam', 'info-dcsi', 'info-pathologies', 'info-professions', 'info-etablissements', 'info-reste_a_charge', 'info-importations'];
 export const PANNEAUX = ['tableau', 'limites', 'explorer', 'parcours', 'video', 'aide', ...PANNEAUX_COLONNES, ...PANNEAUX_INFO];
 // Lectures guidées : la démo générale (« parcours=demo », ou le raccourci
 // « ?demo »), les parcours thématiques et les questions d'« Explorer ». Les
@@ -78,12 +78,17 @@ export const COULEURS = ['neutre', 'amont', 'aval'];
 // styles de dessin (version 0.72.0 : quatre styles ; libellés dans src/interface/styles-dessin.js) ;
 // un style inconnu de l'adresse est ignoré (style sobre)
 export const STYLES = ['sobre', 'editorial', 'contraste', 'daltonisme'];
-export const PERIMETRES = ['csbm', 'ondam', 'dcsi', 'pathologies', 'professions'];
+export const PERIMETRES = ['csbm', 'ondam', 'dcsi', 'pathologies', 'professions', 'etablissements'];
 // Périmètre « Professions » (version 0.75.0, src/professions.js) : la CSBM
 // dont la colonne des destinations cède la place aux professions ; en amont
 // (financeurs, offreurs, niveaux, secteurs, intermédiaires), il suit la CSBM.
 export const PERIMETRE_PROFESSIONS = 'professions';
-export const amontCsbm = p => p === 'csbm' || p === PERIMETRE_PROFESSIONS;
+// Périmètre « Établissements » (version 0.78.0, src/etablissements.js) : la CSBM réduite aux offreurs
+// hospitaliers, jusqu'aux destinations ; il suit la CSBM en amont comme en aval.
+export const PERIMETRE_ETABLISSEMENTS = 'etablissements';
+export const amontCsbm = p => p === 'csbm' || p === PERIMETRE_PROFESSIONS || p === PERIMETRE_ETABLISSEMENTS;
+// Aval de la CSBM (intermédiaires et destinations) : CSBM et Établissements.
+export const avalCsbm = p => p === 'csbm' || p === PERIMETRE_ETABLISSEMENTS;
 // Bloc de la colonne des professions (« met_medecins », « met_medecins@salarie »…).
 export function estBlocMetier(modele, id) {
   return !!(id && modele.METIERS && modele.METIERS.estNoeud(id));

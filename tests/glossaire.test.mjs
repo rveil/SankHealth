@@ -111,7 +111,7 @@ test('assurance maladie : les dix-neuf passages au sens de la branche, tous rég
 });
 
 test('glossaire : citations tirées du registre des sources et retrouvées dans les extraits conservés', () => {
-  const extraits = { drees_cns2026_panorama: 'sources/drees-etat/cns-2026-annexe1-extrait.txt', drees_es2026_a02: 'sources/drees-fiches/es-2026-annexe02-extrait.txt' };
+  const extraits = { drees_cns2026_panorama: 'sources/drees-etat/cns-2026-annexe1-extrait.txt', drees_es2026_a02: 'sources/drees-fiches/es-2026-annexe02-extrait.txt', plfss_2026_annexe6: 'sources/plfss/plfss-2026-annexe6-extrait.txt' };
   const aplatir = t => t.replace(/-\s*\n\s*/g, '').replace(/\s+/g, ' ').replace(/[’']/g, '’');
   for (const e of G.entrees.filter(x => x.citation)) {
     assert.ok(SOURCES[e.citation.source], `${e.id} : source ${e.citation.source} absente du registre`);

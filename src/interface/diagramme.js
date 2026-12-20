@@ -47,7 +47,7 @@ export function rendreDiagramme(app) {
   const pathos = S.perimetre === 'pathologies';
   // vue « Professions » (version 0.75.0) : la mise en page de la CSBM, colonne des professions à droite
   const metiers = S.perimetre === 'professions';
-  const csbm = S.perimetre === 'csbm' || metiers;
+  const csbm = S.perimetre === 'csbm' || metiers || S.perimetre === 'etablissements';
   const ondamMode = !csbm && !pathos;
   const { W, H, Vw, Vh, e } = app.taille();
   // Plancher de lisibilité (version 0.48.0) : aucun texte du dessin ne passe
@@ -119,7 +119,9 @@ export function rendreDiagramme(app) {
   Object.values(g.nodes).forEach(n => { if (n.secteurDe) freres[n.secteurDe] = (freres[n.secteurDe] || 0) + 1; });
   const nomSecteur = n => freres[n.secteurDe] > 1;
   const colonnesPleines = [0, 0.5, 1, 2, 3].filter(c => Object.values(g.nodes).some(n => n.col === c));
-  const limiteDroite = n => {
+  // jamais au-delà du bord du dessin (version 0.78.0 : un libellé long prend sa forme courte)
+  const limiteDroite = n => Math.min(dims.w - 4, limiteColonne(n));
+  const limiteColonne = n => {
     if (pathos) return n.col < 2 ? g.colX(n.col + 1) - 4 : Infinity;
     if (isOndam) return n.col === 0 ? g.colX(1) - 4 : xAccoladesOndam - 4;
     if (ondamMode) return n.col === 0 ? g.colX(1) - 4 : Infinity;
@@ -291,13 +293,14 @@ export function rendreDiagramme(app) {
   }
 
   // ----- titres de colonnes -----
-  const col1Cap = csbm ? 'OFFREURS DE SOINS' : 'POSTES DE DÉPENSES';
+  // vue « Professionnels » (version 0.78.0) : où et comment ils exercent, puis leur métier
+  const col1Cap = metiers ? 'LIEU ET MODE D’EXERCICE' : csbm ? 'OFFREURS DE SOINS' : 'POSTES DE DÉPENSES';
   // Colonnes optionnelles (version 0.71.0) : masquées quand la vue ne s'y
   // prête pas ; leur place revient aux titres et aux libellés des autres colonnes
   const optionnelles = app.colonnesOptionnelles && !pathos ? app.colonnesOptionnelles() : null;
   const modesVisibles = !!optionnelles && !isOndam && optionnelles.modes.etat !== 'grise';
   const intermVisibles = !!optionnelles && !ondamMode && (optionnelles.intermediaires.etat !== 'grise' || Object.values(g.nodes).some(n => n.col === 2));
-  const capT = pathos ? ['GROUPES DE PATHOLOGIES', 'GRANDS POSTES', 'POSTES', ''] : ondamMode ? ['FINANCEURS', col1Cap, '', ''] : ['FINANCEURS', col1Cap, null, metiers ? 'PROFESSIONS' : 'DESTINATIONS'];
+  const capT = pathos ? ['GROUPES DE PATHOLOGIES', 'GRANDS POSTES', 'POSTES', ''] : ondamMode ? ['FINANCEURS', col1Cap, '', ''] : ['FINANCEURS', col1Cap, null, metiers ? 'MÉTIERS (TOUS MODES D’EXERCICE)' : 'DESTINATIONS'];
   const capCols = pathos ? [0, 1, 2] : ondamMode ? [0, 1] : [0, 1, 3];
   const cap = (key, x, anchor, texte) => html`<text key=${key} x=${x} y=${13 * F} text-anchor=${anchor} font-size=${10.5 * F} font-weight="700" letter-spacing="0.1em" fill=${P.muted} font-family=${POLICE}>${texte}</text>`;
   // largeur d'un titre (lettres espacées de 0,1 em)
@@ -306,8 +309,9 @@ export function rendreDiagramme(app) {
   // chaque titre part du bord gauche de sa colonne de nœuds ; s'il manque de
   // place avant le titre suivant (petits écrans), sa forme courte
   const xSuivant = c => pathos ? (c < 2 ? g.colX(c + 1) : Infinity)
-    : c === 0 ? g.colX(isOndam || !modesVisibles ? 1 : 0.5) : c === 1 ? (isOndam ? g.colX(1) + 170 : ondamMode ? Infinity : g.colX(intermVisibles ? 2 : 3)) : Infinity;
+    : c === 0 ? g.colX(isOndam || !modesVisibles ? 1 : 0.5) : c === 1 ? (isOndam ? g.colX(1) + 170 : ondamMode ? Infinity : g.colX(intermVisibles ? 2 : 3)) : metiers && app.taille ? app.taille().W : Infinity;
   const FORMES_TITRE = pathos ? { 0: ['GROUPES DE PATHOLOGIES', 'PATHOLOGIES'], 1: ['GRANDS POSTES', 'GRANDS P.'] }
+    : metiers ? { 1: ['LIEU ET MODE D’EXERCICE', 'LIEU D’EXERCICE', 'EXERCICE'], 3: ['MÉTIERS (TOUS MODES D’EXERCICE)', 'MÉTIERS'] }
     : { 1: csbm ? ['OFFREURS DE SOINS', 'OFFREURS'] : ['POSTES DE DÉPENSES', 'POSTES'] };
   const texteTitre = c => (FORMES_TITRE[c] || [capT[c]]).find((f, i, l) => i === l.length - 1 || g.colX(c) + largeurTitre(f) + INFO + 8 <= xSuivant(c));
   const titresAffiches = Object.fromEntries(capCols.map(c => [c, capT[c] ? texteTitre(c) : capT[c]]));
@@ -339,8 +343,8 @@ export function rendreDiagramme(app) {
   };
   const LIBELLES_INFO = {
     financeurs: 'Arborescence des financeurs',
-    offreurs: csbm ? 'Arborescence des offreurs de soins' : 'Arborescence des postes de dépenses',
-    destinations: metiers ? 'Arborescence des professions' : 'Arborescence des destinations',
+    offreurs: metiers ? 'Arborescence des lieux et modes d’exercice' : csbm ? 'Arborescence des offreurs de soins' : 'Arborescence des postes de dépenses',
+    destinations: metiers ? 'Arborescence des métiers' : 'Arborescence des destinations',
     modes: 'Comment afficher les modes de rémunération',
     intermediaires: 'Comment afficher les intermédiaires',
   };
@@ -352,8 +356,8 @@ export function rendreDiagramme(app) {
   // titre simple sans niveau plus fin. Le « i » suit (version 0.70.0 : sans mention, le chevron suffit).
   const bascules = !pathos && app.basculesColonnes ? app.basculesColonnes() : null;
   const CLE_DU_TITRE = { 0: 'fin', 1: 'off', 3: 'dest' };
-  const OBJETS = { fin: 'les financeurs', off: csbm ? 'les offreurs de soins' : 'les postes', dest: metiers ? 'les professions' : 'les destinations' };
-  const OBJETS_DE = { fin: 'des financeurs', off: csbm ? 'des offreurs de soins' : 'des postes', dest: metiers ? 'des professions' : 'des destinations' };
+  const OBJETS = { fin: 'les financeurs', off: metiers ? 'les lieux et modes d’exercice' : csbm ? 'les offreurs de soins' : 'les postes', dest: metiers ? 'les métiers' : 'les destinations' };
+  const OBJETS_DE = { fin: 'des financeurs', off: metiers ? 'des lieux et modes d’exercice' : csbm ? 'des offreurs de soins' : 'des postes', dest: metiers ? 'des métiers' : 'des destinations' };
   // fin de chaque titre et de son « i » (les en-têtes des colonnes optionnelles commencent après)
   const finTitre = {};
   const pillules = [];

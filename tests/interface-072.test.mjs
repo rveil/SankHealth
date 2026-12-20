@@ -6,7 +6,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { SAUT, demarrer, ouvrir, debordement } from './navigateur.mjs';
 
-const ONGLETS = ['agregats', 'csbm', 'ondam', 'dcsi', 'pathologies', 'professions', 'reste_a_charge', 'importations'];
+const ONGLETS = ['agregats', 'csbm', 'ondam', 'dcsi', 'pathologies', 'professions', 'etablissements', 'reste_a_charge', 'importations'];
 
 test('bandeau en groupes, fenêtre « i » à onglets regroupés, « Pourquoi 3 agrégats ? », titre du site, à l’ordinateur et au téléphone', { skip: SAUT, timeout: 180000 }, async t => {
   const env = await demarrer(t);
@@ -21,9 +21,10 @@ test('bandeau en groupes, fenêtre « i » à onglets regroupés, « Pourquoi 3 
       assert.equal(await page.title(), 'Les flux financiers du système de santé français');
       // quatre groupes intitulés (« Par métier », version 0.75.0) ; la tuile Pathologies seule dans « Par finalités »
       assert.deepEqual(await page.locator('.hf-famille-intitule').evaluateAll(l => l.map(x => x.textContent.replace(/\s+/g, ' ').trim())),
-        ['Par agrégats de dépenses · Pourquoi 3 agrégats ?', 'Par finalités', 'Par métier', 'Autres indicateurs clés']);
+        ['Par agrégats de dépenses · Pourquoi 3 agrégats ?', 'Par finalités', 'Par offreur de soins', 'Autres indicateurs clés']);
       assert.equal(await page.locator('.hf-famille.finalites .hf-indicateur').count(), 1);
-      assert.equal(await page.locator('.hf-famille.metiers .hf-indicateur').count(), 1);
+      // groupe « Par offreur de soins » : Professionnels et Établissements (version 0.78.0)
+      assert.equal(await page.locator('.hf-famille.metiers .hf-indicateur').count(), 2);
       assert.equal(await page.locator('.hf-bande-agregats').count(), 0, 'plus de bande');
       // lien « Pourquoi 3 agrégats ? » : ouvre la fenêtre sur l'onglet du même nom
       const bande = page.locator('.hf-pourquoi');
@@ -39,7 +40,7 @@ test('bandeau en groupes, fenêtre « i » à onglets regroupés, « Pourquoi 3 
       // onglets regroupés : trois filets, entre DCSi et Pathologies, entre Pathologies et Professions
       // (groupe « Par métier », version 0.75.0), et entre Professions et Reste à charge
       const ordre = await fenetre.locator('.hf-info-onglets > *').evaluateAll(l => l.map(x => x.dataset.infoOnglet || '|'));
-      assert.deepEqual(ordre, ['agregats', 'csbm', 'ondam', 'dcsi', '|', 'pathologies', '|', 'professions', '|', 'reste_a_charge', 'importations']);
+      assert.deepEqual(ordre, ['agregats', 'csbm', 'ondam', 'dcsi', '|', 'pathologies', '|', 'professions', 'etablissements', '|', 'reste_a_charge', 'importations']);
       assert.ok(await fenetre.locator('#hf-info-panneau .g-libelle, #hf-info-panneau svg').first().isVisible(), 'schéma d’emboîtement');
       // flèche droite : onglet suivant, sans fermer, le focus suit
       await fenetre.locator('[data-info-onglet="agregats"]').focus();

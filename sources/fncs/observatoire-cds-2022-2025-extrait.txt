@@ -1,0 +1,123 @@
+===== Page HTML : https://www.fncs.org/2023-les-chiffres-nationaux-de-l-observatoire-des-cds =====
+L'observatoire des centres de santé est renseigné par les partie prenantes (ARS, CPAM, CDS) de janvier à février 2023. Les données que nous publions, transmises par le Ministère de la santé, concernent l'exercice 2022 de l'activité des centres de santé ayant déclaré leurs données sur la plateforme de l'ATIH.
+3 144 centres de santé ont été enregistrés
+2 798 centres de santé ont validé leur dossier (89%) Vs 2544 en 2021
+2 875 centres de santé sont adhérents à l’accord national (91,4%)
+Les chiffres par activité montrent une augmentation significative des centres médicaux et polyvalents qui sont au nombre de 1 119 (vs 957 en 2021) fin 2022 soit + 162 structures ouvertes en 2022 , c’est la plus forte croissance par rapport aux deux autres catégories dentaires et infirmier.
+1 031 en zone urbaine dont 297 CDS sont en QPV ou vécu et 616 CDS en zone prioritaire SROS.
+88 en zone rurale, en 2020 ils étaient au nombre de 41. Leur nombre a doublé en deux ans.
+2 398 centres de santé bénéficient d’une rémunération au titre de 2022
+Télécharger ecds_tdb_2023_NAT_publie.pdf (1.63 Mo) Télécharger ecds_tdb_2023_NAT.xlsx (982.16 Ko)
+Quand
+Mercredi 28 juin 2023
+===== Page HTML : https://www.fncs.org/2024-les-chiffres-nationaux-de-l-observatoire-des-cds =====
+L'observatoire des centres de santé est renseigné par les parties prenantes (ARS, CPAM, CDS) de janvier à mars 2024. Les données que nous publions, concernent l'exercice 2023 de l'activité des centres de santé ayant déclaré leurs données sur la plateforme de l'ATIH.
+Voici quelques chiffres nationaux extraits de l'observatoire des centres de santé :
+2 945 centres de santé en 2023
+1 229 centres de santé médicaux et polyvalents dont 976 avec médecin généraliste
+1 266 centres de santé dentaires
+450 centres de santé infirmiers
+Les chiffres par activité montrent une augmentation significative des centres médicaux et polyvalents qui sont au nombre de 1229 en 2023 (vs 1119 en 2022). Les centres de santé dentaires enregistrent aussi une légère croissance (1 209 en 2022) alors que le nombre de centres de santé infirmiers est en baisse (470 en 2022).
+Parmi ces centres de santé médiaux et polyvalents :
+1 125 centres de santé sont en zone urbaine
+318 sont en QPV ou quartier vécu et 665 sont en zone prioritaire SROS.
+104 sont implantés en zone rurale (88 en 2022).
+980 aident à l'ouverture des droits.
+711 participent à la permanence des soins
+Les données détaillées dans le tableau excel à télécharger ci-dessous
+Télécharger Chiffres_observatoire_NAT_2024.xlsx (1.1 Mo)
+Quand
+Mardi 25 juin 2024
+===== Page HTML : https://www.fncs.org/2025-les-chiffres-nationaux-de-l-observatoire-des-cds =====
+L'observatoire des centres de santé est renseigné chaque année par les parties prenantes (ARS, CPAM, CDS) entre janvier à mars. Les données publiées en 2025 portent sur l’activité des centres de santé, ayant déclaré leurs données sur la plateforme e-CDS, au titre de l’exercice 2024.
+Voici quelques chiffres nationaux extraits de l'observatoire des centres de santé :
+3036 centres de santé en 2024
+1320 centres de santé médicaux et polyvalents dont 965 avec médecin généraliste
+1284 centres de santé dentaires
+432 centres de santé infirmiers
+Les chiffres par activité montrent une augmentation significative des centres médicaux et polyvalents qui sont au nombre de 1320 en 2024 contre 1 229 en 2023, soit une augmentation de 7,4 % par rapport à l’année précédente.
+Parmi ces centres de santé médiaux et polyvalents :
+1202 centres de santé sont en zone urbaine
+157 sont en QPV, 267 en quartier vécu et 857 sont en zone prioritaire SROS.
+118 sont implantés en zone rurale (104 en 2023).
+1067 aident à l'ouverture des droits.
+778 participent à la permanence des soins
+Vous trouverez ci-dessous les données détaillées.
+Télécharger Chiffres_ATIH_nationaux_2025.xlsx (5.35 Mo)
+Quand
+Lundi 15 septembre 2025
+===== Page HTML : https://www.fncs.org/2026-les-chiffres-nationaux-de-l-observatoire-des-cds =====
+L'observatoire des centres de santé est renseigné chaque année par les parties prenantes (ARS, CPAM, CDS) entre janvier à mars. Les données publiées en 2026 portent sur l’activité des centres de santé, ayant déclaré leurs données sur la plateforme e-CDS, au titre de l’exercice 2025.
+Voici quelques chiffres nationaux extraits de l'observatoire des centres de santé :
+3062 centres de santé en 2025
+1397 centres de santé médicaux et polyvalents dont 965 avec médecin généraliste
+1248 centres de santé dentaires
+417 centres de santé infirmiers
+Les chiffres par activité montrent une augmentation du nombre de centres médicaux et polyvalents, qui s'élève à 1 397 en 2025 contre 1 320 en 2024, soit une progression de 5,8 % par rapport à l'année précédente.
+Parmi ces centres de santé médiaux et polyvalents :
+1267 centres de santé sont en zone urbaine
+152 sont en QPV, 270 en quartier vécu et 879 sont en zone prioritaire SROS.
+130 sont implantés en zone rurale (118 en 2024).
+1127 aident à l'ouverture des droits.
+777 participent à la permanence des soins
+Vous trouverez ci-dessous les données détaillées.
+Télécharger Chiffres_ATIH_nationaux_2026.xlsx (413.57 Ko)
+Quand
+Jeudi 26 novembre 2026
+===== Tableur fncs_ecds_tdb_2023_NAT.xlsx, onglet « Implantation », lignes 1 à 12 (cellules non vides séparées par « | ») =====
+1 ZONE D'IMPLANTATION DES CENTRES
+2   | centres médicaux | Centres de santé polyvalents sans auxiliaires médicaux CPsAM | Centres de santé polyvalents avec auxiliaires médicaux CPaAM | Total centres à activité médicale | Centres de santé dentaires | Centres de santé infirmiers | Grand Total | Dont centres de santé pluri professionnels
+3 avec MG et avec auxiliaires médicaux | avec MG et sans auxiliaires médicaux | sans MG | avec MG | sans MG | avec MG | sans MG | avec MG et avec auxiliaires médicaux | avec MG et sans auxiliaires médicaux | sans MG | avec MG | sans MG
+4 CdS en zone urbaine                | 63 | 127 | 65 | 110 | 49 | 456 | 161 | 1031 | 5 | 27 | 1159 | 6 | 362 | 2590 | 561
+5 Sous total zone urbaine | 255 | 159 | 617 | 1191 | 368
+6      Dont QPV                      | 13 | 10 | 5 | 15 | 8 | 83 | 19 | 153 | 1 | 1 | 110 | 3 | 37 | 305 | 107
+7      Dont quartier vécu            | 8 | 8 | 6 | 20 | 2 | 83 | 17 | 144 | 1 | 5 | 127 | 0 | 15 | 292 | 99
+8      Dont zone prioritaire du SROS | 39 | 88 | 31 | 76 | 34 | 258 | 90 | 616 | 1 | 18 | 571 | 1 | 103 | 1310 | 319
+9 CdS en zone rurale                 | 5 | 58 | 1 | 8 | 0 | 16 | 0 | 88 | 0 | 1 | 17 | 1 | 101 | 208 | 25
+10 Sous total zone rurale | 64 | 8 | 16 | 18 | 102
+11      Dont zone prioritaire du SROS | 4 | 49 | 1 | 8 | 0 | 10 | 0 | 72 | 0 | 1 | 10 | 1 | 52 | 136 | 18
+12 Total(sous total zone urbaine + sous total zone rurale) | 319 | 167 | 633 | 1119 | 1209 | 470 | 2798 | 586
+===== Tableur fncs_Chiffres_observatoire_NAT_2024.xlsx, onglet « Implantation », lignes 1 à 12 (cellules non vides séparées par « | ») =====
+1 ZONE D'IMPLANTATION DES CENTRES
+2  | centres médicaux | Centres de santé polyvalents sans auxiliaires médicaux CPsAM | Centres de santé polyvalents avec auxiliaires médicaux CPaAM | Total centres à activité médicale | Centres de santé dentaires | Centres de santé infirmiers | Grand Total | Dont centres de santé pluri professionnels
+3 avec MG et avec auxiliaires médicaux | avec MG et sans auxiliaires médicaux | sans MG | avec MG | sans MG | avec MG | sans MG | avec MG et avec auxiliaires médicaux | avec MG et sans auxiliaires médicaux | sans MG | avec MG | sans MG
+4 CdS en zone urbaine | 87 | 125 | 55 | 146 | 57 | 472 | 183 | 1125 | 5 | 21 | 1223 | 6 | 344 | 2724 | 608
+5 Sous total zone urbaine | 267 | 203 | 655 | 1249 | 350
+6 Dont QPV | 11 | 14 | 6 | 22 | 8 | 84 | 17 | 162 | 1 | 0 | 119 | 3 | 33 | 318 | 110
+7 Dont quartier vécu | 7 | 10 | 4 | 25 | 4 | 87 | 19 | 156 | 1 | 3 | 132 | 0 | 13 | 305 | 104
+8 Dont zone prioritaire du SROS | 54 | 89 | 27 | 102 | 36 | 265 | 92 | 665 | 1 | 16 | 623 | 2 | 114 | 1421 | 351
+9 CdS en zone rurale | 15 | 58 | 1 | 6 | 1 | 22 | 1 | 104 | 1 | 1 | 15 | 0 | 100 | 221 | 39
+10 Sous total zone rurale | 74 | 7 | 23 | 17 | 100
+11 Dont zone prioritaire du SROS | 13 | 48 | 1 | 6 | 1 | 13 | 1 | 83 | 1 | 1 | 8 | 0 | 62 | 155 | 28
+12 Total(sous total zone urbaine + sous total zone rurale) | 341 | 210 | 678 | 1229 | 1266 | 450 | 2945 | 647
+===== Tableur fncs_Chiffres_ATIH_nationaux_2025.xlsx, onglet « Implantation », lignes 1 à 12 (cellules non vides séparées par « | ») =====
+1 ZONE D'IMPLANTATION DES CENTRES
+2  | centres médicaux | Centres de santé polyvalents sans auxiliaires médicaux CPsAM | Centres de santé polyvalents avec auxiliaires médicaux CPaAM | Total centres à activité médicale | Centres de santé dentaires | Centres de santé infirmiers | Grand Total | Dont centres de santé pluri professionnels
+3 avec MG et avec auxiliaires médicaux | avec MG et sans auxiliaires médicaux | sans MG | avec MG | sans MG | avec MG | sans MG | avec MG et avec auxiliaires médicaux | avec MG et sans auxiliaires médicaux | sans MG | avec MG | sans MG
+4 CdS en zone urbaine | 102 | 139 | 55 | 161 | 53 | 483 | 209 | 1202 | 4 | 26 | 1236 | 2 | 335 | 2805 | 625
+5 Sous total zone urbaine | 296 | 214 | 692 | 1266 | 337
+6 Dont QPV | 13 | 14 | 6 | 21 | 11 | 73 | 19 | 157 | 1 | 0 | 94 | 0 | 31 | 283 | 95
+7 Dont quartier vécu | 11 | 23 | 10 | 42 | 13 | 113 | 55 | 267 | 1 | 9 | 246 | 0 | 19 | 542 | 136
+8 Dont zone prioritaire du SROS | 73 | 114 | 38 | 124 | 41 | 336 | 131 | 857 | 1 | 23 | 782 | 1 | 165 | 1829 | 439
+9 CdS en zone rurale | 18 | 58 | 0 | 12 | 0 | 29 | 1 | 118 | 1 | 0 | 17 | 0 | 95 | 231 | 50
+10 Sous total zone rurale | 76 | 12 | 30 | 18 | 95
+11 Dont zone prioritaire du SROS | 17 | 48 | 0 | 10 | 0 | 18 | 1 | 94 | 1 | 0 | 11 | 0 | 65 | 171 | 37
+12 Total(sous total zone urbaine + sous total zone rurale) | 372 | 226 | 722 | 1320 | 1284 | 432 | 3036 | 675
+===== Tableur fncs_Chiffres_ATIH_nationaux_2026.xlsx, onglet « Implantation », lignes 1 à 12 (cellules non vides séparées par « | ») =====
+1 ZONE D'IMPLANTATION DES CENTRES
+2   | centres médicaux | Centres de santé polyvalents sans auxiliaires médicaux CPsAM | Centres de santé polyvalents avec auxiliaires médicaux CPaAM | Total centres à activité médicale | Centres de santé dentaires | Centres de santé infirmiers | Grand Total | Dont centres de santé pluri professionnels
+3 avec MG et avec auxiliaires médicaux | avec MG et sans auxiliaires médicaux | sans MG | avec MG | sans MG | avec MG | sans MG | avec MG et avec auxiliaires médicaux | avec MG et sans auxiliaires médicaux | sans MG | avec MG | sans MG
+4 CdS en zone urbaine                | 112 | 154 | 50 | 177 | 64 | 503 | 207 | 1267 | 6 | 22 | 1201 | 4 | 322 | 2822 | 676
+5 Sous total zone urbaine | 316 | 241 | 710 | 1229 | 326
+6      Dont QPV                      | 10 | 12 | 3 | 23 | 11 | 74 | 19 | 152 | 1 | 0 | 88 | 0 | 31 | 272 | 94
+7      Dont quartier vécu            | 11 | 24 | 8 | 42 | 16 | 119 | 50 | 270 | 1 | 6 | 234 | 0 | 18 | 529 | 144
+8      Dont zone prioritaire du SROS | 73 | 122 | 29 | 125 | 50 | 349 | 131 | 879 | 2 | 14 | 740 | 3 | 153 | 1791 | 465
+9 CdS en zone rurale                 | 21 | 56 | 2 | 17 | 0 | 33 | 1 | 130 | 1 | 1 | 17 | 1 | 90 | 240 | 63
+10 Sous total zone rurale | 79 | 17 | 34 | 19 | 91
+11      Dont zone prioritaire du SROS | 18 | 50 | 1 | 15 | 0 | 25 | 1 | 110 | 1 | 1 | 11 | 0 | 59 | 182 | 49
+12 Total(sous total zone urbaine + sous total zone rurale) | 395 | 258 | 744 | 1397 | 1248 | 417 | 3062 | 739
+===== Page HTML : https://www.fncs.org/legal (conditions générales d'utilisation, article 5) =====
+ARTICLE 5 : Propriété intellectuelle
+Les marques, logos, signes et tout autre contenu du site font l'objet d'une protection par le Code de la propriété intellectuelle et plus particulièrement par le droit d'auteur.
+L'Utilisateur sollicite l'autorisation préalable du site pour toute reproduction, publication, copie des différents contenus.
+L'Utilisateur s'engage à une utilisation des contenus du site dans un cadre strictement privé. Une utilisation des contenus à des fins commerciales est strictement interdite.

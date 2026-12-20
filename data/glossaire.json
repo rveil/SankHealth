@@ -469,6 +469,38 @@
       "origine": "citation"
     },
     {
+      "id": "ex-dg",
+      "terme": "ex-DG",
+      "forme": "ex-dotation globale",
+      "categorie": "sigle",
+      "definition": "Secteur de financement des établissements de santé publics et de la plupart des privés non lucratifs, sur l’échelle tarifaire publique ; le site l’appelle « tarifs publics ».",
+      "citation": {
+        "texte": "le secteur dit « ex-DG », qui regroupe l’ensemble des établissements publics de santé (EPS) et la majeure partie des établissements de santé privés à but non lucratif (EBNL)",
+        "source": "plfss_2026_annexe6",
+        "page": "p. 6 du PDF"
+      },
+      "origine": "citation",
+      "renvois": [
+        "#espic"
+      ]
+    },
+    {
+      "id": "ex-oqn",
+      "terme": "ex-OQN",
+      "forme": "ex-objectif quantifié national",
+      "categorie": "sigle",
+      "definition": "Secteur de financement des cliniques à but lucratif et des autres privés non lucratifs, sur l’échelle tarifaire privée ; le site l’appelle « tarifs privés ».",
+      "citation": {
+        "texte": "le secteur dit « ex-OQN », qui regroupe l’ensemble des établissements privés à but lucratif (EBL) et le reste des établissements de santé privés à but non lucratif (EBNL)",
+        "source": "plfss_2026_annexe6",
+        "page": "p. 6 du PDF"
+      },
+      "origine": "citation",
+      "renvois": [
+        "#espic"
+      ]
+    },
+    {
       "id": "fab",
       "terme": "FAB",
       "forme": "franco à bord",
@@ -1324,6 +1356,16 @@
       "origine": "site",
       "renvois": [
         "lisez-moi.html#lire-le-diagramme"
+      ]
+    },
+    {
+      "id": "mode-d-exercice",
+      "terme": "mode d’exercice",
+      "categorie": "financement",
+      "definition": "Façon dont un professionnel de santé exerce son métier : libéral, salarié (à l’hôpital ou ailleurs) ou mixte, à la fois libéral et salarié.",
+      "origine": "site",
+      "renvois": [
+        "guide.html#perimetre"
       ]
     },
     {

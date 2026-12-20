@@ -28,6 +28,8 @@ export const COLONNES_NIVEAUX = [
 
 const MAX = {
   csbm: { fin: 3, off: 3, dest: 2 },
+  // établissements (version 0.78.0) : les niveaux de la CSBM
+  etablissements: { fin: 3, off: 3, dest: 2 },
   dcsi: { fin: 1, off: 3, dest: 1 },
   ondam: { fin: 1, off: 1, dest: 1 },
   pathologies: { fin: 1, off: 1, dest: 1 },
@@ -89,7 +91,7 @@ export function noeudDuPerimetre(modele, e, cle, id) {
 export function filtrePossible(perimetre, cle) {
   if (perimetre === 'pathologies') return false;
   if (cle === 'fin') return perimetre !== 'ondam';
-  if (cle === 'dest') return perimetre === 'csbm';
+  if (cle === 'dest') return perimetre === 'csbm' || perimetre === 'etablissements';
   return true;
 }
 

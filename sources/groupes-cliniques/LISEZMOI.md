@@ -42,3 +42,11 @@ Les documents de 2022 à 2025 sont hébergés chez un prestataire (`res.cloudina
 ## Conditions de réutilisation
 
 Aucun de ces documents ne porte de licence ni de condition de réutilisation (seuls des crédits photographiques y figurent). Ce sont des documents publics, publiés par les groupes ou déposés auprès de l'Autorité des marchés financiers ; seuls des chiffres en sont repris, avec la citation de leur source (groupe, titre, exercice, page), dans `data/sources.json` et dans la référence de chaque valeur.
+
+## Effectifs des groupes (version 0.78.0, onglet « Effectifs »)
+
+Les salariés, praticiens et établissements que publient les groupes sont lus dans les extraits ci-dessus (Elsan, Vivalto Santé, Almaviva Santé : mêmes pages que le chiffre d'affaires) et dans un extrait supplémentaire :
+
+- `ramsay-urd-2024-effectifs-extrait.txt` : Document d'enregistrement universel 2024 de Ramsay Santé (même PDF que ci-dessus, empreinte `c65e8b4f0c291595a1bd7a73568394ea3a18e8cfc094c90528d3079467f2fc84`, téléchargé de nouveau le 20 décembre 2026), pages 13 (section 1.2.1 : « plus de 10 000 praticiens […] dont 7 700 en France métropolitaine ») et 182 du PDF (section 4.2.1, tableau « Répartition géographique des effectifs au 30 juin », 2022 à 2024) ; texte `pdftotext -layout` ; empreinte de l'extrait : `8f2dbfb41c8ac9eafeb7c6c47bcc8079597bcd2d4a6f34dac51c9068c8c05dfd`.
+
+Ces chiffres sont souvent arrondis par les groupes (« près de 28 000 », « + 140 ») ; ils sont repris tels quels, le champ de l'onglet le signale. Le nombre d'établissements de Ramsay Santé en France n'a pas été trouvé dans le document.

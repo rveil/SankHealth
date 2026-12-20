@@ -385,21 +385,21 @@
     },
     "cliniques": {
       "valeurs": {
-        "med_cliniques": 0.16167,
-        "med_internes": 0.008935,
-        "sf_cliniques": 0.013842,
-        "ide_cliniques": 0.285621,
-        "as_cliniques": 0.136552,
-        "aps_cliniques": 0.176745,
-        "adm_cliniques": 0.216635
+        "med_cliniques": 0.08818,
+        "med_internes": 0.002653,
+        "sf_cliniques": 0.016068,
+        "ide_cliniques": 0.369256,
+        "as_cliniques": 0.149783,
+        "aps_cliniques": 0.194766,
+        "adm_cliniques": 0.179294
       },
       "unite": "part",
       "annee": 2023,
       "statut": "estime",
-      "date_controle": "2026-12-19",
-      "source": "drees_effectifs_hosp_series",
-      "reference": "DREES, effectifs salariés hospitaliers, séries longues (secteur privé, 31 décembre 2023) ; DREES, Les établissements de santé, édition 2026, fiche 08, tableau 1 (salaires nets 2023, colonne « secteur privé à but lucratif »), p. 2 du PDF",
-      "methode": "Salaires des cliniques répartis par effectifs salariés du secteur hospitalier privé × salaire mensuel net moyen du privé lucratif : médecins 20 966 × 6 274 € ; internes 3 029 × 2 400 € (hypothèse, comme pour le secteur public) ; sages-femmes 3 367 × 3 345 € ; infirmiers 89 313 × 2 602 € ; aides-soignants 58 139 × 1 911 € ; autres soignants 62 743 × 2 292 € ; filière administrative 42 740 × 2 282 € ; autres non soignants 34 186 × 2 303 €. Les effectifs du privé comprennent les établissements à but non lucratif hors ESPIC ; ce sont des personnes physiques et non des ETP."
+      "date_controle": "2026-12-20",
+      "source": "drees_sae_bases",
+      "reference": "DREES, SAE, bases statistiques 2023, établissements privés aux tarifs privés (lucratifs, non lucratifs ex-OQN et autres), ETP moyens annuels rémunérés des salariés par catégorie (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv) ; DREES, Les établissements de santé, édition 2026, fiche 08, tableau 1 (salaires nets 2023, colonne « secteur privé à but lucratif »), p. 2 du PDF",
+      "methode": "Salaires des cliniques et autres privés aux tarifs privés répartis par ETP salariés de la SAE (établissements classés par mode de fixation des tarifs, comme le montant) × salaire mensuel net moyen du privé lucratif : médecins 5 952 × 6 274 € ; internes 468 × 2 400 € (hypothèse, comme pour le secteur public) ; sages-femmes 2 034 × 3 345 € ; infirmiers 60 098 × 2 602 € ; aides-soignants 33 193 × 1 911 € ; autres soignants 35 986 × 2 292 € ; personnel administratif 24 627 × 2 282 € ; personnel technique et ouvrier 8 567 × 2 303 €. Effectifs en ETP de la SAE ; les non lucratifs ex-OQN et à tarif d’autorité ou « autres » sont comptés avec les lucratifs (classement à valider)."
     },
     "officines": {
       "valeurs": {"ph_officines": 0.33098, "aps_officines": 0.66902},

@@ -194,9 +194,9 @@ export function contenuFicheOrganisme(app, idEntite) {
     const d = serie[0], a = serie[serie.length - 1];
     evolution = { de: d.annee, a: a.annee, md: a.valeur - d.valeur, pct: d.valeur ? (a.valeur - d.valeur) / d.valeur : null, serie };
   }
-  // onglet « Effectifs » (version 0.76.1) : établissement nommé, membre de niveau 2 qui le représente
+  // onglet « Effectifs » (version 0.76.1 ; champ de l'organisme en 0.78.0) : établissement nommé, membre de niveau 2 qui le représente
   const membre = (donnees.consommation.detail_offreurs || []).flatMap(g => g.membres).find(m => m.organisme === id);
-  const effectifs = membre ? effectifsOffreur(donnees, membre.id, S.year) : null;
+  const effectifs = membre ? effectifsOffreur(donnees, membre.id, S.year, 'organisme') : null;
   const sources = [...new Set([...f.annees.flatMap(a => a.noeuds.flatMap(n => n.sources)), ...(effectifs ? effectifs.sources : [])])];
   const part = l0.part ? pct(l0.part.valeur, 1) : '—';
   return {

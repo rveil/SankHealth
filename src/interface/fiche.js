@@ -19,7 +19,9 @@ import { estPerimetre, PREFIXE_PERIMETRE, evolution, evolutionMontree, rang, par
 import { LIBELLES_STATUT } from '../statut.js';
 import { texteDuNoeud } from '../fiches.js';
 import { ficheMetier } from '../professions-vue.js';
-import { effectifsOffreur } from '../effectifs.js';
+import { effectifsNoeud, remunerationsClinique } from '../effectifs.js';
+import { EncartChamp } from './encart-champ.js';
+import { encartElement, elementDetail } from '../encarts.js';
 import { Panneau } from './panneau.js';
 import { PRORATA } from '../filtres.js';
 import { estOrganisme, decomposerEntite, idEntiteOrganisme } from '../organismes.js';
@@ -45,7 +47,8 @@ import { LienSignaler } from './signaler.js';
 export function dePerimetre(libelle) {
   // vue « Professions » (version 0.75.0, vue restreinte) : la part se rapporte au
   // total du diagramme, celui des rémunérations ; la part de la CSBM vient en seconde ligne
-  if (libelle === 'Professions') return 'des rémunérations';
+  if (libelle === 'Professions' || libelle === 'Professionnels') return 'des rémunérations';
+  if (libelle === 'Établissements') return 'des établissements';
   return /^[AEIOUYÉ]/i.test(libelle) ? `de l'${libelle}` : `de la ${libelle}`;
 }
 
@@ -123,6 +126,7 @@ export function contenuFiche(app, id) {
   const metier = modele.METIERS && modele.METIERS.estNoeud(id) ? ficheMetier(modele, donnees, id) : null;
   if (metier) { nature = metier.nature; role = metier.role; }
 
+  const effectifs = effectifsNoeud(donnees, modele, n, S.year, S.perimetre);
   return {
     id, titre: n.label, nature, role, aValider: metier ? metier.aValider : !!texte.a_valider, organismes, metier,
     // méthode du montant (répartition estimée, somme de postes, report d'un montant négatif…)
@@ -141,15 +145,16 @@ export function contenuFiche(app, id) {
     // Fourchette d'une estimation, quand les profils d'emploi en donnent une.
     fourchette: n.fourchette ? 'Estimation : ' + fmtFourchette(n.fourchette) : null,
     part: pct(n.value, g.totalPerimetre != null ? g.totalPerimetre : g.total), partLibelle,
-    // onglet « Effectifs » (version 0.75.0, lot 5) : offreurs de soins, vue CSBM, là où une source publique existe
-    effectifs: S.perimetre === 'csbm' && (n.kind === 'acteur' || n.kind === 'interm') ? effectifsOffreur(donnees, id, S.year) : null,
+    // onglet « Effectifs » (version 0.75.0, lot 5 ; étendu en 0.78.0) : offreurs de soins en CSBM, DCSi et ONDAM,
+    // offreurs et métiers de la vue « Professions », là où une source publique proche existe
+    effectifs,
     partCsbm: S.perimetre === 'professions' && modele.YEARS[S.year] ? pct(n.value, modele.YEARS[S.year].csbm) + ' de la CSBM' : null,
     perspective: perspectiveDuNoeud(app, id, base),
     ecarts: amontCsbm(S.perimetre) && !niveau2 ? ecartsDuNoeud(app, n) : null,
     flux, fluxTitre, couleur: app.nodeColor(n),
     // structures d'exercice coordonné : totaux publiés et repères hors champ (version 0.31.0)
     reperes: amontCsbm(S.perimetre) && !niveau2 ? reperesDuNoeud(donnees, id, S.year, n.value) : null,
-    sources: [...new Set([...(metier ? metier.sources : []), ...(S.perimetre === 'csbm' && (n.kind === 'acteur' || n.kind === 'interm') ? ((effectifsOffreur(donnees, id, S.year) || {}).sources || []) : []), ...(secteurs ? secteurs.sources : []), ...(niveau2 ? niveau2.sources : []), ...(amontCsbm(S.perimetre) ? sourcesDesReperes(donnees, id) : []), ...(finInfo ? finInfo.sources : []), ...(modes && modes.source ? [modes.source] : []), ...sourcesFiche(modele, n, texte, S.perimetre), ...sourcesOrganismes])].map(s => ({ id: s, ...donnees.sources.sources[s] })).filter(s => s.libelle),
+    sources: [...new Set([...(metier ? metier.sources : []), ...(effectifs ? effectifs.sources : []), ...(['cliniques', 'agg_es_priv'].includes(id) && ['csbm', 'dcsi', 'etablissements'].includes(S.perimetre) && donnees.effectifs && donnees.effectifs.non_lucratifs_ex_oqn ? [donnees.effectifs.non_lucratifs_ex_oqn.source] : []), ...(['csbm', 'dcsi', 'professions', 'etablissements'].includes(S.perimetre) ? ((remunerationsClinique(donnees, id, S.year) || {}).sources || []) : []), ...(secteurs ? secteurs.sources : []), ...(niveau2 ? niveau2.sources : []), ...(amontCsbm(S.perimetre) ? sourcesDesReperes(donnees, id) : []), ...(finInfo ? finInfo.sources : []), ...(modes && modes.source ? [modes.source] : []), ...sourcesFiche(modele, n, texte, S.perimetre), ...sourcesOrganismes])].map(s => ({ id: s, ...donnees.sources.sources[s] })).filter(s => s.libelle),
     // sources de vérification (version 0.28.0) et écarts signalés sur la page « Écarts et incohérences »
     verifications: verificationsDuBloc(donnees, id, S.year),
     ecartsSignales: ecartsDuBloc(donnees, id),
@@ -408,18 +413,33 @@ function mettreEnForme(app, x) {
   const ra = x.ratios;
   if (ra.parHabitant) lignes.push({ id: 'habitant', libelle: 'Par habitant', texte: `≈ ${fmtEuros(ra.parHabitant.valeur)} par habitant en ${ra.annee}${ra.parHabitant.provisoire ? ' (population provisoire)' : ''}`, statut: ra.parHabitant.prov.statut });
   if (ra.partPib) lignes.push({ id: 'pib', libelle: 'Part du PIB', texte: `${pct(ra.partPib.valeur, 1)} du PIB en ${ra.annee} (${fmt(ra.partPib.pib)}${ra.partPib.provisoire ? ', provisoire' : ''})`, statut: ra.partPib.prov.statut });
+  // champ des éléments (version 0.78.0) : encart quand le champ de l'effectif diffère de celui du montant
+  const encartDe = rubrique => { const d = x.idEntite && elementDetail(app.props.donnees, rubrique, x.idEntite); return d ? encartElement(app.props.donnees, x.idEntite, S.perimetre, d.declaration, d.encart) : null; };
   if (ra.parProfessionnel) {
     const p = ra.parProfessionnel;
-    lignes.push({
+    lignes.push({ encart: encartDe('professionnel'),
       id: 'professionnel', libelle: 'Par professionnel',
-      texte: `≈ ${fmtEuros(p.valeur)} par professionnel en ${ra.annee} (${p.libelle} : ${p.effectif.toLocaleString('fr-FR')}${p.champ ? ', ' + p.champ : ''})`,
+      texte: `≈ ${fmtEuros(p.valeur)} par professionnel en ${ra.annee} (${p.libelle} : ${p.effectif.toLocaleString('fr-FR')}${p.champ ? ', ' + p.champ : ''}${p.date ? ', ' + p.date : ''})`,
       note: 'Dépense rapportée à un effectif, et non un revenu : elle couvre aussi les charges, les prélèvements et les achats.' + (p.note ? ' ' + p.note : ''),
       statut: p.prov.statut,
     });
   }
+  // rémunérations perçues en clinique par les praticiens de la catégorie (version 0.78.0, DREES, fiche 09, tableau 2) :
+  // vues où le montant ne les comprend pas (l'ONDAM les compte avec la ville)
+  const cl = x.idEntite && ['csbm', 'dcsi', 'professions', 'etablissements'].includes(S.perimetre) ? remunerationsClinique(app.props.donnees, x.idEntite, S.year) : null;
+  if (cl) lignes.push({ id: 'clinique', libelle: 'Rémunérations en clinique', encart: encartDe('clinique'),
+    texte: `${cl.valeur} ${cl.unite} en ${cl.annee}${cl.exacte ? '' : ' (année publiée la plus proche)'}, ${cl.categories.join(', ').toLowerCase()}`,
+    note: 'Rémunérations des praticiens de la catégorie (honoraires, prise en charge de cotisations, contrats) perçues en clinique, comptées dans les soins hospitaliers privés : DREES, Les dépenses de santé en 2025, édition 2026, fiche 09, tableau 2. Montant de la catégorie, non rapporté à un effectif.',
+    statut: cl.statut });
+  // cliniques et autres privés aux tarifs privés (option C) : dont non lucratifs ex-OQN, montant publié par la DREES
+  const nl = ['cliniques', 'agg_es_priv'].includes(x.idEntite) && ['csbm', 'dcsi', 'etablissements'].includes(S.perimetre) ? (app.props.donnees.effectifs || {}).non_lucratifs_ex_oqn : null;
+  if (nl && nl.valeurs[S.year] != null) lignes.push({ id: 'non-lucratifs-ex-oqn', libelle: 'dont non lucratifs aux tarifs privés (ex-OQN)',
+    texte: `${fmt(nl.valeurs[S.year] / 1000)} en ${S.year}, compris dans le montant du bloc`,
+    note: 'Soins des établissements privés à but non lucratif financés sur la grille tarifaire du privé (ex-OQN), surtout dialyse, hospitalisation à domicile et soins médicaux et de réadaptation : DREES, Les dépenses de santé en 2025, édition 2026, fiche 09, tableau 1, p. 73. Les remises conventionnelles ne sont pas ventilées par producteur.',
+    statut: nl.statut });
   const ho = ra.honoraires;
   if (ho) for (const [i, h] of ho.lignes.entries()) {
-    lignes.push({
+    lignes.push({ encart: i ? null : encartDe('honoraires'),
       id: 'honoraires' + (i ? '-' + (i + 1) : ''), libelle: 'Honoraires par professionnel libéral',
       texte: `≈ ${fmtEuros(h.valeur)} d’honoraires par praticien en ${ra.annee} (${h.libelle} : ${fmt(h.honoraires)} pour ${h.effectif.toLocaleString('fr-FR')} praticiens)`,
       note: [i === ho.lignes.length - 1 ? HONORAIRES_NOTE : '', h.technique ? HONORAIRES_TECHNIQUE : ''].filter(Boolean).join(' ') || null,
@@ -440,7 +460,7 @@ function mettreEnForme(app, x) {
 }
 
 // Mentions fixes des honoraires par professionnel libéral (lot 4).
-const HONORAIRES_NOTE = 'Honoraires perçus en cabinet et en clinique, dépassements compris, recensés par l’Assurance Maladie (data.ameli), divisés par l’effectif des libéraux exclusifs et mixtes ayant facturé (au 31 décembre). Ce sont des honoraires, pas un revenu : les charges du cabinet et les cotisations restent à déduire. Champ différent du montant de ce bloc.';
+const HONORAIRES_NOTE = 'Honoraires perçus en cabinet et en clinique, dépassements compris, recensés par l’Assurance Maladie (data.ameli), divisés par l’effectif des libéraux exclusifs et mixtes ayant perçu au moins un euro d’honoraires dans l’année, actifs au 31 décembre. Ce sont des honoraires, pas un revenu : les charges du cabinet et les cotisations restent à déduire.';
 const HONORAIRES_TECHNIQUE = 'Spécialité à plateau technique : les honoraires couvrent aussi d’importantes charges d’équipement.';
 
 // Sources de la fiche : celles du texte, puis, en vue CSBM, celles du profil
@@ -679,6 +699,7 @@ function LignesPerspective({ lignes }) {
     ${lignes.map(l => html`<div class="hf-perspective-ligne" data-ratio=${l.id}>
       <dt>${l.libelle}</dt>
       <dd>
+        ${l.encart ? html`<${EncartChamp} encarts=${[l.encart]} />` : null}
         ${l.serie ? html`<${Courbe} serie=${l.serie} statut=${l.statutSerie} indices=${l.indices} reperes=${l.reperes} />` : null}
         <span class="hf-num">${l.texte}</span> ${pastille(l.statut)}
         ${l.note ? html`<div class="hf-perspective-note">${l.note}</div>` : null}
@@ -776,9 +797,12 @@ function statutsDuBloc(b) {
 export function Effectifs({ e, sources }) {
   const src = id => { const x = sources.sources && sources.sources[id], o = x && sources.organismes && sources.organismes[x.organisme]; return x ? `${o ? o.court : x.organisme}, ${x.edition}` : id; };
   return html`<div class="hf-effectifs">
-    ${e.blocs.map((b, i) => html`<section key=${i} class="hf-effectifs-bloc" data-effectifs-annee=${b.annee} aria-label=${b.titre}>
+    <${EncartChamp} encarts=${e.encarts} />
+    ${e.blocs.map((b, i) => html`<section key=${i} class="hf-effectifs-bloc" data-effectifs-annee=${b.annee} data-ecart-champ=${b.ecartChamp ? b.ecartChamp.join(' ') : null} aria-label=${b.titre}>
       <h4>${b.titre} <span class="hf-effectifs-date">· ${b.date}</span></h4>
       ${b.ecart ? html`<p class="hf-effectifs-ecart">${b.ecart}</p>` : null}
+      ${b.rupture ? html`<p class="hf-effectifs-ecart" data-rupture>${b.rupture}</p>` : null}
+      ${b.noteChamp ? html`<p class="hf-effectifs-note-champ">${b.noteChamp}</p>` : null}
       <table class="hf-reperes-table hf-effectifs-table">
         <caption class="hf-invisible">${b.titre}, ${b.date}</caption>
         <thead><tr><th scope="col">${b.lignes.length > 1 ? 'Rubrique' : ''}</th><th scope="col">Effectif</th><th scope="col">Unité</th></tr></thead>

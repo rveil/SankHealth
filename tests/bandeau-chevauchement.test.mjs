@@ -1,4 +1,4 @@
-// En-tête du bandeau (version 0.75.0) : avec le groupe « Par métier », aucune
+// En-tête du bandeau (version 0.75.0 ; 0.78.0 : groupe « Par offreur de soins », cases de même largeur) : aucune
 // case de périmètre, aucun bouton « i », aucun libellé de tuile ni intitulé de
 // groupe ne recouvre son voisin ni ne déborde de sa boîte, à 1920, 1512, 1440,
 // 1366, 1280, 1240, 1200, 1101 et 1024 px, sur la page d'arrivée et dans la
@@ -41,7 +41,7 @@ test('bandeau : aucun recouvrement entre cases, boutons « i » et intitulés de
     for (const w of LARGEURS) {
       await t.test(`${w} px`, async () => {
         const { page, journal, contexte } = await ouvrir(env, { viewport: { width: w, height: 900 }, volet: 'replie', reducedMotion: 'reduce' });
-        for (const q of ['', '?perimetre=professions']) {
+        for (const q of ['', '?perimetre=professions', '?perimetre=etablissements']) {
           await page.goto(env.adresse + q);
           await page.waitForSelector('.hf-indicateurs .hf-tuile-info');
           await page.evaluate(() => document.fonts.ready);
@@ -56,7 +56,7 @@ test('bandeau : aucun recouvrement entre cases, boutons « i » et intitulés de
 
 // Version 0.76.1 : les sept cases (CSBM, ONDAM, DCSi, Pathologies, Professions, Reste à charge,
 // Importations) ont la même largeur, à 2 px près ; le bloc « Année » peut être plus large.
-test('bandeau : sept cases de même largeur à 1920, 1440, 1280 et 1024 px ; hauteur inchangée à 1440 px', { skip: SAUT, timeout: 180000 }, async t => {
+test('bandeau : huit cases de même largeur à 1920, 1440, 1280 et 1024 px ; hauteur inchangée à 1440 px', { skip: SAUT, timeout: 180000 }, async t => {
   const env = await demarrer(t);
   if (!env) return;
   try {
@@ -68,7 +68,8 @@ test('bandeau : sept cases de même largeur à 1920, 1440, 1280 et 1024 px ; hau
         larg: [...document.querySelectorAll('.hf-indicateurs .hf-famille .hf-indicateur')].map(x => x.getBoundingClientRect().width),
         h: document.querySelector('.hf-indicateurs').getBoundingClientRect().height,
       }));
-      assert.equal(m.larg.length, 7, `${w} px : sept cases`);
+      // huit depuis la version 0.78.0 : case « Établissements » (groupe « Par offreur de soins »)
+      assert.equal(m.larg.length, 8, `${w} px : huit cases`);
       assert.ok(Math.max(...m.larg) - Math.min(...m.larg) <= 2, `${w} px : largeurs ${m.larg.map(Math.round).join(', ')}`);
       if (w === 1440) assert.ok(m.h <= 107.5, `hauteur du bandeau à 1440 px : ${m.h}`);
       await contexte.close();
