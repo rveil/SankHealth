@@ -57,13 +57,13 @@ test('hors CSBM, l’ancien comportement : pas de décomposition', () => {
 });
 
 test('adresse : le zoom se relit à l’identique, avec une destination sélectionnée', () => {
-  const q = 'entite=agg_prelev&isoler=1&selection=cot_liberaux';
+  const q = 'entite=agg_prelev&isoler=1&selection=impots_production';
   const e = lireEtat('?' + q, M);
   assert.equal(e.detailler, true);
-  assert.equal(e.selection, 'cot_liberaux');
+  assert.equal(e.selection, 'impots_production');
   assert.deepEqual(lireEtat('?' + ecrireEtat(e, M), M), e, 'aller-retour de l’adresse');
   const v = grapheDeLaVue(M, e);
-  assert.ok(v.graphe.nodes.cot_liberaux, 'la destination sélectionnée est un bloc du zoom');
+  assert.ok(v.graphe.nodes.impots_production, 'la destination sélectionnée est un bloc du zoom');
   // vue « Détails » déjà active : même graphe
   const d = grapheDeLaVue(M, lireEtat('?detail=dest&' + q, M));
   assert.deepEqual(Object.keys(d.graphe.nodes).sort(), Object.keys(v.graphe.nodes).sort());
@@ -78,13 +78,13 @@ test('comparaison d’années et export : les destinations du zoom y figurent', 
   assert.equal(e.comparer, 2021);
   const g = grapheDeLaVue(M, e).graphe;
   const c = comparer(M, g, e, e.comparer);
-  for (const id of ['cot_employeurs', 'cot_liberaux', 'impots_production']) {
+  for (const id of ['cot_employeurs', 'impots_production']) {
     assert.ok(c.noeuds[id], `comparaison : ${id}`);
     assert.ok(c.noeuds[id].ref > 0, `${id} : montant de référence`);
   }
   const lignes = lignesCsv({ graphe: g, modele: M, donnees, annee: 2024, perimetre: 'csbm', comparaison: c });
   const ids = lignes.filter(l => l[0] === 'Nœud').map(l => l[1]);
-  for (const id of ['cot_employeurs', 'cot_liberaux', 'impots_production']) assert.ok(ids.includes(id), `export : ${id}`);
+  for (const id of ['cot_employeurs', 'impots_production']) assert.ok(ids.includes(id), `export : ${id}`);
   assert.ok(!ids.includes('agg_prelev'));
 });
 
@@ -114,7 +114,7 @@ test('navigateur : au zoom d’une famille, montant des destinations sous leur l
         });
         assert.deepEqual(m.orphelins, [], `${w} px ${agg} : montant sans libellé`);
         assert.deepEqual(m.debord, [], `${w} px ${agg} : montant sur l’accolade`);
-        if (w === 1440 && agg === 'agg_prelev') assert.deepEqual(m.montants.sort(), ['cot_employeurs', 'cot_liberaux', 'impots_production'], '1440 px : les trois montants');
+        if (w === 1440 && agg === 'agg_prelev') assert.deepEqual(m.montants.sort(), ['cot_employeurs', 'impots_production'], '1440 px : les deux montants');
       }
       assert.deepEqual(journal.erreurs, []);
       await contexte.close();

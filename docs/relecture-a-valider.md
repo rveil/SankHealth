@@ -1,6 +1,6 @@
 # Relecture des textes à valider
 
-Document de relecture de la version 0.80.0, produit par `node outils/relecture.mjs --ecrire` à partir des marques du site (données `a_valider`, `libelle_a_valider`, `sous_titre_a_valider` ; pages `data-a-valider` et notes « texte provisoire »). 163 passages.
+Document de relecture de la version 0.80.0, produit par `node outils/relecture.mjs --ecrire` à partir des marques du site (données `a_valider`, `libelle_a_valider`, `sous_titre_a_valider` ; pages `data-a-valider` et notes « texte provisoire »). 171 passages.
 
 Mode d’emploi :
 
@@ -601,7 +601,7 @@ Emplacement : `data/nomenclature.json` › `perimetres.4` (marque `sous_titre_a_
 **`sous_titre`**
 
 <!-- champ ["sous_titre"] -->
-> Salaires et honoraires libéraux nets de charges, tous lieux et modes d’exercice.
+> Salaires bruts et revenus libéraux avant cotisations, tous lieux et modes d’exercice.
 
 Correction :
 
@@ -648,7 +648,7 @@ Correction :
 **`sous_titre`**
 
 <!-- champ ["sous_titre"] -->
-> Salaires et honoraires libéraux nets de charges, tous lieux et modes d’exercice.
+> Salaires bruts et revenus libéraux avant cotisations, tous lieux et modes d’exercice.
 
 Correction :
 
@@ -685,7 +685,7 @@ Correction :
 **`definition`**
 
 <!-- champ ["definition"] -->
-> Rémunération des professionnels de la consommation de soins et de biens médicaux (CSBM) : salaires bruts versés aux salariés des offreurs, et revenus que les libéraux tirent de leurs honoraires après charges professionnelles, avant cotisations personnelles, regroupés par métier, quels que soient le statut, le lieu et le mode d’exercice. Ce sont les destinations « Salaires » et « Revenus libéraux » du diagramme.
+> Rémunération des professionnels de la consommation de soins et de biens médicaux (CSBM) : salaires bruts versés aux salariés des offreurs, et revenus que les libéraux tirent de leurs honoraires après charges professionnelles, avant cotisations sociales personnelles, regroupés par métier, quels que soient le statut, le lieu et le mode d’exercice. Ce sont les destinations « Salaires » et « Revenus libéraux » du diagramme.
 
 Correction :
 
@@ -3026,7 +3026,41 @@ Correction :
 ```correction
 ```
 
-### 78. Fiches, repères : encarts.depassements
+### 78. Fiches, repères : encarts.revenu_liberal_moyen
+
+<!-- relecture {"f":"data/reperes.json","p":["encarts","revenu_liberal_moyen"],"m":"a_valider"} -->
+Emplacement : `data/reperes.json` › `encarts.revenu_liberal_moyen` (marque `a_valider`)
+
+- [ ] validé
+
+**`textes.defaut`**
+
+<!-- champ ["textes","defaut"] -->
+> repère : revenu moyen par professionnel conventionné, après charges et cotisations sociales personnelles, avant impôt sur le revenu (DREES) ; le montant du bloc compte les revenus avant cotisations personnelles.
+
+Correction :
+
+```correction
+```
+
+### 79. Fiches, repères : encarts.rnai
+
+<!-- relecture {"f":"data/reperes.json","p":["encarts","rnai"],"m":"a_valider"} -->
+Emplacement : `data/reperes.json` › `encarts.rnai` (marque `a_valider`)
+
+- [ ] validé
+
+**`textes.defaut`**
+
+<!-- champ ["textes","defaut"] -->
+> repère : revenu déclaré à la caisse de retraite des médecins (bénéfices, revenus de gérance, primes Madelin), par cotisant ; il ne se rapporte pas au montant du bloc, compté avant cotisations personnelles.
+
+Correction :
+
+```correction
+```
+
+### 80. Fiches, repères : encarts.depassements
 
 <!-- relecture {"f":"data/reperes.json","p":["encarts","depassements"],"m":"a_valider"} -->
 Emplacement : `data/reperes.json` › `encarts.depassements` (marque `a_valider`)
@@ -3043,7 +3077,7 @@ Correction :
 ```correction
 ```
 
-### 79. Fiche fam_etablissements : description
+### 81. Fiche fam_etablissements : description
 
 <!-- relecture {"f":"data/textes.json","p":["fiches","noeuds","fam_etablissements"],"m":"a_valider"} -->
 Emplacement : `data/textes.json` › `fiches.noeuds.fam_etablissements` (marque `a_valider`)
@@ -3060,7 +3094,7 @@ Correction :
 ```correction
 ```
 
-### 80. Fiche fam_ville : description
+### 82. Fiche fam_ville : description
 
 <!-- relecture {"f":"data/textes.json","p":["fiches","noeuds","fam_ville"],"m":"a_valider"} -->
 Emplacement : `data/textes.json` › `fiches.noeuds.fam_ville` (marque `a_valider`)
@@ -3077,7 +3111,7 @@ Correction :
 ```correction
 ```
 
-### 81. Fiche fam_biens : description
+### 83. Fiche fam_biens : description
 
 <!-- relecture {"f":"data/textes.json","p":["fiches","noeuds","fam_biens"],"m":"a_valider"} -->
 Emplacement : `data/textes.json` › `fiches.noeuds.fam_biens` (marque `a_valider`)
@@ -3094,7 +3128,7 @@ Correction :
 ```correction
 ```
 
-### 82. Fiche agg_espic : description
+### 84. Fiche agg_espic : description
 
 <!-- relecture {"f":"data/textes.json","p":["fiches","noeuds","agg_espic"],"m":"a_valider"} -->
 Emplacement : `data/textes.json` › `fiches.noeuds.agg_espic` (marque `a_valider`)
@@ -3111,7 +3145,7 @@ Correction :
 ```correction
 ```
 
-### 83. Fiche agg_es_priv : description
+### 85. Fiche agg_es_priv : description
 
 <!-- relecture {"f":"data/textes.json","p":["fiches","noeuds","agg_es_priv"],"m":"a_valider"} -->
 Emplacement : `data/textes.json` › `fiches.noeuds.agg_es_priv` (marque `a_valider`)
@@ -3128,7 +3162,7 @@ Correction :
 ```correction
 ```
 
-### 84. Fiche espic : description
+### 86. Fiche espic : description
 
 <!-- relecture {"f":"data/textes.json","p":["fiches","noeuds","espic"],"m":"a_valider"} -->
 Emplacement : `data/textes.json` › `fiches.noeuds.espic` (marque `a_valider`)
@@ -3145,7 +3179,7 @@ Correction :
 ```correction
 ```
 
-### 85. Fiche cliniques : description
+### 87. Fiche cliniques : description
 
 <!-- relecture {"f":"data/textes.json","p":["fiches","noeuds","cliniques"],"m":"a_valider"} -->
 Emplacement : `data/textes.json` › `fiches.noeuds.cliniques` (marque `a_valider`)
@@ -3162,7 +3196,7 @@ Correction :
 ```correction
 ```
 
-### 86. Fiches, onglet « Évolution » : structure du financement
+### 88. Fiches, onglet « Évolution » : structure du financement
 
 <!-- relecture {"f":"data/textes.json","p":["structure_financement"],"m":"a_valider"} -->
 Emplacement : `data/textes.json` › `structure_financement` (marque `a_valider`)
@@ -3221,7 +3255,7 @@ Correction :
 
 ## Vue Professionnels
 
-### 87. Métier : Médecins
+### 89. Métier : Médecins
 
 <!-- relecture {"f":"data/professions.json","p":["professions",0],"m":"a_valider"} -->
 Emplacement : `data/professions.json` › `professions.0` (marque `a_valider`)
@@ -3248,7 +3282,7 @@ Correction :
 ```correction
 ```
 
-### 88. Métier : Chirurgiens-dentistes
+### 90. Métier : Chirurgiens-dentistes
 
 <!-- relecture {"f":"data/professions.json","p":["professions",1],"m":"a_valider"} -->
 Emplacement : `data/professions.json` › `professions.1` (marque `a_valider`)
@@ -3275,7 +3309,7 @@ Correction :
 ```correction
 ```
 
-### 89. Métier : Pharmaciens et biologistes
+### 91. Métier : Pharmaciens et biologistes
 
 <!-- relecture {"f":"data/professions.json","p":["professions",2],"m":"a_valider"} -->
 Emplacement : `data/professions.json` › `professions.2` (marque `a_valider`)
@@ -3302,7 +3336,7 @@ Correction :
 ```correction
 ```
 
-### 90. Métier : Sages-femmes
+### 92. Métier : Sages-femmes
 
 <!-- relecture {"f":"data/professions.json","p":["professions",3],"m":"a_valider"} -->
 Emplacement : `data/professions.json` › `professions.3` (marque `a_valider`)
@@ -3329,7 +3363,7 @@ Correction :
 ```correction
 ```
 
-### 91. Métier : Infirmiers
+### 93. Métier : Infirmiers
 
 <!-- relecture {"f":"data/professions.json","p":["professions",4],"m":"a_valider"} -->
 Emplacement : `data/professions.json` › `professions.4` (marque `a_valider`)
@@ -3356,7 +3390,7 @@ Correction :
 ```correction
 ```
 
-### 92. Métier : Masseurs-kinésithérapeutes
+### 94. Métier : Masseurs-kinésithérapeutes
 
 <!-- relecture {"f":"data/professions.json","p":["professions",5],"m":"a_valider"} -->
 Emplacement : `data/professions.json` › `professions.5` (marque `a_valider`)
@@ -3383,7 +3417,7 @@ Correction :
 ```correction
 ```
 
-### 93. Métier : Aides-soignants
+### 95. Métier : Aides-soignants
 
 <!-- relecture {"f":"data/professions.json","p":["professions",6],"m":"a_valider"} -->
 Emplacement : `data/professions.json` › `professions.6` (marque `a_valider`)
@@ -3410,7 +3444,7 @@ Correction :
 ```correction
 ```
 
-### 94. Métier : Autres professions de santé
+### 96. Métier : Autres professions de santé
 
 <!-- relecture {"f":"data/professions.json","p":["professions",7],"m":"a_valider"} -->
 Emplacement : `data/professions.json` › `professions.7` (marque `a_valider`)
@@ -3437,7 +3471,7 @@ Correction :
 ```correction
 ```
 
-### 95. Métier : Transports sanitaires
+### 97. Métier : Transports sanitaires
 
 <!-- relecture {"f":"data/professions.json","p":["professions",8],"m":"a_valider"} -->
 Emplacement : `data/professions.json` › `professions.8` (marque `a_valider`)
@@ -3464,7 +3498,7 @@ Correction :
 ```correction
 ```
 
-### 96. Métier : Optique, audition et distribution
+### 98. Métier : Optique, audition et distribution
 
 <!-- relecture {"f":"data/professions.json","p":["professions",9],"m":"a_valider"} -->
 Emplacement : `data/professions.json` › `professions.9` (marque `a_valider`)
@@ -3491,7 +3525,7 @@ Correction :
 ```correction
 ```
 
-### 97. Métier : Personnels administratifs, techniques et ouvriers
+### 99. Métier : Personnels administratifs, techniques et ouvriers
 
 <!-- relecture {"f":"data/professions.json","p":["professions",10],"m":"a_valider"} -->
 Emplacement : `data/professions.json` › `professions.10` (marque `a_valider`)
@@ -3518,7 +3552,7 @@ Correction :
 ```correction
 ```
 
-### 98. Métier : Salariés non répartis
+### 100. Métier : Salariés non répartis
 
 <!-- relecture {"f":"data/professions.json","p":["professions",11],"m":"a_valider"} -->
 Emplacement : `data/professions.json` › `professions.11` (marque `a_valider`)
@@ -3545,7 +3579,7 @@ Correction :
 ```correction
 ```
 
-### 99. Métier : Médecins généralistes libéraux
+### 101. Métier : Médecins généralistes libéraux
 
 <!-- relecture {"f":"data/professions.json","p":["sous_professions",0],"m":"a_valider"} -->
 Emplacement : `data/professions.json` › `sous_professions.0` (marque `a_valider`)
@@ -3562,7 +3596,7 @@ Correction :
 ```correction
 ```
 
-### 100. Métier : Médecins spécialistes libéraux
+### 102. Métier : Médecins spécialistes libéraux
 
 <!-- relecture {"f":"data/professions.json","p":["sous_professions",1],"m":"a_valider"} -->
 Emplacement : `data/professions.json` › `sous_professions.1` (marque `a_valider`)
@@ -3579,7 +3613,7 @@ Correction :
 ```correction
 ```
 
-### 101. Métier : Médecins hospitaliers
+### 103. Métier : Médecins hospitaliers
 
 <!-- relecture {"f":"data/professions.json","p":["sous_professions",2],"m":"a_valider"} -->
 Emplacement : `data/professions.json` › `sous_professions.2` (marque `a_valider`)
@@ -3596,7 +3630,7 @@ Correction :
 ```correction
 ```
 
-### 102. Métier : Internes et faisant fonction
+### 104. Métier : Internes et faisant fonction
 
 <!-- relecture {"f":"data/professions.json","p":["sous_professions",3],"m":"a_valider"} -->
 Emplacement : `data/professions.json` › `sous_professions.3` (marque `a_valider`)
@@ -3613,7 +3647,7 @@ Correction :
 ```correction
 ```
 
-### 103. Métier : Médecins salariés des cliniques
+### 105. Métier : Médecins salariés des cliniques
 
 <!-- relecture {"f":"data/professions.json","p":["sous_professions",4],"m":"a_valider"} -->
 Emplacement : `data/professions.json` › `sous_professions.4` (marque `a_valider`)
@@ -3630,7 +3664,7 @@ Correction :
 ```correction
 ```
 
-### 104. Métier : Chirurgiens-dentistes libéraux
+### 106. Métier : Chirurgiens-dentistes libéraux
 
 <!-- relecture {"f":"data/professions.json","p":["sous_professions",5],"m":"a_valider"} -->
 Emplacement : `data/professions.json` › `sous_professions.5` (marque `a_valider`)
@@ -3647,7 +3681,7 @@ Correction :
 ```correction
 ```
 
-### 105. Métier : Chirurgiens-dentistes hospitaliers
+### 107. Métier : Chirurgiens-dentistes hospitaliers
 
 <!-- relecture {"f":"data/professions.json","p":["sous_professions",6],"m":"a_valider"} -->
 Emplacement : `data/professions.json` › `sous_professions.6` (marque `a_valider`)
@@ -3664,7 +3698,7 @@ Correction :
 ```correction
 ```
 
-### 106. Métier : Pharmaciens titulaires d’officine
+### 108. Métier : Pharmaciens titulaires d’officine
 
 <!-- relecture {"f":"data/professions.json","p":["sous_professions",7],"m":"a_valider"} -->
 Emplacement : `data/professions.json` › `sous_professions.7` (marque `a_valider`)
@@ -3681,7 +3715,7 @@ Correction :
 ```correction
 ```
 
-### 107. Métier : Biologistes libéraux
+### 109. Métier : Biologistes libéraux
 
 <!-- relecture {"f":"data/professions.json","p":["sous_professions",8],"m":"a_valider"} -->
 Emplacement : `data/professions.json` › `sous_professions.8` (marque `a_valider`)
@@ -3698,7 +3732,7 @@ Correction :
 ```correction
 ```
 
-### 108. Métier : Pharmaciens hospitaliers
+### 110. Métier : Pharmaciens hospitaliers
 
 <!-- relecture {"f":"data/professions.json","p":["sous_professions",9],"m":"a_valider"} -->
 Emplacement : `data/professions.json` › `sous_professions.9` (marque `a_valider`)
@@ -3715,7 +3749,7 @@ Correction :
 ```correction
 ```
 
-### 109. Métier : Pharmaciens salariés d’officine
+### 111. Métier : Pharmaciens salariés d’officine
 
 <!-- relecture {"f":"data/professions.json","p":["sous_professions",10],"m":"a_valider"} -->
 Emplacement : `data/professions.json` › `sous_professions.10` (marque `a_valider`)
@@ -3732,7 +3766,7 @@ Correction :
 ```correction
 ```
 
-### 110. Métier : Pharmaciens biologistes salariés
+### 112. Métier : Pharmaciens biologistes salariés
 
 <!-- relecture {"f":"data/professions.json","p":["sous_professions",11],"m":"a_valider"} -->
 Emplacement : `data/professions.json` › `sous_professions.11` (marque `a_valider`)
@@ -3749,7 +3783,7 @@ Correction :
 ```correction
 ```
 
-### 111. Métier : Sages-femmes libérales
+### 113. Métier : Sages-femmes libérales
 
 <!-- relecture {"f":"data/professions.json","p":["sous_professions",12],"m":"a_valider"} -->
 Emplacement : `data/professions.json` › `sous_professions.12` (marque `a_valider`)
@@ -3766,7 +3800,7 @@ Correction :
 ```correction
 ```
 
-### 112. Métier : Sages-femmes hospitalières
+### 114. Métier : Sages-femmes hospitalières
 
 <!-- relecture {"f":"data/professions.json","p":["sous_professions",13],"m":"a_valider"} -->
 Emplacement : `data/professions.json` › `sous_professions.13` (marque `a_valider`)
@@ -3783,7 +3817,7 @@ Correction :
 ```correction
 ```
 
-### 113. Métier : Sages-femmes des cliniques
+### 115. Métier : Sages-femmes des cliniques
 
 <!-- relecture {"f":"data/professions.json","p":["sous_professions",14],"m":"a_valider"} -->
 Emplacement : `data/professions.json` › `sous_professions.14` (marque `a_valider`)
@@ -3800,7 +3834,7 @@ Correction :
 ```correction
 ```
 
-### 114. Métier : Infirmiers libéraux
+### 116. Métier : Infirmiers libéraux
 
 <!-- relecture {"f":"data/professions.json","p":["sous_professions",15],"m":"a_valider"} -->
 Emplacement : `data/professions.json` › `sous_professions.15` (marque `a_valider`)
@@ -3817,7 +3851,7 @@ Correction :
 ```correction
 ```
 
-### 115. Métier : Infirmiers hospitaliers
+### 117. Métier : Infirmiers hospitaliers
 
 <!-- relecture {"f":"data/professions.json","p":["sous_professions",16],"m":"a_valider"} -->
 Emplacement : `data/professions.json` › `sous_professions.16` (marque `a_valider`)
@@ -3834,7 +3868,7 @@ Correction :
 ```correction
 ```
 
-### 116. Métier : Infirmiers des cliniques
+### 118. Métier : Infirmiers des cliniques
 
 <!-- relecture {"f":"data/professions.json","p":["sous_professions",17],"m":"a_valider"} -->
 Emplacement : `data/professions.json` › `sous_professions.17` (marque `a_valider`)
@@ -3851,7 +3885,7 @@ Correction :
 ```correction
 ```
 
-### 117. Métier : Masseurs-kinésithérapeutes libéraux
+### 119. Métier : Masseurs-kinésithérapeutes libéraux
 
 <!-- relecture {"f":"data/professions.json","p":["sous_professions",18],"m":"a_valider"} -->
 Emplacement : `data/professions.json` › `sous_professions.18` (marque `a_valider`)
@@ -3868,7 +3902,7 @@ Correction :
 ```correction
 ```
 
-### 118. Métier : Aides-soignants hospitaliers
+### 120. Métier : Aides-soignants hospitaliers
 
 <!-- relecture {"f":"data/professions.json","p":["sous_professions",19],"m":"a_valider"} -->
 Emplacement : `data/professions.json` › `sous_professions.19` (marque `a_valider`)
@@ -3885,7 +3919,7 @@ Correction :
 ```correction
 ```
 
-### 119. Métier : Aides-soignants des cliniques
+### 121. Métier : Aides-soignants des cliniques
 
 <!-- relecture {"f":"data/professions.json","p":["sous_professions",20],"m":"a_valider"} -->
 Emplacement : `data/professions.json` › `sous_professions.20` (marque `a_valider`)
@@ -3902,7 +3936,7 @@ Correction :
 ```correction
 ```
 
-### 120. Métier : Orthophonistes, orthoptistes, pédicures-podologues et autres libéraux
+### 122. Métier : Orthophonistes, orthoptistes, pédicures-podologues et autres libéraux
 
 <!-- relecture {"f":"data/professions.json","p":["sous_professions",21],"m":"a_valider"} -->
 Emplacement : `data/professions.json` › `sous_professions.21` (marque `a_valider`)
@@ -3919,7 +3953,7 @@ Correction :
 ```correction
 ```
 
-### 121. Métier : Rééducateurs, médico-techniques et autres soignants hospitaliers
+### 123. Métier : Rééducateurs, médico-techniques et autres soignants hospitaliers
 
 <!-- relecture {"f":"data/professions.json","p":["sous_professions",22],"m":"a_valider"} -->
 Emplacement : `data/professions.json` › `sous_professions.22` (marque `a_valider`)
@@ -3936,7 +3970,7 @@ Correction :
 ```correction
 ```
 
-### 122. Métier : Autres soignants des cliniques
+### 124. Métier : Autres soignants des cliniques
 
 <!-- relecture {"f":"data/professions.json","p":["sous_professions",23],"m":"a_valider"} -->
 Emplacement : `data/professions.json` › `sous_professions.23` (marque `a_valider`)
@@ -3953,7 +3987,7 @@ Correction :
 ```correction
 ```
 
-### 123. Métier : Préparateurs et autres salariés des officines
+### 125. Métier : Préparateurs et autres salariés des officines
 
 <!-- relecture {"f":"data/professions.json","p":["sous_professions",24],"m":"a_valider"} -->
 Emplacement : `data/professions.json` › `sous_professions.24` (marque `a_valider`)
@@ -3970,7 +4004,7 @@ Correction :
 ```correction
 ```
 
-### 124. Métier : Techniciens et autres salariés des laboratoires
+### 126. Métier : Techniciens et autres salariés des laboratoires
 
 <!-- relecture {"f":"data/professions.json","p":["sous_professions",25],"m":"a_valider"} -->
 Emplacement : `data/professions.json` › `sous_professions.25` (marque `a_valider`)
@@ -3987,7 +4021,7 @@ Correction :
 ```correction
 ```
 
-### 125. Métier : Entrepreneurs de transport sanitaire
+### 127. Métier : Entrepreneurs de transport sanitaire
 
 <!-- relecture {"f":"data/professions.json","p":["sous_professions",26],"m":"a_valider"} -->
 Emplacement : `data/professions.json` › `sous_professions.26` (marque `a_valider`)
@@ -4004,7 +4038,7 @@ Correction :
 ```correction
 ```
 
-### 126. Métier : Ambulanciers et autres salariés des transports
+### 128. Métier : Ambulanciers et autres salariés des transports
 
 <!-- relecture {"f":"data/professions.json","p":["sous_professions",27],"m":"a_valider"} -->
 Emplacement : `data/professions.json` › `sous_professions.27` (marque `a_valider`)
@@ -4021,7 +4055,7 @@ Correction :
 ```correction
 ```
 
-### 127. Métier : Opticiens, audioprothésistes et distributeurs indépendants
+### 129. Métier : Opticiens, audioprothésistes et distributeurs indépendants
 
 <!-- relecture {"f":"data/professions.json","p":["sous_professions",28],"m":"a_valider"} -->
 Emplacement : `data/professions.json` › `sous_professions.28` (marque `a_valider`)
@@ -4038,7 +4072,7 @@ Correction :
 ```correction
 ```
 
-### 128. Métier : Salariés de l’optique, de l’audition et de la distribution
+### 130. Métier : Salariés de l’optique, de l’audition et de la distribution
 
 <!-- relecture {"f":"data/professions.json","p":["sous_professions",29],"m":"a_valider"} -->
 Emplacement : `data/professions.json` › `sous_professions.29` (marque `a_valider`)
@@ -4055,7 +4089,7 @@ Correction :
 ```correction
 ```
 
-### 129. Métier : Personnels administratifs, techniques et ouvriers hospitaliers
+### 131. Métier : Personnels administratifs, techniques et ouvriers hospitaliers
 
 <!-- relecture {"f":"data/professions.json","p":["sous_professions",30],"m":"a_valider"} -->
 Emplacement : `data/professions.json` › `sous_professions.30` (marque `a_valider`)
@@ -4072,7 +4106,7 @@ Correction :
 ```correction
 ```
 
-### 130. Métier : Personnels administratifs, techniques et ouvriers des cliniques
+### 132. Métier : Personnels administratifs, techniques et ouvriers des cliniques
 
 <!-- relecture {"f":"data/professions.json","p":["sous_professions",31],"m":"a_valider"} -->
 Emplacement : `data/professions.json` › `sous_professions.31` (marque `a_valider`)
@@ -4089,7 +4123,7 @@ Correction :
 ```correction
 ```
 
-### 131. Métier : Secrétaires et assistants des cabinets libéraux
+### 133. Métier : Secrétaires et assistants des cabinets libéraux
 
 <!-- relecture {"f":"data/professions.json","p":["sous_professions",32],"m":"a_valider"} -->
 Emplacement : `data/professions.json` › `sous_professions.32` (marque `a_valider`)
@@ -4106,7 +4140,7 @@ Correction :
 ```correction
 ```
 
-### 132. Métier : Salariés des centres de santé
+### 134. Métier : Salariés des centres de santé
 
 <!-- relecture {"f":"data/professions.json","p":["sous_professions",33],"m":"a_valider"} -->
 Emplacement : `data/professions.json` › `sous_professions.33` (marque `a_valider`)
@@ -4123,7 +4157,7 @@ Correction :
 ```correction
 ```
 
-### 133. Vue Professionnels : textes
+### 135. Vue Professionnels : textes
 
 <!-- relecture {"f":"data/textes.json","p":["professions"],"m":"a_valider"} -->
 Emplacement : `data/textes.json` › `professions` (marque `a_valider`)
@@ -4273,7 +4307,7 @@ Correction :
 **`exercice.liberal`**
 
 <!-- champ ["exercice","liberal"] -->
-> Revenus libéraux au titre de la CSBM : recettes moins charges, avant cotisations personnelles, comptées en prélèvements obligatoires.
+> Revenus libéraux au titre de la CSBM : recettes moins charges professionnelles, avant cotisations sociales personnelles (comme les salaires, comptés bruts).
 
 Correction :
 
@@ -4292,7 +4326,7 @@ Correction :
 
 ## Démo et thématiques
 
-### 134. Démo générale, étape 1 : Vue d’ensemble
+### 136. Démo générale, étape 1 : Vue d’ensemble
 
 <!-- relecture {"f":"data/parcours.json","p":["parcours",0,"etapes",0],"m":"a_valider"} -->
 Emplacement : `data/parcours.json` › `parcours.0.etapes.0` (marque `a_valider`)
@@ -4319,7 +4353,7 @@ Correction :
 ```correction
 ```
 
-### 135. Démo générale, étape 4 : Zoomer sur un bloc
+### 137. Démo générale, étape 4 : Zoomer sur un bloc
 
 <!-- relecture {"f":"data/parcours.json","p":["parcours",0,"etapes",3],"m":"a_valider"} -->
 Emplacement : `data/parcours.json` › `parcours.0.etapes.3` (marque `a_valider`)
@@ -4346,7 +4380,7 @@ Correction :
 ```correction
 ```
 
-### 136. Démo générale, étape 6 : Les dépenses par pathologie
+### 138. Démo générale, étape 6 : Les dépenses par pathologie
 
 <!-- relecture {"f":"data/parcours.json","p":["parcours",0,"etapes",5],"m":"a_valider"} -->
 Emplacement : `data/parcours.json` › `parcours.0.etapes.5` (marque `a_valider`)
@@ -4373,7 +4407,7 @@ Correction :
 ```correction
 ```
 
-### 137. Démo générale, étape 8 : Partager, vérifier, aller plus loin
+### 139. Démo générale, étape 8 : Partager, vérifier, aller plus loin
 
 <!-- relecture {"f":"data/parcours.json","p":["parcours",0,"etapes",7],"m":"a_valider"} -->
 Emplacement : `data/parcours.json` › `parcours.0.etapes.7` (marque `a_valider`)
@@ -4430,7 +4464,7 @@ Correction :
 ```correction
 ```
 
-### 138. Les dépenses hospitalières, étape 1 : L’hôpital dans la CSBM
+### 140. Les dépenses hospitalières, étape 1 : L’hôpital dans la CSBM
 
 <!-- relecture {"f":"data/parcours.json","p":["parcours",3,"etapes",0],"m":"a_valider"} -->
 Emplacement : `data/parcours.json` › `parcours.3.etapes.0` (marque `a_valider`)
@@ -4457,7 +4491,7 @@ Correction :
 ```correction
 ```
 
-### 139. Les dépenses par pathologie, étape 1 : La vue Pathologies
+### 141. Les dépenses par pathologie, étape 1 : La vue Pathologies
 
 <!-- relecture {"f":"data/parcours.json","p":["parcours",4,"etapes",0],"m":"a_valider"} -->
 Emplacement : `data/parcours.json` › `parcours.4.etapes.0` (marque `a_valider`)
@@ -4484,7 +4518,61 @@ Correction :
 ```correction
 ```
 
-### 140. Les fonctionnalités, étape 2 : Zoomer et remonter
+### 142. Où va l’argent, étape 3 : Les revenus libéraux
+
+<!-- relecture {"f":"data/parcours.json","p":["parcours",5,"etapes",2],"m":"a_valider"} -->
+Emplacement : `data/parcours.json` › `parcours.5.etapes.2` (marque `a_valider`)
+
+- [ ] validé
+
+**`titre`**
+
+<!-- champ ["titre"] -->
+> Les revenus libéraux
+
+Correction :
+
+```correction
+```
+
+**`texte`**
+
+<!-- champ ["texte"] -->
+> Les revenus libéraux ({revenus}) sont les recettes des professionnels moins leurs charges professionnelles, avant cotisations sociales personnelles et impôt sur le revenu, comme les salaires sont comptés bruts : ce n’est pas une dépense de soins par professionnel. Le zoom les décompose par profession.
+
+Correction :
+
+```correction
+```
+
+### 143. Où va l’argent, étape 4 : Les prélèvements obligatoires
+
+<!-- relecture {"f":"data/parcours.json","p":["parcours",5,"etapes",3],"m":"a_valider"} -->
+Emplacement : `data/parcours.json` › `parcours.5.etapes.3` (marque `a_valider`)
+
+- [ ] validé
+
+**`titre`**
+
+<!-- champ ["titre"] -->
+> Les prélèvements obligatoires
+
+Correction :
+
+```correction
+```
+
+**`texte`**
+
+<!-- champ ["texte"] -->
+> Les prélèvements obligatoires ({prelev}) se décomposent en cotisations patronales ({cot_employeurs}) et impôts et taxes ({impots}), dont environ {hop_impots} versés par les hôpitaux publics et les ESPIC, surtout au titre de la taxe sur les salaires. Les cotisations personnelles des libéraux restent dans leurs revenus, comme les cotisations salariales dans les salaires bruts.
+
+Correction :
+
+```correction
+```
+
+### 144. Les fonctionnalités, étape 2 : Zoomer et remonter
 
 <!-- relecture {"f":"data/parcours.json","p":["parcours",6,"etapes",1],"m":"a_valider"} -->
 Emplacement : `data/parcours.json` › `parcours.6.etapes.1` (marque `a_valider`)
@@ -4511,7 +4599,7 @@ Correction :
 ```correction
 ```
 
-### 141. Les fonctionnalités, étape 7 : Les fenêtres « i » des indicateurs
+### 145. Les fonctionnalités, étape 7 : Les fenêtres « i » des indicateurs
 
 <!-- relecture {"f":"data/parcours.json","p":["parcours",6,"etapes",6],"m":"a_valider"} -->
 Emplacement : `data/parcours.json` › `parcours.6.etapes.6` (marque `a_valider`)
@@ -4538,7 +4626,34 @@ Correction :
 ```correction
 ```
 
-### 142. Quelles pathologies coûtent le plus à l’assurance maladie, tous régimes ?, étape 1 : Les dépenses par pathologie
+### 146. Que reversent les offreurs en cotisations et en impôts ?, étape 1 : Les prélèvements obligatoires
+
+<!-- relecture {"f":"data/parcours.json","p":["parcours",32,"etapes",0],"m":"a_valider"} -->
+Emplacement : `data/parcours.json` › `parcours.32.etapes.0` (marque `a_valider`)
+
+- [ ] validé
+
+**`titre`**
+
+<!-- champ ["titre"] -->
+> Les prélèvements obligatoires
+
+Correction :
+
+```correction
+```
+
+**`texte`**
+
+<!-- champ ["texte"] -->
+> Le zoom sur les prélèvements obligatoires ({prelev}) les décompose : cotisations patronales ({cot_employeurs}), impôts et taxes ({impots}). Les salaires restent bruts : les cotisations salariales et la CSG sont comptées avec eux ; de même, les revenus libéraux sont comptés avant cotisations sociales personnelles.
+
+Correction :
+
+```correction
+```
+
+### 147. Quelles pathologies coûtent le plus à l’assurance maladie, tous régimes ?, étape 1 : Les dépenses par pathologie
 
 <!-- relecture {"f":"data/parcours.json","p":["parcours",36,"etapes",0],"m":"a_valider"} -->
 Emplacement : `data/parcours.json` › `parcours.36.etapes.0` (marque `a_valider`)
@@ -4567,7 +4682,7 @@ Correction :
 
 ## Aide des gestes
 
-### 143. Geste : Survol ou Tab
+### 148. Geste : Survol ou Tab
 
 <!-- relecture {"f":"data/textes.json","p":["aide","gestes",0],"m":"a_valider"} -->
 Emplacement : `data/textes.json` › `aide.gestes.0` (marque `a_valider`)
@@ -4594,7 +4709,7 @@ Correction :
 ```correction
 ```
 
-### 144. Geste : Titre d’une colonne marqué d’un chevron
+### 149. Geste : Titre d’une colonne marqué d’un chevron
 
 <!-- relecture {"f":"data/textes.json","p":["aide","gestes",4],"m":"a_valider"} -->
 Emplacement : `data/textes.json` › `aide.gestes.4` (marque `a_valider`)
@@ -4623,14 +4738,14 @@ Correction :
 
 ## Documentation
 
-### 145. Cartographie des données : page entière (note « texte provisoire »)
+### 150. Cartographie des données : page entière (note « texte provisoire »)
 
 <!-- relecture {"f":"cartographie.html","m":"note-provisoire"} -->
 Emplacement : `cartographie.html`, note `<p class="note provisoire">` (« Ce texte est provisoire : il attend la validation de l’auteur. ») : la valider retire la note de la page.
 
 - [ ] validé
 
-### 146. Guide d’utilisation : paragraphe n° 1 à valider
+### 151. Guide d’utilisation : paragraphe n° 1 à valider
 
 <!-- relecture {"f":"guide.html","m":"data-a-valider","e":"8d437d73"} -->
 Emplacement : `guide.html`, élément `<p data-a-valider>` n° 1 de la page
@@ -4647,7 +4762,7 @@ Correction :
 ```correction
 ```
 
-### 147. Guide d’utilisation : paragraphe n° 2 à valider
+### 152. Guide d’utilisation : paragraphe n° 2 à valider
 
 <!-- relecture {"f":"guide.html","m":"data-a-valider","e":"64c7dfd8"} -->
 Emplacement : `guide.html`, élément `<p data-a-valider>` n° 2 de la page
@@ -4664,7 +4779,7 @@ Correction :
 ```correction
 ```
 
-### 148. Guide d’utilisation : paragraphe n° 3 à valider
+### 153. Guide d’utilisation : paragraphe n° 3 à valider
 
 <!-- relecture {"f":"guide.html","m":"data-a-valider","e":"ae75b1e9"} -->
 Emplacement : `guide.html`, élément `<p data-a-valider>` n° 3 de la page
@@ -4681,7 +4796,7 @@ Correction :
 ```correction
 ```
 
-### 149. Guide d’utilisation : paragraphe n° 4 à valider
+### 154. Guide d’utilisation : paragraphe n° 4 à valider
 
 <!-- relecture {"f":"guide.html","m":"data-a-valider","e":"9333c7b7"} -->
 Emplacement : `guide.html`, élément `<p data-a-valider>` n° 4 de la page
@@ -4698,7 +4813,7 @@ Correction :
 ```correction
 ```
 
-### 150. Guide d’utilisation : paragraphe n° 5 à valider
+### 155. Guide d’utilisation : paragraphe n° 5 à valider
 
 <!-- relecture {"f":"guide.html","m":"data-a-valider","e":"1b6309f4"} -->
 Emplacement : `guide.html`, élément `<p data-a-valider>` n° 5 de la page
@@ -4715,7 +4830,7 @@ Correction :
 ```correction
 ```
 
-### 151. Guide d’utilisation : paragraphe n° 6 à valider
+### 156. Guide d’utilisation : paragraphe n° 6 à valider
 
 <!-- relecture {"f":"guide.html","m":"data-a-valider","e":"886939ad"} -->
 Emplacement : `guide.html`, élément `<p data-a-valider>` n° 6 de la page
@@ -4732,7 +4847,7 @@ Correction :
 ```correction
 ```
 
-### 152. Guide d’utilisation : paragraphe n° 7 à valider
+### 157. Guide d’utilisation : paragraphe n° 7 à valider
 
 <!-- relecture {"f":"guide.html","m":"data-a-valider","e":"d0559d65"} -->
 Emplacement : `guide.html`, élément `<p data-a-valider>` n° 7 de la page
@@ -4749,7 +4864,7 @@ Correction :
 ```correction
 ```
 
-### 153. Guide d’utilisation : paragraphe n° 8 à valider
+### 158. Guide d’utilisation : paragraphe n° 8 à valider
 
 <!-- relecture {"f":"guide.html","m":"data-a-valider","e":"a3d62700"} -->
 Emplacement : `guide.html`, élément `<p data-a-valider>` n° 8 de la page
@@ -4766,7 +4881,7 @@ Correction :
 ```correction
 ```
 
-### 154. Guide d’utilisation : paragraphe n° 9 à valider
+### 159. Guide d’utilisation : paragraphe n° 9 à valider
 
 <!-- relecture {"f":"guide.html","m":"data-a-valider","e":"788899e5"} -->
 Emplacement : `guide.html`, élément `<p data-a-valider>` n° 9 de la page
@@ -4783,7 +4898,7 @@ Correction :
 ```correction
 ```
 
-### 155. Guide d’utilisation : paragraphe n° 10 à valider
+### 160. Guide d’utilisation : paragraphe n° 10 à valider
 
 <!-- relecture {"f":"guide.html","m":"data-a-valider","e":"ae8ec936"} -->
 Emplacement : `guide.html`, élément `<p data-a-valider>` n° 10 de la page
@@ -4800,7 +4915,7 @@ Correction :
 ```correction
 ```
 
-### 156. Guide d’utilisation : paragraphe n° 11 à valider
+### 161. Guide d’utilisation : paragraphe n° 11 à valider
 
 <!-- relecture {"f":"guide.html","m":"data-a-valider","e":"cc1e64be"} -->
 Emplacement : `guide.html`, élément `<p data-a-valider>` n° 11 de la page
@@ -4817,9 +4932,9 @@ Correction :
 ```correction
 ```
 
-### 157. Guide d’utilisation : paragraphe n° 12 à valider
+### 162. Guide d’utilisation : paragraphe n° 12 à valider
 
-<!-- relecture {"f":"guide.html","m":"data-a-valider","e":"ca844c1f"} -->
+<!-- relecture {"f":"guide.html","m":"data-a-valider","e":"a9ccb046"} -->
 Emplacement : `guide.html`, élément `<p data-a-valider>` n° 12 de la page
 
 - [ ] validé
@@ -4827,14 +4942,14 @@ Emplacement : `guide.html`, élément `<p data-a-valider>` n° 12 de la page
 **`html`**
 
 <!-- champ ["html"] -->
-> <strong>Professionnels.</strong> La case « Professionnels », dans le groupe « Par métier », ouvre la vue de la rémunération par métier : les salaires versés et les revenus libéraux tirés des honoraires dans la CSBM, regroupés par métier, quels que soient le statut, le lieu et le mode d’exercice. Elle se lit de gauche à droite : qui paie, puis où et comment les professionnels exercent (colonne « Lieu et mode d’exercice » : hôpitaux, cliniques, cabinets libéraux, officines…), puis quel métier (colonne « Métiers (tous modes d’exercice) »). La fenêtre « i » « Professionnels » relie une carte des départements ou des régions, une courbe et un tableau : choisir une profession, un mode d’exercice (ensemble, libéral ou mixte, salarié), un indicateur (effectif, densité pour cent mille habitants ou tendance de la densité) et une période ; cliquer un territoire affiche sa courbe et son tableau, « France entière » revient à l’ensemble. Les ruptures de série sont signalées sous la carte.
+> <strong>Professionnels.</strong> La case « Professionnels », dans le groupe « Par métier », ouvre la vue de la rémunération par métier : les salaires bruts versés et les revenus libéraux tirés des honoraires dans la CSBM, avant cotisations sociales personnelles, regroupés par métier, quels que soient le statut, le lieu et le mode d’exercice. Elle se lit de gauche à droite : qui paie, puis où et comment les professionnels exercent (colonne « Lieu et mode d’exercice » : hôpitaux, cliniques, cabinets libéraux, officines…), puis quel métier (colonne « Métiers (tous modes d’exercice) »). La fenêtre « i » « Professionnels » relie une carte des départements ou des régions, une courbe et un tableau : choisir une profession, un mode d’exercice (ensemble, libéral ou mixte, salarié), un indicateur (effectif, densité pour cent mille habitants ou tendance de la densité) et une période ; cliquer un territoire affiche sa courbe et son tableau, « France entière » revient à l’ensemble. Les ruptures de série sont signalées sous la carte.
 
 Correction :
 
 ```correction
 ```
 
-### 158. Guide d’utilisation : paragraphe n° 13 à valider
+### 163. Guide d’utilisation : paragraphe n° 13 à valider
 
 <!-- relecture {"f":"guide.html","m":"data-a-valider","e":"e7813422"} -->
 Emplacement : `guide.html`, élément `<p data-a-valider>` n° 13 de la page
@@ -4851,10 +4966,27 @@ Correction :
 ```correction
 ```
 
-### 159. Guide d’utilisation : paragraphe n° 14 à valider
+### 164. Guide d’utilisation : paragraphe n° 14 à valider
+
+<!-- relecture {"f":"guide.html","m":"data-a-valider","e":"006e1479"} -->
+Emplacement : `guide.html`, élément `<p data-a-valider>` n° 14 de la page
+
+- [ ] validé
+
+**`html`**
+
+<!-- champ ["html"] -->
+> <strong>À savoir.</strong> Le détail se fait d’un niveau par rapport à la vue affichée : vue d’ensemble, vue filtrée (le niveau du bloc filtré) ou zoom (les composantes du bloc zoomé cèdent la place aux leurs). Un titre grisé signale qu’il n’existe pas de niveau plus fin dans la vue : pour aller plus loin, zoomer ou filtrer. Le détail des financeurs sépare le régime général et les régimes intégrés, les régimes agricoles, les régimes spéciaux, l’État et les collectivités, et les organismes complémentaires par famille (mutuelles, institutions de prévoyance, entreprises d’assurance) ; les ménages restent un seul bloc. Le détail des offreurs distingue les types d’offreurs, par exemple les catégories d’établissements hospitaliers (CHU et CHR, centres hospitaliers, cliniques privées) ; une famille d’un seul type détaillé en catégories montre ces catégories : ESPIC hors CLCC et CLCC, ambulances et VSL, taxis conventionnés. Le détail des destinations sépare chaque famille en ses destinations, par exemple les prélèvements obligatoires en cotisations patronales et impôts et taxes (les cotisations personnelles des libéraux restent dans leurs revenus, comptés avant cotisations, comme les salaires sont comptés bruts). Les niveaux plus fins (organismes, régimes, spécialités) s’ouvrent en zoomant ou en filtrant (voir <a href="#niveaux">niveaux de détail des offreurs</a> et <a href="#niveaux-financeurs">des financeurs</a>). Les totaux restent identiques à tous les niveaux. Le détail porte sur la CSBM, et sur les offreurs en DCSi. Dans l’image exportée, les titres redeviennent de simples titres.
+
+Correction :
+
+```correction
+```
+
+### 165. Guide d’utilisation : paragraphe n° 15 à valider
 
 <!-- relecture {"f":"guide.html","m":"data-a-valider","e":"e223c8a4"} -->
-Emplacement : `guide.html`, élément `<p data-a-valider>` n° 14 de la page
+Emplacement : `guide.html`, élément `<p data-a-valider>` n° 15 de la page
 
 - [ ] validé
 
@@ -4868,10 +5000,10 @@ Correction :
 ```correction
 ```
 
-### 160. Guide d’utilisation : paragraphe n° 15 à valider
+### 166. Guide d’utilisation : paragraphe n° 16 à valider
 
 <!-- relecture {"f":"guide.html","m":"data-a-valider","e":"6deecc7f"} -->
-Emplacement : `guide.html`, élément `<p data-a-valider>` n° 15 de la page
+Emplacement : `guide.html`, élément `<p data-a-valider>` n° 16 de la page
 
 - [ ] validé
 
@@ -4885,10 +5017,10 @@ Correction :
 ```correction
 ```
 
-### 161. Guide d’utilisation : paragraphe n° 16 à valider
+### 167. Guide d’utilisation : paragraphe n° 17 à valider
 
 <!-- relecture {"f":"guide.html","m":"data-a-valider","e":"a6e3a1f1"} -->
-Emplacement : `guide.html`, élément `<dd data-a-valider>` n° 16 de la page
+Emplacement : `guide.html`, élément `<dd data-a-valider>` n° 17 de la page
 
 - [ ] validé
 
@@ -4902,10 +5034,10 @@ Correction :
 ```correction
 ```
 
-### 162. Guide d’utilisation : paragraphe n° 17 à valider
+### 168. Guide d’utilisation : paragraphe n° 18 à valider
 
 <!-- relecture {"f":"guide.html","m":"data-a-valider","e":"2b3c1fcc"} -->
-Emplacement : `guide.html`, élément `<p data-a-valider>` n° 17 de la page
+Emplacement : `guide.html`, élément `<p data-a-valider>` n° 18 de la page
 
 - [ ] validé
 
@@ -4919,10 +5051,46 @@ Correction :
 ```correction
 ```
 
-### 163. Plan du site : page entière (note « texte provisoire »)
+### 169. Plan du site : page entière (note « texte provisoire »)
 
 <!-- relecture {"f":"plan-du-site.html","m":"note-provisoire"} -->
 Emplacement : `plan-du-site.html`, note `<p class="note provisoire">` (« Ce texte est provisoire : il attend la validation de l’auteur. ») : la valider retire la note de la page.
 
 - [ ] validé
+
+## Autres textes
+
+### 170. data/textes.json › fiches.familles.revenus
+
+<!-- relecture {"f":"data/textes.json","p":["fiches","familles","revenus"],"m":"a_valider"} -->
+Emplacement : `data/textes.json` › `fiches.familles.revenus` (marque `a_valider`)
+
+- [ ] validé
+
+**`texte`**
+
+<!-- champ ["texte"] -->
+> Revenus des professionnels libéraux : recettes moins charges professionnelles, avant cotisations sociales personnelles et impôt sur le revenu, comme le revenu mixte de la comptabilité nationale et comme les salaires, comptés bruts ; pour les sociétés (laboratoires, transporteurs, opticiens, distributeurs), résultat courant avant impôts. Calculés à partir des comptes Ésane de l’Insee. Les revenus moyens publiés (DREES, caisses de retraite) sont, eux, nets des cotisations sociales : ils ne se comparent pas directement à ces montants.
+
+Correction :
+
+```correction
+```
+
+### 171. data/textes.json › fiches.familles.prelevements
+
+<!-- relecture {"f":"data/textes.json","p":["fiches","familles","prelevements"],"m":"a_valider"} -->
+Emplacement : `data/textes.json` › `fiches.familles.prelevements` (marque `a_valider`)
+
+- [ ] validé
+
+**`texte`**
+
+<!-- champ ["texte"] -->
+> Cotisations patronales sur les salaires versés, impôts et taxes nets de subventions (taxe sur les salaires, cotisation foncière des entreprises…) ; pour les cliniques, les impôts sur les bénéfices sont rangés avec les impôts et taxes. Les salaires sont comptés bruts : les cotisations salariales et la CSG des salariés sont comprises dans les salaires, et non ici ; de même, les cotisations sociales personnelles des libéraux sont comprises dans leurs revenus. Pour les hôpitaux publics et les ESPIC, les comptes de la santé ne publient les impôts et taxes (taxe sur les salaires surtout) qu’avec les autres charges : leur part est estimée d’après les comptes des hôpitaux publics. Flux qui retourne en partie au financement du système.
+
+Correction :
+
+```correction
+```
 

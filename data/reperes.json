@@ -3812,6 +3812,20 @@
       "territoire": "france_entiere",
       "temps": "annee"
     },
+    "drees_revenu_liberal": {
+      "population": "liberaux_conventionnes_70_ans",
+      "activite": "revenu_apres_charges_et_cotisations",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "carmf_rnai": {
+      "population": "medecins_cotisants_carmf",
+      "activite": "revenu_declare_caisse_retraite",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
     "ccss_branche_maladie": {
       "population": "assures_puma",
       "activite": "charges_branche_maladie",
@@ -3888,6 +3902,26 @@
         "defaut": ["etablissements", "activite"]
       },
       "declaration": "drees_es_finances_cliniques",
+      "a_valider": true
+    },
+    "revenu_liberal_moyen": {
+      "textes": {
+        "defaut": "repère : revenu moyen par professionnel conventionné, après charges et cotisations sociales personnelles, avant impôt sur le revenu (DREES) ; le montant du bloc compte les revenus avant cotisations personnelles."
+      },
+      "dimensions": {
+        "defaut": ["population", "activite"]
+      },
+      "declaration": "drees_revenu_liberal",
+      "a_valider": true
+    },
+    "rnai": {
+      "textes": {
+        "defaut": "repère : revenu déclaré à la caisse de retraite des médecins (bénéfices, revenus de gérance, primes Madelin), par cotisant ; il ne se rapporte pas au montant du bloc, compté avant cotisations personnelles."
+      },
+      "dimensions": {
+        "defaut": ["population", "activite"]
+      },
+      "declaration": "carmf_rnai",
       "a_valider": true
     },
     "depassements": {

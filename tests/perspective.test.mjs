@@ -147,7 +147,7 @@ test('recherche : chaque nœud des vues, et chaque secteur conventionnel, a une 
   // termes demandés par l'auteur (ajouts des versions 0.51.0 à 0.54.0)
   const ix = indexDesEntites(modele, donnees, Y);
   const ids = q => rechercher(ix, q).map(e => e.id);
-  for (const [q, id] of [['secteur 2', 'agg_med@s2o'], ['Optam', 'agg_med@s2o'], ['secteur 1', 'agg_med@s1'], ['dépassements', 'agg_med@s2n'], ['taxe sur les salaires', 'impots_production'], ['cotisations patronales', 'cot_employeurs'], ['cotisations des libéraux', 'cot_liberaux'], ['MEP', 'mg_mep'], ['médico-social', 'mediso'], ['médecine du travail', 'entreprises']]) {
+  for (const [q, id] of [['secteur 2', 'agg_med@s2o'], ['Optam', 'agg_med@s2o'], ['secteur 1', 'agg_med@s1'], ['dépassements', 'agg_med@s2n'], ['taxe sur les salaires', 'impots_production'], ['cotisations patronales', 'cot_employeurs'], ['cotisations des libéraux', 'agg_revenus'], ['MEP', 'mg_mep'], ['médico-social', 'mediso'], ['médecine du travail', 'entreprises']]) {
     assert.ok(ids(q).includes(id), `« ${q} » → ${id}`);
   }
 });

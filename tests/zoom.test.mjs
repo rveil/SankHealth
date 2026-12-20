@@ -171,8 +171,8 @@ test('remonter : fil d’Ariane (niveau quitté sélectionné) ; clic dans le vi
   assert.equal(r.selection, null);
   assert.equal(r.detailler, true);
   // fil d'Ariane : la famille zoomée, la destination quittée sélectionnée
-  assert.deepEqual(cheminDe(M, 'cot_liberaux').map(c => c.id), ['agg_prelev', 'cot_liberaux']);
-  assert.deepEqual(etatRemonter(M, avec({ entite: 'cot_liberaux', isoler: true }), 'agg_prelev'), { entite: 'agg_prelev', isoler: true, detailler: true, modes: false, selection: 'cot_liberaux' });
+  assert.deepEqual(cheminDe(M, 'impots_production').map(c => c.id), ['agg_prelev', 'impots_production']);
+  assert.deepEqual(etatRemonter(M, avec({ entite: 'impots_production', isoler: true }), 'agg_prelev'), { entite: 'agg_prelev', isoler: true, detailler: true, modes: false, selection: 'impots_production' });
   assert.deepEqual(VUE_ENSEMBLE, { entite: null, isoler: false, detailler: false, modes: false, secteurs: false, intermediaires: false, selection: null });
 });
 

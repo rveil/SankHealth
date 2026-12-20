@@ -30,7 +30,6 @@
     {"id": "bien_dm", "libelle": "Dispositifs médicaux finis", "famille": "biens"},
     {"id": "bien_consommables", "libelle": "Consommables médicaux", "famille": "biens"},
     {"id": "cot_employeurs", "libelle": "Cotisations patronales", "famille": "prelevements"},
-    {"id": "cot_liberaux", "libelle": "Cotisations des libéraux", "famille": "prelevements"},
     {"id": "impots_production", "libelle": "Impôts et taxes", "famille": "prelevements"},
     {"id": "amortissements", "libelle": "Amortissements et provisions", "famille": "autres"},
     {"id": "autres", "libelle": "Résultat et autres charges", "famille": "autres"}
@@ -307,15 +306,15 @@
           "fourchette": {"sal_prive": [0.047728, 0.071592], "cot_employeurs": [0.01866, 0.02799]}
         },
         {
-          "valeurs": {"rev_mg": 0.448176, "cot_liberaux": 0.192076},
+          "valeurs": {"rev_mg": 0.640252},
           "unite": "part",
           "annee": 2023,
           "statut": "estime",
           "source": "insee_esane_2023",
           "reference": "Ésane 2023, principales caractéristiques au niveau sous-classe, ligne 1461 (8621Z — Activité des médecins généralistes)",
           "date_controle": "2026-12-08",
-          "methode": "Revenu du praticien avant cotisations personnelles = frais de personnel − coût des salariés + résultat courant avant impôts = 64,0 % du chiffre d'affaires (Ésane comptabilise les cotisations personnelles de l'exploitant dans les frais de personnel, et la rémunération des gérants de sociétés d'exercice dans les salaires). Cotisations personnelles supposées égales à 30,0 % de ce revenu (fourchette 25,0 % à 35,0 %) ; le reste est le revenu, avant impôt sur le revenu.",
-          "fourchette": {"rev_mg": [0.405376, 0.492637], "cot_liberaux": [0.155914, 0.229897]}
+          "methode": "Revenu du praticien avant cotisations sociales personnelles = frais de personnel − coût des salariés + résultat courant avant impôts = 64,0 % du chiffre d'affaires (Ésane comptabilise les cotisations personnelles de l'exploitant dans les frais de personnel, et la rémunération des gérants de sociétés d'exercice dans les salaires). Recettes moins charges professionnelles, avant cotisations sociales personnelles et impôt sur le revenu, comme le revenu mixte de la comptabilité nationale (version 0.81) ; fourchette : celle du coût des salariés.",
+          "fourchette": {"rev_mg": [0.623655, 0.656849]}
         }
       ],
       "annee": 2023
@@ -358,15 +357,15 @@
           "fourchette": {"sal_prive": [0.038943, 0.058414], "cot_employeurs": [0.015225, 0.022837]}
         },
         {
-          "valeurs": {"rev_ms": 0.436512, "cot_liberaux": 0.187076},
+          "valeurs": {"rev_ms": 0.623588},
           "unite": "part",
           "annee": 2023,
           "statut": "estime",
           "source": "insee_esane_2023",
           "reference": "Ésane 2023, principales caractéristiques au niveau sous-classe, ligne 1462 (8622 — Activité des médecins spécialistes (8622A à C))",
           "date_controle": "2026-12-08",
-          "methode": "Revenu du praticien avant cotisations personnelles = frais de personnel − coût des salariés + résultat courant avant impôts = 62,4 % du chiffre d'affaires (Ésane comptabilise les cotisations personnelles de l'exploitant dans les frais de personnel, et la rémunération des gérants de sociétés d'exercice dans les salaires). Cotisations personnelles supposées égales à 30,0 % de ce revenu (fourchette 25,0 % à 35,0 %) ; le reste est le revenu, avant impôt sur le revenu.",
-          "fourchette": {"rev_ms": [0.39653, 0.477847], "cot_liberaux": [0.152511, 0.222995]}
+          "methode": "Revenu du praticien avant cotisations sociales personnelles = frais de personnel − coût des salariés + résultat courant avant impôts = 62,4 % du chiffre d'affaires (Ésane comptabilise les cotisations personnelles de l'exploitant dans les frais de personnel, et la rémunération des gérants de sociétés d'exercice dans les salaires). Recettes moins charges professionnelles, avant cotisations sociales personnelles et impôt sur le revenu, comme le revenu mixte de la comptabilité nationale (version 0.81) ; fourchette : celle du coût des salariés.",
+          "fourchette": {"rev_ms": [0.610046, 0.63713]}
         }
       ],
       "annee": 2023
@@ -409,15 +408,15 @@
           "fourchette": {"sal_prive": [0.00526, 0.00789], "cot_employeurs": [0.002056, 0.003085]}
         },
         {
-          "valeurs": {"rev_ide": 0.483884, "cot_liberaux": 0.207379},
+          "valeurs": {"rev_ide": 0.691263},
           "unite": "part",
           "annee": 2023,
           "statut": "estime",
           "source": "insee_esane_2023",
           "reference": "Ésane 2023, principales caractéristiques au niveau sous-classe, ligne 1473 (8690D — Activités des infirmiers et des sages-femmes)",
           "date_controle": "2026-12-08",
-          "methode": "Revenu du praticien avant cotisations personnelles = frais de personnel − coût des salariés + résultat courant avant impôts = 69,1 % du chiffre d'affaires (Ésane comptabilise les cotisations personnelles de l'exploitant dans les frais de personnel, et la rémunération des gérants de sociétés d'exercice dans les salaires). Cotisations personnelles supposées égales à 30,0 % de ce revenu (fourchette 25,0 % à 35,0 %) ; le reste est le revenu, avant impôt sur le revenu.",
-          "fourchette": {"rev_ide": [0.448132, 0.519819], "cot_liberaux": [0.172359, 0.242582]}
+          "methode": "Revenu du praticien avant cotisations sociales personnelles = frais de personnel − coût des salariés + résultat courant avant impôts = 69,1 % du chiffre d'affaires (Ésane comptabilise les cotisations personnelles de l'exploitant dans les frais de personnel, et la rémunération des gérants de sociétés d'exercice dans les salaires). Recettes moins charges professionnelles, avant cotisations sociales personnelles et impôt sur le revenu, comme le revenu mixte de la comptabilité nationale (version 0.81) ; fourchette : celle du coût des salariés.",
+          "fourchette": {"rev_ide": [0.689434, 0.693092]}
         }
       ],
       "annee": 2023
@@ -460,15 +459,15 @@
           "fourchette": {"sal_prive": [0.00526, 0.00789], "cot_employeurs": [0.002056, 0.003085]}
         },
         {
-          "valeurs": {"rev_autres_ps": 0.483884, "cot_liberaux": 0.207379},
+          "valeurs": {"rev_autres_ps": 0.691263},
           "unite": "part",
           "annee": 2023,
           "statut": "estime",
           "source": "insee_esane_2023",
           "reference": "Ésane 2023, principales caractéristiques au niveau sous-classe, ligne 1473 (8690D — Activités des infirmiers et des sages-femmes)",
           "date_controle": "2026-12-08",
-          "methode": "Revenu du praticien avant cotisations personnelles = frais de personnel − coût des salariés + résultat courant avant impôts = 69,1 % du chiffre d'affaires (Ésane comptabilise les cotisations personnelles de l'exploitant dans les frais de personnel, et la rémunération des gérants de sociétés d'exercice dans les salaires). Cotisations personnelles supposées égales à 30,0 % de ce revenu (fourchette 25,0 % à 35,0 %) ; le reste est le revenu, avant impôt sur le revenu.",
-          "fourchette": {"rev_autres_ps": [0.448132, 0.519819], "cot_liberaux": [0.172359, 0.242582]}
+          "methode": "Revenu du praticien avant cotisations sociales personnelles = frais de personnel − coût des salariés + résultat courant avant impôts = 69,1 % du chiffre d'affaires (Ésane comptabilise les cotisations personnelles de l'exploitant dans les frais de personnel, et la rémunération des gérants de sociétés d'exercice dans les salaires). Recettes moins charges professionnelles, avant cotisations sociales personnelles et impôt sur le revenu, comme le revenu mixte de la comptabilité nationale (version 0.81) ; fourchette : celle du coût des salariés.",
+          "fourchette": {"rev_autres_ps": [0.689434, 0.693092]}
         }
       ],
       "annee": 2023
@@ -511,15 +510,15 @@
           "fourchette": {"sal_prive": [0.005653, 0.008479], "cot_employeurs": [0.00221, 0.003315]}
         },
         {
-          "valeurs": {"rev_mk": 0.425938, "cot_liberaux": 0.182545},
+          "valeurs": {"rev_mk": 0.608483},
           "unite": "part",
           "annee": 2023,
           "statut": "estime",
           "source": "insee_esane_2023",
           "reference": "Ésane 2023, principales caractéristiques au niveau sous-classe, ligne 1474 (8690E — Activités des professionnels de la rééducation, de l'appareillage et des pédicures-podologues)",
           "date_controle": "2026-12-08",
-          "methode": "Revenu du praticien avant cotisations personnelles = frais de personnel − coût des salariés + résultat courant avant impôts = 60,8 % du chiffre d'affaires (Ésane comptabilise les cotisations personnelles de l'exploitant dans les frais de personnel, et la rémunération des gérants de sociétés d'exercice dans les salaires). Cotisations personnelles supposées égales à 30,0 % de ce revenu (fourchette 25,0 % à 35,0 %) ; le reste est le revenu, avant impôt sur le revenu.",
-          "fourchette": {"rev_mk": [0.394236, 0.457836], "cot_liberaux": [0.151629, 0.213657]}
+          "methode": "Revenu du praticien avant cotisations sociales personnelles = frais de personnel − coût des salariés + résultat courant avant impôts = 60,8 % du chiffre d'affaires (Ésane comptabilise les cotisations personnelles de l'exploitant dans les frais de personnel, et la rémunération des gérants de sociétés d'exercice dans les salaires). Recettes moins charges professionnelles, avant cotisations sociales personnelles et impôt sur le revenu, comme le revenu mixte de la comptabilité nationale (version 0.81) ; fourchette : celle du coût des salariés.",
+          "fourchette": {"rev_mk": [0.606517, 0.610448]}
         }
       ],
       "annee": 2023
@@ -562,15 +561,15 @@
           "fourchette": {"sal_prive": [0.005653, 0.008479], "cot_employeurs": [0.00221, 0.003315]}
         },
         {
-          "valeurs": {"rev_autres_ps": 0.425938, "cot_liberaux": 0.182545},
+          "valeurs": {"rev_autres_ps": 0.608483},
           "unite": "part",
           "annee": 2023,
           "statut": "estime",
           "source": "insee_esane_2023",
           "reference": "Ésane 2023, principales caractéristiques au niveau sous-classe, ligne 1474 (8690E — Activités des professionnels de la rééducation, de l'appareillage et des pédicures-podologues)",
           "date_controle": "2026-12-08",
-          "methode": "Revenu du praticien avant cotisations personnelles = frais de personnel − coût des salariés + résultat courant avant impôts = 60,8 % du chiffre d'affaires (Ésane comptabilise les cotisations personnelles de l'exploitant dans les frais de personnel, et la rémunération des gérants de sociétés d'exercice dans les salaires). Cotisations personnelles supposées égales à 30,0 % de ce revenu (fourchette 25,0 % à 35,0 %) ; le reste est le revenu, avant impôt sur le revenu.",
-          "fourchette": {"rev_autres_ps": [0.394236, 0.457836], "cot_liberaux": [0.151629, 0.213657]}
+          "methode": "Revenu du praticien avant cotisations sociales personnelles = frais de personnel − coût des salariés + résultat courant avant impôts = 60,8 % du chiffre d'affaires (Ésane comptabilise les cotisations personnelles de l'exploitant dans les frais de personnel, et la rémunération des gérants de sociétés d'exercice dans les salaires). Recettes moins charges professionnelles, avant cotisations sociales personnelles et impôt sur le revenu, comme le revenu mixte de la comptabilité nationale (version 0.81) ; fourchette : celle du coût des salariés.",
+          "fourchette": {"rev_autres_ps": [0.606517, 0.610448]}
         }
       ],
       "annee": 2023
@@ -613,15 +612,15 @@
           "fourchette": {"sal_prive": [0.060481, 0.090722], "cot_employeurs": [0.023646, 0.035468]}
         },
         {
-          "valeurs": {"rev_dentistes": 0.333615, "cot_liberaux": 0.142978},
+          "valeurs": {"rev_dentistes": 0.476593},
           "unite": "part",
           "annee": 2023,
           "statut": "estime",
           "source": "insee_esane_2023",
           "reference": "Ésane 2023, principales caractéristiques au niveau sous-classe, ligne 1467 (8623Z — Pratique dentaire)",
           "date_controle": "2026-12-08",
-          "methode": "Revenu du praticien avant cotisations personnelles = frais de personnel − coût des salariés + résultat courant avant impôts = 47,7 % du chiffre d'affaires (Ésane comptabilise les cotisations personnelles de l'exploitant dans les frais de personnel, et la rémunération des gérants de sociétés d'exercice dans les salaires). Cotisations personnelles supposées égales à 30,0 % de ce revenu (fourchette 25,0 % à 35,0 %) ; le reste est le revenu, avant impôt sur le revenu.",
-          "fourchette": {"rev_dentistes": [0.296114, 0.373218], "cot_liberaux": [0.11389, 0.174168]}
+          "methode": "Revenu du praticien avant cotisations sociales personnelles = frais de personnel − coût des salariés + résultat courant avant impôts = 47,7 % du chiffre d'affaires (Ésane comptabilise les cotisations personnelles de l'exploitant dans les frais de personnel, et la rémunération des gérants de sociétés d'exercice dans les salaires). Recettes moins charges professionnelles, avant cotisations sociales personnelles et impôt sur le revenu, comme le revenu mixte de la comptabilité nationale (version 0.81) ; fourchette : celle du coût des salariés.",
+          "fourchette": {"rev_dentistes": [0.45556, 0.497623]}
         }
       ],
       "annee": 2023
@@ -652,19 +651,14 @@
       "description": "Indemnisations des professionnels d’après l’enquête de l’IGAS (2026) ; le reste n’est pas ventilé.",
       "composantes": [
         {
-          "valeurs": {"rev_mg": 0.101556, "rev_autres_ps": 0.080444, "cot_liberaux": 0.078},
+          "valeurs": {"rev_mg": 0.14508, "rev_autres_ps": 0.11492},
           "unite": "part",
           "annee": 2023,
           "statut": "estime",
           "source": "igas_cpts_2026",
           "reference": "Rapport IGAS n° 2026-037R : note 72, p. 50 du PDF (« Les indemnisations et rémunérations représentent 26 % des dépenses des CPTS selon les réponses à l’enquête IGAS ») ; professions des présidents de CPTS, p. 40 du PDF ; dépenses de fonctionnement, immobilier et trésorerie, p. 34 à 36 du PDF",
           "date_controle": "2026-12-08",
-          "methode": "Indemnisations et rémunérations des professionnels de santé (temps consacré aux missions, animation, gouvernance) = 26,0 % des dépenses des CPTS (enquête de l’IGAS, juillet 2026). Partage entre professions selon la profession des présidents de CPTS, faute de mieux : médecins généralistes 55,8 % ; autres professions 44,2 % (infirmiers 12,3 %, pharmaciens 9,1 %, masseurs-kinésithérapeutes 8,1 %, autres 14,7 %), regroupées dans les revenus des autres professionnels de santé libéraux. Cotisations personnelles supposées égales à 30,0 % de ces sommes (fourchette 25,0 % à 35,0 %), comme pour les autres professionnels libéraux.",
-          "fourchette": {
-            "rev_mg": [0.094302, 0.10881],
-            "rev_autres_ps": [0.074698, 0.08619],
-            "cot_liberaux": [0.065, 0.091]
-          }
+          "methode": "Indemnisations et rémunérations des professionnels de santé (temps consacré aux missions, animation, gouvernance) = 26,0 % des dépenses des CPTS (enquête de l’IGAS, juillet 2026), comptées en revenus avant cotisations sociales personnelles (version 0.81). Partage entre professions selon la profession des présidents de CPTS, faute de mieux : médecins généralistes 55,8 % ; autres professions 44,2 % (infirmiers 12,3 %, pharmaciens 9,1 %, masseurs-kinésithérapeutes 8,1 %, autres 14,7 %), regroupées dans les revenus des autres professionnels de santé libéraux."
         },
         {
           "valeurs": {"autres": 0.74},
@@ -924,15 +918,15 @@
           "fourchette": {"sal_prive": [0.071477, 0.107216], "cot_employeurs": [0.027945, 0.041917]}
         },
         {
-          "valeurs": {"rev_pharma": 0.064204, "cot_liberaux": 0.027516},
+          "valeurs": {"rev_pharma": 0.09172},
           "unite": "part",
           "annee": 2023,
           "statut": "estime",
           "source": "insee_esane_2023",
           "reference": "Ésane 2023, principales caractéristiques au niveau sous-classe, ligne 1010 (4773Z — Commerce de détail de produits pharmaceutiques en magasin spécialisé)",
           "date_controle": "2026-12-08",
-          "methode": "Revenu du praticien avant cotisations personnelles = frais de personnel − coût des salariés + résultat courant avant impôts = 9,2 % du chiffre d'affaires (Ésane comptabilise les cotisations personnelles de l'exploitant dans les frais de personnel, et la rémunération des gérants de sociétés d'exercice dans les salaires). Cotisations personnelles supposées égales à 30,0 % de ce revenu (fourchette 25,0 % à 35,0 %) ; le reste est le revenu, avant impôt sur le revenu.",
-          "fourchette": {"rev_pharma": [0.043462, 0.087431], "cot_liberaux": [0.016716, 0.040801]}
+          "methode": "Revenu du praticien avant cotisations sociales personnelles = frais de personnel − coût des salariés + résultat courant avant impôts = 9,2 % du chiffre d'affaires (Ésane comptabilise les cotisations personnelles de l'exploitant dans les frais de personnel, et la rémunération des gérants de sociétés d'exercice dans les salaires). Recettes moins charges professionnelles, avant cotisations sociales personnelles et impôt sur le revenu, comme le revenu mixte de la comptabilité nationale (version 0.81) ; fourchette : celle du coût des salariés.",
+          "fourchette": {"rev_pharma": [0.066864, 0.116575]}
         }
       ],
       "annee": 2023
