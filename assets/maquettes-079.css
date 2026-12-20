@@ -1,0 +1,104 @@
+/* Maquettes de la version 0.79 (temporaire, à retirer avant fusion) : bandeau des périmètres et
+   fenêtre « i ». Chargée par src/main.js seulement avec « ?maquette=a », « b » ou « c ». Aucun
+   contenu, donnée ni libellé n'est changé, hors les rubriques de la fenêtre et les liens d'accès.
+
+   A — cases sans pastille, familles en panneaux, « i » dans la bande, lien « Tout savoir » ;
+       fenêtre : onglets des indicateurs, puis rubriques en sous-onglets.
+   B — pastilles à contour discret (actives à l'accent), familles séparées par des filets, lien
+       « Données et cartes » dans la bande ; fenêtre : navigation verticale à gauche.
+   C — cases en cartes, « i » du périmètre dans la bande ; fenêtre : rubriques en contrôle segmenté. */
+
+/* ================= Commun : rubriques de la fenêtre « i » ================= */
+:root[data-maquette] .hf-indicateur-fenetre .tete .hf-info-onglets { margin-bottom: 0; border-bottom: 1px solid var(--line); }
+:root[data-maquette] .hf-info-sous-onglets { display: flex; gap: 2px; margin: 8px 0 -14px; overflow-x: auto; scrollbar-width: none; }
+:root[data-maquette] .hf-sous-onglet {
+  flex: none; font: inherit; font-size: 12.5px; font-weight: 600; padding: 6px 12px; min-height: 32px; border: 0; border-bottom: 3px solid transparent;
+  background: none; color: var(--muted); cursor: pointer; white-space: nowrap;
+}
+:root[data-maquette] .hf-sous-onglet[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+:root[data-maquette] .hf-sous-onglet:hover { color: var(--ink); }
+@media (pointer: coarse) { :root[data-maquette] .hf-sous-onglet { min-height: 44px; } }
+/* le « i » du périmètre dans la bande du sous-titre (A, C) : même pastille que celui des cases */
+:root[data-maquette] .hf-sous-titre .hf-sous-titre-info { flex: none; align-self: center; margin: 0 -6px 0 0; }
+:root[data-maquette] .hf-sous-titre-fenetre { flex: none; font-size: 12px; font-weight: 700; white-space: nowrap; }
+@media (max-width: 767px) {
+  :root[data-maquette] .hf-sous-titre .hf-sous-titre-info { margin: 0; }
+  :root[data-maquette] .hf-sous-titre-fenetre { min-height: 44px; display: inline-flex; align-items: center; margin: -7px 0; font-size: 12px; }
+}
+
+/* ================= Option A ================= */
+/* familles : panneaux sur le fond de la page, intitulé à l'encre et souligné ; la case active reste
+   reliée à la bande du sous-titre */
+:root[data-maquette="a"] .hf-root .hf-indicateurs { gap: 6px; padding: 0 6px; background: var(--bg); }
+:root[data-maquette="a"] .hf-root .hf-famille { background: var(--bg2); border-right: 0; border-radius: 8px 8px 0 0; margin-top: 6px; }
+:root[data-maquette="a"] .hf-root .hf-famille-intitule { color: var(--ink); padding: 5px 10px 4px; border-bottom: 1px solid var(--line); min-height: 22px; line-height: 13px; }
+:root[data-maquette="a"] .hf-root .hf-famille .hf-indicateur + .hf-indicateur { border-left: 0; }
+/* libellé du périmètre sans pastille : petites capitales, à l'accent quand il est choisi ; la case
+   entière est le bouton (zone étendue du libellé) */
+:root[data-maquette="a"] .hf-root .hf-indicateurs .hf-choix, :root[data-maquette="a"] .hf-root .hf-indicateurs .hf-choix[aria-pressed] {
+  background: none; border: 0; padding: 0; min-height: 0; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: var(--muted); box-shadow: none;
+}
+:root[data-maquette="a"] .hf-root .hf-indicateurs .hf-choix[aria-pressed="true"] { color: var(--accent); }
+:root[data-maquette="a"] .hf-root .hf-indicateur.choix:hover .hf-choix { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+:root[data-maquette="a"] .hf-root .hf-indicateur.choix .hf-tuile-info { display: none; }
+/* reste à charge, importations : la case entière ouvre leur fenêtre ; un « i » discret le signale */
+:root[data-maquette="a"] .hf-root .hf-famille.indicateurs .hf-indicateur { cursor: pointer; }
+:root[data-maquette="a"] .hf-root .hf-famille.indicateurs .hf-indicateur:hover { background: color-mix(in srgb, var(--panel) 55%, var(--bg2)); }
+:root[data-maquette="a"] .hf-root .hf-famille.indicateurs .hf-tuile-info { position: static; width: 18px; height: 18px; font-size: 11px; margin-left: 6px; border-color: var(--bord-commande); }
+:root[data-maquette="a"] .hf-root .hf-famille.indicateurs .hf-tuile-info::after { content: ''; position: absolute; inset: 0; }
+:root[data-maquette="a"] .hf-root .hf-famille.indicateurs .libelle { justify-content: flex-start; }
+:root[data-maquette="a"] .hf-root .hf-famille.indicateurs .libelle > span { font-weight: 700; letter-spacing: .08em; }
+@media (min-width: 768px) and (max-width: 1279px) {
+  :root[data-maquette="a"] .hf-root .hf-indicateurs .hf-famille.indicateurs .hf-indicateur .hf-tuile-info { position: static; top: auto; right: auto; }
+}
+@media (max-width: 767px) {
+  :root[data-maquette="a"] .hf-root .hf-indicateurs { padding: 0; gap: 0; }
+  :root[data-maquette="a"] .hf-root .hf-famille { margin-top: 0; border-radius: 0; border-right: 6px solid var(--bg); }
+}
+
+/* ================= Option B ================= */
+/* familles : intitulé sur un bandeau plus foncé, filet vertical net entre familles */
+:root[data-maquette="b"] .hf-root .hf-famille { border-right: 1px solid var(--bord-commande); }
+:root[data-maquette="b"] .hf-root .hf-famille-intitule { background: color-mix(in srgb, var(--ink) 7%, var(--bg2)); color: var(--ink); padding-top: 4px; padding-bottom: 3px; min-height: 20px; }
+/* pastilles à contour discret ; la pastille choisie à l'accent (et non plus en noir) */
+:root[data-maquette="b"] .hf-root .hf-indicateurs .hf-choix:not([aria-pressed="true"]) { background: var(--panel); border-color: var(--bord-commande); color: var(--ink); }
+:root[data-maquette="b"] .hf-root .hf-indicateurs .hf-choix[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--chipActiveInk); }
+:root[data-maquette="b"] .hf-root .hf-indicateur.choix .hf-tuile-info { display: none; }
+/* fenêtre : navigation verticale à gauche (familles et indicateurs), rubriques en haut à droite */
+@media (min-width: 900px) {
+  :root[data-maquette="b"] .hf-indicateur-fenetre { display: grid; grid-template-columns: 190px minmax(0, 1fr); grid-template-rows: auto auto auto; align-content: start; width: min(1000px, 100%); }
+  :root[data-maquette="b"] .hf-indicateur-fenetre .tete { display: contents; }
+  :root[data-maquette="b"] .hf-indicateur-fenetre .tete-ligne { grid-column: 1 / -1; padding: 20px 24px 12px; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 3; background: var(--panel); }
+  :root[data-maquette="b"] .hf-indicateur-fenetre .hf-info-onglets { grid-column: 1; grid-row: 2 / 4; flex-direction: column; align-self: start; position: sticky; top: 74px; margin: 0; padding: 10px 0; border: 0; overflow: visible; }
+  :root[data-maquette="b"] .hf-indicateur-fenetre .hf-info-onglets .hf-onglet { text-align: left; padding: 6px 16px; min-height: 30px; border-bottom: 0; border-left: 3px solid transparent; margin: 0; }
+  :root[data-maquette="b"] .hf-indicateur-fenetre .hf-info-onglets .hf-onglet[aria-selected="true"] { border-left-color: var(--accent); background: var(--accentSoft); }
+  :root[data-maquette="b"] .hf-indicateur-fenetre .hf-onglets-sep { width: auto; height: 1px; margin: 6px 16px; align-self: stretch; }
+  :root[data-maquette="b"] .hf-indicateur-fenetre .hf-info-sous-onglets { grid-column: 2; grid-row: 2; margin: 0; padding: 10px 24px 0; border-bottom: 1px solid var(--line); border-left: 1px solid var(--line); position: sticky; top: 75px; z-index: 2; background: var(--panel); overflow: visible; }
+  :root[data-maquette="b"] .hf-indicateur-fenetre .corps { grid-column: 2; grid-row: 3; border-left: 1px solid var(--line); }
+}
+
+/* ================= Option C ================= */
+/* familles : intitulés en titres de section soulignés à l'accent, espacées sans filet */
+:root[data-maquette="c"] .hf-root .hf-indicateurs { gap: 10px; padding: 0 8px; }
+:root[data-maquette="c"] .hf-root .hf-famille { border-right: 0; }
+:root[data-maquette="c"] .hf-root .hf-famille-intitule { color: var(--ink); padding: 5px 4px 3px; }
+:root[data-maquette="c"] .hf-root .hf-famille-intitule { text-decoration: underline 2px var(--accent); text-underline-offset: 4px; }
+:root[data-maquette="c"] .hf-root .hf-famille-intitule .hf-pourquoi { text-decoration-thickness: 1px; }
+/* cases en cartes : fond blanc, contour, angles hauts arrondis ; libellé en gras, sans pastille */
+:root[data-maquette="c"] .hf-root .hf-famille .hf-indicateur { margin: 2px 3px 0; background: var(--panel); border: 1px solid var(--line); border-bottom: 3px solid transparent; border-radius: 8px 8px 0 0; }
+:root[data-maquette="c"] .hf-root .hf-famille .hf-indicateur + .hf-indicateur { border-left: 1px solid var(--line); }
+:root[data-maquette="c"] .hf-root .hf-indicateurs .hf-indicateur.choix.actif { border-color: transparent; }
+:root[data-maquette="c"] .hf-root .hf-indicateurs .hf-choix, :root[data-maquette="c"] .hf-root .hf-indicateurs .hf-choix[aria-pressed] {
+  background: none; border: 0; padding: 0; min-height: 0; font-size: 13px; font-weight: 700; color: var(--ink); box-shadow: none;
+}
+:root[data-maquette="c"] .hf-root .hf-indicateurs .hf-choix[aria-pressed="true"] { color: var(--accent); }
+:root[data-maquette="c"] .hf-root .hf-indicateur.choix:hover { border-color: var(--bord-commande); }
+:root[data-maquette="c"] .hf-root .hf-indicateur.choix .hf-tuile-info { display: none; }
+/* fenêtre : rubriques en contrôle segmenté */
+:root[data-maquette="c"] .hf-info-sous-onglets { gap: 0; margin: 10px 0 -4px; border: 1px solid var(--bord-commande); border-radius: 8px; width: max-content; max-width: 100%; overflow: hidden; }
+:root[data-maquette="c"] .hf-sous-onglet { border: 0; padding: 5px 14px; min-height: 30px; }
+:root[data-maquette="c"] .hf-sous-onglet + .hf-sous-onglet { border-left: 1px solid var(--line); }
+:root[data-maquette="c"] .hf-sous-onglet[aria-selected="true"] { background: var(--chipActive); color: var(--chipActiveInk); }
+@media (max-width: 767px) {
+  :root[data-maquette="c"] .hf-root .hf-indicateurs { padding: 0; gap: 0; }
+}

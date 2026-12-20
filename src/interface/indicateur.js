@@ -200,6 +200,34 @@ function ContenuAgregats({ app, fermer }) {
       </div>`;
 }
 
+// Maquettes 0.79 (temporaire) : rubriques de la fenêtre en sous-onglets, selon la tuile.
+const maquette079 = () => (typeof document !== 'undefined' ? document.documentElement.dataset.maquette || null : null);
+export function rubriquesInfo(tuile) {
+  const fin = { id: 'sources', libelle: 'Méthode et sources' }, def = { id: 'definition', libelle: 'Définition' };
+  if (tuile === 'professions') return [def, { id: 'remuneration', libelle: 'Rémunération' }, { id: 'demographie', libelle: 'Démographie' }, fin];
+  if (tuile === 'etablissements') return [def, { id: 'capacites', libelle: 'Établissements et capacités' }, fin];
+  if (AGREGATS.includes(tuile)) return [def, { id: 'donnees', libelle: 'Évolution et contexte' }, fin];
+  return [def, { id: 'donnees', libelle: 'Données' }, fin];
+}
+// première rubrique de données (lien « Données et cartes » de la bande du sous-titre)
+export const rubriqueDonnees = tuile => rubriquesInfo(tuile)[1].id;
+function SousOngletsInfo({ app, tuile, actif }) {
+  const liste = rubriquesInfo(tuile);
+  const choisir = (id, apres) => app.setState({ sousOngletInfo: { tuile, id } }, apres);
+  const clavier = e => {
+    const i = liste.findIndex(o => o.id === actif), n = liste.length;
+    const j = { ArrowRight: i + 1, ArrowLeft: i - 1 + n, Home: 0, End: n - 1 }[e.key];
+    if (j == null) return;
+    e.preventDefault(); e.stopPropagation();
+    const cible = liste[j % n];
+    choisir(cible.id, () => { const b = document.getElementById('hf-info-sous-' + cible.id); if (b) b.focus(); });
+  };
+  return html`<div class="hf-info-sous-onglets" role="tablist" aria-label="Rubriques" onKeyDown=${clavier}>
+    ${liste.map(o => html`<button type="button" role="tab" key=${o.id} id=${'hf-info-sous-' + o.id} class="hf-sous-onglet" data-info-rubrique=${o.id}
+      aria-selected=${o.id === actif ? 'true' : 'false'} aria-controls="hf-info-panneau" tabindex=${o.id === actif ? '0' : '-1'} onClick=${() => choisir(o.id)}>${o.libelle}</button>`)}
+  </div>`;
+}
+
 export function FenetreIndicateur({ app, fermer }) {
   const S = app.state, M = app.props.modele;
   const tuile = tuileDuPanneau(S.panneau);
@@ -210,6 +238,9 @@ export function FenetreIndicateur({ app, fermer }) {
   if (!c) return null;
   const t = c.textes, titreId = 'hf-indicateur-titre';
   const g = c.graphique, gt = t.graphique;
+  const maq = maquette079();
+  const rubrique = maq ? (S.sousOngletInfo && S.sousOngletInfo.tuile === tuile && rubriquesInfo(tuile).some(x => x.id === S.sousOngletInfo.id) ? S.sousOngletInfo.id : 'definition') : null;
+  const voir = (...ids) => !maq || ids.includes(rubrique);
   // graphique propre à la tuile, avec son titre-message (calculé), puis le schéma commun des agrégats
   let graphique = null;
   if (g && tuile === 'csbm') {
@@ -226,10 +257,10 @@ export function FenetreIndicateur({ app, fermer }) {
   }
   else if (tuile === 'professions' && c.remunerations) {
     // carte des densités (lot 4) : données lues à la demande
-    graphique = html`<${BarresProfessions} r=${c.remunerations} textes=${gt} groupes=${app.props.modele.GROUPS} />
-      <div class="rubrique">Où exercent les professionnels</div>
+    graphique = html`${voir('remuneration') ? html`<${BarresProfessions} r=${c.remunerations} textes=${gt} groupes=${app.props.modele.GROUPS} />` : null}
+      ${voir('demographie') ? html`<div class="rubrique">Où exercent les professionnels</div>
       <${CarteProfessions} annee=${S.year} sources=${app.props.donnees.sources.sources} textes=${t.carte}
-        couleurs=${{ salaires: app.nodeColor({ kind: 'dest', group: 'salaires' }), revenus: app.nodeColor({ kind: 'dest', group: 'revenus' }), ecart: k => app.couleurEcart(k) }} />`;
+        couleurs=${{ salaires: app.nodeColor({ kind: 'dest', group: 'salaires' }), revenus: app.nodeColor({ kind: 'dest', group: 'revenus' }), ecart: k => app.couleurEcart(k) }} />` : null}`;
   } else if (tuile === 'etablissements' && c.etablissements) {
     // carte, courbe et tableau des établissements de santé (SAE), données lues à la demande
     const M = app.props.modele, famille = id => { const a = M.AGG_ACTEURS.find(x => x.id === id); return a ? app.nodeColor({ kind: 'acteur', id, cat: a.cat }) : null; };
@@ -247,9 +278,10 @@ export function FenetreIndicateur({ app, fermer }) {
           <button type="button" class="hf-fermer" data-focus-initial onClick=${fermer} aria-label=${`Fermer la fenêtre « ${c.titre} »`}>×</button>
         </div>
         <${OngletsInfo} app=${app} actif=${tuile} />
+        ${maq ? html`<${SousOngletsInfo} app=${app} tuile=${tuile} actif=${rubrique} />` : null}
       </div>
-      <div class="corps" id="hf-info-panneau" role="tabpanel" aria-labelledby=${'hf-info-onglet-' + tuile} tabindex="0">
-        <div class="chiffres hf-info-chiffres">
+      <div class="corps" id="hf-info-panneau" role="tabpanel" aria-labelledby=${maq ? 'hf-info-sous-' + rubrique : 'hf-info-onglet-' + tuile} tabindex="0" data-rubrique=${rubrique}>
+        ${voir('definition') ? html`<div class="chiffres hf-info-chiffres">
           <div>
             <div class="chiffre-libelle">${c.annee}${c.provisoire ? ' (provisoire)' : ''}${c.decalee ? ' (dernière année publiée)' : ''}</div>
             <div class="chiffre montant hf-num">${c.montant}</div>
@@ -273,21 +305,21 @@ export function FenetreIndicateur({ app, fermer }) {
         <div class="hf-champ">
           <div><div class="rubrique">Comprend</div><ul>${t.comprend.map(x => html`<li key=${x}>${avecSigles(x)}</li>`)}</ul></div>
           <div><div class="rubrique">Ne comprend pas</div><ul>${t.ne_comprend_pas.map(x => html`<li key=${x}>${avecSigles(x)}</li>`)}</ul></div>
-        </div>
-        ${c.serie && c.serie.length > 1 ? html`<div class="hf-evolution-agregat" data-evolution-agregat=${tuile}>
+        </div>` : null}
+        ${voir('donnees') && c.serie && c.serie.length > 1 ? html`<div class="hf-evolution-agregat" data-evolution-agregat=${tuile}>
           <div class="rubrique">${tuile === 'ondam' ? 'ONDAM réalisé' : M.PERIMETRES[tuile].libelle}, ${c.serie[0].annee}-${c.serie.at(-1).annee}, euros courants</div>
           <${Courbe} serie=${c.serie} statut=${statutDeLaSerie(c.serie)} indices=${indicesPrix(app.props.donnees)} large=${260} />
         </div>` : null}
-        ${c.vote && c.vote.length ? html`<${SerieOndamVote} serie=${c.vote} annee=${S.year} textes=${app.props.donnees.textes.ondam_vote} />` : null}
-        ${graphique}
-        ${t.licence ? html`<p class="hf-graphique-note hf-licence">${t.licence}</p>` : null}
+        ${voir('donnees') && c.vote && c.vote.length ? html`<${SerieOndamVote} serie=${c.vote} annee=${S.year} textes=${app.props.donnees.textes.ondam_vote} />` : null}
+        ${voir('donnees', 'remuneration', 'demographie', 'capacites') ? graphique : null}
+        ${voir('sources') ? html`${t.licence ? html`<p class="hf-graphique-note hf-licence">${t.licence}</p>` : null}
         <div class="rubrique">Sources</div>
         <div class="sources">
           ${c.sources.map(s => (s.url
             ? html`<a key=${s.id} href=${s.url} target="_blank" rel="noopener">↗ ${s.libelle}<span class="hf-invisible"> (nouvel onglet)</span></a>`
             : html`<span key=${s.id}>${s.libelle}</span>`))}
         </div>
-        <${LienSignaler} app=${app} bloc=${c.titre} identifiant=${'indicateur ' + tuile} montant=${c.montant} statut=${c.statut ? LIBELLES_STATUT[c.statut] || '' : ''} cible="cet indicateur" />
+        <${LienSignaler} app=${app} bloc=${c.titre} identifiant=${'indicateur ' + tuile} montant=${c.montant} statut=${c.statut ? LIBELLES_STATUT[c.statut] || '' : ''} cible="cet indicateur" />` : null}
       </div>
   <//>`;
 }

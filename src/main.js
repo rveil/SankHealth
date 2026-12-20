@@ -8,6 +8,16 @@ import { definirGlossaire } from './interface/sigles.js';
 
 const racine = document.getElementById('app');
 
+// Maquettes de la version 0.79 (temporaire, à retirer avant fusion) : « ?maquette=a », « b » ou « c »
+// charge assets/maquettes-079.css et marque la racine du document ; sans ce paramètre, rien ne change.
+const maquette = new URLSearchParams(location.search).get('maquette');
+if (['a', 'b', 'c'].includes(maquette)) {
+  document.documentElement.dataset.maquette = maquette;
+  const feuille = document.createElement('link');
+  feuille.rel = 'stylesheet'; feuille.href = 'assets/maquettes-079.css';
+  document.head.append(feuille);
+}
+
 try {
   const donnees = await chargerDonnees(lireParHttp());
   const modele = creerModele(donnees);

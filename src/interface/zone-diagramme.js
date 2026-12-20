@@ -27,6 +27,7 @@ import { ligneSourcesPathologies } from '../pathologies-vue.js';
 import { avecSigles } from './sigles.js';
 import { MenuTelecharger, MenuPartager } from './partager.js';
 import { SectionCouleurs } from './reglages-dessin.js';
+import { rubriqueDonnees } from './indicateur.js';
 
 
 // Légende des couleurs d'écart (comparaison d'années) : libellés selon la
@@ -52,10 +53,18 @@ export function SousTitrePerimetre({ app, bandeau }) {
   const long = bandeau
     ? html`${bandeau.note}${bandeau.decalage ? html` <strong class="hf-decalage">${bandeau.decalage}</strong>` : null}${bandeau.rapprochement ? html` <span class="hf-rapprochement">${bandeau.rapprochement} <span class="hf-statut calcule">Calculé</span></span>` : null}`
     : perim.note;
+  // maquettes 0.79 (temporaire) : « i » du périmètre dans la bande (a, c) ; lien explicite vers la fenêtre (a, b)
+  const maq = typeof document !== 'undefined' ? document.documentElement.dataset.maquette || null : null;
+  const ouvrirInfo = rubrique => app.setState({ panneau: 'info-' + S.perimetre, sousOngletInfo: { tuile: S.perimetre, id: rubrique } });
+  const info = maq === 'a' || maq === 'c' ? html`<button type="button" class="hf-tuile-info hf-sous-titre-info" data-tuile=${S.perimetre} aria-haspopup="dialog"
+    aria-label=${`À propos : ${perim.libelle}`} title=${`À propos : ${perim.libelle} (définition, données et cartes, sources)`} onClick=${() => ouvrirInfo('definition')}>i</button>` : null;
+  const lien = maq === 'a' ? html`<button type="button" class="hf-lien hf-sous-titre-fenetre" aria-haspopup="dialog" onClick=${() => ouvrirInfo('definition')}>Tout savoir sur ce périmètre <span aria-hidden="true">›</span></button>`
+    : maq === 'b' ? html`<button type="button" class="hf-lien hf-sous-titre-fenetre" aria-haspopup="dialog" onClick=${() => ouvrirInfo(rubriqueDonnees(S.perimetre))}>Données et cartes <span aria-hidden="true">›</span></button>` : null;
   return html`<div class="hf-sous-titre" data-sous-titre=${S.perimetre} data-bandeau=${bandeau ? (bandeau.perimetre || (S.perimetre === 'pathologies' ? 'pathologies' : null)) : null}>
-    <p class="hf-sous-titre-texte"><strong><span class="hf-sous-titre-lib">${perim.libelle}</span><span class="hf-sous-titre-nom"> — ${perim.nom_complet}</span></strong> · ${perim.sous_titre}${bandeau && bandeau.decalee ? html` <span class="hf-sous-titre-annee">· données ${bandeau.annee}</span>` : null}</p>
-    <button type="button" class="hf-lien hf-sous-titre-plus" aria-expanded=${ouvert ? 'true' : 'false'} aria-controls="hf-sous-titre-long"
-      onClick=${() => app.setState({ sousTitreLong: !ouvert })}><span class="hf-sous-titre-plus-texte">En savoir plus</span><span class="hf-invisible"> sur ce périmètre</span> <span aria-hidden="true">${ouvert ? '▴' : '▾'}</span></button>
+    ${info}<p class="hf-sous-titre-texte"><strong><span class="hf-sous-titre-lib">${perim.libelle}</span><span class="hf-sous-titre-nom"> — ${perim.nom_complet}</span></strong> · ${perim.sous_titre}${bandeau && bandeau.decalee ? html` <span class="hf-sous-titre-annee">· données ${bandeau.annee}</span>` : null}</p>
+    ${lien}
+    ${maq === 'a' ? null : html`<button type="button" class="hf-lien hf-sous-titre-plus" aria-expanded=${ouvert ? 'true' : 'false'} aria-controls="hf-sous-titre-long"
+      onClick=${() => app.setState({ sousTitreLong: !ouvert })}><span class="hf-sous-titre-plus-texte">En savoir plus</span><span class="hf-invisible"> sur ce périmètre</span> <span aria-hidden="true">${ouvert ? '▴' : '▾'}</span></button>`}
     <p class="hf-sous-titre-long" id="hf-sous-titre-long" hidden=${!ouvert}>${long}</p>
   </div>`;
 }
