@@ -32,13 +32,11 @@ import sys, csv, os, re, collections
 #     et tous les lucratifs, y compris la vingtaine sous dotation (les comptes de la santé rangent tout le
 #     lucratif dans le secteur privé).
 # Chaque feuille garde son statut juridique (filtre secondaire de la fenêtre).
-def categorie(r):
-    stjr, mft = r['stjr'], r.get('mft', '')
-    if stjr == '1': return 'chu_chr' if r['catr'] == 'PUB1' else 'ch'
-    if stjr == '3' and mft == '1': return 'clcc' if r['catr'] == 'PNL6' else 'pnl_tarifs_publics_autres'
-    if stjr == '3': return 'pnl_tarifs_prives'
-    if stjr == '2': return 'lucratif'
-    raise SystemExit(f"statut inconnu : {r['fi']} {stjr}")
+# Catégorie : outils/categorie_sae.py (règle commune aux trois extracteurs de la SAE).
+import importlib.util as _iu
+_spec = _iu.spec_from_file_location('categorie_sae', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'categorie_sae.py'))
+_m = _iu.module_from_spec(_spec); _spec.loader.exec_module(_m)
+categorie = _m.categorie  # règle commune (outils/categorie_sae.py)
 DOM = {'9A': '971', '9B': '972', '9C': '973', '9D': '974', '9E': '975', '9F': '976'}
 
 def lire(dossier, motif):

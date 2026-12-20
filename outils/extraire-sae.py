@@ -39,6 +39,10 @@
 # Effectif au 31 décembre des praticiens libéraux exerçant dans
 # l'établissement : Q20, M9999, EFFLIB.
 import sys, csv, os, re, collections
+import importlib.util as _iu
+_spec = _iu.spec_from_file_location('categorie_sae', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'categorie_sae.py'))
+_m = _iu.module_from_spec(_spec); _spec.loader.exec_module(_m)
+categorie = _m.categorie  # règle commune (outils/categorie_sae.py)
 
 STATUTS = {'1': 'public', '3': 'prive_non_lucratif', '2': 'prive_lucratif'}
 INF = ['N2120', 'N2210', 'N2220', 'N2310', 'N2320', 'N2340', 'N2350']
@@ -84,15 +88,16 @@ def blocs(r):
     if s == 'prive_lucratif': return ['prive_lucratif']
     return []
 
-# Blocs par mode de fixation des tarifs (option --mft).
+# Blocs par mode de fixation des tarifs (option --mft) : catégorie commune (outils/categorie_sae.py), puis
+# ventilation par statut juridique, qualité d'ESPIC et mode de fixation des tarifs à l'intérieur de chaque bloc.
 def blocs_mft(r):
-    s, m, e = STATUTS.get(r['stjr']), r.get('mft', ''), r.get('espic', '')
-    if s == 'prive_non_lucratif' and m == '1':
-        return ['tp_non_lucratif', 'tp_clcc' if r['catr'] == 'PNL6' else 'tp_hors_clcc', 'tp_espic' if e == '6' else 'tp_non_espic']
-    if s == 'prive_non_lucratif':
+    c, m, e = categorie(r), r.get('mft', ''), r.get('espic', '')
+    if c in ('clcc', 'pnl_tarifs_publics_autres'):
+        return ['tp_non_lucratif', 'tp_clcc' if c == 'clcc' else 'tp_hors_clcc', 'tp_espic' if e == '6' else 'tp_non_espic']
+    if c == 'pnl_tarifs_prives':
         if m == '4': return ['tpr', 'tpr_non_lucratif_ex_oqn', 'tpr_non_lucratif_ex_oqn_espic' if e == '6' else 'tpr_non_lucratif_ex_oqn_non_espic']
         return ['tpr', 'tpr_non_lucratif_autres']
-    if s == 'prive_lucratif': return ['tpr', 'tpr_lucratif'] + (['tpr_lucratif_ex_dg'] if m == '1' else [])
+    if c == 'lucratif': return ['tpr', 'tpr_lucratif'] + (['tpr_lucratif_ex_dg'] if m == '1' else [])
     return []
 
 def annee(dossier, blocs=blocs, mft=False):
