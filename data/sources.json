@@ -1332,8 +1332,9 @@
       "titre": "Les dépenses de santé en 2025 — Résultats des comptes de la santé — édition 2026 : annexe 1 « Comparaison des différents agrégats macroéconomiques de dépenses de santé » (p. 210 à 216) ; fiche 29 « Comparaisons internationales de la dépense courante de santé en 2024 et 2025 » (p. 184 à 188)",
       "edition": "Édition 2026 (PDF du 30 septembre 2026, 265 pages)",
       "url": "https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse-infographie-documents-de-reference/261001-les-d%C3%A9penses-de-sant%C3%A9-en-2025-edition-2026-panorama-de-la-drees",
-      "date_consultation": "2026-12-11",
-      "note": "PDF fourni par l’auteur (le site de la DREES refuse le téléchargement automatique). Fiche 29 : données de la DREES pour la France ; OCDE, Eurostat et OMS (système international des comptes de la santé, SHA) pour les autres pays. Extraits et lecture du graphique 3 dans sources/drees-etat/ (voir LISEZMOI). Licence Ouverte 2.0."
+      "date_consultation": "2026-12-20",
+      "consultations": ["2026-12-11", "2026-12-20"],
+      "note": "Consultation du 20 décembre 2026 : tableur « CNS2026 - Partie 4 Comparaisons internationales » (rubrique « Données » de la page du panorama), graphiques 4 à 7 de la fiche 29 (DCSi par habitant en PPA santé, financement par financeur, structure par fonction), extrait dans sources/drees-etat/. PDF fourni par l’auteur (le site de la DREES refuse le téléchargement automatique). Fiche 29 : données de la DREES pour la France ; OCDE, Eurostat et OMS (système international des comptes de la santé, SHA) pour les autres pays. Extraits et lecture du graphique 3 dans sources/drees-etat/ (voir LISEZMOI). Licence Ouverte 2.0."
     },
     "drees_complementaire_2026": {
       "libelle": "DREES — La complémentaire santé, édition 2026 (panorama) : fiches 14 et 15 (Ines-Omar 2023)",

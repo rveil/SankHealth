@@ -110,6 +110,37 @@ function racParPoste() {
 // ---- Taxe de solidarité additionnelle (data/organismes.json, ensemble « complementaires », CCSS) : lue par src/reperes-financeurs.js ----
 // ---- Rapprochement des honoraires des spécialistes (data/organismes.json, ensemble « medecins_specialistes ») : idem ----
 
+// ---- Comparaisons internationales (DREES, CNS 2026, fiche 29, tableur « Partie 4 ») ----
+const INTER = 'sources/drees-etat/cns-2026-partie4-graphiques-4-5-6.csv';
+// libellés de la DREES → identifiants des pays de data/contexte.json (international.pays)
+const PAYS = { 'Allemagne': 'DE', 'Autriche': 'AT', 'France': 'FR', 'Belgique': 'BE', 'Suède': 'SE', 'Finlande': 'FI', 'Pays-Bas': 'NL', 'Danemark': 'DK', 'Irlande': 'IE', 'Luxembourg': 'LU', 'Portugal': 'PT', 'Espagne': 'ES', 'Italie': 'IT', 'Grèce': 'GR', 'Chypre': 'CY', 'Slovénie': 'SI', 'Tchéquie': 'CZ', 'Pologne': 'PL', 'Lettonie': 'LV', 'Slovaquie': 'SK', 'Estonie': 'EE', 'Lituanie': 'LT', 'Hongrie': 'HU', 'Bulgarie': 'BG', 'Croatie': 'HR', 'Roumanie': 'RO', 'États-Unis': 'US', 'Suisse': 'CH', 'Canada': 'CA', 'Royaume-Uni': 'UK', 'Japon': 'JP', 'Norvège': 'NO', 'Islande': 'IS', 'Union européenne': 'UE' };
+export const INDICATEURS_INTERNATIONAUX = {
+  dcsi_par_habitant_ppa: { graphique: '4', serie: 'dcsi_par_habitant_ppa', unite: '€ PPA santé par habitant (France = 1)', page: 'p. 185', libelle: 'DCSi par habitant en parité de pouvoir d’achat santé' },
+  part_publique: { graphique: '5', serie: 'Part totale des administrations publiques', unite: '% de la DCSi', page: 'p. 188', libelle: 'part de la DCSi financée par les administrations publiques' },
+  part_menages: { graphique: '5', serie: 'Ménages', unite: '% de la DCSi', page: 'p. 188', libelle: 'part de la DCSi financée par les ménages (reste à charge)' },
+  soins_longue_duree: { graphique: '6-7', serie: 'Soins de longue durée', unite: '% de la DCSi', page: 'p. 189', libelle: 'part des soins de longue durée dans la DCSi' },
+};
+function international() {
+  const lignes = csv(INTER);
+  const indicateurs = {};
+  for (const [id, d] of Object.entries(INDICATEURS_INTERNATIONAUX)) {
+    const par_annee = {};
+    for (const l of lignes.filter(x => x.graphique === d.graphique && x.indicateur === d.serie)) {
+      const pays = PAYS[l.pays];
+      if (!pays) throw new Error(`international : pays inconnu ${l.pays}`);
+      (par_annee[l.annee] ||= {})[pays] = Math.round(Number(l.valeur) * (d.unite.startsWith('€') ? 1 : 100)) / (d.unite.startsWith('€') ? 1 : 100);
+    }
+    indicateurs[id] = {
+      libelle: d.libelle, par_annee, unite: d.unite, annee: null, statut: 'officiel', source: 'drees_cns2026_panorama',
+      reference: `DREES, Les dépenses de santé en 2025, édition 2026, fiche 29, graphique ${d.graphique === '6-7' ? '6 et 7' : d.graphique} (${d.page}), série « ${d.serie === 'dcsi_par_habitant_ppa' ? 'DCSi par habitant en PPA santé' : d.serie} » : tableur « CNS2026 - Partie 4 Comparaisons internationales », extrait ${INTER}`,
+      date_controle: DATE_CONTROLE,
+      methode: d.unite.startsWith('€') ? 'Valeurs du tableur arrondies à l’euro.' : 'Valeurs du tableur arrondies au centième de point.',
+      note: 'Données de la DREES pour la France ; OCDE, Eurostat et OMS (système international des comptes de la santé, SHA) pour les autres pays. Union européenne : moyenne des pays disponibles.',
+    };
+  }
+  return { indicateurs };
+}
+
 // ---- Champs et encarts des éléments de ce fichier (règle de l'audit des champs) ----
 const c = (population, activite, etablissements = null, territoire = 'france_entiere', temps = 'annee') => ({ population, activite, etablissements, territoire, temps });
 export const CHAMPS = {
@@ -152,11 +183,12 @@ export const ELEMENTS_DETAIL = {
 
 export function construire() {
   return {
-    description: 'Repères hors champ du lot 0.79 (outils/importer-reperes.mjs, docs/contenus-non-affiches.md) : prescriptions des médecins libéraux par poste et dépassements d’honoraires par spécialité (data.ameli) ; reste à charge après complémentaire par poste et dixième de niveau de vie (DREES) ; champs et encarts de ces éléments (règle de l’audit des champs).',
+    description: 'Repères hors champ du lot 0.79 (outils/importer-reperes.mjs, docs/contenus-non-affiches.md) : prescriptions des médecins libéraux par poste et dépassements d’honoraires par spécialité (data.ameli) ; reste à charge après complémentaire par poste et dixième de niveau de vie (DREES) ; comparaisons internationales de la DCSi (DREES, fiche 29) ; champs et encarts de ces éléments (règle de l’audit des champs).',
     a_valider: true,
     prescriptions: prescriptions(),
     depassements: depassements(),
     rac_par_poste: racParPoste(),
+    international: international(),
     champs: CHAMPS,
     encarts: ENCARTS,
     elements_detail: ELEMENTS_DETAIL,

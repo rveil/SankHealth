@@ -1,0 +1,719 @@
+graphique;pays;indicateur;annee;valeur
+4;Allemagne;dcsi_par_habitant_ppa;2024;5416.80577834002
+4;Allemagne;dcsi_par_habitant_ppa;2025;5665.836812253
+4;France;dcsi_par_habitant_ppa;2024;4973.28238048156
+4;France;dcsi_par_habitant_ppa;2025;5118.77847183976
+4;Belgique;dcsi_par_habitant_ppa;2024;4754.8510851309
+4;Belgique;dcsi_par_habitant_ppa;2025;4875.23348454843
+4;Pays-Bas;dcsi_par_habitant_ppa;2024;4493.65663392169
+4;Pays-Bas;dcsi_par_habitant_ppa;2025;4637.4887275617
+4;Autriche;dcsi_par_habitant_ppa;2024;4355.99521770536
+4;Autriche;dcsi_par_habitant_ppa;2025;4512.4159695225
+4;Danemark;dcsi_par_habitant_ppa;2024;4269.28459840631
+4;Danemark;dcsi_par_habitant_ppa;2025;4315.37379723637
+4;Luxembourg;dcsi_par_habitant_ppa;2024;4098.92831733959
+4;Luxembourg;dcsi_par_habitant_ppa;2025;4207.49758296859
+4;Irlande;dcsi_par_habitant_ppa;2024;3465.06950245081
+4;Irlande;dcsi_par_habitant_ppa;2025;3620.82482343844
+4;Suède;dcsi_par_habitant_ppa;2024;3593.71887530196
+4;Suède;dcsi_par_habitant_ppa;2025;3596.78544128176
+4;Finlande;dcsi_par_habitant_ppa;2024;3018.44162430187
+4;Finlande;dcsi_par_habitant_ppa;2025;3001.10027727507
+4;Portugal;dcsi_par_habitant_ppa;2024;3038.18635547692
+4;Portugal;dcsi_par_habitant_ppa;2025;3118.22038309902
+4;Espagne;dcsi_par_habitant_ppa;2024;2987.55258430996
+4;Espagne;dcsi_par_habitant_ppa;2025;3034.71753801208
+4;Italie;dcsi_par_habitant_ppa;2024;2596.902694767
+4;Italie;dcsi_par_habitant_ppa;2025;2604.65114389152
+4;Grèce;dcsi_par_habitant_ppa;2024;2150.26541682901
+4;Grèce;dcsi_par_habitant_ppa;2025;2192.27549392322
+4;Chypre;dcsi_par_habitant_ppa;2024;2924.53173445787
+4;Tchéquie;dcsi_par_habitant_ppa;2024;4364.046955171
+4;Tchéquie;dcsi_par_habitant_ppa;2025;4656.30664502438
+4;Hongrie;dcsi_par_habitant_ppa;2024;3139.93061946233
+4;Hongrie;dcsi_par_habitant_ppa;2025;3230.70430266784
+4;Pologne;dcsi_par_habitant_ppa;2024;2632.25457036526
+4;Pologne;dcsi_par_habitant_ppa;2025;3098.02733110401
+4;Lituanie;dcsi_par_habitant_ppa;2024;2944.7342337597
+4;Lituanie;dcsi_par_habitant_ppa;2025;2956.23468694201
+4;Slovénie;dcsi_par_habitant_ppa;2024;2747.81107899631
+4;Slovénie;dcsi_par_habitant_ppa;2025;2827.87194594302
+4;Lettonie;dcsi_par_habitant_ppa;2024;2460.67599420653
+4;Lettonie;dcsi_par_habitant_ppa;2025;2711.00140856091
+4;Slovaquie;dcsi_par_habitant_ppa;2024;2473.34563136181
+4;Slovaquie;dcsi_par_habitant_ppa;2025;2551.22147887428
+4;Estonie;dcsi_par_habitant_ppa;2024;2413.15294871825
+4;Estonie;dcsi_par_habitant_ppa;2025;2492.16327391447
+4;Roumanie;dcsi_par_habitant_ppa;2024;3183.32051203866
+4;Bulgarie;dcsi_par_habitant_ppa;2024;3008.96928972572
+4;Croatie;dcsi_par_habitant_ppa;2024;2260.37206312354
+4;États-Unis;dcsi_par_habitant_ppa;2024;5940.52119226166
+4;États-Unis;dcsi_par_habitant_ppa;2025;6223.26013174032
+4;Suisse;dcsi_par_habitant_ppa;2024;5192.4137630778
+4;Suisse;dcsi_par_habitant_ppa;2025;5320.52422743592
+4;Japon;dcsi_par_habitant_ppa;2024;4127.3083819352
+4;Japon;dcsi_par_habitant_ppa;2025;4169.96668000038
+4;Norvège;dcsi_par_habitant_ppa;2024;4134.61986382748
+4;Norvège;dcsi_par_habitant_ppa;2025;4152.73043155773
+4;Canada;dcsi_par_habitant_ppa;2024;4074.48081758326
+4;Canada;dcsi_par_habitant_ppa;2025;4116.69822358789
+4;Royaume-Uni;dcsi_par_habitant_ppa;2024;3295.01250733121
+4;Royaume-Uni;dcsi_par_habitant_ppa;2025;3468.77779895374
+4;Islande;dcsi_par_habitant_ppa;2024;3161.0008413181
+4;Islande;dcsi_par_habitant_ppa;2025;3206.33274159171
+4;Union européenne;dcsi_par_habitant_ppa;2024;3837.51237549506
+4;Union européenne;dcsi_par_habitant_ppa;2025;3831.36238266889
+5;Suède;État;2024;86.0586031062484
+5;Suède;Assurance maladie;2024;0
+5;Suède;Assurance privée obligatoire;2024;0
+5;Suède;Assurance privée facultative;2024;1.11275242093199
+5;Suède;Ménages;2024;12.8286444728196
+5;Suède;Inconnu;2024;1.30229335022897e-14
+5;Suède;Part totale des administrations publiques;2024;86.0586031062484
+5;Suède;Part totale hors administrations publiques;2024;13.9413968937516
+5;Luxembourg;État;2024;6.90545078843242
+5;Luxembourg;Assurance maladie;2024;78.8781998790915
+5;Luxembourg;Assurance privée obligatoire;2024;0
+5;Luxembourg;Assurance privée facultative;2024;4.17647784321932
+5;Luxembourg;Ménages;2024;8.75102357715194
+5;Luxembourg;Inconnu;2024;1.28884791210481
+5;Luxembourg;Part totale des administrations publiques;2024;85.7836506675239
+5;Luxembourg;Part totale hors administrations publiques;2024;14.2163493324761
+5;Danemark;État;2024;82.7097203755867
+5;Danemark;Assurance maladie;2024;0
+5;Danemark;Assurance privée obligatoire;2024;0
+5;Danemark;Assurance privée facultative;2024;2.68043354211988
+5;Danemark;Ménages;2024;14.6098464384353
+5;Danemark;Inconnu;2024;-3.56141945088879e-07
+5;Danemark;Part totale des administrations publiques;2024;82.7097203755867
+5;Danemark;Part totale hors administrations publiques;2024;17.2902796244133
+5;Finlande;État;2024;66.9105894639041
+5;Finlande;Assurance maladie;2024;13.1033607605295
+5;Finlande;Assurance privée obligatoire;2024;0.275182323706877
+5;Finlande;Assurance privée facultative;2024;5.07714301301129
+5;Finlande;Ménages;2024;14.6337244388482
+5;Finlande;Inconnu;2024;-6.16354394505657e-15
+5;Finlande;Part totale des administrations publiques;2024;80.0139502244336
+5;Finlande;Part totale hors administrations publiques;2024;19.9860497755664
+5;Allemagne;État;2024;7.16606337667056
+5;Allemagne;Assurance maladie;2024;71.6182489389602
+5;Allemagne;Assurance privée obligatoire;2024;7.09851255745131
+5;Allemagne;Assurance privée facultative;2024;3.01367478348733
+5;Allemagne;Ménages;2024;11.1035003434306
+5;Allemagne;Inconnu;2024;1.10139360771456e-14
+5;Allemagne;Part totale des administrations publiques;2024;78.7843123156307
+5;Allemagne;Part totale hors administrations publiques;2024;21.2156876843693
+5;Irlande;État;2024;77.1166518111913
+5;Irlande;Assurance maladie;2024;0.614869856587205
+5;Irlande;Assurance privée obligatoire;2024;0
+5;Irlande;Assurance privée facultative;2024;11.6723763167701
+5;Irlande;Ménages;2024;10.5961020154514
+5;Irlande;Inconnu;2024;1.25267881556817e-15
+5;Irlande;Part totale des administrations publiques;2024;77.7315216677785
+5;Irlande;Part totale hors administrations publiques;2024;22.2684783322215
+5;France;État;2024;6.88698948149044
+5;France;Assurance maladie;2024;70.5388600703917
+5;France;Assurance privée obligatoire;2024;6.48632374077312
+5;France;Assurance privée facultative;2024;6.32017975334999
+5;France;Ménages;2024;9.76764695399479
+5;France;Inconnu;2024;-8.50883528342119e-15
+5;France;Part totale des administrations publiques;2024;77.4258495518821
+5;France;Part totale hors administrations publiques;2024;22.5741504481179
+5;Autriche;État;2024;31.5802649653021
+5;Autriche;Assurance maladie;2024;44.1384163378752
+5;Autriche;Assurance privée obligatoire;2024;0
+5;Autriche;Assurance privée facultative;2024;7.55855890031069
+5;Autriche;Ménages;2024;16.7227580675017
+5;Autriche;Inconnu;2024;1.72901033900591e-06
+5;Autriche;Part totale des administrations publiques;2024;75.7186813031772
+5;Autriche;Part totale hors administrations publiques;2024;24.2813186968228
+5;Belgique;État;2024;17.9098556842361
+5;Belgique;Assurance maladie;2024;55.4374090702757
+5;Belgique;Assurance privée obligatoire;2024;0.039122949695621
+5;Belgique;Assurance privée facultative;2024;4.8329675085068
+5;Belgique;Ménages;2024;21.7806447872857
+5;Belgique;Inconnu;2024;-2.64945014638094e-15
+5;Belgique;Part totale des administrations publiques;2024;73.3472647545119
+5;Belgique;Part totale hors administrations publiques;2024;26.6527352454881
+5;Pays-Bas;État;2024;7.91836230259267
+5;Pays-Bas;Assurance maladie;2024;24.4913092221997
+5;Pays-Bas;Assurance privée obligatoire;2024;50.6272013841686
+5;Pays-Bas;Assurance privée facultative;2024;5.11030093307792
+5;Pays-Bas;Ménages;2024;11.8528261579612
+5;Pays-Bas;Inconnu;2024;1.28458569648633e-14
+5;Pays-Bas;Part totale des administrations publiques;2024;32.4096715247923
+5;Pays-Bas;Part totale hors administrations publiques;2024;67.5903284752077
+5;Chypre;État;2024;20.7695332776393
+5;Chypre;Assurance maladie;2024;58.4975275606175
+5;Chypre;Assurance privée obligatoire;2024;0
+5;Chypre;Assurance privée facultative;2024;3.78738315405332
+5;Chypre;Ménages;2024;16.9455919547585
+5;Chypre;Inconnu;2024;-3.59470686635757e-05
+5;Chypre;Part totale des administrations publiques;2024;79.2670608382569
+5;Chypre;Part totale hors administrations publiques;2024;20.7329391617431
+5;Espagne;État;2024;70.5648400212282
+5;Espagne;Assurance maladie;2024;3.62646981141431
+5;Espagne;Assurance privée obligatoire;2024;0
+5;Espagne;Assurance privée facultative;2024;5.73688646133291
+5;Espagne;Ménages;2024;20.0718044026515
+5;Espagne;Inconnu;2024;-6.96626923307024e-07
+5;Espagne;Part totale des administrations publiques;2024;74.1913098326425
+5;Espagne;Part totale hors administrations publiques;2024;25.8086901673575
+5;Italie;État;2024;73.440084197865
+5;Italie;Assurance maladie;2024;0.18364585346994
+5;Italie;Assurance privée obligatoire;2024;0
+5;Italie;Assurance privée facultative;2024;3.39852224155336
+5;Italie;Ménages;2024;22.9777477071117
+5;Italie;Inconnu;2024;0
+5;Italie;Part totale des administrations publiques;2024;73.6237300513349
+5;Italie;Part totale hors administrations publiques;2024;26.3762699486651
+5;Portugal;État;2024;59.1606262131805
+5;Portugal;Assurance maladie;2024;2.71834949148723
+5;Portugal;Assurance privée obligatoire;2024;0
+5;Portugal;Assurance privée facultative;2024;9.45290218408675
+5;Portugal;Ménages;2024;28.6681221112455
+5;Portugal;Inconnu;2024;-6.15168293150623e-15
+5;Portugal;Part totale des administrations publiques;2024;61.8789757046677
+5;Portugal;Part totale hors administrations publiques;2024;38.1210242953323
+5;Grèce;État;2024;29.8567513860025
+5;Grèce;Assurance maladie;2024;30.7639768383218
+5;Grèce;Assurance privée obligatoire;2024;0
+5;Grèce;Assurance privée facultative;2024;5.13672500570224
+5;Grèce;Ménages;2024;34.2425467699734
+5;Grèce;Inconnu;2024;-9.15474028844926e-15
+5;Grèce;Part totale des administrations publiques;2024;60.6207282243244
+5;Grèce;Part totale hors administrations publiques;2024;39.3792717756756
+5;Tchéquie;État;2024;11.7514517527423
+5;Tchéquie;Assurance maladie;2024;73.804556764772
+5;Tchéquie;Assurance privée obligatoire;2024;0
+5;Tchéquie;Assurance privée facultative;2024;0.881972996654358
+5;Tchéquie;Ménages;2024;13.5620186293614
+5;Tchéquie;Inconnu;2024;-1.43530114411978e-07
+5;Tchéquie;Part totale des administrations publiques;2024;85.5560085175143
+5;Tchéquie;Part totale hors administrations publiques;2024;14.4439914824857
+5;Slovénie;État;2024;8.60764238914308
+5;Slovénie;Assurance maladie;2024;76.9007544423714
+5;Slovénie;Assurance privée obligatoire;2024;0
+5;Slovénie;Assurance privée facultative;2024;1.61325241073826
+5;Slovénie;Ménages;2024;12.8783347920645
+5;Slovénie;Inconnu;2024;1.59656827316259e-05
+5;Slovénie;Part totale des administrations publiques;2024;85.5083968315145
+5;Slovénie;Part totale hors administrations publiques;2024;14.4916031684855
+5;Croatie;État;2024;8.39573160093631
+5;Croatie;Assurance maladie;2024;76.5229112506142
+5;Croatie;Assurance privée obligatoire;2024;0
+5;Croatie;Assurance privée facultative;2024;6.48271045005046
+5;Croatie;Ménages;2024;8.59864669839906
+5;Croatie;Inconnu;2024;-5.2564429036563e-15
+5;Croatie;Part totale des administrations publiques;2024;84.9186428515505
+5;Croatie;Part totale hors administrations publiques;2024;15.0813571484495
+5;Slovaquie;État;2024;3.51256999506976
+5;Slovaquie;Assurance maladie;2024;75.4646621514829
+5;Slovaquie;Assurance privée obligatoire;2024;0
+5;Slovaquie;Assurance privée facultative;2024;0.797848020386284
+5;Slovaquie;Ménages;2024;20.224919833061
+5;Slovaquie;Inconnu;2024;0
+5;Slovaquie;Part totale des administrations publiques;2024;78.9772321465527
+5;Slovaquie;Part totale hors administrations publiques;2024;21.0227678534473
+5;Roumanie;État;2024;14.2381222107433
+5;Roumanie;Assurance maladie;2024;63.0392999743941
+5;Roumanie;Assurance privée obligatoire;2024;0
+5;Roumanie;Assurance privée facultative;2024;0.743889145841458
+5;Roumanie;Ménages;2024;21.9786886690211
+5;Roumanie;Inconnu;2024;8.35482504850717e-15
+5;Roumanie;Part totale des administrations publiques;2024;77.2774221851375
+5;Roumanie;Part totale hors administrations publiques;2024;22.7225778148625
+5;Pologne;État;2024;17.1328385057609
+5;Pologne;Assurance maladie;2024;59.5112925407009
+5;Pologne;Assurance privée obligatoire;2024;0.273219502103677
+5;Pologne;Assurance privée facultative;2024;6.51581731869147
+5;Pologne;Ménages;2024;16.5668321327431
+5;Pologne;Inconnu;2024;-5.4509429425923e-15
+5;Pologne;Part totale des administrations publiques;2024;76.6441310464618
+5;Pologne;Part totale hors administrations publiques;2024;23.3558689535382
+5;Estonie;État;2024;8.81466156911517
+5;Estonie;Assurance maladie;2024;67.8116811984314
+5;Estonie;Assurance privée obligatoire;2024;0
+5;Estonie;Assurance privée facultative;2024;2.27112510018417
+5;Estonie;Ménages;2024;21.1025321322693
+5;Estonie;Inconnu;2024;3.58587065593754e-15
+5;Estonie;Part totale des administrations publiques;2024;76.6263427675465
+5;Estonie;Part totale hors administrations publiques;2024;23.3736572324535
+5;Hongrie;État;2024;11.138873145123
+5;Hongrie;Assurance maladie;2024;62.7054166792416
+5;Hongrie;Assurance privée obligatoire;2024;0
+5;Hongrie;Assurance privée facultative;2024;3.35610119018173
+5;Hongrie;Ménages;2024;22.7996089854537
+5;Hongrie;Inconnu;2024;-1.36923283215654e-14
+5;Hongrie;Part totale des administrations publiques;2024;73.8442898243646
+5;Hongrie;Part totale hors administrations publiques;2024;26.1557101756354
+5;Lituanie;État;2024;7.01690875029822
+5;Lituanie;Assurance maladie;2024;61.6446025772487
+5;Lituanie;Assurance privée obligatoire;2024;0
+5;Lituanie;Assurance privée facultative;2024;1.63943904204128
+5;Lituanie;Ménages;2024;29.6685136660901
+5;Lituanie;Inconnu;2024;0.0305359643217767
+5;Lituanie;Part totale des administrations publiques;2024;68.6615113275469
+5;Lituanie;Part totale hors administrations publiques;2024;31.3384886724531
+5;Bulgarie;État;2024;15.1090414248415
+5;Bulgarie;Assurance maladie;2024;49.3544490522353
+5;Bulgarie;Assurance privée obligatoire;2024;0
+5;Bulgarie;Assurance privée facultative;2024;1.42584763881925
+5;Bulgarie;Ménages;2024;34.1106618841039
+5;Bulgarie;Inconnu;2024;3.56038733226156e-14
+5;Bulgarie;Part totale des administrations publiques;2024;64.4634904770768
+5;Bulgarie;Part totale hors administrations publiques;2024;35.5365095229232
+5;Lettonie;État;2024;61.452021747324
+5;Lettonie;Assurance maladie;2024;0
+5;Lettonie;Assurance privée obligatoire;2024;0
+5;Lettonie;Assurance privée facultative;2024;5.41588499662367
+5;Lettonie;Ménages;2024;33.1321237008446
+5;Lettonie;Inconnu;2024;-3.04447923262182e-05
+5;Lettonie;Part totale des administrations publiques;2024;61.452021747324
+5;Lettonie;Part totale hors administrations publiques;2024;38.547978252676
+5;Islande;État;2024;83.6805037849617
+5;Islande;Assurance maladie;2024;0
+5;Islande;Assurance privée obligatoire;2024;0
+5;Islande;Assurance privée facultative;2024;1.63131811183025
+5;Islande;Ménages;2024;14.688178103208
+5;Islande;Inconnu;2024;4.0406097782552e-15
+5;Islande;Part totale des administrations publiques;2024;83.6805037849617
+5;Islande;Part totale hors administrations publiques;2024;16.3194962150383
+5;Royaume-Uni;État;2024;80.9967450743596
+5;Royaume-Uni;Assurance maladie;2024;0
+5;Royaume-Uni;Assurance privée obligatoire;2024;0
+5;Royaume-Uni;Assurance privée facultative;2024;4.78274825569468
+5;Royaume-Uni;Ménages;2024;14.2205063577643
+5;Royaume-Uni;Inconnu;2024;3.12181452776704e-07
+5;Royaume-Uni;Part totale des administrations publiques;2024;80.9967450743596
+5;Royaume-Uni;Part totale hors administrations publiques;2024;19.0032549256404
+5;Canada;État;2024;69.2956398106837
+5;Canada;Assurance maladie;2024;1.31584531767951
+5;Canada;Assurance privée obligatoire;2024;0
+5;Canada;Assurance privée facultative;2024;14.3589291930679
+5;Canada;Ménages;2024;15.0295853994223
+5;Canada;Inconnu;2024;2.79146506679602e-07
+5;Canada;Part totale des administrations publiques;2024;70.6114851283633
+5;Canada;Part totale hors administrations publiques;2024;29.3885148716367
+5;États-Unis;État;2024;27.3719787511229
+5;États-Unis;Assurance maladie;2024;23.1387342830992
+5;États-Unis;Assurance privée obligatoire;2024;32.6312977906393
+5;États-Unis;Assurance privée facultative;2024;5.81508731071025
+5;États-Unis;Ménages;2024;11.0429018644283
+5;États-Unis;Inconnu;2024;1.7501044443691e-14
+5;États-Unis;Part totale des administrations publiques;2024;50.5107130342221
+5;États-Unis;Part totale hors administrations publiques;2024;49.4892869657779
+5;Suisse;État;2024;23.2884330041205
+5;Suisse;Assurance maladie;2024;2.9658688129959
+5;Suisse;Assurance privée obligatoire;2024;42.0738655051412
+5;Suisse;Assurance privée facultative;2024;8.53200458108788
+5;Suisse;Ménages;2024;21.5091740583152
+5;Suisse;Inconnu;2024;1.63065403833934
+5;Suisse;Part totale des administrations publiques;2024;26.2543018171164
+5;Suisse;Part totale hors administrations publiques;2024;73.7456981828836
+5;Union européenne;État;2024;28.357924612425
+5;Union européenne;Assurance maladie;2024;45.9111378559456
+5;Union européenne;Assurance privée obligatoire;2024;6.37560948168777
+5;Union européenne;Assurance privée facultative;2024;4.53114284407562
+5;Union européenne;Ménages;2024;14.8206163635423
+5;Union européenne;Inconnu;2024;0.00356884232371796
+5;Union européenne;Part totale des administrations publiques;2024;74.2690624683706
+5;Union européenne;Part totale hors administrations publiques;2024;25.7309375316294
+6-7;Union européenne;Total des soins courants;2024;51.7418760742961
+6-7;Union européenne;Soins courants à l'hôpital;2024;27.9235088598226
+6-7;Union européenne;Soins courants en cabinet de ville;2024;23.8183672144735
+6-7;Union européenne;Total des biens médicaux;2024;17.3306405645049
+6-7;Union européenne;Médicaments;2024;13.3065182627338
+6-7;Union européenne;Dispositifs médicaux;2024;4.0241223017711
+6-7;Union européenne;Autres dépenses CSBM;2024;6.29858348514935
+6-7;Union européenne;Soins de longue durée;2024;17.1330876434038
+6-7;Union européenne;Soins préventifs;2024;3.28594172467422
+6-7;Union européenne;Gouvernance du système de santé;2024;3.48764574874232
+6-7;Union européenne;Autres dépenses DCSi;2024;0.200496364519143
+6-7;Union européenne;CSBM dans la DCSi;2024;75.3711001239504
+6-7;Union européenne;Total hors CSBM;2024;24.1071714813394
+6-7;États-Unis;Total des soins courants;2024;68.0534742428463
+6-7;États-Unis;Soins courants à l'hôpital;2024;38.4177160752263
+6-7;États-Unis;Soins courants en cabinet de ville;2024;29.63575816762
+6-7;États-Unis;Total des biens médicaux;2024;13.532508932482251
+6-7;États-Unis;Médicaments;2024;11.8190241327258
+6-7;États-Unis;Dispositifs médicaux;2024;1.71348479975645
+6-7;États-Unis;Soins de longue durée;2024;7.72368751046411
+6-7;États-Unis;Soins préventifs;2024;3.30664444108087
+6-7;États-Unis;Gouvernance du système de santé;2024;7.38368487312649
+6-7;États-Unis;CSBM dans la DCSi;2024;81.5859831753285
+6-7;États-Unis;Total hors CSBM;2024;18.4140168246715
+6-7;Suisse;Total des soins courants;2024;47.9891496586581
+6-7;Suisse;Soins courants à l'hôpital;2024;23.4219589053923
+6-7;Suisse;Soins courants en cabinet de ville;2024;24.5671907532658
+6-7;Suisse;Total des biens médicaux;2024;14.49344549334834
+6-7;Suisse;Médicaments;2024;12.0158002717781
+6-7;Suisse;Dispositifs médicaux;2024;2.47764522157024
+6-7;Suisse;Autres dépenses CSBM;2024;7.52891373975135
+6-7;Suisse;Soins de longue durée;2024;21.4816867902865
+6-7;Suisse;Soins préventifs;2024;1.58778529923129
+6-7;Suisse;Gouvernance du système de santé;2024;4.36427508642214
+6-7;Suisse;Autres dépenses DCSi;2024;2.55474290351022
+6-7;Suisse;CSBM dans la DCSi;2024;70.0115088917578
+6-7;Suisse;Total hors CSBM;2024;29.9884900794501
+6-7;Royaume-Uni;Total des soins courants;2024;57.047988899102094
+6-7;Royaume-Uni;Soins courants à l'hôpital;2024;29.722325924567
+6-7;Royaume-Uni;Soins courants en cabinet de ville;2024;27.3256629745351
+6-7;Royaume-Uni;Total des biens médicaux;2024;10.59553985912731
+6-7;Royaume-Uni;Médicaments;2024;9.05940790996452
+6-7;Royaume-Uni;Dispositifs médicaux;2024;1.53613194916279
+6-7;Royaume-Uni;Autres dépenses CSBM;2024;5.282556390531
+6-7;Royaume-Uni;Soins de longue durée;2024;19.7520371393291
+6-7;Royaume-Uni;Soins préventifs;2024;5.10300428794657
+6-7;Royaume-Uni;Gouvernance du système de santé;2024;1.62409625535874
+6-7;Royaume-Uni;Autres dépenses DCSi;2024;0.594777168605263
+6-7;Royaume-Uni;CSBM dans la DCSi;2024;72.9260851487604
+6-7;Royaume-Uni;Total hors CSBM;2024;27.0739148512396
+6-7;Islande;Total des soins courants;2024;59.5907225602204
+6-7;Islande;Soins courants à l'hôpital;2024;29.9612678827238
+6-7;Islande;Soins courants en cabinet de ville;2024;29.6294546774966
+6-7;Islande;Total des biens médicaux;2024;14.46492686624327
+6-7;Islande;Médicaments;2024;12.022592717947
+6-7;Islande;Dispositifs médicaux;2024;2.44233414829627
+6-7;Islande;Autres dépenses CSBM;2024;2.69826979535645
+6-7;Islande;Soins de longue durée;2024;19.2129825212204
+6-7;Islande;Soins préventifs;2024;2.23140391926633
+6-7;Islande;Gouvernance du système de santé;2024;1.8016945757113
+6-7;Islande;CSBM dans la DCSi;2024;76.7539192218201
+6-7;Islande;Total hors CSBM;2024;23.246081016198
+6-7;Canada;Total des soins courants;2024;47.2257029001413
+6-7;Canada;Soins courants à l'hôpital;2024;19.679796222596
+6-7;Canada;Soins courants en cabinet de ville;2024;27.5459066775453
+6-7;Canada;Total des biens médicaux;2024;17.36103441560563
+6-7;Canada;Médicaments;2024;14.284897024469
+6-7;Canada;Dispositifs médicaux;2024;3.07613739113663
+6-7;Canada;Autres dépenses CSBM;2024;3.44205381134204
+6-7;Canada;Soins de longue durée;2024;22.0329966145222
+6-7;Canada;Soins préventifs;2024;6.15518823447008
+6-7;Canada;Gouvernance du système de santé;2024;3.38668872862082
+6-7;Canada;Autres dépenses DCSi;2024;0.396335574444395
+6-7;Canada;CSBM dans la DCSi;2024;68.028791127089
+6-7;Canada;Total hors CSBM;2024;31.9712091520575
+6-7;Tchéquie;Total des soins courants;2024;59.5888905760378
+6-7;Tchéquie;Soins courants à l'hôpital;2024;29.9803491748229
+6-7;Tchéquie;Soins courants en cabinet de ville;2024;29.6085414012149
+6-7;Tchéquie;Total des biens médicaux;2024;15.56474723476854
+6-7;Tchéquie;Médicaments;2024;13.4274351612102
+6-7;Tchéquie;Dispositifs médicaux;2024;2.13731207355834
+6-7;Tchéquie;Autres dépenses CSBM;2024;5.16828221886607
+6-7;Tchéquie;Soins de longue durée;2024;13.3388421920303
+6-7;Tchéquie;Soins préventifs;2024;3.06887186016785
+6-7;Tchéquie;Gouvernance du système de santé;2024;1.85359347836743
+6-7;Tchéquie;Autres dépenses DCSi;2024;1.41677258329217
+6-7;Tchéquie;CSBM dans la DCSi;2024;80.3219200296724
+6-7;Tchéquie;Total hors CSBM;2024;19.6780801138577
+6-7;Slovénie;Total des soins courants;2024;57.3420906167448
+6-7;Slovénie;Soins courants à l'hôpital;2024;26.2399188687867
+6-7;Slovénie;Soins courants en cabinet de ville;2024;31.1021717479581
+6-7;Slovénie;Total des biens médicaux;2024;21.80591349729237
+6-7;Slovénie;Médicaments;2024;17.7379214022212
+6-7;Slovénie;Dispositifs médicaux;2024;4.06799209507117
+6-7;Slovénie;Autres dépenses CSBM;2024;3.97927079617986
+6-7;Slovénie;Soins de longue durée;2024;12.2527354802493
+6-7;Slovénie;Soins préventifs;2024;3.13901288015488
+6-7;Slovénie;Gouvernance du système de santé;2024;1.48096076369608
+6-7;Slovénie;CSBM dans la DCSi;2024;83.127274910217
+6-7;Slovénie;Total hors CSBM;2024;16.8727091241003
+6-7;Slovaquie;Total des soins courants;2024;55.4839153076741
+6-7;Slovaquie;Soins courants à l'hôpital;2024;31.8552526887713
+6-7;Slovaquie;Soins courants en cabinet de ville;2024;23.6286626189028
+6-7;Slovaquie;Total des biens médicaux;2024;29.94763857661793
+6-7;Slovaquie;Médicaments;2024;22.195572101347
+6-7;Slovaquie;Dispositifs médicaux;2024;7.75206647527093
+6-7;Slovaquie;Autres dépenses CSBM;2024;7.26942848677816
+6-7;Slovaquie;Soins de longue durée;2024;1.95789832770331
+6-7;Slovaquie;Soins préventifs;2024;2.47445698533807
+6-7;Slovaquie;Gouvernance du système de santé;2024;2.86666231588845
+6-7;Slovaquie;CSBM dans la DCSi;2024;92.7009823710702
+6-7;Slovaquie;Total hors CSBM;2024;7.29901762892983
+6-7;Roumanie;Total des soins courants;2024;56.3510195767097
+6-7;Roumanie;Soins courants à l'hôpital;2024;41.0335833752169
+6-7;Roumanie;Soins courants en cabinet de ville;2024;15.3174362014928
+6-7;Roumanie;Total des biens médicaux;2024;26.908539571799423
+6-7;Roumanie;Médicaments;2024;25.2324046241348
+6-7;Roumanie;Dispositifs médicaux;2024;1.67613494766462
+6-7;Roumanie;Autres dépenses CSBM;2024;6.41765226528393
+6-7;Roumanie;Soins de longue durée;2024;5.36884713041278
+6-7;Roumanie;Soins préventifs;2024;1.13805599655946
+6-7;Roumanie;Gouvernance du système de santé;2024;2.66196411935223
+6-7;Roumanie;Autres dépenses DCSi;2024;1.15392133988251
+6-7;Roumanie;CSBM dans la DCSi;2024;89.677211413793
+6-7;Roumanie;Total hors CSBM;2024;10.322788586207
+6-7;Pologne;Total des soins courants;2024;64.17597674880949
+6-7;Pologne;Soins courants à l'hôpital;2024;36.8781549552417
+6-7;Pologne;Soins courants en cabinet de ville;2024;27.2978217935678
+6-7;Pologne;Total des biens médicaux;2024;16.6882159608234
+6-7;Pologne;Médicaments;2024;14.7253006610772
+6-7;Pologne;Dispositifs médicaux;2024;1.96291529974616
+6-7;Pologne;Autres dépenses CSBM;2024;5.02409520697355
+6-7;Pologne;Soins de longue durée;2024;8.38349796423764
+6-7;Pologne;Soins préventifs;2024;1.61381499567281
+6-7;Pologne;Gouvernance du système de santé;2024;3.58074955377991
+6-7;Pologne;Autres dépenses DCSi;2024;0.533649569703235
+6-7;Pologne;CSBM dans la DCSi;2024;85.8882879166064
+6-7;Pologne;Total hors CSBM;2024;14.1117120833936
+6-7;Lituanie;Total des soins courants;2024;55.94216907022469
+6-7;Lituanie;Soins courants à l'hôpital;2024;25.1631796744115
+6-7;Lituanie;Soins courants en cabinet de ville;2024;30.7789893958132
+6-7;Lituanie;Total des biens médicaux;2024;25.54110792054405
+6-7;Lituanie;Médicaments;2024;21.8712432290902
+6-7;Lituanie;Dispositifs médicaux;2024;3.66986469145385
+6-7;Lituanie;Autres dépenses CSBM;2024;6.4806520275681
+6-7;Lituanie;Soins de longue durée;2024;8.15295295069123
+6-7;Lituanie;Soins préventifs;2024;2.88797454516698
+6-7;Lituanie;Gouvernance du système de santé;2024;0.99514348580493
+6-7;Lituanie;CSBM dans la DCSi;2024;87.9639290183369
+6-7;Lituanie;Total hors CSBM;2024;12.0360709816631
+6-7;Lettonie;Total des soins courants;2024;57.0135668083567
+6-7;Lettonie;Soins courants à l'hôpital;2024;29.2199069972484
+6-7;Lettonie;Soins courants en cabinet de ville;2024;27.7936598111083
+6-7;Lettonie;Total des biens médicaux;2024;14.16331317279186
+6-7;Lettonie;Médicaments;2024;11.1942761354842
+6-7;Lettonie;Dispositifs médicaux;2024;2.96903703730766
+6-7;Lettonie;Autres dépenses CSBM;2024;11.531543544882
+6-7;Lettonie;Soins de longue durée;2024;5.98693796630005
+6-7;Lettonie;Soins préventifs;2024;3.57549730046026
+6-7;Lettonie;Gouvernance du système de santé;2024;7.72917165200141
+6-7;Lettonie;CSBM dans la DCSi;2024;82.7084235260306
+6-7;Lettonie;Total hors CSBM;2024;17.2916069187617
+6-7;Hongrie;Total des soins courants;2024;58.9150549862792
+6-7;Hongrie;Soins courants à l'hôpital;2024;35.6811533204419
+6-7;Hongrie;Soins courants en cabinet de ville;2024;23.2339016658373
+6-7;Hongrie;Total des biens médicaux;2024;25.376066884958572
+6-7;Hongrie;Médicaments;2024;22.8912620566157
+6-7;Hongrie;Dispositifs médicaux;2024;2.48480482834287
+6-7;Hongrie;Autres dépenses CSBM;2024;6.42676439359633
+6-7;Hongrie;Soins de longue durée;2024;3.88900783962697
+6-7;Hongrie;Soins préventifs;2024;3.36745199171312
+6-7;Hongrie;Gouvernance du système de santé;2024;1.70182008759255
+6-7;Hongrie;Autres dépenses DCSi;2024;0.323833816233351
+6-7;Hongrie;CSBM dans la DCSi;2024;90.717886264834
+6-7;Hongrie;Total hors CSBM;2024;9.28211373516599
+6-7;Estonie;Total des soins courants;2024;54.8658517775771
+6-7;Estonie;Soins courants à l'hôpital;2024;23.3291519616857
+6-7;Estonie;Soins courants en cabinet de ville;2024;31.5366998158914
+6-7;Estonie;Total des biens médicaux;2024;16.63030439901953
+6-7;Estonie;Médicaments;2024;14.3479504707749
+6-7;Estonie;Dispositifs médicaux;2024;2.28235392824463
+6-7;Estonie;Autres dépenses CSBM;2024;11.9149220716178
+6-7;Estonie;Soins de longue durée;2024;11.498950766951
+6-7;Estonie;Soins préventifs;2024;3.93974156662969
+6-7;Estonie;Gouvernance du système de santé;2024;1.15026095985662
+6-7;Estonie;CSBM dans la DCSi;2024;83.4110782482145
+6-7;Estonie;Total hors CSBM;2024;16.5889532934373
+6-7;Croatie;Total des soins courants;2024;56.459299540659096
+6-7;Croatie;Soins courants à l'hôpital;2024;32.2813322425709
+6-7;Croatie;Soins courants en cabinet de ville;2024;24.1779672980882
+6-7;Croatie;Total des biens médicaux;2024;20.26067022705651
+6-7;Croatie;Médicaments;2024;18.0742392456231
+6-7;Croatie;Dispositifs médicaux;2024;2.18643098143341
+6-7;Croatie;Autres dépenses CSBM;2024;11.3138960623436
+6-7;Croatie;Soins de longue durée;2024;2.85662413145372
+6-7;Croatie;Soins préventifs;2024;3.32945052330087
+6-7;Croatie;Gouvernance du système de santé;2024;4.90633478555977
+6-7;Croatie;Autres dépenses DCSi;2024;0.873740141679926
+6-7;Croatie;CSBM dans la DCSi;2024;88.0338658300593
+6-7;Croatie;Total hors CSBM;2024;11.9661495819943
+6-7;Bulgarie;Total des soins courants;2024;53.9623219465187
+6-7;Bulgarie;Soins courants à l'hôpital;2024;38.8562877899876
+6-7;Bulgarie;Soins courants en cabinet de ville;2024;15.1060341565311
+6-7;Bulgarie;Total des biens médicaux;2024;30.125461221610472
+6-7;Bulgarie;Médicaments;2024;28.761491761594
+6-7;Bulgarie;Dispositifs médicaux;2024;1.36396946001647
+6-7;Bulgarie;Autres dépenses CSBM;2024;5.12230582577184
+6-7;Bulgarie;Soins de longue durée;2024;6.1722337463576
+6-7;Bulgarie;Soins préventifs;2024;2.86812904870265
+6-7;Bulgarie;Gouvernance du système de santé;2024;1.26440540212711
+6-7;Bulgarie;Autres dépenses DCSi;2024;0.485131629475478
+6-7;Bulgarie;CSBM dans la DCSi;2024;89.2100889939011
+6-7;Bulgarie;Total hors CSBM;2024;10.7898998266628
+6-7;Portugal;Total des soins courants;2024;65.43088139824411
+6-7;Portugal;Soins courants à l'hôpital;2024;28.3564136081566
+6-7;Portugal;Soins courants en cabinet de ville;2024;37.0744677900875
+6-7;Portugal;Total des biens médicaux;2024;16.80742908478524
+6-7;Portugal;Médicaments;2024;12.7342100361149
+6-7;Portugal;Dispositifs médicaux;2024;4.07321904867034
+6-7;Portugal;Autres dépenses CSBM;2024;8.09353805062956
+6-7;Portugal;Soins de longue durée;2024;5.1332220815793
+6-7;Portugal;Soins préventifs;2024;2.14701410654385
+6-7;Portugal;Gouvernance du système de santé;2024;2.28679576685994
+6-7;Portugal;Autres dépenses DCSi;2024;0.101119511358055
+6-7;Portugal;CSBM dans la DCSi;2024;90.3318485336589
+6-7;Portugal;Total hors CSBM;2024;9.66815146634114
+6-7;Italie;Total des soins courants;2024;53.742723972764495
+6-7;Italie;Soins courants à l'hôpital;2024;28.8039392572545
+6-7;Italie;Soins courants en cabinet de ville;2024;24.93878471551
+6-7;Italie;Total des biens médicaux;2024;20.68056361019827
+6-7;Italie;Médicaments;2024;17.8662714521984
+6-7;Italie;Dispositifs médicaux;2024;2.81429215799987
+6-7;Italie;Autres dépenses CSBM;2024;8.76506218184161
+6-7;Italie;Soins de longue durée;2024;10.4205597439698
+6-7;Italie;Soins préventifs;2024;4.47354855338617
+6-7;Italie;Gouvernance du système de santé;2024;1.91754193783964
+6-7;Italie;CSBM dans la DCSi;2024;83.1883497648044
+6-7;Italie;Total hors CSBM;2024;16.8116502351956
+6-7;Grèce;Total des soins courants;2024;60.278684197970705
+6-7;Grèce;Soins courants à l'hôpital;2024;43.2960689447055
+6-7;Grèce;Soins courants en cabinet de ville;2024;16.9826152532652
+6-7;Grèce;Total des biens médicaux;2024;29.24416030863987
+6-7;Grèce;Médicaments;2024;26.814093570748
+6-7;Grèce;Dispositifs médicaux;2024;2.43006673789187
+6-7;Grèce;Autres dépenses CSBM;2024;4.07653548385928
+6-7;Grèce;Soins de longue durée;2024;2.18864994827214
+6-7;Grèce;Soins préventifs;2024;2.83081921260521
+6-7;Grèce;Gouvernance du système de santé;2024;1.38115588152459
+6-7;Grèce;CSBM dans la DCSi;2024;93.5993799904698
+6-7;Grèce;Total hors CSBM;2024;6.40062504240194
+6-7;Espagne;Total des soins courants;2024;57.2271114828375
+6-7;Espagne;Soins courants à l'hôpital;2024;27.4820033747674
+6-7;Espagne;Soins courants en cabinet de ville;2024;29.7451081080701
+6-7;Espagne;Total des biens médicaux;2024;20.58550685230811
+6-7;Espagne;Médicaments;2024;14.9535003615285
+6-7;Espagne;Dispositifs médicaux;2024;5.63200649077961
+6-7;Espagne;Autres dépenses CSBM;2024;6.07897277733829
+6-7;Espagne;Soins de longue durée;2024;10.2364422850372
+6-7;Espagne;Soins préventifs;2024;3.06004872570982
+6-7;Espagne;Gouvernance du système de santé;2024;2.81191718014225
+6-7;Espagne;CSBM dans la DCSi;2024;83.8915911124838
+6-7;Espagne;Total hors CSBM;2024;16.1084081908893
+6-7;Chypre;Total des soins courants;2024;66.533315024293
+6-7;Chypre;Soins courants à l'hôpital;2024;43.5575304076254
+6-7;Chypre;Soins courants en cabinet de ville;2024;22.9757846166676
+6-7;Chypre;Total des biens médicaux;2024;17.574414026833757
+6-7;Chypre;Médicaments;2024;16.7116124848483
+6-7;Chypre;Dispositifs médicaux;2024;0.862801541985457
+6-7;Chypre;Autres dépenses CSBM;2024;7.7173683294822
+6-7;Chypre;Soins de longue durée;2024;4.85533461688333
+6-7;Chypre;Soins préventifs;2024;1.33913614880361
+6-7;Chypre;Gouvernance du système de santé;2024;1.98043185370406
+6-7;Chypre;CSBM dans la DCSi;2024;91.825097380609
+6-7;Chypre;Total hors CSBM;2024;8.174902619391
+6-7;Suède;Total des soins courants;2024;50.075945352728596
+6-7;Suède;Soins courants à l'hôpital;2024;22.0608731211871
+6-7;Suède;Soins courants en cabinet de ville;2024;28.0150722315415
+6-7;Suède;Total des biens médicaux;2024;12.119125710422878
+6-7;Suède;Médicaments;2024;9.55701326122698
+6-7;Suède;Dispositifs médicaux;2024;2.5621124491959
+6-7;Suède;Autres dépenses CSBM;2024;5.3282758735802
+6-7;Suède;Soins de longue durée;2024;27.63117264632
+6-7;Suède;Soins préventifs;2024;2.969379835257
+6-7;Suède;Gouvernance du système de santé;2024;1.20483268376411
+6-7;Suède;Autres dépenses DCSi;2024;0.67126789792722
+6-7;Suède;CSBM dans la DCSi;2024;67.5233469367317
+6-7;Suède;Total hors CSBM;2024;32.4766530632683
+6-7;Pays-Bas;Total des soins courants;2024;49.8715583372321
+6-7;Pays-Bas;Soins courants à l'hôpital;2024;17.8326462513572
+6-7;Pays-Bas;Soins courants en cabinet de ville;2024;32.0389120858749
+6-7;Pays-Bas;Total des biens médicaux;2024;9.78098710286808
+6-7;Pays-Bas;Médicaments;2024;6.34528296890034
+6-7;Pays-Bas;Dispositifs médicaux;2024;3.43570413396774
+6-7;Pays-Bas;Autres dépenses CSBM;2024;1.59161730563819
+6-7;Pays-Bas;Soins de longue durée;2024;29.3041198435748
+6-7;Pays-Bas;Soins préventifs;2024;4.83223135388988
+6-7;Pays-Bas;Gouvernance du système de santé;2024;3.055234328793
+6-7;Pays-Bas;Autres dépenses DCSi;2024;1.56336896743496
+6-7;Pays-Bas;CSBM dans la DCSi;2024;61.2441627457385
+6-7;Pays-Bas;Total hors CSBM;2024;38.7549544936927
+6-7;Luxembourg;Total des soins courants;2024;54.913392736191
+6-7;Luxembourg;Soins courants à l'hôpital;2024;27.3246068958266
+6-7;Luxembourg;Soins courants en cabinet de ville;2024;27.5887858403644
+6-7;Luxembourg;Total des biens médicaux;2024;12.97303417585102
+6-7;Luxembourg;Médicaments;2024;10.7054544278178
+6-7;Luxembourg;Dispositifs médicaux;2024;2.26757974803322
+6-7;Luxembourg;Autres dépenses CSBM;2024;5.75481864740219
+6-7;Luxembourg;Soins de longue durée;2024;18.9247233561604
+6-7;Luxembourg;Soins préventifs;2024;3.55295002517242
+6-7;Luxembourg;Gouvernance du système de santé;2024;3.88110127803085
+6-7;Luxembourg;CSBM dans la DCSi;2024;73.6412455594443
+6-7;Luxembourg;Total hors CSBM;2024;26.3587746593636
+6-7;Irlande;Total des soins courants;2024;55.589617660364695
+6-7;Irlande;Soins courants à l'hôpital;2024;34.7498240523502
+6-7;Irlande;Soins courants en cabinet de ville;2024;20.8397936080145
+6-7;Irlande;Total des biens médicaux;2024;11.35829987947488
+6-7;Irlande;Médicaments;2024;10.2200868266426
+6-7;Irlande;Dispositifs médicaux;2024;1.13821305283228
+6-7;Irlande;Autres dépenses CSBM;2024;5.92510476904696
+6-7;Irlande;Soins de longue durée;2024;21.7840200555391
+6-7;Irlande;Soins préventifs;2024;2.62266606809527
+6-7;Irlande;Gouvernance du système de santé;2024;1.92749758546301
+6-7;Irlande;Autres dépenses DCSi;2024;0.792799491355722
+6-7;Irlande;CSBM dans la DCSi;2024;72.8730223088866
+6-7;Irlande;Total hors CSBM;2024;27.1269832004531
+6-7;France;Total des soins courants;2024;46.271754071148706
+6-7;France;Soins courants à l'hôpital;2024;28.904169622842
+6-7;France;Soins courants en cabinet de ville;2024;17.3675844483067
+6-7;France;Total des biens médicaux;2024;16.324906330126467
+6-7;France;Médicaments;2024;11.0135664994655
+6-7;France;Dispositifs médicaux;2024;5.31133983066097
+6-7;France;Autres dépenses CSBM;2024;10.4053817924851
+6-7;France;Soins de longue durée;2024;19.5193713239196
+6-7;France;Soins préventifs;2024;2.51879597723991
+6-7;France;Gouvernance du système de santé;2024;4.95979050508029
+6-7;France;CSBM dans la DCSi;2024;73.0020421937602
+6-7;France;Total hors CSBM;2024;26.9979578062398
+6-7;Finlande;Total des soins courants;2024;56.0725391339882
+6-7;Finlande;Soins courants à l'hôpital;2024;19.0366314528259
+6-7;Finlande;Soins courants en cabinet de ville;2024;37.0359076811623
+6-7;Finlande;Total des biens médicaux;2024;13.42840403943196
+6-7;Finlande;Médicaments;2024;11.032774048042
+6-7;Finlande;Dispositifs médicaux;2024;2.39562999138996
+6-7;Finlande;Autres dépenses CSBM;2024;5.009279254217
+6-7;Finlande;Soins de longue durée;2024;20.0492510352544
+6-7;Finlande;Soins préventifs;2024;4.51989304714986
+6-7;Finlande;Gouvernance du système de santé;2024;0.81740115146108
+6-7;Finlande;Autres dépenses DCSi;2024;0.103232338497435
+6-7;Finlande;CSBM dans la DCSi;2024;74.5102224276372
+6-7;Finlande;Total hors CSBM;2024;25.4897775723628
+6-7;Danemark;Total des soins courants;2024;60.42076289249471
+6-7;Danemark;Soins courants à l'hôpital;2024;21.7995974513457
+6-7;Danemark;Soins courants en cabinet de ville;2024;38.621165441149
+6-7;Danemark;Total des biens médicaux;2024;12.014737381221678
+6-7;Danemark;Médicaments;2024;7.33570189563811
+6-7;Danemark;Dispositifs médicaux;2024;4.67903548558357
+6-7;Danemark;Autres dépenses CSBM;2024;0.00124329149681783
+6-7;Danemark;Soins de longue durée;2024;21.0143240713827
+6-7;Danemark;Soins préventifs;2024;2.39557911328408
+6-7;Danemark;Gouvernance du système de santé;2024;4.15335325011996
+6-7;Danemark;CSBM dans la DCSi;2024;72.4367435652133
+6-7;Danemark;Total hors CSBM;2024;27.5632564347867
+6-7;Belgique;Total des soins courants;2024;50.7070657489135
+6-7;Belgique;Soins courants à l'hôpital;2024;31.0979777178342
+6-7;Belgique;Soins courants en cabinet de ville;2024;19.6090880310793
+6-7;Belgique;Total des biens médicaux;2024;12.59110232552148
+6-7;Belgique;Médicaments;2024;10.5051688976046
+6-7;Belgique;Dispositifs médicaux;2024;2.08593342791688
+6-7;Belgique;Autres dépenses CSBM;2024;8.79037622047108
+6-7;Belgique;Soins de longue durée;2024;22.908115470381
+6-7;Belgique;Soins préventifs;2024;1.80292272904277
+6-7;Belgique;Gouvernance du système de santé;2024;3.20041604911955
+6-7;Belgique;CSBM dans la DCSi;2024;72.0885442949061
+6-7;Belgique;Total hors CSBM;2024;27.9114542485433
+6-7;Autriche;Total des soins courants;2024;60.424421206007594
+6-7;Autriche;Soins courants à l'hôpital;2024;31.7506243542795
+6-7;Autriche;Soins courants en cabinet de ville;2024;28.6737968517281
+6-7;Autriche;Total des biens médicaux;2024;15.19152230266001
+6-7;Autriche;Médicaments;2024;10.948880183975
+6-7;Autriche;Dispositifs médicaux;2024;4.24264211868501
+6-7;Autriche;Autres dépenses CSBM;2024;3.19761962305016
+6-7;Autriche;Soins de longue durée;2024;14.3491986054356
+6-7;Autriche;Soins préventifs;2024;2.47481722372325
+6-7;Autriche;Gouvernance du système de santé;2024;4.36242103912346
+6-7;Autriche;CSBM dans la DCSi;2024;78.8135631317177
+6-7;Autriche;Total hors CSBM;2024;21.1864368682823
+6-7;Allemagne;Total des soins courants;2024;46.4384445525089
+6-7;Allemagne;Soins courants à l'hôpital;2024;26.8666826871224
+6-7;Allemagne;Soins courants en cabinet de ville;2024;19.5717618653865
+6-7;Allemagne;Total des biens médicaux;2024;18.19103825798362
+6-7;Allemagne;Médicaments;2024;13.9608810746068
+6-7;Allemagne;Dispositifs médicaux;2024;4.23015718337682
+6-7;Allemagne;Autres dépenses CSBM;2024;5.47823898609437
+6-7;Allemagne;Soins de longue durée;2024;21.8796535797204
+6-7;Allemagne;Soins préventifs;2024;3.83923283461781
+6-7;Allemagne;Gouvernance du système de santé;2024;4.17339178907493
+6-7;Allemagne;CSBM dans la DCSi;2024;70.1077217965869
+6-7;Allemagne;Total hors CSBM;2024;29.8922782034131
