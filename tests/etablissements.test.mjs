@@ -1,8 +1,8 @@
-// Périmètre « Établissements » (version 0.78.0, lot 2) : la CSBM réduite aux
-// établissements de santé (hôpitaux publics, ESPIC, cliniques), jusqu'aux
-// destinations, avec les mêmes montants que ces blocs dans la vue CSBM ;
-// fenêtre « i » : nombre d'établissements de la SAE par catégorie et
-// territoire (données, cohérence, carte, courbe, tableau, navigateur).
+// Établissements de santé : le périmètre « Établissements » (versions 0.78.0
+// et 0.79.0) est supprimé en version 0.80.0 (doublon du zoom sur la famille
+// « Établissements de santé ») ; sa fenêtre « i » devient celle d'un
+// indicateur clé du bandeau : nombre d'établissements de la SAE par catégorie
+// et territoire (données, cohérence, carte, courbe, tableau, navigateur).
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -17,32 +17,10 @@ const { modele } = await chargerTout();
 const carte = JSON.parse(fs.readFileSync(path.join(RACINE, 'data/carte.json'), 'utf8'));
 const proche = (a, b, eps = 1e-6) => Math.abs(a - b) < eps;
 
-test('graphe : total = blocs hospitaliers de la CSBM, chaque année ; financeurs et destinations conservent le total', () => {
-  for (const y of Object.keys(modele.YEARS)) {
-    const g = modele.buildGraph(+y, { perimetre: 'etablissements' });
-    const c = modele.buildGraph(+y, { perimetre: 'csbm' });
-    const attendu = FAMILLES.reduce((t, id) => t + c.nodes[id].value, 0);
-    assert.ok(proche(g.total, attendu), `${y} : ${g.total} ≠ ${attendu}`);
-    assert.ok(proche(modele.YEARS[y].etablissements, attendu), `${y} : total de la case`);
-    const col = k => Object.values(g.nodes).filter(n => n.col === k);
-    assert.deepEqual(col(1).map(n => n.id).sort(), [...FAMILLES].sort(), `${y} : offreurs`);
-    for (const id of FAMILLES) assert.ok(proche(g.nodes[id].value, c.nodes[id].value), `${y} : ${id}`);
-    assert.ok(proche(col(0).reduce((t, n) => t + n.value, 0), attendu, 1e-3), `${y} : financeurs`);
-    assert.ok(proche(col(3).reduce((t, n) => t + n.value, 0), attendu, 1e-3), `${y} : destinations`);
-    // chaque financement d'offreur est celui de la vue CSBM
-    for (const l of g.links.filter(l => l.kind === 'fin')) {
-      const lc = c.links.find(x => x.a === l.a && x.b === l.b);
-      assert.ok(lc && proche(l.value, lc.value), `${y} : ${l.a} → ${l.b}`);
-    }
-  }
-});
-
-test('graphe détaillé et zoom : CHU-CHR et centres hospitaliers, ESPIC, cliniques', () => {
-  const g = modele.buildGraph(2025, { perimetre: 'etablissements', detailOff: true });
-  const ids = Object.values(g.nodes).filter(n => n.col === 1).map(n => n.id).sort();
-  assert.deepEqual(ids, ['ch', 'chu_chr', 'cliniques', 'espic']);
-  const c = modele.buildGraph(2025, { perimetre: 'csbm', detailOff: true });
-  for (const id of ids) assert.ok(proche(g.nodes[id].value, c.nodes[id].value), id);
+test('ancien périmètre supprimé (version 0.80.0) : la famille « Établissements de santé » réunit les trois blocs hospitaliers', () => {
+  assert.equal(modele.PERIMETRES.etablissements, undefined);
+  assert.deepEqual([...FAMILLES].sort(), [...modele.FAMILLES_OFFREURS.familles.find(f => f.id === 'fam_etablissements').blocs].sort());
+  for (const y of Object.keys(modele.YEARS)) assert.equal(modele.YEARS[y].etablissements, undefined, `${y} : plus de total de vue`);
 });
 
 test('données de la fenêtre « i » : nombre d’établissements par catégorie, cohérent entre niveaux', () => {
@@ -112,19 +90,20 @@ test('navigateur : case « Établissements », vue, fenêtre « i » (carte, cou
     for (const [w, h] of [[1440, 900], [390, 844]]) {
       await t.test(`${w} px`, async () => {
         const { page, journal, contexte } = await ouvrir(env, { viewport: { width: w, height: h }, volet: 'replie', reducedMotion: 'reduce' });
-        await page.goto(env.adresse);
+        // case « Établissements » (version 0.80.0, indicateur clé) : elle ouvre la fenêtre, la vue reste la CSBM
+        await page.goto(env.adresse + '?annee=2025');
         await page.waitForSelector('[data-noeud]');
-        await page.locator('[data-perimetre="etablissements"], .hf-famille.metiers .hf-choix:has-text("Établissements")').first().click();
-        await page.waitForFunction(() => new URLSearchParams(location.search).get('perimetre') === 'etablissements');
-        await page.waitForSelector('[data-noeud="agg_es_priv"]');
+        const avant = await page.locator('[data-noeud]').evaluateAll(l => l.map(n => n.dataset.noeud).join());
+        await page.locator('.hf-famille.indicateurs .hf-indicateur', { hasText: 'Établissements' }).click();
+        await page.waitForFunction(() => new URLSearchParams(location.search).get('panneau') === 'info-etablissements');
         const m = await page.evaluate(() => ({
           debord: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-          offreurs: [...document.querySelectorAll('[data-noeud][data-col="1"]')].map(n => n.dataset.noeud).sort(),
-          consigne: document.querySelector('.hf-consigne-texte').textContent,
+          perimetre: new URLSearchParams(location.search).get('perimetre'),
         }));
         assert.equal(m.debord, 0);
-        assert.deepEqual(m.offreurs, ['agg_es_priv', 'agg_es_pub', 'agg_espic']);
-        assert.match(m.consigne, /quels établissements/);
+        assert.equal(m.perimetre, null);
+        assert.equal(await page.locator('[data-noeud]').evaluateAll(l => l.map(n => n.dataset.noeud).join()), avant, 'diagramme inchangé');
+        // ancien lien du périmètre : vue CSBM, fenêtre ouverte sur la rubrique demandée
         await page.goto(env.adresse + '?perimetre=etablissements&annee=2025&panneau=info-etablissements&rubrique=capacites');
         await page.waitForSelector('.hf-carte-etab svg path');
         const e = await page.evaluate(() => ({

@@ -72,8 +72,9 @@ test('bandeau enrichi : contexte et fenêtres « i » à quatre tailles d’écr
         const contextes = await page.locator('.hf-indicateur .hf-contexte').allTextContents();
         assert.equal(contextes.length, 3);
         for (const c of contextes) assert.match(c, /du PIB.*€\/hab\./);
-        // version 0.79.0 : « i » du reste à charge et des importations, et celui du périmètre choisi (bande du sous-titre)
-        assert.equal(await page.locator('.hf-tuile-info').count(), 3);
+        // version 0.79.0 : « i » du reste à charge et des importations, et celui du périmètre choisi (bande du
+        // sous-titre) ; version 0.80.0 : celui de la case « Établissements »
+        assert.equal(await page.locator('.hf-tuile-info').count(), 4);
         assert.deepEqual(await debordements(page), [], 'bandeau');
         for (const tuile of TUILES) {
           const declencheur = await ouvrirFenetre(page, tuile);

@@ -72,7 +72,8 @@ test('téléphone et tablette', { skip: SAUT, timeout: 240000 }, async t => {
         assert.ok(boite.width <= largeur + 0.5 && boite.width > largeur * 0.9, `largeur du diagramme ${boite.width}`);
 
         // toucher un nœud : sélection (infobulle, bandeau), fiche repliée en barre au bas de l'écran
-        const noeud = page.locator('[data-noeud="agg_es_pub"]');
+        // (version 0.80.0 : la famille « Établissements de santé », premier niveau des offreurs)
+        const noeud = page.locator('[data-noeud="fam_etablissements"]');
         const toucher = async () => {
           // au milieu de l'écran : hors de la barre de la fiche repliée, en bas
           await noeud.evaluate(e => e.scrollIntoView({ block: 'center' }));
@@ -83,7 +84,7 @@ test('téléphone et tablette', { skip: SAUT, timeout: 240000 }, async t => {
         const avant = await noeud.locator('rect').first().boundingBox();
         await toucher();
         // version 0.71.0 : pas de vignette au toucher (la fiche en tient lieu) ; l'indice du zoom est dans la fiche
-        await page.waitForFunction(() => new URLSearchParams(location.search).get('entite') === 'agg_es_pub');
+        await page.waitForFunction(() => new URLSearchParams(location.search).get('entite') === 'fam_etablissements');
         assert.equal(await page.locator('.hf-infobulle').count(), 0, 'pas de vignette au toucher');
         assert.match(await page.locator('.hf-panneau .hf-fiche-indice').textContent(), /Touchez à nouveau le bloc pour zoomer/);
         // le dessin ne bouge pas entre deux touchers (place du bandeau réservée au téléphone)
@@ -98,7 +99,7 @@ test('téléphone et tablette', { skip: SAUT, timeout: 240000 }, async t => {
         assert.match(await fiche.getAttribute('class'), /repliee/, 'fiche repliée');
         let f = await fiche.boundingBox();
         assert.ok(Math.abs(f.y + f.height - hauteur) < 1 && f.height <= 100, `barre repliée en bas (${f.y}, ${f.height})`);
-        assert.match(await fiche.textContent(), /Hôpitaux publics.*Md€.*Estimé/s, 'titre, montant et statut dans la barre');
+        assert.match(await fiche.textContent(), /Établissements de santé.*Md€.*Estimé/s, 'titre, montant et statut dans la barre');
         assert.equal(await fiche.locator('.corps').isVisible(), false, 'corps de la fiche masqué');
         // toucher le fond : fin du survol, et un cran remonté (la fiche se ferme, la sélection est quittée)
         const d = await page.locator('.hf-diagramme').boundingBox();
@@ -107,9 +108,9 @@ test('téléphone et tablette', { skip: SAUT, timeout: 240000 }, async t => {
         assert.equal(new URL(page.url()).searchParams.get('entite'), null);
         // premier toucher : la sélection ; second toucher : zoom
         await toucher();
-        await page.waitForFunction(() => new URLSearchParams(location.search).get('entite') === 'agg_es_pub');
+        await page.waitForFunction(() => new URLSearchParams(location.search).get('entite') === 'fam_etablissements');
         await toucher();
-        await page.waitForSelector('[data-noeud="chu_chr"]');
+        await page.waitForSelector('[data-noeud="agg_es_pub"]');
         assert.equal(new URL(page.url()).searchParams.get('isoler'), '1');
         await dessinAJour(page);
         assert.equal(await debordement(page), 0, 'aucun débordement, zoom et bandeau');
@@ -118,7 +119,7 @@ test('téléphone et tablette', { skip: SAUT, timeout: 240000 }, async t => {
         assert.equal(await deplier.getAttribute('aria-expanded'), 'false');
         await deplier.tap();
         await fiche.locator('.corps').waitFor();
-        assert.match(await fiche.textContent(), /Hôpitaux publics/);
+        assert.match(await fiche.textContent(), /Établissements de santé/);
         assert.equal(await page.getByRole('dialog').count(), 0);
         f = await fiche.boundingBox();
         assert.ok(f.x <= 0.5 && Math.abs(f.width - largeur) < 1, `panneau sur la largeur (${f.x}, ${f.width})`);
@@ -248,7 +249,7 @@ test('clavier, tableau des flux, exports, présentation, légende', { skip: SAUT
 
     await t.test('noms accessibles des nœuds : libellé et montant', async () => {
       const noms = await page.locator('[data-noeud]').evaluateAll(els => els.map(e => [e.getAttribute('role'), e.getAttribute('tabindex'), e.getAttribute('aria-label')]));
-      assert.ok(noms.length > 15);
+      assert.ok(noms.length > 10); // version 0.80.0 : trois familles d'offreurs
       for (const [role, tab, nom] of noms) {
         assert.equal(role, 'button');
         assert.equal(tab, '0');
@@ -307,7 +308,7 @@ test('clavier, tableau des flux, exports, présentation, légende', { skip: SAUT
       assert.match(texte, /^<\?xml/);
       assert.match(texte, /<svg[^>]+xmlns="http:\/\/www\.w3\.org\/2000\/svg"/);
       assert.match(texte, /@font-face/);
-      assert.match(texte, /Hôpitaux publics/);
+      assert.match(texte, /Établissements de santé/);
       // le pied est renvoyé à la ligne : le texte se lit à la suite des lignes
       const plat = texte.replace(/<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
       assert.match(plat, /Sources.{1,8}DREES \(édition \d{4}\), CCSS, .* autres organismes \(voir «.Sources et méthodes.»\)/);
@@ -375,6 +376,8 @@ test('clavier, tableau des flux, exports, présentation, légende', { skip: SAUT
       else assert.doesNotMatch(await legende.textContent(), /écart de répartition/, 'symbole d’écart absent quand aucun écart n’est dessiné');
       assert.match(await legende.textContent(), /Destinations\s:/);
       assert.doesNotMatch(await legende.textContent(), /Optique médicale/);
+      // offreurs à trois crans (version 0.80.0) : le détail au troisième, retour aux familles ensuite
+      await basculer(page, 'off');
       await basculer(page, 'off');
       assert.match(await legende.textContent(), /Optique médicale/);
       await basculer(page, 'off');

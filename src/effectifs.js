@@ -209,7 +209,7 @@ function blocGroupe(g, titre, annee) {
 
 // Périmètres qui ont l'onglet : CSBM, DCSi, ONDAM (offreurs) et « Professions ».
 // « etablissements » (vue des établissements de santé, version 0.78.0) : mêmes blocs, mêmes montants et mêmes règles de champ qu'en CSBM.
-export const PERIMETRES_EFFECTIFS = ['csbm', 'dcsi', 'ondam', 'professions', 'etablissements'];
+export const PERIMETRES_EFFECTIFS = ['csbm', 'dcsi', 'ondam', 'professions'];
 
 // Blocs CSBM (et DCSi, ONDAM) d'un offreur.
 function blocsOffreur(donnees, id, A, perimetre) {

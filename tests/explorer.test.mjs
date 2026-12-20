@@ -134,8 +134,9 @@ test('recherche de questions : chaque formulation retrouve sa question en premie
 // ---- questions proposées par la fiche ----
 test('fiche : de deux à quatre questions par bloc affiché, chacune menant à une vue valide', () => {
   let total = 0;
-  for (const y of ANNEES) for (const p of PERIMETRES) {
-    const base = { ...etatParDefaut(modele), year: y, perimetre: p };
+  // version 0.80.0 : au premier cran (familles d'offreurs) et au cran des dix blocs
+  for (const y of ANNEES) for (const p of PERIMETRES) for (const off of [false, true]) {
+    const base = { ...etatParDefaut(modele), year: y, perimetre: p, detail: { fin: false, off, dest: false } };
     const g = modele.buildGraph(y, { perimetre: p });
     const v0 = grapheDeLaVue(modele, base);
     for (const id of Object.keys(v0.graphe.nodes)) {
@@ -162,9 +163,13 @@ test('fiche : de deux à quatre questions par bloc affiché, chacune menant à u
 });
 
 test('fiche : questions accordées aux noms des blocs (exemples de l’auteur) ; bloc inconnu cité entre guillemets', () => {
-  const base = etatParDefaut(modele);
+  // au cran des dix blocs (version 0.80.0)
+  const base = { ...etatParDefaut(modele), detail: { fin: false, off: true, dest: false } };
   const v = grapheDeLaVue(modele, base);
   const textes = id => questionsDuNoeud(modele, donnees, v.graphe, base, id).map(q => q.texte);
+  // famille d'offreurs : questions propres
+  const vf = grapheDeLaVue(modele, etatParDefaut(modele));
+  assert.ok(questionsDuNoeud(modele, donnees, vf.graphe, etatParDefaut(modele), 'fam_ville').length >= MIN_QUESTIONS);
   // formes du lexique (data/lexique.json, version 0.80)
   assert.ok(textes('agg_es_priv').includes('D’où vient l’argent des cliniques et autres privés aux tarifs privés ?'));
   assert.ok(textes('agg_biologie').includes('Que deviennent les recettes des laboratoires de biologie ?'));
@@ -260,7 +265,8 @@ test('navigateur : Explorer (filtre par montant, questions trouvées par une phr
       await page.waitForFunction(() => new URLSearchParams(location.search).get('entite') === 'agg_pharma');
     });
     await t.test('la fiche propose deux à quatre questions ; chacune ouvre sa vue', async () => {
-      await page.goto(env.adresse);
+      // au cran des dix blocs (version 0.80.0)
+      await page.goto(env.adresse + '?detail=off');
       await page.waitForSelector('[data-noeud]');
       await page.locator('[data-noeud="agg_es_priv"]').click();
       const questions = page.locator('.hf-panneau .hf-questions-noeud button');
@@ -283,7 +289,8 @@ test('navigateur : Explorer (filtre par montant, questions trouvées par une phr
       await page.goto(env.adresse + '?entite=secu');
       await page.getByRole('button', { name: /^Qui reçoit le plus de l’argent/ }).click();
       await page.waitForFunction(() => new URLSearchParams(location.search).get('entite') !== 'secu');
-      const attendu = modele.buildGraph(modele.DEFAULT_YEAR, { perimetre: 'csbm' }).links.filter(l => l.a === 'secu').sort((a, b) => b.value - a.value)[0].b;
+      // vue d'ensemble (version 0.80.0) : les familles d'offreurs
+      const attendu = grapheDeLaVue(modele, etatParDefaut(modele)).graphe.links.filter(l => l.a === 'secu').sort((a, b) => b.value - a.value)[0].b;
       assert.equal(p().get('entite'), attendu, 'le premier bénéficiaire de la Sécurité sociale');
     });
     assert.ok(an);

@@ -59,7 +59,8 @@ test('rattachement : chaque poste de la vue ONDAM à un seul sous-objectif ; mon
 });
 
 test('exports : onglet « ONDAM voté » et colonnes des nœuds en vue ONDAM ; JSON avec les deux objectifs', () => {
-  const etat = { ...etatParDefaut(modele), perimetre: 'ondam' };
+  // au cran des postes (version 0.80.0 : la vue d'ensemble montre les familles d'offreurs)
+  const etat = { ...etatParDefaut(modele), perimetre: 'ondam', detail: { fin: false, off: true, dest: false } };
   const annee = modele.DEFAULT_YEAR;
   const graphe = grapheDeLaVue(modele, etat).graphe;
   const feuilles = feuillesClasseur({ graphe, modele, donnees, annee, perimetre: 'ondam', graphePourAnnee: a => grapheDeLaVue(modele, etat, a).graphe, date: '2026-12-13' });

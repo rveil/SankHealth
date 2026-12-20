@@ -19,6 +19,8 @@ import { estPerimetre, PREFIXE_PERIMETRE, evolution, evolutionMontree, rang, par
 import { LIBELLES_STATUT } from '../statut.js';
 import { texteDuNoeud } from '../fiches.js';
 import { ficheMetier } from '../professions-vue.js';
+import { optionsDeLaVue } from '../vue.js';
+import { estFamilleOffreurs, familleOffreurs, regrouperEnFamilles } from '../familles-offreurs.js';
 import { effectifsNoeud, remunerationsClinique } from '../effectifs.js';
 import { EncartChamp } from './encart-champ.js';
 import { encartElement, elementDetail } from '../encarts.js';
@@ -51,6 +53,9 @@ import { ondamVote } from '../ondam-vote.js';
 import { avecSigles } from './sigles.js';
 import { LienSignaler } from './signaler.js';
 
+// Blocs dont la fiche renvoie à la fenêtre « Établissements » (version 0.80.0).
+const BLOCS_ETABLISSEMENTS = ['fam_etablissements', 'agg_es_pub', 'agg_espic', 'agg_es_priv'];
+
 // « de la CSBM », « de l'ONDAM », « de la DCSi »
 export function dePerimetre(libelle) {
   // vue « Professions » (version 0.75.0, vue restreinte) : la part se rapporte au
@@ -74,6 +79,9 @@ export function contenuFiche(app, id) {
   // en vue détaillée) : graphe regroupé, où il figure comme un nœud
   // bloc subdivisé par secteur conventionnel (version 0.53.0) : graphe de la vue sans les bandes
   if (!filtree && app.vue && !(base && base.nodes[id]) && app.vue.opts.secteurs) base = grapheSansSecteurs(app);
+  // famille d'offreurs (version 0.80.0) absente de la vue (colonne détaillée, zoom sur la famille) :
+  // le graphe complet de la vue, regroupé en familles
+  if (!filtree && app.vue && !(base && base.nodes[id]) && estFamilleOffreurs(modele, id)) base = regrouperEnFamilles(modele, app.vue.base);
   if (!filtree && app.vue && !(base && base.nodes[id])) base = grapheRegroupe(app);
   const g = filtree ? app.graph : base;
   const n = g && g.nodes[id];
@@ -84,8 +92,12 @@ export function contenuFiche(app, id) {
   if (n.kind === 'financeur') nature = 'Financeur';
   else if (n.kind === 'dest') nature = 'Destination · ' + modele.GROUPS[n.group].label;
   else if (n.kind === 'ecart') nature = n.id === modele.ID_ECART_ONDAM ? 'Écart d’arrondi de publication' : (modele.estEcartOndam(n.id) ? 'Écart de champ · ONDAM et comptes de la santé' : 'Écart de répartition');
+  else if (n.famille) nature = 'Famille d’offreurs de soins';
   else nature = (n.kind === 'interm' ? 'Intermédiaire · ' : 'Poste · ') + (modele.CATS[n.cat] || {}).label;
   let role = texte.texte;
+  // famille d'offreurs (version 0.80.0) : composition (somme exacte de ses blocs) ; en ONDAM, différence avec le sous-objectif
+  const composition = n.famille ? compositionFamille(app, id) : null;
+  if (n.famille && S.perimetre === 'ondam' && id === 'fam_ville' && donnees.textes.familles_offreurs) role += ' ' + donnees.textes.familles_offreurs.note_ondam_ville;
   if (n.kind === 'dest' && n.importPart) {
     const f = modele.IMPORTS_F && modele.IMPORTS_F[n.id];
     role += ' Part importée estimée ≈ ' + Math.round(n.importPart * 100) + ' %' + (f ? ` (fourchette : ${pctFourchette(f)})` : '') + '.';
@@ -134,8 +146,9 @@ export function contenuFiche(app, id) {
   const metier = modele.METIERS && modele.METIERS.estNoeud(id) ? ficheMetier(modele, donnees, id) : null;
   if (metier) { nature = metier.nature; role = metier.role; }
 
-  const effectifs = effectifsNoeud(donnees, modele, n, S.year, S.perimetre);
+  const effectifs = n.famille ? null : effectifsNoeud(donnees, modele, n, S.year, S.perimetre);
   return {
+    composition,
     id, titre: n.label, nature, role, aValider: metier ? metier.aValider : !!texte.a_valider, organismes, metier,
     // méthode du montant (répartition estimée, somme de postes, report d'un montant négatif…)
     modes,
@@ -144,7 +157,7 @@ export function contenuFiche(app, id) {
     ondamVote: S.perimetre === 'ondam' ? voteDuNoeud(donnees, n, S.year) : null,
     // revalorisations tarifaires de l'offreur (version 0.67.0)
     revalorisations: S.perimetre === 'ondam' || S.perimetre === 'pathologies' ? [] : revalorisationsDe(donnees, modele, id),
-    methode: metier ? metier.methode : secteurs && secteurs.bande ? secteurs.bande.methode : niveau2 ? niveau2.methode : finInfo ? finInfo.methode : modeInfo ? modeInfo.methode : S.perimetre === 'ondam' ? n.methodeOndam || null : (n.kind === 'acteur') && modele.ACTEURS.find(a => a.id === n.id)
+    methode: n.famille ? `somme exacte de ${composition.lignes.length} blocs (${composition.lignes.map(l => l.label).join(', ')}).` : metier ? metier.methode : secteurs && secteurs.bande ? secteurs.bande.methode : niveau2 ? niveau2.methode : finInfo ? finInfo.methode : modeInfo ? modeInfo.methode : S.perimetre === 'ondam' ? n.methodeOndam || null : (n.kind === 'acteur') && modele.ACTEURS.find(a => a.id === n.id)
       ? modele.ACTEURS.find(a => a.id === n.id).methodeFin : null,
     lienOrganisme: niveau2 ? niveau2.organisme : finInfo ? finInfo.organisme : null,
     liensOrganismes: finInfo ? finInfo.organismes : null,
@@ -169,7 +182,7 @@ export function contenuFiche(app, id) {
     rapprochement: rapprochementSpecialistes(donnees, id, S.perimetre),
     // situation financière des hôpitaux publics et des cliniques (lot 0.79)
     finances: situationFinanciere(donnees, id, S.year, S.perimetre),
-    sources: [...new Set([...(metier ? metier.sources : []), ...(effectifs ? effectifs.sources : []), ...(['cliniques', 'agg_es_priv'].includes(id) && ['csbm', 'dcsi', 'etablissements'].includes(S.perimetre) && donnees.effectifs && donnees.effectifs.non_lucratifs_ex_oqn ? [donnees.effectifs.non_lucratifs_ex_oqn.source] : []), ...(['csbm', 'dcsi', 'professions', 'etablissements'].includes(S.perimetre) ? ((remunerationsClinique(donnees, id, S.year) || {}).sources || []) : []), ...((prescriptionsDuBloc(donnees, id, S.year, S.perimetre) || {}).sources || []), ...((structureFinancement(donnees, id, S.perimetre) || {}).sources || []), ...((depassementsDuBloc(donnees, id, S.year, S.perimetre) || {}).sources || []), ...[(comptesBranche(donnees, S.year, { id, perimetre: S.perimetre }) || {}).source].filter(Boolean), ...[id === 'menages' ? (racParPoste(donnees, S.perimetre) || {}).source : null, id === 'amc' ? (tsa(donnees, S.year, S.perimetre) || {}).source : null].filter(Boolean), ...((rapprochementSpecialistes(donnees, id, S.perimetre) || {}).sources || []), ...((situationFinanciere(donnees, id, S.year, S.perimetre) || {}).sources || []), ...(secteurs ? secteurs.sources : []), ...(niveau2 ? niveau2.sources : []), ...(amontCsbm(S.perimetre) ? sourcesDesReperes(donnees, id) : []), ...(finInfo ? finInfo.sources : []), ...(modes && modes.source ? [modes.source] : []), ...sourcesFiche(modele, n, texte, S.perimetre), ...sourcesOrganismes])].map(s => ({ id: s, ...donnees.sources.sources[s], ecran: s === 'ameli_prescriptions' && !texte.sources.includes(s) })).filter(s => s.libelle),
+    sources: [...new Set([...(metier ? metier.sources : []), ...(effectifs ? effectifs.sources : []), ...(['cliniques', 'agg_es_priv'].includes(id) && ['csbm', 'dcsi'].includes(S.perimetre) && donnees.effectifs && donnees.effectifs.non_lucratifs_ex_oqn ? [donnees.effectifs.non_lucratifs_ex_oqn.source] : []), ...(['csbm', 'dcsi', 'professions'].includes(S.perimetre) ? ((remunerationsClinique(donnees, id, S.year) || {}).sources || []) : []), ...((prescriptionsDuBloc(donnees, id, S.year, S.perimetre) || {}).sources || []), ...((structureFinancement(donnees, id, S.perimetre) || {}).sources || []), ...((depassementsDuBloc(donnees, id, S.year, S.perimetre) || {}).sources || []), ...[(comptesBranche(donnees, S.year, { id, perimetre: S.perimetre }) || {}).source].filter(Boolean), ...[id === 'menages' ? (racParPoste(donnees, S.perimetre) || {}).source : null, id === 'amc' ? (tsa(donnees, S.year, S.perimetre) || {}).source : null].filter(Boolean), ...((rapprochementSpecialistes(donnees, id, S.perimetre) || {}).sources || []), ...((situationFinanciere(donnees, id, S.year, S.perimetre) || {}).sources || []), ...(secteurs ? secteurs.sources : []), ...(niveau2 ? niveau2.sources : []), ...(amontCsbm(S.perimetre) ? sourcesDesReperes(donnees, id) : []), ...(finInfo ? finInfo.sources : []), ...(modes && modes.source ? [modes.source] : []), ...sourcesFiche(modele, n, texte, S.perimetre), ...sourcesOrganismes])].map(s => ({ id: s, ...donnees.sources.sources[s], ecran: s === 'ameli_prescriptions' && !texte.sources.includes(s) })).filter(s => s.libelle),
     // sources de vérification (version 0.28.0) et écarts signalés sur la page « Écarts et incohérences »
     verifications: verificationsDuBloc(donnees, id, S.year),
     ecartsSignales: ecartsDuBloc(donnees, id),
@@ -241,6 +254,17 @@ function secteursDuNoeud(app, n) {
 }
 
 // Graphe de la vue sans détail ni membres ni modes (mémorisé par vue).
+// Composition d'une famille d'offreurs (version 0.80.0) : ses blocs dans la vue, montant et part de la famille.
+function compositionFamille(app, id) {
+  const { modele } = app.props, S = app.state;
+  const { opts } = optionsDeLaVue(modele, { ...S, entite: null, isoler: false, detailler: false, selection: null, activeOff: null, detail: { ...S.detail, off: true } });
+  const g = modele.buildGraph(S.year, opts);
+  const f = familleOffreurs(modele, id);
+  const ns = f.blocs.map(b => g.nodes[b]).filter(Boolean);
+  const total = ns.reduce((t, n) => t + n.value, 0);
+  return { total, lignes: ns.map(n => ({ id: n.id, label: n.label, valeur: n.value, montant: fmt(n.value), part: pct(n.value, total), couleur: app.nodeColor(n), prov: n.prov })) };
+}
+
 function grapheRegroupe(app) {
   const o = app.vue.opts;
   const cle = JSON.stringify([app.state.year, o.perimetre, o.intermediaires]);
@@ -443,13 +467,13 @@ function mettreEnForme(app, x) {
   }
   // rémunérations perçues en clinique par les praticiens de la catégorie (version 0.78.0, DREES, fiche 09, tableau 2) :
   // vues où le montant ne les comprend pas (l'ONDAM les compte avec la ville)
-  const cl = x.idEntite && ['csbm', 'dcsi', 'professions', 'etablissements'].includes(S.perimetre) ? remunerationsClinique(app.props.donnees, x.idEntite, S.year) : null;
+  const cl = x.idEntite && ['csbm', 'dcsi', 'professions'].includes(S.perimetre) ? remunerationsClinique(app.props.donnees, x.idEntite, S.year) : null;
   if (cl) lignes.push({ id: 'clinique', libelle: 'Rémunérations en clinique', encart: encartDe('clinique'),
     texte: `${cl.valeur} ${cl.unite} en ${cl.annee}${cl.exacte ? '' : ' (année publiée la plus proche)'}, ${cl.categories.join(', ').toLowerCase()}`,
     note: 'Rémunérations des praticiens de la catégorie (honoraires, prise en charge de cotisations, contrats) perçues en clinique, comptées dans les soins hospitaliers privés : DREES, Les dépenses de santé en 2025, édition 2026, fiche 09, tableau 2. Montant de la catégorie, non rapporté à un effectif.',
     statut: cl.statut });
   // cliniques et autres privés aux tarifs privés (option C) : dont non lucratifs ex-OQN, montant publié par la DREES
-  const nl = ['cliniques', 'agg_es_priv'].includes(x.idEntite) && ['csbm', 'dcsi', 'etablissements'].includes(S.perimetre) ? (app.props.donnees.effectifs || {}).non_lucratifs_ex_oqn : null;
+  const nl = ['cliniques', 'agg_es_priv'].includes(x.idEntite) && ['csbm', 'dcsi'].includes(S.perimetre) ? (app.props.donnees.effectifs || {}).non_lucratifs_ex_oqn : null;
   if (nl && nl.valeurs[S.year] != null) lignes.push({ id: 'non-lucratifs-ex-oqn', libelle: 'dont non lucratifs aux tarifs privés (ex-OQN)',
     texte: `${fmt(nl.valeurs[S.year] / 1000)} en ${S.year}, compris dans le montant du bloc`,
     note: 'Soins des établissements privés à but non lucratif financés sur la grille tarifaire du privé (ex-OQN), surtout dialyse, hospitalisation à domicile et soins médicaux et de réadaptation : DREES, Les dépenses de santé en 2025, édition 2026, fiche 09, tableau 1, p. 73. Les remises conventionnelles ne sont pas ventilées par producteur.',
@@ -603,6 +627,7 @@ export function contenusOnglets(fiche, app) {
     fiche.ondamVote && app ? html`<${OndamVote} b=${fiche.ondamVote} textes=${app.props.donnees.textes.ondam_vote} />` : null,
   ];
   const detail = [
+    fiche.composition ? html`<${CompositionFamille} c=${fiche.composition} app=${app} />` : null,
     fiche.modes ? html`<${ModesRemuneration} m=${fiche.modes} app=${app} />` : null,
     lignesDet.length || (p && (p.manques || p.tableau)) ? html`<div class="hf-perspective">
       <div class="rubrique">Mise en perspective</div>
@@ -640,6 +665,9 @@ export function contenusOnglets(fiche, app) {
       <div class="rubrique">Écarts signalés</div>
       <ul>${fiche.ecartsSignales.map(e => html`<li><a href=${'ecarts.html#' + e.id}>${e.titre}</a> <span class="hf-perspective-note">(${e.rubrique.toLowerCase()})</span></li>`)}</ul>
     </div>` : null,
+    // établissements de santé (version 0.80.0) : renvoi à la fenêtre « Établissements » (indicateur clé du bandeau)
+    app && !app.state.integre && BLOCS_ETABLISSEMENTS.includes(fiche.id) ? html`<p class="hf-fiche-perimetre"><button type="button" class="hf-lien" aria-haspopup="dialog" data-fiche-etablissements=""
+      onClick=${() => app.setState({ panneau: 'info-etablissements', rubrique: null })}>Établissements, lits et activité <span aria-hidden="true">›</span></button></p>` : null,
     // raccourci vers la rubrique « Méthode et sources » de la fenêtre du périmètre (version 0.79.0)
     app && !app.state.integre && app.props.modele.PERIMETRES[app.state.perimetre] ? html`<p class="hf-fiche-perimetre"><button type="button" class="hf-lien" aria-haspopup="dialog" data-fiche-perimetre=${app.state.perimetre}
       onClick=${() => app.setState({ panneau: 'info-' + app.state.perimetre, rubrique: 'sources' })}>Méthode et sources du périmètre ${app.props.modele.PERIMETRES[app.state.perimetre].libelle} <span aria-hidden="true">›</span></button></p>` : null,
@@ -750,6 +778,19 @@ function LignesPerspective({ lignes }) {
       </dd>
     </div>`)}
   </dl>`;
+}
+
+// Composition d'une famille d'offreurs (version 0.80.0, onglet « Détail ») : ses blocs, montant et part ;
+// chaque bloc ouvre sa fiche.
+function CompositionFamille({ c, app }) {
+  return html`<div class="hf-financeurs hf-composition" data-composition="">
+    <div class="rubrique">Composition</div>
+    ${c.lignes.map(l => html`<div class="hf-barre-fin" key=${l.id}>
+      <span class="nom">${app && !app.state.integre ? html`<button type="button" class="hf-lien" data-bloc-famille=${l.id} onClick=${() => app.ouvrirEntite(l.id)}>${l.label}</button>` : l.label}</span>
+      <span class="jauge" aria-hidden="true"><span style=${{ width: (c.total ? 100 * l.valeur / c.total : 0) + '%', background: l.couleur }}></span></span>
+      <span class="hf-num valeur">${l.part} · ${l.montant}</span>
+    </div>`)}
+  </div>`;
 }
 
 // Financement du bloc, en parts : « qui finance » (onglet « Essentiel »).
