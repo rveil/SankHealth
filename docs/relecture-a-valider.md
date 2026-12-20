@@ -1,6 +1,6 @@
 # Relecture des textes à valider
 
-Document de relecture de la version 0.80.0, produit par `node outils/relecture.mjs --ecrire` à partir des marques du site (données `a_valider`, `libelle_a_valider`, `sous_titre_a_valider` ; pages `data-a-valider` et notes « texte provisoire »). 18 passages.
+Document de relecture de la version 0.80.0, produit par `node outils/relecture.mjs --ecrire` à partir des marques du site (données `a_valider`, `libelle_a_valider`, `sous_titre_a_valider` ; pages `data-a-valider` et notes « texte provisoire »). 19 passages.
 
 Mode d’emploi :
 
@@ -286,7 +286,54 @@ Correction :
 
 ## Fiches des blocs
 
-### 4. Fiches, repères : encarts.revenu_liberal_moyen
+### 4. Fiches, onglet « Effectifs » : champs_repertoires
+
+<!-- relecture {"f":"data/effectifs.json","p":["champs_repertoires"],"m":"a_valider"} -->
+Emplacement : `data/effectifs.json` › `champs_repertoires` (marque `a_valider`)
+
+- [ ] validé
+
+**`adeli`**
+
+<!-- champ ["adeli"] -->
+> L’ADELI ne retient que les professionnels de moins de 62 ans, pour limiter l’effet des cessations d’activité non déclarées.
+
+Correction :
+
+```correction
+```
+
+**`rpps_paramedicaux`**
+
+<!-- champ ["rpps_paramedicaux"] -->
+> Pour les professions paramédicales passées de l’ADELI au RPPS, le RPPS compte les professionnels en exercice, et non plus en activité : l’effectif est plus élevé.
+
+Correction :
+
+```correction
+```
+
+**`rpps_ordres`**
+
+<!-- champ ["rpps_ordres"] -->
+> Remplaçants compris ; hors bénévoles, étudiants, internes et docteurs juniors, et praticiens du seul service de santé des armées.
+
+Correction :
+
+```correction
+```
+
+**`rupture`**
+
+<!-- champ ["rupture"] -->
+> Rupture de série : à cette date, le RPPS remplace le répertoire ADELI pour cette profession et compte les professionnels en exercice, et non plus en activité ; l’écart avec l’année précédente n’est pas une évolution.
+
+Correction :
+
+```correction
+```
+
+### 5. Fiches, repères : encarts.revenu_liberal_moyen
 
 <!-- relecture {"f":"data/reperes.json","p":["encarts","revenu_liberal_moyen"],"m":"a_valider"} -->
 Emplacement : `data/reperes.json` › `encarts.revenu_liberal_moyen` (marque `a_valider`)
@@ -303,7 +350,7 @@ Correction :
 ```correction
 ```
 
-### 5. Fiches, repères : encarts.rnai
+### 6. Fiches, repères : encarts.rnai
 
 <!-- relecture {"f":"data/reperes.json","p":["encarts","rnai"],"m":"a_valider"} -->
 Emplacement : `data/reperes.json` › `encarts.rnai` (marque `a_valider`)
@@ -322,7 +369,7 @@ Correction :
 
 ## Vue Professionnels
 
-### 6. Vue Professionnels : textes
+### 7. Vue Professionnels : textes
 
 <!-- relecture {"f":"data/textes.json","p":["professions"],"m":"a_valider"} -->
 Emplacement : `data/textes.json` › `professions` (marque `a_valider`)
@@ -491,7 +538,7 @@ Correction :
 
 ## Démo et thématiques
 
-### 7. Où va l’argent, étape 3 : Les revenus libéraux
+### 8. Où va l’argent, étape 3 : Les revenus libéraux
 
 <!-- relecture {"f":"data/parcours.json","p":["parcours",5,"etapes",2],"m":"a_valider"} -->
 Emplacement : `data/parcours.json` › `parcours.5.etapes.2` (marque `a_valider`)
@@ -518,7 +565,7 @@ Correction :
 ```correction
 ```
 
-### 8. Où va l’argent, étape 4 : Les prélèvements obligatoires
+### 9. Où va l’argent, étape 4 : Les prélèvements obligatoires
 
 <!-- relecture {"f":"data/parcours.json","p":["parcours",5,"etapes",3],"m":"a_valider"} -->
 Emplacement : `data/parcours.json` › `parcours.5.etapes.3` (marque `a_valider`)
@@ -545,7 +592,7 @@ Correction :
 ```correction
 ```
 
-### 9. Que reversent les offreurs en cotisations et en impôts ?, étape 1 : Les prélèvements obligatoires
+### 10. Que reversent les offreurs en cotisations et en impôts ?, étape 1 : Les prélèvements obligatoires
 
 <!-- relecture {"f":"data/parcours.json","p":["parcours",32,"etapes",0],"m":"a_valider"} -->
 Emplacement : `data/parcours.json` › `parcours.32.etapes.0` (marque `a_valider`)
@@ -574,7 +621,7 @@ Correction :
 
 ## Aide des gestes
 
-### 10. Geste : Second clic, double-clic ou Entrée à nouveau
+### 11. Geste : Second clic, double-clic ou Entrée à nouveau
 
 <!-- relecture {"f":"data/textes.json","p":["aide","gestes",2],"m":"a_valider"} -->
 Emplacement : `data/textes.json` › `aide.gestes.2` (marque `a_valider`)
@@ -603,7 +650,7 @@ Correction :
 
 ## Documentation
 
-### 11. Guide d’utilisation : paragraphe n° 1 à valider
+### 12. Guide d’utilisation : paragraphe n° 1 à valider
 
 <!-- relecture {"f":"guide.html","m":"data-a-valider","e":"6d6521f1"} -->
 Emplacement : `guide.html`, élément `<dd data-a-valider>` n° 1 de la page
@@ -620,7 +667,7 @@ Correction :
 ```correction
 ```
 
-### 12. Guide d’utilisation : paragraphe n° 2 à valider
+### 13. Guide d’utilisation : paragraphe n° 2 à valider
 
 <!-- relecture {"f":"guide.html","m":"data-a-valider","e":"8d437d73"} -->
 Emplacement : `guide.html`, élément `<p data-a-valider>` n° 2 de la page
@@ -637,7 +684,7 @@ Correction :
 ```correction
 ```
 
-### 13. Guide d’utilisation : paragraphe n° 3 à valider
+### 14. Guide d’utilisation : paragraphe n° 3 à valider
 
 <!-- relecture {"f":"guide.html","m":"data-a-valider","e":"bee72c83"} -->
 Emplacement : `guide.html`, élément `<p data-a-valider>` n° 3 de la page
@@ -654,7 +701,7 @@ Correction :
 ```correction
 ```
 
-### 14. Guide d’utilisation : paragraphe n° 4 à valider
+### 15. Guide d’utilisation : paragraphe n° 4 à valider
 
 <!-- relecture {"f":"guide.html","m":"data-a-valider","e":"a9ccb046"} -->
 Emplacement : `guide.html`, élément `<p data-a-valider>` n° 4 de la page
@@ -671,7 +718,7 @@ Correction :
 ```correction
 ```
 
-### 15. Guide d’utilisation : paragraphe n° 5 à valider
+### 16. Guide d’utilisation : paragraphe n° 5 à valider
 
 <!-- relecture {"f":"guide.html","m":"data-a-valider","e":"8d4d51b0"} -->
 Emplacement : `guide.html`, élément `<p data-a-valider>` n° 5 de la page
@@ -688,7 +735,7 @@ Correction :
 ```correction
 ```
 
-### 16. Guide d’utilisation : paragraphe n° 6 à valider
+### 17. Guide d’utilisation : paragraphe n° 6 à valider
 
 <!-- relecture {"f":"guide.html","m":"data-a-valider","e":"09cf8300"} -->
 Emplacement : `guide.html`, élément `<p data-a-valider>` n° 6 de la page
@@ -707,7 +754,7 @@ Correction :
 
 ## Autres textes
 
-### 17. data/textes.json › fiches.familles.revenus
+### 18. data/textes.json › fiches.familles.revenus
 
 <!-- relecture {"f":"data/textes.json","p":["fiches","familles","revenus"],"m":"a_valider"} -->
 Emplacement : `data/textes.json` › `fiches.familles.revenus` (marque `a_valider`)
@@ -724,7 +771,7 @@ Correction :
 ```correction
 ```
 
-### 18. data/textes.json › fiches.familles.prelevements
+### 19. data/textes.json › fiches.familles.prelevements
 
 <!-- relecture {"f":"data/textes.json","p":["fiches","familles","prelevements"],"m":"a_valider"} -->
 Emplacement : `data/textes.json` › `fiches.familles.prelevements` (marque `a_valider`)

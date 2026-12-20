@@ -70,8 +70,18 @@ function specialites() {
   }));
 }
 
+// Champ des répertoires (version 0.81) : DREES, note « Lisez-moi » de la démographie des professionnels de
+// santé (sources/drees-professions/drees-lisez-moi-demographie-ps-extrait.txt, p. 1, 3, 5 et 6). Textes à
+// valider, ajoutés par src/effectifs.js au champ des blocs ADELI et RPPS ; « rupture » : texte de la
+// rupture de série des professions passées de l'ADELI au RPPS.
+const CHAMPS_REPERTOIRES = {
+  adeli: 'L’ADELI ne retient que les professionnels de moins de 62 ans, pour limiter l’effet des cessations d’activité non déclarées.',
+  rpps_paramedicaux: 'Pour les professions paramédicales passées de l’ADELI au RPPS, le RPPS compte les professionnels en exercice, et non plus en activité : l’effectif est plus élevé.',
+  rpps_ordres: 'Remplaçants compris ; hors bénévoles, étudiants, internes et docteurs juniors, et praticiens du seul service de santé des armées.',
+  rupture: 'Rupture de série : à cette date, le RPPS remplace le répertoire ADELI pour cette profession et compte les professionnels en exercice, et non plus en activité ; l’écart avec l’année précédente n’est pas une évolution.',
+};
 // Rupture de série : première année du RPPS, après le répertoire ADELI (signalée dans l'onglet quand elle est retenue).
-const rupture = v => ({ annee: Math.min(...Object.keys(v).map(Number)), texte: 'Rupture de série : à cette date, le RPPS remplace le répertoire ADELI pour cette profession ; l’écart avec l’année précédente n’est pas une évolution.' });
+const rupture = v => ({ annee: Math.min(...Object.keys(v).map(Number)), texte: CHAMPS_REPERTOIRES.rupture });
 
 // Auxiliaires : ADELI (2021-2024) et RPPS (2025-2026), libéraux ou mixtes et ensemble.
 const AUX = ['orthoptistes', 'audioprothesistes', 'psychologues', 'ergotherapeutes', 'psychomotriciens', 'dieteticiens'];
@@ -421,6 +431,7 @@ export function construire() {
     montants: MONTANTS,
     encarts: ENCARTS,
     notes_champ: { textes: NOTES_CHAMP },
+    champs_repertoires: { ...CHAMPS_REPERTOIRES, a_valider: true },
   };
 }
 

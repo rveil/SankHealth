@@ -525,3 +525,20 @@ test('onglet Effectifs : unité dans l’en-tête quand elle est commune, colonn
     await contexte.close();
   } finally { await env.fermer(); }
 });
+
+test('champ des répertoires (note « Lisez-moi » de la DREES) : ADELI, paramédicaux en exercice, professions à ordre, une fois par onglet', () => {
+  const C = donnees.effectifs.champs_repertoires;
+  assert.equal(C.a_valider, true, 'textes à valider par l’auteur');
+  const extrait = fs.readFileSync(path.join(RACINE, 'sources/drees-professions/drees-lisez-moi-demographie-ps-extrait.txt'), 'utf8');
+  assert.match(extrait, /moins de 62 ans/);
+  assert.match(extrait, /en exercice, et non plus en activité/);
+  assert.match(extrait, /Services de santé de Armées/);
+  const champs = r => (r ? r.blocs || r : []).map(b => b.champ);
+  const ortho = champs(effectifsOffreur(donnees, 'orthoptistes', 2024, 'csbm')).join(' ');
+  assert.ok(ortho.includes(C.adeli) && ortho.includes(C.rpps_paramedicaux), 'orthoptistes : ADELI et RPPS');
+  assert.ok(champs(effectifsOffreur(donnees, 'orthophonistes', 2025, 'csbm')).join(' ').includes(C.rpps_paramedicaux), 'orthophonistes : en exercice');
+  const med = champs(effectifsMetier(donnees, 'met_medecins', 2025));
+  assert.equal(med.filter(c => c.includes(C.rpps_ordres)).length, 1, 'médecins : champ des professions à ordre, une fois');
+  // la rupture de série des auxiliaires reprend le même texte
+  assert.equal(donnees.effectifs.auxiliaires.orthoptistes.ensemble_rpps.rupture.texte, C.rupture);
+});
