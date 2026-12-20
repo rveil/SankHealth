@@ -213,7 +213,8 @@ export function construire() {
           m === 'ensemble' ? null : `Somme des ${indic === 'effectif' ? 'effectifs' : 'densités'} publiés des modes d’exercice ${m === 'liberal' ? '« libéral » et « mixte »' : '« salarié hospitalier » et « autre salarié »'}.`)]))]));
       }
     }
-    professions.push({ id: p.id, profession: p.profession, libelle: p.libelle, a_valider: true, annees, modes: Object.keys(indicateurs.effectif), ...(p.infirmiers ? { libelles_exercices: { liberal: 'Libéral', salarie: 'Salarié' } } : {}), ruptures: p.ruptures, indicateurs });
+    // date de situation : RPPS au 1er janvier de l'année du fichier ; infirmières (SNDS, Base Tous salariés) en fin d'année
+    professions.push({ id: p.id, profession: p.profession, libelle: p.libelle, a_valider: true, annees, situation: p.infirmiers ? 'fin_annee' : 'premier_janvier', modes: Object.keys(indicateurs.effectif), ...(p.infirmiers ? { libelles_exercices: { liberal: 'Libéral', salarie: 'Salarié' } } : {}), ruptures: p.ruptures, indicateurs });
   }
   // territoires absents du fond (pharmaciens : Corse publiée d'un seul tenant, code 20) : écartés
   const f = fond(regionsDep);

@@ -1535,6 +1535,20 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 .hf-carte-modes th[scope="row"] { font-weight: 400; }
 .hf-carte-ruptures { margin: 6px 0; padding-left: 18px; }
 .hf-carte-dessin path.choisi { stroke: var(--ink); stroke-width: 3; }
+/* effectif (version 0.78.0) : cercles proportionnels sur fond neutre */
+.hf-carte-cercles circle { fill-opacity: .72; stroke: var(--panel); stroke-width: 1.2; pointer-events: none; }
+.hf-carte-cercles circle.survol, .hf-carte-cercles circle.choisi { stroke: var(--ink); stroke-width: 2.5; fill-opacity: .9; }
+.hf-carte[data-indicateur="effectif"] .hf-carte-dessin path { stroke: color-mix(in srgb, var(--muted) 45%, var(--panel)); stroke-width: 1; }
+.hf-carte[data-indicateur="effectif"] .hf-carte-dessin path.choisi { stroke: var(--ink); stroke-width: 3; }
+/* légende continue : barre graduée, valeurs saturées au-delà des bornes */
+.hf-carte .hf-carte-legende-continue { display: grid; grid-template-columns: minmax(0, 320px) auto; align-items: center; gap: 3px 14px; }
+.hf-carte-barre { grid-column: 1; display: block; width: 100%; height: 12px; border-radius: 3px; outline: 1px solid var(--line); }
+.hf-carte-graduations { grid-column: 1; display: flex; justify-content: space-between; font-size: 11.5px; color: var(--ink); }
+.hf-carte-sans { grid-column: 2; grid-row: 1 / span 2; display: inline-flex; align-items: center; gap: 5px; font-size: 12px; }
+.hf-carte .hf-carte-legende-cercles { display: block; max-width: 560px; margin: 6px auto; }
+.hf-carte-legende-cercles svg { display: block; }
+.hf-carte-legende-cercles circle { fill-opacity: .72; stroke: var(--panel); }
+.hf-carte-legende-cercles text { font-size: 34px; fill: var(--ink); font-variant-numeric: tabular-nums; }
 .hf-carte-dessin path[role="button"] { cursor: pointer; }
 .hf-carte-dessin path:focus-visible { outline: none; stroke: var(--accent); stroke-width: 3; }
 .hf-carte-dessin { position: relative; max-width: 560px; margin: 0 auto; }

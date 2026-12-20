@@ -14,11 +14,10 @@
 export const NIVEAUX = { departements: 'Départements', regions: 'Régions' };
 export const INDICATEURS = { effectif: 'Effectif', densite: 'Densité', tendance: 'Tendance' };
 export const MODES = ['ensemble', 'liberal', 'salarie'];
-// Tendance (évolution annuelle moyenne de la densité, en %) : sept classes, seuils symétriques
-// (proposition à valider par l'auteur), comme l'échelle de la comparaison du diagramme.
-export const SEUILS_TENDANCE = [0.5, 1.5, 3];
-export const CLASSES_TENDANCE = ['moins-3', 'moins-2', 'moins-1', 'comme', 'plus-1', 'plus-2', 'plus-3'];
 export const SANS_DONNEE = '#d9d9d9';
+// Bornes des dégradés continus (version 0.78.0, décision de l'auteur) : 5e et
+// 95e centiles des territoires affichés ; au-delà, la couleur sature.
+export const CENTILES = [0.05, 0.95];
 
 const nf0 = v => Math.round(v).toLocaleString('fr-FR');
 const nf1 = v => v.toLocaleString('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -28,29 +27,26 @@ export const formaterValeur = (v, format) => (v == null ? 'non publié' : format
 // compatibilité : densité au dixième
 export const formaterDensite = v => formaterValeur(v, 'densite');
 
-// Bornes de classes par quantiles (k classes), arrondies ; valeurs distinctes.
-export function classes(valeurs, k = 5) {
+// Date de situation d'une année de série : RPPS au 1er janvier ; infirmières en fin d'année.
+export const dateSituation = (annee, situation, court = false) => (situation === 'fin_annee' ? `fin ${annee}` : `1er ${court ? 'janv.' : 'janvier'} ${annee}`);
+export const auDate = (annee, situation) => (situation === 'fin_annee' ? `fin ${annee}` : `au 1er janvier ${annee}`);
+
+// Centile (interpolation linéaire) d'une liste de valeurs.
+export function centile(valeurs, p) {
   const v = valeurs.filter(x => x != null && Number.isFinite(x)).sort((a, b) => a - b);
-  if (!v.length) return [];
-  const q = p => v[Math.min(v.length - 1, Math.floor(p * v.length))];
-  const seuils = [...new Set(Array.from({ length: k - 1 }, (_, i) => Math.round(q((i + 1) / k))))].filter(s => s > v[0] && s <= v[v.length - 1]);
-  const bornes = [Math.floor(v[0]), ...seuils, Math.ceil(v[v.length - 1])];
-  return Array.from({ length: bornes.length - 1 }, (_, i) => ({ min: bornes[i], max: bornes[i + 1], rang: i, nombre: bornes.length - 1 }));
+  if (!v.length) return null;
+  const i = (v.length - 1) * p, a = Math.floor(i), b = Math.ceil(i);
+  return v[a] + (v[b] - v[a]) * (i - a);
 }
-export const classeDe = (cl, v) => (v == null ? null : cl.findIndex((c, i) => v < c.max || i === cl.length - 1));
-// Classe de tendance (sept classes) d'une évolution en % par an.
-export function classeTendance(v) {
-  if (v == null) return null;
-  const [s1, s2, s3] = SEUILS_TENDANCE, a = Math.abs(v);
-  if (a < s1) return 'comme';
-  const n = a < s2 ? 1 : a < s3 ? 2 : 3;
-  return (v > 0 ? 'plus-' : 'moins-') + n;
-}
+// Position (0 à 1) d'une valeur dans [min, max], saturée aux bornes.
+export const position = (v, min, max) => (v == null ? null : max > min ? Math.max(0, Math.min(1, (v - min) / (max - min))) : 0.5);
 
 // Évolution annuelle moyenne (en %) entre deux valeurs.
 export const tcam = (debut, fin, n) => (debut > 0 && fin > 0 && n > 0 ? (Math.pow(fin / debut, 1 / n) - 1) * 100 : null);
 
 // Choix valides (profession, mode, indicateur, niveau, période, référence, territoire).
+// Période par défaut (décision de l'auteur) : toute la série publiée, jusqu'à la situation
+// de fin de l'année de la vue (RPPS au 1er janvier N+1 ; infirmières, fin N).
 export function choixValides(carte, choix = {}, anneeVue = null) {
   const p = carte.professions.find(x => x.id === choix.profession) || carte.professions[0];
   const modes = p.modes;
@@ -58,14 +54,15 @@ export function choixValides(carte, choix = {}, anneeVue = null) {
   const indicateur = INDICATEURS[choix.indicateur] ? choix.indicateur : 'densite';
   const niveau = NIVEAUX[choix.niveau] ? choix.niveau : 'departements';
   const annees = p.annees.map(Number);
-  // fin : celle choisie, sinon l'année de la vue si elle est publiée, sinon la dernière
-  const fin = annees.includes(+choix.fin) ? +choix.fin : annees.includes(+choix.annee) ? +choix.annee : annees.includes(+anneeVue) ? +anneeVue : annees[annees.length - 1];
+  const situation = p.situation || 'premier_janvier';
+  const finVue = anneeVue == null ? null : +anneeVue + (situation === 'premier_janvier' ? 1 : 0);
+  const fin = annees.includes(+choix.fin) ? +choix.fin : annees.includes(finVue) ? finVue : annees[annees.length - 1];
   const avant = annees.filter(a => a < fin);
-  const debut = avant.includes(+choix.debut) ? +choix.debut : avant.length ? avant[Math.max(0, avant.length - 5)] : fin;
+  const debut = avant.includes(+choix.debut) ? +choix.debut : avant.length ? avant[0] : fin;
   const reference = choix.reference === 'france' ? 'france' : 'absolue';
   const fond = carte.fond[niveau];
   const territoire = choix.territoire && fond[choix.territoire] ? choix.territoire : null;
-  return { profession: p.id, mode, indicateur, niveau, annee: fin, fin, debut, reference, territoire, modes, annees };
+  return { profession: p.id, mode, indicateur, niveau, annee: fin, fin, debut, reference, territoire, modes, annees, situation };
 }
 
 const valeurDe = (p, indic, mode, niveau, annee, code) => {
@@ -74,6 +71,13 @@ const valeurDe = (p, indic, mode, niveau, annee, code) => {
   return v == null ? null : v;
 };
 const libellesModes = (carte, p) => ({ ...carte.exercices, ...(p.libelles_exercices || {}) });
+
+// Graduations « rondes » d'un intervalle (pour la légende continue).
+function arrondiLisible(x) {
+  if (!x) return 0;
+  const e = Math.pow(10, Math.floor(Math.log10(Math.abs(x))) - 1);
+  return Math.round(x / e) * e;
+}
 
 // Contenu des vues liées.
 export function donneesCarte(carte, choix = {}, anneeVue = null) {
@@ -90,16 +94,30 @@ export function donneesCarte(carte, choix = {}, anneeVue = null) {
     return t == null ? null : c.reference === 'france' && tFrance != null ? t - tFrance : t;
   };
   const territoires = Object.entries(fond).map(([code, t]) => ({ code, nom: t.nom, valeur: valeurCarte(code) }));
-  let legende;
+  const valeurs = territoires.map(t => t.valeur);
+  // échelle : dégradé continu borné aux centiles (densité, tendance) ; cercles proportionnels (effectif)
+  let echelle;
   if (c.indicateur === 'tendance') {
-    for (const t of territoires) t.classe = classeTendance(t.valeur);
-    const [s1, s2, s3] = SEUILS_TENDANCE, u = c.reference === 'france' ? ' pt' : ' %';
-    const bornes = { 'moins-3': `moins de −${nf1(s3)}${u}`, 'moins-2': `−${nf1(s3)} à −${nf1(s2)}${u}`, 'moins-1': `−${nf1(s2)} à −${nf1(s1)}${u}`, comme: `−${nf1(s1)} à +${nf1(s1)}${u}`, 'plus-1': `+${nf1(s1)} à +${nf1(s2)}${u}`, 'plus-2': `+${nf1(s2)} à +${nf1(s3)}${u}`, 'plus-3': `plus de +${nf1(s3)}${u}` };
-    legende = CLASSES_TENDANCE.map(k => ({ cle: k, texte: bornes[k] }));
+    const borne = Math.max(Math.abs(centile(valeurs, CENTILES[0]) || 0), Math.abs(centile(valeurs, CENTILES[1]) || 0)) || 1;
+    echelle = { type: 'divergent', min: -borne, max: borne };
+  } else if (c.indicateur === 'densite') {
+    echelle = { type: 'sequentiel', min: centile(valeurs, CENTILES[0]), max: centile(valeurs, CENTILES[1]) };
   } else {
-    const cl = classes(territoires.map(t => t.valeur));
-    for (const t of territoires) t.classe = classeDe(cl, t.valeur);
-    legende = cl.map((x, i) => ({ cle: i, rang: i, nombre: cl.length, texte: `${i === 0 ? formaterValeur(x.min, c.indicateur) + ' à ' : 'jusqu’à '}${formaterValeur(x.max, c.indicateur)}` }));
+    echelle = { type: 'cercles', max: Math.max(0, ...valeurs.filter(v => v != null)) };
+  }
+  for (const t of territoires) {
+    t.position = echelle.type === 'cercles' ? null : position(t.valeur, echelle.min, echelle.max);
+    t.sature = echelle.type !== 'cercles' && t.valeur != null && (t.valeur < echelle.min || t.valeur > echelle.max);
+  }
+  if (echelle.type === 'cercles') {
+    // tailles de référence : maximum arrondi, son quart, son seizième (surface ∝ effectif)
+    const m = arrondiLisible(echelle.max);
+    echelle.reperes = [m, arrondiLisible(m / 4), arrondiLisible(m / 16)].filter((v, i, a) => v > 0 && a.indexOf(v) === i);
+  } else {
+    const milieu = (echelle.min + echelle.max) / 2;
+    // graduations courtes (l'unité est dite par la légende) : « −1,7 % », « +0,5 pt », « 342,1 »
+    const court = v => (c.indicateur === 'tendance' ? `${signe(v)}${c.reference === 'france' ? ' pt' : ' %'}` : nf1(v));
+    echelle.graduations = [echelle.min, milieu, echelle.max].map(v => ({ valeur: v, texte: court(v) }));
   }
   // courbe : effectif ou densité (la tendance se lit sur la densité), France et territoire choisi
   const indicCourbe = c.indicateur === 'effectif' ? 'effectif' : 'densite';
@@ -110,12 +128,13 @@ export function donneesCarte(carte, choix = {}, anneeVue = null) {
   const [nivT, codeT] = c.territoire ? [c.niveau, c.territoire] : ['france', 'FR'];
   const tableau = {
     indicateur: indicCourbe, territoire: nomTerritoire, modes: c.modes.map(m => ({ id: m, libelle: L[m] })),
-    lignes: [...annees].reverse().map(a => ({ annee: a, valeurs: c.modes.map(m => formaterValeur(valeurDe(p, indicCourbe, m, nivT, a, codeT), indicCourbe)) })),
+    lignes: [...annees].reverse().map(a => ({ annee: a, date: dateSituation(a, c.situation, true), valeurs: c.modes.map(m => formaterValeur(valeurDe(p, indicCourbe, m, nivT, a, codeT), indicCourbe)) })),
   };
   const enr = p.indicateurs[c.indicateur === 'tendance' ? 'densite' : c.indicateur][c.mode][c.niveau];
   const tri = [...territoires].sort((a, b) => (a.valeur == null) - (b.valeur == null) || (b.valeur || 0) - (a.valeur || 0) || a.nom.localeCompare(b.nom, 'fr'));
   return {
-    ...c, format: c.indicateur === 'tendance' && c.reference === 'france' ? 'ecart' : c.indicateur, libelle: p.libelle, libelleMode: L[c.mode], libellesModes: L, territoires, tableauCarte: tri, legende,
+    ...c, format: c.indicateur === 'tendance' && c.reference === 'france' ? 'ecart' : c.indicateur, libelle: p.libelle, libelleMode: L[c.mode], libellesModes: L, territoires, tableauCarte: tri, echelle,
+    dateFin: auDate(c.fin, c.situation), dateDebut: auDate(c.debut, c.situation),
     france: c.indicateur === 'tendance' ? tFrance : valeurDe(p, c.indicateur, c.mode, 'france', c.fin, 'FR'),
     courbe: { indicateur: indicCourbe, france: serie('france', 'FR'), territoire: c.territoire ? { nom: nomTerritoire, points: serie(c.niveau, c.territoire) } : null },
     tableau, ruptures: p.ruptures || [], nomTerritoire,
@@ -134,21 +153,52 @@ export function messageCarte(d) {
   const haut = v[0], bas = v[v.length - 1], f = x => formaterValeur(x, d.format);
   if (d.indicateur === 'tendance') {
     const ref = d.reference === 'france' ? ', par rapport à la France entière' : '';
-    return `${quoi}, densité de ${d.debut} à ${d.fin}${ref} : de ${f(bas.valeur)} (${bas.nom}) à ${f(haut.valeur)} (${haut.nom})${d.france != null ? ` ; France entière ${formaterValeur(d.france, 'tendance')}` : ''}`;
+    const debut = d.situation === 'fin_annee' ? `fin ${d.debut}` : `1er janvier ${d.debut}`, fin = d.situation === 'fin_annee' ? `fin ${d.fin}` : `1er janvier ${d.fin}`;
+    return `${quoi}, densité du ${debut} au ${fin}${ref} : de ${f(bas.valeur)} (${bas.nom}) à ${f(haut.valeur)} (${haut.nom})${d.france != null ? ` ; France entière ${formaterValeur(d.france, 'tendance')}` : ''}`;
   }
   const u = d.indicateur === 'effectif' ? '' : ' pour 100 000 habitants';
-  return `${quoi} en ${d.fin} : de ${f(bas.valeur)} (${bas.nom}) à ${f(haut.valeur)} (${haut.nom})${u}${d.france != null ? `, ${f(d.france)} en France entière` : ''}`;
+  return `${quoi} ${d.dateFin} : de ${f(bas.valeur)} (${bas.nom}) à ${f(haut.valeur)} (${haut.nom})${u}${d.france != null ? `, ${f(d.france)} en France entière` : ''}`;
 }
 
-// Nuancier de k classes à partir d'une couleur de base (mélange avec le blanc,
-// la classe la plus haute légèrement assombrie) : bleu des salaires, vert des
-// revenus libéraux, bleu-vert (mélange des deux) pour l'ensemble.
+// Couleurs (version 0.78.0) : dégradés continus. Densité : de la teinte claire du mode
+// (bleu des salaires, vert des revenus libéraux, mélange pour l'ensemble) à sa teinte
+// foncée ; tendance : bleu (baisse) → gris clair → orange-brun (hausse), les teintes de
+// la comparaison du diagramme.
 const hexVersRvb = h => { const x = h.replace('#', ''); const v = x.length === 3 ? x.split('').map(c => c + c).join('') : x; return [0, 2, 4].map(i => parseInt(v.slice(i, i + 2), 16)); };
 const rvbVersHex = r => '#' + r.map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
+const estHex = c => /^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(c || '');
 export const melanger = (a, b, t) => { const x = hexVersRvb(a), y = hexVersRvb(b); return rvbVersHex(x.map((v, i) => v + (y[i] - v) * t)); };
-export function nuancier(base, k = 5) {
-  if (!/^#[0-9a-f]{3,6}$/i.test(base || '')) base = '#4a7bb7';
-  const parts = k === 1 ? [1] : Array.from({ length: k }, (_, i) => 0.18 + 0.82 * i / (k - 1));
-  return parts.map((t, i) => (i === k - 1 && k > 1 ? melanger(base, '#000000', 0.2) : melanger('#ffffff', base, t)));
+// Couleur d'une position (0 à 1) sur une suite d'arrêts régulièrement espacés.
+export function interpoler(arrets, t) {
+  if (t == null) return null;
+  const k = Math.max(0, Math.min(1, t)) * (arrets.length - 1), i = Math.min(arrets.length - 2, Math.floor(k));
+  return melanger(arrets[i], arrets[i + 1], k - i);
 }
 export const couleurMode = (mode, couleurs) => (mode === 'salarie' ? couleurs.salaires : mode === 'liberal' ? couleurs.revenus : melanger(couleurs.salaires, couleurs.revenus, 0.5));
+// Arrêts du dégradé séquentiel d'une teinte : très clair, la teinte, foncé.
+export const arretsSequentiels = base => { const b = estHex(base) ? base : '#4a7bb7'; return [melanger('#ffffff', b, 0.12), b, melanger(b, '#000000', 0.35)]; };
+// Arrêts du dégradé divergent : baisse forte, baisse, gris clair, hausse, hausse forte.
+export function arretsDivergents(ecart) {
+  const c = k => (ecart && estHex(ecart(k)) ? ecart(k) : { 'moins-3': '#061f58', 'moins-1': '#1c66b8', comme: '#555d65', 'plus-1': '#a84f06', 'plus-3': '#640e00' }[k]);
+  return [c('moins-3'), c('moins-1'), melanger(c('comme'), '#ffffff', 0.62), c('plus-1'), c('plus-3')];
+}
+
+// Centre d'un territoire (cercles proportionnels) : centroïde du plus grand anneau de son chemin SVG.
+export function centreDuChemin(d) {
+  let meilleur = null;
+  for (const anneau of d.split(/[Mm]/).filter(x => x.trim())) {
+    const n = anneau.replace(/[Zz]/g, ' ').trim().split(/[\s,]+/).map(Number).filter(Number.isFinite);
+    const pts = []; for (let i = 0; i + 1 < n.length; i += 2) pts.push([n[i], n[i + 1]]);
+    if (pts.length < 3) continue;
+    let a = 0, cx = 0, cy = 0;
+    for (let i = 0; i < pts.length; i++) {
+      const [x0, y0] = pts[i], [x1, y1] = pts[(i + 1) % pts.length], f = x0 * y1 - x1 * y0;
+      a += f; cx += (x0 + x1) * f; cy += (y0 + y1) * f;
+    }
+    if (!a) continue;
+    if (!meilleur || Math.abs(a) > Math.abs(meilleur.a)) meilleur = { a, x: cx / (3 * a), y: cy / (3 * a) };
+  }
+  return meilleur ? { x: meilleur.x, y: meilleur.y } : null;
+}
+// Rayon d'un cercle proportionnel (surface ∝ valeur).
+export const rayon = (v, max, rmax) => (v > 0 && max > 0 ? rmax * Math.sqrt(v / max) : 0);
