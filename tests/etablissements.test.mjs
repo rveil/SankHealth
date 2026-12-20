@@ -49,20 +49,29 @@ test('données de la fenêtre « i » : nombre d’établissements par catégori
   const E = carte.etablissements;
   assert.deepEqual(E.annees, ['2021', '2022', '2023', '2024', '2025']);
   assert.ok(E.a_valider);
-  const N = (cat, niv, a) => E.indicateurs[cat][niv].par_annee[a];
+  // séries par feuille ; catégories regroupées sommées (src/carte.js)
+  const F = Object.keys(E.statut_des_feuilles);
+  assert.deepEqual(F, ['chu_chr', 'ch', 'clcc', 'pnl_tarifs_publics_autres', 'pnl_tarifs_prives', 'lucratif']);
+  const N1 = (f, niv, a) => E.indicateurs[f][niv].par_annee[a];
+  const N = (cat, niv, a) => { const o = {}; for (const f of E.feuilles[cat]) for (const [k, v] of Object.entries(N1(f, niv, a))) o[k] = (o[k] || 0) + v; return o; };
   const somme = o => Object.values(o).reduce((t, v) => t + v, 0);
   for (const a of E.annees) {
     const fr = N('ensemble', 'france', a).FR;
     assert.ok(fr > 3500 && fr < 4500, `${a} : ${fr}`);
-    // feuilles = ensemble ; publics = CHU-CHR + CH ; privés non lucratifs = CLCC + autres
-    assert.equal(['chu_chr', 'ch', 'clcc', 'espic_hors_clcc', 'prive_lucratif'].reduce((t, k) => t + N(k, 'france', a).FR, 0), fr);
-    assert.equal(N('public', 'france', a).FR, N('chu_chr', 'france', a).FR + N('ch', 'france', a).FR);
-    assert.equal(N('prive_non_lucratif', 'france', a).FR, N('clcc', 'france', a).FR + N('espic_hors_clcc', 'france', a).FR);
+    // catégories = blocs du diagramme (secteur de financement) : publics, non lucratifs aux tarifs publics, privés aux tarifs privés
+    assert.equal(N('public', 'france', a).FR + N('pnl_tarifs_publics', 'france', a).FR + N('tarifs_prives', 'france', a).FR, fr);
+    assert.equal(N('pnl_tarifs_publics', 'france', a).FR, N1('clcc', 'france', a).FR + N1('pnl_tarifs_publics_autres', 'france', a).FR);
+    // statuts juridiques : même total
+    const st = s => F.filter(f => E.statut_des_feuilles[f] === s).reduce((t, f) => t + N1(f, 'france', a).FR, 0);
+    assert.equal(st('public') + st('prive_non_lucratif') + st('prive_lucratif'), fr);
     // départements = régions ; France entière = départements + Saint-Pierre-et-Miquelon (au plus quelques unités)
     assert.equal(somme(N('ensemble', 'departements', a)), somme(N('ensemble', 'regions', a)));
     assert.ok(fr - somme(N('ensemble', 'departements', a)) >= 0 && fr - somme(N('ensemble', 'departements', a)) <= 3);
     assert.equal(Object.keys(N('ensemble', 'departements', a)).length, 101);
   }
+  // 2024 : chiffres de l'étude sur le statut juridique (non lucratifs ex-DG 607, non lucratifs hors ex-DG 654)
+  assert.equal(N('pnl_tarifs_publics', 'france', '2024').FR, 607);
+  assert.equal(N1('pnl_tarifs_prives', 'france', '2024').FR, 654);
   // conforme à l'extrait de la SAE
   const lignes = fs.readFileSync(path.join(RACINE, 'sources/drees-sae/sae-etablissements-departements-2021-2025.csv'), 'utf8').trim().split('\n').slice(1).map(l => l.split(';'));
   const paris = lignes.filter(l => l[0] === '2025' && l[1] === '75' && ['chu_chr', 'ch'].includes(l[2])).reduce((t, l) => t + +l[3], 0);
@@ -76,6 +85,10 @@ test('vues liées : choix, cercles, densité, courbe depuis zéro, tableau caté
   assert.deepEqual([c.categorie, c.indicateur, c.niveau, c.fin, c.debut], ['ensemble', 'nombre', 'departements', 2024, 2021]);
   const d = donneesEtablissements(carte, {}, 2025);
   assert.equal(d.echelle.type, 'cercles');
+  // filtre « Statut juridique » : privé non lucratif, réparti entre tarifs publics et tarifs privés
+  const pnl = donneesEtablissements(carte, { statut: 'prive_non_lucratif' }, 2024);
+  assert.equal(pnl.tableau.lignes.find(l => l.id === 'public').valeurs.at(-1), '0');
+  assert.match(messageEtablissements(pnl), /\(statut privé non lucratif\)/);
   assert.ok(d.territoires.every(t => t.parts && t.parts.length === 3));
   assert.ok(d.territoires.filter(t => t.valeur != null).every(t => t.parts.reduce((s, p) => s + p.valeur, 0) === t.valeur), 'secteurs = total');
   assert.equal(d.tableau.lignes.length, 8);
@@ -83,9 +96,9 @@ test('vues liées : choix, cercles, densité, courbe depuis zéro, tableau caté
   assert.ok(d.courbeDepuisZero);
   assert.match(messageEtablissements(d), /^Tous les établissements, fin 2025 : de .+ \(.+\) à .+ \(.+\) établissements, .+ en France entière$/);
   // lits et places pour 1 000 habitants (décision de l'auteur) : dégradé continu, population au 1er janvier N+1
-  const dd = donneesEtablissements(carte, { indicateur: 'densite', categorie: 'prive_lucratif', niveau: 'regions', territoire: '11' }, 2025);
+  const dd = donneesEtablissements(carte, { indicateur: 'densite', categorie: 'tarifs_prives', niveau: 'regions', territoire: '11' }, 2025);
   assert.equal(dd.echelle.type, 'sequentiel');
-  assert.ok(dd.france > 0.5 && dd.france < 3, `cliniques, lits et places pour 1 000 habitants : ${dd.france}`);
+  assert.ok(dd.france > 0.5 && dd.france < 3.5, `privés aux tarifs privés, lits et places pour 1 000 habitants : ${dd.france}`);
   assert.equal(dd.nomTerritoire, 'Île-de-France');
   assert.equal(dd.courbe.territoire.points.length, 5);
   assert.doesNotMatch(messageEtablissements(dd), /NaN|undefined|null/);

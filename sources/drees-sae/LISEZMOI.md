@@ -22,10 +22,18 @@ Champ : établissements de santé répondant à la SAE (entités géographiques)
 
 ## Nombre d'établissements par département et catégorie (version 0.78.0)
 
-Fenêtre « i » du périmètre « Établissements » : table ID des mêmes archives (2021 à 2025), une ligne par établissement (entité géographique). Catégories : statut juridique regroupé `stjr` (1 public, 3 privé à but non lucratif, 2 privé à but lucratif), puis catégorie regroupée `catr` : PUB1 (CHU et CHR) ou autres publics ; PNL6 (centres de lutte contre le cancer) ou autres privés non lucratifs. Département : variable `dep` ; les codes 9A à 9F des départements d'outre-mer deviennent 971 à 976 (Saint-Pierre-et-Miquelon, 9E, sous 975, compté en France entière seulement).
+Fenêtre « i » du périmètre « Établissements » : table ID des mêmes archives (2021 à 2025), une ligne par établissement (entité géographique). Catégories alignées sur les blocs du diagramme (décision de l'auteur après l'étude `docs/etude-statut-juridique.md`) : secteur de financement des comptes de la santé, lu dans le mode de fixation des tarifs `mft` (0 public, 1 dotation globale ou ex-DG, 3 tarif d'autorité, 4 ex-OQN, 5 autres, 9 indéterminé) et le statut juridique regroupé `stjr` (1 public, 2 privé lucratif, 3 privé non lucratif) :
 
-- extraction : `outils/extraire-sae-etablissements.py` (SHA-256 `d4ab366df6c3450e695c178fe58d7388b2fd4ed1d57f4d46979dc60594d0d493`) ;
-- extrait : `sae-etablissements-departements-2021-2025.csv` (année, département, catégorie, nombre d'établissements ; SHA-256 `d856e44e367185ebb9977bf11e6d5f449c7589e146c2ae5d93f0b9324952a630`), lu par `outils/importer-carte.mjs`, qui produit la partie « etablissements » de `data/carte.json` (catégories agrégées, régions et France entière).
+| Catégorie | Règle | Feuilles |
+|---|---|---|
+| Publics | `stjr` 1 | CHU et CHR (`catr` PUB1), autres publics |
+| Privé non lucratif aux tarifs publics | `stjr` 3 et `mft` 1 | CLCC (`catr` PNL6), autres |
+| Cliniques et autres privés aux tarifs privés | `stjr` 3 et `mft` ≠ 1 (ex-OQN, tarif d'autorité, autres, indéterminé) ; `stjr` 2, quel que soit `mft` | non lucratifs aux tarifs privés, lucratifs |
+
+Règle proposée pour les cas limites (à confirmer avec le calcul des effectifs par `mft`) : les non lucratifs à tarif d'autorité ou « autres » (36 en 2024) vont avec le secteur privé, comme dans le § 2.2 de l'étude ; les lucratifs sous dotation (8 à 20 selon l'année) restent avec les lucratifs, les comptes de la santé rangeant tout le lucratif dans le secteur privé. En 2024 : 607 non lucratifs ex-DG (dont 26 CLCC), 654 non lucratifs aux tarifs privés, 1 294 lucratifs. Chaque feuille garde son statut juridique (filtre secondaire de la fenêtre). Département : variable `dep` ; les codes 9A à 9F des départements d'outre-mer deviennent 971 à 976 (Saint-Pierre-et-Miquelon, 9E, sous 975, compté en France entière seulement).
+
+- extraction : `outils/extraire-sae-etablissements.py` (SHA-256 `395f100999325f387550c07ff47d10baf33cd9a47cd7045a3e82102425457531`) ;
+- extrait : `sae-etablissements-departements-2021-2025.csv` (année, département, catégorie, nombre d'établissements ; SHA-256 `b2e4fbb289f0903fb5a2e731311bbe825542510c75f99389ca07376fae6f6b51`), lu par `outils/importer-carte.mjs`, qui produit la partie « etablissements » de `data/carte.json` (catégories agrégées, régions et France entière).
 
 ## Lits et places par département, catégorie et activité (version 0.78.0)
 
@@ -40,6 +48,6 @@ Tables MCO, SSR (SMR dans la base 2025), PSY et USLD des mêmes archives, rattac
 
 Ruptures et choix : la table SSR prend le nom SMR dans la base 2025 (réforme des autorisations), avec les mêmes variables et la même ligne totale ; les totaux nationaux ne montrent pas de saut (101 271 lits en 2024, 101 116 en 2025). L'hospitalisation à domicile n'est pas reprise : sa table (HAD, variable `PLATOT`) n'est publiée dans les bases statistiques qu'à partir de 2023. Les autres capacités de psychiatrie à temps plein (placement familial, appartements thérapeutiques, centres de crise : `CAP_PFT`, `CAP_AAT`, `CAP_ACP`, `CAP_CCU`) ne sont pas reprises.
 
-- extraction : `outils/extraire-sae-lits.py` (SHA-256 `7e0fc47f4ba7d6017814b753d7a73bbceb4ba29bcb3e7293bef5f0a9ff6327f5`) ; un contrôle arrête l'extraction si un établissement figure deux fois dans une table ou manque à la table ID ;
-- extrait : `sae-lits-places-departements-2021-2025.csv` (année, département, catégorie, activité, capacité, valeur ; SHA-256 `9b1f6ba6114c3dbacc95395c8a067110c564b99a581842a5086d15ff780de189`), lu par `outils/importer-carte.mjs` (partie « etablissements › capacites » de `data/carte.json`).
+- extraction : `outils/extraire-sae-lits.py` (SHA-256 `5caee4298e478a41acab1ba07f4c346b747a11d7c194eb400a37deb40950e749`) ; un contrôle arrête l'extraction si un établissement figure deux fois dans une table ou manque à la table ID ;
+- extrait : `sae-lits-places-departements-2021-2025.csv` (année, département, catégorie, activité, capacité, valeur ; SHA-256 `74e18e9f2067bd89edcb7866a55d09557881d3baf219f2f7602b330f632e23e8`), lu par `outils/importer-carte.mjs` (partie « etablissements › capacites » de `data/carte.json`).
 

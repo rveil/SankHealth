@@ -19,10 +19,26 @@
 #   - soins de longue durée (USLD) : lits LIT (pas de places).
 # L'hospitalisation à domicile n'est pas reprise : sa table n'est publiée dans les
 # bases statistiques qu'à partir de 2023.
-# Catégorie et département : table ID, mêmes règles que extraire-sae-etablissements.py.
+# Catégorie et département : table ID, mêmes règles que extraire-sae-etablissements.py (voir categorie()).
 import sys, csv, os, re, collections
 
-CAT = {('1', True): 'chu_chr', ('1', False): 'ch', ('3', True): 'clcc', ('3', False): 'espic_hors_clcc', ('2', False): 'prive_lucratif', ('2', True): 'prive_lucratif'}
+# Catégorie (version 0.78.0, décision de l'auteur : secteur de financement des comptes de la santé, et non
+# statut juridique). Variables de la table ID : statut juridique regroupé « stjr » (1 public, 2 privé
+# lucratif, 3 privé non lucratif), mode de fixation des tarifs « mft » (0 public, 1 dotation globale ou
+# ex-DG, 3 tarif d'autorité, 4 ex-OQN, 5 autres, 9 indéterminé), catégorie regroupée « catr ».
+#   - publics (stjr 1) : CHU et CHR (PUB1) ou autres publics ;
+#   - privé non lucratif aux tarifs publics (stjr 3 et mft 1, ex-DG) : CLCC (PNL6) ou autres ;
+#   - privés aux tarifs privés : non lucratifs hors ex-DG (ex-OQN, tarif d'autorité, autres, indéterminé)
+#     et tous les lucratifs, y compris la vingtaine sous dotation (les comptes de la santé rangent tout le
+#     lucratif dans le secteur privé).
+# Chaque feuille garde son statut juridique (filtre secondaire de la fenêtre).
+def categorie(r):
+    stjr, mft = r['stjr'], r.get('mft', '')
+    if stjr == '1': return 'chu_chr' if r['catr'] == 'PUB1' else 'ch'
+    if stjr == '3' and mft == '1': return 'clcc' if r['catr'] == 'PNL6' else 'pnl_tarifs_publics_autres'
+    if stjr == '3': return 'pnl_tarifs_prives'
+    if stjr == '2': return 'lucratif'
+    raise SystemExit(f"statut inconnu : {r['fi']} {stjr}")
 DOM = {'9A': '971', '9B': '972', '9C': '973', '9D': '974', '9E': '975', '9F': '976'}
 
 def lire(dossier, motif):
@@ -51,9 +67,7 @@ t = collections.defaultdict(float)
 for d in dossiers:
     ident = {}
     for r in lire(d, 'ID'):
-        stjr = r['stjr']
-        if stjr not in ('1', '2', '3'): raise SystemExit(f"statut inconnu : {r['fi']} {stjr}")
-        ident[r['fi']] = (r['an'], DOM.get(r['dep'], r['dep']), CAT[(stjr, r['catr'] == ('PUB1' if stjr == '1' else 'PNL6'))])
+        ident[r['fi']] = (r['an'], DOM.get(r['dep'], r['dep']), categorie(r))
     for act, (table, filtre, lits, places) in ACTIVITES.items():
         vus = set()
         for r in lire(d, table):
