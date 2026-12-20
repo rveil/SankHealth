@@ -1,311 +1,238 @@
 {
   "description": "Périmètre « Professions » (version 0.75.0) : regroupement par profession des destinations « Salaires » et « Revenus libéraux » du bloc d’emploi des ressources (mêmes montants que la CSBM). Professions, sous-professions (salariées ou libérales), règles d’affectation des flux, clés de répartition estimées (2023) et repères des fiches. Écrit par outils/importer-professions.mjs.",
   "professions": [
-    {"id": "medecins", "libelle": "Médecins", "court": "Médecins", "ordre": 1, "a_valider": true},
-    {
-      "id": "dentistes",
-      "libelle": "Chirurgiens-dentistes",
-      "court": "Chirurgiens-dentistes",
-      "ordre": 2,
-      "a_valider": true
-    },
-    {
-      "id": "pharmaciens",
-      "libelle": "Pharmaciens et biologistes",
-      "court": "Pharmaciens",
-      "ordre": 3,
-      "a_valider": true
-    },
-    {"id": "sages_femmes", "libelle": "Sages-femmes", "court": "Sages-femmes", "ordre": 4, "a_valider": true},
-    {"id": "infirmiers", "libelle": "Infirmiers", "court": "Infirmiers", "ordre": 5, "a_valider": true},
-    {
-      "id": "kines",
-      "libelle": "Masseurs-kinésithérapeutes",
-      "court": "Masseurs-kinés",
-      "ordre": 6,
-      "a_valider": true
-    },
-    {
-      "id": "aides_soignants",
-      "libelle": "Aides-soignants",
-      "court": "Aides-soignants",
-      "ordre": 7,
-      "a_valider": true
-    },
+    {"id": "medecins", "libelle": "Médecins", "court": "Médecins", "ordre": 1},
+    {"id": "dentistes", "libelle": "Chirurgiens-dentistes", "court": "Chirurgiens-dentistes", "ordre": 2},
+    {"id": "pharmaciens", "libelle": "Pharmaciens et biologistes", "court": "Pharmaciens", "ordre": 3},
+    {"id": "sages_femmes", "libelle": "Sages-femmes", "court": "Sages-femmes", "ordre": 4},
+    {"id": "infirmiers", "libelle": "Infirmiers", "court": "Infirmiers", "ordre": 5},
+    {"id": "kines", "libelle": "Masseurs-kinésithérapeutes", "court": "Masseurs-kinés", "ordre": 6},
+    {"id": "aides_soignants", "libelle": "Aides-soignants", "court": "Aides-soignants", "ordre": 7},
     {
       "id": "autres_ps",
       "libelle": "Autres professions de santé",
       "court": "Autres prof. de santé",
-      "ordre": 8,
-      "a_valider": true
+      "ordre": 8
     },
-    {
-      "id": "transports",
-      "libelle": "Transports sanitaires",
-      "court": "Transports sanitaires",
-      "ordre": 9,
-      "a_valider": true
-    },
+    {"id": "transports", "libelle": "Transports sanitaires", "court": "Transports sanitaires", "ordre": 9},
     {
       "id": "distribution",
       "libelle": "Optique, audition et distribution",
       "court": "Optique, distribution",
-      "ordre": 10,
-      "a_valider": true
+      "ordre": 10
     },
     {
       "id": "administratifs",
       "libelle": "Personnels administratifs, techniques et ouvriers",
       "court": "Pers. administratifs",
-      "ordre": 11,
-      "a_valider": true
+      "ordre": 11
     },
-    {
-      "id": "non_repartis",
-      "libelle": "Salariés non répartis",
-      "court": "Non répartis",
-      "ordre": 12,
-      "a_valider": true
-    }
+    {"id": "non_repartis", "libelle": "Salariés non répartis", "court": "Non répartis", "ordre": 12}
   ],
   "sous_professions": [
     {
       "id": "med_generalistes",
       "profession": "medecins",
       "exercice": "liberal",
-      "libelle": "Médecins généralistes libéraux",
-      "a_valider": true
+      "libelle": "Médecins généralistes libéraux"
     },
     {
       "id": "med_specialistes",
       "profession": "medecins",
       "exercice": "liberal",
-      "libelle": "Médecins spécialistes libéraux",
-      "a_valider": true
+      "libelle": "Médecins spécialistes libéraux"
     },
     {
       "id": "med_hospitaliers",
       "profession": "medecins",
       "exercice": "salarie",
-      "libelle": "Médecins hospitaliers",
-      "a_valider": true
+      "libelle": "Médecins hospitaliers"
     },
     {
       "id": "med_internes",
       "profession": "medecins",
       "exercice": "salarie",
-      "libelle": "Internes et faisant fonction",
-      "a_valider": true
+      "libelle": "Internes et faisant fonction"
     },
     {
       "id": "med_cliniques",
       "profession": "medecins",
       "exercice": "salarie",
-      "libelle": "Médecins salariés des cliniques",
-      "a_valider": true
+      "libelle": "Médecins salariés des cliniques"
     },
     {
       "id": "cd_liberaux",
       "profession": "dentistes",
       "exercice": "liberal",
-      "libelle": "Chirurgiens-dentistes libéraux",
-      "a_valider": true
+      "libelle": "Chirurgiens-dentistes libéraux"
     },
     {
       "id": "cd_hospitaliers",
       "profession": "dentistes",
       "exercice": "salarie",
-      "libelle": "Chirurgiens-dentistes hospitaliers",
-      "a_valider": true
+      "libelle": "Chirurgiens-dentistes hospitaliers"
     },
     {
       "id": "ph_titulaires",
       "profession": "pharmaciens",
       "exercice": "liberal",
-      "libelle": "Pharmaciens titulaires d’officine",
-      "a_valider": true
+      "libelle": "Pharmaciens titulaires d’officine"
     },
     {
       "id": "ph_biologistes_liberaux",
       "profession": "pharmaciens",
       "exercice": "liberal",
-      "libelle": "Biologistes libéraux",
-      "a_valider": true
+      "libelle": "Biologistes libéraux"
     },
     {
       "id": "ph_hospitaliers",
       "profession": "pharmaciens",
       "exercice": "salarie",
-      "libelle": "Pharmaciens hospitaliers",
-      "a_valider": true
+      "libelle": "Pharmaciens hospitaliers"
     },
     {
       "id": "ph_officines",
       "profession": "pharmaciens",
       "exercice": "salarie",
-      "libelle": "Pharmaciens salariés d’officine",
-      "a_valider": true
+      "libelle": "Pharmaciens salariés d’officine"
     },
     {
       "id": "ph_laboratoires",
       "profession": "pharmaciens",
       "exercice": "salarie",
-      "libelle": "Pharmaciens biologistes salariés",
-      "a_valider": true
+      "libelle": "Pharmaciens biologistes salariés"
     },
     {
       "id": "sf_liberales",
       "profession": "sages_femmes",
       "exercice": "liberal",
-      "libelle": "Sages-femmes libérales",
-      "a_valider": true
+      "libelle": "Sages-femmes libérales"
     },
     {
       "id": "sf_hospitalieres",
       "profession": "sages_femmes",
       "exercice": "salarie",
-      "libelle": "Sages-femmes hospitalières",
-      "a_valider": true
+      "libelle": "Sages-femmes hospitalières"
     },
     {
       "id": "sf_cliniques",
       "profession": "sages_femmes",
       "exercice": "salarie",
-      "libelle": "Sages-femmes des cliniques",
-      "a_valider": true
+      "libelle": "Sages-femmes des cliniques"
     },
     {
       "id": "ide_liberaux",
       "profession": "infirmiers",
       "exercice": "liberal",
-      "libelle": "Infirmiers libéraux",
-      "a_valider": true
+      "libelle": "Infirmiers libéraux"
     },
     {
       "id": "ide_hospitaliers",
       "profession": "infirmiers",
       "exercice": "salarie",
-      "libelle": "Infirmiers hospitaliers",
-      "a_valider": true
+      "libelle": "Infirmiers hospitaliers"
     },
     {
       "id": "ide_cliniques",
       "profession": "infirmiers",
       "exercice": "salarie",
-      "libelle": "Infirmiers des cliniques",
-      "a_valider": true
+      "libelle": "Infirmiers des cliniques"
     },
     {
       "id": "mk_liberaux",
       "profession": "kines",
       "exercice": "liberal",
-      "libelle": "Masseurs-kinésithérapeutes libéraux",
-      "a_valider": true
+      "libelle": "Masseurs-kinésithérapeutes libéraux"
     },
     {
       "id": "as_hospitaliers",
       "profession": "aides_soignants",
       "exercice": "salarie",
-      "libelle": "Aides-soignants hospitaliers",
-      "a_valider": true
+      "libelle": "Aides-soignants hospitaliers"
     },
     {
       "id": "as_cliniques",
       "profession": "aides_soignants",
       "exercice": "salarie",
-      "libelle": "Aides-soignants des cliniques",
-      "a_valider": true
+      "libelle": "Aides-soignants des cliniques"
     },
     {
       "id": "aps_liberaux",
       "profession": "autres_ps",
       "exercice": "liberal",
-      "libelle": "Orthophonistes, orthoptistes, pédicures-podologues et autres libéraux",
-      "a_valider": true
+      "libelle": "Orthophonistes, orthoptistes, pédicures-podologues et autres libéraux"
     },
     {
       "id": "aps_hospitaliers",
       "profession": "autres_ps",
       "exercice": "salarie",
-      "libelle": "Rééducateurs, médico-techniques et autres soignants hospitaliers",
-      "a_valider": true
+      "libelle": "Rééducateurs, médico-techniques et autres soignants hospitaliers"
     },
     {
       "id": "aps_cliniques",
       "profession": "autres_ps",
       "exercice": "salarie",
-      "libelle": "Autres soignants des cliniques",
-      "a_valider": true
+      "libelle": "Autres soignants des cliniques"
     },
     {
       "id": "aps_officines",
       "profession": "autres_ps",
       "exercice": "salarie",
-      "libelle": "Préparateurs et autres salariés des officines",
-      "a_valider": true
+      "libelle": "Préparateurs et autres salariés des officines"
     },
     {
       "id": "aps_laboratoires",
       "profession": "autres_ps",
       "exercice": "salarie",
-      "libelle": "Techniciens et autres salariés des laboratoires",
-      "a_valider": true
+      "libelle": "Techniciens et autres salariés des laboratoires"
     },
     {
       "id": "tr_entrepreneurs",
       "profession": "transports",
       "exercice": "liberal",
-      "libelle": "Entrepreneurs de transport sanitaire",
-      "a_valider": true
+      "libelle": "Entrepreneurs de transport sanitaire"
     },
     {
       "id": "tr_salaries",
       "profession": "transports",
       "exercice": "salarie",
-      "libelle": "Ambulanciers et autres salariés des transports",
-      "a_valider": true
+      "libelle": "Ambulanciers et autres salariés des transports"
     },
     {
       "id": "dis_independants",
       "profession": "distribution",
       "exercice": "liberal",
-      "libelle": "Opticiens, audioprothésistes et distributeurs indépendants",
-      "a_valider": true
+      "libelle": "Opticiens, audioprothésistes et distributeurs indépendants"
     },
     {
       "id": "dis_salaries",
       "profession": "distribution",
       "exercice": "salarie",
-      "libelle": "Salariés de l’optique, de l’audition et de la distribution",
-      "a_valider": true
+      "libelle": "Salariés de l’optique, de l’audition et de la distribution"
     },
     {
       "id": "adm_hospitaliers",
       "profession": "administratifs",
       "exercice": "salarie",
-      "libelle": "Personnels administratifs, techniques et ouvriers hospitaliers",
-      "a_valider": true
+      "libelle": "Personnels administratifs, techniques et ouvriers hospitaliers"
     },
     {
       "id": "adm_cliniques",
       "profession": "administratifs",
       "exercice": "salarie",
-      "libelle": "Personnels administratifs, techniques et ouvriers des cliniques",
-      "a_valider": true
+      "libelle": "Personnels administratifs, techniques et ouvriers des cliniques"
     },
     {
       "id": "adm_cabinets",
       "profession": "administratifs",
       "exercice": "salarie",
-      "libelle": "Secrétaires et assistants des cabinets libéraux",
-      "a_valider": true
+      "libelle": "Secrétaires et assistants des cabinets libéraux"
     },
     {
       "id": "nr_centres",
       "profession": "non_repartis",
       "exercice": "salarie",
-      "libelle": "Salariés des centres de santé",
-      "a_valider": true
+      "libelle": "Salariés des centres de santé"
     }
   ],
   "regles": [

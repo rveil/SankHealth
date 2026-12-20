@@ -125,7 +125,7 @@ function seriesInfirmiers() {
 // ---- Professions de la carte (libellés à valider par l'auteur) ----
 const MED = s => l => l.specialites_agregees === s;
 // ruptures de série : année à partir de laquelle la série change (null : toute la série)
-const RUPTURE_2024 = { annee: 2024, texte: 'En 2024, le RPPS a été extrait au 30 septembre ; la DREES a reconstitué l’activité au 1er janvier.' };
+const RUPTURE_2024 = { annee: 2024, texte: 'En 2024, la date d’extraction du RPPS a changé ; la DREES a reconstitué l’activité au 1er janvier.' };
 export const PROFESSIONS_CARTE = [
   { id: 'medecins', profession: 'medecins', libelle: 'Médecins', fichier: 'medecins.csv', filtre: MED('00-Ensemble'), feuille: 'Médecins RPPS 2012-2026.xlsx', ruptures: [RUPTURE_2024] },
   { id: 'med_generalistes', profession: 'medecins', libelle: 'Médecins généralistes', fichier: 'medecins.csv', filtre: MED('1-Médecine générale'), feuille: 'Médecins RPPS 2012-2026.xlsx', ruptures: [RUPTURE_2024] },
@@ -134,7 +134,7 @@ export const PROFESSIONS_CARTE = [
   { id: 'pharmaciens', profession: 'pharmaciens', libelle: 'Pharmaciens', fichier: 'pharmaciens.csv', feuille: 'Pharmaciens RPPS 2012-2026.xlsx', ruptures: [RUPTURE_2024] },
   { id: 'sages_femmes', profession: 'sages_femmes', libelle: 'Sages-femmes', fichier: 'sages-femmes.csv', feuille: 'Sages-femmes RPPS 2012-2026.xlsx', ruptures: [RUPTURE_2024] },
   { id: 'kines', profession: 'kines', libelle: 'Masseurs-kinésithérapeutes', fichier: 'kines.csv', feuille: 'Kinésithérapeutes RPPS 2017-2026.xlsx', ruptures: [{ annee: null, texte: 'Série du RPPS à partir de 2017 : les années antérieures, recensées dans ADELI, ne sont pas reprises.' }, { annee: null, texte: 'Salariés du RPPS redressés par la DREES avec la SAE.' }, RUPTURE_2024] },
-  { id: 'infirmiers', profession: 'infirmiers', libelle: 'Infirmiers', infirmiers: true, ruptures: [{ annee: null, texte: 'Deux sources, sans mode « ensemble » : libérales actives dans l’année (SNDS agrégé, situation de décembre, depuis 2012) et salariées (Base Tous salariés, hors Mayotte, depuis 2013), jusqu’en 2023. Une infirmière à la fois libérale et salariée compte dans les deux.' }, { annee: null, texte: 'Densités calculées : effectifs rapportés à la population qu’emploie la DREES pour les densités des médecins.' }] },
+  { id: 'infirmiers', profession: 'infirmiers', libelle: 'Infirmiers', infirmiers: true, ruptures: [{ annee: null, texte: 'Deux sources, sans mode « ensemble » : libéraux actifs dans l’année (SNDS agrégé, situation de décembre, depuis 2012) et salariés (Base Tous salariés, hors Mayotte, depuis 2013), jusqu’en 2023. Un infirmier à la fois libéral et salarié compte dans les deux.' }, { annee: null, texte: 'Densités calculées : effectifs rapportés à la population qu’emploie la DREES pour les densités des médecins.' }] },
 ];
 
 // ---- Fond de carte ----
@@ -205,10 +205,10 @@ export const CATEGORIES_ETAB = [
   { id: 'public', libelle: 'Publics', feuilles: ['chu_chr', 'ch'], famille: 'agg_es_pub' },
   { id: 'chu_chr', libelle: 'CHU et CHR', parent: 'public', feuilles: ['chu_chr'], famille: 'agg_es_pub' },
   { id: 'ch', libelle: 'Centres hospitaliers et autres publics', parent: 'public', feuilles: ['ch'], famille: 'agg_es_pub' },
-  { id: 'pnl_tarifs_publics', libelle: 'Privé non lucratif aux tarifs publics (surtout ESPIC, dont CLCC)', court: 'Privé non lucratif aux tarifs publics', feuilles: ['clcc', 'pnl_tarifs_publics_autres'], famille: 'agg_espic' },
+  { id: 'pnl_tarifs_publics', libelle: 'Privé non lucratif aux tarifs publics (surtout ESPIC, dont CLCC)', court: 'Non lucratif, tarifs publics', feuilles: ['clcc', 'pnl_tarifs_publics_autres'], famille: 'agg_espic' },
   { id: 'clcc', libelle: 'Centres de lutte contre le cancer', parent: 'pnl_tarifs_publics', feuilles: ['clcc'], famille: 'agg_espic' },
   { id: 'pnl_tarifs_publics_autres', libelle: 'Autres privés non lucratifs aux tarifs publics', parent: 'pnl_tarifs_publics', feuilles: ['pnl_tarifs_publics_autres'], famille: 'agg_espic' },
-  { id: 'tarifs_prives', libelle: 'Cliniques et autres privés aux tarifs privés', court: 'Privés aux tarifs privés', feuilles: ['pnl_tarifs_prives', 'lucratif'], famille: 'agg_es_priv' },
+  { id: 'tarifs_prives', libelle: 'Cliniques et autres privés aux tarifs privés', court: 'Cliniques, tarifs privés', feuilles: ['pnl_tarifs_prives', 'lucratif'], famille: 'agg_es_priv' },
 ];
 export const STATUTS_JURIDIQUES = [
   { id: 'public', libelle: 'Public' }, { id: 'prive_non_lucratif', libelle: 'Privé non lucratif' }, { id: 'prive_lucratif', libelle: 'Privé lucratif' },
@@ -231,7 +231,7 @@ function etablissements(f) {
     const methode = 'Comptage des établissements (entités géographiques) de la table ID par secteur de financement (statut juridique regroupé et mode de fixation des tarifs) et catégorie regroupée (outils/extraire-sae-etablissements.py) ; Saint-Pierre-et-Miquelon compté en France entière seulement.';
     indicateurs[cat.id] = Object.fromEntries(Object.entries(par).map(([n, v]) => [n, { par_annee: v, unite: 'établissements', annee: null, statut: 'calcule', source: 'drees_sae_bases', reference: ref, date_controle: DATE_CONTROLE, methode }]));
   }
-  return { a_valider: true, annees, situation: 'fin_annee', categories: CATEGORIES_ETAB.map(({ feuilles, ...c }) => c), feuilles: Object.fromEntries(CATEGORIES_ETAB.map(c => [c.id, c.feuilles])), statuts: STATUTS_JURIDIQUES, statut_des_feuilles: FEUILLES_ETAB, indicateurs, capacites: capacites(f) };
+  return { annees, situation: 'fin_annee', categories: CATEGORIES_ETAB.map(({ feuilles, ...c }) => c), feuilles: Object.fromEntries(CATEGORIES_ETAB.map(c => [c.id, c.feuilles])), statuts: STATUTS_JURIDIQUES, statut_des_feuilles: FEUILLES_ETAB, indicateurs, capacites: capacites(f) };
 }
 
 // Lits et places (version 0.78.0) : par activité, capacité (lits, places) et catégorie élémentaire, pour les
@@ -292,7 +292,7 @@ export function construire() {
       }
     }
     // date de situation : RPPS au 1er janvier de l'année du fichier ; infirmières (SNDS, Base Tous salariés) en fin d'année
-    professions.push({ id: p.id, profession: p.profession, libelle: p.libelle, a_valider: true, annees, situation: p.infirmiers ? 'fin_annee' : 'premier_janvier', modes: Object.keys(indicateurs.effectif), ...(p.infirmiers ? { libelles_exercices: { liberal: 'Libéral', salarie: 'Salarié' } } : {}), ruptures: p.ruptures, indicateurs });
+    professions.push({ id: p.id, profession: p.profession, libelle: p.libelle, annees, situation: p.infirmiers ? 'fin_annee' : 'premier_janvier', modes: Object.keys(indicateurs.effectif), ...(p.infirmiers ? { libelles_exercices: { liberal: 'Libéral', salarie: 'Salarié' } } : {}), ruptures: p.ruptures, indicateurs });
   }
   // territoires absents du fond (pharmaciens : Corse publiée d'un seul tenant, code 20) : écartés
   const f = fond(regionsDep);
@@ -302,7 +302,6 @@ export function construire() {
   }
   return {
     description: 'Fenêtre « i » du périmètre « Professions » (version 0.75.0 ; séries depuis 2012 en 0.78.0) : fond de carte IGN embarqué, effectifs et densités pour 100 000 habitants par profession, mode d’exercice, département, région et France entière (DREES, RPPS au 1er janvier ; infirmières : SNDS et Base Tous salariés). Produit par outils/importer-carte.mjs.',
-    a_valider: true,
     exercices: LIB_EXERCICES,
     fond: f,
     etablissements: etablissements(f),

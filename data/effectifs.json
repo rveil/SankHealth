@@ -1,6 +1,5 @@
 {
   "description": "Onglet « Effectifs » des fiches, extension de la version 0.78.0 (outils/importer-effectifs.mjs) : effectifs par mode d’exercice et spécialité détaillée (RPPS, ADELI), Ésane, groupes de cliniques, nombre de structures, et textes des encarts « Champ différent du bloc » par périmètre. Les repères de la version 0.76.1 sont dans data/professions.json.",
-  "a_valider": true,
   "rpps_exercices": {
     "medecins": {
       "ensemble": {
@@ -756,7 +755,7 @@
       "titre": "Almaviva Santé",
       "encart": "groupe_almaviva",
       "declaration": "groupe_almaviva",
-      "champ": "Chiffres publiés par le groupe : en 2023, groupe entier, Canada compris, nombres arrondis ; en 2024, périmètre de la déclaration de performance extra-financière (établissements acquis avant 2024, hors Canada, Guadeloupe, Lyon et Gap).",
+      "champ": "Chiffres publiés par le groupe : en 2023, groupe entier, Canada compris, nombres arrondis ; en 2024, périmètre de sa déclaration de performance extra-financière, plus restreint que le groupe.",
       "salaries": [
         {
           "valeurs": {"2024": 4039},
@@ -1129,7 +1128,6 @@
     }
   },
   "etablissements_france": {
-    "a_valider": true,
     "etablissements": {
       "valeurs": {"2021": 3998, "2022": 3995, "2023": 3975, "2024": 3984, "2025": 3994},
       "unite": "établissements",
@@ -2287,7 +2285,6 @@
     }
   },
   "clinique": {
-    "a_valider": true,
     "categories": {
       "generalistes": {
         "libelle": "Médecins généralistes",
@@ -3244,14 +3241,13 @@
   "encarts": {
     "hopitaux_publics": {
       "textes": {
-        "defaut": "les effectifs comprennent les unités de soins de longue durée, dont les soins sont comptés hors de la CSBM.",
-        "dcsi": "les effectifs comprennent les unités de soins de longue durée, dont les soins sont comptés dans le bloc « Soins de longue durée ».",
-        "professions": "les effectifs comprennent le personnel des unités de soins de longue durée, dont les salaires ne sont pas dans le bloc."
+        "defaut": "les effectifs comprennent les unités de soins de longue durée, dont les soins sont comptés hors de la CSBM ; le montant comprend en outre une part estimée des hôpitaux des armées, que ces effectifs ne comptent pas.",
+        "dcsi": "les effectifs comprennent les unités de soins de longue durée, dont les soins sont comptés dans le bloc « Soins de longue durée » ; le montant comprend en outre une part estimée des hôpitaux des armées, que ces effectifs ne comptent pas.",
+        "professions": "les effectifs comprennent le personnel des unités de soins de longue durée, dont les salaires ne sont pas dans le bloc ; le montant comprend en outre une part estimée des salaires des hôpitaux des armées, que ces effectifs ne comptent pas."
       },
       "dimensions": {
         "defaut": ["activite"]
-      },
-      "a_valider": true
+      }
     },
     "hopitaux_chu": {
       "textes": {
@@ -3261,26 +3257,23 @@
       },
       "dimensions": {
         "defaut": ["activite", "etablissements"]
-      },
-      "a_valider": true
+      }
     },
     "hopitaux_publics_ondam": {
       "textes": {"defaut": "les effectifs comprennent les unités de soins de longue durée, hors de l’assiette du bloc."},
       "dimensions": {
         "defaut": ["activite"]
-      },
-      "a_valider": true
+      }
     },
     "non_lucratifs": {
       "textes": {
-        "defaut": "les effectifs comprennent les unités de soins de longue durée, comptées hors de la CSBM ; le montant comprend en outre une part estimée des hôpitaux des armées, que ces effectifs ne comptent pas.",
-        "dcsi": "les effectifs comprennent les unités de soins de longue durée, comptées dans le bloc « Soins de longue durée » ; le montant comprend en outre une part estimée des hôpitaux des armées, que ces effectifs ne comptent pas.",
-        "professions": "les effectifs comprennent le personnel des unités de soins de longue durée, dont les salaires ne sont pas dans le bloc ; le montant comprend en outre une part estimée des salaires des hôpitaux des armées."
+        "defaut": "les effectifs comprennent les unités de soins de longue durée, comptées hors de la CSBM ; le montant, réparti au prorata à partir du secteur public hospitalier de la DREES, comprend en outre une part estimée des hôpitaux des armées, que ces effectifs ne comptent pas.",
+        "dcsi": "les effectifs comprennent les unités de soins de longue durée, comptées dans le bloc « Soins de longue durée » ; le montant, réparti au prorata à partir du secteur public hospitalier de la DREES, comprend en outre une part estimée des hôpitaux des armées, que ces effectifs ne comptent pas.",
+        "professions": "les effectifs comprennent le personnel des unités de soins de longue durée, dont les salaires ne sont pas dans le bloc ; le montant, réparti au prorata à partir du secteur public hospitalier de la DREES, comprend en outre une part estimée des salaires des hôpitaux des armées, que ces effectifs ne comptent pas."
       },
       "dimensions": {
         "defaut": ["activite", "etablissements"]
-      },
-      "a_valider": true
+      }
     },
     "cliniques": {
       "textes": {
@@ -3289,8 +3282,7 @@
       },
       "dimensions": {
         "defaut": ["population"]
-      },
-      "a_valider": true
+      }
     },
     "groupes_cliniques": {
       "textes": {
@@ -3299,8 +3291,7 @@
       },
       "dimensions": {
         "defaut": ["activite"]
-      },
-      "a_valider": true
+      }
     },
     "groupe_almaviva": {
       "textes": {
@@ -3309,30 +3300,27 @@
       },
       "dimensions": {
         "defaut": ["activite", "territoire"]
-      },
-      "a_valider": true
+      }
     },
     "medecins_cliniques": {
       "textes": {
-        "defaut": "l’effectif compte tous les libéraux, y compris pour leur activité en clinique, dont les honoraires sont comptés avec les cliniques privées.",
-        "professions": "l’effectif compte tous les libéraux, y compris pour leur activité en clinique, dont les honoraires sont rattachés au bloc des cliniques ; le montant comprend les salaires du personnel des cabinets, qui ne sont pas comptés.",
+        "defaut": "l’effectif compte tous les libéraux, y compris pour leur activité en clinique, dont les honoraires sont rattachés au bloc des cliniques et autres privés aux tarifs privés.",
+        "professions": "l’effectif compte tous les libéraux, y compris pour leur activité en clinique, dont les honoraires sont rattachés au bloc des cliniques et autres privés aux tarifs privés ; le montant comprend les salaires du personnel des cabinets, qui ne sont pas comptés.",
         "organisme": "l’effectif compte les libéraux, y compris pour leur activité en clinique ; le montant retient les soins en cabinet et en centre de santé."
       },
       "dimensions": {
         "defaut": ["population"]
-      },
-      "a_valider": true
+      }
     },
     "medecins_cliniques_detail": {
       "textes": {
-        "defaut": "l’effectif compte tous les libéraux, y compris pour leur activité en clinique, dont les honoraires sont comptés avec les cliniques privées (voir l’onglet Détail).",
-        "professions": "l’effectif compte tous les libéraux, y compris pour leur activité en clinique, dont les honoraires sont rattachés au bloc des cliniques (voir l’onglet Détail) ; le montant comprend les salaires du personnel des cabinets, qui ne sont pas comptés.",
+        "defaut": "l’effectif compte tous les libéraux, y compris pour leur activité en clinique, dont les honoraires sont rattachés au bloc des cliniques et autres privés aux tarifs privés (voir l’onglet Détail).",
+        "professions": "l’effectif compte tous les libéraux, y compris pour leur activité en clinique, dont les honoraires sont rattachés au bloc des cliniques et autres privés aux tarifs privés (voir l’onglet Détail) ; le montant comprend les salaires du personnel des cabinets, qui ne sont pas comptés.",
         "organisme": "l’effectif compte les libéraux, y compris pour leur activité en clinique ; le montant retient les soins en cabinet et en centre de santé."
       },
       "dimensions": {
         "defaut": ["population"]
-      },
-      "a_valider": true
+      }
     },
     "specialite_tous_modes": {
       "textes": {
@@ -3340,8 +3328,7 @@
       },
       "dimensions": {
         "defaut": ["population"]
-      },
-      "a_valider": true
+      }
     },
     "imagerie": {
       "textes": {
@@ -3349,18 +3336,16 @@
       },
       "dimensions": {
         "defaut": ["population"]
-      },
-      "a_valider": true
+      }
     },
     "kines": {
       "textes": {
-        "defaut": "l’effectif comprend l’activité en clinique, comptée avec les cliniques privées, et la kinésithérapie à domicile classée hors CSBM.",
-        "dcsi": "l’effectif comprend l’activité en clinique, comptée avec les cliniques privées, et la kinésithérapie à domicile classée en soins de longue durée."
+        "defaut": "l’effectif comprend l’activité en clinique, rattachée au bloc des cliniques et autres privés aux tarifs privés, et la kinésithérapie à domicile classée hors CSBM.",
+        "dcsi": "l’effectif comprend l’activité en clinique, rattachée au bloc des cliniques et autres privés aux tarifs privés, et la kinésithérapie à domicile classée en soins de longue durée."
       },
       "dimensions": {
         "defaut": ["population", "activite"]
-      },
-      "a_valider": true
+      }
     },
     "dentistes": {
       "textes": {
@@ -3368,15 +3353,15 @@
       },
       "dimensions": {
         "defaut": ["population", "activite"]
-      },
-      "a_valider": true
+      }
     },
     "paramed_clinique": {
-      "textes": {"defaut": "l’effectif comprend l’activité en clinique, comptée avec les cliniques privées."},
+      "textes": {
+        "defaut": "l’effectif comprend l’activité en clinique, rattachée au bloc des cliniques et autres privés aux tarifs privés."
+      },
       "dimensions": {
         "defaut": ["population"]
-      },
-      "a_valider": true
+      }
     },
     "paramed": {
       "textes": {
@@ -3385,8 +3370,7 @@
       },
       "dimensions": {
         "defaut": ["population", "activite"]
-      },
-      "a_valider": true
+      }
     },
     "infirmiers": {
       "textes": {
@@ -3395,8 +3379,7 @@
       },
       "dimensions": {
         "defaut": ["activite"]
-      },
-      "a_valider": true
+      }
     },
     "ipa": {
       "textes": {
@@ -3404,8 +3387,7 @@
       },
       "dimensions": {
         "defaut": ["population", "temps"]
-      },
-      "a_valider": true
+      }
     },
     "auxiliaires": {
       "textes": {
@@ -3413,8 +3395,7 @@
       },
       "dimensions": {
         "defaut": ["population"]
-      },
-      "a_valider": true
+      }
     },
     "autres_auxiliaires": {
       "textes": {
@@ -3422,8 +3403,7 @@
       },
       "dimensions": {
         "defaut": ["population"]
-      },
-      "a_valider": true
+      }
     },
     "pharmacies": {
       "textes": {
@@ -3432,8 +3412,7 @@
       },
       "dimensions": {
         "defaut": ["activite"]
-      },
-      "a_valider": true
+      }
     },
     "laboratoires": {
       "textes": {
@@ -3441,8 +3420,7 @@
       },
       "dimensions": {
         "defaut": ["population", "activite"]
-      },
-      "a_valider": true
+      }
     },
     "esane_activite": {
       "textes": {
@@ -3450,8 +3428,7 @@
       },
       "dimensions": {
         "defaut": ["activite"]
-      },
-      "a_valider": true
+      }
     },
     "distrib_dm": {
       "textes": {
@@ -3459,8 +3436,7 @@
       },
       "dimensions": {
         "defaut": ["population", "activite"]
-      },
-      "a_valider": true
+      }
     },
     "taxis_esane": {
       "textes": {
@@ -3468,8 +3444,7 @@
       },
       "dimensions": {
         "defaut": ["population", "activite"]
-      },
-      "a_valider": true
+      }
     },
     "grossistes_esane": {
       "textes": {
@@ -3477,8 +3452,7 @@
       },
       "dimensions": {
         "defaut": ["population", "activite"]
-      },
-      "a_valider": true
+      }
     },
     "usld": {
       "textes": {
@@ -3486,8 +3460,7 @@
       },
       "dimensions": {
         "defaut": ["population", "activite"]
-      },
-      "a_valider": true
+      }
     },
     "metier_rpps": {
       "textes": {
@@ -3495,8 +3468,7 @@
       },
       "dimensions": {
         "defaut": ["population", "activite"]
-      },
-      "a_valider": true
+      }
     },
     "metier_liberal": {
       "textes": {
@@ -3504,8 +3476,7 @@
       },
       "dimensions": {
         "defaut": ["population", "activite"]
-      },
-      "a_valider": true
+      }
     },
     "metier_salarie": {
       "textes": {
@@ -3513,17 +3484,15 @@
       },
       "dimensions": {
         "defaut": ["population", "activite", "etablissements"]
-      },
-      "a_valider": true
+      }
     },
     "metier_infirmiers": {
       "textes": {
-        "defaut": "le bloc réunit les infirmiers libéraux et les salariés des établissements de santé ; chaque tableau n’en compte qu’une partie : les libéraux pour toute leur activité, y compris auprès des personnes dépendantes hors CSBM, et les salariées des hôpitaux publics et privés, en France hors Mayotte, unités de soins de longue durée comprises."
+        "defaut": "le bloc réunit les infirmiers libéraux et les salariés des établissements de santé ; chaque tableau n’en compte qu’une partie : les libéraux pour toute leur activité, y compris auprès des personnes dépendantes hors CSBM, et les salariés des hôpitaux publics et privés, en France hors Mayotte, unités de soins de longue durée comprises."
       },
       "dimensions": {
         "defaut": ["population", "activite", "etablissements", "territoire"]
-      },
-      "a_valider": true
+      }
     },
     "metier_sae": {
       "textes": {
@@ -3531,8 +3500,7 @@
       },
       "dimensions": {
         "defaut": ["activite"]
-      },
-      "a_valider": true
+      }
     },
     "metier_autres_ps": {
       "textes": {
@@ -3540,8 +3508,7 @@
       },
       "dimensions": {
         "defaut": ["population", "activite", "etablissements"]
-      },
-      "a_valider": true
+      }
     },
     "metier_esane": {
       "textes": {
@@ -3549,8 +3516,7 @@
       },
       "dimensions": {
         "defaut": ["population", "activite", "etablissements"]
-      },
-      "a_valider": true
+      }
     },
     "metier_administratifs": {
       "textes": {
@@ -3558,8 +3524,7 @@
       },
       "dimensions": {
         "defaut": ["population", "activite"]
-      },
-      "a_valider": true
+      }
     },
     "sous_sae": {
       "textes": {
@@ -3567,17 +3532,15 @@
       },
       "dimensions": {
         "defaut": ["population", "activite", "etablissements"]
-      },
-      "a_valider": true
+      }
     },
     "clinique_detail": {
       "textes": {
-        "defaut": "rémunérations perçues en clinique par les praticiens de la catégorie de la DREES qui comprend ce bloc, comptées avec les cliniques privées et non dans ce montant."
+        "defaut": "rémunérations perçues en clinique par les praticiens de la catégorie de la DREES qui comprend ce bloc, rattachées au bloc des cliniques et autres privés aux tarifs privés et non dans ce montant."
       },
       "dimensions": {
         "defaut": ["population", "etablissements"]
-      },
-      "a_valider": true
+      }
     },
     "metier_total_publie": {
       "textes": {
@@ -3585,8 +3548,7 @@
       },
       "dimensions": {
         "defaut": ["population", "activite", "etablissements"]
-      },
-      "a_valider": true
+      }
     },
     "metier_total_publie_kines": {
       "textes": {
@@ -3594,8 +3556,7 @@
       },
       "dimensions": {
         "defaut": ["population", "activite", "etablissements"]
-      },
-      "a_valider": true
+      }
     },
     "honoraires_ameli": {
       "textes": {
@@ -3603,19 +3564,16 @@
       },
       "dimensions": {
         "defaut": ["population"]
-      },
-      "a_valider": true
+      }
     },
     "metier_officines": {
       "textes": {"defaut": "les pharmaciens d’officine exercent aussi pour des produits hors CSBM."},
       "dimensions": {
         "defaut": ["population", "activite"]
-      },
-      "a_valider": true
+      }
     }
   },
   "notes_champ": {
-    "textes": {"meme_entite": "Même entité juridique que le montant de cette fiche, toutes activités comprises."},
-    "a_valider": true
+    "textes": {"meme_entite": "Même entité juridique que le montant de cette fiche, toutes activités comprises."}
   }
 }

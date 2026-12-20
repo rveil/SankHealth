@@ -46,9 +46,9 @@ export const PROFESSIONS = [
   { id: 'distribution', libelle: 'Optique, audition et distribution', court: 'Optique, distribution' },
   { id: 'administratifs', libelle: 'Personnels administratifs, techniques et ouvriers', court: 'Pers. administratifs' },
   { id: 'non_repartis', libelle: 'Salariés non répartis', court: 'Non répartis' },
-].map((p, i) => ({ ...p, ordre: i + 1, a_valider: true }));
+].map((p, i) => ({ ...p, ordre: i + 1 }));
 
-const S = (id, profession, exercice, libelle) => ({ id, profession, exercice, libelle, a_valider: true });
+const S = (id, profession, exercice, libelle) => ({ id, profession, exercice, libelle });
 export const SOUS_PROFESSIONS = [
   S('med_generalistes', 'medecins', 'liberal', 'Médecins généralistes libéraux'),
   S('med_specialistes', 'medecins', 'liberal', 'Médecins spécialistes libéraux'),

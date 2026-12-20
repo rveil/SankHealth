@@ -42,7 +42,7 @@ test('enregistrements : effectifs et densités par année, unité, statut, sourc
     }
   }
   assert.ok(REGISTRE[carte.fond.source], 'source du fond de carte');
-  assert.ok(carte.a_valider);
+  assert.equal(carte.a_valider, undefined, 'validé par l’auteur (tri de la relecture, 0.81)');
 });
 
 test('fond de carte embarqué : départements, régions, encart de Paris, aucune adresse externe', () => {
@@ -170,7 +170,8 @@ test('dégradés continus bornés aux centiles, cercles, période par défaut, d
   assert.ok(Math.abs(ctr.x - 5) < 1e-9 && Math.abs(ctr.y - 5) < 1e-9);
   for (const [code, x] of Object.entries(carte.fond.departements)) assert.ok(centreDuChemin(x.d), code);
   const T = donnees.textes.bandeau.tuiles.professions.carte;
-  assert.ok(T.a_valider && T.lecture && T.mise_en_garde && T.encart && T.tendance && T.choisir && T.bornes);
+  assert.equal(T.a_valider, undefined, 'validé par l’auteur (tri de la relecture, 0.81)');
+  assert.ok(T.lecture && T.mise_en_garde && T.encart && T.tendance && T.choisir && T.bornes);
 });
 
 test('navigateur : vues liées de la fenêtre « i » (filtres, carte, courbe, tableau, territoire choisi), à 1440 et 390 px', { skip: SAUT, timeout: 240000 }, async t => {

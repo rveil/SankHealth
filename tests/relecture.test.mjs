@@ -1,5 +1,7 @@
 // Relecture des textes « à valider » (version 0.81) : document à jour des marques
 // du site, modifications à l'endroit exact, application du document rempli.
+// Le site n'a presque plus de marques une fois les passages validés : les essais
+// d'application portent sur une copie du site où l'on pose des marques de chaque type.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -15,7 +17,6 @@ const cle = id => JSON.stringify(id);
 test('relecture : le document recense toutes les marques du site, avec leur texte actuel', () => {
   const doc = lireDocument(lireTexte(DOCUMENT));
   const parCle = new Map(doc.map(p => [p.cle, p]));
-  assert.ok(MARQUES.length > 100, `${MARQUES.length} marques`);
   for (const m of MARQUES) {
     const p = parCle.get(cle(m.id));
     assert.ok(p, `${m.fichier} › ${(m.chemin || []).join('.')} (${m.marque}) : absent du document, lancer node outils/relecture.mjs --ecrire`);
@@ -32,9 +33,13 @@ test('relecture : le document recense toutes les marques du site, avec leur text
 });
 
 test('relecture : chaque type de marque est recensé (données, pages, notes provisoires)', () => {
-  const types = new Set(MARQUES.map(m => m.marque));
-  for (const t of ['a_valider', 'libelle_a_valider', 'sous_titre_a_valider', 'data-a-valider', 'note-provisoire']) assert.ok(types.has(t), t);
-  for (const m of MARQUES) if (m.marque !== 'note-provisoire') assert.ok(m.champs.length || m.marque === 'a_valider', `${cle(m.id)} : aucun texte`);
+  const d = copie();
+  try {
+    const marques = extraireMarques(d);
+    const types = new Set(marques.map(m => m.marque));
+    for (const t of ['a_valider', 'libelle_a_valider', 'sous_titre_a_valider', 'data-a-valider', 'note-provisoire']) assert.ok(types.has(t), t);
+    for (const m of marques) if (m.marque !== 'note-provisoire') assert.ok(m.champs.length || m.marque === 'a_valider', `${cle(m.id)} : aucun texte`);
+  } finally { fs.rmSync(d, { recursive: true, force: true }); }
 });
 
 test('JSON avec positions : retrait d’une clé et remplacement d’un texte sans toucher au reste', () => {
@@ -46,12 +51,27 @@ test('JSON avec positions : retrait d’une clé et remplacement d’un texte sa
   assert.equal(remplacerChaine(t, ['a', 'texte'], 'Après « guillemets » et "droits"'), t.replace('"Avant"', '"Après « guillemets » et \\"droits\\""'));
 });
 
-// Copie du site dans un dossier temporaire (données et pages), pour appliquer un document rempli.
+// Copie du site dans un dossier temporaire (données et pages), pour appliquer un document rempli,
+// avec des marques de chaque type posées sur des passages connus.
+// La marque est ajoutée après le dernier membre de l'objet, sur la même ligne (mise en forme conservée).
+function poser(d, fichier, chemin, cle) {
+  const f = path.join(d, fichier), t = fs.readFileSync(f, 'utf8');
+  const fin = noeudA(analyserJson(t), chemin).membres.at(-1).valeur.fin;
+  fs.writeFileSync(f, t.slice(0, fin) + `, "${cle}": true` + t.slice(fin));
+}
 function copie() {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), 'relecture-'));
   fs.mkdirSync(path.join(d, 'data'));
   for (const f of fs.readdirSync(path.join(RACINE, 'data'))) fs.copyFileSync(path.join(RACINE, 'data', f), path.join(d, 'data', f));
   for (const f of fs.readdirSync(RACINE).filter(x => x.endsWith('.html'))) fs.copyFileSync(path.join(RACINE, f), path.join(d, f));
+  for (const n of ['agg_es_priv', 'agg_espic']) poser(d, 'data/textes.json', ['fiches', 'noeuds', n], 'a_valider');
+  poser(d, 'data/textes.json', ['aide', 'gestes', 0], 'a_valider');
+  poser(d, 'data/consommation.json', ['regroupements_offreurs', 2], 'libelle_a_valider');
+  poser(d, 'data/nomenclature.json', ['perimetres', 0], 'sous_titre_a_valider');
+  const g = path.join(d, 'guide.html');
+  fs.writeFileSync(g, fs.readFileSync(g, 'utf8').replace('<p><strong>', '<p data-a-valider=""><strong>'));
+  const c = path.join(d, 'cartographie.html');
+  fs.writeFileSync(c, fs.readFileSync(c, 'utf8').replace(/(\n\s*<h1>[^<]*<\/h1>)\n/, '$1\n    <p class="note provisoire">Texte provisoire.</p>\n'));
   return d;
 }
 // Remplit le passage dont l'identifiant contient « motif » : case cochée, corrections éventuelles.
@@ -73,13 +93,15 @@ function remplir(md, motif, { valide = true, corrections = {} } = {}) {
 
 test('application : corrections à l’endroit exact, marques des seuls passages validés retirées', () => {
   const d = copie();
+  const site = Object.fromEntries(['data/textes.json', 'data/consommation.json', 'guide.html', 'cartographie.html'].map(f => [f, fs.readFileSync(path.join(d, f), 'utf8')]));
   try {
-    const avant = f => fs.readFileSync(path.join(RACINE, f), 'utf8'), apres = f => fs.readFileSync(path.join(d, f), 'utf8');
-    let md = genererDocument(MARQUES);
+    const avant = f => site[f], apres = f => fs.readFileSync(path.join(d, f), 'utf8');
+    const marques = extraireMarques(d);
+    let md = genererDocument(marques);
     md = remplir(md, '"f":"data/textes.json","p":["fiches","noeuds","agg_es_priv"]', { corrections: { '["texte"]': 'Texte corrigé de la fiche.' } });
     md = remplir(md, '"f":"data/consommation.json","p":["regroupements_offreurs",2]');
     md = remplir(md, '"f":"data/textes.json","p":["aide","gestes",0]', { valide: false, corrections: { '["effet"]': 'Effet corrigé, passage encore à valider.' } });
-    const guide = MARQUES.filter(m => m.fichier === 'guide.html' && m.marque === 'data-a-valider');
+    const guide = marques.filter(m => m.fichier === 'guide.html' && m.marque === 'data-a-valider');
     md = remplir(md, `"f":"guide.html","m":"data-a-valider","e":"${guide[0].id.e}"`, { corrections: { '["html"]': '<strong>Corrigé.</strong> Nouveau paragraphe.' } });
     md = remplir(md, '"f":"cartographie.html","m":"note-provisoire"');
     const r = appliquerRelecture(d, md);
@@ -118,7 +140,7 @@ test('application : corrections à l’endroit exact, marques des seuls passages
 test('application : un texte changé depuis le document n’est ni corrigé ni validé', () => {
   const d = copie();
   try {
-    let md = genererDocument(MARQUES);
+    let md = genererDocument(extraireMarques(d));
     md = remplir(md, '"f":"data/textes.json","p":["fiches","noeuds","agg_espic"]', { corrections: { '["texte"]': 'Correction.' } });
     // le site change entre-temps
     const f = path.join(d, 'data/textes.json');
@@ -132,9 +154,13 @@ test('application : un texte changé depuis le document n’est ni corrigé ni v
 });
 
 test('régénération : les cases et corrections déjà remplies sont conservées', () => {
-  let md = genererDocument(MARQUES);
-  md = remplir(md, '"f":"data/textes.json","p":["fiches","noeuds","agg_es_priv"]', { corrections: { '["texte"]': 'Gardé.' } });
-  const p = lireDocument(genererDocument(MARQUES, md)).find(x => x.cle.includes('"agg_es_priv"'));
-  assert.equal(p.valide, true);
-  assert.equal(p.champs[0].correction, 'Gardé.');
+  const d = copie();
+  try {
+    const marques = extraireMarques(d);
+    let md = genererDocument(marques);
+    md = remplir(md, '"f":"data/textes.json","p":["fiches","noeuds","agg_es_priv"]', { corrections: { '["texte"]': 'Gardé.' } });
+    const p = lireDocument(genererDocument(marques, md)).find(x => x.cle.includes('"agg_es_priv"'));
+    assert.equal(p.valide, true);
+    assert.equal(p.champs[0].correction, 'Gardé.');
+  } finally { fs.rmSync(d, { recursive: true, force: true }); }
 });

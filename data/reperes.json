@@ -1,6 +1,5 @@
 {
   "description": "Repères hors champ du lot 0.79 (outils/importer-reperes.mjs, docs/contenus-non-affiches.md) : prescriptions des médecins libéraux par poste et dépassements d’honoraires par spécialité (data.ameli) ; reste à charge après complémentaire par poste et dixième de niveau de vie (DREES) ; comparaisons internationales de la DCSi (DREES, fiche 29) ; activité hospitalière par catégorie (SAE) ; situation financière des hôpitaux publics et des cliniques (DREES) ; champs et encarts de ces éléments (règle de l’audit des champs).",
-  "a_valider": true,
   "prescriptions": {
     "postes": {
       "1": "médicaments",
@@ -3835,8 +3834,7 @@
       },
       "dimensions": {
         "defaut": ["population", "activite"]
-      },
-      "a_valider": true
+      }
     },
     "branche_maladie": {
       "textes": {
@@ -3847,8 +3845,7 @@
         "defaut": ["activite"],
         "ondam": ["activite"]
       },
-      "declaration": "ccss_branche_maladie",
-      "a_valider": true
+      "declaration": "ccss_branche_maladie"
     },
     "rac_par_poste": {
       "textes": {
@@ -3857,18 +3854,16 @@
       "dimensions": {
         "defaut": ["population", "activite", "territoire", "temps"]
       },
-      "declaration": "drees_ines_omar_rac_amc",
-      "a_valider": true
+      "declaration": "drees_ines_omar_rac_amc"
     },
     "tsa": {
       "textes": {
-        "defaut": "repère hors champ : taxe sur les cotisations des contrats de complémentaire santé, versée à l’assurance maladie ; ce n’est pas une dépense de soins et elle ne s’ajoute pas au montant."
+        "defaut": "repère hors champ : taxe sur les cotisations des contrats de complémentaire santé, affectée à la branche maladie ; ce n’est pas une dépense de soins et elle ne s’ajoute pas au montant."
       },
       "dimensions": {
         "defaut": ["activite"]
       },
-      "declaration": "ccss_tsa",
-      "a_valider": true
+      "declaration": "ccss_tsa"
     },
     "finances_hopitaux": {
       "textes": {
@@ -3877,8 +3872,7 @@
       "dimensions": {
         "defaut": ["activite"]
       },
-      "declaration": "drees_es_finances_hopitaux",
-      "a_valider": true
+      "declaration": "drees_es_finances_hopitaux"
     },
     "finances_cliniques": {
       "textes": {
@@ -3887,8 +3881,7 @@
       "dimensions": {
         "defaut": ["etablissements", "activite"]
       },
-      "declaration": "drees_es_finances_cliniques",
-      "a_valider": true
+      "declaration": "drees_es_finances_cliniques"
     },
     "depassements": {
       "textes": {
@@ -3896,8 +3889,7 @@
       },
       "dimensions": {
         "defaut": ["population"]
-      },
-      "a_valider": true
+      }
     }
   },
   "elements_detail": {
