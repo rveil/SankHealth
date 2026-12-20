@@ -30,12 +30,12 @@ test('enregistrements : effectifs et densités par année, unité, statut, sourc
   assert.ok(enrs.length >= 120, `${enrs.length} enregistrements`);
   for (const { chemin, enr } of enrs) {
     assert.equal(enr.annee, null, chemin);
-    assert.ok(['pour 100 000 habitants', 'personnes', 'établissements'].includes(enr.unite), chemin);
+    assert.ok(['pour 100 000 habitants', 'personnes', 'établissements', 'lits', 'places'].includes(enr.unite), chemin);
     assert.ok(STATUTS.includes(enr.statut), chemin);
     assert.ok(enr.source in REGISTRE, `${chemin} : ${enr.source}`);
     assert.ok(enr.reference && enr.date_controle, chemin);
     if (enr.statut === 'calcule') assert.ok((enr.methode || '').length > 20, `${chemin} : méthode`);
-    const max = enr.unite === 'personnes' ? 1e6 : 5000;
+    const max = ['personnes', 'lits', 'places'].includes(enr.unite) ? 1e6 : 5000;
     for (const [a, v] of Object.entries(enr.par_annee)) {
       assert.match(a, /^\d{4}$/);
       for (const x of Object.values(v)) assert.ok(Number.isFinite(x) && x >= 0 && x < max, `${chemin}.${a}`);

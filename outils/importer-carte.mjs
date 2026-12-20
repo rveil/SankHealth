@@ -223,7 +223,42 @@ function etablissements(f) {
     const methode = 'Comptage des établissements (entités géographiques) de la table ID par statut juridique regroupé et catégorie regroupée (outils/extraire-sae-etablissements.py) ; Saint-Pierre-et-Miquelon compté en France entière seulement.';
     indicateurs[cat.id] = Object.fromEntries(Object.entries(par).map(([n, v]) => [n, { par_annee: v, unite: 'établissements', annee: null, statut: 'calcule', source: 'drees_sae_bases', reference: ref, date_controle: DATE_CONTROLE, methode }]));
   }
-  return { a_valider: true, annees, situation: 'fin_annee', categories: CATEGORIES_ETAB.map(({ feuilles, ...c }) => c), indicateurs };
+  return { a_valider: true, annees, situation: 'fin_annee', categories: CATEGORIES_ETAB.map(({ feuilles, ...c }) => c), feuilles: Object.fromEntries(CATEGORIES_ETAB.map(c => [c.id, c.feuilles])), indicateurs, capacites: capacites(f) };
+}
+
+// Lits et places (version 0.78.0) : par activité, capacité (lits, places) et catégorie élémentaire, pour les
+// départements et la France entière ; les régions, les catégories regroupées et « toutes activités » sont
+// calculées à l'affichage (src/carte.js). Extrait de outils/extraire-sae-lits.py.
+const SAE_LITS = 'sources/drees-sae/sae-lits-places-departements-2021-2025.csv';
+export const ACTIVITES_ETAB = [
+  { id: 'mco', libelle: 'Médecine, chirurgie, obstétrique (MCO)', court: 'MCO', lits: 'LIT_MCO', places: 'PLA_MCO', table: 'MCO' },
+  { id: 'smr', libelle: 'Soins médicaux et de réadaptation (SMR)', court: 'SMR', lits: 'LIT', places: 'PLA', table: 'SSR (SMR en 2025), ligne SSR_TOT' },
+  { id: 'psy', libelle: 'Psychiatrie', court: 'psychiatrie', lits: 'CAP_HTP', places: 'CAP_HDJ + CAP_HDN', table: 'PSY, ligne TOT' },
+  { id: 'usld', libelle: 'Soins de longue durée (USLD)', court: 'USLD', lits: 'LIT', places: null, table: 'USLD' },
+];
+function capacites(f) {
+  const lignes = lire(SAE_LITS).replace(/\r/g, '').trim().split('\n').slice(1).map(l => l.split(';'));
+  const annees = [...new Set(lignes.map(l => l[0]))].sort();
+  const feuilles = ['chu_chr', 'ch', 'clcc', 'espic_hors_clcc', 'prive_lucratif'];
+  const indicateurs = {};
+  for (const act of ACTIVITES_ETAB) for (const cap of ['lits', 'places']) {
+    if (cap === 'places' && !act.places) continue;
+    for (const cat of feuilles) {
+      const dep = {}, fr = {};
+      // départements sans capacité : absents (zéro)
+      for (const a of annees) { dep[a] = {}; fr[a] = { FR: 0 }; }
+      for (const [a, d, c, ac, cp, v] of lignes) {
+        if (ac !== act.id || cp !== cap || c !== cat) continue;
+        fr[a].FR += +v;
+        if (f.departements[d]) dep[a][d] = (dep[a][d] || 0) + +v;
+      }
+      const ref = `DREES, Statistique annuelle des établissements de santé, bases statistiques, table ${act.table}, variable ${cap === 'lits' ? act.lits : act.places} (extrait ${SAE_LITS})`;
+      const methode = 'Somme des capacités au 31 décembre des établissements (entités géographiques) de la catégorie, rattachés à leur département par la table ID (outils/extraire-sae-lits.py).';
+      const e = par_annee => ({ par_annee, unite: cap, annee: null, statut: 'calcule', source: 'drees_sae_bases', reference: ref, date_controle: DATE_CONTROLE, methode });
+      ((indicateurs[act.id] = indicateurs[act.id] || {})[cap] = indicateurs[act.id][cap] || {})[cat] = { departements: e(dep), france: e(fr) };
+    }
+  }
+  return { annees, activites: ACTIVITES_ETAB.map(({ id, libelle, court, lits, places, table }) => ({ id, libelle, court, variables: { table, lits, places } })), indicateurs };
 }
 
 export function construire() {

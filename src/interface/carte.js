@@ -46,7 +46,7 @@ function Courbe({ d, couleurs }) {
   const pasA = Math.max(1, Math.ceil((a1 - a0) / 7));
   const annees = []; for (let a = a0; a <= a1; a += pasA) annees.push(a);
   const coul = { france: 'var(--ink)', territoire: couleurs.mode };
-  const unite = (base100 ? `base 100 ${d.dateDebut}` : c.indicateur === 'effectif' ? (d.uniteNombre || 'personnes') : 'pour 100 000 habitants') + (d.situation === 'fin_annee' ? ', en fin d’année' : ', au 1er janvier');
+  const unite = (base100 ? `base 100 ${d.dateDebut}` : c.indicateur === 'effectif' ? (d.uniteNombre || 'personnes') : (d.uniteDensite || 'pour 100 000 habitants')) + (d.situation === 'fin_annee' ? ', en fin d’année' : ', au 1er janvier');
   return html`<div class="hf-carte-courbe">
     <svg viewBox=${`0 0 ${L} ${H}`} role="img" aria-label=${`Courbe ${c.indicateur === 'effectif' ? 'des effectifs' : 'de la densité'} (${unite}), ${series.map(s => s.nom).join(' et ')}, de ${d.debut} à ${d.fin}`}>
       ${graduations.map(v => html`<g key=${v}><line x1=${g} x2=${L - dr} y1=${y(v)} y2=${y(v)} class="grille" /><text x=${g - 6} y=${y(v) + 4} text-anchor="end">${formaterGraduation(v, pasGrad)}</text></g>`)}
@@ -252,7 +252,9 @@ export class CarteEtablissements extends Component {
     const cercles = d.echelle.type === 'cercles';
     const arrets = arretsSequentiels(couleurBase);
     const couleurDe = t => (cercles ? 'var(--bg2)' : !t || t.valeur == null ? SANS : interpoler(arrets, t.position));
-    const titre = t => `${t.nom} : ${formaterValeur(t.valeur, d.format)}${t.valeur != null && d.indicateur === 'densite' ? ' pour 100 000 habitants' : t.valeur != null ? ` établissement${t.valeur > 1 ? 's' : ''}` : ''}`;
+    const titre = t => (t.valeur == null ? `${t.nom} : non publié`
+      : d.indicateur === 'nombre' ? `${t.nom} : ${formaterValeur(t.valeur, 'effectif')} établissement${t.valeur > 1 ? 's' : ''}`
+      : `${t.nom} : ${formaterValeur(t.valeur, d.format)} ${d.indicateur === 'densite' ? 'lits et places pour 1 000 habitants' : 'lits et places'} (${formaterValeur(t.lits, 'effectif')} lits, ${formaterValeur(t.places, 'effectif')} places)`);
     const s = survol && parCode[survol];
     const src = sources && sources[d.source];
     const idTitre = 'hf-etab-titre', idTableau = 'hf-etab-tableau';
@@ -274,6 +276,8 @@ export class CarteEtablissements extends Component {
         <div class="hf-carte-niveaux" role="group" aria-label="Indicateur">
           ${Object.entries(INDICATEURS_ETAB).map(([k, l]) => html`<button type="button" key=${k} class="hf-puce" data-etab-indicateur=${k} aria-pressed=${d.indicateur === k ? 'true' : 'false'} onClick=${() => this.choisir('indicateur', k)}>${l}</button>`)}
         </div>
+        ${d.indicateur !== 'nombre' && d.activites.length ? html`<label>Activité <select data-etab-choix="activite" value=${d.activite} onChange=${e => this.choisir('activite', e.target.value)}>
+          <option value="toutes">Toutes</option>${d.activites.map(a => html`<option key=${a.id} value=${a.id}>${a.libelle}</option>`)}</select></label>` : null}
         <label>Période <select data-etab-choix="debut" aria-label="Début de la période" value=${String(d.debut)} onChange=${e => this.choisir('debut', +e.target.value)}>
           ${(anneesAvant.length ? anneesAvant : [d.fin]).map(a => html`<option key=${a} value=${String(a)}>${dateSituation(a, d.situation, true)}</option>`)}</select>
           à <select data-etab-choix="fin" aria-label="Fin de la période" value=${String(d.fin)} onChange=${e => this.choisir('fin', +e.target.value)}>
@@ -304,14 +308,14 @@ export class CarteEtablissements extends Component {
             </svg>
             <p class="hf-carte-survol hf-num" aria-hidden="true">${s ? titre(s) : '\u00a0'}</p>
           </div>
-          ${cercles ? html`<div class="hf-carte-legende hf-carte-legende-cercles" role="img" aria-label=${`Légende : cercles de surface proportionnelle au nombre d’établissements (${d.echelle.reperes.join(', ')})${d.categorie === 'ensemble' ? ', partagés entre établissements publics, privés non lucratifs et cliniques privées' : ''}`}>
+          ${cercles ? html`<div class="hf-carte-legende hf-carte-legende-cercles" role="img" aria-label=${`Légende : cercles de surface proportionnelle au nombre ${d.indicateur === 'nombre' ? 'd’établissements' : 'de lits et places'} (${d.echelle.reperes.join(', ')})${d.categorie === 'ensemble' ? ', partagés entre établissements publics, privés non lucratifs et cliniques privées' : ''}`}>
               ${(() => {
                 const [, , lf] = fond.cadre.split(' ').map(Number);
                 const rs = d.echelle.reperes.map(v => rayon(v, d.echelle.max, rmax)), h = 2 * Math.max(...rs) + 50;
                 let x = 4;
                 return html`<svg viewBox=${`0 0 ${lf} ${h}`} width="100%" aria-hidden="true">${d.echelle.reperes.map((v, i) => { const r = rs[i], cx = x + r; x += 2 * r + 170; return html`<g key=${v}><circle cx=${cx} cy=${h - 4 - r} r=${r} fill=${couleurBase} /><text x=${cx + r + 8} y=${h - 4 - r + 10} text-anchor="start">${formaterValeur(v, 'effectif')}</text></g>`; })}</svg>`;
               })()}
-              <span class="hf-carte-unite">établissements (surface du cercle proportionnelle au nombre)</span>
+              <span class="hf-carte-unite">${d.indicateur === 'nombre' ? 'établissements' : `lits et places, ${d.libelleActivite}`} (surface du cercle proportionnelle au nombre)</span>
               ${d.categorie === 'ensemble' ? html`<ul class="hf-carte-statuts" aria-hidden="true">${STATUTS_ETAB.map(id => html`<li key=${id}><span class="hf-pastille-couleur" style=${`background:${couleursStatuts[id]}`}></span>${d.categories.find(k => k.id === id).libelle}</li>`)}</ul>` : null}
             </div>`
           : html`<div class="hf-carte-legende hf-carte-legende-continue" data-echelle="sequentiel" role="img"
@@ -320,6 +324,7 @@ export class CarteEtablissements extends Component {
               <span class="hf-carte-graduations hf-num" aria-hidden="true">${d.echelle.graduations.map((g, i) => html`<span key=${i}>${i === 0 ? '≤ ' : i === 2 ? '≥ ' : ''}${g.texte}</span>`)}</span>
             </div>`}
           ${!cercles ? html`<p class="hf-graphique-note">${textes.bornes || ''}</p>` : null}
+          ${d.indicateur !== 'nombre' && textes.capacites ? html`<p class="hf-graphique-note" data-etab-capacites>${textes.capacites}</p>` : null}
           ${d.niveau === 'departements' ? html`<p class="hf-graphique-note">${textes.encart || ''}</p>` : null}
         </div>
         <div class="hf-carte-droite">
@@ -330,7 +335,7 @@ export class CarteEtablissements extends Component {
           <${Courbe} d=${d} couleurs=${{ mode: couleurBase }} />
           <div class="hf-carte-tableau-defile">
           <table class="hf-reperes-table hf-carte-table hf-carte-modes hf-etab-table">
-            <caption>${d.nomTerritoire} : ${d.indicateur === 'nombre' ? 'nombre d’établissements' : 'établissements pour 100 000 habitants'} par catégorie, en fin d’année</caption>
+            <caption>${d.nomTerritoire} : ${d.indicateur === 'nombre' ? 'nombre d’établissements' : d.indicateur === 'capacites' ? `lits et places (${d.libelleActivite})` : `lits et places pour 1 000 habitants (${d.libelleActivite})`} par catégorie, en fin d’année</caption>
             <thead><tr><th scope="col">Catégorie</th>${d.tableau.annees.map(a => html`<th scope="col" key=${a.annee}>${a.annee}</th>`)}</tr></thead>
             <tbody>${d.tableau.lignes.map(l => html`<tr key=${l.id} class=${'niveau-' + l.niveau + (l.id === d.categorie ? ' annee-vue' : '')}><th scope="row">${l.libelle}</th>${l.valeurs.map((v, i) => html`<td class="hf-num" key=${i}>${v}</td>`)}</tr>`)}</tbody>
           </table>

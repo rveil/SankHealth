@@ -146,6 +146,11 @@ export const DESCRIPTEURS = {
       const cat = ((C.etablissements || {}).categories || []).find(c => c.id === p[3]);
       return { libelle: `Nombre d’établissements de santé : ${cat ? cat.libelle.toLowerCase() : humaniser(p[3])}, ${niv(p[4])}`, annee: null };
     }
+    // lits et places (version 0.78.0) : activité, capacité, catégorie élémentaire, découpage
+    if (p[1] === 'etablissements' && p[2] === 'capacites' && p[3] === 'indicateurs') {
+      const E = C.etablissements || {}, act = ((E.capacites || {}).activites || []).find(a => a.id === p[4]), cat = (E.categories || []).find(c => c.id === p[6]);
+      return { libelle: `${p[5] === 'places' ? 'Places' : 'Lits'} des établissements de santé : ${act ? act.libelle : humaniser(p[4])}, ${cat ? cat.libelle.toLowerCase() : humaniser(p[6])}, ${niv(p[7])}`, annee: null };
+    }
     const pr = p[1] === 'professions' ? (C.professions || [])[+p[2]] : null;
     if (!pr || p[3] !== 'indicateurs') return null;
     const ex = ({ ...(C.exercices || {}), ...(pr.libelles_exercices || {}) })[p[5]] || humaniser(p[5]);

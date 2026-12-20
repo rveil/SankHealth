@@ -81,10 +81,11 @@ test('vues liées : choix, cercles, densité, courbe depuis zéro, tableau caté
   assert.equal(d.tableau.lignes.length, 8);
   assert.deepEqual(d.tableau.annees.map(a => a.annee), [2021, 2022, 2023, 2024, 2025]);
   assert.ok(d.courbeDepuisZero);
-  assert.match(messageEtablissements(d), /^Tous les établissements, fin 2025 : de .+ \(.+\) à .+ \(.+\), .+ en France entière$/);
+  assert.match(messageEtablissements(d), /^Tous les établissements, fin 2025 : de .+ \(.+\) à .+ \(.+\) établissements, .+ en France entière$/);
+  // lits et places pour 1 000 habitants (décision de l'auteur) : dégradé continu, population au 1er janvier N+1
   const dd = donneesEtablissements(carte, { indicateur: 'densite', categorie: 'prive_lucratif', niveau: 'regions', territoire: '11' }, 2025);
   assert.equal(dd.echelle.type, 'sequentiel');
-  assert.ok(dd.france > 0.5 && dd.france < 5, `cliniques pour 100 000 habitants : ${dd.france}`);
+  assert.ok(dd.france > 0.5 && dd.france < 3, `cliniques, lits et places pour 1 000 habitants : ${dd.france}`);
   assert.equal(dd.nomTerritoire, 'Île-de-France');
   assert.equal(dd.courbe.territoire.points.length, 5);
   assert.doesNotMatch(messageEtablissements(dd), /NaN|undefined|null/);
@@ -126,10 +127,13 @@ test('navigateur : case « Établissements », vue, fenêtre « i » (carte, cou
         assert.equal(e.lignes, 8);
         assert.equal(e.onglet.trim(), 'Établissements');
         await page.locator('[data-etab-choix="categorie"]').selectOption('clcc');
+        await page.locator('[data-etab-indicateur="capacites"]').click();
+        await page.locator('[data-etab-choix="activite"]').selectOption('mco');
+        assert.ok(await page.locator('[data-etab-capacites]').isVisible(), 'variables des lits et places');
         await page.locator('[data-etab-indicateur="densite"]').click();
         await page.locator('.hf-carte-etab .hf-carte-territoires path[data-territoire="69"]').click();
         assert.equal(await page.locator('.hf-carte-etab .hf-carte-territoire strong').textContent(), 'Rhône');
-        assert.match(await page.locator('.hf-carte-etab figcaption').textContent(), /^Centres de lutte contre le cancer, fin 2025 : .+ pour 100 000 habitants/);
+        assert.match(await page.locator('.hf-carte-etab figcaption').textContent(), /^Centres de lutte contre le cancer \(MCO\), fin 2025 : .+ lits et places pour 1 000 habitants/);
         if (w === 1440) {
           await page.addScriptTag({ path: AXE });
           const fautes = await page.evaluate(async () => (await window.axe.run(document.querySelector('.hf-carte-etab'), { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa'] }, resultTypes: ['violations'] })).violations.map(v => v.id));
@@ -140,4 +144,32 @@ test('navigateur : case « Établissements », vue, fenêtre « i » (carte, cou
       });
     }
   } finally { await env.fermer(); }
+});
+
+test('lits et places : variables de la SAE par activité, cohérence avec l’extrait, agrégats, cercles et densité', () => {
+  const E = carte.etablissements, K = E.capacites;
+  assert.deepEqual(K.activites.map(a => a.id), ['mco', 'smr', 'psy', 'usld']);
+  assert.ok(K.activites.every(a => a.variables && a.variables.table && a.variables.lits));
+  const lignes = fs.readFileSync(path.join(RACINE, 'sources/drees-sae/sae-lits-places-departements-2021-2025.csv'), 'utf8').trim().split('\n').slice(1).map(l => l.split(';'));
+  const somme = f => lignes.filter(f).reduce((t, l) => t + +l[5], 0);
+  for (const a of ['2021', '2025']) {
+    const d = donneesEtablissements(carte, { indicateur: 'capacites', fin: +a, debut: 2021 }, +a);
+    assert.equal(d.france, somme(l => l[0] === a), `${a} : France entière`);
+    assert.ok(d.france > 400000 && d.france < 520000, `${a} : ${d.france} lits et places`);
+    const psy = donneesEtablissements(carte, { indicateur: 'capacites', activite: 'psy', categorie: 'public', fin: +a, debut: 2021 }, +a);
+    assert.equal(psy.france, somme(l => l[0] === a && l[3] === 'psy' && ['chu_chr', 'ch'].includes(l[2])), `${a} : psychiatrie publique`);
+    // régions = somme de leurs départements ; secteurs = total
+    const r = donneesEtablissements(carte, { indicateur: 'capacites', niveau: 'regions', fin: +a, debut: 2021 }, +a);
+    const dep = donneesEtablissements(carte, { indicateur: 'capacites', fin: +a, debut: 2021 }, +a);
+    assert.equal(r.territoires.reduce((t, x) => t + x.valeur, 0), dep.territoires.reduce((t, x) => t + x.valeur, 0));
+    assert.ok(dep.territoires.every(t => t.parts.reduce((s, p) => s + p.valeur, 0) === t.valeur && t.lits + t.places === t.valeur));
+  }
+  const usld = donneesEtablissements(carte, { indicateur: 'capacites', activite: 'usld' }, 2025);
+  assert.ok(usld.territoires.every(t => t.places === 0), 'USLD : pas de places');
+  const c = donneesEtablissements(carte, { indicateur: 'capacites' }, 2025);
+  assert.equal(c.echelle.type, 'cercles');
+  assert.match(messageEtablissements(c), /^Tous les établissements \(toutes activités\), fin 2025 : de .+ lits et places, .+ en France entière$/);
+  const dn = donneesEtablissements(carte, { indicateur: 'densite', activite: 'mco' }, 2025);
+  assert.ok(dn.france > 2 && dn.france < 5, `MCO pour 1 000 habitants : ${dn.france}`);
+  assert.match(messageEtablissements(dn), /\(MCO\), fin 2025 : .+ lits et places pour 1 000 habitants/);
 });
