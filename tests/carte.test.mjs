@@ -235,6 +235,15 @@ test('navigateur : vues liées de la fenêtre « i » (filtres, carte, courbe, t
         await page.locator('[data-carte-choix="reference"]').check();
         e = await etat();
         assert.match(e.titre, /par rapport à la France entière/);
+        // retouche de l'auteur (0.78.0) : en tendance, la carte seule et une invitation à cliquer ; la courbe
+        // (territoire superposé à la France entière) n'apparaît qu'après le choix d'un territoire
+        assert.ok(await page.locator('[data-carte-invite]').isVisible(), 'invitation à cliquer');
+        assert.ok(!(await page.locator('.hf-carte-droite').first().isVisible()), 'pas de courbe sans territoire');
+        await page.locator('.hf-carte-territoires path[data-territoire="13"]').click();
+        assert.ok(await page.locator('.hf-carte-droite').first().isVisible(), 'courbe après le clic');
+        assert.deepEqual((await etat()).series, ['france', 'territoire']);
+        assert.equal(await page.locator('[data-carte-invite]').count(), 0);
+        await page.locator('[data-carte-france]').click();
         // couleurs par mode : salariés et libéraux de teintes différentes
         await page.locator('[data-carte-indicateur="densite"]').click();
         await page.locator('[data-carte-choix="mode"]').selectOption('salarie');

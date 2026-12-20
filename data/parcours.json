@@ -317,7 +317,8 @@
             "entite": "agg_es_pub",
             "colorMode": "amont"
           },
-          "texte": "Les établissements de santé reçoivent {hop_total}, soit {hop_total_part} de la CSBM : hôpitaux publics {hop_pub}, établissements privés non lucratifs (ESPIC) {espic} et cliniques privées {hop_priv}. Colorés par financeur, les flux montrent que la Sécurité sociale, l’État et les collectivités financent {pec_hop_pub} des hôpitaux publics et {pec_cliniques} des cliniques."
+          "texte": "Les établissements de santé reçoivent {hop_total}, soit {hop_total_part} de la CSBM : hôpitaux publics {hop_pub}, privé non lucratif aux tarifs publics (surtout ESPIC) {espic}, cliniques et autres privés aux tarifs privés {hop_priv}. Colorés par financeur, les flux montrent que la Sécurité sociale, l’État et les collectivités financent {pec_hop_pub} des hôpitaux publics et {pec_cliniques} des cliniques et autres privés aux tarifs privés.",
+          "a_valider": true
         },
         {
           "titre": "CHU et CHR",

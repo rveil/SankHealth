@@ -1514,6 +1514,10 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 .hf-carte-niveaux { display: inline-flex; gap: 6px; }
 .hf-carte-niveaux .hf-puce[aria-pressed="true"] { background: var(--ink); color: var(--panel); border-color: var(--ink); }
 .hf-carte-vues { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 22px; align-items: start; }
+/* tendance sans territoire choisi : la carte seule, centrée, à hauteur raisonnable */
+.hf-carte-vues.hf-carte-seule { grid-template-columns: minmax(0, 1fr); }
+.hf-carte-seule .hf-carte-gauche { max-width: 720px; width: 100%; justify-self: center; }
+.hf-carte-invite { margin: 0 0 6px; padding: 6px 10px; border-left: 3px solid var(--accent); background: var(--accentSoft); font-size: 12.5px; color: var(--ink); }
 @media (max-width: 899px) { .hf-carte-vues { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 479px) { .hf-carte-courbe text { font-size: 14px; } }
 .hf-carte-gauche, .hf-carte-droite { min-width: 0; }
@@ -1686,7 +1690,7 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 /* onglet « Effectifs » (version 0.77.0) : une année, date et unité affichées */
 .hf-effectifs-date { font-weight: 400; color: var(--muted); }
 .hf-effectifs-ecart { margin: 0 0 3px; font-size: 12px; color: var(--accent); }
-.hf-effectifs-table td.hf-effectifs-unite, .hf-effectifs-table td.hf-effectifs-unite:last-child { text-align: left; color: var(--muted); font-size: 12px; white-space: normal; }
+.hf-effectifs-table td.hf-effectifs-unite, .hf-effectifs-table td.hf-effectifs-unite:last-child { text-align: right; color: var(--muted); font-size: 12px; white-space: normal; }
 
 /* ---- Année dans la barre d'outils (version 0.78.0) : puces compactes ; liste au téléphone ---- */
 .hf-outils .hf-annees { flex: none; }
@@ -1813,7 +1817,20 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
   z-index: 1; background: var(--etat); border-bottom: 3px solid var(--etat);
   box-shadow: inset 1px 0 0 var(--etat-bord), inset -1px 0 0 var(--etat-bord), inset 0 1px 0 var(--etat-bord);
 }
-.hf-root .hf-indicateurs .hf-indicateur.choix.actif::after { content: ''; position: absolute; left: 1px; right: 1px; bottom: -1px; height: 1px; background: var(--etat); pointer-events: none; }
+/* retouche de l'auteur (0.78.0) : angles hauts arrondis, aucune ligne entre la case et la bande, congés
+   concaves en bas (motif onglet de navigateur) ; le pseudo-élément peint les deux congés (et, en Daltonisme
+   et Contraste élevé, leur contour), masque le contour haut de la bande sur toute leur largeur et le bas des
+   contours latéraux de la case */
+.hf-root .hf-indicateurs .hf-indicateur.choix.actif { --conge: 8px; border-radius: var(--conge) var(--conge) 0 0; }
+.hf-root .hf-indicateurs .hf-indicateur.choix.actif::after {
+  content: ''; position: absolute; left: calc(-1 * var(--conge)); right: calc(-1 * var(--conge)); bottom: -1px; height: calc(var(--conge) + 1px); pointer-events: none;
+  background:
+    radial-gradient(circle at 0 0, transparent calc(var(--conge) - 1px), var(--etat-bord) calc(var(--conge) - 1px), var(--etat-bord) var(--conge), var(--etat) var(--conge)) left top / var(--conge) var(--conge) no-repeat,
+    radial-gradient(circle at 100% 0, transparent calc(var(--conge) - 1px), var(--etat-bord) calc(var(--conge) - 1px), var(--etat-bord) var(--conge), var(--etat) var(--conge)) right top / var(--conge) var(--conge) no-repeat,
+    linear-gradient(var(--etat), var(--etat)) var(--conge) top / 1px var(--conge) no-repeat,
+    linear-gradient(var(--etat), var(--etat)) calc(100% - var(--conge)) top / 1px var(--conge) no-repeat,
+    linear-gradient(var(--etat), var(--etat)) left bottom / 100% 1px no-repeat;
+}
 .hf-root .hf-indicateur.choix.actif:hover { background: var(--etat); }
 /* de 768 à 1279 px, le bouton « i » passe sur la ligne du montant : les montants restent alignés */
 @media (min-width: 768px) and (max-width: 1279px) {
@@ -1894,4 +1911,12 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
   .hf-root .hf-indicateurs .hf-famille .hf-indicateur { padding-left: 7px; padding-right: 3px; }
   .hf-root .hf-indicateurs .hf-famille-intitule { padding-left: 7px; }
   .hf-root .hf-indicateurs .hf-indicateur .detail { font-size: 10px; letter-spacing: -.01em; word-spacing: -.04em; }
+}
+/* téléphone : le ruban défile, il rogne tout ce qui dépasse des cases (congés compris). La ligne entre le
+   ruban et la bande du sous-titre est donc portée par les cases non choisies, et la case choisie s'ouvre
+   sans ligne sur la bande */
+@media (max-width: 767px) {
+  .hf-root .hf-ruban { border-bottom: 0; }
+  .hf-root .hf-sous-titre { border-top: 0; }
+  .hf-root .hf-ruban .hf-indicateur:not(.actif) { background-image: linear-gradient(var(--etat-bord), var(--etat-bord)); background-size: 100% 1px; background-position: left bottom; background-repeat: no-repeat; }
 }

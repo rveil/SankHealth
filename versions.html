@@ -37,12 +37,26 @@
 <!-- debut-journal -->
 <section class="etape" id="etape-8" aria-labelledby="etape-8-titre">
 <h2 id="etape-8-titre">Étape 8 · Ergonomie et documentation <span class="statut officiel">en cours</span></h2>
-<p class="etape-periode">Du 14 au 20 décembre 2026 · 19 versions, de 0.69.0 à 0.77.0</p>
+<p class="etape-periode">Du 14 au 20 décembre 2026 · 20 versions, de 0.69.0 à 0.78.0</p>
 <p class="etape-resume">Boutons de l’en-tête, refonte des filtres et de l’affichage, revue d’ergonomie de la version 0.70 et ses suites, pages de documentation.</p>
 <details class="etape-detail" open>
-<summary>Détail des 19 versions</summary>
+<summary>Détail des 20 versions</summary>
+<section class="version" id="v0-78-0" aria-labelledby="v0-78-0-titre">
+  <h3 id="v0-78-0-titre">0.78.0 — 20 décembre 2026 <span class="statut officiel">version en ligne</span></h3>
+  <p>Offreurs de soins : professionnels et établissements, effectifs étendus, refonte des rangées du haut (demandes de l’auteur).</p>
+  <ul>
+    <li><strong>Bandeau</strong> : famille « Par offreur de soins » avec deux cases, « Professionnels » (rémunération par métier) et « Établissements » (hôpitaux et cliniques) ; huit cases de même largeur ; sous 1 280 px, une seule ligne de détail par case (part du PIB et montant par habitant dans la fenêtre « i »).</li>
+    <li><strong>Rangées du haut</strong> : commandes (bandeau et barre d’outils) sur la teinte, lecture sur blanc ; sous-titre du périmètre sur une ligne entre le bandeau et la barre, avec « En savoir plus » ; case active reliée au sous-titre en onglet ; fil d’Ariane, filtres actifs et comparaison en bandes bleues « état de la vue » ; années en contrôle segmenté à droite de la barre ; commandes à contour contrasté (3:1) ; Couleur des flux, Style, Légende et Sources dans la rangée de lecture ; groupe flottant en trois groupes (Diffuser, Affichage, Naviguer) avec Télécharger, Partager et Plein écran.</li>
+    <li><strong>Vue Professionnels</strong> : terminologie « Professionnels », colonnes « Lieu et mode d’exercice » et « Métiers (tous modes d’exercice) » ; fenêtre « i » en vues liées : filtres (profession, mode d’exercice, effectif, densité ou tendance, période), carte des départements et régions (effectif en cercles proportionnels, densité et tendance en dégradés continus bornés aux centiles, couleurs du mode d’exercice), courbe France entière et territoire cliqué, tableau ; séries de la DREES depuis 2012, situation au 1er janvier.</li>
+    <li><strong>Périmètre Établissements</strong> : soins hospitaliers de la CSBM (mêmes montants que la vue CSBM) ; fenêtre « i » : nombre d’établissements, lits et places, lits et places pour 1 000 habitants, par catégorie, département et année (SAE 2021-2025), catégories alignées sur les blocs, filtre par statut juridique.</li>
+    <li><strong>Blocs privés selon le financement</strong> (étude sur le statut juridique) : « Privé non lucratif aux tarifs publics (surtout ESPIC, dont CLCC) » et « Cliniques et autres privés aux tarifs privés », découpage ex-DG / ex-OQN des comptes de la santé ; effectifs SAE recalculés sur le même découpage ; ligne « dont non lucratifs aux tarifs privés » (DREES, montant publié) dans la fiche des cliniques ; entrées « ex-DG » et « ex-OQN » au glossaire ; clés de répartition des salaires des cliniques par métier recalculées (totaux inchangés).</li>
+    <li><strong>Onglet Effectifs</strong> : étendu aux périmètres ONDAM, DCSi, Professionnels et Établissements et à 66 offreurs (spécialités, auxiliaires, audioprothésistes, IPA, taxis, groupes de cliniques, structures d’exercice coordonné et centres de santé en nombre, soins de longue durée, grossistes) ; source publique la plus proche, avec un encart « Champ différent du bloc » ; règle de champ déclarée et testée pour les onglets Effectifs et Détail ; RPPS au 1er janvier de l’année suivante partout ; unité dans l’en-tête quand elle est unique. Rémunérations perçues en clinique par les médecins dans l’onglet Détail.</li>
+    <li><strong>Tests</strong> : 870 (règle de champ sur tous les périmètres, sous-titres sur une ligne, contrastes, carte, établissements, conservation des totaux).</li>
+    <li><strong>À valider par l’auteur</strong> : textes nouveaux (sous-titres des périmètres, 37 encarts, libellés des blocs privés, fiches, Guide, démo) ; classement des établissements à tarif d’autorité ou « autres » et des lucratifs financés par dotation ; part du personnel médical dans les salaires des cliniques (16,2 % → 8,8 %) ; corps de 10 px des détails du bandeau entre 1 024 et 1 100 px ; « cliniques privées » encore employé dans quelques questions de la démo et de la recherche ; chiffres fragiles (IPA, grossistes, unités de soins de longue durée, groupes de cliniques) ; avis juridique sur les conditions d’utilisation de la FNCS. Vidéo de présentation à réenregistrer.</li>
+  </ul>
+</section>
 <section class="version" id="v0-77-0" aria-labelledby="v0-77-0-titre">
-  <h3 id="v0-77-0-titre">0.77.0 — 20 décembre 2026 <span class="statut officiel">version en ligne</span></h3>
+  <h3 id="v0-77-0-titre">0.77.0 — 20 décembre 2026</h3>
   <p>Onglet « Effectifs » des fiches des offreurs, revu à la demande de l’auteur.</p>
   <ul>
     <li><strong>Effectifs du bloc cliqué</strong> : chaque fiche montre l’effectif propre du bloc (médecins libéraux, généralistes, spécialités du RPPS, professions paramédicales ; hôpitaux publics, CHU et CHR, centres hospitaliers, CHU nommés dont l’AP-HP, non lucratifs, CLCC, cliniques), et non plus celui du regroupement.</li>

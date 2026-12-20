@@ -802,6 +802,10 @@ function statutsDuBloc(b) {
 
 // Onglet « Effectifs » (version 0.76.1) : pour le bloc et l'année de la vue, un tableau par
 // rubrique (libellé, valeur, unité), sa date, son statut, son champ et sa source.
+// Unité commune à toutes les lignes d'un tableau (retouche de l'auteur, 0.78.0) : la colonne « Unité »
+// disparaît et l'unité passe dans l'en-tête de la colonne des chiffres ; sinon la colonne reste.
+const uniteCommune = b => (b.lignes.length && b.lignes.every(l => l.unite === b.lignes[0].unite) ? b.lignes[0].unite : null);
+const enteteUnite = u => (u === 'personnes' || u === 'ETP' ? `Effectif (${u})` : /habitants|hab\./.test(u) ? `Densité (${u})` : `Nombre (${u})`);
 export function Effectifs({ e, sources }) {
   const src = id => { const x = sources.sources && sources.sources[id], o = x && sources.organismes && sources.organismes[x.organisme]; return x ? `${o ? o.court : x.organisme}, ${x.edition}` : id; };
   return html`<div class="hf-effectifs">
@@ -813,8 +817,8 @@ export function Effectifs({ e, sources }) {
       ${b.noteChamp ? html`<p class="hf-effectifs-note-champ">${b.noteChamp}</p>` : null}
       <table class="hf-reperes-table hf-effectifs-table">
         <caption class="hf-invisible">${b.titre}, ${b.date}</caption>
-        <thead><tr><th scope="col">${b.lignes.length > 1 ? 'Rubrique' : ''}</th><th scope="col">Effectif</th><th scope="col">Unité</th></tr></thead>
-        <tbody>${b.lignes.map(l => html`<tr class=${l.total ? 'hf-effectifs-total' : ''}><th scope="row">${l.libelle}</th><td class="hf-num">${l.valeur}</td><td class="hf-effectifs-unite">${l.unite}</td></tr>`)}</tbody>
+        <thead><tr><th scope="col">${b.lignes.length > 1 ? 'Rubrique' : ''}</th><th scope="col">${uniteCommune(b) ? enteteUnite(uniteCommune(b)) : 'Effectif'}</th>${uniteCommune(b) ? null : html`<th scope="col">Unité</th>`}</tr></thead>
+        <tbody>${b.lignes.map(l => html`<tr class=${l.total ? 'hf-effectifs-total' : ''}><th scope="row">${l.libelle}</th><td class="hf-num">${l.valeur}</td>${uniteCommune(b) ? null : html`<td class="hf-effectifs-unite">${l.unite}</td>`}</tr>`)}</tbody>
       </table>
       <p class="hf-effectifs-statut">${statutsDuBloc(b).map(([st, cols], k) => html`${k ? ' ; ' : ''}${pastille(st)}${cols ? ' ' + cols : ''}`)}</p>
       ${i && e.blocs[i - 1].champ === b.champ ? null : html`<p class="hf-perspective-note"><strong>Champ.</strong> ${b.champ}${b.methodes.length ? ' ' + b.methodes.join(' ') : ''}${' '}Source : ${[...new Set(b.sources)].map(src).join(' ; ')}.</p>`}

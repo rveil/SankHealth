@@ -96,7 +96,8 @@ test('rangées du haut : sous-titre, consigne, état de la vue, contours, bandea
         const cs = s => getComputedStyle(document.querySelector(s)), rect = s => document.querySelector(s).getBoundingClientRect();
         const actif = '.hf-indicateur.choix.actif';
         return {
-          contigu: Math.abs(rect(actif).bottom - rect('.hf-sous-titre').top) <= 1.01, raccord: getComputedStyle(document.querySelector(actif), '::after').backgroundColor === cs('.hf-sous-titre').backgroundColor,
+          contigu: Math.abs(rect(actif).bottom - rect('.hf-sous-titre').top) <= 1.01, raccord: (b => /radial-gradient/.test(b) && b.includes(cs('.hf-sous-titre').backgroundColor))(getComputedStyle(document.querySelector(actif), '::after').backgroundImage),
+          anglesArrondis: parseFloat(cs(actif).borderTopLeftRadius) > 0 && parseFloat(cs(actif).borderBottomLeftRadius) === 0,
           memeFond: cs(actif).backgroundColor === cs('.hf-sous-titre').backgroundColor,
           filetBas: cs(actif).borderBottomColor === cs('.hf-sous-titre').backgroundColor,
           libellePlein: cs(actif + ' .hf-choix').backgroundColor !== cs('.hf-sous-titre').backgroundColor,
