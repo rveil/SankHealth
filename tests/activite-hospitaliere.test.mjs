@@ -20,6 +20,12 @@ test('activité hospitalière : sommes de l’extrait, catégories des capacité
   // colonnes : mêmes feuilles que la fenêtre des établissements (data/carte.json)
   const C = lireJson('data/carte.json').etablissements;
   for (const c of COLONNES_ACTIVITE) assert.deepEqual(c.feuilles, C.feuilles[c.id], c.id);
+  // libellés des colonnes : noms courts du lexique (data/lexique.json), repris en dur à l'identique
+  const court = id => donnees.lexique.entites.find(e => e.ids.includes(id)).court;
+  const cols = activiteHospitaliere(donnees, 2024).colonnes;
+  assert.equal(cols.find(c => c.id === 'pnl_tarifs_publics').libelle, court('agg_espic'));
+  assert.equal(cols.find(c => c.id === 'tarifs_prives').libelle, court('agg_es_priv'));
+  for (const c of COLONNES_ACTIVITE) if (c.lexique) assert.equal(c.libelle, court(c.lexique), c.id);
   // HAD : tables publiées à partir de 2023
   assert.deepEqual(Object.keys(A.indicateurs.had.journees.ch.france.par_annee), ['2023', '2024', '2025']);
   for (const act of Object.values(A.indicateurs)) for (const ind of Object.values(act)) for (const f of Object.values(ind)) {

@@ -250,9 +250,11 @@ test('page « Glossaire » dans un navigateur : sommaire, recherche, accessibili
       page.on('pageerror', e => erreurs.push(e.message));
       await page.goto(env.adresse + 'glossaire.html');
       await page.waitForSelector('html[data-charge="oui"]');
-      // sommaire : les trois chapitres, puis les entrées
-      assert.deepEqual(await page.locator('.doc-sommaire-niveau1 > li > a').allTextContents(), ['Sigles', 'Termes du financement', 'Vocabulaire de l’outil'], nom);
-      assert.equal(await page.locator('.doc-sommaire-niveau2 a, .doc-sommaire-niveau3 a').count(), G.entrees.length, nom);
+      // onglets (version 0.81) : le sommaire reprend le chapitre de l'onglet affiché, puis ses entrées
+      assert.deepEqual(await page.locator('[role="tab"]').allTextContents(), ['Sigles', 'Termes du financement', 'Vocabulaire de l’outil'], nom);
+      assert.deepEqual(await page.locator('.doc-sommaire-niveau1 > li > a').allTextContents(), ['Sigles'], nom);
+      const entreesOnglet = await page.locator('#sigle section.entree').count();
+      assert.equal(await page.locator('.doc-sommaire-niveau2 a, .doc-sommaire-niveau3 a').count(), entreesOnglet, nom);
       // recherche à la frappe
       const champ = page.getByLabel('Rechercher dans le glossaire');
       await champ.fill('dépassement');
@@ -270,7 +272,7 @@ test('page « Glossaire » dans un navigateur : sommaire, recherche, accessibili
       await champ.fill('xyzxyz');
       assert.match(await page.locator('#glossaire-etat').textContent(), /^Aucune entrée/);
       await champ.press('Escape');
-      assert.equal(await page.locator('#glossaire section.entree:visible').count(), G.entrees.length);
+      assert.equal(await page.locator('#glossaire section.entree:visible').count(), entreesOnglet, 'retour à l’onglet courant');
       // pas de débordement, accessibilité
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), 0, nom);
       await page.addScriptTag({ path: AXE });
@@ -361,13 +363,16 @@ test('glossaire : recherche collante, catégories toujours visibles, entrées pa
       // regroupement par lettre : une rangée de lettres par catégorie, chaque entrée dans le groupe de son initiale
       const groupes = await page.locator('.doc-sommaire-lettre').evaluateAll(ls => ls.map(l => [l.dataset.lettre, [...l.querySelectorAll('a')].map(a => a.textContent)]));
       for (const [lettre, termes] of groupes) for (const terme of termes) assert.equal(terme.normalize('NFD').replace(/[\u0300-\u036f]/g, '').charAt(0).toUpperCase(), lettre, `${nom} : ${terme}`);
-      assert.equal(groupes.flatMap(g => g[1]).length, G.entrees.length);
-      assert.equal(await page.locator('.doc-sommaire-niveau1 > li').count(), 3);
+      // onglets (version 0.81) : les lettres de l'onglet affiché
+      assert.equal(groupes.flatMap(g => g[1]).length, await page.locator('[role="tabpanel"]:not([hidden]) section.entree').count());
+      assert.equal(await page.locator('.doc-sommaire-niveau1 > li').count(), 1);
       for (const li of await page.locator('.doc-sommaire-niveau1 > li').all()) assert.ok(await li.locator('.doc-sommaire-lettre-bouton').count() >= 5, nom);
       // à l'arrivée : aucune lettre dépliée
       assert.equal(await page.locator('.doc-sommaire-lettre:not([hidden])').count(), 0);
       // la recherche reste collée sous le bandeau (et la ligne du sommaire au téléphone) après défilement
       for (const id of ['ondam', 'reste-a-charge', 'zoom']) {
+        // l'ancre affiche l'onglet de l'entrée (version 0.81), puis la lecture la suit
+        await page.evaluate(i => { location.hash = '#' + i; }, id);
         await page.locator('#' + id).evaluate(e => e.scrollIntoView());
         await page.waitForFunction(i => document.querySelector('.doc-sommaire a[aria-current]')?.getAttribute('href') === '#' + i, id);
         const [entete, sommaire, recherche, cible] = await page.evaluate(i => [document.querySelector('.doc-entete'), document.querySelector('.doc-sommaire'), document.querySelector('.glossaire-recherche'), document.getElementById(i)].map(e => e.getBoundingClientRect()).map(r => [Math.round(r.top), Math.round(r.bottom), Math.round(r.height)]), id);
@@ -388,8 +393,10 @@ test('glossaire : recherche collante, catégories toujours visibles, entrées pa
       }
       // une lettre ouverte à la main
       if (nom === 'ordinateur') {
+        await page.locator('#tab-sigle').click();
         const c = page.locator('.doc-sommaire-niveau1 > li').first().locator('.doc-sommaire-lettre-bouton[data-lettre="C"]');
-        await page.locator('.doc-sommaire-niveau1 > li').first().locator('.doc-sommaire-bascule').click();
+        // chapitre unique de l'onglet, déplié d'office (version 0.81)
+        assert.equal(await page.locator('.doc-sommaire-niveau1 > li').first().locator('.doc-sommaire-bascule').getAttribute('aria-expanded'), 'true');
         await c.click();
         assert.equal(await c.getAttribute('aria-expanded'), 'true');
         assert.equal(await page.locator('#' + await c.getAttribute('aria-controls')).isVisible(), true);
@@ -404,3 +411,46 @@ test('glossaire : recherche collante, catégories toujours visibles, entrées pa
   } finally { await env.fermer(); }
 });
 
+
+// Version 0.81 (décision de l'auteur) : Glossaire en onglets (ses trois chapitres) ;
+// la recherche bascule en vue « toutes les entrées » pendant la saisie, puis revient à l'onglet courant.
+test('glossaire en onglets : recherche sur tous les onglets, retour à l’onglet courant, ancre d’entrée', { skip: SAUT, timeout: 90000 }, async t => {
+  const env = await demarrer(t);
+  if (!env) return;
+  try {
+    const contexte = await env.navigateur.newContext({ viewport: { width: 1440, height: 900 } });
+    const page = await contexte.newPage();
+    const erreurs = [];
+    page.on('pageerror', e => erreurs.push(e.message));
+    await page.goto(env.adresse + 'glossaire.html');
+    await page.waitForSelector('html[data-charge="oui"]');
+    const onglets = page.locator('[role="tab"]');
+    assert.deepEqual(await onglets.allTextContents(), ['Sigles', 'Termes du financement', 'Vocabulaire de l’outil']);
+    assert.equal(await page.locator('[role="tabpanel"]:not([hidden])').count(), 1);
+    // sommaire par lettres conservé dans l'onglet
+    assert.ok(await page.locator('.doc-sommaire-lettre-bouton').count() > 5);
+    await page.locator('#tab-financement').click();
+    const visibles = () => page.locator('section.entree:visible').count();
+    const dansOnglet = await visibles();
+    // saisie : tous les onglets, ligne d'onglets masquée, compteur annoncé
+    await page.locator('#glossaire-champ').fill('a');
+    assert.equal(await page.locator('.sm-onglets').isVisible(), false);
+    assert.ok(await page.locator('[role="tabpanel"]:not([hidden])').count() >= 2, 'résultats de plusieurs onglets');
+    assert.ok(await visibles() > dansOnglet);
+    assert.match(await page.locator('#glossaire-etat[role="status"]').textContent(), /entrées sur \d+\./);
+    assert.ok(await page.locator('.doc-sommaire-niveau1 > li:not([hidden])').count() >= 2, 'sommaire de tous les chapitres');
+    // champ vidé (Échap) : retour à l'onglet courant
+    await page.locator('#glossaire-champ').press('Escape');
+    assert.equal(await page.locator('.sm-onglets').isVisible(), true);
+    assert.equal(await page.locator('[role="tab"][aria-selected="true"]').textContent(), 'Termes du financement');
+    assert.equal(await page.locator('[role="tabpanel"]:not([hidden])').count(), 1);
+    assert.equal(await visibles(), dansOnglet);
+    // ancre d'entrée : son onglet s'affiche
+    await page.goto(env.adresse + 'glossaire.html#amont');
+    await page.waitForSelector('html[data-charge="oui"]');
+    assert.equal(await page.locator('[role="tab"][aria-selected="true"]').textContent(), 'Vocabulaire de l’outil');
+    assert.equal(await page.locator('#amont').isVisible(), true);
+    assert.deepEqual(erreurs, []);
+    await contexte.close();
+  } finally { await env.fermer(); }
+});

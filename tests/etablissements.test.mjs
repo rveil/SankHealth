@@ -26,7 +26,7 @@ test('ancien périmètre supprimé (version 0.80.0) : la famille « Établisseme
 test('données de la fenêtre « i » : nombre d’établissements par catégorie, cohérent entre niveaux', () => {
   const E = carte.etablissements;
   assert.deepEqual(E.annees, ['2021', '2022', '2023', '2024', '2025']);
-  assert.ok(E.a_valider);
+  assert.equal(E.a_valider, undefined, 'validé par l’auteur (tri de la relecture, 0.81)');
   // séries par feuille ; catégories regroupées sommées (src/carte.js)
   const F = Object.keys(E.statut_des_feuilles);
   assert.deepEqual(F, ['chu_chr', 'ch', 'clcc', 'pnl_tarifs_publics_autres', 'pnl_tarifs_prives', 'lucratif']);

@@ -40,7 +40,7 @@ test('branche maladie : fiches concernées et encart de champ', () => {
     assert.ok(e.dimensions.length && e.dimensions.every(x => DIMENSIONS.includes(x)));
     assert.doesNotMatch(e.texte, /\d[\d\s ]*(,\d+)?\s*(%|€|M€|Md€)/);
   }
-  assert.equal(donnees.reperes.encarts.branche_maladie.a_valider, true);
+  assert.equal(donnees.reperes.encarts.branche_maladie.a_valider, undefined, 'validé par l’auteur (tri de la relecture, 0.81)');
   assert.ok(donnees.reperes.champs[donnees.reperes.encarts.branche_maladie.declaration]);
 });
 

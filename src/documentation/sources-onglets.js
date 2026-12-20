@@ -94,6 +94,68 @@ export function rendreSyntheseOnglets(r, cle) {
   return el('ul', { class: 'sm-synthese' }, lignes);
 }
 
+// Chapitres en onglets (version 0.81) : pour une page longue qui porte
+// data-onglets="chapitres" (Guide, Écarts), chaque chapitre — section de premier
+// niveau qui contient un h2 — devient un onglet, intitulé par ce h2. Le
+// HTML reste lisible sans JavaScript ; les ancres ne changent pas (une ancre
+// dans un onglet masqué l'affiche, voir installerOnglets).
+export function chapitresEnOnglets(racine) {
+  // section de premier niveau qui contient un h2 (le Guide range parfois son h2 dans une section interne)
+  const chapitres = [...racine.querySelectorAll('section')].filter(s => s.querySelector('h2')
+    && !s.parentElement.closest('section') && !s.closest('.sommaire, nav'));
+  if (chapitres.length < 2) return null;
+  const liste = document.createElement('div');
+  liste.className = 'sm-onglets';
+  liste.setAttribute('role', 'tablist');
+  liste.setAttribute('aria-label', 'Chapitres de la page');
+  chapitres.forEach((s, i) => {
+    const h2 = s.querySelector('h2');
+    const cle = s.id || h2.id;
+    if (!s.id) s.id = 'onglet-' + cle;
+    const b = document.createElement('button');
+    b.type = 'button'; b.id = 'tab-' + cle; b.setAttribute('role', 'tab');
+    b.setAttribute('aria-controls', s.id); b.setAttribute('aria-selected', String(i === 0));
+    if (i) b.tabIndex = -1;
+    b.textContent = h2.textContent.replace(/\s+/g, ' ').trim();
+    liste.append(b);
+    s.setAttribute('role', 'tabpanel'); s.setAttribute('aria-labelledby', b.id); s.tabIndex = 0;
+    s.classList.add('sm-panneau');
+  });
+  chapitres[0].before(liste);
+  return liste;
+}
+
+// Recherche d'une page en onglets (Glossaire, version 0.81) : dès qu'un mot est
+// saisi, tous les onglets sont affichés (la recherche filtre leurs entrées, le
+// sommaire reprend tous les chapitres) et la ligne d'onglets est masquée ; le
+// champ vidé, l'onglet courant revient. recherche : { champ, filtrer }.
+export function brancherRechercheOnglets(recherche, onglets, liste) {
+  const panneaux = () => [...document.querySelectorAll('[role="tabpanel"]')];
+  let courant = null;
+  recherche.champ.addEventListener('input', () => {
+    const actif = recherche.champ.value.trim() !== '';
+    if (actif && courant == null) {
+      courant = [...liste.querySelectorAll('[role="tab"]')].findIndex(b => b.getAttribute('aria-selected') === 'true');
+      liste.hidden = true;
+      document.body.dataset.rechercheTous = 'oui';
+      // sommaire reconstruit sur toutes les entrées (rangée de lettres comprise), puis filtré
+      const saisie = recherche.champ.value;
+      recherche.champ.value = '';
+      recherche.filtrer();
+      for (const p of panneaux()) p.hidden = false;
+      onglets.reconstruire();
+      recherche.champ.value = saisie;
+      recherche.filtrer();
+    } else if (!actif && courant != null) {
+      const i = courant; courant = null;
+      liste.hidden = false;
+      delete document.body.dataset.rechercheTous;
+      recherche.filtrer();
+      onglets.afficher(Math.max(0, i), { adresse: false });
+    } else if (actif) recherche.filtrer();
+  });
+}
+
 // Onglets : boutons (role="tab"), flèches gauche et droite, Début, Fin ; l'onglet
 // affiché suit l'adresse (#onglet-<id>, ou l'ancre d'un élément qu'il contient).
 export function installerOnglets({ surChangement } = {}) {
@@ -130,11 +192,11 @@ export function installerOnglets({ surChangement } = {}) {
     const panneau = cible && (cible.matches('[role="tabpanel"]') ? cible : cible.closest('[role="tabpanel"]'));
     const i = panneau ? panneaux.indexOf(panneau) : -1;
     if (i < 0) return false;
-    if (panneaux.some((x, j) => (j === i) === x.hidden)) afficher(i, { adresse: false });
+    if (document.body.dataset.rechercheTous !== 'oui' && panneaux.some((x, j) => (j === i) === x.hidden)) afficher(i, { adresse: false });
     if (cible !== panneau) requestAnimationFrame(() => cible.scrollIntoView());
     return true;
   };
   addEventListener('hashchange', suivreAncre);
   if (!suivreAncre()) afficher(0, { adresse: false });
-  return { afficher, suivreAncre };
+  return { afficher, suivreAncre, reconstruire: () => surChangement && surChangement(null) };
 }

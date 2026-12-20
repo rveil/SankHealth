@@ -38,7 +38,6 @@
     {"id": "ecart_non_reparti", "libelle": "Non réparti (profils < 100 %)", "colonne": 3}
   ],
   "familles_offreurs": {
-    "a_valider": true,
     "note": "Premier niveau de la colonne des offreurs de soins (version 0.80.0) : trois familles, sommes exactes des blocs qu’elles regroupent. Les transports sanitaires sont rangés en soins de ville, comme dans l’ONDAM.",
     "perimetres": ["csbm", "dcsi", "ondam", "professions"],
     "familles": [
@@ -54,7 +53,6 @@
       "nom_complet": "Consommation de soins et de biens médicaux",
       "note": "Soins hospitaliers + ville + médicaments + dispositifs + transports. Exclut prévention, soins de longue durée, gouvernance.",
       "sous_titre": "Soins hospitaliers et de ville, médicaments, dispositifs médicaux et transports.",
-      "sous_titre_a_valider": true,
       "indicateur": "Soins et biens médicaux"
     },
     {
@@ -63,7 +61,6 @@
       "nom_complet": "Objectif national de dépenses d’assurance maladie",
       "note": "ONDAM réalisé ({montant} en {annee}, constat de la Commission des comptes de la sécurité sociale), par sous-objectif : soins de ville, établissements de santé, médico-social, FIR, autres prises en charge. Financé par les régimes obligatoires d’assurance maladie ; à l’intérieur d’un sous-objectif, les postes sont mesurés par la CSBM (indemnités journalières : montant publié ; accords des maisons de santé et des CPTS : montant dû au titre de l’exercice) et l’écart avec le sous-objectif est affiché à part, sans être réparti ; aval masqué.",
       "sous_titre": "Dépenses réalisées des régimes obligatoires d’assurance maladie, par sous-objectif.",
-      "sous_titre_a_valider": true,
       "indicateur": "Réalisé (constat CCSS)"
     },
     {
@@ -72,7 +69,6 @@
       "nom_complet": "Dépense courante de santé au sens international",
       "note": "Périmètre le plus large ({montant} en {annee}) : CSBM + soins de longue durée + prévention + gouvernance ; hors indemnités journalières.",
       "sous_titre": "Le périmètre le plus large : CSBM, soins de longue durée, prévention et gouvernance.",
-      "sous_titre_a_valider": true,
       "indicateur": "Dépense courante (large)"
     },
     {
@@ -81,7 +77,6 @@
       "nom_complet": "Dépenses remboursées par pathologie",
       "note": "Cartographie des pathologies et des dépenses de l’Assurance Maladie ({montant} en {annee}) : dépenses remboursées par tous les régimes et rattachables à une personne, prestations en espèces comprises. Ni CSBM ni ONDAM : la vue ne se raccorde pas aux financeurs.",
       "sous_titre": "Dépenses remboursées par l’assurance maladie, réparties par pathologie.",
-      "sous_titre_a_valider": true,
       "indicateur": "Par pathologie"
     },
     {

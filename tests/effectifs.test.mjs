@@ -238,7 +238,7 @@ test('vue « Professions » : offreurs (mode d’exercice rémunéré) et métie
 test('encarts : textes des données, par périmètre, une phrase sobre, sans montant ni pourcentage', () => {
   assert.equal(LIBELLE_ENCART, 'Champ différent du bloc');
   for (const [cle, e] of Object.entries(X.encarts)) {
-    assert.ok(e.a_valider, cle);
+    assert.equal(e.a_valider, undefined, `${cle} : validé par l’auteur`);
     for (const [per, t] of Object.entries(e.textes)) {
       assert.ok(['defaut', 'csbm', 'dcsi', 'ondam', 'professions', 'organisme'].includes(per), `${cle}.${per}`);
       if (t === null) continue;
@@ -268,7 +268,7 @@ test('données : data/effectifs.json à jour, valeurs des documents présentes d
     const lisezmoi = fs.readFileSync(path.join(RACINE, path.dirname(f), 'LISEZMOI.md'), 'utf8');
     assert.ok(lisezmoi.includes(path.basename(f)), `${f} : absent du LISEZMOI`);
   }
-  assert.ok(X.a_valider);
+  assert.equal(X.a_valider, undefined, 'validé par l’auteur (tri de la relecture, 0.81)');
 });
 
 test('règle de champ (audit, § 3.4) : ecartDeChamp, fonction pure', () => {
