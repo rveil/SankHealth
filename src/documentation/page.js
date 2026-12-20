@@ -8,7 +8,7 @@ import { rendreDecompte, rendreRegistre, rendreDerivees, rendreNonControlees, re
 import { assemblerEcarts } from '../ecarts.js';
 import { citer } from './citation.js';
 import { construireSommaire, reconstruireSommaire, ouvrirDetails } from './sommaire.js';
-import { rendreOngletChiffres, rendreSyntheseOnglets, installerOnglets, chapitresEnOnglets } from './sources-onglets.js';
+import { rendreOngletChiffres, rendreSyntheseOnglets, installerOnglets, chapitresEnOnglets, brancherRechercheOnglets } from './sources-onglets.js';
 import { ONGLETS_CHIFFRES } from '../sources-methodes.js';
 import { assemblerCartographie, rendreSchema, rendreTableau, rendreFlux, rendreNonUtilisees } from './cartographie.js';
 import { assemblerPlan, rendrePlan } from './plan-site.js';
@@ -60,6 +60,7 @@ function remplir(id, contenu) {
   if (ZONES_TYPOGRAPHIE.test(id)) insecables(zone);
 }
 
+let rechercheGlossaire = null;
 try {
   const donnees = await chargerDonnees(lireParHttp());
   const valeurs = valeursDocumentation(donnees, fmt);
@@ -104,7 +105,7 @@ try {
   if (document.getElementById('limites-texte')) remplir('limites-texte', rendreLimites(donnees.textes));
   // sigles balisés (version 0.74) ; recherche dans la page du glossaire
   const glossaire = document.getElementById('glossaire');
-  if (glossaire) installerRecherche(document.getElementById('glossaire-recherche'), donnees.glossaire);
+  if (glossaire) rechercheGlossaire = installerRecherche(document.getElementById('glossaire-recherche'), donnees.glossaire);
   else baliserSigles(document.querySelector('main'), donnees.glossaire);
   document.documentElement.dataset.charge = 'oui';
 } catch (erreur) {
@@ -127,7 +128,10 @@ try {
   const liste = document.querySelector('.sm-onglets');
   if (liste) {
     liste.hidden = false;
-    installerOnglets({ surChangement: () => { reconstruireSommaire(); ajusterBandeau(); } });
+    const onglets = installerOnglets({ surChangement: () => { reconstruireSommaire(); ajusterBandeau(); } });
+    // Glossaire en onglets (version 0.81) : pendant la saisie, vue « toutes les entrées »
+    // (résultats de tous les onglets, compteur annoncé) ; champ vidé : retour à l'onglet courant.
+    if (rechercheGlossaire && onglets) brancherRechercheOnglets(rechercheGlossaire, onglets, liste);
   }
   construireSommaire();
   ajusterBandeau();

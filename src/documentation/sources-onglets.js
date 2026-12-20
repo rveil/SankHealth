@@ -125,6 +125,37 @@ export function chapitresEnOnglets(racine) {
   return liste;
 }
 
+// Recherche d'une page en onglets (Glossaire, version 0.81) : dès qu'un mot est
+// saisi, tous les onglets sont affichés (la recherche filtre leurs entrées, le
+// sommaire reprend tous les chapitres) et la ligne d'onglets est masquée ; le
+// champ vidé, l'onglet courant revient. recherche : { champ, filtrer }.
+export function brancherRechercheOnglets(recherche, onglets, liste) {
+  const panneaux = () => [...document.querySelectorAll('[role="tabpanel"]')];
+  let courant = null;
+  recherche.champ.addEventListener('input', () => {
+    const actif = recherche.champ.value.trim() !== '';
+    if (actif && courant == null) {
+      courant = [...liste.querySelectorAll('[role="tab"]')].findIndex(b => b.getAttribute('aria-selected') === 'true');
+      liste.hidden = true;
+      document.body.dataset.rechercheTous = 'oui';
+      // sommaire reconstruit sur toutes les entrées (rangée de lettres comprise), puis filtré
+      const saisie = recherche.champ.value;
+      recherche.champ.value = '';
+      recherche.filtrer();
+      for (const p of panneaux()) p.hidden = false;
+      onglets.reconstruire();
+      recherche.champ.value = saisie;
+      recherche.filtrer();
+    } else if (!actif && courant != null) {
+      const i = courant; courant = null;
+      liste.hidden = false;
+      delete document.body.dataset.rechercheTous;
+      recherche.filtrer();
+      onglets.afficher(Math.max(0, i), { adresse: false });
+    } else if (actif) recherche.filtrer();
+  });
+}
+
 // Onglets : boutons (role="tab"), flèches gauche et droite, Début, Fin ; l'onglet
 // affiché suit l'adresse (#onglet-<id>, ou l'ancre d'un élément qu'il contient).
 export function installerOnglets({ surChangement } = {}) {
@@ -161,11 +192,11 @@ export function installerOnglets({ surChangement } = {}) {
     const panneau = cible && (cible.matches('[role="tabpanel"]') ? cible : cible.closest('[role="tabpanel"]'));
     const i = panneau ? panneaux.indexOf(panneau) : -1;
     if (i < 0) return false;
-    if (panneaux.some((x, j) => (j === i) === x.hidden)) afficher(i, { adresse: false });
+    if (document.body.dataset.rechercheTous !== 'oui' && panneaux.some((x, j) => (j === i) === x.hidden)) afficher(i, { adresse: false });
     if (cible !== panneau) requestAnimationFrame(() => cible.scrollIntoView());
     return true;
   };
   addEventListener('hashchange', suivreAncre);
   if (!suivreAncre()) afficher(0, { adresse: false });
-  return { afficher, suivreAncre };
+  return { afficher, suivreAncre, reconstruire: () => surChangement && surChangement(null) };
 }
