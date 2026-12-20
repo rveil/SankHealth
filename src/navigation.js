@@ -301,8 +301,10 @@ export function zoomUtile(modele, etat, graphe, id) {
   if (!id || dejaZoome(etat, id) || !graphe || !graphe.nodes[id]) return false;
   // bande d'un secteur : zoomable si elle a des composantes (pas un membre dans un secteur)
   if (estBandeSecteur(modele, id)) return !modele.SECTEURS.estFeuille(id);
-  if (etat.isoler) return true;
   if (aDesComposantes(modele, id, etat.perimetre) || modesProposes(modele, id, etat.perimetre)) return true;
+  // dans un zoom (retouche de l'auteur, 0.81) : un bloc sans décomposition est au niveau le plus fin ; sa
+  // sélection met déjà ses flux en avant, un zoom sur lui n'apporterait rien (le second clic ne fait rien)
+  if (etat.isoler) return false;
   const amont = new Set([id]), aval = new Set([id]);
   for (let change = true; change;) {
     change = false;

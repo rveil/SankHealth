@@ -11,9 +11,8 @@
 // restent des blocs propres. Un zoom sur une famille montre ses blocs, avec
 // leurs seuls flux (règle des entités représentées par leurs descendants,
 // src/vue.js) ; le zoom sur un bloc continue comme avant. Le titre de la
-// colonne a trois crans : familles, dix blocs (« detail=off »), détail des
-// blocs (« detail=off2 ») ; deux en ONDAM, dont les postes ne se décomposent
-// pas. Le filtre des offreurs accepte une famille (ses blocs).
+// colonne a un seul cran (version 0.81) : familles, dix blocs (« detail=off ») ;
+// le détail des blocs passe par le zoom sur un bloc. Le filtre des offreurs accepte une famille (ses blocs).
 //
 // Sans dépendance au navigateur.
 

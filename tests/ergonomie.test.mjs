@@ -90,15 +90,47 @@ test('B2/D3 : infobulle de l’action du prochain clic (survol, focus) ; « Reve
     await page.mouse.click(r.x + r.width / 2, r.y + 21);
     await page.waitForFunction(() => new URLSearchParams(location.search).get('isoler') === '1');
     await dessinAJour(page);
-    // bloc zoomé et dessiné (sans composantes : les pharmacies) : « Revenir », un clic remonte d'un cran
+    // retouche de l'auteur (0.81) : bloc zoomé et dessiné (sans composantes : les pharmacies), sa fiche
+    // ouverte : pas de pastille, le clic ne change rien (plus de « Revenir »)
     await page.goto(env.adresse + '?entite=agg_pharma&isoler=1');
     await page.waitForSelector('[data-noeud="agg_pharma"]');
     await dessinAJour(page);
     const z = await page.locator('[data-noeud="agg_pharma"] rect').first().boundingBox();
     await page.mouse.move(z.x + z.width / 2, z.y + 10);
-    assert.equal(await action(), 'revenir'); assert.equal(await texte(), 'Revenir');
+    await page.waitForTimeout(200);
+    assert.equal(await page.locator('[data-action-clic]').count(), 0, 'pas de pastille sur le bloc zoomé');
+    const url = page.url();
     await page.mouse.click(z.x + z.width / 2, z.y + 10);
-    await page.waitForFunction(() => new URLSearchParams(location.search).get('entite') === 'fam_biens', 'un cran : la famille');
+    await page.waitForTimeout(400);
+    assert.equal(page.url(), url, 'le clic sur le bloc zoomé ne change rien');
+    // niveau le plus fin : premier clic = sélection (fiche), second clic sur le même bloc = rien ; dessin,
+    // sélection, fil d'Ariane et fiche identiques
+    await page.goto(env.adresse + '?entite=chu_chr&isoler=1');
+    await page.waitForSelector('[data-noeud="chu_aphp"]');
+    await dessinAJour(page);
+    const etat = () => page.evaluate(() => ({
+      url: location.search, ariane: (document.querySelector('.hf-ariane') || {}).textContent,
+      fiche: (document.querySelector('#hf-fiche-titre') || {}).textContent,
+      noeuds: [...document.querySelectorAll('[data-noeud]')].map(n => n.dataset.noeud + ':' + Math.round(n.getBoundingClientRect().top)).join(' '),
+    }));
+    const m = await page.locator('[data-noeud="chu_aphp"] rect').first().boundingBox();
+    await page.mouse.click(m.x + m.width / 2, m.y + Math.min(10, m.height / 2));
+    await page.waitForFunction(() => new URLSearchParams(location.search).get('selection') === 'chu_aphp');
+    await dessinAJour(page);
+    const apres1 = await etat();
+    assert.match(apres1.fiche, /AP-HP/);
+    await page.mouse.move(m.x + m.width / 2, m.y + Math.min(10, m.height / 2) + 1);
+    await page.waitForTimeout(200);
+    assert.equal(await page.locator('[data-action-clic]').count(), 0, 'pas de pastille sur le bloc sélectionné non zoomable : ' + (await page.locator('[data-action-clic]').count() ? await action() : ''));
+    await page.mouse.click(m.x + m.width / 2, m.y + Math.min(10, m.height / 2) + 1);
+    await page.waitForTimeout(500);
+    await dessinAJour(page);
+    assert.deepEqual(await etat(), apres1, 'le re-clic ne change rien');
+    // au clavier : Entrée sur le bloc sélectionné, rien non plus
+    await page.locator('[data-noeud="chu_aphp"]').focus();
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(400);
+    assert.equal((await etat()).url, apres1.url);
     // focus clavier : la même infobulle ; pas dans l'image exportée
     await page.goto(env.adresse);
     await page.waitForSelector('[data-noeud]');

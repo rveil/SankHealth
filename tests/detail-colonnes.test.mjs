@@ -37,10 +37,11 @@ test('titres-bascules : un niveau de plus que la vue, jusqu’au maximum du pér
 });
 
 test('titres-bascules dans un zoom : les composantes affichées cèdent la place aux leurs', () => {
-  // zoom sur une famille d'offreurs décomposée en types
+  // zoom sur un bloc d'offreurs décomposé en types : titre inerte depuis la 0.81 (un seul cran, familles ↔
+  // blocs) ; le niveau plus fin reste calculable (off: 2, interne) et s'ouvre en zoomant sur un type
   const z = { ...etat(), ...etatZoom(modele, etat(), 'agg_es_pub') };
-  assert.ok(bascules(modele, z).off.possible);
-  const g = grapheDeLaVue(modele, { ...z, detail: { fin: false, off: 2, dest: false } }).graphe; // « off2 » (version 0.80.0)
+  assert.equal(bascules(modele, z).off.possible, false);
+  const g = grapheDeLaVue(modele, { ...z, detail: { fin: false, off: 2, dest: false } }).graphe;
   assert.ok(g.nodes.chu_aphp && g.nodes.ch_plus_150 && !g.nodes.chu_chr, 'membres des types');
   // zoom sur un type : ses membres, rien de plus fin
   const t = { ...etat(), ...etatZoom(modele, etat(), 'chu_chr') };
@@ -58,7 +59,7 @@ test('niveau 3 partout : conservation des montants et total inchangé', () => {
     const v = grapheDeLaVue(modele, etat({ ...changes, activeFin: null, activeOff: null }));
     assert.ok(Math.abs(total(v.graphe) - total(base)) < 1e-6);
   }
-  // version 0.80.0 : « off2 », un niveau de plus que le nœud filtré
+  // niveau interne « off: 2 » : un niveau de plus que le nœud filtré
   const tout = etat({ detail: { fin: true, off: 2, dest: true }, activeFin: 'amo_rg', activeOff: 'ms' });
   const g = grapheDeLaVue(modele, tout).graphe;
   assert.ok(g.nodes.amo_rg_maladie && g.nodes.spec_orl, 'niveau 3 des deux colonnes');

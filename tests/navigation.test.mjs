@@ -16,7 +16,8 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
   if (!env) return;
   try {
     const { page, contexte, journal } = await ouvrir(env, { viewport: { width: 1440, height: 900 } });
-    const enfonce = async nom => (await page.getByRole('button', { name: nom, exact: true }).first().getAttribute('aria-pressed')) === 'true';
+    // année provisoire (0.81) : nom accessible « 2025, données provisoires »
+    const enfonce = async nom => (await page.getByRole('button', { name: new RegExp(`^${nom}(, données provisoires)?$`) }).first().getAttribute('aria-pressed')) === 'true';
     const parametres = () => new URL(page.url()).searchParams;
     // fenêtres (tableau, limites, « Explorer », aide) : le panneau de la fiche n'en est pas une
     const fenetre = page.locator('.hf-fenetre:not(.hf-panneau)');
@@ -176,7 +177,8 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       assert.equal(parametres().get('detailler'), '1');
       assert.deepEqual(await colonne1(), ['ch_20_70', 'ch_70_150', 'ch_moins_20', 'ch_plus_150']);
       assert.equal(await bandeau.locator('[aria-current="location"]').textContent(), 'Centres hospitaliers');
-      // un membre : un clic le sélectionne dans le zoom (fiche de niveau 2), un second zoome sur lui
+      // un membre : un clic le sélectionne dans le zoom (fiche de niveau 2) ; niveau le plus fin, un second clic
+      // ne fait rien (retouche de l'auteur, 0.81)
       await page.locator('[data-noeud="ch_70_150"]').click();
       await panneau.locator('#hf-fiche-titre', { hasText: /70 à 150/ }).waitFor();
       assert.equal(parametres().get('entite'), 'ch');
@@ -185,17 +187,12 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       assert.deepEqual(await colonne1(), ['ch_20_70', 'ch_70_150', 'ch_moins_20', 'ch_plus_150'], 'la sélection garde le zoom');
       assert.match(await panneau.textContent(), /Niveau 2 · Centres hospitaliers.*appliquée au montant de l’offreur.*Emplois : faute de profil propre/s);
       assert.deepEqual(await bandeau.locator('.hf-ariane li').allTextContents(), ['Vue d’ensemble', 'Établissements de santé', 'Hôpitaux publics', 'Centres hospitaliers', 'Centres hospitaliers de 70 à 150 M€ de produits'], 'la sélection, dernier élément du fil');
+      const avant = page.url();
       await page.locator('[data-noeud="ch_70_150"]').click();
-      await page.waitForFunction(() => new URLSearchParams(location.search).get('entite') === 'ch_70_150');
-      assert.deepEqual(await colonne1(), ['ch_70_150']);
-      assert.equal(parametres().get('selection'), null);
+      await page.waitForTimeout(400);
+      assert.equal(page.url(), avant, 'second clic au niveau le plus fin : rien');
+      assert.deepEqual(await colonne1(), ['ch_20_70', 'ch_70_150', 'ch_moins_20', 'ch_plus_150']);
       assert.deepEqual(await bandeau.locator('.hf-ariane li').allTextContents(), ['Vue d’ensemble', 'Établissements de santé', 'Hôpitaux publics', 'Centres hospitaliers', 'Centres hospitaliers de 70 à 150 M€ de produits']);
-      // remonter d'un niveau : l'offreur, décomposé, le membre quitté sélectionné
-      await bandeau.getByRole('button', { name: 'Centres hospitaliers', exact: true }).click();
-      await page.waitForSelector('[data-noeud="ch_moins_20"]');
-      assert.equal(parametres().get('entite'), 'ch');
-      assert.equal(parametres().get('detailler'), '1');
-      assert.equal(parametres().get('selection'), 'ch_70_150');
       // Échap (comme un clic dans le vide), pas à pas : la sélection dans le zoom, un niveau de zoom
       // (la famille, par type, avec la fiche du niveau au-dessus), puis la vue d'ensemble
       await page.locator('body').click({ position: { x: 5, y: 5 } });

@@ -559,7 +559,10 @@ export class App extends Component {
   actionDuClic(id) {
     const S = this.state, M = this.props.modele;
     if (S.integre || !id) return null;
-    if (dejaZoome(S, id) && !S.selection) return 'revenir';
+    // retouche de l'auteur (0.81) : plus de « Revenir » au clic sur le bloc zoomé (sa fiche est déjà
+    // ouverte) ; un bloc déjà sélectionné qu'on ne peut plus zoomer : rien (remonter : fil d'Ariane, Échap,
+    // clic dans le vide)
+    if (dejaZoome(S, id) && !S.selection) return null;
     if (blocSelectionne(S) === id) return zoomUtile(M, S, this.graph, id) ? 'zoom' : null;
     return 'fiche';
   }
@@ -567,9 +570,10 @@ export class App extends Component {
     const S = this.state;
     // mode intégrable : le survol et l'infobulle seulement, ni fiche ni zoom
     if (S.integre) { this.setState({ hoverNode: id }); return; }
-    // bloc zoomé, rien de sélectionné : un cran du fil d'Ariane (« Revenir »)
-    if (this.actionDuClic(id) === 'revenir') { this.remonterUnCran(); return; }
-    if (blocSelectionne(S) === id && zoomUtile(this.props.modele, S, this.graph, id)) { this.zoomerSur(id, { clavier }); return; }
+    const action = this.actionDuClic(id);
+    if (action === 'zoom') { this.zoomerSur(id, { clavier }); return; }
+    // bloc zoomé (sa fiche est ouverte) ou bloc déjà sélectionné sans zoom possible : le clic ne change rien
+    if (!action) return;
     this.survolTactile = toucher;
     this.derniereSelection = { id, t: Date.now() };
     // au toucher, la feuille basse ne doit pas recouvrir le bloc : le second toucher, au même endroit, zoome

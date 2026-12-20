@@ -2076,6 +2076,25 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 .hf-root .hf-famille.indicateurs .hf-indicateur { cursor: pointer; }
 .hf-root .hf-famille.indicateurs .hf-indicateur:hover { background: color-mix(in srgb, var(--panel) 55%, var(--bg2)); }
 .hf-root .hf-indicateurs .hf-famille.indicateurs .hf-indicateur .hf-tuile-info { width: 18px; height: 18px; font-size: 11px; border-color: var(--bord-commande); }
+/* retouche de l'auteur (0.81) : le « i » suit le nom de la case, sur sa ligne et sa ligne de base, à toutes
+   les largeurs (et non plus calé à droite de la case, ou sur la ligne du montant) ; cible d'au moins 24 px
+   (zone étendue invisible), 44 px au toucher */
+.hf-root .hf-indicateurs .hf-famille.indicateurs .hf-indicateur .libelle { flex-wrap: nowrap; align-items: baseline; }
+.hf-root .hf-indicateurs .hf-famille.indicateurs .hf-indicateur .hf-tuile-info {
+  position: relative; inset: auto; align-self: baseline; width: 24px; height: 24px; margin: -3px -3px -3px -2px;
+  border: 0; background: transparent; isolation: isolate;
+}
+/* cercle visible de 18 px, dessiné dans le bouton de 24 px (la cible) */
+.hf-root .hf-indicateurs .hf-famille.indicateurs .hf-indicateur .hf-tuile-info::before {
+  content: ''; position: absolute; inset: 3px; z-index: -1; border-radius: 50%; border: 1px solid var(--bord-commande); background: var(--panel);
+}
+.hf-root .hf-indicateurs .hf-famille.indicateurs .hf-indicateur .hf-tuile-info:hover { background: transparent; }
+.hf-root .hf-indicateurs .hf-famille.indicateurs .hf-indicateur .hf-tuile-info:hover::before { background: var(--accentSoft); border-color: var(--accent); }
+/* cases étroites (768 à 1 180 px) : nom et « i » tiennent dans la case */
+@media (min-width: 768px) and (max-width: 1180px) {
+  .hf-root .hf-indicateurs .hf-famille.indicateurs .hf-indicateur .libelle { gap: 3px; }
+  .hf-root .hf-indicateurs .hf-famille.indicateurs .hf-indicateur .libelle > span { font-size: 10px; letter-spacing: .01em; }
+}
 .hf-root .hf-famille.indicateurs .libelle > span { font-weight: 700; letter-spacing: .08em; }
 @media (max-width: 767px) {
   .hf-root .hf-indicateurs { padding: 0; gap: 0; }
@@ -2130,6 +2149,6 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
   .hf-root .hf-famille.indicateurs .libelle > span { letter-spacing: .03em; }
 }
 /* au toucher, le « i » du reste à charge et des importations reprend 24 px (zone étendue de 44 px) */
-@media (pointer: coarse) { .hf-root .hf-indicateurs .hf-famille.indicateurs .hf-indicateur .hf-tuile-info { width: 24px; height: 24px; font-size: 12px; } }
+@media (pointer: coarse) { .hf-root .hf-indicateurs .hf-famille.indicateurs .hf-indicateur .hf-tuile-info { width: 24px; height: 24px; margin: 0; font-size: 12px; } .hf-root .hf-indicateurs .hf-famille.indicateurs .hf-indicateur .hf-tuile-info::before { inset: 0; } .hf-root .hf-indicateurs .hf-famille.indicateurs .hf-indicateur .hf-tuile-info::after { inset: -10px; } }
 /* Contraste élevé : la teinte et le fond de la page sont blancs ; un contour délimite chaque famille */
 .hf-root[data-style="contraste"] .hf-famille { box-shadow: inset 0 0 0 1px var(--line); }
