@@ -85,11 +85,11 @@ const ligneProf = (libelle, L) => (L ? { libelle, somme: [L.liberal_exclusif, L.
 // Établissements de santé (SAE) : établissements, puis salariés par profession (ETP), puis praticiens libéraux.
 const CATEGORIES = [['personnel_medical', 'Personnel médical salarié'], ['internes', 'Internes et docteurs juniors'], ['sages_femmes', 'Sages-femmes'], ['infirmiers', 'Infirmiers'], ['aides_soignants', 'Aides-soignants'], ['autres_soignants', 'Autres soignants et médico-techniques'], ['administratifs_techniques', 'Administratifs et techniques'], ['ensemble', 'Ensemble des salariés']];
 const CHAMP_SAE = 'Statistique annuelle des établissements de santé (SAE, DREES), bases statistiques, France entière.';
-function blocsEtablissements(E, titre, champ, annee, ecartMontant = '') {
+function blocsEtablissements(E, titre, champ, annee, ecartMontant = '', prive = false) {
   if (!E) return [];
   return [
     bloc(`${titre} : établissements`, `${CHAMP_SAE} ${champ} Établissements : entités géographiques (FINESS) répondant à la SAE, tous types de soins.`, 'annee', [{ libelle: 'Établissements', enr: E.etablissements }], annee),
-    bloc(`${titre} : salariés par profession`, `${CHAMP_SAE} Salariés en équivalent temps plein (ETP moyens annuels rémunérés). Personnel médical : médecins, pharmaciens et chirurgiens-dentistes salariés ; infirmiers : y compris spécialisés, IPA et cadres ; aides-soignants : y compris auxiliaires de puériculture et accompagnants éducatifs et sociaux. L’activité libérale des praticiens hospitaliers salariés (exercice mixte) n’est pas publiée par établissement.${ecartMontant ? ' ' + ecartMontant : ''}`, 'etp',
+    bloc(`${titre} : salariés par profession`, `${CHAMP_SAE} Salariés en équivalent temps plein (ETP moyens annuels rémunérés). Personnel médical : médecins, pharmaciens et chirurgiens-dentistes salariés ; infirmiers : y compris spécialisés, IPA et cadres ; aides-soignants : y compris auxiliaires de puériculture et accompagnants éducatifs et sociaux.${prive ? '' : ' L’activité libérale des praticiens hospitaliers salariés (exercice mixte) n’est pas publiée par établissement.'}${ecartMontant ? ' ' + ecartMontant : ''}`, 'etp',
       CATEGORIES.map(([k, l]) => ({ libelle: l, enr: E[k], total: k === 'ensemble' })), annee),
     bloc(`${titre} : praticiens libéraux`, `${CHAMP_SAE} Praticiens non salariés qui exercent dans ces établissements, en personnes (et non en ETP).`, 'fin',
       [{ libelle: 'Praticiens libéraux', enr: E.liberaux_effectif }], annee),
@@ -140,7 +140,7 @@ export function effectifsOffreur(donnees, id, annee) {
   const pharma = (s, titre) => bloc(titre, `${CHAMP_RPPS} Pharmaciens du secteur d’activité correspondant (RPPS) : libéraux (titulaires et associés) et salariés (adjoints et autres).`, 'rpps',
     [{ libelle: 'Pharmaciens libéraux ou mixtes', enr: s.liberal }, { libelle: 'Pharmaciens salariés', enr: s.salarie }], A);
   let liste;
-  if (ETAB[id]) { const [b, t, c, e] = ETAB[id]; liste = blocsEtablissements(H.etablissements && H.etablissements[b], t, c, A, e); }
+  if (ETAB[id]) { const [b, t, c, e] = ETAB[id]; liste = blocsEtablissements(H.etablissements && H.etablissements[b], t, c, A, e, b === 'prive_lucratif'); }
   else if (SPEC[id]) liste = [blocLiberaux(L[id], SPEC[id][0], A, null, SPEC[id][1])];
   else {
     const f = {
