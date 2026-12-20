@@ -1477,10 +1477,33 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 
 /* ---- Carte des densités de professionnels (fenêtre « i », version 0.75.0, lot 4) ---- */
 .hf-carte-reglages { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 6px 0 8px; font-size: 13px; }
-.hf-carte-reglages label { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
+.hf-carte-reglages label { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); max-width: 100%; min-width: 0; }
+.hf-carte-reglages label select { min-width: 0; flex: 0 1 auto; }
 .hf-carte-reglages select { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 3px 6px; min-height: 28px; max-width: 100%; }
 .hf-carte-niveaux { display: inline-flex; gap: 6px; }
 .hf-carte-niveaux .hf-puce[aria-pressed="true"] { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+.hf-carte-vues { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 22px; align-items: start; }
+@media (max-width: 899px) { .hf-carte-vues { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 479px) { .hf-carte-courbe text { font-size: 14px; } }
+.hf-carte-gauche, .hf-carte-droite { min-width: 0; }
+.hf-carte-reglages .hf-carte-niveaux, .hf-carte-gauche > .hf-carte-niveaux { flex-wrap: wrap; }
+.hf-carte-gauche > .hf-carte-niveaux { margin-bottom: 4px; }
+.hf-carte-reference { font-size: 12.5px; }
+.hf-carte-territoire { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 2px 0 6px; font-size: 14px; }
+.hf-carte-territoire .hf-graphique-note { margin: 0; }
+.hf-carte-courbe svg { display: block; width: 100%; height: auto; overflow: visible; }
+.hf-carte-courbe text { font-size: 12.5px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+.hf-carte-courbe .grille { stroke: var(--line); stroke-width: 1; }
+.hf-carte-courbe .rupture { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 2 3; }
+.hf-carte-legende .hf-trait { display: inline-block; width: 18px; height: 0; }
+.hf-carte-legende .hf-carte-unite { color: var(--muted); }
+.hf-carte-modes { max-width: none; margin-top: 6px; }
+.hf-carte-modes td:last-child, .hf-carte-modes thead th:last-child, .hf-carte-table td:last-child { text-align: right; color: var(--ink); }
+.hf-carte-modes th[scope="row"] { font-weight: 400; }
+.hf-carte-ruptures { margin: 6px 0; padding-left: 18px; }
+.hf-carte-dessin path.choisi { stroke: var(--ink); stroke-width: 3; }
+.hf-carte-dessin path[role="button"] { cursor: pointer; }
+.hf-carte-dessin path:focus-visible { outline: none; stroke: var(--accent); stroke-width: 3; }
 .hf-carte-dessin { position: relative; max-width: 560px; margin: 0 auto; }
 .hf-carte-dessin svg { display: block; width: 100%; height: auto; }
 .hf-carte-dessin path { stroke: var(--panel); stroke-width: 1.2; stroke-linejoin: round; }

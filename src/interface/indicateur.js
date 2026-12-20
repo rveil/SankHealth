@@ -219,7 +219,8 @@ export function FenetreIndicateur({ app, fermer }) {
     // carte des densités (lot 4) : données lues à la demande
     graphique = html`<${BarresProfessions} r=${c.remunerations} textes=${gt} groupes=${app.props.modele.GROUPS} />
       <div class="rubrique">Où exercent les professionnels</div>
-      <${CarteProfessions} annee=${S.year} sources=${app.props.donnees.sources.sources} textes=${t.carte} />`;
+      <${CarteProfessions} annee=${S.year} sources=${app.props.donnees.sources.sources} textes=${t.carte}
+        couleurs=${{ salaires: app.nodeColor({ kind: 'dest', group: 'salaires' }), revenus: app.nodeColor({ kind: 'dest', group: 'revenus' }), ecart: k => app.couleurEcart(k) }} />`;
   }
 
   return html`<${Fenetre} titreId=${titreId} classe="large hf-indicateur-fenetre" fermer=${fermer}>

@@ -65,81 +65,76 @@ const EXERCICES = {
   salarie: ['3-Salarié hospitalier', '4-Autre Salarié'],
 };
 export const LIB_EXERCICES = { ensemble: 'Ensemble', liberal: 'Libéral ou mixte', salarie: 'Salarié' };
+const TERR = f => 'territoires/' + f;
 
-// Densités publiées d'un extrait, par exercice, niveau, année et code.
-function densites(fichier, filtre = () => true) {
+// Séries d'un extrait territorial (version 0.78.0) : { indicateur: { mode: { niveau: { année: { code: valeur } } } } }.
+// Les modes « libéral ou mixte » et « salarié » sont des sommes des modes publiés ; une case manquante
+// (« ND », « . ») rend la somme inconnue.
+function series(fichier, filtre = () => true, modes = EXERCICES) {
   const res = {}, regions = {};
-  const lignes = csv(fichier).filter(filtre);
-  const annees = Object.keys(lignes[0]).filter(c => c.startsWith('densite_')).map(c => c.slice(8));
-  for (const [ex, modes] of Object.entries(EXERCICES)) {
-    const r = res[ex] = { france: {}, regions: {}, departements: {} };
-    for (const l of lignes) {
-      if (!modes.includes(l.exercice)) continue;
-      const t = territoire(l);
-      if (!t || !t.code) continue;
-      if (t.region) regions[t.code] = t.region;
+  const lignes = csv(TERR(fichier)).filter(filtre);
+  const annees = Object.keys(lignes[0]).filter(c => /^\d{4}$/.test(c));
+  for (const l of lignes) {
+    const t = territoire(l);
+    if (!t || !t.code) continue;
+    if (t.region) regions[t.code] = t.region;
+    for (const [m, codes] of Object.entries(modes)) {
+      if (codes && !codes.includes(l.exercice)) continue;
+      const r = (((res[l.indicateur] = res[l.indicateur] || {})[m] = res[l.indicateur][m] || {})[t.niveau] = res[l.indicateur][m][t.niveau] || {});
       for (const a of annees) {
-        const v = nombre(l['densite_' + a]);
-        const cible = (r[t.niveau][a] = r[t.niveau][a] || {});
-        // somme des modes ; une case manquante (« ND », « . ») rend la somme inconnue
+        // 9999 : densité non calculable dans les fichiers de la DREES (Corse des pharmaciens avant 2019)
+        const v0 = nombre(l[a]), v = l.indicateur === 'densite' && v0 === 9999 ? null : v0, cible = (r[a] = r[a] || {});
         if (v == null) cible[t.code] = null;
         else if (cible[t.code] !== null) cible[t.code] = Math.round(((cible[t.code] || 0) + v) * 100) / 100;
       }
     }
-    for (const n of Object.values(r)) for (const a of Object.keys(n)) for (const c of Object.keys(n[a])) if (n[a][c] == null) delete n[a][c];
   }
-  return { valeurs: res, annees, regions };
+  for (const i of Object.values(res)) for (const m of Object.values(i)) for (const n of Object.values(m)) for (const a of Object.keys(n)) {
+    for (const c of Object.keys(n[a])) if (n[a][c] == null) delete n[a][c];
+    if (!Object.keys(n[a]).length) delete n[a];
+  }
+  return { valeurs: res, annees: annees.filter(a => Object.values(res).some(i => Object.values(i).some(m => m.france && m.france[a]))), regions };
 }
 
-// Population implicite des densités publiées des médecins (effectif ÷ densité × 100 000).
+// Population implicite des densités publiées des médecins (effectif ÷ densité × 100 000), par territoire et année.
 function populationImplicite() {
-  const ens = l => l.specialites_agregees === '00-Ensemble' && l.exercice === '0-Ensemble';
-  const eff = csv('demographie-medecins-2021-2026.csv').filter(ens), den = csv('densites-medecins-2021-2026.csv').filter(ens);
+  const s = series('medecins.csv', l => l.specialites_agregees === '00-Ensemble', { ensemble: ['0-Ensemble'] }).valeurs;
   const pop = {};
-  const cle = l => { const t = territoire(l); return t && t.code ? t.niveau + ':' + t.code : null; };
-  const parCle = Object.fromEntries(den.map(l => [cle(l), l]));
-  for (const l of eff) {
-    const k = cle(l), d = parCle[k];
-    if (!k || !d) continue;
-    for (const c of Object.keys(l).filter(c => c.startsWith('effectif_'))) {
-      const a = c.slice(9), e = nombre(l[c]), x = nombre(d['densite_' + a]);
-      if (e != null && x) (pop[a] = pop[a] || {})[k] = e / x * 1e5;
-    }
+  for (const [n, parAn] of Object.entries(s.effectif.ensemble)) for (const [a, v] of Object.entries(parAn)) for (const [c, e] of Object.entries(v)) {
+    const d = s.densite.ensemble[n] && s.densite.ensemble[n][a] && s.densite.ensemble[n][a][c];
+    if (d) (pop[a] = pop[a] || {})[n + ':' + c] = e / d * 1e5;
   }
   return pop;
 }
 
-// Densités calculées des infirmières (libérales, salariées).
-function densitesInfirmiers() {
+// Infirmiers : effectifs publiés (libérales : SNDS agrégé ; salariées : Base Tous salariés, hors Mayotte), densités calculées.
+function seriesInfirmiers() {
   const pop = populationImplicite();
-  const res = { liberal: { france: {}, regions: {}, departements: {} }, salarie: { france: {}, regions: {}, departements: {} } };
-  const lib = csv('demographie-infirmieres-liberales-2021-2023.csv').filter(l => /^0 - Ensemble/.test(l.sexe) && /^00 - Ensemble/.test(l.tranche_age));
-  const sal = csv('demographie-infirmieres-salariees-2021-2023.csv').filter(l => /^0-Ensemble/.test(l["Secteur d'activité"]) && /^0-Ensemble/.test(l['Spécialité']) && /^0-Ensemble/.test(l.Sexe) && /^00-Ensemble/.test(l["Tranche d'âge"]));
-  for (const [ex, lignes] of [['liberal', lib], ['salarie', sal]]) {
-    for (const l of lignes) {
-      const t = territoire(l);
-      if (!t || !t.code) continue;
-      for (const c of Object.keys(l).filter(c => c.startsWith('effectif_'))) {
-        const a = c.slice(9), e = nombre(l[c]), p = pop[a] && pop[a][t.niveau + ':' + t.code];
-        if (e == null || !p) continue;
-        (res[ex][t.niveau][a] = res[ex][t.niveau][a] || {})[t.code] = Math.round(e / p * 1e5 * 100) / 100;
-      }
-    }
+  const lib = series('infirmieres-liberales.csv', () => true, { liberal: null });
+  const sal = series('infirmieres-salariees.csv', () => true, { salarie: null });
+  const effectif = { liberal: lib.valeurs.effectif.liberal, salarie: sal.valeurs.effectif.salarie };
+  const densite = {};
+  for (const [m, niv] of Object.entries(effectif)) for (const [n, parAn] of Object.entries(niv)) for (const [a, v] of Object.entries(parAn)) for (const [c, e] of Object.entries(v)) {
+    const p = pop[a] && pop[a][n + ':' + c];
+    if (p) ((((densite[m] = densite[m] || {})[n] = densite[m][n] || {})[a] = densite[m][n][a] || {})[c] = Math.round(e / p * 1e5 * 100) / 100);
   }
-  return res;
+  const annees = [...new Set([...lib.annees, ...sal.annees])].sort();
+  return { valeurs: { effectif, densite }, annees };
 }
 
 // ---- Professions de la carte (libellés à valider par l'auteur) ----
 const MED = s => l => l.specialites_agregees === s;
+// ruptures de série : année à partir de laquelle la série change (null : toute la série)
+const RUPTURE_2024 = { annee: 2024, texte: 'En 2024, le RPPS a été extrait au 30 septembre ; la DREES a reconstitué l’activité au 1er janvier.' };
 export const PROFESSIONS_CARTE = [
-  { id: 'medecins', profession: 'medecins', libelle: 'Médecins', fichier: 'densites-medecins-2021-2026.csv', filtre: MED('00-Ensemble'), feuille: 'Médecins RPPS 2012-2026.xlsx' },
-  { id: 'med_generalistes', profession: 'medecins', libelle: 'Médecins généralistes', fichier: 'densites-medecins-2021-2026.csv', filtre: MED('1-Médecine générale'), feuille: 'Médecins RPPS 2012-2026.xlsx' },
-  { id: 'med_specialistes', profession: 'medecins', libelle: 'Médecins spécialistes (hors médecine générale)', fichier: 'densites-medecins-2021-2026.csv', filtre: MED('2-Autres spécialités'), feuille: 'Médecins RPPS 2012-2026.xlsx' },
-  { id: 'dentistes', profession: 'dentistes', libelle: 'Chirurgiens-dentistes', fichier: 'densites-dentistes-2021-2026.csv', feuille: 'Chirurgiens-dentistes RPPS 2012-2026.xlsx' },
-  { id: 'pharmaciens', profession: 'pharmaciens', libelle: 'Pharmaciens', fichier: 'densites-pharmaciens-2021-2026.csv', feuille: 'Pharmaciens RPPS 2012-2026.xlsx' },
-  { id: 'sages_femmes', profession: 'sages_femmes', libelle: 'Sages-femmes', fichier: 'densites-sages-femmes-2021-2026.csv', feuille: 'Sages-femmes RPPS 2012-2026.xlsx' },
-  { id: 'kines', profession: 'kines', libelle: 'Masseurs-kinésithérapeutes', fichier: 'densites-kines-2021-2026.csv', feuille: 'Kinésithérapeutes RPPS 2017-2026.xlsx' },
-  { id: 'infirmiers', profession: 'infirmiers', libelle: 'Infirmiers', infirmiers: true },
+  { id: 'medecins', profession: 'medecins', libelle: 'Médecins', fichier: 'medecins.csv', filtre: MED('00-Ensemble'), feuille: 'Médecins RPPS 2012-2026.xlsx', ruptures: [RUPTURE_2024] },
+  { id: 'med_generalistes', profession: 'medecins', libelle: 'Médecins généralistes', fichier: 'medecins.csv', filtre: MED('1-Médecine générale'), feuille: 'Médecins RPPS 2012-2026.xlsx', ruptures: [RUPTURE_2024] },
+  { id: 'med_specialistes', profession: 'medecins', libelle: 'Médecins spécialistes (hors médecine générale)', fichier: 'medecins.csv', filtre: MED('2-Autres spécialités'), feuille: 'Médecins RPPS 2012-2026.xlsx', ruptures: [RUPTURE_2024] },
+  { id: 'dentistes', profession: 'dentistes', libelle: 'Chirurgiens-dentistes', fichier: 'dentistes.csv', feuille: 'Chirurgiens-dentistes RPPS 2012-2026.xlsx', ruptures: [RUPTURE_2024] },
+  { id: 'pharmaciens', profession: 'pharmaciens', libelle: 'Pharmaciens', fichier: 'pharmaciens.csv', feuille: 'Pharmaciens RPPS 2012-2026.xlsx', ruptures: [RUPTURE_2024] },
+  { id: 'sages_femmes', profession: 'sages_femmes', libelle: 'Sages-femmes', fichier: 'sages-femmes.csv', feuille: 'Sages-femmes RPPS 2012-2026.xlsx', ruptures: [RUPTURE_2024] },
+  { id: 'kines', profession: 'kines', libelle: 'Masseurs-kinésithérapeutes', fichier: 'kines.csv', feuille: 'Kinésithérapeutes RPPS 2017-2026.xlsx', ruptures: [{ annee: null, texte: 'Série du RPPS à partir de 2017 : les années antérieures, recensées dans ADELI, ne sont pas reprises.' }, { annee: null, texte: 'Salariés du RPPS redressés par la DREES avec la SAE.' }, RUPTURE_2024] },
+  { id: 'infirmiers', profession: 'infirmiers', libelle: 'Infirmiers', infirmiers: true, ruptures: [{ annee: null, texte: 'Deux sources, sans mode « ensemble » : libérales actives dans l’année (SNDS agrégé, situation de décembre, depuis 2012) et salariées (Base Tous salariés, hors Mayotte, depuis 2013), jusqu’en 2023. Une infirmière à la fois libérale et salariée compte dans les deux.' }, { annee: null, texte: 'Densités calculées : effectifs rapportés à la population qu’emploie la DREES pour les densités des médecins.' }] },
 ];
 
 // ---- Fond de carte ----
@@ -193,37 +188,44 @@ export function ecrire(c) {
 }
 
 // ---- Construction ----
-const enr = (par_annee, statut, reference, methode) => ({ par_annee, unite: 'pour 100 000 habitants', annee: null, statut, source: SOURCE, reference, date_controle: DATE_CONTROLE, ...(methode ? { methode } : {}) });
+const UNITES = { effectif: 'personnes', densite: 'pour 100 000 habitants' };
+const enr = (indic, par_annee, statut, reference, methode) => ({ par_annee, unite: UNITES[indic], annee: null, statut, source: SOURCE, reference, date_controle: DATE_CONTROLE, ...(methode ? { methode } : {}) });
 
 export function construire() {
   const regionsDep = {};
   const professions = [];
   for (const p of PROFESSIONS_CARTE) {
-    let valeurs, annees;
-    const ref = p.infirmiers ? null : `DREES, La démographie des professionnels de santé depuis 2012, ${p.feuille}, feuille « Densités » (extrait sources/drees-professions/${p.fichier})`;
-    const series = {};
+    const indicateurs = {};
+    let annees;
     if (p.infirmiers) {
-      valeurs = densitesInfirmiers();
-      annees = Object.keys(valeurs.liberal.france).sort();
-      const methode = 'Effectifs publiés par la DREES (infirmières libérales : SNDS agrégé, France entière ; salariées : Base Tous salariés, hors Mayotte) rapportés à la population implicite des densités publiées des médecins (effectif ÷ densité), soit les estimations de population de l’Insee qu’emploie la DREES.';
-      for (const ex of ['liberal', 'salarie']) series[ex] = Object.fromEntries(Object.entries(valeurs[ex]).map(([n, v]) => [n, enr(v, 'calcule', `DREES, La démographie des professionnels de santé depuis 2012, infirmières ${ex === 'liberal' ? 'libérales (SNDS agrégé)' : 'salariées (Base Tous salariés)'}, effectifs (extrait sources/drees-professions/demographie-infirmieres-${ex === 'liberal' ? 'liberales' : 'salariees'}-2021-2023.csv) ; densité calculée`, methode)]));
+      const s = seriesInfirmiers();
+      annees = s.annees;
+      const ref = m => `DREES, La démographie des professionnels de santé depuis 2012, infirmières ${m === 'liberal' ? 'libérales (SNDS agrégé)' : 'salariées (Base Tous salariés)'}, effectifs (extrait sources/drees-professions/territoires/infirmieres-${m === 'liberal' ? 'liberales' : 'salariees'}.csv)`;
+      const methode = 'Effectifs publiés par la DREES rapportés à la population implicite des densités publiées des médecins (effectif ÷ densité), soit les estimations de population de l’Insee qu’emploie la DREES.';
+      for (const indic of ['effectif', 'densite']) indicateurs[indic] = Object.fromEntries(Object.entries(s.valeurs[indic]).map(([m, niv]) => [m, Object.fromEntries(Object.entries(niv).map(([n, v]) => [n, enr(indic, v, indic === 'effectif' ? 'officiel' : 'calcule', indic === 'effectif' ? ref(m) : ref(m) + ' ; densité calculée', indic === 'effectif' ? null : methode)]))]));
     } else {
-      const d = densites(p.fichier, p.filtre);
-      Object.assign(regionsDep, d.regions);
-      annees = d.annees;
-      for (const ex of Object.keys(EXERCICES)) {
-        const calc = ex !== 'ensemble';
-        series[ex] = Object.fromEntries(Object.entries(d.valeurs[ex]).map(([n, v]) => [n, enr(v, calc ? 'calcule' : 'officiel', ref,
-          calc ? `Somme des densités publiées des modes d’exercice ${ex === 'liberal' ? '« libéral » et « mixte »' : '« salarié hospitalier » et « autre salarié »'} (même population de référence).` : null)]));
+      const s = series(p.fichier, p.filtre);
+      Object.assign(regionsDep, s.regions);
+      annees = s.annees;
+      for (const indic of ['effectif', 'densite']) {
+        const ref = `DREES, La démographie des professionnels de santé depuis 2012, ${p.feuille}, feuille « ${indic === 'effectif' ? 'Effectifs' : 'Densités'} » (extrait sources/drees-professions/territoires/${p.fichier})`;
+        indicateurs[indic] = Object.fromEntries(Object.entries(s.valeurs[indic]).map(([m, niv]) => [m, Object.fromEntries(Object.entries(niv).map(([n, v]) => [n, enr(indic, v, m === 'ensemble' ? 'officiel' : 'calcule', ref,
+          m === 'ensemble' ? null : `Somme des ${indic === 'effectif' ? 'effectifs' : 'densités'} publiés des modes d’exercice ${m === 'liberal' ? '« libéral » et « mixte »' : '« salarié hospitalier » et « autre salarié »'}.`)]))]));
       }
     }
-    professions.push({ id: p.id, profession: p.profession, libelle: p.libelle, a_valider: true, annees, ...(p.infirmiers ? { libelles_exercices: { liberal: 'Libéral', salarie: 'Salarié' } } : {}), exercices: series });
+    professions.push({ id: p.id, profession: p.profession, libelle: p.libelle, a_valider: true, annees, modes: Object.keys(indicateurs.effectif), ...(p.infirmiers ? { libelles_exercices: { liberal: 'Libéral', salarie: 'Salarié' } } : {}), ruptures: p.ruptures, indicateurs });
+  }
+  // territoires absents du fond (pharmaciens : Corse publiée d'un seul tenant, code 20) : écartés
+  const f = fond(regionsDep);
+  for (const p of professions) for (const i of Object.values(p.indicateurs)) for (const m of Object.values(i)) for (const [n, r] of Object.entries(m)) {
+    if (n === 'france') continue;
+    for (const v of Object.values(r.par_annee)) for (const c of Object.keys(v)) if (!f[n][c]) delete v[c];
   }
   return {
-    description: 'Carte de la fenêtre « i » du périmètre « Professions » (version 0.75.0, lot 4) : fond de carte IGN embarqué et densités pour 100 000 habitants par profession, mode d’exercice, département et région (DREES, RPPS au 1er janvier). Produit par outils/importer-carte.mjs.',
+    description: 'Fenêtre « i » du périmètre « Professions » (version 0.75.0 ; séries depuis 2012 en 0.78.0) : fond de carte IGN embarqué, effectifs et densités pour 100 000 habitants par profession, mode d’exercice, département, région et France entière (DREES, RPPS au 1er janvier ; infirmières : SNDS et Base Tous salariés). Produit par outils/importer-carte.mjs.',
     a_valider: true,
     exercices: LIB_EXERCICES,
-    fond: fond(regionsDep),
+    fond: f,
     professions,
   };
 }
@@ -231,7 +233,7 @@ export function construire() {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const c = construire();
   const texte = ecrire(c);
-  for (const p of c.professions) console.log(p.id, p.annees.join(','), Object.keys(p.exercices).map(ex => `${ex}:${Object.keys(p.exercices[ex].departements.par_annee[p.annees.at(-1)] || {}).length}`).join(' '));
+  for (const p of c.professions) console.log(p.id, p.annees[0] + '-' + p.annees.at(-1), p.modes.map(m => `${m}:${Object.keys(p.indicateurs.effectif[m].departements.par_annee[p.annees.at(-1)] || {}).length}`).join(' '));
   console.log('fond', Object.keys(c.fond.departements).length, 'départements,', Object.keys(c.fond.regions).length, 'régions ;', texte.length, 'octets');
   if (process.argv.includes('--ecrire')) fs.writeFileSync(path.join(RACINE, SORTIE), texte);
   else if (fs.existsSync(path.join(RACINE, SORTIE)) && fs.readFileSync(path.join(RACINE, SORTIE), 'utf8') !== texte) { console.error(`${SORTIE} n'est pas à jour`); process.exitCode = 1; }
