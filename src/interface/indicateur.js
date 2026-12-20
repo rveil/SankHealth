@@ -116,7 +116,7 @@ export const GROUPES_ONGLETS = [
 ];
 export const ONGLETS_INFO = [
   { id: 'agregats', libelle: 'Pourquoi 3 agrégats\u00a0?' }, { id: 'csbm', libelle: 'CSBM' }, { id: 'ondam', libelle: 'ONDAM' }, { id: 'dcsi', libelle: 'DCSi' },
-  { id: 'pathologies', libelle: 'Pathologies' }, { id: 'professions', libelle: 'Professions' }, { id: 'reste_a_charge', libelle: 'Reste à charge' }, { id: 'importations', libelle: 'Importations' },
+  { id: 'pathologies', libelle: 'Pathologies' }, { id: 'professions', libelle: 'Professionnels' }, { id: 'reste_a_charge', libelle: 'Reste à charge' }, { id: 'importations', libelle: 'Importations' },
 ];
 
 // Rangée d'onglets : flèches gauche et droite, Début et Fin (sélection automatique, le focus suit).

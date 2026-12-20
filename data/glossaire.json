@@ -1327,6 +1327,16 @@
       ]
     },
     {
+      "id": "mode-d-exercice",
+      "terme": "mode d’exercice",
+      "categorie": "financement",
+      "definition": "Façon dont un professionnel de santé exerce son métier : libéral, salarié (à l’hôpital ou ailleurs) ou mixte, à la fois libéral et salarié.",
+      "origine": "site",
+      "renvois": [
+        "guide.html#perimetre"
+      ]
+    },
+    {
       "id": "emploi-des-ressources",
       "terme": "emploi des ressources",
       "categorie": "financement",

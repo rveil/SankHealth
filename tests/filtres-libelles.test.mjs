@@ -79,8 +79,9 @@ test('barre d’outils : une ligne sans filtre, deux au plus avec trois filtres 
       assert.ok(m.h < 90, `${style} ${w} px : hauteur ${m.h}`);
       assert.deepEqual(m.dehors, [], `${style} ${w} px : rien hors de la barre`);
       assert.deepEqual(m.coupes, [], `${style} ${w} px : aucun bouton coupé`);
+      // version 0.78.0 : « Plein écran » dans le groupe flottant, « Diffuser » en est le premier sous-groupe
       assert.equal(await page.locator('.hf-plein-ecran').getAttribute('aria-label'), 'Plein écran');
-      assert.equal(await page.locator('#hf-titre-diffuser').textContent(), 'Diffuser', 'intitulé lu par les lecteurs d’écran');
+      assert.equal(await page.locator('.hf-flottant-diffuser').getAttribute('aria-label'), 'Diffuser', 'nom lu par les lecteurs d’écran');
       // sans filtre, avec la comparaison : une seule ligne
       await page.goto(env.adresse + `?comparer=2021${style === 'sobre' ? '' : '&style=' + style}`);
       await page.waitForSelector('.hf-comparaison');

@@ -336,11 +336,11 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       assert.equal(await page.getByRole('tabpanel').getAttribute('aria-labelledby'), 'hf-onglet-arborescences');
       // une rangée de huit puces (boutons à bascule) et un seul arbre à la fois (version 0.59.0) ; Financeurs par défaut
       const puces = page.getByRole('group', { name: 'Arbre affiché' }).getByRole('button');
-      assert.deepEqual(await puces.allTextContents(), ['Périmètres', 'Financeurs', 'Modes', 'Offreurs', 'Intermédiaires', 'Destinations', 'Pathologies', 'Professions']);
+      assert.deepEqual(await puces.allTextContents(), ['Périmètres', 'Financeurs', 'Modes', 'Offreurs', 'Intermédiaires', 'Destinations', 'Pathologies', 'Métiers']);
       const puce = nom => page.getByRole('group', { name: 'Arbre affiché' }).getByRole('button', { name: nom, exact: true });
       assert.equal(await puce('Financeurs').getAttribute('aria-pressed'), 'true');
       assert.equal(await page.getByRole('heading', { level: 3 }).count(), 1, 'un seul arbre');
-      for (const [nom, titre] of [['Périmètres', 'Périmètres'], ['Modes', 'Modes de rémunération'], ['Offreurs', 'Offreurs de soins'], ['Intermédiaires', 'Intermédiaires'], ['Destinations', 'Destinations'], ['Professions', 'Professions'], ['Financeurs', 'Financeurs']]) {
+      for (const [nom, titre] of [['Périmètres', 'Périmètres'], ['Modes', 'Modes de rémunération'], ['Offreurs', 'Offreurs de soins'], ['Intermédiaires', 'Intermédiaires'], ['Destinations', 'Destinations'], ['Métiers', 'Métiers'], ['Financeurs', 'Financeurs']]) {
         await puce(nom).click();
         assert.equal(await puce(nom).getAttribute('aria-pressed'), 'true', nom);
         assert.equal(await page.getByRole('heading', { level: 3 }).textContent(), titre);

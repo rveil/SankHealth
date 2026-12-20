@@ -34,7 +34,7 @@ export const ARBRES = [
   { id: 'intermediaires', libelle: 'Intermédiaires', colonne: true },
   { id: 'destinations', libelle: 'Destinations', colonne: true },
   { id: 'pathologies', libelle: 'Pathologies' },
-  { id: 'professions', libelle: 'Professions' },
+  { id: 'professions', libelle: 'Métiers' },
 ];
 
 // Onglets d'« Explorer » (version 0.56.0).

@@ -26,7 +26,7 @@
     {"id": "prelevements", "libelle": "Prélèvements", "couleur": "#6b7480", "ordre": 4},
     {"id": "autres", "libelle": "Autres", "couleur": "#b8bdc4", "ordre": 5},
     {"id": "ecart", "libelle": "Écarts de répartition", "couleur": "#8d8f93", "ordre": 6},
-    {"id": "metiers", "libelle": "Professions", "couleur": "#5a5fa8", "ordre": 7}
+    {"id": "metiers", "libelle": "Métiers", "couleur": "#5a5fa8", "ordre": 7}
   ],
   "noeuds_ecart": [
     {"id": "ecart_excedent", "libelle": "Excédent de répartition (profils > 100 %)", "colonne": 0},
@@ -68,10 +68,10 @@
     },
     {
       "id": "professions",
-      "libelle": "Professions",
-      "nom_complet": "Rémunération des professions de la CSBM",
-      "note": "Salaires et revenus libéraux versés par les offreurs de la CSBM ({montant} en {annee}, soit {part} de la CSBM), par profession : mêmes montants que les destinations « Salaires » et « Revenus libéraux », répartis par profession, en partie par estimation. Le diagramme ne montre que cette rémunération : à gauche, la part de chaque financeur et de chaque offreur qui y va, au prorata.",
-      "indicateur": "Par profession",
+      "libelle": "Professionnels",
+      "nom_complet": "Rémunération des professionnels de la CSBM, par métier",
+      "note": "Salaires et revenus libéraux versés par les offreurs de la CSBM ({montant} en {annee}, soit {part} de la CSBM), par métier : mêmes montants que les destinations « Salaires » et « Revenus libéraux », quels que soient le statut, le lieu et le mode d’exercice, en partie par estimation. Le diagramme ne montre que cette rémunération : à gauche, la part de chaque financeur et de chaque offreur qui y va, au prorata.",
+      "indicateur": "Rémunération par métier",
       "a_valider": true
     }
   ],

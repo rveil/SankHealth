@@ -528,9 +528,9 @@
       },
       "professions": {
         "a_valider": true,
-        "nature": "Salaires et revenus libéraux par profession · consommation de soins et de biens médicaux",
-        "definition": "Rémunération versée par les offreurs de la consommation de soins et de biens médicaux (CSBM) : salaires bruts de leurs salariés et revenus de leurs praticiens libéraux, avant cotisations personnelles, répartis par profession. Ce sont les destinations « Salaires » et « Revenus libéraux » du diagramme, regroupées par métier.",
-        "usages": "Voir à quelles professions va l’argent des soins, et sous quelle forme (salaire ou revenu libéral) ; comparer le poids des métiers et suivre leur évolution ; situer une profession entre l’hôpital, les cliniques et la ville.",
+        "nature": "Rémunération par métier · consommation de soins et de biens médicaux",
+        "definition": "Rémunération versée par les offreurs de la consommation de soins et de biens médicaux (CSBM) : salaires bruts de leurs salariés et revenus de leurs praticiens libéraux, avant cotisations personnelles, regroupés par métier, quels que soient le statut, le lieu et le mode d’exercice. Ce sont les destinations « Salaires » et « Revenus libéraux » du diagramme.",
+        "usages": "Voir à quels métiers va l’argent des soins, et sous quelle forme (salaire ou revenu libéral) ; comparer le poids des métiers et suivre leur évolution ; situer une profession entre l’hôpital, les cliniques et la ville.",
         "comprend": [
           "les salaires des établissements de santé, des cliniques, des officines, des laboratoires, des transports sanitaires, de la distribution et des cabinets libéraux",
           "les revenus des médecins, chirurgiens-dentistes, pharmaciens titulaires, infirmiers, masseurs-kinésithérapeutes, sages-femmes et autres professionnels libéraux, au titre de la CSBM",
