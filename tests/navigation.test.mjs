@@ -93,7 +93,8 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       await panneau.waitFor({ state: 'detached' });
       assert.equal(parametres().get('entite'), null);
       assert.equal(await page.locator('.hf-entite').count(), 0);
-      assert.equal(await page.evaluate(() => document.activeElement.id), 'hf-diagramme', 'le focus revient au diagramme');
+      // version 0.80.0 (revue d'ergonomie, M9) : le focus revient au bloc de la fiche
+      await page.waitForFunction(() => document.activeElement && document.activeElement.dataset.noeud === 'agg_pharma');
       // Échap aussi ; un ancien lien « panneau=fiche » ouvre la sélection, sans fenêtre
       await page.goto(env.adresse + '?entite=agg_pharma&panneau=fiche');
       await panneau.waitFor();

@@ -259,7 +259,7 @@ export function Scene({ app, diagramme, fiche, filtreFiche, ficheRepliee, dePeri
   </div>
   <p class="hf-aide hf-invisible" id="hf-diagramme-aide">${D.textes.aide_diagramme}</p>
   <p class="hf-invisible" role="status">${annonce}</p>
-  <p class="hf-invisible" role="status" id="hf-annonce-vue" data-annonce-vue=""></p>`;
+  <p class="hf-annonce-vue" role="status" id="hf-annonce-vue"></p>`;
 }
 
 // Mode d'emploi de la colonne de la fiche, tant que rien n'est sélectionné (version 0.80.0) : le périmètre

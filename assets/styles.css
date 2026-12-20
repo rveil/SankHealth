@@ -479,6 +479,8 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-pastille-zoom { display: inline-block; margin-right: 8px; padding: 1px 7px; border-radius: 9px; background: var(--accent); color: var(--panel); font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; vertical-align: 1px; }
 /* texte en contenu généré : le nom du fil (« Niveaux de zoom ») le dit aux lecteurs d'écran */
 .hf-pastille-zoom::before { content: "Zoom"; }
+/* téléphone : la place manque dans la bande ; le nom du fil (« Niveaux de zoom ») le dit */
+@media (max-width: 767px) { .hf-pastille-zoom { display: none; } }
 .hf-ariane-montant { white-space: nowrap; }
 .hf-ariane-montant .hf-num { font-weight: 700; }
 /* case « Par secteur conventionnel » (version 0.53.0), au bout du fil d'Ariane, à la ligne si la place manque */
@@ -648,7 +650,7 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
   .hf-cote .hf-panneau h2 { font-size: 17px; margin-top: 2px; }
   .hf-cote .hf-panneau .chiffres { margin-top: 4px; gap: 14px; }
   .hf-cote .hf-panneau .chiffre { font-size: 18px; }
-  .hf-cote .hf-panneau .chiffre-libelle { font-size: 10px; }
+  .hf-cote .hf-panneau .chiffre-libelle { font-size: 11px; }
   .hf-cote .hf-panneau .tete .hf-fiche-onglets { margin-top: 6px; }
   .hf-cote .hf-panneau .corps { padding-top: 10px; }
   .hf-cote .hf-panneau .hf-texte-repliable { margin-bottom: 8px; }
@@ -702,7 +704,7 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 /* ==== Lot 4 : usage en direct ==== */
 
 /* Texte réservé aux lecteurs d'écran */
-.hf-invisible {
+.hf-invisible, .hf-annonce-vue {
   position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
@@ -1069,7 +1071,8 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
   position: relative; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; white-space: nowrap; scrollbar-width: none; }
 .hf-bandes > .hf-bandeau-vue::-webkit-scrollbar { display: none; }
 .hf-bandes .hf-consigne { display: contents; }
-.hf-bandes .hf-consigne-texte { grid-column: 1; grid-row: 1; align-self: center; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 8px 0 24px; }
+.hf-bandes .hf-consigne-texte { grid-column: 1; grid-row: 1; align-self: center; min-width: 0; padding: 0 8px 0 24px; }
+@media (min-width: 768px) { .hf-bandes .hf-consigne-texte { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } }
 .hf-bandes:has(> .hf-bandeau-vue) .hf-consigne-texte { display: none; }
 .hf-bandes .hf-consigne-boutons { grid-column: 2; grid-row: 1; align-self: center; padding-right: 24px; }
 .hf-root .hf-bandes:has(> .hf-bandeau-vue) { background: var(--etat); border-bottom-color: var(--etat-bord); box-shadow: inset 4px 0 0 var(--etat-trait), inset 0 1px 0 var(--etat-bord); }
@@ -1316,6 +1319,7 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
   .hf-root, .hf-root.impression { display: block !important; height: auto !important; min-height: 0 !important; overflow: visible !important; padding: 0 !important; background: #fff; color: #1c2530; font-size: 10pt; }
   .hf-evitement, .hf-entete, .hf-indicateurs, .hf-reglages, .hf-outils, .hf-zoom-flottant, .hf-pied, .hf-voile, .hf-fenetre:not(.hf-panneau),
   .hf-carte-parcours, .hf-repere, .hf-consigne, .hf-integre-pied { display: none !important; }
+  .hf-root .hf-bandes { display: block; height: auto; border: 0; background: none; box-shadow: none; }
   .hf-impression-entete { display: block; margin: 0 0 4mm; }
   .hf-impression-entete h2 { font-family: 'Spectral', serif; font-size: 16pt; line-height: 1.2; margin: 0; color: #1c2530; }
   .hf-impression-entete p { margin: 1mm 0 0; font-size: 10pt; color: #394552; }
@@ -1353,7 +1357,8 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
   .hf-root.impression-fiche .hf-scene { display: block !important; }
   .hf-root.impression-fiche .hf-diagramme,
   .hf-root.impression-fiche .hf-legende,
-  .hf-root.impression-fiche .hf-bandeau { display: none !important; }
+  .hf-root.impression-fiche .hf-bandeau,
+  .hf-root.impression-fiche .hf-bandes, .hf-root.impression-fiche .hf-accueil { display: none !important; }
   .hf-root.impression-fiche .hf-cote { display: block !important; position: static !important; width: auto !important; contain: none !important; border: 0 !important; background: none !important; }
   .hf-root.impression-fiche .hf-fenetre.hf-panneau { position: static !important; display: block !important; width: auto !important; height: auto !important; max-height: none !important; overflow: visible !important;
     border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: none !important; font-size: 9.5pt; }
