@@ -27,7 +27,8 @@ test('données de contexte : fichier chargé, exporté, égal à la lecture des 
   assert.deepEqual(lireJson('data/contexte.json'), construire(), 'data/contexte.json à régénérer : node outils/importer-contexte.mjs --ecrire');
   // extraits conservés tels que décrits dans leur LISEZMOI
   assert.equal(empreinte(EXTRAITS.cofog), 'cf995337540ddd3efeff16b9d9b79dbfa80c75c942f78aedf5231917961ff78e');
-  assert.equal(empreinte(EXTRAITS.international), '312238ea9d9bfb16ad53e07f00a3b87b3f0def366f6df034f359005f1fb817dd');
+  assert.equal(empreinte(EXTRAITS.international), '1c079f0dbaafeaca4e702669c827456cd1afb302f29327a98c72aedb03b1359c');
+  assert.equal(empreinte(EXTRAITS.fiche15), '84f04ef6b02a91bda246739c24b374373193a0c170832ab7d8eedc94a526f5c7');
   assert.equal(empreinte(EXTRAITS.deciles), '9e6af8e54023be51b455eb6b1f3fa6518df30b46fbe619e33135236c2a3cf1e3');
   assert.equal(empreinte(EXTRAITS.douanes), '1afa86af086ebddabbdd3583fb26bbfc33bbbb652d6af30baf2d6e5f46caf8db');
   assert.equal(empreinte(EXTRAITS.reperes), 'a2145b5fce9d0650f5228c8f7b7856a570e354541627c909da889e552d3bf42e');
@@ -60,8 +61,13 @@ test('comparaison internationale : la France de la fiche 29 égale la DCSi rappo
   // triées par valeur décroissante ; valeurs citées dans le texte de la fiche
   assert.ok(c.lignes.every((l, i) => i === 0 || c.lignes[i - 1].valeur >= l.valeur));
   for (const [id, v] of [['FR', 11.8], ['US', 17.6], ['DE', 12.7], ['UE', 10.5]]) proche(P['2025'][id], v, 0.05, id);
-  assert.equal(D.contexte.international.part_pib.statut, 'estime');
-  assert.match(D.contexte.international.part_pib.methode, /± 0,02 point/);
+  // tableur de la DREES (lot 0.79) : valeurs officielles, retrouvées par l'ancienne lecture géométrique à 0,02 point près
+  assert.equal(D.contexte.international.part_pib.statut, 'officiel');
+  assert.match(D.contexte.international.part_pib.reference, /Partie 4 Comparaisons internationales/);
+  proche(P['2024'].FR, 11.65, 1e-9, 'France 2024 (tableur)');
+  const geo = fs.readFileSync(path.join(RACINE, 'sources/drees-etat/cns-2026-fiche29-graphique3.csv'), 'utf8').trim().split('\n').slice(1).map(l => l.split(';'));
+  const code = Object.fromEntries(D.contexte.international.pays.map(p => [p.libelle, p.id]));
+  for (const [, nom, a24, a25] of geo) for (const [a, v] of [['2024', a24], ['2025', a25]]) if (v) proche(P[a][code[nom]], Number(v.replace(',', '.')), 0.03, `${nom} ${a}`);
 });
 
 test('ligne de contexte : part du PIB et montant par habitant des trois agrégats', () => {
@@ -168,16 +174,19 @@ test('reste à charge par décile : valeurs publiées, une seule année, champ a
   assert.deepEqual(r.revenu.map(l => l.id), ['D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'D8', 'D9', 'D10', 'ensemble']);
   // étiquettes de la fiche 15 (graphique 1) : primes ; total = financement AMO + primes + reste à charge
   const X = D.contexte.deciles;
-  assert.equal(X.primes_revenu.valeurs.D1, 3.4);
-  assert.equal(X.primes_revenu.valeurs.D10, 1.3);
+  // primes : tableur de la fiche 15 (lot 0.79), égal au dixième près aux étiquettes du PDF
+  assert.equal(X.primes_revenu.valeurs.D10, 1.33);
+  const etiquettes = fs.readFileSync(path.join(RACINE, EXTRAITS.deciles), 'utf8').trim().split('\n').slice(1).map(l => l.split(';'))
+    .filter(l => l[0] === 'fiche 15' && l[1] === 'graphique 1' && l[3] === 'Primes');
+  assert.equal(etiquettes.length, 11);
+  for (const l of etiquettes) assert.equal(Math.round(X.primes_revenu.valeurs[l[2] === 'Ensemble' ? 'ensemble' : l[2]] * 10) / 10, Number(l[4].replace(',', '.')), l[2]);
   assert.equal(X.rac_amo_euros.valeurs.D1, 502);
   assert.equal(X.rac_amc_euros.valeurs.ensemble, 146);
-  assert.equal(X.rac_amc_revenu.statut, 'estime');
-  for (const [k, v] of Object.entries(X.rac_amc_revenu.valeurs)) {
-    const [bas, haut] = X.rac_amc_revenu.fourchette[k];
-    proche(haut - v, 0.03, 1e-9, `${k} haut`); proche(v - bas, 0.03, 1e-9, `${k} bas`);
-  }
-  assert.ok(X.rac_amc_revenu.methode.length > 20);
+  // fichier de données XLSX de la fiche 15 (lot 0.79) : valeurs officielles, à 0,01 point de l'ancienne lecture géométrique
+  assert.equal(X.rac_amc_revenu.statut, 'officiel');
+  assert.equal(X.rac_amc_revenu.valeurs.ensemble, 0.65);
+  assert.equal(X.rac_amc_revenu.valeurs.D5, 0.71);
+  assert.equal(X.rac_amc_revenu.fourchette, undefined);
   // le reste à charge relevé décroît en part du revenu du premier au dernier décile
   assert.ok(X.rac_amc_revenu.valeurs.D1 > X.rac_amc_revenu.valeurs.D10);
   assert.deepEqual(r.dispersion.map(l => l.id).slice(-2), ['top5', 'top1']);

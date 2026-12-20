@@ -48,10 +48,10 @@ export function suivreLAdresse(app, prevState) {
   if (!changes.length) return;
   const q = ecrireEtat(app.state, app.props.modele);
   if (q === location.search.replace(/^\?/, '')) return;
-  // ouvrir ou fermer un panneau, ou régler la période d'une évolution, ne
+  // ouvrir ou fermer un panneau, choisir une rubrique de la fenêtre « i », ou régler la période d'une évolution, ne
   // crée pas d'entrée d'historique : précédent et suivant parcourent les
   // vues (sélection, niveaux de zoom)
-  if (changes.length === 1 && (changes[0] === 'panneau' || changes[0] === 'periode')) history.replaceState(null, '', q ? '?' + q : location.pathname);
+  if (changes.every(k => k === 'panneau' || k === 'periode' || k === 'rubrique')) history.replaceState(null, '', q ? '?' + q : location.pathname);
   else history.pushState(null, '', q ? '?' + q : location.pathname);
 }
 

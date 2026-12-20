@@ -105,7 +105,7 @@ test('navigateur : repère sur la courbe de la fiche et de l’infobulle, inflat
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);
         // fenêtres « i » de la CSBM, de l'ONDAM (réalisé) et de la DCSi : courbe du total et repère (version 0.66.0)
         for (const tuile of ['csbm', 'ondam', 'dcsi']) {
-          await page.goto(env.adresse + '?panneau=info-' + tuile);
+          await page.goto(env.adresse + '?panneau=info-' + tuile + '&rubrique=donnees');
           const bloc = page.locator(`[data-evolution-agregat="${tuile}"]`);
           await bloc.waitFor();
           const c = bloc.locator('.hf-courbe');

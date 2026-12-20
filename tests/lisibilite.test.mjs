@@ -93,7 +93,9 @@ test('cibles : 24 px au moins, 44 px au toucher', { skip: SAUT, timeout: 120000 
   try {
     // souris : 24 px
     let o = await ouvrir(env, { viewport: { width: 1280, height: 720 }, volet: 'replie' });
-    const mesures = page => page.evaluate(() => [...document.querySelectorAll('.hf-puce, .hf-tuile-info')].filter(e => e.offsetParent).map(e => { const r = e.getBoundingClientRect(); return [e.className.split(' ')[0] + ' ' + (e.getAttribute('aria-label') || e.textContent.trim()), r.width, r.height]; }));
+    // version 0.79.0 : la case entière est la cible du périmètre (zone étendue du libellé) et, pour le reste à charge et les
+    // importations, de la fenêtre (clic sur la case) : on mesure alors la case
+    const mesures = page => page.evaluate(() => [...document.querySelectorAll('.hf-puce, .hf-tuile-info')].filter(e => e.offsetParent).map(e => { const zone = e.matches('.hf-indicateurs .hf-choix, .hf-famille.indicateurs .hf-tuile-info') ? e.closest('.hf-indicateur') : e; const r = zone.getBoundingClientRect(); return [e.className.split(' ')[0] + ' ' + (e.getAttribute('aria-label') || e.textContent.trim()), r.width, r.height]; }));
     for (const [nom, w, h] of await mesures(o.page)) assert.ok(w >= 24 && h >= 24, `${nom} : ${w} × ${h}`);
     await o.contexte.close();
     // toucher : 44 px (zone cliquable des boutons « i » étendue, vérifiée à 20 px de leur centre)
@@ -105,9 +107,8 @@ test('cibles : 24 px au moins, 44 px au toucher', { skip: SAUT, timeout: 120000 
       const r = b.getBoundingClientRect(), cx = r.x + r.width / 2, cy = r.y + r.height / 2;
       return [[-20, 0], [20, 0], [0, -20], [0, 20]].every(([dx, dy]) => { const e = document.elementFromPoint(cx + dx, cy + dy); return e === b; });
     }));
-    // sept depuis la version 0.75.0 : case « Professions » (groupe « Par métier »)
-    // huit depuis la version 0.78.0 : case « Établissements »
-    assert.equal(ok.length, 8);
+    // version 0.79.0 : reste à charge, importations, et le « i » du périmètre choisi (bande du sous-titre)
+    assert.equal(ok.length, 3);
     assert.ok(ok.every(Boolean), 'zone cliquable des boutons « i » : ' + ok);
     // boutons « i » des titres de colonnes du diagramme : zone d'au moins 44 px au toucher
     const hauteur = await o.page.evaluate(() => [...document.querySelectorAll('[data-info] rect')].map(r => r.getBoundingClientRect()).map(r => [r.width, r.height]));

@@ -37,12 +37,34 @@
 <!-- debut-journal -->
 <section class="etape" id="etape-8" aria-labelledby="etape-8-titre">
 <h2 id="etape-8-titre">Étape 8 · Ergonomie et documentation <span class="statut officiel">en cours</span></h2>
-<p class="etape-periode">Du 14 au 20 décembre 2026 · 20 versions, de 0.69.0 à 0.78.0</p>
+<p class="etape-periode">Du 14 au 20 décembre 2026 · 21 versions, de 0.69.0 à 0.79.0</p>
 <p class="etape-resume">Boutons de l’en-tête, refonte des filtres et de l’affichage, revue d’ergonomie de la version 0.70 et ses suites, pages de documentation.</p>
 <details class="etape-detail" open>
-<summary>Détail des 20 versions</summary>
+<summary>Détail des 21 versions</summary>
+<section class="version" id="v0-79-0" aria-labelledby="v0-79-0-titre">
+  <h3 id="v0-79-0-titre">0.79.0 — 20 décembre 2026 <span class="statut officiel">version en ligne</span></h3>
+  <p>Bandeau et fenêtre « i » refondus ; contenus ajoutés (demandes de l’auteur).</p>
+  <ul>
+    <li><strong>Bandeau</strong> : familles en panneaux séparés, intitulés soulignés ; plus de pastilles : libellés en petites capitales, à l’accent pour le périmètre choisi ; la case entière est le bouton, l’état choisi est dit par l’onglet bleu seul ; un seul « i », celui du périmètre choisi, dans la bande du sous-titre, avec le lien « Tout savoir sur ce périmètre » ; le dépliant « En savoir plus » est remplacé par la rubrique Définition. Reste à charge et Importations : la case ouvre leur fenêtre.</li>
+    <li><strong>Fenêtre « i »</strong> : indicateurs en colonne à gauche dès 900 px (onglets en deçà), rubriques en haut (Définition, données propres à chaque indicateur, Méthode et sources) ; l’adresse retient la rubrique ; accès depuis l’onglet Sources des fiches et depuis le Guide.</li>
+    <li><strong>Contenus</strong> :
+      <ul>
+        <li>fiches des médecins (onglet Détail) : prescriptions par poste (data.ameli, base de remboursement, repère hors champ) et dépassements d’honoraires par spécialité 2021-2025 ; rapprochement des honoraires des spécialistes (Assurance Maladie / DREES, cabinet et clinique) ; rémunérations perçues en clinique ;</li>
+        <li>fiches des offreurs (onglet Évolution) : structure du financement 2021-2025 ;</li>
+        <li>fiches Sécurité sociale et ONDAM : comptes de la branche maladie (CCSS) ; fiche des complémentaires : taxe de solidarité additionnelle (part affectée à la branche maladie) ;</li>
+        <li>fiches hospitalières : situation financière des hôpitaux publics et des cliniques lucratives (DREES, Les établissements de santé 2026, fiches 25 et 26, résultats publiés) ;</li>
+        <li>fenêtre Reste à charge : reste à charge après complémentaire par poste et dixième de niveau de vie (DREES, fiche 14) ;</li>
+        <li>fenêtre DCSi : comparaisons internationales (DREES, comptes de la santé 2026, fiches 29 et 30 : dépense par habitant en PPA, financement public, ménages, soins de longue durée, reste à charge par habitant) ;</li>
+        <li>fenêtre Établissements : activité hospitalière par catégorie (SAE 2021-2025), recoupée avec la fiche 03 de la DREES.</li>
+      </ul>
+    </li>
+    <li><strong>Sources</strong> : part du PIB par pays et reste à charge selon le revenu repris des tableurs officiels de la DREES à la place des lectures de graphiques.</li>
+    <li><strong>Tests</strong> : 900 (rubriques de la fenêtre, clavier, contrastes, règle de champ des nouveaux repères, recoupements).</li>
+    <li><strong>À valider par l’auteur</strong> : textes nouveaux (encarts des repères, notes, libellés des rubriques) ; lisibilité des petites capitales du bandeau ; écart SAE / PMSI des séjours MCO (classement des séjours de 0 jour, hypothèse) ; séances et HAD non recoupées. Vidéo de présentation à réenregistrer.</li>
+  </ul>
+</section>
 <section class="version" id="v0-78-0" aria-labelledby="v0-78-0-titre">
-  <h3 id="v0-78-0-titre">0.78.0 — 20 décembre 2026 <span class="statut officiel">version en ligne</span></h3>
+  <h3 id="v0-78-0-titre">0.78.0 — 20 décembre 2026</h3>
   <p>Offreurs de soins : professionnels et établissements, effectifs étendus, refonte des rangées du haut (demandes de l’auteur).</p>
   <ul>
     <li><strong>Bandeau</strong> : famille « Par offreur de soins » avec deux cases, « Professionnels » (rémunération par métier) et « Établissements » (hôpitaux et cliniques) ; huit cases de même largeur ; sous 1 280 px, une seule ligne de détail par case (part du PIB et montant par habitant dans la fenêtre « i »).</li>

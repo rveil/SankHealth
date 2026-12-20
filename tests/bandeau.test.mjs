@@ -44,6 +44,23 @@ const debordements = page => page.evaluate(() => {
   return fautes;
 });
 
+// Version 0.79.0 : le « i » du périmètre choisi est dans la bande du sous-titre ; les autres périmètres
+// s'ouvrent par la colonne (ou les onglets) de la fenêtre ; le reste à charge et les importations gardent
+// leur « i », étendu à toute la case. La fenêtre s'ouvre sur « Définition » : on passe à la première
+// rubrique de données, qui porte les graphiques. Renvoie l'identifiant du déclencheur (focus rendu).
+async function ouvrirFenetre(page, tuile) {
+  const hors = tuile === 'reste_a_charge' || tuile === 'importations';
+  if (hors) await page.locator(`.hf-indicateurs [data-tuile="${tuile}"]`).click();
+  else await page.locator('.hf-sous-titre-info').click();
+  await page.getByRole('dialog').waitFor();
+  const declencheur = hors ? tuile : await page.evaluate(() => document.querySelector('.hf-sous-titre-info').dataset.tuile);
+  if (!hors && tuile !== declencheur) await page.locator(`[data-info-onglet="${tuile}"]`).click();
+  // DCSi (lot 0.79) : le graphique des pays est dans la rubrique « International »
+  const donnees = tuile === 'dcsi' ? page.locator('[data-info-rubrique="international"]') : page.locator('.hf-info-rubriques [role="tab"]').nth(1);
+  if (await donnees.count() && (await donnees.getAttribute('data-info-rubrique')) !== 'sources') await donnees.click();
+  return declencheur;
+}
+
 test('bandeau enrichi : contexte et fenêtres « i » à quatre tailles d’écran', { skip: SAUT, timeout: 240000 }, async t => {
   const env = await demarrer(t);
   if (!env) return;
@@ -55,15 +72,12 @@ test('bandeau enrichi : contexte et fenêtres « i » à quatre tailles d’écr
         const contextes = await page.locator('.hf-indicateur .hf-contexte').allTextContents();
         assert.equal(contextes.length, 3);
         for (const c of contextes) assert.match(c, /du PIB.*€\/hab\./);
-        // sept depuis la version 0.75.0 : case « Professions » (groupe « Par métier »)
-        // huit depuis la version 0.78.0 : case « Établissements »
-        assert.equal(await page.locator('.hf-tuile-info').count(), 8);
+        // version 0.79.0 : « i » du reste à charge et des importations, et celui du périmètre choisi (bande du sous-titre)
+        assert.equal(await page.locator('.hf-tuile-info').count(), 3);
         assert.deepEqual(await debordements(page), [], 'bandeau');
         for (const tuile of TUILES) {
-          const bouton = page.locator(`[data-tuile="${tuile}"]`);
-          await bouton.click();
+          const declencheur = await ouvrirFenetre(page, tuile);
           const fenetre = page.getByRole('dialog');
-          await fenetre.waitFor();
           await page.waitForFunction(() => document.querySelectorAll('.hf-indicateur-fenetre svg.hf-svg').length > 0);
           assert.ok(await fenetre.locator('h2').textContent());
           assert.ok(await fenetre.locator('figure.hf-graphique').count() >= 1, `${tuile} : graphique`);
@@ -71,7 +85,7 @@ test('bandeau enrichi : contexte et fenêtres « i » à quatre tailles d’écr
           await page.keyboard.press('Escape');
           await fenetre.waitFor({ state: 'detached' });
           // le focus revient au bouton « i » de la tuile
-          await page.waitForFunction(id => document.activeElement && document.activeElement.dataset.tuile === id, tuile, { timeout: 3000 })
+          await page.waitForFunction(id => document.activeElement && document.activeElement.dataset.tuile === id, declencheur, { timeout: 3000 })
             .catch(() => assert.fail(`${tuile} : focus non rendu au bouton « i »`));
         }
         assert.deepEqual(journal.erreurs, []);
@@ -87,7 +101,7 @@ test('fenêtres « i » : clavier, contenu de l’année, données accessibles, 
   try {
     const { page, journal } = await ouvrir(env, { viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
     await t.test('au clavier : Entrée ouvre, le focus est dans la fenêtre, Échap ferme', async () => {
-      await page.locator('[data-tuile="dcsi"]').focus();
+      await page.locator('.hf-sous-titre-info').focus();
       await page.keyboard.press('Enter');
       await page.getByRole('dialog').waitFor();
       assert.ok(await page.evaluate(() => document.querySelector('.hf-indicateur-fenetre').contains(document.activeElement)));
@@ -98,7 +112,7 @@ test('fenêtres « i » : clavier, contenu de l’année, données accessibles, 
     });
     await t.test('chaque graphique a un titre, une description et un tableau des données', async () => {
       for (const tuile of TUILES) {
-        await page.locator(`[data-tuile="${tuile}"]`).click();
+        await ouvrirFenetre(page, tuile);
         await page.waitForFunction(() => document.querySelectorAll('.hf-indicateur-fenetre svg.hf-svg').length > 0);
         const r = await page.evaluate(() => [...document.querySelectorAll('.hf-indicateur-fenetre svg.hf-svg')].map(s => {
           const ids = (s.getAttribute('aria-labelledby') || '').split(' ').filter(Boolean);
@@ -113,13 +127,13 @@ test('fenêtres « i » : clavier, contenu de l’année, données accessibles, 
     });
     await t.test('la fenêtre suit l’année ; le reste à charge par décile reste celui de 2023', async () => {
       await page.getByRole('button', { name: '2021', exact: true }).click();
-      await page.locator('[data-tuile="csbm"]').click();
+      await page.locator('.hf-sous-titre-info').click();
       await page.getByRole('dialog').waitFor();
       assert.match(await page.locator('.hf-indicateur-fenetre .chiffre-libelle').first().textContent(), /^2021/);
+      await page.locator('[data-info-rubrique="donnees"]').click();
       assert.match(await page.locator('.hf-indicateur-fenetre .hf-graphique-titre').first().textContent(), /2021/);
       await page.keyboard.press('Escape');
-      await page.locator('[data-tuile="reste_a_charge"]').click();
-      await page.getByRole('dialog').waitFor();
+      await ouvrirFenetre(page, 'reste_a_charge');
       assert.match(await page.locator('.hf-indicateur-fenetre .hf-graphique-titre').first().textContent(), /2023/);
       await page.keyboard.press('Escape');
       await page.getByRole('button', { name: '2025', exact: true }).click();
@@ -129,7 +143,7 @@ test('fenêtres « i » : clavier, contenu de l’année, données accessibles, 
         await choisirStyle(page, style === 'Éditorial' ? 'editorial' : 'sobre');
         await page.waitForTimeout(300);
         for (const tuile of TUILES) {
-          await page.locator(`[data-tuile="${tuile}"]`).click();
+          await ouvrirFenetre(page, tuile);
           await page.waitForFunction(() => document.querySelectorAll('.hf-indicateur-fenetre svg.hf-svg').length > 0);
           // tableaux des données dépliés, pour qu'ils soient contrôlés aussi
           await page.evaluate(() => document.querySelectorAll('.hf-indicateur-fenetre details').forEach(d => { d.open = true; }));

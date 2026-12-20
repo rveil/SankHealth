@@ -181,7 +181,9 @@ test('lien « Signaler un problème » de la fiche et de la fenêtre « i » : c
     }
     // fenêtre « i » d'une tuile
     const { page, contexte } = await ouvrir(env, { viewport: { width: 1440, height: 900 } });
-    await page.getByRole('button', { name: 'À propos : ONDAM' }).click();
+    // version 0.79.0 : fenêtre ouverte par l'adresse, rubrique « Méthode et sources »
+    await page.goto(env.adresse + '?panneau=info-ondam&rubrique=sources');
+    await page.getByRole('dialog').waitFor();
     const l = page.locator('.hf-fenetre .hf-signaler a');
     assert.equal(await l.textContent(), 'Signaler un problème sur cet indicateur');
     const mailto = page.waitForEvent('request', { predicate: r => r.url().startsWith('mailto:'), timeout: 3000 });

@@ -105,6 +105,15 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
     });
 
     await t.test('périmètre, bandeau et filtres inactifs', async () => {
+      // version 0.79.0 : le texte du périmètre (montant de l'année) est dans la rubrique « Définition » de sa fenêtre
+      const texteDuPerimetre = async () => {
+        await page.locator('.hf-sous-titre-info').click();
+        await page.getByRole('dialog').waitFor();
+        const texte = await page.locator('.hf-info-perimetre').textContent();
+        await page.keyboard.press('Escape');
+        await page.getByRole('dialog').waitFor({ state: 'detached' });
+        return texte;
+      };
       assert.equal(await page.locator('.hf-bandeau').count(), 0);
       await puce('ONDAM').click();
       assert.match(await page.locator('.hf-sous-titre').textContent(), /ONDAM/);
@@ -114,7 +123,7 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       assert.ok(!(await menu('off').isDisabled()), 'filtre des postes actif en ONDAM');
       assert.equal(await page.locator('[data-bascule="off"][role="button"]').count(), 0, 'détail sans objet en ONDAM : titre simple');
       assert.match(await page.locator('.hf-diagramme').textContent(), /Régimes obligatoires d’assurance maladie/, 'financeur de la vue ONDAM');
-      assert.match(await page.locator('.hf-sous-titre').textContent(), new RegExp(md(AG[DEF].ondam.valeur).source + ' en ' + DEF), 'ONDAM de l’année dans le bandeau');
+      assert.match(await texteDuPerimetre(), new RegExp(md(AG[DEF].ondam.valeur).source + ' en ' + DEF), 'ONDAM de l’année dans le bandeau');
       await puce('2024').click();
       assert.equal(await noeud('ecart_arrondi_ondam').count(), 1, 'écart d’arrondi des sous-objectifs 2024 affiché');
       await puce(DEF).click();
@@ -122,11 +131,11 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       await puce('DCSi').click();
       assert.equal(await noeud('entreprises').count(), 1, 'financeur Entreprises en DCSi');
       assert.equal(await noeud('ij').count(), 0, 'indemnités journalières hors DCSi');
-      assert.match(await page.locator('.hf-sous-titre').textContent(), new RegExp(md(AG[DEF].dcsi.valeur).source + ' en ' + DEF));
+      assert.match(await texteDuPerimetre(), new RegExp(md(AG[DEF].dcsi.valeur).source + ' en ' + DEF));
       assert.ok(!(await menu('fin').isDisabled()), 'filtre financeur actif en DCSi');
       assert.ok(await menu('dest').isDisabled(), 'filtre destination inactif en DCSi');
       await puce('2021').click();
-      assert.match(await page.locator('.hf-sous-titre').textContent(), new RegExp(md(AG['2021'].dcsi.valeur).source + ' en 2021'), 'montant du bandeau DCSi selon l’année');
+      assert.match(await texteDuPerimetre(), new RegExp(md(AG['2021'].dcsi.valeur).source + ' en 2021'), 'montant du bandeau DCSi selon l’année');
       await puce(DEF).click();
       await puce('CSBM').click();
       assert.equal(await page.locator('.hf-bandeau').count(), 0);

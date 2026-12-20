@@ -1,0 +1,12 @@
+categorie;RAC AMC (en euros, par ménage);Primes de complémentaire santé (en euros, par ménage);Financement de l'AMO, hors TSA (en euros, par ménage);dont cotisations sociales maladie (en euros, par ménage);dont CSG et CRDS (en euros, par ménage);dont prélèvements indirects, hors TSA (en euros, par ménage);Revenu disponible avant financement de l'AMC (en euros, par ménage);Taux d'effort en RAC AMC et primes (en % du revenu disponible avant financement de l'AMC);Revenu disponible avant financement de l'AMO et de l'AMC (en euros, par ménage);RAC AMC (en % du revenu disponible avant financement de l'AMO et de l'AMC);Primes de complémentaire santé (en % du revenu disponible avant financement de l'AMO et de l'AMC);Financement de l'AMO, hors TSA (en % du revenu disponible avant financement de l'AMO et de l'AMC);Taux d'effort (en % du revenu disponible avant financement de l'AMO et de l'AMC)
+Ensemble;312.46;1267.72;5373.83;2136.05;1602.67;1635.1;44541.56;3.55;48280.28;0.65;2.63;11.13;14.4
+D1;170.08;528.51;1395.08;192.87;149.97;1052.24;15191.83;4.6;15534.67;1.09;3.4;8.98;13.48
+D2;219.28;908.78;2024.73;447.27;443.92;1133.53;22869.23;4.93;23760.43;0.92;3.82;8.52;13.27
+D3;248.82;1205.5;2643.83;656.22;732.92;1254.69;27813.15;5.23;29202.28;0.85;4.13;9.05;14.03
+D4;246.52;1247.13;3187.34;874.93;945.21;1367.2;31750.77;4.7;33570.91;0.73;3.71;9.49;13.94
+D5;274.48;1321.75;3887.51;1267.87;1159.39;1460.25;36396.66;4.39;38823.92;0.71;3.4;10.01;14.12
+D6;331.31;1392.08;4677.2;1609.86;1424.64;1642.69;41596.19;4.14;44630.7;0.74;3.12;10.48;14.34
+D7;337.24;1428.79;5547.26;2043.07;1768.07;1736.13;46806.35;3.77;50617.48;0.67;2.82;10.96;14.45
+D8;364.62;1496;6906.8;2767.15;2197.38;1942.27;53648.35;3.47;58612.88;0.62;2.55;11.78;14.96
+D9;411.32;1575.86;8951.85;4036.27;2777.26;2138.32;65199.44;3.05;72012.97;0.57;2.19;12.43;15.19
+D10;543.62;1625.33;15327.5;7902.5;4692.23;2732.77;109206.2;1.99;121800.94;0.45;1.33;12.58;14.36
