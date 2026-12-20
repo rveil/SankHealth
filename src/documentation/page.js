@@ -10,6 +10,8 @@ import { citer } from './citation.js';
 import { construireSommaire, reconstruireSommaire, ouvrirDetails } from './sommaire.js';
 import { rendreOngletChiffres, rendreSyntheseOnglets, installerOnglets } from './sources-onglets.js';
 import { ONGLETS_CHIFFRES } from '../sources-methodes.js';
+import { assemblerCartographie, rendreSchema, rendreTableau, rendreFlux, rendreNonUtilisees } from './cartographie.js';
+import { assemblerPlan, rendrePlan } from './plan-site.js';
 import { baliserSigles } from './sigles.js';
 import { installerRecherche } from './recherche-glossaire.js';
 
@@ -38,12 +40,24 @@ function ajusterBandeau() {
 ajusterBandeau();
 addEventListener('resize', ajusterBandeau);
 
+// Espaces insécables de la typographie française (version 0.80) dans les
+// textes générés des pages nouvelles : avant « : ; ? ! » et à l'intérieur des guillemets.
+function insecables(zone) {
+  const marche = document.createTreeWalker(zone, NodeFilter.SHOW_TEXT);
+  for (let n = marche.nextNode(); n; n = marche.nextNode()) {
+    const t = n.nodeValue.replace(/ ([:;?!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
+    if (t !== n.nodeValue) n.nodeValue = t;
+  }
+}
+const ZONES_TYPOGRAPHIE = /^(plan|carto-|contenu-|derivees|non-controlees|verifications-liste)/;
+
 function remplir(id, contenu) {
   const zone = document.getElementById(id);
   if (!zone) return;
   zone.textContent = '';
   zone.append(...[contenu].flat().filter(Boolean));
   zone.removeAttribute('aria-busy');
+  if (ZONES_TYPOGRAPHIE.test(id)) insecables(zone);
 }
 
 try {
@@ -73,6 +87,16 @@ try {
       remplir('verifications-liste', rendreVerifications(r.verifications, r.sources));
     }
   }
+  // cartographie des données et plan du site (version 0.80)
+  if (document.getElementById('carto-tableau')) {
+    try { donnees.carte = donnees.carte || await lireParHttp()('carte.json'); } catch { /* cartographie sans la carte */ }
+    const c = assemblerCartographie(donnees);
+    remplir('carto-schema', rendreSchema(c));
+    remplir('carto-tableau', rendreTableau(c));
+    remplir('carto-flux', rendreFlux(c));
+    remplir('carto-non-utilisees', rendreNonUtilisees(c));
+  }
+  if (document.getElementById('plan')) remplir('plan', rendrePlan(assemblerPlan(donnees)));
   if (document.getElementById('ecarts-texte')) {
     const e = assemblerEcarts(donnees);
     remplir('ecarts-texte', rendreEcarts(e));

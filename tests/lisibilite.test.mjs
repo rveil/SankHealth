@@ -7,6 +7,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { SAUT, demarrer, ouvrir, dessinAJour, gesteTactile, debordement } from './navigateur.mjs';
+import { PAGES_DOC } from '../src/documentation/pages.js';
 
 const TELEPHONE = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 };
 const TAILLES = [
@@ -196,10 +197,10 @@ test('documentation à 390 px : bandeau figé sur une ligne, onglet de la page v
   try {
     const contexte = await env.navigateur.newContext(TELEPHONE);
     const page = await contexte.newPage();
-    for (const doc of ['lisez-moi', 'guide', 'sources-et-methodes', 'limites', 'glossaire', 'ecarts', 'versions', 'a-propos', 'retours']) {
+    for (const doc of PAGES_DOC.map(p => p.fichier.replace('.html', ''))) {
       await page.goto(`${env.adresse}${doc}.html`);
       const liens = await page.evaluate(() => [...document.querySelectorAll('.doc-nav a')].map(a => { const r = a.getBoundingClientRect(); return [a.textContent.trim(), r.left, r.right, a.getAttribute('aria-current')]; }));
-      assert.equal(liens.length, 9); // « Glossaire » depuis la version 0.74
+      assert.equal(liens.length, PAGES_DOC.length); // onze pages depuis la version 0.80
       const courant = liens.find(l => l[3] === 'page');
       assert.ok(courant && courant[1] >= 0 && courant[2] <= 390, `${doc} : onglet de la page visible (${courant && courant[1]}–${courant && courant[2]})`);
       // une seule ligne d'onglets, que l'on fait défiler

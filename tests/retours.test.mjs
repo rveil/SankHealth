@@ -11,7 +11,8 @@ import { technique } from '../src/documentation/retours.js';
 import { SAUT, demarrer, ouvrir } from './navigateur.mjs';
 
 const ARROBASE = String.fromCharCode(64);
-const PAGES = ['lisez-moi', 'guide', 'sources-et-methodes', 'limites', 'glossaire', 'ecarts', 'versions', 'retours', 'a-propos'];
+import { PAGES_DOC } from '../src/documentation/pages.js';
+const PAGES = PAGES_DOC.map(p => p.fichier.replace('.html', ''));
 
 test('adresse assemblée : alias dédié, jamais écrite en clair dans le dépôt servi', () => {
   assert.match(destinataire(), /^[\w.]+\+sankhealth@gmail\.com$/);
@@ -19,16 +20,18 @@ test('adresse assemblée : alias dédié, jamais écrite en clair dans le dépô
   for (const f of servis) assert.ok(!lireTexte(f).includes('sankhealth' + ARROBASE), `${f} : adresse en clair`);
 });
 
-test('libellé « Contacter l’auteur » : onglets des pages, pied du diagramme, titre et h1', () => {
+// Version 0.80 : « Contact » dans la barre et le pied, « Contacter l’auteur » en titre.
+test('libellé « Contacter l’auteur » : « Contact » dans les onglets et le pied, titre et h1 complets', () => {
   for (const p of PAGES) {
     const h = lireTexte(p + '.html');
-    assert.match(h, /<a href="retours\.html"( aria-current="page")?>Contacter l’auteur<\/a>/, p);
+    assert.match(h, /<a href="retours\.html"( aria-current="page")?>Contact<\/a>/, p);
     assert.doesNotMatch(h, /<a href="retours\.html"[^>]*>Retours<\/a>/, p);
   }
   const r = lireTexte('retours.html');
   assert.match(r, /<title>Contacter l’auteur — /);
   assert.match(r, /<h1>Contacter l’auteur<\/h1>/);
-  assert.match(lireTexte('src/interface/pied.js'), />Contacter l’auteur<\/a>/);
+  assert.equal(PAGES_DOC.find(p => p.fichier === 'retours.html').court, 'Contact');
+  assert.match(lireTexte('src/interface/pied.js'), /PAGES_DOC\.map/);
   // trois parties en chapitres, avec leurs ancres ; signature seule
   assert.deepEqual([...r.matchAll(/<section class="chapitre" id="([^"]+)"[^>]*>\s*<h2 id="[^"]+">([^<]+)<\/h2>/g)].map(m => [m[1], m[2]]),
     [['signaler-un-probleme', 'Signaler un problème'], ['soumettre-une-idee', 'Soumettre une idée'], ['autres-demandes', 'Autres demandes']]);

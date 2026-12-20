@@ -311,7 +311,7 @@ export function decrireChemin(chemin, donnees) {
 }
 
 // Années couvertes par un enregistrement.
-function anneesDe(enr, anneeChemin) {
+export function anneesDe(enr, anneeChemin) {
   if (anneeChemin) return [String(anneeChemin)];
   if (enr.par_annee) return Object.keys(enr.par_annee).sort();
   return enr.annee != null ? [String(enr.annee)] : [];

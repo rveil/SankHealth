@@ -200,11 +200,11 @@ test('page « Glossaire » : générée depuis les données, trois chapitres, or
   assert.equal(new Set(ancres).size, ancres.length, 'ancres uniques');
   for (const a of ['csbm', 'reste-a-charge', 'statut-estime']) assert.ok(ancres.includes(a), a);
   assert.doesNotMatch(h, /Cnam/);
-  // onglet après « Écarts et incohérences » (version 0.74.2, décision de l'auteur), partout
-  for (const p of ['lisez-moi', 'guide', 'sources-et-methodes', 'limites', 'glossaire', 'ecarts', 'versions', 'retours', 'a-propos']) {
-    assert.match(lireTexte(p + '.html'), /Limites générales<\/a><\/li><li><a href="ecarts\.html"( aria-current="page")?>Écarts et incohérences<\/a><\/li><li><a href="glossaire\.html"( aria-current="page")?>Glossaire<\/a><\/li><li><a href="versions\.html"/, p);
+  // onglet « Glossaire » après « Écarts », en tête de son groupe (versions 0.74.2 et 0.80), partout
+  for (const p of ['lisez-moi', 'guide', 'sources-et-methodes', 'cartographie', 'limites', 'glossaire', 'plan-du-site', 'ecarts', 'versions', 'retours', 'a-propos']) {
+    assert.match(lireTexte(p + '.html'), /<a href="ecarts\.html"( aria-current="page")?>Écarts<\/a><\/li><li class="doc-nav-groupe"><a href="glossaire\.html"( aria-current="page")?>Glossaire<\/a><\/li><li><a href="plan-du-site\.html"/, p);
   }
-  assert.match(lireTexte('src/interface/pied.js'), /<a href="ecarts\.html">Écarts et incohérences<\/a><a href="glossaire\.html">Glossaire<\/a><a href="versions\.html">/);
+  assert.match(lireTexte('src/interface/pied.js'), /PAGES_DOC\.map/);
 });
 
 test('entrée « amont » (version 0.74.2) : vocabulaire de l’outil, renvois croisés avec « aval »', () => {

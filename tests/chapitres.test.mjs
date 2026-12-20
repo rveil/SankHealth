@@ -13,7 +13,8 @@ import { limitesParChapitre, ancreLimite } from '../src/limites-chapitres.js';
 import { grouperParOrganisme, SEUIL_ORGANISME } from '../src/documentation/rendu.js';
 import { assemblerSourcesMethodes } from '../src/sources-methodes.js';
 
-const PAGES = ['lisez-moi', 'guide', 'sources-et-methodes', 'limites', 'glossaire', 'ecarts', 'versions', 'retours', 'a-propos'];
+import { PAGES_DOC } from '../src/documentation/pages.js';
+const PAGES = PAGES_DOC.map(p => p.fichier.replace('.html', ''));
 const L = lireJson('data/textes.json').limites;
 const slug = t => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 

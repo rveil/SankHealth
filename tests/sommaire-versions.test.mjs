@@ -10,7 +10,8 @@ import { SAUT, demarrer } from './navigateur.mjs';
 import { analyserJournal, grouperEtapes, periode, lireDate, journalEnHtml } from '../src/documentation/journal.js';
 
 // « Contacter l'auteur » (retours.html) a son sommaire depuis la version 0.74 (trois chapitres)
-const AVEC_SOMMAIRE = ['lisez-moi', 'guide', 'sources-et-methodes', 'limites', 'glossaire', 'ecarts', 'versions', 'a-propos', 'retours'];
+import { PAGES_DOC } from '../src/documentation/pages.js';
+const AVEC_SOMMAIRE = PAGES_DOC.map(p => p.fichier.replace('.html', ''));
 const TOUTES = AVEC_SOMMAIRE;
 const TELEPHONE = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 };
 const ETAPES = lireJson('data/etapes-versions.json').etapes;
@@ -18,20 +19,18 @@ const JOURNAL = analyserJournal(lireTexte('JOURNAL.md'));
 
 // ---- Libellés ----
 
-test('libellés « Guide d’utilisation » et « Limites générales » : onglets, titres, pied du diagramme', () => {
+// Version 0.80 : noms courts dans la barre (« Guide », « Limites »…), titres complets en tête de page.
+test('libellés « Guide d’utilisation » et « Limites générales » : noms courts dans la barre, titres complets', () => {
   for (const p of TOUTES) {
     const h = lireTexte(p + '.html');
     const nav = /<nav class="doc-nav"[\s\S]*?<\/nav>/.exec(h)[0];
-    assert.match(nav, /<a href="guide\.html"( aria-current="page")?>Guide d’utilisation<\/a>/, p);
-    assert.match(nav, /<a href="limites\.html"( aria-current="page")?>Limites générales<\/a>/, p);
-    // aucun lien vers ces pages ne porte l'ancien libellé seul
-    assert.doesNotMatch(h, /<a href="guide\.html[^"]*">Guide<\/a>|<a href="limites\.html">Limites<\/a>/, p);
+    assert.match(nav, /<a href="guide\.html"( aria-current="page")?>Guide<\/a>/, p);
+    assert.match(nav, /<a href="limites\.html"( aria-current="page")?>Limites<\/a>/, p);
   }
   assert.match(lireTexte('guide.html'), /<title>Guide d’utilisation — [^<]+<\/title>[\s\S]*<h1>Guide d’utilisation<\/h1>/);
   assert.match(lireTexte('limites.html'), /<title>Limites générales — [^<]+<\/title>[\s\S]*<h1>Limites générales<\/h1>/);
-  const pied = lireTexte('src/interface/pied.js');
-  assert.match(pied, /<a href="guide\.html">Guide d’utilisation<\/a>/);
-  assert.match(pied, /<a href="limites\.html">Limites générales<\/a>/);
+  // pied du diagramme : la même liste de pages (noms courts)
+  assert.match(lireTexte('src/interface/pied.js'), /PAGES_DOC\.map/);
   assert.match(lireTexte('src/interface/aide.js'), /<a href="guide\.html">Guide d’utilisation<\/a>/);
 });
 
