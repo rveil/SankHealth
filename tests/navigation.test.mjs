@@ -24,7 +24,8 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
     await t.test('l’adresse restaure l’état au chargement', async () => {
       await page.goto(env.adresse + '?annee=2023&perimetre=dcsi&financeur=menages&style=editorial');
       await page.waitForSelector('[data-noeud]');
-      assert.ok(await enfonce('2023') && await enfonce('DCSi') && (await page.locator('[data-filtre="style"] .hf-filtre-valeur').textContent()).trim() === 'Éditorial');
+      // l'année : puces, ou liste quand un filtre est actif (barre chargée, version 0.78.0)
+      assert.ok((await page.locator('#hf-annee').inputValue()) === '2023' && await enfonce('DCSi') && (await page.locator('[data-filtre="style"] .hf-filtre-valeur').textContent()).trim() === 'Éditorial');
       assert.equal(await page.locator('.hf-root').getAttribute('data-style'), 'editorial');
       assert.match(await page.locator('.hf-filtre').textContent(), /Vue filtrée.*Ménages.*% de la DCSi 2023/s);
     });

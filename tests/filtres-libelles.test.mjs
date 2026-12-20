@@ -27,7 +27,9 @@ test('filtres : nom long tronqué, libellé du menu sur une ligne, barre de mêm
         await filtrer(page, cle, id);
         const m = await mesure();
         assert.deepEqual(m.titres, [1, 1, 1], `${w} px, ${id} : libellés des menus sur une ligne`);
-        if (w > 767) assert.ok(Math.abs(m.barre - avant.barre) < 1, `${w} px, ${id} : hauteur de la barre ${avant.barre} → ${m.barre}`);
+        // version 0.78.0 : à 1024 px, l'année et « Comparer à » occupent la barre ; un filtre actif peut la faire passer sur deux lignes
+        if (w > 1024) assert.ok(Math.abs(m.barre - avant.barre) < 1, `${w} px, ${id} : hauteur de la barre ${avant.barre} → ${m.barre}`);
+        else if (w > 767) assert.ok(m.barre < 2 * avant.barre + 1, `${w} px, ${id} : hauteur de la barre ${avant.barre} → ${m.barre}`);
         await filtrer(page, cle, '');
       }
       // les trois à la fois : libellés sur une ligne, menus de même hauteur
@@ -52,8 +54,10 @@ test('filtres : nom long tronqué, libellé du menu sur une ligne, barre de mêm
 });
 
 // Version 0.72.0 : sur ordinateur (dès 1024 px), la barre Filtrer / Apparence / Diffuser tient sur une
-// ligne, avec trois filtres aux noms les plus longs et une comparaison active.
-test('barre d’outils : une seule ligne à 1440, 1280 et 1024 px, trois filtres longs et comparaison, dans les quatre styles', { skip: SAUT, timeout: 400000 }, async t => {
+// ligne, avec trois filtres aux noms les plus longs et une comparaison active. Version 0.78.0 : l'année
+// et « Comparer à » rejoignent la barre (décision de l'auteur) ; sans filtre, une ligne ; avec trois
+// filtres longs, deux lignes au plus, aucun bouton coupé.
+test('barre d’outils : une ligne sans filtre, deux au plus avec trois filtres longs et comparaison, à 1440, 1280 et 1024 px, dans les quatre styles', { skip: SAUT, timeout: 400000 }, async t => {
   const env = await demarrer(t);
   if (!env) return;
   try {
@@ -71,12 +75,24 @@ test('barre d’outils : une seule ligne à 1440, 1280 et 1024 px, trois filtres
         const coupes = [...o.querySelectorAll('.hf-filtre-bouton')].filter(b => b.scrollWidth > b.clientWidth + 1).map(b => b.textContent);
         return { lignes: hauts.size, h: R.height, dehors, coupes };
       });
-      assert.equal(m.lignes, 1, `${style} ${w} px : une ligne`);
-      assert.ok(m.h < 45, `${style} ${w} px : hauteur ${m.h}`);
+      assert.ok(m.lignes <= 2, `${style} ${w} px : ${m.lignes} lignes`);
+      assert.ok(m.h < 90, `${style} ${w} px : hauteur ${m.h}`);
       assert.deepEqual(m.dehors, [], `${style} ${w} px : rien hors de la barre`);
       assert.deepEqual(m.coupes, [], `${style} ${w} px : aucun bouton coupé`);
       assert.equal(await page.locator('.hf-plein-ecran').getAttribute('aria-label'), 'Plein écran');
       assert.equal(await page.locator('#hf-titre-diffuser').textContent(), 'Diffuser', 'intitulé lu par les lecteurs d’écran');
+      // sans filtre, avec la comparaison : une seule ligne
+      await page.goto(env.adresse + `?comparer=2021${style === 'sobre' ? '' : '&style=' + style}`);
+      await page.waitForSelector('.hf-comparaison');
+      const n = await page.evaluate(() => {
+        const o = document.querySelector('.hf-outils');
+        const e = [...o.querySelectorAll('.hf-filtre-menu, .hf-annees, .hf-outils-fin .hf-outil, .hf-menu > button')].filter(x => x.getBoundingClientRect().width);
+        const R = o.getBoundingClientRect();
+        return { dehors: e.filter(x => x.getBoundingClientRect().bottom > R.top + 44).length, h: R.height };
+      });
+      // à 1024 px, avec la comparaison, deux lignes sont admises (l'année occupe la barre)
+      if (w > 1024) { assert.equal(n.dehors, 0, `${style} ${w} px, sans filtre : une ligne`); assert.ok(n.h < 45, `${style} ${w} px, sans filtre : hauteur ${n.h}`); }
+      else assert.ok(n.h < 90, `${style} ${w} px, sans filtre : hauteur ${n.h}`);
       assert.equal(await debordement(page), 0);
       await contexte.close();
     }

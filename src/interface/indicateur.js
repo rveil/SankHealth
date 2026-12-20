@@ -111,7 +111,7 @@ export function contenuIndicateur(app, tuile) {
 export const GROUPES_ONGLETS = [
   { titre: 'Par agrégats de dépenses', ids: ['agregats', 'csbm', 'ondam', 'dcsi'] },
   { titre: 'Par finalités', ids: ['pathologies'] },
-  { titre: 'Par métier', ids: ['professions'] },
+  { titre: 'Par offreur de soins', ids: ['professions'] },
   { titre: 'Autres indicateurs clés', ids: ['reste_a_charge', 'importations'] },
 ];
 export const ONGLETS_INFO = [

@@ -98,12 +98,12 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
    indicateurs clés » (reste à charge, importations) ; petits intitulés, séparateurs fins */
 .hf-famille { display: flex; flex-direction: column; min-width: 0; border-right: 1px solid var(--line); }
 .hf-famille.agregats { flex: 3 1 0; }
-/* « Par finalités » et « Par métier » (version 0.75.0) : groupes d'une tuile, à la largeur de leur
-   contenu (case, bouton « i », intitulé), pour qu'aucun élément ne chevauche son voisin */
-.hf-famille.finalites, .hf-famille.metiers { flex: 0 0 auto; }
-.hf-famille.indicateurs { flex: 1.9 1 0; }
-.hf-famille-intitule { padding: 3px 12px 0; font-size: 11px; line-height: 13px; min-height: 16px; box-sizing: border-box; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
-.hf-famille.agregats .hf-famille-intitule { padding-left: 24px; }
+/* version 0.78.0 (décision de l'auteur) : toutes les cases du bandeau ont la même largeur ; chaque
+   famille prend autant de parts que de cases (familles « Par finalités » et « Par offreur de soins ») */
+.hf-famille.finalites { flex: 1 1 0; }
+.hf-famille.offreurs { flex: var(--hf-cases, 1) 1 0; }
+.hf-famille.indicateurs { flex: 2 1 0; }
+.hf-famille-intitule { padding: 3px 12px 0; font-size: 11px; line-height: 13px; min-height: 16px; box-sizing: border-box; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .hf-pourquoi { border: 0; background: none; padding: 0; font: inherit; font-size: 11px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
 .hf-pourquoi:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .hf-perimetres, .hf-famille-tuiles { display: flex; flex: 1; min-width: 0; }
@@ -111,25 +111,20 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-indicateurs .hf-famille .hf-indicateur { padding-top: 1px; }
 .hf-famille .hf-indicateur + .hf-indicateur { border-left: 1px dotted var(--line); }
 @media (min-width: 1440px) { .hf-famille.indicateurs .libelle > span { white-space: nowrap; } }
-.hf-famille.agregats .hf-indicateur:first-child { padding-left: 24px; }
-/* écran moyen (1101 à 1439 px) : ces deux groupes se resserrent (sans « Par », sans sous-titre),
-   pour laisser aux agrégats et aux autres indicateurs la largeur de leur libellé */
-@media (min-width: 1101px) and (max-width: 1439px) {
-  .hf-famille.finalites .hf-indicateur, .hf-famille.metiers .hf-indicateur { padding-left: 8px; padding-right: 6px; }
-  .hf-famille.finalites .hf-famille-intitule, .hf-famille.metiers .hf-famille-intitule { padding-left: 8px; padding-right: 6px; }
-  .hf-famille.finalites .hf-par, .hf-famille.metiers .hf-par { display: none; }
-  .hf-famille.finalites .hf-indicateur .detail, .hf-famille.metiers .hf-indicateur .detail { display: none; }
-  .hf-famille.finalites .hf-choix, .hf-famille.metiers .hf-choix { padding-left: 6px; padding-right: 6px; }
-  .hf-famille.finalites .hf-indicateur .libelle, .hf-famille.metiers .hf-indicateur .libelle, .hf-famille.indicateurs .hf-indicateur .libelle { gap: 4px; }
-  .hf-famille.indicateurs .hf-indicateur { padding-left: 8px; padding-right: 6px; }
-  .hf-famille.indicateurs .hf-famille-intitule { padding-left: 8px; }
-}
-@media (min-width: 1101px) and (max-width: 1439px) { .hf-famille.indicateurs { flex: 1.4 1 0; } .hf-famille.indicateurs .libelle > span { line-height: 12px; } }
-@media (min-width: 1101px) and (max-width: 1239px) {
+/* toutes les cases ont le même espace intérieur : la première est alignée sur la marge de la page */
+.hf-indicateurs { padding-left: 0; }
+/* écrans moyens et tablettes : intitulés et libellés resserrés, sans « Par » */
+@media (max-width: 1439px) {
+  .hf-famille-intitule { letter-spacing: .02em; }
+  .hf-famille.offreurs .hf-par { display: none; }
+  .hf-famille .hf-indicateur { padding-left: 9px; padding-right: 7px; }
+  .hf-famille-intitule { padding-left: 9px; padding-right: 6px; }
   .hf-famille.indicateurs .hf-indicateur .libelle { flex-wrap: wrap; }
-  .hf-famille.agregats .hf-famille-intitule { letter-spacing: 0; }
-  .hf-famille.indicateurs .hf-indicateur .valeur { white-space: nowrap; }
-  .hf-famille.indicateurs { flex: 1.9 1 0; }
+  .hf-famille.indicateurs .libelle > span { line-height: 12px; }
+}
+@media (max-width: 1100px) {
+  .hf-famille-intitule { letter-spacing: 0; }
+  .hf-famille.finalites .hf-par { display: none; }
 }
 .hf-indicateur .libelle, .hf-annees .libelle {
   display: flex; align-items: center; min-height: 24px;
@@ -144,10 +139,14 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-choix::after { content: ''; position: absolute; inset: 0 0 -3px; }
 .hf-root .hf-choix:focus-visible { outline: none; }
 .hf-choix:focus-visible::after { outline: 2px solid var(--focus); outline-offset: -3px; }
-.hf-annees { flex: none; display: flex; flex-direction: column; padding: 7px 24px 6px 16px; border-bottom: 3px solid transparent; }
+/* année et comparaison (version 0.78.0) : au centre de la barre d'outils, sur une ligne */
+.hf-annees { flex: none; display: flex; flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 4px 8px; padding: 0; margin: 0 auto; }
+.hf-annees .libelle { min-height: 0; }
 .hf-annees .hf-puces { min-height: 26px; align-items: center; }
-.hf-annees .hf-puce { padding: 3px 10px; }
-.hf-annees .reglage-note { font-weight: 600; white-space: pre; }
+.hf-annees .hf-puce { padding: 3px 9px; }
+.hf-annees .reglage-note { font-weight: 600; white-space: nowrap; }
+.hf-annees .reglage-note:empty, .hf-annees .reglage-note.vide { display: none; }
+.hf-annees .hf-comparer { margin-top: 0; }
 /* ruban des tuiles et liste des années : téléphone seulement (version 0.71.0) */
 .hf-ruban { display: contents; }
 .hf-annee-liste { display: none; }
@@ -666,7 +665,7 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
   flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 5px 24px;
   background: var(--bg2); border-bottom: 1px solid var(--line);
 }
-.hf-outils-fin { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.hf-outils-fin { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
 .hf-reglages, .hf-bandeau { flex: none; }
 .hf-replier { font-weight: 700; }
 .hf-compte {
@@ -751,15 +750,6 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 /* tablette : les quatre périmètres et leur bouton « i » (24 px) tiennent dans leur tuile */
 @media (min-width: 768px) and (max-width: 1100px) {
   .hf-perimetres .hf-choix { padding: 3px 7px; }
-  /* « Par finalités » et « Par métier » (version 0.75.0) : tuiles serrées, sans sous-titre */
-  .hf-famille.finalites, .hf-famille.metiers { flex: 0.62 1 0; }
-  .hf-famille.finalites .hf-indicateur, .hf-famille.metiers .hf-indicateur { padding-left: 8px; padding-right: 6px; }
-  .hf-famille.finalites .hf-famille-intitule, .hf-famille.metiers .hf-famille-intitule { padding-left: 8px; padding-right: 4px; letter-spacing: 0; font-size: 10px; overflow: hidden; text-overflow: ellipsis; }
-  .hf-famille.finalites .hf-par, .hf-famille.metiers .hf-par { display: none; }
-  .hf-famille.indicateurs .hf-indicateur .libelle { flex-wrap: wrap; }
-  .hf-famille.finalites .hf-choix, .hf-famille.metiers .hf-choix { padding: 3px 5px; }
-  .hf-famille.finalites .hf-indicateur .valeur, .hf-famille.metiers .hf-indicateur .valeur { font-size: 16px; }
-  .hf-famille.finalites .hf-indicateur .detail, .hf-famille.metiers .hf-indicateur .detail { display: none; }
   .hf-indicateur .libelle { gap: 3px; }
   .hf-perimetres .hf-indicateur .libelle { flex-wrap: wrap; }
 }
@@ -1022,8 +1012,6 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
   .hf-entete { padding: 10px 16px; }
   .hf-indicateurs { flex-wrap: wrap; }
   .hf-famille.agregats .hf-indicateur:first-child, .hf-famille.agregats .hf-famille-intitule { padding-left: 16px; }
-  /* l'année passe sous les indicateurs, sur une ligne */
-  .hf-annees { flex: 1 1 100%; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 5px 16px; border-top: 1px solid var(--line); border-bottom: 0; }
   .hf-barre, .hf-barre.filtres, .hf-outils, .hf-legende, .hf-pied, .hf-bandeau { padding-left: 16px; padding-right: 16px; }
   .hf-puces { flex-wrap: wrap; }
   .hf-sources { margin-left: 0; }
@@ -1046,7 +1034,7 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
   .hf-ruban::-webkit-scrollbar { display: none; }
   /* groupes dans le ruban : l'intitulé au-dessus de ses tuiles, serré */
   .hf-famille { flex: none; }
-  .hf-famille.agregats, .hf-famille.finalites, .hf-famille.metiers, .hf-famille.indicateurs { flex: none; }
+  .hf-famille.agregats, .hf-famille.finalites, .hf-famille.offreurs, .hf-famille.indicateurs { flex: none; }
   .hf-famille-intitule { padding: 3px 12px 0; height: 16px; letter-spacing: .06em; }
   .hf-perimetres, .hf-famille-tuiles { flex: 1 0 auto; }
   .hf-ruban .hf-indicateur { flex: none; min-width: 0; padding: 2px 12px 4px; border-bottom-width: 3px; scroll-snap-align: start; }
@@ -1055,7 +1043,7 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
   .hf-ruban .hf-indicateur .libelle { flex-wrap: nowrap; white-space: nowrap; }
   .hf-indicateur .valeur { font-size: 17px; white-space: nowrap; }
   /* année et comparaison : deux listes sur une ligne */
-  .hf-annees { flex-wrap: wrap; gap: 4px 8px; padding-top: 6px; padding-bottom: 6px; }
+  .hf-annees { order: 5; flex: 1 1 100%; flex-wrap: wrap; gap: 4px 8px; margin: 0; }
   .hf-annees .hf-puces { display: none; }
   .hf-annees .reglage-note:not(.decalee) { display: none; }
   .hf-annees .reglage-note.decalee { order: 9; flex: 1 1 100%; }
@@ -1582,8 +1570,7 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
   .hf-ruban .hf-famille .hf-indicateur:last-child { border-right: 1px solid var(--line); }
   /* mêmes marges dans toutes les cases (la première garde l'alignement sur la marge de la page) */
   .hf-ruban .hf-famille .hf-indicateur { padding-left: 10px; padding-right: 8px; }
-  .hf-ruban .hf-famille.agregats .hf-indicateur:first-child { padding-left: 24px; }
-  .hf-ruban .hf-famille-intitule { padding-left: 10px; padding-right: 6px; }
+  .hf-ruban   .hf-ruban .hf-famille-intitule { padding-left: 10px; padding-right: 6px; }
   .hf-ruban .hf-famille.agregats .hf-famille-intitule { padding-left: 24px; }
   .hf-ruban .hf-indicateur .libelle { gap: 4px; }
   .hf-ruban .hf-indicateur .hf-choix { padding-left: 7px; padding-right: 7px; }
@@ -1624,3 +1611,49 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 .hf-effectifs-date { font-weight: 400; color: var(--muted); }
 .hf-effectifs-ecart { margin: 0 0 3px; font-size: 12px; color: var(--accent); }
 .hf-effectifs-table td.hf-effectifs-unite, .hf-effectifs-table td.hf-effectifs-unite:last-child { text-align: left; color: var(--muted); font-size: 12px; white-space: normal; }
+
+/* ---- Année dans la barre d'outils (version 0.78.0) : puces compactes ; liste au téléphone ---- */
+.hf-outils .hf-annees { flex: none; }
+.hf-outils .hf-annees .hf-puces { gap: 3px; }
+@media (max-width: 1699px) {
+  .hf-outils .hf-annees .reglage-note:not(.decalee) { display: none; }
+  .hf-outils .hf-annees .hf-puce { padding: 3px 6px; font-size: 12.5px; }
+}
+@media (min-width: 768px) and (max-width: 1439px) {
+  .hf-outils .hf-annees .libelle { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .hf-outils .hf-annees .hf-comparer label { font-size: 11px; }
+}
+/* filtres inactifs (« Tous ») : sans valeur sous 1700 px, pour laisser place à l'année ; un filtre actif garde sa valeur */
+@media (min-width: 1024px) and (max-width: 1699px) {
+  .hf-section-filtrer .hf-filtre-menu:not(.actif) .hf-filtre-valeur { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+/* de 768 à 1279 px, ou quand un filtre est actif (jusqu'à 1699 px) : l'année en liste, pour garder les filtres lisibles */
+@media (min-width: 1280px) and (max-width: 1699px) {
+  .hf-outils-chargee .hf-annees .hf-puces { display: none; }
+  .hf-outils-chargee .hf-annee-liste { display: inline-block; flex: none; width: auto; padding: 3px 6px; font-weight: 600; }
+}
+/* filtres actifs : titres courts jusqu'à 1699 px ; la barre passe sur deux lignes plutôt que de couper un bouton */
+@media (min-width: 1024px) and (max-width: 1699px) {
+  .hf-outils:has(.hf-filtre-menu.actif) .hf-titre-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .hf-outils:has(.hf-filtre-menu.actif) .hf-titre-court { display: inline; }
+}
+@media (min-width: 1024px) {
+  .hf-outils { flex-wrap: wrap; }
+  .hf-outils .hf-section-filtrer { flex: none; }
+  .hf-outils .hf-section-filtrer .hf-filtre-menu { flex-shrink: 0; }
+}
+@media (min-width: 768px) and (max-width: 1279px) {
+  .hf-outils .hf-annees .hf-puces { display: none; }
+  .hf-outils .hf-annee-liste { display: inline-block; flex: none; width: auto; padding: 3px 6px; font-weight: 600; }
+}
+@media (max-width: 767px) {
+  /* téléphone : l'année et « Comparer à » occupent une ligne de la barre, et passent à la ligne si besoin */
+  .hf-outils .hf-annees { flex: 1 1 100%; flex-wrap: wrap; min-width: 0; }
+  .hf-outils .hf-annees .hf-comparer { min-width: 0; flex-wrap: wrap; }
+}
+/* version 0.78.0 : titres courts des filtres et année sans intitulé jusqu'à 1699 px (l'année occupe la barre) */
+@media (min-width: 1024px) and (max-width: 1699px) {
+  .hf-outils .hf-annees .libelle { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .hf-outils .hf-titre-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .hf-outils .hf-titre-court { display: inline; }
+}
