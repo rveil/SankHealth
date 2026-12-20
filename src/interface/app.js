@@ -33,7 +33,7 @@ import { descriptionVue } from './partager.js';
 import { BarreOutils } from './outils.js';
 import { Pied } from './pied.js';
 import { transitionZoom, transitionFondu } from './transitions.js';
-import { BandeauPerimetre, BandeauVue, BandeauComparaison, BandeConsigne, Scene, Legende } from './zone-diagramme.js';
+import { BandeauPerimetre, SousTitrePerimetre, BandeauVue, BandeauComparaison, BandeConsigne, Scene, Legende } from './zone-diagramme.js';
 import { suivreLaPile, appliquerCran } from './pile.js';
 import { etatDeLAdresse, restaurerLAdresse, completerLAdresse, suivreLAdresse } from './adresse.js';
 import { FenetreColonne } from './arborescence.js';
@@ -782,6 +782,8 @@ export class App extends Component {
         ? { titre: perim.libelle + ' — ' + perim.nom_complet, note: gabarit(perim.note, { montant: fmt(Y[S.perimetre]), annee: S.year }) }
         : null;
     const dePerim = pathos ? PART_PATHOLOGIES : dePerimetre(perim.libelle);
+    // maquettes b1 et b2 (temporaire, docs/maquettes-design/) : sous-titre du périmètre entre le bandeau et la barre d'outils
+    const sousTitre = typeof document !== 'undefined' && /^b[12]$/.test(document.documentElement.dataset.maquette || '');
 
     // Entité choisie (vue d'entité) et filtres actifs
     const vue = this.vue;
@@ -812,10 +814,12 @@ export class App extends Component {
           <h2>${TITRE_SITE}</h2>
           <p>${descriptionVue(this)}${S.impression === 'fiche' ? ' · fiche d’un bloc' : ''}</p>
         </div>
+        ${sousTitre && !S.presentation ? html`<${SousTitrePerimetre} app=${this} bandeau=${bandeau} />` : null}
         <${BarreOutils} app=${this} filtres=${filtres} />
+        ${sousTitre && S.presentation ? html`<${SousTitrePerimetre} app=${this} bandeau=${bandeau} />` : null}
 
 
-        <${BandeauPerimetre} bandeau=${bandeau} pathos=${pathos} />
+        ${sousTitre ? null : html`<${BandeauPerimetre} bandeau=${bandeau} pathos=${pathos} />`}
 
         <${BandeauComparaison} app=${this} />
         <div class="hf-bandes">

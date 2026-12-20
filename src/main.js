@@ -9,10 +9,10 @@ import { definirGlossaire } from './interface/sigles.js';
 const racine = document.getElementById('app');
 
 // Maquettes de design (temporaire, docs/maquettes-design/LISEZMOI.md) :
-// « ?maquette=a », « b », « c » ou « d » charge assets/maquettes.css et marque la
+// « ?maquette=a », « b », « b1 », « b2 », « c » ou « d » charge assets/maquettes.css et marque la
 // racine du document ; sans ce paramètre, rien ne change. Rien n'est conservé.
 const maquette = new URLSearchParams(location.search).get('maquette');
-if (['a', 'b', 'c', 'd'].includes(maquette)) {
+if (['a', 'b', 'b1', 'b2', 'c', 'd'].includes(maquette)) {
   document.documentElement.dataset.maquette = maquette;
   const feuille = document.createElement('link');
   feuille.rel = 'stylesheet'; feuille.href = 'assets/maquettes.css';

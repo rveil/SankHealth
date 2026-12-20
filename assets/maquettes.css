@@ -123,27 +123,27 @@
    plan des commandes teinté et continu (périmètres + barre d'outils : ce qui choisit les données),
    plan de lecture blanc (information, fil d'Ariane, consigne : ce qui explique la vue), puis le
    diagramme ; titre blanc. Année à droite de la barre (sa place de la 0.77.0). */
-:root[data-maquette="b"] .hf-root .hf-indicateurs { background: var(--m-commandes); border-bottom-color: transparent; }
-:root[data-maquette="b"] .hf-root .hf-indicateur.choix:hover { background: color-mix(in srgb, var(--panel) 55%, var(--bg2)); }
-:root[data-maquette="b"] .hf-root .hf-indicateur.choix.actif { background: var(--panel); }
-:root[data-maquette="b"] .hf-root .hf-indicateurs .hf-puce:not([aria-pressed="true"]) { background: var(--panel); border-color: var(--m-bord); }
-:root[data-maquette="b"] .hf-root .hf-outils { background: var(--m-commandes); border-top: 1px dotted var(--line); }
-:root[data-maquette="b"] .hf-root .hf-outils .hf-annees { margin: 0 0 0 auto; }
-:root[data-maquette="b"] .hf-root :is(.hf-consigne, .hf-bandeau-vue, .hf-bandes) { background: var(--m-lecture); }
+:root[data-maquette^="b"] .hf-root .hf-indicateurs { background: var(--m-commandes); border-bottom-color: transparent; }
+:root[data-maquette^="b"] .hf-root .hf-indicateur.choix:hover { background: color-mix(in srgb, var(--panel) 55%, var(--bg2)); }
+:root[data-maquette^="b"] .hf-root .hf-indicateur.choix.actif { background: var(--panel); }
+:root[data-maquette^="b"] .hf-root .hf-indicateurs .hf-puce:not([aria-pressed="true"]) { background: var(--panel); border-color: var(--m-bord); }
+:root[data-maquette^="b"] .hf-root .hf-outils { background: var(--m-commandes); border-top: 1px dotted var(--line); }
+:root[data-maquette^="b"] .hf-root .hf-outils .hf-annees { margin: 0 0 0 auto; }
+:root[data-maquette^="b"] .hf-root :is(.hf-consigne, .hf-bandeau-vue, .hf-bandes) { background: var(--m-lecture); }
 /* rangée d'information : encadré blanc à filet d'accent, plutôt qu'une bande de couleur */
-:root[data-maquette="b"] .hf-root .hf-principal > .hf-bandeau:not(.hf-comparaison) { background: var(--m-lecture); box-shadow: inset 4px 0 0 var(--accent); }
+:root[data-maquette^="b"] .hf-root .hf-principal > .hf-bandeau:not(.hf-comparaison) { background: var(--m-lecture); box-shadow: inset 4px 0 0 var(--accent); }
 /* plan de lecture d'un seul tenant : filets pointillés à l'intérieur, filet plein en bas */
-:root[data-maquette="b"] .hf-root .hf-bandes > .hf-bandeau-vue { border-bottom: 1px dotted var(--line); }
-:root[data-maquette="b"] .hf-root .hf-principal > .hf-bandeau:not(.hf-comparaison) { border-bottom: 1px dotted var(--line); }
+:root[data-maquette^="b"] .hf-root .hf-bandes > .hf-bandeau-vue { border-bottom: 1px dotted var(--line); }
+:root[data-maquette^="b"] .hf-root .hf-principal > .hf-bandeau:not(.hf-comparaison) { border-bottom: 1px dotted var(--line); }
 /* plein écran : la ligne du titre appartient au plan de lecture */
-:root[data-maquette="b"] .hf-root.presentation:not(.commandes-visibles) .hf-outils { background: var(--m-lecture); border-top: 0; }
+:root[data-maquette^="b"] .hf-root.presentation:not(.commandes-visibles) .hf-outils { background: var(--m-lecture); border-top: 0; }
 /* groupe flottant : une carte (fond, contour, ombre légère), lisible au-dessus des flux */
-:root[data-maquette="b"] .hf-root .hf-zoom-flottant,
+:root[data-maquette^="b"] .hf-root .hf-zoom-flottant,
 :root[data-maquette="c"] .hf-root .hf-zoom-flottant {
   padding: 3px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
 }
 @media (min-width: 1101px) and (min-height: 601px) {
-  :root[data-maquette="b"] .hf-root .hf-dessin > .hf-diagramme,
+  :root[data-maquette^="b"] .hf-root .hf-dessin > .hf-diagramme,
   :root[data-maquette="c"] .hf-root .hf-dessin > .hf-diagramme { margin-right: 52px; }
 }
 
@@ -166,7 +166,7 @@
 
 /* bandeau de comparaison d'années : il explique la vue, il suit donc le plan de lecture */
 :root[data-maquette="a"] .hf-root .hf-bandeau.hf-comparaison { background: var(--bg2); }
-:root[data-maquette="b"] .hf-root .hf-bandeau.hf-comparaison,
+:root[data-maquette^="b"] .hf-root .hf-bandeau.hf-comparaison,
 :root[data-maquette="c"] .hf-root .hf-bandeau.hf-comparaison { background: var(--panel); border-bottom: 1px dotted var(--line); }
 
 /* ================= Option D : fonds alternés inversés =================
@@ -195,3 +195,36 @@
 @media (min-width: 1101px) and (min-height: 601px) {
   :root[data-maquette="d"] .hf-root .hf-dessin > .hf-diagramme { margin-right: 52px; }
 }
+
+/* ================= Options B1 et B2 : B, contour à 3:1, sous-titre du périmètre =================
+   Le sous-titre du périmètre actif (nom en gras, phrase courte, « En savoir plus ») passe entre le
+   bandeau des périmètres et la barre d'outils, sur une ligne de 1024 à 1920 px (deux au plus au
+   téléphone) : il sépare les deux zones de commandes. B1 : encadré blanc à filet bleu ; B2 : bande
+   bleu clair. La consigne et le fil d'Ariane restent sur blanc sous la barre d'outils. */
+:root[data-maquette^="b"]:is([data-maquette="b1"], [data-maquette="b2"]) .hf-root { --m-bord: var(--m-bord-aa); --m-bord-survol: var(--ink); }
+:root[data-maquette^="b"] .hf-root .hf-sous-titre {
+  flex: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; padding: 6px 24px;
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 12.5px; line-height: 18px; color: var(--ink);
+}
+:root[data-maquette="b1"] .hf-root .hf-sous-titre { background: var(--panel); box-shadow: inset 4px 0 0 var(--accent); }
+:root[data-maquette="b2"] .hf-root .hf-sous-titre { background: var(--accentSoft); }
+:root[data-maquette^="b"] .hf-root .hf-sous-titre-texte { flex: 1 1 0; min-width: 0; margin: 0; white-space: nowrap; }
+:root[data-maquette^="b"] .hf-root .hf-sous-titre-texte strong { color: var(--accent); }
+:root[data-maquette^="b"] .hf-root .hf-sous-titre-annee { color: var(--muted); }
+:root[data-maquette^="b"] .hf-root .hf-sous-titre-plus { flex: none; font-size: 12px; white-space: nowrap; }
+:root[data-maquette^="b"] .hf-root .hf-sous-titre-long { flex: 1 1 100%; margin: 2px 0 0; font-size: 12px; line-height: 1.45; color: var(--ink); }
+/* la barre d'outils, sous le sous-titre, n'a plus besoin du pointillé ; le bandeau garde son filet */
+:root[data-maquette^="b"]:is([data-maquette="b1"], [data-maquette="b2"]) .hf-root .hf-outils { border-top: 0; }
+:root[data-maquette^="b"]:is([data-maquette="b1"], [data-maquette="b2"]) .hf-root .hf-indicateurs { border-bottom: 0; }
+@media (max-width: 1100px) { :root[data-maquette^="b"] .hf-root .hf-sous-titre { padding-left: 16px; padding-right: 16px; } }
+/* téléphone : sans le nom complet (la case le porte), le texte passe à la ligne, deux lignes au plus */
+@media (max-width: 767px) {
+  :root[data-maquette^="b"] .hf-root .hf-sous-titre { flex-wrap: nowrap; align-items: center; gap: 8px; padding-top: 4px; padding-bottom: 4px; }
+  :root[data-maquette^="b"] .hf-root .hf-sous-titre-texte { white-space: normal; font-size: 12px; line-height: 17px; }
+  :root[data-maquette^="b"] .hf-root .hf-sous-titre-nom { display: none; }
+  :root[data-maquette^="b"] .hf-root .hf-sous-titre-plus { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; font-size: 14px; }
+  :root[data-maquette^="b"] .hf-root .hf-sous-titre-plus-texte { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  :root[data-maquette^="b"] .hf-root .hf-sous-titre:has(.hf-sous-titre-long:not([hidden])) { flex-wrap: wrap; }
+}
+/* plein écran : le sous-titre suit le titre de la vue, en plus grand */
+:root[data-maquette^="b"] .hf-root.presentation .hf-sous-titre { font-size: 14px; }

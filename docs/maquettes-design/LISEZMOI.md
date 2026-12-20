@@ -5,9 +5,10 @@ Proposition de design (décembre 2026, base : branche `claude/base-design`, 0.78
 - `index.html?maquette=a` : fonds alternés ;
 - `index.html?maquette=b` : deux plans, commandes teintées et lecture sur blanc (**recommandée**) ;
 - `index.html?maquette=c` : une barre en trois sections, rythme de la 0.77.0 ;
-- `index.html?maquette=d` : fonds alternés inversés par rapport à A, contour des commandes à 3:1.
+- `index.html?maquette=d` : fonds alternés inversés par rapport à A, contour des commandes à 3:1 ;
+- `index.html?maquette=b1` et `?maquette=b2` : B retenue par l’auteur, contour à 3:1, avec un sous-titre du périmètre entre le bandeau et la barre d’outils (section 4).
 
-Sans le paramètre, la page est identique à l’actuelle : `src/main.js` ne charge `assets/maquettes.css` et ne marque la racine (`data-maquette`) que si le paramètre vaut `a`, `b`, `c` ou `d`. Le paramètre est lu une fois au chargement, puis disparaît de l’adresse (comme tout champ non retenu par `src/etat.js`) ; rien n’est conservé dans le navigateur. Seule autre modification du code : `apparenceDansBarre()` (`src/interface/app.js`) et la barre d’outils (`src/interface/outils.js`) placent Couleur des flux et Style dans la barre d’outils pour l’option C.
+Sans le paramètre, la page est identique à l’actuelle : `src/main.js` ne charge `assets/maquettes.css` et ne marque la racine (`data-maquette`) que si le paramètre vaut `a`, `b`, `b1`, `b2`, `c` ou `d`. Le paramètre est lu une fois au chargement, puis disparaît de l’adresse (comme tout champ non retenu par `src/etat.js`) ; rien n’est conservé dans le navigateur. Seule autre modification du code : `apparenceDansBarre()` (`src/interface/app.js`) et la barre d’outils (`src/interface/outils.js`) placent Couleur des flux et Style dans la barre d’outils pour l’option C.
 
 Captures : Chromium, `deviceScaleFactor` 1, fenêtre de 900 px de haut ; téléphone : iPhone 13 (390 × 664 utiles). Images réduites à 256 couleurs pour limiter le poids.
 
@@ -90,7 +91,38 @@ teinté (titre) · blanc (périmètres) · teinté (barre d’outils) · blanc (
 
 Captures : `d-1440-*`, `d-1024-*`, `d-390-*`, `d-1440-commandes-masquees`, `d-1440-style-editorial`, `d-1440-style-contraste`, `d-1440-style-daltonisme`.
 
-## 4. Recommandation
+## 4. Suite retenue : B, variantes B1 et B2 (sous-titre du périmètre)
+
+Retour de l’auteur : B retenue, contour à 3:1, fil d’Ariane sur blanc validé ; mais le bandeau des périmètres et la barre d’outils ne se distinguent pas assez. B1 et B2 reprennent B (avec le contour `--m-bord-aa`) et placent **entre les deux zones de commandes** une ligne de sous-titre du périmètre actif, pour chaque périmètre qui change le diagramme (CSBM, ONDAM, DCSi, Pathologies, Professionnels, Établissements ; Reste à charge et Importations ne changent pas le diagramme : pas de sous-titre).
+
+- **Modèle** : nom du périmètre en gras, en couleur d’accent (« Professionnels — Rémunération des professionnels de la CSBM, par métier »), point médian, phrase courte ; à droite, « En savoir plus ▾ », qui déplie sous la ligne le texte complet du bandeau de périmètre actuel (montants, rapprochement des pathologies, année affichée). En vue Pathologies, quand l’année choisie n’est pas publiée, la ligne ajoute « · données 2024 » (valeur calculée).
+- **Une ligne de 1024 à 1920 px**, sans troncature : vérifié par `tests/maquettes-sous-titres.test.mjs` (six périmètres, 1024, 1280, 1440 et 1920 px, B1 et B2 ; hauteur d’une ligne, aucun débordement, pas de points de suspension). Marge restante la plus faible : 60 px (DCSi, 1024 px).
+- **Téléphone** : sans le nom complet (la case du ruban le porte), le texte passe à la ligne : deux lignes au plus, vérifié pour les six périmètres ; « En savoir plus » devient un bouton ▾ de 44 px (son libellé reste lu par les lecteurs d’écran).
+- **B1** : encadré blanc à filet bleu de 4 px à gauche, entre les deux plans teintés : la coupure est nette, et le blanc annonce la lecture qui suit.
+- **B2** : bande bleu clair (`--accentSoft`), comme la rangée d’information actuelle : la ligne se lit davantage comme un titre de vue, mais, d’après les jetons de couleur (non capturé), le bleu clair est proche de la teinte en style Daltonisme et presque indiscernable du blanc en Contraste élevé (1,1:1).
+- Dans les deux, la rangée d’information disparaît (son contenu est dans « En savoir plus »), la consigne et le fil d’Ariane restent sur blanc sous la barre d’outils ; en plein écran, le sous-titre suit la ligne du titre de la vue.
+- Code : `SousTitrePerimetre` (`src/interface/zone-diagramme.js`), appelé par `src/interface/app.js` seulement avec `maquette=b1` ou `b2` ; styles en fin de `assets/maquettes.css`.
+
+Préférence : **B1**. Le blanc sépare mieux deux plans teintés qu’un bleu clair, il reste lisible dans les quatre styles et prolonge la logique de B (le blanc pour la lecture).
+
+### Sous-titres courts proposés (à valider)
+
+Dans `data/nomenclature.json`, champ `sous_titre` de chaque périmètre, marqué `sous_titre_a_valider: true`. Sans montant ni pourcentage écrits en dur.
+
+| Périmètre | Ligne affichée |
+|---|---|
+| CSBM | **CSBM — Consommation de soins et de biens médicaux** · Soins hospitaliers et de ville, médicaments, dispositifs médicaux et transports. |
+| ONDAM | **ONDAM — Objectif national de dépenses d’assurance maladie** · Objectif réalisé, par sous-objectif, financé par l’assurance maladie obligatoire. |
+| DCSi | **DCSi — Dépense courante de santé au sens international** · Le périmètre le plus large : CSBM, soins de longue durée, prévention et gouvernance. |
+| Pathologies | **Pathologies — Dépenses remboursées par pathologie** · Cartographie de l’Assurance Maladie, ni CSBM ni ONDAM : sans les financeurs. (+ « · données 2024 » si l’année choisie n’est pas publiée) |
+| Professionnels | **Professionnels — Rémunération des professionnels de la CSBM, par métier** · Salaires et revenus libéraux, tous statuts et modes d’exercice. |
+| Établissements | **Établissements — Soins des établissements de santé dans la CSBM** · Hôpitaux publics, privés non lucratifs et cliniques, avec leurs financeurs. |
+
+Points à relire : « Objectif réalisé » (ONDAM) reprend le « réalisé » de la note longue ; « sans les financeurs » (Pathologies) résume « la vue ne se raccorde pas aux financeurs » ; « tous statuts et modes d’exercice » (Professionnels) résume « quels que soient le statut, le lieu et le mode d’exercice ».
+
+Captures : `b1-` et `b2-` × `1440` et `1024` × `csbm`, `professions`, `etablissements`, `zoom`, `plein-ecran` ; `390-csbm`, `390-professions`.
+
+## 5. Recommandation
 
 **Option B.** C’est la seule où la couleur de fond porte une fonction stable (commandes ou lecture) au lieu d’une position : elle reste juste quand des rangées apparaissent ou disparaissent, en plein écran, commandes masquées et au téléphone. Elle garde les choix de la 0.78.0 (Apparence dans la lecture, Diffuser dans le groupe flottant) tout en rendant les groupes nommés et les commandes homogènes.
 
@@ -103,7 +135,7 @@ Points à valider par l’auteur :
 3. Contour des commandes à 1,87:1 (discret) ou à 3:1 (jeton `--m-bord-aa`, appliqué en D) ?
 4. Pour la version définitive : déplacer dans le document le bouton Plein écran vers un groupe « Affichage » avec Masquer les commandes (aujourd’hui le regroupement n’est que visuel), et intégrer les règles de `assets/maquettes.css` dans `assets/styles.css` en supprimant les règles qu’elles remplacent, puis retirer le paramètre `maquette`.
 
-## 5. Liste des captures
+## 6. Liste des captures
 
 | Préfixe | Contenu |
 |---|---|
@@ -111,6 +143,7 @@ Points à valider par l’auteur :
 | `actuel-` | base de travail : `1440`, `1280`, `1024` × `csbm`, `professions`, `zoom`, `plein-ecran` ; `390-csbm`, `390-professions`, `390-zoom` |
 | `a-`, `b-`, `c-` | chaque option : `1440` et `1024` × `csbm`, `professions` (rangée d’information), `zoom` (fil d’Ariane et fiche), `plein-ecran`, `filtre-comparaison` (filtre Complémentaires et comparaison avec 2021) ; `390-csbm`, `390-professions`, `390-zoom` |
 | `b-1440-style-` | option B, vue zoomée, styles `editorial`, `contraste`, `daltonisme` |
+| `b1-`, `b2-` | variantes B1 et B2 : `1440` et `1024` × `csbm`, `professions`, `etablissements`, `zoom`, `plein-ecran` ; `390-csbm`, `390-professions` |
 | `d-` | option D : `1440` et `1024` × `csbm`, `professions`, `zoom`, `plein-ecran`, `filtre-comparaison` ; `390-csbm`, `390-professions`, `390-zoom` ; `1440-commandes-masquees` ; `1440-style-editorial`, `1440-style-contraste`, `1440-style-daltonisme` |
 
 Pour refaire les captures : serveur local (`node outils/serveur.mjs`), puis ouvrir `http://localhost:8000/SankHealth/?maquette=b` (ajouter `&perimetre=professions`, `&entite=chu_chr&isoler=1`, `&style=editorial`…).

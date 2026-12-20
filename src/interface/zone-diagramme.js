@@ -40,6 +40,25 @@ export function BandeauPerimetre({ bandeau, pathos }) {
     ${bandeau.rapprochement ? html`<span class="hf-rapprochement"> ${bandeau.rapprochement} <span class="hf-statut calcule">Calculé</span></span>` : null}</div>`;
 }
 
+// Sous-titre du périmètre (maquettes b1 et b2, temporaire : docs/maquettes-design/LISEZMOI.md) :
+// entre le bandeau des périmètres et la barre d'outils, sur une ligne ; nom du périmètre en gras et
+// phrase courte (data/nomenclature.json, « sous_titre », à valider) ; le texte complet du bandeau
+// de périmètre se déplie sous « En savoir plus ».
+export function SousTitrePerimetre({ app, bandeau }) {
+  const S = app.state, perim = app.props.modele.PERIMETRES[S.perimetre];
+  if (!perim || !perim.sous_titre) return null;
+  const ouvert = !!S.sousTitreLong;
+  const long = bandeau
+    ? html`${bandeau.note}${bandeau.decalage ? html` <strong class="hf-decalage">${bandeau.decalage}</strong>` : null}${bandeau.rapprochement ? html` <span class="hf-rapprochement">${bandeau.rapprochement} <span class="hf-statut calcule">Calculé</span></span>` : null}`
+    : perim.note;
+  return html`<div class="hf-sous-titre" data-sous-titre=${S.perimetre} data-a-valider=${perim.sous_titre_a_valider ? '' : null}>
+    <p class="hf-sous-titre-texte"><strong><span class="hf-sous-titre-lib">${perim.libelle}</span><span class="hf-sous-titre-nom"> — ${perim.nom_complet}</span></strong> · ${perim.sous_titre}${bandeau && bandeau.decalee ? html` <span class="hf-sous-titre-annee">· données ${bandeau.annee}</span>` : null}</p>
+    <button type="button" class="hf-lien hf-sous-titre-plus" aria-expanded=${ouvert ? 'true' : 'false'} aria-controls="hf-sous-titre-long"
+      onClick=${() => app.setState({ sousTitreLong: !ouvert })}><span class="hf-sous-titre-plus-texte">En savoir plus</span><span class="hf-invisible"> sur ce périmètre</span> <span aria-hidden="true">${ouvert ? '▴' : '▾'}</span></button>
+    <p class="hf-sous-titre-long" id="hf-sous-titre-long" hidden=${!ouvert}>${long}</p>
+  </div>`;
+}
+
 // Filtres actifs (version 0.70.0), à droite du bandeau de la vue : montant
 // de la vue filtrée et son statut, en bref, puis une puce par filtre, avec sa
 // croix (utile quand la barre d'outils est masquée).
