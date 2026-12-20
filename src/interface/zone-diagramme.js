@@ -40,7 +40,7 @@ export function BandeauPerimetre({ bandeau, pathos }) {
     ${bandeau.rapprochement ? html`<span class="hf-rapprochement"> ${bandeau.rapprochement} <span class="hf-statut calcule">Calculé</span></span>` : null}</div>`;
 }
 
-// Sous-titre du périmètre (maquettes b1 et b2, temporaire : docs/maquettes-design/LISEZMOI.md) :
+// Sous-titre du périmètre (maquettes b1, b2 et b3, temporaire : docs/maquettes-design/LISEZMOI.md) :
 // entre le bandeau des périmètres et la barre d'outils, sur une ligne ; nom du périmètre en gras et
 // phrase courte (data/nomenclature.json, « sous_titre », à valider) ; le texte complet du bandeau
 // de périmètre se déplie sous « En savoir plus ».

@@ -201,7 +201,7 @@
    bandeau des périmètres et la barre d'outils, sur une ligne de 1024 à 1920 px (deux au plus au
    téléphone) : il sépare les deux zones de commandes. B1 : encadré blanc à filet bleu ; B2 : bande
    bleu clair. La consigne et le fil d'Ariane restent sur blanc sous la barre d'outils. */
-:root[data-maquette^="b"]:is([data-maquette="b1"], [data-maquette="b2"]) .hf-root { --m-bord: var(--m-bord-aa); --m-bord-survol: var(--ink); }
+:root[data-maquette^="b"]:is([data-maquette="b1"], [data-maquette="b2"], [data-maquette="b3"]) .hf-root { --m-bord: var(--m-bord-aa); --m-bord-survol: var(--ink); }
 :root[data-maquette^="b"] .hf-root .hf-sous-titre {
   flex: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; padding: 6px 24px;
   border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 12.5px; line-height: 18px; color: var(--ink);
@@ -214,8 +214,8 @@
 :root[data-maquette^="b"] .hf-root .hf-sous-titre-plus { flex: none; font-size: 12px; white-space: nowrap; }
 :root[data-maquette^="b"] .hf-root .hf-sous-titre-long { flex: 1 1 100%; margin: 2px 0 0; font-size: 12px; line-height: 1.45; color: var(--ink); }
 /* la barre d'outils, sous le sous-titre, n'a plus besoin du pointillé ; le bandeau garde son filet */
-:root[data-maquette^="b"]:is([data-maquette="b1"], [data-maquette="b2"]) .hf-root .hf-outils { border-top: 0; }
-:root[data-maquette^="b"]:is([data-maquette="b1"], [data-maquette="b2"]) .hf-root .hf-indicateurs { border-bottom: 0; }
+:root[data-maquette^="b"]:is([data-maquette="b1"], [data-maquette="b2"], [data-maquette="b3"]) .hf-root .hf-outils { border-top: 0; }
+:root[data-maquette^="b"]:is([data-maquette="b1"], [data-maquette="b2"], [data-maquette="b3"]) .hf-root .hf-indicateurs { border-bottom: 0; }
 @media (max-width: 1100px) { :root[data-maquette^="b"] .hf-root .hf-sous-titre { padding-left: 16px; padding-right: 16px; } }
 /* téléphone : sans le nom complet (la case le porte), le texte passe à la ligne, deux lignes au plus */
 @media (max-width: 767px) {
@@ -228,3 +228,53 @@
 }
 /* plein écran : le sous-titre suit le titre de la vue, en plus grand */
 :root[data-maquette^="b"] .hf-root.presentation .hf-sous-titre { font-size: 14px; }
+
+/* ================= Option B3 : B2, le bleu dit « l'état de la vue » =================
+   Bleu clair (jeton --m-etat) pour tout ce qui dit l'état de la vue : périmètre actif (case du
+   bandeau reliée au sous-titre, motif onglet puis panneau), fil d'Ariane, vue filtrée, comparaison.
+   La consigne de lecture reste sur blanc. Jetons par style : fond, contour (haut et bas des bandes,
+   côtés de la case active) et trait à gauche ; là où le bleu clair ne se distingue pas du blanc ou de
+   la teinte (Daltonisme, Contraste élevé), le contour et le trait, à l'accent, portent la distinction
+   (au moins 3:1). */
+:root[data-maquette="b3"] .hf-root {
+  --m-etat: var(--accentSoft);
+  --m-etat-bord: color-mix(in srgb, var(--accent) 28%, var(--panel));
+  --m-etat-trait: transparent;
+}
+:root[data-maquette="b3"] .hf-root[data-style="daltonisme"] { --m-etat-bord: var(--accent); --m-etat-trait: var(--accent); }
+:root[data-maquette="b3"] .hf-root[data-style="contraste"] { --m-etat: #ffffff; --m-etat-bord: var(--accent); --m-etat-trait: var(--accent); }
+/* sous-titre : bande d'état, contour haut et bas ; pas de filet entre le bandeau et lui, hors case active */
+:root[data-maquette="b3"] .hf-root .hf-sous-titre {
+  position: relative; background: var(--m-etat); border-top: 1px solid var(--m-etat-bord); border-bottom: 1px solid var(--m-etat-bord);
+  box-shadow: inset 4px 0 0 var(--m-etat-trait);
+}
+/* case active : même fond, sans filet bas ni interstice ; elle recouvre le contour haut de la bande
+   (onglet ouvert vers le panneau) ; ses côtés et son haut prennent le contour d'état */
+:root[data-maquette="b3"] .hf-root .hf-indicateurs .hf-indicateur.choix.actif {
+  z-index: 1; margin-bottom: -1px; background: var(--m-etat); border-bottom: 3px solid var(--m-etat);
+  box-shadow: inset 1px 0 0 var(--m-etat-bord), inset -1px 0 0 var(--m-etat-bord), inset 0 1px 0 var(--m-etat-bord);
+}
+:root[data-maquette="b3"] .hf-root .hf-indicateur.choix.actif:hover { background: var(--m-etat); }
+/* fil d'Ariane, vue filtrée, comparaison : bandes d'état conditionnelles, sous la barre d'outils */
+:root[data-maquette="b3"] .hf-root .hf-bandes > .hf-bandeau-vue,
+:root[data-maquette="b3"] .hf-root .hf-bandeau.hf-comparaison {
+  background: var(--m-etat); border-top: 1px solid var(--m-etat-bord); border-bottom: 1px solid var(--m-etat-bord); box-shadow: inset 4px 0 0 var(--m-etat-trait);
+}
+:root[data-maquette="b3"] .hf-root .hf-bandeau.hf-comparaison + .hf-bandes > .hf-bandeau-vue { border-top: 0; }
+:root[data-maquette="b3"] .hf-root .hf-outils + .hf-bandeau.hf-comparaison { border-top: 0; }
+/* rangée de lecture de 768 à 1279 px : « Couleurs » au lieu de « Couleur des flux », et le lien
+   « Comment lire ce diagramme » ne se coupe jamais : la consigne tient sur une ligne */
+@media (min-width: 768px) and (max-width: 1279px) {
+  :root[data-maquette="b3"] .hf-root .hf-consigne-boutons [data-filtre="flux"] .hf-titre-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  :root[data-maquette="b3"] .hf-root .hf-consigne-boutons [data-filtre="flux"] .hf-titre-court { display: inline; }
+  /* « Lire de gauche à droite : » reste lu par les lecteurs d'écran ; à l'écran, les flèches suffisent */
+  :root[data-maquette="b3"] .hf-root .hf-consigne-texte > .hf-consigne-long:not(:has(a)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  /* sous-titre : corps de 12 px, pour garder de la marge avec les textes les plus longs */
+  :root[data-maquette="b3"] .hf-root .hf-sous-titre { font-size: 12px; }
+}
+:root[data-maquette="b3"] .hf-root .hf-consigne-texte a { white-space: nowrap; }
+/* téléphone : quand le fil d'Ariane remplace la consigne dans la bande unique, toute la bande prend le bleu d'état */
+@media (max-width: 767px) {
+  :root[data-maquette="b3"] .hf-root .hf-bandes:has(> .hf-bandeau-vue) { background: var(--m-etat); border-top: 1px solid var(--m-etat-bord); border-bottom-color: var(--m-etat-bord); box-shadow: inset 4px 0 0 var(--m-etat-trait); }
+  :root[data-maquette="b3"] .hf-root .hf-bandes > .hf-bandeau-vue { border: 0; box-shadow: none; }
+}

@@ -52,7 +52,7 @@
       "libelle": "ONDAM",
       "nom_complet": "Objectif national de dépenses d’assurance maladie",
       "note": "ONDAM réalisé ({montant} en {annee}, constat de la Commission des comptes de la sécurité sociale), par sous-objectif : soins de ville, établissements de santé, médico-social, FIR, autres prises en charge. Financé par les régimes obligatoires d’assurance maladie ; à l’intérieur d’un sous-objectif, les postes sont mesurés par la CSBM (indemnités journalières : montant publié ; accords des maisons de santé et des CPTS : montant dû au titre de l’exercice) et l’écart avec le sous-objectif est affiché à part, sans être réparti ; aval masqué.",
-      "sous_titre": "Objectif réalisé, par sous-objectif, financé par l’assurance maladie obligatoire.",
+      "sous_titre": "Dépenses réalisées des régimes obligatoires d’assurance maladie, par sous-objectif.",
       "sous_titre_a_valider": true,
       "indicateur": "Réalisé (constat CCSS)"
     },
@@ -70,7 +70,7 @@
       "libelle": "Pathologies",
       "nom_complet": "Dépenses remboursées par pathologie",
       "note": "Cartographie des pathologies et des dépenses de l’Assurance Maladie ({montant} en {annee}) : dépenses remboursées par tous les régimes et rattachables à une personne, prestations en espèces comprises. Ni CSBM ni ONDAM : la vue ne se raccorde pas aux financeurs.",
-      "sous_titre": "Cartographie de l’Assurance Maladie, ni CSBM ni ONDAM : sans les financeurs.",
+      "sous_titre": "Dépenses remboursées par l’assurance maladie, réparties par pathologie.",
       "sous_titre_a_valider": true,
       "indicateur": "Par pathologie"
     },
@@ -79,7 +79,7 @@
       "libelle": "Professionnels",
       "nom_complet": "Rémunération des professionnels de la CSBM, par métier",
       "note": "Salaires et revenus libéraux versés par les offreurs de la CSBM ({montant} en {annee}, soit {part} de la CSBM), par métier : mêmes montants que les destinations « Salaires » et « Revenus libéraux », quels que soient le statut, le lieu et le mode d’exercice, en partie par estimation. Le diagramme ne montre que cette rémunération : à gauche, la part de chaque financeur et de chaque offreur qui y va, au prorata.",
-      "sous_titre": "Salaires et revenus libéraux, tous statuts et modes d’exercice.",
+      "sous_titre": "Salaires et revenus libéraux versés par les offreurs de la CSBM, par métier.",
       "sous_titre_a_valider": true,
       "indicateur": "Rémunération par métier",
       "a_valider": true

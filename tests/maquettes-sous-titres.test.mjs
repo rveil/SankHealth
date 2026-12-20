@@ -1,4 +1,4 @@
-// Maquettes b1 et b2 (temporaire, docs/maquettes-design/LISEZMOI.md) : le
+// Maquettes b1, b2 et b3 (temporaire, docs/maquettes-design/LISEZMOI.md) : le
 // sous-titre du périmètre, entre le bandeau et la barre d'outils, tient sur une
 // seule ligne de 1024 à 1920 px pour chaque périmètre, sans débordement ni
 // points de suspension ; deux lignes au plus au téléphone. « En savoir plus »
@@ -24,11 +24,11 @@ async function page(env, options) {
   return { contexte, page: await contexte.newPage() };
 }
 
-test('maquettes b1 et b2 : sous-titre du périmètre sur une ligne, deux au téléphone', { skip: SAUT, timeout: 300000 }, async t => {
+test('maquettes b1, b2 et b3 : sous-titre du périmètre sur une ligne, deux au téléphone', { skip: SAUT, timeout: 300000 }, async t => {
   const env = await demarrer(t);
   if (!env) return;
   try {
-    for (const m of ['b1', 'b2']) {
+    for (const m of ['b1', 'b2', 'b3']) {
       for (const largeur of [1024, 1280, 1440, 1920]) {
         await t.test(`${m}, ${largeur} px`, async () => {
           const { contexte, page: p } = await page(env, { viewport: { width: largeur, height: 900 } });
@@ -61,6 +61,28 @@ test('maquettes b1 et b2 : sous-titre du périmètre sur une ligne, deux au tél
         await contexte.close();
       });
     }
+
+    // b3 : la rangée de lecture tient sur une ligne de 1024 à 1920 px, et le lien « Comment lire ce
+    // diagramme » n'est jamais coupé (défaut relevé à 1024 px : il passait sous la ligne)
+    await t.test('b3 : consigne sur une ligne, lien entier', async () => {
+      for (const largeur of [1024, 1100, 1280, 1440, 1920]) {
+        const { contexte, page: p } = await page(env, { viewport: { width: largeur, height: 900 } });
+        for (const q of PERIMETRES.map(x => 'perimetre=' + x).concat(['entite=chu_chr&isoler=1', 'financeur=amc&comparer=2021'])) {
+          await p.goto(`${env.adresse}?maquette=b3&${q}`);
+          await p.waitForSelector('[data-noeud]');
+          const r = await p.evaluate(() => {
+            const t = document.querySelector('.hf-consigne-texte'), a = t.querySelector('a'), c = document.querySelector('.hf-consigne');
+            const hl = parseFloat(getComputedStyle(t).fontSize) * 1.3;
+            const ra = a.getBoundingClientRect(), rc = c.getBoundingClientRect();
+            return { lignes: Math.round(t.getBoundingClientRect().height / hl), morceaux: a.getClientRects().length, dedans: ra.top >= rc.top && ra.bottom <= rc.bottom && ra.right <= rc.right };
+          });
+          assert.equal(r.lignes, 1, `${largeur} px, ${q} : consigne sur une ligne`);
+          assert.equal(r.morceaux, 1, `${largeur} px, ${q} : lien entier`);
+          assert.ok(r.dedans, `${largeur} px, ${q} : lien dans la rangée`);
+        }
+        await contexte.close();
+      }
+    });
 
     await t.test('« En savoir plus » déplie le texte complet ; accessibilité', async () => {
       const { contexte, page: p } = await page(env, { viewport: { width: 1440, height: 900 } });

@@ -782,8 +782,8 @@ export class App extends Component {
         ? { titre: perim.libelle + ' — ' + perim.nom_complet, note: gabarit(perim.note, { montant: fmt(Y[S.perimetre]), annee: S.year }) }
         : null;
     const dePerim = pathos ? PART_PATHOLOGIES : dePerimetre(perim.libelle);
-    // maquettes b1 et b2 (temporaire, docs/maquettes-design/) : sous-titre du périmètre entre le bandeau et la barre d'outils
-    const sousTitre = typeof document !== 'undefined' && /^b[12]$/.test(document.documentElement.dataset.maquette || '');
+    // maquettes b1, b2 et b3 (temporaire, docs/maquettes-design/) : sous-titre du périmètre entre le bandeau et la barre d'outils
+    const sousTitre = typeof document !== 'undefined' && /^b[123]$/.test(document.documentElement.dataset.maquette || '');
 
     // Entité choisie (vue d'entité) et filtres actifs
     const vue = this.vue;

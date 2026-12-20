@@ -6,9 +6,10 @@ Proposition de design (décembre 2026, base : branche `claude/base-design`, 0.78
 - `index.html?maquette=b` : deux plans, commandes teintées et lecture sur blanc (**recommandée**) ;
 - `index.html?maquette=c` : une barre en trois sections, rythme de la 0.77.0 ;
 - `index.html?maquette=d` : fonds alternés inversés par rapport à A, contour des commandes à 3:1 ;
+- `index.html?maquette=b3` : B2 retenue par l’auteur, le bleu clair signifiant « état de la vue » (section 4, B3) ;
 - `index.html?maquette=b1` et `?maquette=b2` : B retenue par l’auteur, contour à 3:1, avec un sous-titre du périmètre entre le bandeau et la barre d’outils (section 4).
 
-Sans le paramètre, la page est identique à l’actuelle : `src/main.js` ne charge `assets/maquettes.css` et ne marque la racine (`data-maquette`) que si le paramètre vaut `a`, `b`, `b1`, `b2`, `c` ou `d`. Le paramètre est lu une fois au chargement, puis disparaît de l’adresse (comme tout champ non retenu par `src/etat.js`) ; rien n’est conservé dans le navigateur. Seule autre modification du code : `apparenceDansBarre()` (`src/interface/app.js`) et la barre d’outils (`src/interface/outils.js`) placent Couleur des flux et Style dans la barre d’outils pour l’option C.
+Sans le paramètre, la page est identique à l’actuelle : `src/main.js` ne charge `assets/maquettes.css` et ne marque la racine (`data-maquette`) que si le paramètre vaut `a`, `b`, `b1`, `b2`, `b3`, `c` ou `d`. Le paramètre est lu une fois au chargement, puis disparaît de l’adresse (comme tout champ non retenu par `src/etat.js`) ; rien n’est conservé dans le navigateur. Seule autre modification du code : `apparenceDansBarre()` (`src/interface/app.js`) et la barre d’outils (`src/interface/outils.js`) placent Couleur des flux et Style dans la barre d’outils pour l’option C.
 
 Captures : Chromium, `deviceScaleFactor` 1, fenêtre de 900 px de haut ; téléphone : iPhone 13 (390 × 664 utiles). Images réduites à 256 couleurs pour limiter le poids.
 
@@ -112,17 +113,40 @@ Dans `data/nomenclature.json`, champ `sous_titre` de chaque périmètre, marqué
 | Périmètre | Ligne affichée |
 |---|---|
 | CSBM | **CSBM — Consommation de soins et de biens médicaux** · Soins hospitaliers et de ville, médicaments, dispositifs médicaux et transports. |
-| ONDAM | **ONDAM — Objectif national de dépenses d’assurance maladie** · Objectif réalisé, par sous-objectif, financé par l’assurance maladie obligatoire. |
+| ONDAM | **ONDAM — Objectif national de dépenses d’assurance maladie** · Dépenses réalisées des régimes obligatoires d’assurance maladie, par sous-objectif. |
 | DCSi | **DCSi — Dépense courante de santé au sens international** · Le périmètre le plus large : CSBM, soins de longue durée, prévention et gouvernance. |
-| Pathologies | **Pathologies — Dépenses remboursées par pathologie** · Cartographie de l’Assurance Maladie, ni CSBM ni ONDAM : sans les financeurs. (+ « · données 2024 » si l’année choisie n’est pas publiée) |
-| Professionnels | **Professionnels — Rémunération des professionnels de la CSBM, par métier** · Salaires et revenus libéraux, tous statuts et modes d’exercice. |
+| Pathologies | **Pathologies — Dépenses remboursées par pathologie** · Dépenses remboursées par l’assurance maladie, réparties par pathologie. (+ « · données 2024 » si l’année choisie n’est pas publiée) |
+| Professionnels | **Professionnels — Rémunération des professionnels de la CSBM, par métier** · Salaires et revenus libéraux versés par les offreurs de la CSBM, par métier. |
 | Établissements | **Établissements — Soins des établissements de santé dans la CSBM** · Hôpitaux publics, privés non lucratifs et cliniques, avec leurs financeurs. |
 
-Points à relire : « Objectif réalisé » (ONDAM) reprend le « réalisé » de la note longue ; « sans les financeurs » (Pathologies) résume « la vue ne se raccorde pas aux financeurs » ; « tous statuts et modes d’exercice » (Professionnels) résume « quels que soient le statut, le lieu et le mode d’exercice ».
+Textes d’ONDAM, Pathologies et Professionnels : formulations de l’auteur (retour sur B1 et B2), toujours marquées à valider. Les captures `b1-` et `b2-` montrent les premières formulations.
 
 Captures : `b1-` et `b2-` × `1440` et `1024` × `csbm`, `professions`, `etablissements`, `zoom`, `plein-ecran` ; `390-csbm`, `390-professions`.
 
+### B3 : à partir de B2, le bleu clair dit « l’état de la vue »
+
+Retour de l’auteur : B2 préférée (fond bleu). B3 en part et donne au bleu clair un sens unique, l’état de la vue : périmètre actif, zoom, filtre, comparaison. La consigne de lecture reste sur blanc.
+
+- **Case active reliée au sous-titre** (motif onglet puis panneau) : la case prend le même bleu que la bande du sous-titre, sans filet bas ni interstice ; elle recouvre le contour haut de la bande sur sa largeur, comme un onglet ouvert sur son panneau. Son libellé reste en plein (encre), repère indépendant de la couleur.
+- **Fil d’Ariane, vue filtrée, comparaison** : bandes conditionnelles dans le même bleu, sous la barre d’outils (`b3-1440-zoom`, `b3-1440-filtre-comparaison`). Au téléphone, quand le fil d’Ariane remplace la consigne dans la bande unique, toute la bande passe au bleu.
+- **Jetons par style** (`--m-etat` fond, `--m-etat-bord` contour haut et bas des bandes et côtés de la case active, `--m-etat-trait` trait de 4 px à gauche) :
+
+| Style | Fond | Contour | Trait | Pourquoi |
+|---|---|---|---|---|
+| Sobre | `--accentSoft` | accent à 28 % | aucun | la teinte se distingue par la couleur ; aplat validé par l’auteur |
+| Éditorial | `--accentSoft` (brun orangé sombre) | accent à 28 % | aucun | teinte nettement différente du fond bleu nuit |
+| Daltonisme | `--accentSoft` | accent (5,1:1 sur blanc) | accent | le bleu clair a la luminance de la teinte (1,0:1) : le contour et le trait portent la distinction (≥ 3:1) |
+| Contraste élevé | blanc | accent (10,4:1) | accent | un aplat presque blanc ne se verrait pas : contour et trait à l’accent, comme un encadré |
+
+Un bleu plus soutenu en Daltonisme aurait fait passer le titre en accent sous 4,5:1 (4,0:1 à 18 % d’accent) : d’où le contour plutôt qu’un fond plus foncé.
+- **Rangée de lecture à 1024 px** (défaut relevé : « Comment lire ce diagramme » se coupait et passait sous la ligne) : de 768 à 1279 px, « Couleurs » remplace « Couleur des flux » (titre court déjà prévu) et « Lire de gauche à droite : » n’est plus affiché (il reste lu par les lecteurs d’écran) ; le lien ne se coupe plus. La consigne tient sur une ligne de 1024 à 1920 px pour les six périmètres, une vue zoomée et une vue filtrée et comparée : vérifié par `tests/maquettes-sous-titres.test.mjs`.
+- **Sous-titres** : textes de l’auteur pour ONDAM, Pathologies et Professionnels ; corps de 12 px de 768 à 1279 px. Une ligne de 1024 à 1920 px (marge la plus faible : 43 px, Professionnels à 1024 px), deux au plus au téléphone : vérifié par le même test.
+
+Captures : `b3-` × `1440` et `1024` × `csbm`, `professions`, `etablissements`, `zoom`, `filtre-comparaison`, `plein-ecran` ; `390-csbm`, `390-professions`, `390-zoom` ; `1440-style-editorial`, `1440-style-contraste`, `1440-style-daltonisme`.
+
 ## 5. Recommandation
+
+Dernier état (après les retours de l’auteur) : **B3**, soit B avec le contour à 3:1, le sous-titre du périmètre entre le bandeau et la barre d’outils, et le bleu clair réservé à l’état de la vue. Les paragraphes suivants retracent le choix initial entre A, B, C et D.
 
 **Option B.** C’est la seule où la couleur de fond porte une fonction stable (commandes ou lecture) au lieu d’une position : elle reste juste quand des rangées apparaissent ou disparaissent, en plein écran, commandes masquées et au téléphone. Elle garde les choix de la 0.78.0 (Apparence dans la lecture, Diffuser dans le groupe flottant) tout en rendant les groupes nommés et les commandes homogènes.
 
@@ -143,6 +167,7 @@ Points à valider par l’auteur :
 | `actuel-` | base de travail : `1440`, `1280`, `1024` × `csbm`, `professions`, `zoom`, `plein-ecran` ; `390-csbm`, `390-professions`, `390-zoom` |
 | `a-`, `b-`, `c-` | chaque option : `1440` et `1024` × `csbm`, `professions` (rangée d’information), `zoom` (fil d’Ariane et fiche), `plein-ecran`, `filtre-comparaison` (filtre Complémentaires et comparaison avec 2021) ; `390-csbm`, `390-professions`, `390-zoom` |
 | `b-1440-style-` | option B, vue zoomée, styles `editorial`, `contraste`, `daltonisme` |
+| `b3-` | variante B3 : `1440` et `1024` × `csbm`, `professions`, `etablissements`, `zoom`, `filtre-comparaison`, `plein-ecran` ; `390-csbm`, `390-professions`, `390-zoom` ; `1440-style-editorial`, `1440-style-contraste`, `1440-style-daltonisme` |
 | `b1-`, `b2-` | variantes B1 et B2 : `1440` et `1024` × `csbm`, `professions`, `etablissements`, `zoom`, `plein-ecran` ; `390-csbm`, `390-professions` |
 | `d-` | option D : `1440` et `1024` × `csbm`, `professions`, `zoom`, `plein-ecran`, `filtre-comparaison` ; `390-csbm`, `390-professions`, `390-zoom` ; `1440-commandes-masquees` ; `1440-style-editorial`, `1440-style-contraste`, `1440-style-daltonisme` |
 
