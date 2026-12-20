@@ -1,5 +1,5 @@
 {
-  "description": "Repères hors champ du lot 0.79 (outils/importer-reperes.mjs, docs/contenus-non-affiches.md) : prescriptions des médecins libéraux par poste et dépassements d’honoraires par spécialité (data.ameli) ; reste à charge après complémentaire par poste et dixième de niveau de vie (DREES) ; comparaisons internationales de la DCSi (DREES, fiche 29) ; activité hospitalière par catégorie (SAE) ; champs et encarts de ces éléments (règle de l’audit des champs).",
+  "description": "Repères hors champ du lot 0.79 (outils/importer-reperes.mjs, docs/contenus-non-affiches.md) : prescriptions des médecins libéraux par poste et dépassements d’honoraires par spécialité (data.ameli) ; reste à charge après complémentaire par poste et dixième de niveau de vie (DREES) ; comparaisons internationales de la DCSi (DREES, fiche 29) ; activité hospitalière par catégorie (SAE) ; situation financière des hôpitaux publics et des cliniques (DREES) ; champs et encarts de ces éléments (règle de l’audit des champs).",
   "a_valider": true,
   "prescriptions": {
     "postes": {
@@ -3324,6 +3324,363 @@
       }
     }
   },
+  "situation_financiere": {
+    "hopitaux_publics": {
+      "categories": {
+        "ensemble": {
+          "libelle": "Ensemble des hôpitaux publics",
+          "excedent": {
+            "valeurs": {
+              "2015": -0.5,
+              "2016": -0.1,
+              "2017": -0.9,
+              "2018": -0.7,
+              "2019": -0.7,
+              "2020": -0.1,
+              "2021": -0.4,
+              "2022": -1.3,
+              "2023": -2.3,
+              "2024": -2.7
+            },
+            "unite": "% des recettes",
+            "annee": 2024,
+            "statut": "officiel",
+            "source": "drees_es2026_f25",
+            "reference": "DREES, Les établissements de santé en 2024, édition 2026, fiche 25, tableau 1 « Excédent ou déficit des hôpitaux publics depuis 2015 » (p. 184), ligne « Ensemble des hôpitaux publics »",
+            "date_controle": "2026-12-07",
+            "effectif_2024": 797,
+            "poids_recettes_2024": 100
+          }
+        },
+        "aphp": {
+          "libelle": "AP-HP",
+          "excedent": {
+            "valeurs": {
+              "2015": 0.5,
+              "2016": 0.7,
+              "2017": -2.3,
+              "2018": -1.6,
+              "2019": -2.1,
+              "2020": -3,
+              "2021": -2.7,
+              "2022": -3.2,
+              "2023": -3.9,
+              "2024": -4.2
+            },
+            "unite": "% des recettes",
+            "annee": 2024,
+            "statut": "officiel",
+            "source": "drees_es2026_f25",
+            "reference": "DREES, Les établissements de santé en 2024, édition 2026, fiche 25, tableau 1 « Excédent ou déficit des hôpitaux publics depuis 2015 » (p. 184), ligne « AP-HP »",
+            "date_controle": "2026-12-07",
+            "effectif_2024": 1,
+            "poids_recettes_2024": 9.2
+          }
+        },
+        "autres_chr": {
+          "libelle": "Autres CHR",
+          "excedent": {
+            "valeurs": {
+              "2015": -1.1,
+              "2016": -0.4,
+              "2017": -0.1,
+              "2018": 0.2,
+              "2019": 0.5,
+              "2020": 0.8,
+              "2021": 0.3,
+              "2022": -0.3,
+              "2023": -1.3,
+              "2024": -1.6
+            },
+            "unite": "% des recettes",
+            "annee": 2024,
+            "statut": "officiel",
+            "source": "drees_es2026_f25",
+            "reference": "DREES, Les établissements de santé en 2024, édition 2026, fiche 25, tableau 1 « Excédent ou déficit des hôpitaux publics depuis 2015 » (p. 184), ligne « Autres CHR »",
+            "date_controle": "2026-12-07",
+            "effectif_2024": 31,
+            "poids_recettes_2024": 29.8
+          }
+        },
+        "chs_psy": {
+          "libelle": "CH spécialisés en psychiatrie",
+          "excedent": {
+            "valeurs": {
+              "2015": 0.3,
+              "2016": 0.8,
+              "2017": 0.9,
+              "2018": 0.7,
+              "2019": 0.8,
+              "2020": 1.2,
+              "2021": 1.3,
+              "2022": 2.2,
+              "2023": 2,
+              "2024": 1.4
+            },
+            "unite": "% des recettes",
+            "annee": 2024,
+            "statut": "officiel",
+            "source": "drees_es2026_f25",
+            "reference": "DREES, Les établissements de santé en 2024, édition 2026, fiche 25, tableau 1 « Excédent ou déficit des hôpitaux publics depuis 2015 » (p. 184), ligne « CH spécialisés en psychiatrie »",
+            "date_controle": "2026-12-07",
+            "effectif_2024": 81,
+            "poids_recettes_2024": 7.2
+          }
+        },
+        "ex_hopitaux_locaux": {
+          "libelle": "CH ex-hôpitaux locaux",
+          "excedent": {
+            "valeurs": {
+              "2015": 0.3,
+              "2016": 0.9,
+              "2017": 0.1,
+              "2018": -0.3,
+              "2019": -0.4,
+              "2020": 1.2,
+              "2021": 0.4,
+              "2022": -1.3,
+              "2023": -2.9,
+              "2024": -1.5
+            },
+            "unite": "% des recettes",
+            "annee": 2024,
+            "statut": "officiel",
+            "source": "drees_es2026_f25",
+            "reference": "DREES, Les établissements de santé en 2024, édition 2026, fiche 25, tableau 1 « Excédent ou déficit des hôpitaux publics depuis 2015 » (p. 184), ligne « CH ex-hôpitaux locaux »",
+            "date_controle": "2026-12-07",
+            "effectif_2024": 180,
+            "poids_recettes_2024": 2.9
+          }
+        },
+        "tres_grands_ch": {
+          "libelle": "Très grands CH",
+          "excedent": {
+            "valeurs": {
+              "2015": -0.5,
+              "2016": 0.1,
+              "2017": -0.6,
+              "2018": -0.3,
+              "2019": -0.4,
+              "2020": 0,
+              "2021": -0.4,
+              "2022": -1.3,
+              "2023": -2.2,
+              "2024": -2.8
+            },
+            "unite": "% des recettes",
+            "annee": 2024,
+            "statut": "officiel",
+            "source": "drees_es2026_f25",
+            "reference": "DREES, Les établissements de santé en 2024, édition 2026, fiche 25, tableau 1 « Excédent ou déficit des hôpitaux publics depuis 2015 » (p. 184), ligne « Très grands CH »",
+            "date_controle": "2026-12-07",
+            "effectif_2024": 177,
+            "poids_recettes_2024": 74.6
+          }
+        },
+        "grands_ch": {
+          "libelle": "Grands CH",
+          "excedent": {
+            "valeurs": {
+              "2015": -0.6,
+              "2016": -0.9,
+              "2017": -1.7,
+              "2018": -1.5,
+              "2019": -1.3,
+              "2020": -0.7,
+              "2021": -0.7,
+              "2022": -1.6,
+              "2023": -2.4,
+              "2024": -2.8
+            },
+            "unite": "% des recettes",
+            "annee": 2024,
+            "statut": "officiel",
+            "source": "drees_es2026_f25",
+            "reference": "DREES, Les établissements de santé en 2024, édition 2026, fiche 25, tableau 1 « Excédent ou déficit des hôpitaux publics depuis 2015 » (p. 184), ligne « Grands CH »",
+            "date_controle": "2026-12-07",
+            "effectif_2024": 145,
+            "poids_recettes_2024": 13.6
+          }
+        },
+        "moyens_ch": {
+          "libelle": "Moyens CH",
+          "excedent": {
+            "valeurs": {
+              "2015": -0.6,
+              "2016": -0.9,
+              "2017": -1.5,
+              "2018": -1.7,
+              "2019": -1.5,
+              "2020": -0.4,
+              "2021": -0.5,
+              "2022": -1.4,
+              "2023": -2.5,
+              "2024": -2.6
+            },
+            "unite": "% des recettes",
+            "annee": 2024,
+            "statut": "officiel",
+            "source": "drees_es2026_f25",
+            "reference": "DREES, Les établissements de santé en 2024, édition 2026, fiche 25, tableau 1 « Excédent ou déficit des hôpitaux publics depuis 2015 » (p. 184), ligne « Moyens CH »",
+            "date_controle": "2026-12-07",
+            "effectif_2024": 270,
+            "poids_recettes_2024": 9.4
+          }
+        },
+        "petits_ch": {
+          "libelle": "Petits CH",
+          "excedent": {
+            "valeurs": {
+              "2015": 0.1,
+              "2016": 0.6,
+              "2017": -0.5,
+              "2018": -0.4,
+              "2019": -0.9,
+              "2020": 0.7,
+              "2021": -0.1,
+              "2022": -1.6,
+              "2023": -3,
+              "2024": -1.7
+            },
+            "unite": "% des recettes",
+            "annee": 2024,
+            "statut": "officiel",
+            "source": "drees_es2026_f25",
+            "reference": "DREES, Les établissements de santé en 2024, édition 2026, fiche 25, tableau 1 « Excédent ou déficit des hôpitaux publics depuis 2015 » (p. 184), ligne « Petits CH »",
+            "date_controle": "2026-12-07",
+            "effectif_2024": 205,
+            "poids_recettes_2024": 2.4
+          }
+        }
+      },
+      "recettes": {
+        "valeurs": {"2023": 103.6, "2024": 107.1},
+        "unite": "Md€",
+        "annee": 2024,
+        "statut": "officiel",
+        "source": "drees_es2026_f25",
+        "reference": "DREES, Les établissements de santé en 2024, édition 2026, fiche 25, texte p. 186 : « Les recettes atteignent 107,1 milliards d’euros en 2024 (après 103,6 milliards d’euros en 2023) » (budget global)",
+        "date_controle": "2026-12-07"
+      },
+      "budget_principal": {
+        "produits_assurance_maladie": {
+          "valeurs": {"2019": 58.3, "2020": 64.5, "2021": 68.9, "2022": 71.8, "2023": 75.9, "2024": 78.1},
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "drees_es2026_f25",
+          "reference": "DREES, Les établissements de santé en 2024, édition 2026, fiche 25, tableau 2 « Produits et charges des hôpitaux publics (budget principal) depuis 2019 » (p. 186), ligne « titre 1 : produits versés par l’Assurance maladie »",
+          "date_controle": "2026-12-07"
+        },
+        "produits_patients_oc_etat": {
+          "valeurs": {"2019": 5.5, "2020": 4.9, "2021": 5.2, "2022": 5.6, "2023": 5.8, "2024": 6.1},
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "drees_es2026_f25",
+          "reference": "DREES, Les établissements de santé en 2024, édition 2026, fiche 25, tableau 2 « Produits et charges des hôpitaux publics (budget principal) depuis 2019 » (p. 186), ligne « titre 2 : produits à la charge des patients, organismes »",
+          "date_controle": "2026-12-07"
+        },
+        "autres_produits": {
+          "valeurs": {"2019": 13.7, "2020": 14, "2021": 14.8, "2022": 15.7, "2023": 17.7, "2024": 17.4},
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "drees_es2026_f25",
+          "reference": "DREES, Les établissements de santé en 2024, édition 2026, fiche 25, tableau 2 « Produits et charges des hôpitaux publics (budget principal) depuis 2019 » (p. 186), ligne « titre 3 : autres produits »",
+          "date_controle": "2026-12-07"
+        },
+        "charges_personnel": {
+          "valeurs": {"2019": 47.6, "2020": 51.3, "2021": 54.9, "2022": 57.9, "2023": 60.8, "2024": 63.3},
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "drees_es2026_f25",
+          "reference": "DREES, Les établissements de santé en 2024, édition 2026, fiche 25, tableau 2 « Produits et charges des hôpitaux publics (budget principal) depuis 2019 » (p. 186), ligne « titre 1 : charges de personnel »",
+          "date_controle": "2026-12-07"
+        },
+        "charges_medicales": {
+          "valeurs": {"2019": 16, "2020": 17.1, "2021": 18.8, "2022": 19.9, "2023": 21, "2024": 22.8},
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "drees_es2026_f25",
+          "reference": "DREES, Les établissements de santé en 2024, édition 2026, fiche 25, tableau 2 « Produits et charges des hôpitaux publics (budget principal) depuis 2019 » (p. 186), ligne « titre 2 : charges à caractère médical »",
+          "date_controle": "2026-12-07"
+        },
+        "charges_hotelieres": {
+          "valeurs": {"2019": 7.8, "2020": 8.1, "2021": 8.5, "2022": 9, "2023": 12, "2024": 10.5},
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "drees_es2026_f25",
+          "reference": "DREES, Les établissements de santé en 2024, édition 2026, fiche 25, tableau 2 « Produits et charges des hôpitaux publics (budget principal) depuis 2019 » (p. 186), ligne « titre 3 : charges à caractère hôtelier et général »",
+          "date_controle": "2026-12-07"
+        },
+        "charges_amortissements": {
+          "valeurs": {"2019": 6.9, "2020": 7.2, "2021": 7.1, "2022": 7.3, "2023": 7.5, "2024": 7.7},
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "drees_es2026_f25",
+          "reference": "DREES, Les établissements de santé en 2024, édition 2026, fiche 25, tableau 2 « Produits et charges des hôpitaux publics (budget principal) depuis 2019 » (p. 186), ligne « titre 4 : charges d’amortissement, de provisions financières »",
+          "date_controle": "2026-12-07"
+        }
+      }
+    },
+    "cliniques": {
+      "recettes": {
+        "valeurs": {"2019": 15256, "2020": 15901, "2021": 17669, "2022": 18670, "2023": 19762, "2024": 20288},
+        "unite": "M€",
+        "annee": 2024,
+        "statut": "officiel",
+        "source": "drees_es2026_f26",
+        "reference": "DREES, Les établissements de santé en 2024, édition 2026, fiche 26, tableau 1 « Compte de résultat des cliniques privées depuis 2019 » (p. 196), ligne « Recettes (en millions d’euros) »",
+        "date_controle": "2026-12-07",
+        "note": "Données provisoires pour 2024."
+      },
+      "nombre": {
+        "valeurs": {"2019": 969, "2020": 944, "2021": 961, "2022": 965, "2023": 960, "2024": 963},
+        "unite": "cliniques",
+        "annee": 2024,
+        "statut": "officiel",
+        "source": "drees_es2026_f26",
+        "reference": "DREES, Les établissements de santé en 2024, édition 2026, fiche 26, tableau 1 « Compte de résultat des cliniques privées depuis 2019 » (p. 196), ligne « Nombre de cliniques »",
+        "date_controle": "2026-12-07",
+        "note": "Données provisoires pour 2024."
+      },
+      "ebe": {
+        "valeurs": {"2019": 5.1, "2020": 5.3, "2021": 6.3, "2022": 5.1, "2023": 3.7, "2024": 3.4},
+        "unite": "% des recettes",
+        "annee": 2024,
+        "statut": "officiel",
+        "source": "drees_es2026_f26",
+        "reference": "DREES, Les établissements de santé en 2024, édition 2026, fiche 26, tableau 1 « Compte de résultat des cliniques privées depuis 2019 » (p. 196), ligne « Excédent brut d’exploitation (en % des recettes) »",
+        "date_controle": "2026-12-07",
+        "note": "Données provisoires pour 2024."
+      },
+      "resultat_exploitation": {
+        "valeurs": {"2019": 3.2, "2020": 3.9, "2021": 5.1, "2022": 4, "2023": 2.4, "2024": 1.7},
+        "unite": "% des recettes",
+        "annee": 2024,
+        "statut": "officiel",
+        "source": "drees_es2026_f26",
+        "reference": "DREES, Les établissements de santé en 2024, édition 2026, fiche 26, tableau 1 « Compte de résultat des cliniques privées depuis 2019 » (p. 196), ligne « Résultat d’exploitation (en % des recettes), dont : »",
+        "date_controle": "2026-12-07",
+        "note": "Données provisoires pour 2024."
+      },
+      "resultat_net": {
+        "valeurs": {"2019": 1.6, "2020": 2.6, "2021": 3.4, "2022": 2.9, "2023": 1.7, "2024": 1},
+        "unite": "% des recettes",
+        "annee": 2024,
+        "statut": "officiel",
+        "source": "drees_es2026_f26",
+        "reference": "DREES, Les établissements de santé en 2024, édition 2026, fiche 26, tableau 1 « Compte de résultat des cliniques privées depuis 2019 » (p. 196), ligne « Résultat net (en % des recettes) »",
+        "date_controle": "2026-12-07",
+        "note": "Données provisoires pour 2024."
+      }
+    }
+  },
   "champs": {
     "drees_ines_omar_rac_amc": {
       "population": "menages_ordinaires",
@@ -3336,6 +3693,20 @@
       "population": "assures_complementaire",
       "activite": "taxe_sur_cotisations",
       "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "drees_es_finances_hopitaux": {
+      "population": "hopitaux_publics_hors_ssa",
+      "activite": "budget_global_toutes_activites",
+      "etablissements": "publics",
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
+    "drees_es_finances_cliniques": {
+      "population": "cliniques_lucratives",
+      "activite": "recettes_toutes_activites",
+      "etablissements": "prives_lucratifs",
       "territoire": "france_entiere",
       "temps": "annee"
     },
@@ -3395,6 +3766,26 @@
         "defaut": ["activite"]
       },
       "declaration": "ccss_tsa",
+      "a_valider": true
+    },
+    "finances_hopitaux": {
+      "textes": {
+        "defaut": "repère : comptes des hôpitaux publics (budget global, y compris les budgets annexes : soins de longue durée, Ehpad, instituts de formation), hors service de santé des armées ; ces résultats ne se rapportent pas au montant du bloc."
+      },
+      "dimensions": {
+        "defaut": ["activite"]
+      },
+      "declaration": "drees_es_finances_hopitaux",
+      "a_valider": true
+    },
+    "finances_cliniques": {
+      "textes": {
+        "defaut": "repère : comptes des seules cliniques privées à but lucratif (le bloc compte aussi des établissements non lucratifs aux tarifs privés), toutes activités ; ces résultats ne se rapportent pas au montant du bloc."
+      },
+      "dimensions": {
+        "defaut": ["etablissements", "activite"]
+      },
+      "declaration": "drees_es_finances_cliniques",
       "a_valider": true
     },
     "depassements": {
