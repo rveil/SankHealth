@@ -272,10 +272,14 @@ export const CHAMPS = {
   // situation financière (DREES, fiches 25 et 26) : budget global des hôpitaux publics ; cliniques lucratives
   drees_es_finances_hopitaux: c('hopitaux_publics_hors_ssa', 'budget_global_toutes_activites', 'publics'),
   drees_es_finances_cliniques: c('cliniques_lucratives', 'recettes_toutes_activites', 'prives_lucratifs'),
+  // revenus libéraux moyens publiés (vue Professionnels, version 0.81) : DREES, revenu libéral « une fois les charges
+  // fiscales et sociales déduites », avant impôt sur le revenu ; CARMF, revenu net d'activité indépendante
+  drees_revenu_liberal: c('liberaux_conventionnes_70_ans', 'revenu_apres_charges_et_cotisations'),
+  carmf_rnai: c('medecins_cotisants_carmf', 'revenu_declare_caisse_retraite'),
   ccss_branche_maladie: c('assures_puma', 'charges_branche_maladie'),
   ameli_prescriptions: c('prescriptions_des_medecins_liberaux', 'prescriptions_executees_base_remboursement'),
 };
-const E = (textes, dimensions) => ({ textes, dimensions: { defaut: dimensions }, a_valider: true });
+const E = (textes, dimensions) => ({ textes, dimensions: { defaut: dimensions } });
 export const ENCARTS = {
   prescriptions: E({
     defaut: 'repère hors champ : dépense prescrite par ces médecins et exécutée par d’autres (pharmacies, infirmiers, kinésithérapeutes, laboratoires, transporteurs…), en base de remboursement ; hors indemnités journalières, elle est déjà comptée dans les blocs de ces exécutants ; elle ne s’ajoute pas au montant de ce bloc.',
@@ -287,19 +291,26 @@ export const ENCARTS = {
   branche_maladie: { textes: {
     defaut: 'comptes de la branche maladie de tous les régimes de base : outre les soins, ils comprennent les indemnités journalières, les pensions d’invalidité, les transferts à d’autres organismes et les frais de gestion ; ils ne s’ajoutent pas au diagramme.',
     ondam: 'comptes de la branche maladie seulement : l’ONDAM comprend aussi des dépenses financées par d’autres branches (autonomie, accidents du travail et maladies professionnelles) ; les prestations dans le champ de l’ONDAM n’en sont qu’une partie.',
-  }, dimensions: { defaut: ['activite'], ondam: ['activite'] }, declaration: 'ccss_branche_maladie', a_valider: true },
+  }, dimensions: { defaut: ['activite'], ondam: ['activite'] }, declaration: 'ccss_branche_maladie' },
   rac_par_poste: { textes: {
-    defaut: 'repère : reste à charge moyen par personne en 2023, estimé par microsimulation sur les ménages ordinaires de métropole et la seule dépense individualisable présentée au remboursement ; il ne se rapporte pas au montant de l’année affichée.',
-  }, dimensions: { defaut: ['population', 'activite', 'territoire', 'temps'] }, declaration: 'drees_ines_omar_rac_amc', a_valider: true },
+    // {annee} : année des données (racParPoste, une seule pour tous les postes), écrite à la construction
+    defaut: 'repère : reste à charge moyen par personne en {annee}, estimé par microsimulation sur les ménages ordinaires de métropole et la seule dépense individualisable présentée au remboursement ; il ne se rapporte pas au montant de l’année affichée.',
+  }, dimensions: { defaut: ['population', 'activite', 'territoire', 'temps'] }, declaration: 'drees_ines_omar_rac_amc' },
   tsa: { textes: {
-    defaut: 'repère hors champ : taxe sur les cotisations des contrats de complémentaire santé, versée à l’assurance maladie ; ce n’est pas une dépense de soins et elle ne s’ajoute pas au montant.',
-  }, dimensions: { defaut: ['activite'] }, declaration: 'ccss_tsa', a_valider: true },
+    defaut: 'repère hors champ : taxe sur les cotisations des contrats de complémentaire santé, affectée à la branche maladie ; ce n’est pas une dépense de soins et elle ne s’ajoute pas au montant.',
+  }, dimensions: { defaut: ['activite'] }, declaration: 'ccss_tsa' },
   finances_hopitaux: { textes: {
     defaut: 'repère : comptes des hôpitaux publics (budget global, y compris les budgets annexes : soins de longue durée, Ehpad, instituts de formation), hors service de santé des armées ; ces résultats ne se rapportent pas au montant du bloc.',
-  }, dimensions: { defaut: ['activite'] }, declaration: 'drees_es_finances_hopitaux', a_valider: true },
+  }, dimensions: { defaut: ['activite'] }, declaration: 'drees_es_finances_hopitaux' },
   finances_cliniques: { textes: {
     defaut: 'repère : comptes des seules cliniques privées à but lucratif (le bloc compte aussi des établissements non lucratifs aux tarifs privés), toutes activités ; ces résultats ne se rapportent pas au montant du bloc.',
-  }, dimensions: { defaut: ['etablissements', 'activite'] }, declaration: 'drees_es_finances_cliniques', a_valider: true },
+  }, dimensions: { defaut: ['etablissements', 'activite'] }, declaration: 'drees_es_finances_cliniques' },
+  revenu_liberal_moyen: { textes: {
+    defaut: 'repère : revenu moyen par professionnel conventionné, après charges et cotisations sociales personnelles, avant impôt sur le revenu (DREES) ; le montant du bloc compte les revenus avant cotisations personnelles.',
+  }, dimensions: { defaut: ['population', 'activite'] }, declaration: 'drees_revenu_liberal', a_valider: true },
+  rnai: { textes: {
+    defaut: 'repère : revenu déclaré à la caisse de retraite des médecins (bénéfices, revenus de gérance, primes Madelin), par cotisant ; il ne se rapporte pas au montant du bloc, compté avant cotisations personnelles.',
+  }, dimensions: { defaut: ['population', 'activite'] }, declaration: 'carmf_rnai', a_valider: true },
   depassements: E({ defaut: 'repère : les dépassements recensés par l’Assurance Maladie comprennent ceux perçus en clinique, que le montant du bloc ne retient pas.' }, ['population']),
 };
 export const ELEMENTS_DETAIL = {
@@ -309,17 +320,19 @@ export const ELEMENTS_DETAIL = {
 };
 
 export function construire() {
+  const rac = racParPoste();
+  const anneesRac = [...new Set(Object.values(rac.postes).map(p => p.annee))];
+  if (anneesRac.length !== 1) throw new Error('reste à charge par poste : plusieurs années ' + anneesRac);
   return {
     description: 'Repères hors champ du lot 0.79 (outils/importer-reperes.mjs, docs/contenus-non-affiches.md) : prescriptions des médecins libéraux par poste et dépassements d’honoraires par spécialité (data.ameli) ; reste à charge après complémentaire par poste et dixième de niveau de vie (DREES) ; comparaisons internationales de la DCSi (DREES, fiche 29) ; activité hospitalière par catégorie (SAE) ; situation financière des hôpitaux publics et des cliniques (DREES) ; champs et encarts de ces éléments (règle de l’audit des champs).',
-    a_valider: true,
     prescriptions: prescriptions(),
     depassements: depassements(),
-    rac_par_poste: racParPoste(),
+    rac_par_poste: rac,
     international: international(),
     activite_hospitaliere: activiteHospitaliere(),
     situation_financiere: situationFinanciere(),
     champs: CHAMPS,
-    encarts: ENCARTS,
+    encarts: { ...ENCARTS, rac_par_poste: { ...ENCARTS.rac_par_poste, textes: { defaut: ENCARTS.rac_par_poste.textes.defaut.replace('{annee}', anneesRac[0]) } } },
     elements_detail: ELEMENTS_DETAIL,
   };
 }

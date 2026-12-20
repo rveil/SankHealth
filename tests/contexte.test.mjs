@@ -229,7 +229,16 @@ test('textes des fenêtres : complets, sans chiffre écrit à la main, gabarits 
   const T = D.textes.bandeau;
   const { description, ...textes } = T;
   void description;
-  assert.ok(!/\d/.test(JSON.stringify(textes)), 'chiffre écrit à la main dans textes.bandeau');
+  // dates admises (années à quatre chiffres, « 31 décembre », « 1er janvier ») ; aucun autre nombre :
+  // ni montant, ni pourcentage, ni effectif écrit à la main
+  const MOIS = 'janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre';
+  const ESP = '[ \u00a0\u202f]';
+  const sansDates = t => t
+    .replace(new RegExp(`(?<![\\d,.])(1er|[12]?\\d|3[01])${ESP}(${MOIS})(?!\\p{L})`, 'gu'), '')
+    .replace(new RegExp(`(?<![\\d,.])(19|20)\\d{2}(?!\\d|[,.]\\d|${ESP}*(%|€|Md|M€|millions?|milliards?))`, 'gu'), '');
+  assert.ok(!/\d/.test(sansDates(JSON.stringify(textes))), 'chiffre écrit à la main dans textes.bandeau');
+  for (const t of ['au 31 décembre', 'au 1er janvier 2024', 'depuis la base 2023.']) assert.ok(!/\d/.test(sansDates(t)), t);
+  for (const t of ['12 %', '2023 Md€', '1 500 lits', 'environ 2 000', '31,5 Md€', '3 CHU', '2023,5']) assert.ok(/\d/.test(sansDates(t)), t);
   // gabarits remplis par l'interface et par les messages des graphiques (src/contexte.js, version 0.49.0)
   const GABARITS = new Set(['annee', 'rac_part', 'ondam', 'precedente', 'debut', 'fin',
     'proportion', 'rang', 'montant', 'part', 'code_sante', 'code_protection', 'maladie', 'code_maladie', 'montant_maladie',

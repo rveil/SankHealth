@@ -46,7 +46,7 @@ test('situation financière : fiches concernées, résultat calculé, encarts', 
   assert.equal(situationFinanciere(donnees, 'mg', 2024, 'csbm'), null);
   assert.equal(situationFinanciere(donnees, 'agg_es_pub', 2024, 'organisme'), null);
   for (const k of ['finances_hopitaux', 'finances_cliniques']) {
-    assert.equal(donnees.reperes.encarts[k].a_valider, true);
+    assert.equal(donnees.reperes.encarts[k].a_valider, undefined, `${k} : validé par l’auteur`);
     assert.doesNotMatch(donnees.reperes.encarts[k].textes.defaut, /\d[\d\s ]*(,\d+)?\s*(%|€|M€|Md€)/);
   }
 });

@@ -24,14 +24,14 @@ const proche = (a, b, eps = 1e-9) => Math.abs(a - b) <= eps * Math.max(1, Math.a
 const colonne = g => Object.values(g.nodes).filter(n => n.col === 1 && n.kind !== 'financeur' && n.kind !== 'dest');
 const vue = q => grapheDeLaVue(modele, lireEtat(q, modele));
 
-test('nomenclature : trois familles, chaque bloc dans une seule, textes à valider', () => {
+test('nomenclature : trois familles, chaque bloc dans une seule, textes validés', () => {
   assert.deepEqual(F.familles.map(f => f.id), ['fam_etablissements', 'fam_ville', 'fam_biens']);
-  assert.equal(F.a_valider, true);
+  assert.equal(F.a_valider, undefined, 'validé par l’auteur (tri de la relecture, 0.81)');
   const tous = F.familles.flatMap(f => f.blocs);
   assert.equal(new Set(tous).size, tous.length, 'un bloc dans une seule famille');
   for (const id of modele.AGG_ACTEURS.map(a => a.id)) assert.ok(tous.includes(id), `${id} rangé dans une famille`);
-  for (const f of F.familles) assert.ok(donnees.textes.fiches.noeuds[f.id] && donnees.textes.fiches.noeuds[f.id].a_valider, `texte de ${f.id}`);
-  assert.ok(donnees.textes.familles_offreurs.a_valider);
+  for (const f of F.familles) assert.ok(donnees.textes.fiches.noeuds[f.id] && donnees.textes.fiches.noeuds[f.id].texte && donnees.textes.fiches.noeuds[f.id].a_valider === undefined, `texte de ${f.id}`);
+  assert.equal(donnees.textes.familles_offreurs.a_valider, undefined, 'validé par l’auteur (tri de la relecture, 0.81)');
 });
 
 test('conservation : familles = somme exacte de leurs blocs, flux et totaux inchangés, chaque année et chaque vue', () => {
@@ -162,7 +162,7 @@ test('case « Établissements » : nombre et lits et places de la SAE, cohérent
     assert.equal(c.nombre, Object.values(carte.indicateurs).reduce((t, x) => t + (x.france.par_annee[a] || {}).FR, 0), `${a} : établissements`);
     assert.ok(c.litsPlaces > 400000 && c.litsPlaces < 500000, `${a} : lits et places`);
   }
-  assert.equal(donnees.effectifs.etablissements_france.a_valider, true);
+  assert.equal(donnees.effectifs.etablissements_france.a_valider, undefined, 'validé par l’auteur (tri de la relecture, 0.81)');
   // année sans SAE : la dernière publiée, signalée
   const d = caseEtablissements(donnees, 2030);
   assert.ok(d.decalee && d.annee === Math.max(...carte.capacites.annees.map(Number)));

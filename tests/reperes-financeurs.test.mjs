@@ -48,7 +48,7 @@ test('taxe de solidarité additionnelle et rapprochement des spécialistes', () 
   assert.equal(rapprochementSpecialistes(donnees, 'mg', 'csbm'), null);
   for (const s of r.sources) assert.ok(donnees.sources.sources[s], s);
   for (const cle of ['rac_par_poste', 'tsa']) {
-    assert.equal(donnees.reperes.encarts[cle].a_valider, true);
+    assert.equal(donnees.reperes.encarts[cle].a_valider, undefined, `${cle} : validé par l’auteur`);
     assert.doesNotMatch(donnees.reperes.encarts[cle].textes.defaut, /\d[\d\s ]*(,\d+)?\s*(%|€|M€|Md€)/);
   }
 });
