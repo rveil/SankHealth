@@ -202,3 +202,24 @@ export function centreDuChemin(d) {
 }
 // Rayon d'un cercle proportionnel (surface ∝ valeur).
 export const rayon = (v, max, rmax) => (v > 0 && max > 0 ? rmax * Math.sqrt(v / max) : 0);
+
+// Graduations « rondes » d'un axe (version 0.78.0) : pas de 1, 2, 2,5 ou 5 × 10^n,
+// de trois à cinq graduations, bornes arrondies qui englobent [min, max].
+export function graduationsRondes(min, max) {
+  if (!(max > min)) { const m = max || 1; min = min - Math.abs(m) * 0.05; max = max + Math.abs(m) * 0.05; }
+  for (const cible of [4, 3, 5]) {
+    const brut = (max - min) / cible, e = Math.pow(10, Math.floor(Math.log10(brut)));
+    for (const k of [1, 2, 2.5, 5, 10]) {
+      const pas = k * e, bas = Math.floor(min / pas) * pas, haut = Math.ceil(max / pas) * pas, n = Math.round((haut - bas) / pas) + 1;
+      if (n >= 3 && n <= 5) return Array.from({ length: n }, (_, i) => +(bas + i * pas).toPrecision(12));
+    }
+  }
+  const pas = (max - min) / 3;
+  return [0, 1, 2, 3].map(i => min + i * pas);
+}
+// Libellé d'une graduation : séparateur de milliers français, décimales seulement si le pas en a.
+export function formaterGraduation(v, pas) {
+  let dec = 0;
+  while (dec < 4 && Math.abs(pas * 10 ** dec - Math.round(pas * 10 ** dec)) > 1e-6) dec++;
+  return v.toLocaleString('fr-FR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+}

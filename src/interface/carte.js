@@ -11,7 +11,7 @@
 import { Component } from 'preact';
 import { html } from './html.js';
 import { lireParHttp } from '../donnees.js';
-import { donneesCarte, messageCarte, formaterValeur, couleurMode, interpoler, arretsSequentiels, arretsDivergents, centreDuChemin, rayon, dateSituation, NIVEAUX, INDICATEURS } from '../carte.js';
+import { donneesCarte, messageCarte, formaterValeur, couleurMode, interpoler, arretsSequentiels, arretsDivergents, centreDuChemin, rayon, dateSituation, NIVEAUX, INDICATEURS, graduationsRondes, formaterGraduation } from '../carte.js';
 
 // territoires sans valeur : hachures (le gris clair est le centre du dégradé de la tendance)
 const SANS = 'url(#hf-carte-sans)';
@@ -25,7 +25,6 @@ import { LIBELLES_STATUT } from '../statut.js';
 let promesse = null;
 export const chargerCarte = () => (promesse = promesse || lireParHttp()('carte.json').catch(e => { promesse = null; throw e; }));
 
-const nfCourt = (v, indic) => (indic === 'effectif' ? Math.round(v).toLocaleString('fr-FR') : Math.round(v).toLocaleString('fr-FR'));
 
 // Courbe France entière (et territoire choisi), en SVG simple, avec tableau équivalent dans la figure parente.
 function Courbe({ d, couleurs }) {
@@ -38,19 +37,19 @@ function Courbe({ d, couleurs }) {
   const val = (s, p) => (base100 ? 100 * p.valeur / s.points[0].valeur : p.valeur);
   const vs = series.flatMap(s => s.points.map(p => val(s, p)));
   const L = 420, H = 170, g = 46, dr = 18, h = 12, b = 24;
-  let min = Math.min(...vs), max = Math.max(...vs);
-  const marge = (max - min) * 0.1 || max * 0.05 || 1; min = Math.max(0, min - marge); max += marge;
+  // axe : graduations rondes qui englobent les données (depuis zéro pour les nombres d'établissements)
+  const graduations = graduationsRondes(d.courbeDepuisZero ? 0 : Math.min(...vs), Math.max(...vs));
+  const min = graduations[0], max = graduations[graduations.length - 1], pasGrad = graduations[1] - graduations[0];
   const a0 = d.debut, a1 = d.fin;
   const x = a => g + (a1 === a0 ? (L - g - dr) / 2 : (a - a0) * (L - g - dr) / (a1 - a0));
   const y = v => h + (max - v) * (H - h - b) / (max - min);
-  const graduations = Array.from({ length: 4 }, (_, i) => min + i * (max - min) / 3);
   const pasA = Math.max(1, Math.ceil((a1 - a0) / 7));
   const annees = []; for (let a = a0; a <= a1; a += pasA) annees.push(a);
   const coul = { france: 'var(--ink)', territoire: couleurs.mode };
   const unite = (base100 ? `base 100 ${d.dateDebut}` : c.indicateur === 'effectif' ? 'personnes' : 'pour 100 000 habitants') + (d.situation === 'fin_annee' ? ', en fin d’année' : ', au 1er janvier');
   return html`<div class="hf-carte-courbe">
     <svg viewBox=${`0 0 ${L} ${H}`} role="img" aria-label=${`Courbe ${c.indicateur === 'effectif' ? 'des effectifs' : 'de la densité'} (${unite}), ${series.map(s => s.nom).join(' et ')}, de ${d.debut} à ${d.fin}`}>
-      ${graduations.map(v => html`<g key=${v}><line x1=${g} x2=${L - dr} y1=${y(v)} y2=${y(v)} class="grille" /><text x=${g - 6} y=${y(v) + 4} text-anchor="end">${nfCourt(v, c.indicateur)}</text></g>`)}
+      ${graduations.map(v => html`<g key=${v}><line x1=${g} x2=${L - dr} y1=${y(v)} y2=${y(v)} class="grille" /><text x=${g - 6} y=${y(v) + 4} text-anchor="end">${formaterGraduation(v, pasGrad)}</text></g>`)}
       ${annees.map(a => html`<text key=${a} x=${x(a)} y=${H - 8} text-anchor="middle">${a}</text>`)}
       ${d.ruptures.filter(r => r.annee > d.debut && r.annee <= d.fin).map(r => html`<line key=${'r' + r.annee} class="rupture" x1=${x(r.annee - 0.5)} x2=${x(r.annee - 0.5)} y1=${h} y2=${H - b}><title>${r.texte}</title></line>`)}
       ${series.map(s => html`<g key=${s.id} data-serie=${s.id}>
