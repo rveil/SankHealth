@@ -19,7 +19,7 @@ import { estPerimetre, PREFIXE_PERIMETRE, evolution, evolutionMontree, rang, par
 import { LIBELLES_STATUT } from '../statut.js';
 import { texteDuNoeud } from '../fiches.js';
 import { ficheMetier } from '../professions-vue.js';
-import { effectifsNoeud } from '../effectifs.js';
+import { effectifsNoeud, remunerationsClinique } from '../effectifs.js';
 import { EncartChamp } from './encart-champ.js';
 import { encartElement, elementDetail } from '../encarts.js';
 import { Panneau } from './panneau.js';
@@ -153,7 +153,7 @@ export function contenuFiche(app, id) {
     flux, fluxTitre, couleur: app.nodeColor(n),
     // structures d'exercice coordonné : totaux publiés et repères hors champ (version 0.31.0)
     reperes: amontCsbm(S.perimetre) && !niveau2 ? reperesDuNoeud(donnees, id, S.year, n.value) : null,
-    sources: [...new Set([...(metier ? metier.sources : []), ...(effectifs ? effectifs.sources : []), ...(secteurs ? secteurs.sources : []), ...(niveau2 ? niveau2.sources : []), ...(amontCsbm(S.perimetre) ? sourcesDesReperes(donnees, id) : []), ...(finInfo ? finInfo.sources : []), ...(modes && modes.source ? [modes.source] : []), ...sourcesFiche(modele, n, texte, S.perimetre), ...sourcesOrganismes])].map(s => ({ id: s, ...donnees.sources.sources[s] })).filter(s => s.libelle),
+    sources: [...new Set([...(metier ? metier.sources : []), ...(effectifs ? effectifs.sources : []), ...(['csbm', 'dcsi', 'professions'].includes(S.perimetre) ? ((remunerationsClinique(donnees, id, S.year) || {}).sources || []) : []), ...(secteurs ? secteurs.sources : []), ...(niveau2 ? niveau2.sources : []), ...(amontCsbm(S.perimetre) ? sourcesDesReperes(donnees, id) : []), ...(finInfo ? finInfo.sources : []), ...(modes && modes.source ? [modes.source] : []), ...sourcesFiche(modele, n, texte, S.perimetre), ...sourcesOrganismes])].map(s => ({ id: s, ...donnees.sources.sources[s] })).filter(s => s.libelle),
     // sources de vérification (version 0.28.0) et écarts signalés sur la page « Écarts et incohérences »
     verifications: verificationsDuBloc(donnees, id, S.year),
     ecartsSignales: ecartsDuBloc(donnees, id),
@@ -423,6 +423,13 @@ function mettreEnForme(app, x) {
       statut: p.prov.statut,
     });
   }
+  // rémunérations perçues en clinique par les praticiens de la catégorie (version 0.78.0, DREES, fiche 09, tableau 2) :
+  // vues où le montant ne les comprend pas (l'ONDAM les compte avec la ville)
+  const cl = x.idEntite && ['csbm', 'dcsi', 'professions'].includes(S.perimetre) ? remunerationsClinique(app.props.donnees, x.idEntite, S.year) : null;
+  if (cl) lignes.push({ id: 'clinique', libelle: 'Rémunérations en clinique', encart: encartDe('clinique'),
+    texte: `${cl.valeur} ${cl.unite} en ${cl.annee}${cl.exacte ? '' : ' (année publiée la plus proche)'}, ${cl.categories.join(', ').toLowerCase()}`,
+    note: 'Rémunérations des praticiens de la catégorie (honoraires, prise en charge de cotisations, contrats) perçues en clinique, comptées dans les soins hospitaliers privés : DREES, Les dépenses de santé en 2025, édition 2026, fiche 09, tableau 2. Montant de la catégorie, non rapporté à un effectif.',
+    statut: cl.statut });
   const ho = ra.honoraires;
   if (ho) for (const [i, h] of ho.lignes.entries()) {
     lignes.push({ encart: i ? null : encartDe('honoraires'),
@@ -784,7 +791,6 @@ export function Effectifs({ e, sources }) {
   const src = id => { const x = sources.sources && sources.sources[id], o = x && sources.organismes && sources.organismes[x.organisme]; return x ? `${o ? o.court : x.organisme}, ${x.edition}` : id; };
   return html`<div class="hf-effectifs">
     <${EncartChamp} encarts=${e.encarts} />
-    ${e.clinique ? html`<p class="hf-effectifs-clinique" data-repere-clinique>Rémunérations perçues en clinique par les praticiens de la catégorie (${e.clinique.categories.join(', ').toLowerCase()}) en ${e.clinique.annee}${e.clinique.exacte ? '' : ', année publiée la plus proche'} : <strong>${e.clinique.valeur} ${e.clinique.unite}</strong>, comptées avec les cliniques privées ${pastille(e.clinique.statut)} (${e.clinique.sources.map(src).join(' ; ')}, fiche 09, tableau 2).</p>` : null}
     ${e.blocs.map((b, i) => html`<section key=${i} class="hf-effectifs-bloc" data-effectifs-annee=${b.annee} data-ecart-champ=${b.ecartChamp ? b.ecartChamp.join(' ') : null} aria-label=${b.titre}>
       <h4>${b.titre} <span class="hf-effectifs-date">· ${b.date}</span></h4>
       ${b.ecart ? html`<p class="hf-effectifs-ecart">${b.ecart}</p>` : null}
