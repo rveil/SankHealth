@@ -473,7 +473,7 @@
       "id": "parcours-fonctionnalites",
       "type": "parcours",
       "titre": "Les fonctionnalités",
-      "resume": "Explorer, le zoom et le fil d’Ariane, la comparaison d’années, l’évolution dans la fiche, le tableau des flux, le partage et les exports, les fenêtres « i » du bandeau.",
+      "resume": "Explorer, le zoom et le fil d’Ariane, la comparaison d’années, l’évolution dans la fiche, le tableau des flux, le partage et les exports, les fenêtres « i » des indicateurs.",
       "formulations": [
         "fonctionnalités de l’outil",
         "comment utiliser l’outil",
@@ -543,11 +543,12 @@
           "texte": "Chaque vue a son lien, qui rouvre l’année, le périmètre, le zoom et la fiche ({csbm} en {annee} ici). Les exports reprennent les montants affichés, avec leur statut et leurs sources ; la page « Retours » permet de signaler une erreur ou de proposer une évolution."
         },
         {
-          "titre": "Les fenêtres « i » du bandeau",
+          "titre": "Les fenêtres « i » des indicateurs",
           "etat": {},
-          "cible": "info-reste",
-          "commande": "Le bouton « i » de chaque tuile du bandeau : définition, champ, graphique de contexte et sources.",
-          "texte": "Chaque tuile du bandeau a sa fenêtre : la CSBM pèse {csbm_pib} du PIB ; le reste à charge, après remboursements, atteint en moyenne {rac_apres_amc} par personne selon la DREES ({annee_deciles}), avec un effort plus lourd pour les ménages modestes ; les importations de produits de santé sont estimées à {imports}."
+          "cible": "info-perimetre",
+          "commande": "Le « i » de la ligne bleue du périmètre, ou le lien « Tout savoir sur ce périmètre », ouvre sa fenêtre : définition, données et cartes, méthode et sources ; les cases du reste à charge et des importations ouvrent la leur.",
+          "a_valider": true,
+          "texte": "Chaque indicateur a sa fenêtre, rangée en rubriques : la CSBM pèse {csbm_pib} du PIB ; le reste à charge, après remboursements, atteint en moyenne {rac_apres_amc} par personne selon la DREES ({annee_deciles}), avec un effort plus lourd pour les ménages modestes ; les importations de produits de santé sont estimées à {imports}."
         }
       ]
     },

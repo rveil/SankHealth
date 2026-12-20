@@ -125,7 +125,7 @@ test('navigateur : case « Établissements », vue, fenêtre « i » (carte, cou
         assert.equal(m.debord, 0);
         assert.deepEqual(m.offreurs, ['agg_es_priv', 'agg_es_pub', 'agg_espic']);
         assert.match(m.consigne, /quels établissements/);
-        await page.goto(env.adresse + '?perimetre=etablissements&annee=2025&panneau=info-etablissements');
+        await page.goto(env.adresse + '?perimetre=etablissements&annee=2025&panneau=info-etablissements&rubrique=capacites');
         await page.waitForSelector('.hf-carte-etab svg path');
         const e = await page.evaluate(() => ({
           debord: document.documentElement.scrollWidth - document.documentElement.clientWidth,

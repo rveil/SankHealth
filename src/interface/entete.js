@@ -66,14 +66,16 @@ export function Bandeau({ app }) {
     { id: 'importations', label: 'Importations', value: '≈ ' + fmt(imports.valeur), sub: imports.fourchette ? 'Estimation : ' + fmtFourchette(imports.fourchette) : 'Sorties du territoire (estim.)' },
   ];
 
-  // Bouton « i » d'une tuile : fenêtre explicative (src/interface/indicateur.js)
+  // Bouton « i » d'une tuile : fenêtre explicative (src/interface/indicateur.js). Version 0.79.0 : seuls le reste à
+  // charge et les importations en gardent un, étendu à toute la case ; celui du périmètre choisi est dans la bande
+  // du sous-titre (src/interface/zone-diagramme.js)
   const boutonInfo = (id, libelle) => S.integre ? null : html`<button type="button" class="hf-tuile-info" data-tuile=${id}
     aria-haspopup="dialog" aria-label=${`À propos : ${libelle}`} title=${`À propos : ${libelle} (définition, usages, champ, contexte)`}
-    onClick=${() => app.setState({ panneau: 'info-' + id })}>i</button>`;
+    onClick=${() => app.setState({ panneau: 'info-' + id, rubrique: null })}>i</button>`;
 
   // tuile d'un périmètre (sélecteur, avec son montant)
   const tuile = k => html`<div class=${'hf-indicateur choix' + (S.perimetre === k.id ? ' actif' : '') + (k.ctx ? ' avec-contexte' : '')} key=${k.id}>
-        <div class="libelle"><button type="button" class="hf-puce hf-choix" aria-pressed=${S.perimetre === k.id ? 'true' : 'false'} aria-describedby=${'hf-ind-' + k.id} onClick=${() => app.choisirPerimetre(k.id)}>${k.libelle}</button>${boutonInfo(k.id, k.libelle)}</div>
+        <div class="libelle"><button type="button" class="hf-puce hf-choix" aria-pressed=${S.perimetre === k.id ? 'true' : 'false'} aria-describedby=${'hf-ind-' + k.id} onClick=${() => app.choisirPerimetre(k.id)}>${k.libelle}</button></div>
         <div id=${'hf-ind-' + k.id}>
           <div class="valeur hf-num">${k.value}</div>
           ${k.vote ? html`<div class="detail hf-vote hf-num" title=${`ONDAM réalisé (constat de la Commission des comptes) ; voté : objectif de la loi de financement de la sécurité sociale pour ${S.year}`}>${k.sub}</div>` : html`<div class="detail">${k.sub}</div>`}
@@ -104,7 +106,7 @@ export function Bandeau({ app }) {
     </div>` : null}
     <div class="hf-famille indicateurs" role="group" aria-labelledby="hf-famille-indicateurs">
       <div class="hf-famille-intitule" id="hf-famille-indicateurs">Autres indicateurs clés</div>
-      <div class="hf-famille-tuiles">${kpis.map(k => html`<div class="hf-indicateur" key=${k.id}>
+      <div class="hf-famille-tuiles">${kpis.map(k => html`<div class="hf-indicateur" key=${k.id} onClick=${e => { if (!S.integre && !e.target.closest('button')) app.setState({ panneau: 'info-' + k.id, rubrique: null }); }}>
         <div class="libelle"><span>${k.label}</span>${boutonInfo(k.id, k.label)}</div>
         <div class="valeur hf-num">${k.value}</div>
         <div class="detail">${k.sub}</div>

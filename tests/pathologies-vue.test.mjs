@@ -186,13 +186,18 @@ test('navigateur : vue « Pathologies » à quatre largeurs, gestes, fiche, expo
         await dessinAJour(page);
         const m = await page.evaluate(() => ({
           debord: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-          bandeau: document.querySelector('[data-bandeau="pathologies"]').textContent,
           tuile: document.querySelector('.hf-indicateur.choix.actif').textContent,
           titres: [...document.querySelectorAll('.hf-diagramme svg text[letter-spacing]')].map(x => x.textContent),
           tronques: [...document.querySelectorAll('.hf-diagramme svg text')].filter(x => x.textContent.includes('…')).map(x => x.textContent),
           colonnes: [0, 1, 2].map(c => document.querySelectorAll(`[data-noeud][data-col="${c}"]`).length),
         }));
         assert.equal(m.debord, 0, 'débordement horizontal');
+        // version 0.79.0 : le texte du périmètre est dans la rubrique « Définition » de sa fenêtre
+        await page.locator('.hf-sous-titre-info').click();
+        await page.getByRole('dialog').waitFor();
+        m.bandeau = await page.locator('[data-bandeau="pathologies"]').textContent();
+        await page.keyboard.press('Escape');
+        await page.getByRole('dialog').waitFor({ state: 'detached' });
         // version 0.72.1 : l'année affichée est la dernière publiée, plus de mention de décalage
         assert.doesNotMatch(m.bandeau, /non publiée/);
         assert.match(m.bandeau, /Rapprochement 2024/);

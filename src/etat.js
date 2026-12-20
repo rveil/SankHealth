@@ -147,7 +147,7 @@ export function etatParDefaut(modele) {
   return {
     year: modele.DEFAULT_YEAR, perimetre: 'csbm', detail: { fin: false, off: false, dest: false },
     colorMode: 'neutre', theme: 'sobre', activeFin: null, activeOff: null, activeGroup: null,
-    entite: null, panneau: null, isoler: false, detailler: false, modes: false, secteurs: false, intermediaires: false, selection: null, comparer: null, reference: 'inflation', periode: null, parcours: null, etape: 0, integre: false, barreMasquee: false,
+    entite: null, panneau: null, isoler: false, detailler: false, modes: false, secteurs: false, intermediaires: false, selection: null, comparer: null, reference: 'inflation', periode: null, parcours: null, etape: 0, integre: false, barreMasquee: false, rubrique: null,
   };
 }
 
@@ -300,6 +300,8 @@ export function lireEtat(chaine, modele, parcours = [], organismes = []) {
   const panneau = p.get('panneau') === 'thematiques' ? 'parcours' : p.get('panneau');
   if (panneau === 'video' && !videoDisponible()) e.panneau = null;
   else if (PANNEAUX.includes(panneau)) e.panneau = panneau;
+  // rubrique de la fenêtre « i » (version 0.79.0 : « rubrique=demographie ») ; vérifiée par la fenêtre
+  if (e.panneau && PANNEAUX_INFO.includes(e.panneau) && /^[a-z_]{2,30}$/.test(p.get('rubrique') || '')) e.rubrique = p.get('rubrique');
   // vue « Pathologies » : seuls ses blocs ; ailleurs, aucun des siens
   if (e.entite && !e.entite.startsWith('perimetre.') && (e.perimetre === 'pathologies') !== estBlocPathologie(modele, e.entite)) e.entite = null;
   // vue « Professions » : ses blocs n'existent qu'en elle ; les destinations n'y existent pas
@@ -400,6 +402,7 @@ export function ecrireEtat(e, modele) {
   if (e.intermediaires && e.isoler && e.entite && amontCsbm(e.perimetre)) p.set('intermediaires', '1');
   if (e.selection && e.isoler && e.entite && e.selection !== e.entite) p.set('selection', e.selection);
   if (PANNEAUX.includes(e.panneau)) p.set('panneau', e.panneau);
+  if (e.rubrique && PANNEAUX_INFO.includes(e.panneau)) p.set('rubrique', e.rubrique);
   if (e.comparer != null && e.comparer !== e.year) {
     p.set('comparer', String(e.comparer));
     // agrégat filtré sans filtre actif : retour à l'agrégat entier
@@ -416,5 +419,5 @@ export function ecrireEtat(e, modele) {
 // Champs de l'état portés par l'adresse.
 export const CHAMPS_ADRESSE = Object.keys({
   year: 0, perimetre: 0, detail: 0, colorMode: 0, theme: 0, activeFin: 0, activeOff: 0, activeGroup: 0,
-  entite: 0, panneau: 0, isoler: 0, detailler: 0, modes: 0, secteurs: 0, intermediaires: 0, selection: 0, comparer: 0, reference: 0, periode: 0, parcours: 0, etape: 0, integre: 0, barreMasquee: 0,
+  entite: 0, panneau: 0, isoler: 0, detailler: 0, modes: 0, secteurs: 0, intermediaires: 0, selection: 0, comparer: 0, reference: 0, periode: 0, parcours: 0, etape: 0, integre: 0, barreMasquee: 0, rubrique: 0,
 });
