@@ -2,6 +2,7 @@
 // pied du mode intégrable (lien vers le site complet, citation), pied du site
 // (signature, documentation, version, limites).
 
+import { PAGES_DOC } from '../documentation/pages.js';
 import { html } from './html.js';
 import { adresseVue } from './adresse.js';
 import { dateLongue } from '../format.js';
@@ -29,7 +30,7 @@ export function Pied({ app }) {
     <footer class="hf-pied">
       <span class="signature">${pied.signature}</span>
       <nav class="hf-doc" aria-label="Documentation">
-        <a href="lisez-moi.html">Lisez-moi</a><a href="guide.html">Guide d’utilisation</a><a href="sources-et-methodes.html">Sources et méthodes</a><a href="limites.html">Limites générales</a><a href="ecarts.html">Écarts et incohérences</a><a href="glossaire.html">Glossaire</a><a href="versions.html">Versions</a><a href=${'retours.html' + (ecrireEtat(S, M) ? '?depuis=' + encodeURIComponent(ecrireEtat(S, M)) : '')}>Contacter l’auteur</a><a href="a-propos.html">À propos</a>
+        ${PAGES_DOC.map(p => html`${p.groupe ? html`<span class="hf-doc-filet" aria-hidden="true"></span>` : null}<a href=${p.fichier === 'retours.html' && ecrireEtat(S, M) ? 'retours.html?depuis=' + encodeURIComponent(ecrireEtat(S, M)) : p.fichier}>${p.court}</a>`)}
       </nav>
       <span class="infos">
         <span>Version ${site.version}</span>

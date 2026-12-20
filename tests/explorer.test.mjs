@@ -170,8 +170,8 @@ test('fiche : questions accordées aux noms des blocs (exemples de l’auteur) ;
   // famille d'offreurs : questions propres
   const vf = grapheDeLaVue(modele, etatParDefaut(modele));
   assert.ok(questionsDuNoeud(modele, donnees, vf.graphe, etatParDefaut(modele), 'fam_ville').length >= MIN_QUESTIONS);
-  // formes du lexique (data/lexique.json, version 0.80)
-  assert.ok(textes('agg_es_priv').includes('D’où vient l’argent des cliniques et autres privés aux tarifs privés ?'));
+  // formes du lexique (data/lexique.json, version 0.80 : forme courte pour les cliniques)
+  assert.ok(textes('agg_es_priv').includes('D’où vient l’argent des cliniques (tarifs privés) ?'));
   assert.ok(textes('agg_biologie').includes('Que deviennent les recettes des laboratoires de biologie ?'));
   assert.ok(textes('agg_salaires').includes('Quels offreurs alimentent les salaires ?'));
   assert.ok(textes('menages').includes('Où va l’argent des ménages ?'), 'un financeur : où va l’argent');
@@ -274,10 +274,10 @@ test('navigateur : Explorer (filtre par montant, questions trouvées par une phr
       const n = await questions.count();
       assert.ok(n >= 2 && n <= 4, `${n} questions`);
       const textes = await questions.allTextContents();
-      assert.ok(textes.includes('D’où vient l’argent des cliniques et autres privés aux tarifs privés ?'), textes.join(' | '));
+      assert.ok(textes.includes('D’où vient l’argent des cliniques (tarifs privés) ?'), textes.join(' | '));
       assert.equal(await page.locator('.hf-panneau .hf-questions-noeud ul').getAttribute('aria-labelledby'), 'hf-questions-noeud');
       assert.deepEqual(await axe(page), [], 'accessibilité de la fiche');
-      await page.getByRole('button', { name: 'D’où vient l’argent des cliniques et autres privés aux tarifs privés ?' }).click();
+      await page.getByRole('button', { name: 'D’où vient l’argent des cliniques (tarifs privés) ?' }).click();
       await page.waitForURL(/entite=agg_es_priv&isoler=1/);
       assert.equal(p().get('couleurs'), 'amont');
       await page.locator('.hf-panneau').waitFor();

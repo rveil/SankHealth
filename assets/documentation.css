@@ -35,6 +35,21 @@ html { scroll-padding-top: calc(var(--hauteur-entete, 120px) + var(--hauteur-rec
   border-bottom: 3px solid transparent;
 }
 .doc-nav a:hover { border-bottom-color: var(--line); }
+/* groupes de la barre (version 0.80) : filet discret avant Méthodes, Glossaire et Versions */
+.doc-nav li.doc-nav-groupe { position: relative; margin-left: 7px; padding-left: 7px; }
+.doc-nav li.doc-nav-groupe::before { content: ''; position: absolute; left: 0; top: 12px; bottom: 15px; border-left: 1px solid var(--line); }
+/* de 601 à 1 279 px : onze onglets et trois filets sur une ligne */
+@media (min-width: 601px) and (max-width: 1279px) {
+  .doc-nav a { padding: 10px 7px; font-size: 14px; }
+  .doc-nav li.doc-nav-groupe { margin-left: 4px; padding-left: 4px; }
+}
+/* de 601 à 1 023 px : une seule ligne, qui défile comme au téléphone (l'onglet de la page est amené à l'écran par page.js) */
+@media (min-width: 601px) and (max-width: 1023px) {
+  .doc-nav ul { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .doc-nav ul::-webkit-scrollbar { display: none; }
+  .doc-nav li { flex: none; }
+  .doc-nav a { white-space: nowrap; }
+}
 .doc-nav a[aria-current="page"] { border-bottom-color: var(--accent); color: var(--accent-fort); }
 
 /* ---- Contenu ---- */
@@ -308,3 +323,45 @@ code { overflow-wrap: anywhere; }
   .sm-onglets { display: none; }
   .sm-panneau[hidden] { display: block; }
 }
+
+/* Plan du site et cartographie des données (version 0.80) */
+.plan-schema { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 1rem 0 1.5rem; max-width: 52rem; }
+.plan-case { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; font-weight: 600; font-size: 14px; }
+.plan-case b { display: inline-block; min-width: 1.6em; color: var(--accent-fort); }
+.plan-carte { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 4px 16px 10px; margin: .8rem 0; max-width: 52rem; }
+.plan-nom { font-weight: 400; color: var(--muted); font-size: .85em; }
+.plan-sous { margin-bottom: 0; font-weight: 600; }
+.plan-puces { display: flex; flex-wrap: wrap; gap: 4px 20px; list-style: none; padding-left: 0; margin-top: .3rem; }
+.plan-puces li, .plan-arbre li { min-height: 24px; }
+.carto-colonnes { display: grid; grid-template-columns: 1fr 2fr 1.2fr; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 600; max-width: 60rem; }
+.carto-producteur { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 6px; padding: 2px 14px 8px; margin: .7rem 0; max-width: 60rem; }
+.carto-producteur h3 { margin: .6rem 0 .3rem; font-size: 1.05rem; }
+.carto-jeux { list-style: none; padding: 0; margin: 0; }
+.carto-jeux li { display: grid; grid-template-columns: 2fr auto 1.2fr; gap: 8px; align-items: baseline; padding: 4px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.carto-fleche { color: var(--muted); }
+.carto-vues { display: flex; flex-wrap: wrap; gap: 4px; }
+.carto-vue { font-size: 12px; font-weight: 600; background: var(--accent-doux); color: var(--accent-fort); border-radius: 10px; padding: 1px 8px; }
+.carto-filtres { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin: .6rem 0; }
+.carto-filtres label { font-weight: 600; font-size: 14px; }
+.carto-filtres input, .carto-filtres select { font: inherit; font-size: 15px; padding: 6px 8px; min-height: 36px; border: 1px solid var(--muted); border-radius: 4px; background: var(--panel); }
+.carto-liens { margin: 0; padding-left: 1rem; font-size: 14px; }
+.carto-flux { width: 100%; min-width: 640px; height: auto; font-size: 13px; font-weight: 600; background: var(--bg); }
+.carto-flux text { fill: var(--ink); paint-order: stroke; stroke: var(--bg); stroke-width: 3px; }
+.carto-liens path { fill: none; stroke: #9aa3ad; stroke-opacity: .45; transition: stroke-opacity .15s; }
+.carto-flux.carto-surligne .carto-liens path { stroke-opacity: .12; }
+.carto-flux.carto-surligne .carto-liens path.actif { stroke: var(--couleur); stroke-opacity: .75; }
+.carto-noeud[data-producteur] { cursor: pointer; }
+.carto-noeud:focus-visible { outline: none; }
+.carto-noeud:focus-visible rect { stroke: var(--focus); stroke-width: 2px; }
+@media (max-width: 600px) {
+  .carto-colonnes { display: none; }
+  .carto-jeux li { grid-template-columns: 1fr; gap: 2px; }
+  .carto-fleche { display: none; }
+}
+/* diagramme de flux : défile dans son cadre, jamais la page (téléphone) */
+.carto-flux-cadre { overflow-x: auto; max-width: 100%; }
+.doc-corps { min-width: 0; }
+.carto-filtres select, .carto-filtres input { max-width: 100%; min-width: 0; }
+@media (max-width: 600px) { .carto-filtres select, .carto-filtres input { flex: 1 1 100%; } }
+.carto-plus > summary { position: relative; cursor: pointer; font-size: 14px; font-weight: 600; color: var(--accent-fort); min-height: 24px; padding: 2px 0 2px 1rem; }
+.lecteur-seul { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

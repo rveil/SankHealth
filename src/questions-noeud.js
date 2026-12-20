@@ -1,7 +1,7 @@
 // Questions proposées par la fiche d'un bloc (version 0.45.0) : de deux à quatre
 // questions pertinentes, générées à partir de la nature du bloc et de ses
-// voisins dans le graphe de la vue (« D'où vient l'argent des cliniques
-// privées ? », « Que deviennent les recettes des laboratoires de biologie ? »).
+// voisins dans le graphe de la vue (« D'où vient l'argent des médecins
+// libéraux ? », « Que deviennent les recettes des laboratoires de biologie ? »).
 // Chaque question est un état de l'outil (donc un lien) : l'ouvrir affiche la
 // vue qui y répond.
 //
@@ -18,8 +18,9 @@ import { estMembre, estMode } from './etat.js';
 const NBSP = ' ';
 export const MIN_QUESTIONS = 2, MAX_QUESTIONS = 4;
 
-// Complément du nom (« des cliniques privées ») et sujet ou objet (« les
-// cliniques privées ») du bloc, selon le périmètre.
+// Complément du nom (« des médecins libéraux ») et sujet ou objet (« les
+// médecins libéraux ») du bloc, selon le périmètre ; formes du lexique
+// (data/lexique.json), appliquées au chargement (src/donnees.js).
 export function nomsDuBloc(donnees, id, libelle, perimetre) {
   const t = (donnees.recherche && donnees.recherche.noms_questions) || {};
   const n = t[id + '@' + perimetre] || t[id] || {};

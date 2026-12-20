@@ -21,7 +21,8 @@ import { SIGNATURE, ADRESSE, citer } from '../src/documentation/citation.js';
 // la mention suivante figure une seule fois, dans la page « À propos ».
 const MENTION = 'Travail réalisé à titre personnel. Il n’engage aucune institution.';
 
-const PAGES = ['lisez-moi.html', 'guide.html', 'sources-et-methodes.html', 'limites.html', 'glossaire.html', 'ecarts.html', 'versions.html', 'retours.html', 'a-propos.html'];
+import { PAGES_DOC } from '../src/documentation/pages.js';
+const PAGES = PAGES_DOC.map(p => p.fichier);
 const FICHIERS_AUTEUR = [...PAGES, 'README.md', 'CITATION.cff', 'JOURNAL.md', 'docs/mise-a-jour.md'];
 const FICHIERS_DOC = [...FICHIERS_AUTEUR, 'assets/documentation.css', 'src/sources-methodes.js', 'src/documentation/page.js', 'src/documentation/rendu.js', 'src/documentation/citation.js', 'src/documentation/retours.js', 'src/documentation/sommaire.js', 'src/documentation/journal.js', 'data/etapes-versions.json', 'docs/retours.md'];
 
@@ -244,7 +245,9 @@ test('guide : la démo et les questions de data/parcours.json sont décrites, av
 
 test('l’application renvoie aux pages de documentation et porte la signature', () => {
   const app = lireTexte('src/interface/pied.js');
-  for (const p of PAGES) assert.ok(app.includes(`href="${p}"`) || (p === 'retours.html' && app.includes("href=${'retours.html'")), `pied.js → ${p}`);
+  // pied du diagramme : toutes les pages, par la liste commune (version 0.80)
+  assert.match(app, /PAGES_DOC\.map/);
+  for (const p of PAGES) assert.ok(PAGES_DOC.some(x => x.fichier === p), `pied.js → ${p}`);
   assert.ok(lireTexte('src/interface/limites.js').includes('href="sources-et-methodes.html"'));
   const T = lireJson('data/textes.json').pied_de_page;
   assert.equal(T.signature, SIGNATURE);
@@ -430,9 +433,10 @@ test('application : pied signé avec liens de documentation, signature dans les 
       assert.ok(texte.includes(SIGNATURE), nom + ' : signature');
       assert.ok(!texte.includes(MENTION) && !/médecin|titre personnel/.test(texte), nom + ' : pied : le nom seul');
       assert.match(texte, /Version \d+\.\d+\.\d+/);
-      for (const [lib, href] of [['Lisez-moi', 'lisez-moi.html'], ['Guide d’utilisation', 'guide.html'], ['Sources et méthodes', 'sources-et-methodes.html'], ['Limites générales', 'limites.html'], ['Glossaire', 'glossaire.html'], ['Écarts et incohérences', 'ecarts.html'], ['Versions', 'versions.html'], ['Contacter l’auteur', 'retours.html'], ['À propos', 'a-propos.html']]) {
-        assert.equal(await pied.locator(`a[href^="${href}"]`, { hasText: lib }).count(), 1, `${nom} : lien ${lib}`);
-      }
+      // noms courts, dans l'ordre de la barre de la documentation, avec un filet avant chaque groupe (version 0.80)
+      assert.deepEqual(await pied.locator('.hf-doc a').allTextContents(), PAGES_DOC.map(p => p.court), `${nom} : liens du pied`);
+      assert.deepEqual(await pied.locator('.hf-doc a').evaluateAll(as => as.map(a => a.getAttribute('href').split('?')[0])), PAGES_DOC.map(p => p.fichier));
+      assert.equal(await pied.locator('.hf-doc .hf-doc-filet').count(), PAGES_DOC.filter(p => p.groupe).length, `${nom} : filets`);
       assert.equal(await page.locator('.hf-consigne a[href="lisez-moi.html"]').count(), 1, 'lien « Comment lire ce diagramme » dans la bande de consigne (version 0.71.0)');
       assert.equal(await debordement(page), 0, nom + ' : débordement horizontal');
       // panneau « Limites », ouvert par la mention « Prototype » du pied : renvoi vers « Sources et méthodes »

@@ -45,7 +45,8 @@ test('lexique : structure, identifiants uniques, noms et formes renseignés', ()
 
 test('lexique : les données reprennent exactement le nom long et le nom court', () => {
   const C = donnees.consommation;
-  const sources = [...C.financeurs, ...C.regroupements_offreurs, ...C.offreurs];
+  // familles d'offreurs (version 0.80) : data/nomenclature.json, « familles_offreurs »
+  const sources = [...C.financeurs, ...C.regroupements_offreurs, ...C.offreurs, ...((donnees.nomenclature.familles_offreurs || {}).familles || [])];
   for (const e of ENTITES) for (const id of e.ids.filter(i => !i.includes('.'))) {
     const s = sources.find(x => x.id === id);
     assert.ok(s, `${id} absent de data/consommation.json`);

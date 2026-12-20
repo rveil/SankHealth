@@ -1,5 +1,5 @@
 {
-  "description": "Lexique des entités nommées du site (version 0.80) : pour chaque bloc ou financeur du diagramme, son nom long (libellé de la nomenclature, nom accessible, fiche), son nom court (place limitée : légende, téléphone, bloc estompé), ses formes grammaticales (« de » : complément du nom ; « le » : sujet ou objet ; questions des fiches, démo, thématiques), éventuellement propres à un périmètre, et ses synonymes (recherche de l’Explorer, ajoutés à data/recherche.json au chargement). « anciens » : noms qui ne doivent plus désigner l’entité (un test les refuse dans les données, le code et les pages) ; « ecarts_connus » : occurrences encore tolérées, à corriger (fichier et motif), que le test vérifie toujours présentes pour que la liste reste à jour. Les données de data/consommation.json doivent reprendre exactement le nom long et le nom court.",
+  "description": "Lexique des entités nommées du site (version 0.80) : pour chaque bloc ou financeur du diagramme, son nom long (libellé de la nomenclature, nom accessible, fiche), son nom court (place limitée : légende, téléphone, bloc estompé), ses formes grammaticales (« de » : complément du nom ; « le » : sujet ou objet ; questions des fiches, démo, thématiques), éventuellement propres à un périmètre, et ses synonymes (recherche de l’Explorer, ajoutés à data/recherche.json au chargement). Formes des questions (décision de l’auteur, version 0.80) : forme courte pour les cliniques, le privé non lucratif et l’exercice coordonné, où le nom long est lourd ; forme longue ailleurs. « anciens » : noms qui ne doivent plus désigner l’entité (un test les refuse dans les données, le code et les pages) ; « ecarts_connus » : occurrences encore tolérées, à corriger (fichier et motif), que le test vérifie toujours présentes pour que la liste reste à jour. Les données de data/consommation.json doivent reprendre exactement le nom long et le nom court.",
   "entites": [
     {
       "ids": [
@@ -115,8 +115,8 @@
       "long": "Privé non lucratif aux tarifs publics (surtout ESPIC, dont CLCC)",
       "court": "Non lucratif, tarifs publics",
       "formes": {
-        "de": "des établissements privés non lucratifs (ESPIC)",
-        "le": "les établissements privés non lucratifs (ESPIC)"
+        "de": "du privé non lucratif (tarifs publics)",
+        "le": "le privé non lucratif (tarifs publics)"
       },
       "synonymes": [
         "privé non lucratif",
@@ -136,8 +136,8 @@
       "long": "Cliniques et autres privés aux tarifs privés",
       "court": "Cliniques, tarifs privés",
       "formes": {
-        "de": "des cliniques et autres privés aux tarifs privés",
-        "le": "les cliniques et autres privés aux tarifs privés"
+        "de": "des cliniques (tarifs privés)",
+        "le": "les cliniques (tarifs privés)"
       },
       "formes_par_perimetre": {
         "ondam": {
@@ -159,23 +159,6 @@
       ],
       "anciens": [
         "Cliniques privées"
-      ],
-      "ecarts_connus": [
-        {
-          "fichier": "data/recherche.json",
-          "forme": "des cliniques privées",
-          "motif": "« noms_questions » : la forme du lexique la remplace au chargement ; entrée à retirer après la fusion de claude/offreurs-macro (recherche)."
-        },
-        {
-          "fichier": "data/parcours.json",
-          "forme": "Que représentent les cliniques privées ?",
-          "motif": "Titre de la thématique « cliniques-privees » (démo et parcours) : à reformuler après la fusion de claude/offreurs-macro."
-        },
-        {
-          "fichier": "data/parcours.json",
-          "forme": "Les cliniques privées",
-          "motif": "Titre de la première étape de la même thématique : idem."
-        }
       ],
       "distincts": [
         "cliniques privées à but lucratif",
@@ -225,8 +208,8 @@
       ],
       "long": "Structures d’exercice coordonné",
       "formes": {
-        "de": "des structures d’exercice coordonné",
-        "le": "les structures d’exercice coordonné"
+        "de": "de l’exercice coordonné",
+        "le": "l’exercice coordonné"
       },
       "synonymes": [
         "exercice coordonné",
@@ -321,16 +304,57 @@
         "de": "de l’hospitalisation privée",
         "le": "l’hospitalisation privée"
       },
-      "note": "Famille de couleur de la légende qui réunit le privé non lucratif aux tarifs publics et les cliniques et autres privés aux tarifs privés (data/nomenclature.json, catégorie « hop_priv »). Nom proposé, à valider.",
+      "note": "Famille de couleur de la légende qui réunit le privé non lucratif aux tarifs publics et les cliniques et autres privés aux tarifs privés (data/nomenclature.json, catégorie « hop_priv »). Nom appliqué en version 0.80, à valider.",
       "anciens": [
         "Hôpitaux privés"
+      ]
+    },
+    {
+      "ids": [
+        "fam_etablissements"
       ],
-      "ecarts_connus": [
-        {
-          "fichier": "data/nomenclature.json",
-          "forme": "Hôpitaux privés",
-          "motif": "Libellé de la catégorie « hop_priv » (légende) : à renommer après la fusion de claude/offreurs-macro, qui modifie les familles d’offreurs de ce fichier."
-        }
+      "long": "Établissements de santé",
+      "court": "Établissements",
+      "formes": {
+        "de": "des établissements de santé",
+        "le": "les établissements de santé"
+      },
+      "synonymes": [
+        "établissements de santé",
+        "hospitalisation",
+        "hôpitaux et cliniques"
+      ]
+    },
+    {
+      "ids": [
+        "fam_ville"
+      ],
+      "long": "Soins de ville",
+      "court": "Ville",
+      "formes": {
+        "de": "des soins de ville",
+        "le": "les soins de ville"
+      },
+      "synonymes": [
+        "soins de ville",
+        "ville",
+        "soins ambulatoires",
+        "médecine de ville"
+      ]
+    },
+    {
+      "ids": [
+        "fam_biens"
+      ],
+      "long": "Biens médicaux",
+      "formes": {
+        "de": "des biens médicaux",
+        "le": "les biens médicaux"
+      },
+      "synonymes": [
+        "biens médicaux",
+        "médicaments et dispositifs",
+        "produits de santé"
       ]
     }
   ]

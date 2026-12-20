@@ -19,12 +19,12 @@
         <span class="surtitre">Les flux financiers du système de santé français · Documentation</span>
         <a class="doc-retour" href="index.html">← <span class="doc-retour-long">Retour au diagramme</span><span class="doc-retour-court">Diagramme</span></a>
       </div>
-      <nav class="doc-nav" aria-label="Documentation"><ul><li><a href="lisez-moi.html">Lisez-moi</a></li><li><a href="guide.html">Guide d’utilisation</a></li><li><a href="sources-et-methodes.html" aria-current="page">Sources et méthodes</a></li><li><a href="limites.html">Limites générales</a></li><li><a href="ecarts.html">Écarts et incohérences</a></li><li><a href="glossaire.html">Glossaire</a></li><li><a href="versions.html">Versions</a></li><li><a href="retours.html">Contacter l’auteur</a></li><li><a href="a-propos.html">À propos</a></li></ul></nav>
+      <nav class="doc-nav" aria-label="Documentation"><ul><li><a href="lisez-moi.html">Lisez-moi</a></li><li><a href="guide.html">Guide</a></li><li class="doc-nav-groupe"><a href="sources-et-methodes.html" aria-current="page">Méthodes</a></li><li><a href="cartographie.html">Données</a></li><li><a href="limites.html">Limites</a></li><li><a href="ecarts.html">Écarts</a></li><li class="doc-nav-groupe"><a href="glossaire.html">Glossaire</a></li><li><a href="plan-du-site.html">Plan du site</a></li><li class="doc-nav-groupe"><a href="versions.html">Versions</a></li><li><a href="a-propos.html">À propos</a></li><li><a href="retours.html">Contact</a></li></ul></nav>
     </div>
   </header>
   <main id="contenu">
     <h1>Sources et méthodes</h1>
-    <p class="chapo">D’où vient chaque chiffre, comment il a été obtenu et ce qui reste à contrôler. Cette page est construite à partir des fichiers de données du site : elle ne peut pas s’en écarter.</p>
+    <p class="chapo">D’où vient chaque chiffre, comment il a été obtenu et ce qui reste à contrôler. Cette page est construite à partir des fichiers de données du site : elle ne peut pas s’en écarter.</p>
     <nav class="sommaire" aria-labelledby="sommaire-titre">
       <h2 id="sommaire-titre">Sur cette page</h2>
       <ul>
@@ -35,70 +35,70 @@
         <li><a href="#valeurs-non-controlees">Valeurs non contrôlées</a></li>
       </ul>
     </nav>
-    <noscript><p class="note">Cette page lit les données du site : elle nécessite JavaScript.</p></noscript>
+    <noscript><p class="note">Cette page lit les données du site : elle nécessite JavaScript.</p></noscript>
     <div class="sm-onglets" role="tablist" aria-label="Parties de la page" hidden><button type="button" role="tab" id="tab-principes" aria-controls="onglet-principes" aria-selected="true">Principes</button><button type="button" role="tab" id="tab-csbm" aria-controls="onglet-csbm" aria-selected="false" tabindex="-1">CSBM</button><button type="button" role="tab" id="tab-ondam" aria-controls="onglet-ondam" aria-selected="false" tabindex="-1">ONDAM</button><button type="button" role="tab" id="tab-dcsi" aria-controls="onglet-dcsi" aria-selected="false" tabindex="-1">DCSi</button><button type="button" role="tab" id="tab-pathologies" aria-controls="onglet-pathologies" aria-selected="false" tabindex="-1">Pathologies</button><button type="button" role="tab" id="tab-professionnels" aria-controls="onglet-professionnels" aria-selected="false" tabindex="-1">Professionnels</button><button type="button" role="tab" id="tab-etablissements" aria-controls="onglet-etablissements" aria-selected="false" tabindex="-1">Établissements et effectifs</button><button type="button" role="tab" id="tab-indicateurs" aria-controls="onglet-indicateurs" aria-selected="false" tabindex="-1">Indicateurs clés</button><button type="button" role="tab" id="tab-sources" aria-controls="onglet-sources" aria-selected="false" tabindex="-1">Registre des sources</button></div>
 
     <section class="sm-panneau" id="onglet-principes" role="tabpanel" aria-labelledby="tab-principes" tabindex="0">
       <h2 id="lecture">Lire cette page</h2>
-      <p>La page est rangée en onglets : les principes, un onglet par périmètre du diagramme, les indicateurs clés du bandeau, puis le registre des sources. Le sommaire, à gauche (en haut au téléphone), suit l’onglet affiché. Dans chaque onglet, les valeurs calculées et estimées sont regroupées par famille ; les tableaux longs sont repliés.</p>
+      <p>La page est rangée en onglets : les principes, un onglet par périmètre du diagramme, les indicateurs clés du bandeau, puis le registre des sources. Le sommaire, à gauche (en haut au téléphone), suit l’onglet affiché. Dans chaque onglet, les valeurs calculées et estimées sont regroupées par famille ; les tableaux longs sont repliés.</p>
 
       <h2 id="statuts">Statuts et décompte</h2>
-      <p>Chaque chiffre est un enregistrement qui porte sa valeur, son unité, son année, son statut (officiel, calculé ou estimé), sa source, sa référence précise et sa date de contrôle ; la définition des statuts est dans le <a href="lisez-moi.html#statuts">Lisez-moi</a>.</p>
-      <p>Une date de contrôle atteste que la valeur a été confrontée à sa source. Pour une estimation, elle atteste seulement que ses valeurs d’entrée ont été relues dans leurs sources et son calcul refait : l’hypothèse qui la fonde n’est pas validée pour autant, et l’estimation reste signalée comme telle, avec sa méthode et sa fourchette.</p>
+      <p>Chaque chiffre est un enregistrement qui porte sa valeur, son unité, son année, son statut (officiel, calculé ou estimé), sa source, sa référence précise et sa date de contrôle ; la définition des statuts est dans le <a href="lisez-moi.html#statuts">Lisez-moi</a>.</p>
+      <p>Une date de contrôle atteste que la valeur a été confrontée à sa source. Pour une estimation, elle atteste seulement que ses valeurs d’entrée ont été relues dans leurs sources et son calcul refait : l’hypothèse qui la fonde n’est pas validée pour autant, et l’estimation reste signalée comme telle, avec sa méthode et sa fourchette.</p>
       <div id="decompte" aria-busy="true">Chargement…</div>
 
       <h2 id="verifications">Source initiale et sources de vérification</h2>
-      <p>Chaque chiffre est lu dans une seule source, sa <strong>source initiale</strong> : c’est elle que cite sa fiche, avec la référence précise (tableau, page). D’autres sources peuvent servir à le <strong>vérifier</strong> : elles ne changent pas sa valeur, mais permettent de la contrôler (même montant publié ailleurs, somme égale à un total) ou de la rapprocher d’un montant voisin, d’un autre champ, en affichant l’écart sans le répartir. Seuls les contrôles et rapprochements effectivement faits sont indiqués ; ils figurent aussi dans les fiches, sous « Vérifié avec ».</p>
+      <p>Chaque chiffre est lu dans une seule source, sa <strong>source initiale</strong> : c’est elle que cite sa fiche, avec la référence précise (tableau, page). D’autres sources peuvent servir à le <strong>vérifier</strong> : elles ne changent pas sa valeur, mais permettent de la contrôler (même montant publié ailleurs, somme égale à un total) ou de la rapprocher d’un montant voisin, d’un autre champ, en affichant l’écart sans le répartir. Seuls les contrôles et rapprochements effectivement faits sont indiqués ; ils figurent aussi dans les fiches, sous « Vérifié avec ».</p>
       <p>Le registre des sources donne, pour chaque source, le nombre de chiffres dont elle est la source initiale et le nombre de chiffres qu’elle vérifie. Les écarts qu’un rapprochement laisse inexpliqués, ou qui demandent une vérification plus poussée, sont sur la page <a href="ecarts.html">Écarts et incohérences</a>. Le détail des chiffres vérifiés est dans chaque onglet.</p>
       <div id="verifications-liste" aria-busy="true">Chargement…</div>
 
       <h2 id="valeurs-derivees">Valeurs calculées et estimées</h2>
-      <p>Une valeur calculée est dérivée de chiffres officiels par une règle explicite ; une valeur estimée est une hypothèse de l’auteur. La méthode est indiquée pour chacune, avec sa fourchette quand elle existe, dans l’onglet de son périmètre. Les ratios calculés à l’affichage (part du PIB, montant par habitant…) sont dans l’onglet « Indicateurs clés ».</p>
+      <p>Une valeur calculée est dérivée de chiffres officiels par une règle explicite ; une valeur estimée est une hypothèse de l’auteur. La méthode est indiquée pour chacune, avec sa fourchette quand elle existe, dans l’onglet de son périmètre. Les ratios calculés à l’affichage (part du PIB, montant par habitant…) sont dans l’onglet « Indicateurs clés ».</p>
       <div id="derivees" aria-busy="true">Chargement…</div>
 
       <h2 id="valeurs-non-controlees">Valeurs non contrôlées</h2>
-      <p>Valeurs dont la date de contrôle est vide : elles n’ont pas encore été confrontées à leur source et sont signalées « non contrôlé » dans les fiches.</p>
+      <p>Valeurs dont la date de contrôle est vide : elles n’ont pas encore été confrontées à leur source et sont signalées « non contrôlé » dans les fiches.</p>
       <div id="non-controlees" aria-busy="true">Chargement…</div>
     </section>
 
     <section class="sm-panneau" id="onglet-csbm" role="tabpanel" aria-labelledby="tab-csbm" tabindex="0">
-      <p class="sm-chapeau"><strong>CSBM</strong> — Consommation de soins et de biens médicaux. Les chiffres de ce périmètre qui ne sont pas officiels, avec leur méthode et leur fourchette ; ceux qu’une autre source vérifie ; ceux qui restent à contrôler.</p>
+      <p class="sm-chapeau"><strong>CSBM</strong> — Consommation de soins et de biens médicaux. Les chiffres de ce périmètre qui ne sont pas officiels, avec leur méthode et leur fourchette ; ceux qu’une autre source vérifie ; ceux qui restent à contrôler.</p>
       <div id="contenu-csbm" aria-busy="true">Chargement…</div>
     </section>
 
     <section class="sm-panneau" id="onglet-ondam" role="tabpanel" aria-labelledby="tab-ondam" tabindex="0">
-      <p class="sm-chapeau"><strong>ONDAM</strong> — Objectif national de dépenses d’assurance maladie. Les chiffres de ce périmètre qui ne sont pas officiels, avec leur méthode et leur fourchette ; ceux qu’une autre source vérifie ; ceux qui restent à contrôler.</p>
+      <p class="sm-chapeau"><strong>ONDAM</strong> — Objectif national de dépenses d’assurance maladie. Les chiffres de ce périmètre qui ne sont pas officiels, avec leur méthode et leur fourchette ; ceux qu’une autre source vérifie ; ceux qui restent à contrôler.</p>
       <div id="contenu-ondam" aria-busy="true">Chargement…</div>
     </section>
 
     <section class="sm-panneau" id="onglet-dcsi" role="tabpanel" aria-labelledby="tab-dcsi" tabindex="0">
-      <p class="sm-chapeau"><strong>DCSi</strong> — Dépense courante de santé au sens international. Les chiffres de ce périmètre qui ne sont pas officiels, avec leur méthode et leur fourchette ; ceux qu’une autre source vérifie ; ceux qui restent à contrôler.</p>
+      <p class="sm-chapeau"><strong>DCSi</strong> — Dépense courante de santé au sens international. Les chiffres de ce périmètre qui ne sont pas officiels, avec leur méthode et leur fourchette ; ceux qu’une autre source vérifie ; ceux qui restent à contrôler.</p>
       <div id="contenu-dcsi" aria-busy="true">Chargement…</div>
     </section>
 
     <section class="sm-panneau" id="onglet-pathologies" role="tabpanel" aria-labelledby="tab-pathologies" tabindex="0">
-      <p class="sm-chapeau"><strong>Pathologies</strong> — Dépenses par pathologie. Les chiffres de ce périmètre qui ne sont pas officiels, avec leur méthode et leur fourchette ; ceux qu’une autre source vérifie ; ceux qui restent à contrôler.</p>
+      <p class="sm-chapeau"><strong>Pathologies</strong> — Dépenses par pathologie. Les chiffres de ce périmètre qui ne sont pas officiels, avec leur méthode et leur fourchette ; ceux qu’une autre source vérifie ; ceux qui restent à contrôler.</p>
       <div id="contenu-pathologies" aria-busy="true">Chargement…</div>
     </section>
 
     <section class="sm-panneau" id="onglet-professionnels" role="tabpanel" aria-labelledby="tab-professionnels" tabindex="0">
-      <p class="sm-chapeau"><strong>Professionnels</strong> — Rémunération des professionnels, par métier. Les chiffres de ce périmètre qui ne sont pas officiels, avec leur méthode et leur fourchette ; ceux qu’une autre source vérifie ; ceux qui restent à contrôler.</p>
+      <p class="sm-chapeau"><strong>Professionnels</strong> — Rémunération des professionnels, par métier. Les chiffres de ce périmètre qui ne sont pas officiels, avec leur méthode et leur fourchette ; ceux qu’une autre source vérifie ; ceux qui restent à contrôler.</p>
       <div id="contenu-professionnels" aria-busy="true">Chargement…</div>
     </section>
 
     <section class="sm-panneau" id="onglet-etablissements" role="tabpanel" aria-labelledby="tab-etablissements" tabindex="0">
-      <p class="sm-chapeau"><strong>Établissements et effectifs</strong> — Établissements de santé et effectifs des professionnels. Les chiffres de ce périmètre qui ne sont pas officiels, avec leur méthode et leur fourchette ; ceux qu’une autre source vérifie ; ceux qui restent à contrôler.</p>
+      <p class="sm-chapeau"><strong>Établissements et effectifs</strong> — Établissements de santé et effectifs des professionnels. Les chiffres de ce périmètre qui ne sont pas officiels, avec leur méthode et leur fourchette ; ceux qu’une autre source vérifie ; ceux qui restent à contrôler.</p>
       <div id="contenu-etablissements" aria-busy="true">Chargement…</div>
     </section>
 
     <section class="sm-panneau" id="onglet-indicateurs" role="tabpanel" aria-labelledby="tab-indicateurs" tabindex="0">
-      <p class="sm-chapeau"><strong>Indicateurs clés</strong> — Reste à charge, importations, PIB, population et comparaisons. Les chiffres de ce périmètre qui ne sont pas officiels, avec leur méthode et leur fourchette ; ceux qu’une autre source vérifie ; ceux qui restent à contrôler.</p>
+      <p class="sm-chapeau"><strong>Indicateurs clés</strong> — Reste à charge, importations, PIB, population et comparaisons. Les chiffres de ce périmètre qui ne sont pas officiels, avec leur méthode et leur fourchette ; ceux qu’une autre source vérifie ; ceux qui restent à contrôler.</p>
       <div id="contenu-indicateurs" aria-busy="true">Chargement…</div>
     </section>
 
     <section class="sm-panneau" id="onglet-sources" role="tabpanel" aria-labelledby="tab-sources" tabindex="0">
       <h2 id="sources">Registre des sources</h2>
-      <p>Pour chaque source : l’organisme, le document, l’édition, la date de consultation, les chiffres qui en dépendent, ceux qu’elle vérifie et les points de la page <a href="ecarts.html">Écarts et incohérences</a> qui la citent. Les numéros de page cités dans les références sont ceux du fichier PDF, non ceux imprimés en pied de page.</p>
+      <p>Pour chaque source : l’organisme, le document, l’édition, la date de consultation, les chiffres qui en dépendent, ceux qu’elle vérifie et les points de la page <a href="ecarts.html">Écarts et incohérences</a> qui la citent. Les numéros de page cités dans les références sont ceux du fichier PDF, non ceux imprimés en pied de page.</p>
       <div id="registre" aria-busy="true">Chargement…</div>
     </section>
 
