@@ -11,7 +11,7 @@
 import { Component } from 'preact';
 import { html } from './html.js';
 import { lireParHttp } from '../donnees.js';
-import { donneesCarte, messageCarte, formaterValeur, couleurMode, interpoler, arretsSequentiels, arretsDivergents, centreDuChemin, rayon, dateSituation, NIVEAUX, INDICATEURS } from '../carte.js';
+import { donneesCarte, messageCarte, formaterValeur, couleurMode, melanger, interpoler, arretsSequentiels, arretsDivergents, centreDuChemin, rayon, dateSituation, NIVEAUX, INDICATEURS, donneesEtablissements, messageEtablissements, INDICATEURS_ETAB, STATUTS_ETAB } from '../carte.js';
 
 // territoires sans valeur : hachures (le gris clair est le centre du dégradé de la tendance)
 const SANS = 'url(#hf-carte-sans)';
@@ -39,7 +39,7 @@ function Courbe({ d, couleurs }) {
   const vs = series.flatMap(s => s.points.map(p => val(s, p)));
   const L = 420, H = 170, g = 46, dr = 18, h = 12, b = 24;
   let min = Math.min(...vs), max = Math.max(...vs);
-  const marge = (max - min) * 0.1 || max * 0.05 || 1; min = Math.max(0, min - marge); max += marge;
+  const marge = (max - min) * 0.1 || max * 0.05 || 1; min = d.courbeDepuisZero ? 0 : Math.max(0, min - marge); max += marge;
   const a0 = d.debut, a1 = d.fin;
   const x = a => g + (a1 === a0 ? (L - g - dr) / 2 : (a - a0) * (L - g - dr) / (a1 - a0));
   const y = v => h + (max - v) * (H - h - b) / (max - min);
@@ -47,7 +47,7 @@ function Courbe({ d, couleurs }) {
   const pasA = Math.max(1, Math.ceil((a1 - a0) / 7));
   const annees = []; for (let a = a0; a <= a1; a += pasA) annees.push(a);
   const coul = { france: 'var(--ink)', territoire: couleurs.mode };
-  const unite = (base100 ? `base 100 ${d.dateDebut}` : c.indicateur === 'effectif' ? 'personnes' : 'pour 100 000 habitants') + (d.situation === 'fin_annee' ? ', en fin d’année' : ', au 1er janvier');
+  const unite = (base100 ? `base 100 ${d.dateDebut}` : c.indicateur === 'effectif' ? (d.uniteNombre || 'personnes') : 'pour 100 000 habitants') + (d.situation === 'fin_annee' ? ', en fin d’année' : ', au 1er janvier');
   return html`<div class="hf-carte-courbe">
     <svg viewBox=${`0 0 ${L} ${H}`} role="img" aria-label=${`Courbe ${c.indicateur === 'effectif' ? 'des effectifs' : 'de la densité'} (${unite}), ${series.map(s => s.nom).join(' et ')}, de ${d.debut} à ${d.fin}`}>
       ${graduations.map(v => html`<g key=${v}><line x1=${g} x2=${L - dr} y1=${y(v)} y2=${y(v)} class="grille" /><text x=${g - 6} y=${y(v) + 4} text-anchor="end">${nfCourt(v, c.indicateur)}</text></g>`)}
@@ -189,6 +189,163 @@ export class CarteProfessions extends Component {
           <tbody>
             ${d.tableauCarte.map(t => html`<tr key=${t.code}><th scope="row">${t.nom}</th><td class="hf-num">${formaterValeur(t.valeur, d.format)}</td></tr>`)}
             ${d.france != null && !(d.indicateur === 'tendance' && d.reference === 'france') ? html`<tr class="annee-vue"><th scope="row">France entière</th><td class="hf-num">${formaterValeur(d.france, d.indicateur)}</td></tr>` : null}
+          </tbody>
+        </table>
+      </details>
+      <p class="hf-graphique-note">
+        <span class=${'hf-statut ' + (d.statut || '')}>${LIBELLES_STATUT[d.statut] || d.statut}</span>
+        ${d.methode ? ' ' + d.methode : ''} Source : ${src ? src.libelle : d.source}. ${textes.lecture || ''}</p>
+      ${textes.mise_en_garde ? html`<p class="hf-graphique-note hf-mise-en-garde">${textes.mise_en_garde}</p>` : null}
+    </figure>`;
+  }
+}
+
+// Fenêtre « i » du périmètre « Établissements » (version 0.78.0, lot 2) : mêmes vues liées que
+// « Professionnels ». Filtres (catégorie, indicateur, période), carte des départements ou des
+// régions en cercles proportionnels colorés par catégorie (« Tous » : secteurs des trois statuts),
+// ou en aplat pour 100 000 habitants ; courbe France entière et territoire choisi ; tableau
+// catégories × années.
+function Secteurs({ cx, cy, r, parts, couleurs }) {
+  const total = parts.reduce((t, p) => t + (p.valeur || 0), 0);
+  if (!total) return null;
+  let a0 = -Math.PI / 2;
+  return parts.filter(p => p.valeur > 0).map(p => {
+    const a1 = a0 + 2 * Math.PI * p.valeur / total;
+    const [x0, y0, x1, y1] = [cx + r * Math.cos(a0), cy + r * Math.sin(a0), cx + r * Math.cos(a1), cy + r * Math.sin(a1)];
+    const d = p.valeur === total ? null : `M${cx},${cy} L${x0},${y0} A${r},${r} 0 ${a1 - a0 > Math.PI ? 1 : 0} 1 ${x1},${y1} Z`;
+    a0 = a1;
+    return d ? html`<path key=${p.id} d=${d} fill=${couleurs[p.id]} />` : html`<circle key=${p.id} cx=${cx} cy=${cy} r=${r} fill=${couleurs[p.id]} />`;
+  });
+}
+
+export class CarteEtablissements extends Component {
+  constructor(props) {
+    super(props);
+    this.state = { carte: null, erreur: null, choix: {}, survol: null };
+  }
+  componentDidMount() {
+    chargerCarte().then(carte => this.setState({ carte }), e => this.setState({ erreur: e.message }));
+  }
+  choisir(cle, valeur) {
+    this.setState(s => {
+      const choix = { ...s.choix, [cle]: valeur };
+      if (cle === 'niveau') choix.territoire = null;
+      return { choix };
+    });
+  }
+
+  render({ annee, sources, textes = {}, couleurs = {} }, { carte, erreur, choix, survol }) {
+    if (erreur) return html`<p class="hf-graphique-note">Carte indisponible : ${erreur}</p>`;
+    if (!carte) return html`<p class="hf-graphique-note" aria-live="polite">Chargement de la carte…</p>`;
+    if (!carte.etablissements) return null;
+    const d = donneesEtablissements(carte, choix, annee);
+    const fond = carte.fond, chemins = fond[d.niveau];
+    const parCode = Object.fromEntries(d.territoires.map(t => [t.code, t]));
+    // couleur d'une catégorie : celle de sa famille d'offreurs dans le diagramme ; « Tous » : encre
+    const famille = id => (d.categories.find(k => k.id === id) || {}).famille;
+    const couleurCat = id => (famille(id) && couleurs[famille(id)]) || 'var(--ink)';
+    const statut = id => (STATUTS_ETAB.includes(id) ? id : (d.categories.find(k => k.id === id) || {}).parent);
+    const base = d.categorie === 'ensemble' ? (couleurs.agg_es_pub || '#2b6e9e') : null;
+    // trois statuts : la teinte hospitalière en trois intensités bien séparées (lisibles en niveaux de gris)
+    const teinte = couleurs.agg_es_pub || '#2b6e9e';
+    const couleursStatuts = { public: melanger(teinte, '#000000', 0.3), prive_non_lucratif: teinte, prive_lucratif: melanger(teinte, '#ffffff', 0.55) };
+    const couleurBase = base || couleursStatuts[statut(d.categorie)] || teinte;
+    const cercles = d.echelle.type === 'cercles';
+    const arrets = arretsSequentiels(couleurBase);
+    const couleurDe = t => (cercles ? 'var(--bg2)' : !t || t.valeur == null ? SANS : interpoler(arrets, t.position));
+    const titre = t => `${t.nom} : ${formaterValeur(t.valeur, d.format)}${t.valeur != null && d.indicateur === 'densite' ? ' pour 100 000 habitants' : t.valeur != null ? ` établissement${t.valeur > 1 ? 's' : ''}` : ''}`;
+    const s = survol && parCode[survol];
+    const src = sources && sources[d.source];
+    const idTitre = 'hf-etab-titre', idTableau = 'hf-etab-tableau';
+    const choisirTerritoire = code => this.choisir('territoire', d.territoire === code ? null : code);
+    const chemin = (code, dd) => {
+      const t = parCode[code];
+      return html`<path key=${code} d=${dd} fill=${couleurDe(t)} class=${(survol === code ? 'survol ' : '') + (d.territoire === code ? 'choisi' : '')} data-territoire=${code}
+        tabindex="0" role="button" aria-pressed=${d.territoire === code ? 'true' : 'false'} aria-label=${t ? titre(t) : code}
+        onClick=${() => choisirTerritoire(code)} onKeyDown=${e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choisirTerritoire(code); } }}
+        onMouseEnter=${() => this.setState({ survol: code })} onMouseLeave=${() => this.setState({ survol: null })}
+        onFocus=${() => this.setState({ survol: code })} onBlur=${() => this.setState({ survol: null })}><title>${t ? titre(t) : code}</title></path>`;
+    };
+    const anneesAvant = d.annees.filter(a => a < d.fin);
+    const rmax = RMAX[d.niveau] * 0.8;
+    return html`<figure class="hf-graphique hf-carte hf-carte-etab" data-carte=${d.niveau} data-indicateur=${d.indicateur === 'nombre' ? 'effectif' : 'densite'} aria-labelledby=${idTitre}>
+      <div class="hf-carte-reglages" role="group" aria-label="Filtres de la carte, de la courbe et du tableau">
+        <label>Catégorie <select data-etab-choix="categorie" value=${d.categorie} onChange=${e => this.choisir('categorie', e.target.value)}>
+          ${d.categories.map(k => html`<option key=${k.id} value=${k.id}>${k.parent ? '\u00a0\u00a0\u00a0' : ''}${k.libelle}</option>`)}</select></label>
+        <div class="hf-carte-niveaux" role="group" aria-label="Indicateur">
+          ${Object.entries(INDICATEURS_ETAB).map(([k, l]) => html`<button type="button" key=${k} class="hf-puce" data-etab-indicateur=${k} aria-pressed=${d.indicateur === k ? 'true' : 'false'} onClick=${() => this.choisir('indicateur', k)}>${l}</button>`)}
+        </div>
+        <label>Période <select data-etab-choix="debut" aria-label="Début de la période" value=${String(d.debut)} onChange=${e => this.choisir('debut', +e.target.value)}>
+          ${(anneesAvant.length ? anneesAvant : [d.fin]).map(a => html`<option key=${a} value=${String(a)}>${dateSituation(a, d.situation, true)}</option>`)}</select>
+          à <select data-etab-choix="fin" aria-label="Fin de la période" value=${String(d.fin)} onChange=${e => this.choisir('fin', +e.target.value)}>
+          ${d.annees.filter(a => a > d.annees[0] || d.annees.length === 1).map(a => html`<option key=${a} value=${String(a)}>${dateSituation(a, d.situation, true)}</option>`)}</select></label>
+      </div>
+      <figcaption class="hf-graphique-titre" id=${idTitre}>${messageEtablissements(d)}</figcaption>
+      <div class="hf-carte-vues">
+        <div class="hf-carte-gauche">
+          <div class="hf-carte-niveaux" role="group" aria-label="Découpage">
+            ${Object.entries(NIVEAUX).map(([k, l]) => html`<button type="button" key=${k} class="hf-puce" data-etab-niveau=${k} aria-pressed=${d.niveau === k ? 'true' : 'false'} onClick=${() => this.choisir('niveau', k)}>${l}</button>`)}
+          </div>
+          <div class="hf-carte-dessin">
+            <svg viewBox=${fond.cadre} role="group" aria-labelledby=${idTitre} aria-describedby=${idTableau} preserveAspectRatio="xMidYMid meet">
+              <g class="hf-carte-territoires">${Object.entries(chemins).map(([code, t]) => chemin(code, t.d))}</g>
+              ${d.niveau === 'departements' ? html`<g class="hf-carte-encart">
+                <rect x=${fond.encart_cadre.split(' ')[0]} y=${fond.encart_cadre.split(' ')[1]} width=${fond.encart_cadre.split(' ')[2]} height=${fond.encart_cadre.split(' ')[3]} rx="6" aria-hidden="true" />
+                ${Object.entries(fond.encart_paris).map(([code, t]) => html`<path key=${'encart-' + code} d=${t.d} fill=${couleurDe(parCode[code])} aria-hidden="true" class=${d.territoire === code ? 'choisi' : ''} onClick=${() => choisirTerritoire(code)}
+                  onMouseEnter=${() => this.setState({ survol: code })} onMouseLeave=${() => this.setState({ survol: null })}><title>${parCode[code] ? titre(parCode[code]) : code}</title></path>`)}
+              </g>` : null}
+              ${cercles ? (() => {
+                const encart = d.niveau === 'departements' ? fond.encart_paris : {};
+                const liste = d.territoires.filter(t => t.valeur > 0).map(t => ({ t, c: centre((encart[t.code] || chemins[t.code]).d), r: rayon(t.valeur, d.echelle.max, rmax) })).filter(x => x.c).sort((a, b) => b.r - a.r);
+                return html`<g class="hf-carte-cercles" aria-hidden="true">${liste.map(x => html`<g key=${x.t.code} class=${(survol === x.t.code ? 'survol ' : '') + (d.territoire === x.t.code ? 'choisi' : '')}>
+                  ${x.t.parts ? html`<${Secteurs} cx=${x.c.x} cy=${x.c.y} r=${x.r} parts=${x.t.parts} couleurs=${couleursStatuts} />` : null}
+                  <circle cx=${x.c.x} cy=${x.c.y} r=${x.r} fill=${x.t.parts ? 'none' : couleurBase} /></g>`)}</g>`;
+              })() : null}
+              <defs><pattern id="hf-carte-sans" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#ffffff" /><line x1="0" y1="0" x2="0" y2="8" stroke="#8a8a8a" stroke-width="2.5" /></pattern></defs>
+            </svg>
+            <p class="hf-carte-survol hf-num" aria-hidden="true">${s ? titre(s) : '\u00a0'}</p>
+          </div>
+          ${cercles ? html`<div class="hf-carte-legende hf-carte-legende-cercles" role="img" aria-label=${`Légende : cercles de surface proportionnelle au nombre d’établissements (${d.echelle.reperes.join(', ')})${d.categorie === 'ensemble' ? ', partagés entre établissements publics, privés non lucratifs et cliniques privées' : ''}`}>
+              ${(() => {
+                const [, , lf] = fond.cadre.split(' ').map(Number);
+                const rs = d.echelle.reperes.map(v => rayon(v, d.echelle.max, rmax)), h = 2 * Math.max(...rs) + 50;
+                let x = 4;
+                return html`<svg viewBox=${`0 0 ${lf} ${h}`} width="100%" aria-hidden="true">${d.echelle.reperes.map((v, i) => { const r = rs[i], cx = x + r; x += 2 * r + 170; return html`<g key=${v}><circle cx=${cx} cy=${h - 4 - r} r=${r} fill=${couleurBase} /><text x=${cx + r + 8} y=${h - 4 - r + 10} text-anchor="start">${formaterValeur(v, 'effectif')}</text></g>`; })}</svg>`;
+              })()}
+              <span class="hf-carte-unite">établissements (surface du cercle proportionnelle au nombre)</span>
+              ${d.categorie === 'ensemble' ? html`<ul class="hf-carte-statuts" aria-hidden="true">${STATUTS_ETAB.map(id => html`<li key=${id}><span class="hf-pastille-couleur" style=${`background:${couleursStatuts[id]}`}></span>${d.categories.find(k => k.id === id).libelle}</li>`)}</ul>` : null}
+            </div>`
+          : html`<div class="hf-carte-legende hf-carte-legende-continue" data-echelle="sequentiel" role="img"
+              aria-label=${`Légende : ${d.unite}, dégradé continu de ${d.echelle.graduations[0].texte} à ${d.echelle.graduations[2].texte} ; au-delà, la couleur sature`}>
+              <span class="hf-carte-barre" aria-hidden="true" style=${`background:linear-gradient(to right, ${arrets.join(', ')})`}></span>
+              <span class="hf-carte-graduations hf-num" aria-hidden="true">${d.echelle.graduations.map((g, i) => html`<span key=${i}>${i === 0 ? '≤ ' : i === 2 ? '≥ ' : ''}${g.texte}</span>`)}</span>
+            </div>`}
+          ${!cercles ? html`<p class="hf-graphique-note">${textes.bornes || ''}</p>` : null}
+          ${d.niveau === 'departements' ? html`<p class="hf-graphique-note">${textes.encart || ''}</p>` : null}
+        </div>
+        <div class="hf-carte-droite">
+          <div class="hf-carte-territoire">
+            <strong>${d.nomTerritoire}</strong>
+            ${d.territoire ? html`<button type="button" class="hf-puce" data-carte-france onClick=${() => this.choisir('territoire', null)}>France entière</button>` : html`<span class="hf-graphique-note">${textes.choisir || ''}</span>`}
+          </div>
+          <${Courbe} d=${d} couleurs=${{ mode: couleurBase }} />
+          <div class="hf-carte-tableau-defile">
+          <table class="hf-reperes-table hf-carte-table hf-carte-modes hf-etab-table">
+            <caption>${d.nomTerritoire} : ${d.indicateur === 'nombre' ? 'nombre d’établissements' : 'établissements pour 100 000 habitants'} par catégorie, en fin d’année</caption>
+            <thead><tr><th scope="col">Catégorie</th>${d.tableau.annees.map(a => html`<th scope="col" key=${a.annee}>${a.annee}</th>`)}</tr></thead>
+            <tbody>${d.tableau.lignes.map(l => html`<tr key=${l.id} class=${'niveau-' + l.niveau + (l.id === d.categorie ? ' annee-vue' : '')}><th scope="row">${l.libelle}</th>${l.valeurs.map((v, i) => html`<td class="hf-num" key=${i}>${v}</td>`)}</tr>`)}</tbody>
+          </table>
+          </div>
+        </div>
+      </div>
+      <details class="hf-carte-details">
+        <summary>Tableau des valeurs de la carte (${NIVEAUX[d.niveau].toLowerCase()})</summary>
+        <table class="hf-reperes-table hf-carte-table" id=${idTableau}>
+          <caption>${d.libelle}, ${d.dateFin} : ${d.unite}, par ordre décroissant</caption>
+          <thead><tr><th scope="col">${d.niveau === 'departements' ? 'Département' : 'Région'}</th><th scope="col">${INDICATEURS_ETAB[d.indicateur]}</th></tr></thead>
+          <tbody>
+            ${d.tableauCarte.map(t => html`<tr key=${t.code}><th scope="row">${t.nom}</th><td class="hf-num">${formaterValeur(t.valeur, d.format)}</td></tr>`)}
+            ${d.france != null ? html`<tr class="annee-vue"><th scope="row">France entière</th><td class="hf-num">${formaterValeur(d.france, d.format)}</td></tr>` : null}
           </tbody>
         </table>
       </details>

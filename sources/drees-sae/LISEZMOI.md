@@ -19,3 +19,13 @@ Extrait pour l'onglet « Effectifs » des fiches des hôpitaux publics, des éta
 - extrait : `sae-personnel-etp-blocs-2021-2025.csv` (année, bloc, catégorie, valeur ; SHA-256 `1cf4a75f3c33d885a75e6bfd546390ede46301632cb702279c5652bb8d59295c`), lu par `outils/importer-professions.mjs`.
 
 Champ : établissements de santé répondant à la SAE (entités géographiques), France entière, y compris le service de santé des armées ; ETP moyens annuels rémunérés des salariés. Les praticiens libéraux des cliniques ne sont pas salariés : leur effectif au 31 décembre est donné à part.
+
+## Nombre d'établissements par département et catégorie (version 0.78.0)
+
+Fenêtre « i » du périmètre « Établissements » : table ID des mêmes archives (2021 à 2025), une ligne par établissement (entité géographique). Catégories : statut juridique regroupé `stjr` (1 public, 3 privé à but non lucratif, 2 privé à but lucratif), puis catégorie regroupée `catr` : PUB1 (CHU et CHR) ou autres publics ; PNL6 (centres de lutte contre le cancer) ou autres privés non lucratifs. Département : variable `dep` ; les codes 9A à 9F des départements d'outre-mer deviennent 971 à 976 (Saint-Pierre-et-Miquelon, 9E, sous 975, compté en France entière seulement).
+
+- extraction : `outils/extraire-sae-etablissements.py` (SHA-256 `d4ab366df6c3450e695c178fe58d7388b2fd4ed1d57f4d46979dc60594d0d493`) ;
+- extrait : `sae-etablissements-departements-2021-2025.csv` (année, département, catégorie, nombre d'établissements ; SHA-256 `d856e44e367185ebb9977bf11e6d5f449c7589e146c2ae5d93f0b9324952a630`), lu par `outils/importer-carte.mjs`, qui produit la partie « etablissements » de `data/carte.json` (catégories agrégées, régions et France entière).
+
+Lits et places : la SAE les publie par activité (tables MCO, SMR, PSY, USLD, HAD…), selon des définitions propres à chaque table ; ils ne sont pas repris.
+

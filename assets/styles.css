@@ -1548,6 +1548,12 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 .hf-carte .hf-carte-legende-cercles { display: block; max-width: 560px; margin: 6px auto; }
 .hf-carte-legende-cercles svg { display: block; }
 .hf-carte-legende-cercles circle { fill-opacity: .72; stroke: var(--panel); }
+.hf-carte-statuts { list-style: none; padding: 0; margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; }
+.hf-carte-statuts li { display: inline-flex; align-items: center; gap: 5px; }
+.hf-carte-cercles path { fill-opacity: .9; stroke: var(--panel); stroke-width: 1; }
+.hf-etab-table tr.niveau-2 th { padding-left: 18px; font-weight: 400; }
+.hf-etab-table tr.niveau-1 th, .hf-etab-table tr.niveau-0 th { font-weight: 600; }
+.hf-carte-tableau-defile { overflow-x: auto; }
 .hf-carte-legende-cercles text { font-size: 34px; fill: var(--ink); font-variant-numeric: tabular-nums; }
 .hf-carte-dessin path[role="button"] { cursor: pointer; }
 .hf-carte-dessin path:focus-visible { outline: none; stroke: var(--accent); stroke-width: 3; }
@@ -1647,6 +1653,8 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 }
 @media (min-width: 768px) and (max-width: 1100px) {
   .hf-indicateurs .hf-ruban { flex: 1 1 100%; }
+  /* huit cases (version 0.78.0) : sous 1024 px, colonnes d'au moins 118 px, le ruban défile horizontalement */
+  .hf-indicateurs .hf-ruban { grid-auto-columns: minmax(118px, 1fr); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
   .hf-ruban .hf-famille.agregats .hf-indicateur:first-child, .hf-ruban .hf-famille.agregats .hf-famille-intitule { padding-left: 16px; }
 }
 /* la marge de page passe au ruban : toutes les cases ont les mêmes marges intérieures ; la ligne de

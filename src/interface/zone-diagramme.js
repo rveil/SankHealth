@@ -253,6 +253,7 @@ const CONSIGNES = {
   ondam: 'qui paie → quels sous-objectifs et postes',
   pathologies: 'pathologies → grands postes → postes de soins',
   professions: 'qui paie → où et comment ils exercent → quel métier',
+  etablissements: 'qui paie → quels établissements → à quoi sert l’argent',
 };
 const NB = '\u00a0';
 

@@ -56,7 +56,8 @@ test('bandeau enrichi : contexte et fenêtres « i » à quatre tailles d’écr
         assert.equal(contextes.length, 3);
         for (const c of contextes) assert.match(c, /du PIB.*€\/hab\./);
         // sept depuis la version 0.75.0 : case « Professions » (groupe « Par métier »)
-        assert.equal(await page.locator('.hf-tuile-info').count(), 7);
+        // huit depuis la version 0.78.0 : case « Établissements »
+        assert.equal(await page.locator('.hf-tuile-info').count(), 8);
         assert.deepEqual(await debordements(page), [], 'bandeau');
         for (const tuile of TUILES) {
           const bouton = page.locator(`[data-tuile="${tuile}"]`);

@@ -479,7 +479,8 @@ test('page d’arrivée : un seul écran, volet replié, étiquettes, menu, lég
         // 37 depuis la version 0.72.0 : lien « Pourquoi 3 agrégats ? »
         // 38 depuis la version 0.73.1 : bouton « Vidéo de présentation » (quand une vidéo est déclarée)
         // 40 depuis la version 0.75.0 : case « Professions » et son bouton « i »
-        assert.ok(m.commandes <= (videoDisponible() ? 40 : 39), `${m.commandes} commandes visibles à l’arrivée`);
+        // 42 depuis la version 0.78.0 : case « Établissements » et son bouton « i »
+        assert.ok(m.commandes <= (videoDisponible() ? 42 : 41), `${m.commandes} commandes visibles à l’arrivée`);
         await contexte.close();
       });
     }

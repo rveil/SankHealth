@@ -556,6 +556,33 @@
           "mise_en_garde": "La densité dit où exercent les professionnels, non l’accès aux soins : elle ne tient compte ni du temps de travail, ni de l’âge de la population, ni des déplacements entre départements. Les infirmiers sont comptés à part, libéraux et salariés, sur une période plus courte."
         }
       },
+      "etablissements": {
+        "a_valider": true,
+        "nature": "Soins des établissements de santé · consommation de soins et de biens médicaux",
+        "definition": "Soins des établissements de santé dans la consommation de soins et de biens médicaux (CSBM) : hôpitaux publics (CHU et CHR, centres hospitaliers), établissements privés non lucratifs (ESPIC, dont centres de lutte contre le cancer) et cliniques privées. Le diagramme suit leurs financeurs et l’emploi de leurs ressources jusqu’aux destinations, avec les mêmes montants que ces blocs dans la vue CSBM.",
+        "usages": "Voir qui finance les hôpitaux et les cliniques et ce que deviennent leurs recettes (salaires, achats, prélèvements, investissement) ; comparer les statuts ; situer les établissements sur le territoire.",
+        "comprend": [
+          "les soins hospitaliers des établissements publics, privés non lucratifs et privés lucratifs, au sens des comptes de la santé",
+          "les honoraires des praticiens libéraux exerçant en clinique, comptés par les comptes de la santé avec les cliniques"
+        ],
+        "ne_comprend_pas": [
+          "les soins de ville, les médicaments et dispositifs délivrés en officine, les transports sanitaires",
+          "le médico-social (EHPAD, établissements pour personnes handicapées) et les autres dépenses hors CSBM"
+        ],
+        "graphique": {
+          "titre": "Établissements de santé par catégorie et par territoire",
+          "lecture": "La carte, la courbe et le tableau comptent les établissements de santé, publics, privés non lucratifs et privés lucratifs, d’après la statistique annuelle des établissements de santé.",
+          "mise_en_garde": "Un nombre d’établissements ne dit ni leur taille ni leur activité ; les montants du diagramme, eux, sont ceux des comptes de la santé."
+        },
+        "carte": {
+          "a_valider": true,
+          "encart": "Paris et la petite couronne (Hauts-de-Seine, Seine-Saint-Denis, Val-de-Marne) sont repris en encart agrandi, en haut à gauche ; les départements et régions d’outre-mer, en encarts à gauche (la Guyane au quart de son échelle).",
+          "lecture": "Établissements au sens de la statistique annuelle des établissements de santé : chaque site géographique compte pour un, y compris les centres de dialyse, d’hospitalisation à domicile ou de santé mentale qui y répondent. Le nombre se lit en cercles de surface proportionnelle, partagés entre les trois statuts quand toutes les catégories sont affichées ; le nombre pour cent mille habitants, en dégradé continu.",
+          "bornes": "Pour que quelques valeurs extrêmes n’écrasent pas les autres, le dégradé est borné entre le cinquième et le quatre-vingt-quinzième centile des territoires affichés ; au-delà, la couleur sature. La valeur exacte de chaque territoire s’affiche au survol et dans le tableau.",
+          "choisir": "Cliquez un territoire de la carte pour afficher sa courbe et son tableau.",
+          "mise_en_garde": "Un nombre d’établissements ne dit ni leur taille ni leur activité : un centre hospitalier universitaire et un petit centre de dialyse comptent chacun pour un. La population rapportée est celle qu’emploie la DREES pour les densités des médecins."
+        }
+      },
       "reste_a_charge": {
         "titre": "Reste à charge des ménages",
         "nature": "Part de la CSBM · comptes de la santé (DREES)",

@@ -62,7 +62,7 @@ function vueDesSecteurs(modele, e) {
   const SE = modele.SECTEURS;
   // « sansSecteurs » : graphe où un bloc ventilé figure entier (fiche, entité)
   if (!SE || e.sansSecteurs) return { e, secteurs: false };
-  const b = e.isoler && !e.modes && (e.perimetre === 'csbm' || e.perimetre === 'dcsi') ? SE.bande(e.entite) : null;
+  const b = e.isoler && !e.modes && (e.perimetre === 'csbm' || e.perimetre === 'dcsi' || e.perimetre === 'etablissements') ? SE.bande(e.entite) : null;
   if (b) return { e: { ...e, entite: b.base, detailler: SE.decoupable(b.base), secteurs: false }, secteurs: true };
   if (secteursActifs(modele, e)) return { e: { ...e, detailler: false }, secteurs: true };
   return { e, secteurs: secteursDuMembre(modele, e) };
@@ -84,7 +84,8 @@ export function optionsDeLaVue(modele, e) {
   if (e.perimetre === PERIMETRE_PROFESSIONS) return optionsDesProfessions(modele, e);
   const vs = vueDesSecteurs(modele, e);
   e = vs.e;
-  const csbm = e.perimetre === 'csbm';
+  // établissements (version 0.78.0) : les niveaux de détail de la CSBM
+  const csbm = e.perimetre === 'csbm' || e.perimetre === 'etablissements';
   // niveaux de détail des colonnes (version 0.70.0, src/niveaux-colonnes.js) :
   // celui de la vue (nœud filtré), plus un si la colonne est détaillée (bascule du titre)
   const niv = { fin: niveauAffiche(modele, e, 'fin'), off: niveauAffiche(modele, e, 'off'), dest: niveauAffiche(modele, e, 'dest') };
@@ -278,7 +279,7 @@ function noeudEntite(modele, base, baseEntite, id) {
 // (en-tête « Intermédiaires » du diagramme). Mémorisé par modèle et par vue.
 const memoIntermediaires = new WeakMap();
 export function intermediairesPossibles(modele, e, annee = e.year) {
-  if ((e.perimetre !== 'csbm' && e.perimetre !== PERIMETRE_PROFESSIONS) || !e.isoler || !e.entite) return false;
+  if ((e.perimetre !== 'csbm' && e.perimetre !== PERIMETRE_PROFESSIONS && e.perimetre !== 'etablissements') || !e.isoler || !e.entite) return false;
   if (estIntermediaire(modele, e.entite)) return true;
   const cle = JSON.stringify([annee, e.entite, e.detailler, e.modes, e.detail, e.activeFin, e.activeOff, e.activeGroup]);
   if (!memoIntermediaires.has(modele)) memoIntermediaires.set(modele, new Map());
@@ -379,6 +380,9 @@ export const ARTICLES_PERIMETRES = {
     filtre: { le: 'les dépenses remboursées par pathologie filtrées', de: 'des dépenses remboursées par pathologie filtrées', a: 'aux dépenses remboursées par pathologie filtrées', court: 'Dépenses remboursées par pathologie filtrées' } },
   // vue « Professions » (version 0.75.0) : le total du diagramme est celui de la CSBM
   professions: { le: 'la CSBM', de: 'de la CSBM', a: 'à la CSBM', court: 'CSBM', accord: 'e', filtre: { le: 'la CSBM filtrée', de: 'de la CSBM filtrée', a: 'à la CSBM filtrée', court: 'CSBM filtrée' } },
+  // vue « Établissements » (version 0.78.0) : soins des établissements de santé dans la CSBM
+  etablissements: { le: 'les soins des établissements', de: 'des soins des établissements', a: 'aux soins des établissements', court: 'Établissements', accord: 's',
+    filtre: { le: 'les soins des établissements filtrés', de: 'des soins des établissements filtrés', a: 'aux soins des établissements filtrés', court: 'Établissements filtrés' } },
 };
 export function nomsReferences(modele, e) {
   const t = ARTICLES_PERIMETRES[e.perimetre] || ARTICLES_PERIMETRES.csbm;

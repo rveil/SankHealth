@@ -47,7 +47,7 @@ export function rendreDiagramme(app) {
   const pathos = S.perimetre === 'pathologies';
   // vue « Professions » (version 0.75.0) : la mise en page de la CSBM, colonne des professions à droite
   const metiers = S.perimetre === 'professions';
-  const csbm = S.perimetre === 'csbm' || metiers;
+  const csbm = S.perimetre === 'csbm' || metiers || S.perimetre === 'etablissements';
   const ondamMode = !csbm && !pathos;
   const { W, H, Vw, Vh, e } = app.taille();
   // Plancher de lisibilité (version 0.48.0) : aucun texte du dessin ne passe

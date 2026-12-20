@@ -605,7 +605,7 @@
       "edition": "Bases statistiques 2021 à 2025, jeu modifié le 18 décembre 2026, licence Ouverte 2.0",
       "url": "https://data.drees.solidarites-sante.gouv.fr/explore/dataset/708_bases-statistiques-sae/information/",
       "date_consultation": "2026-12-19",
-      "note": "Effectifs salariés en ETP par statut juridique (public, privé à but non lucratif, privé à but lucratif) et grande catégorie, extraits par outils/extraire-sae.py dans sources/drees-sae/ (voir le LISEZMOI) ; onglet « Effectifs » des fiches des établissements de santé."
+      "note": "Effectifs salariés en ETP par statut juridique (public, privé à but non lucratif, privé à but lucratif) et grande catégorie, extraits par outils/extraire-sae.py dans sources/drees-sae/ (voir le LISEZMOI) ; onglet « Effectifs » des fiches des établissements de santé. Nombre d’établissements par département et catégorie (table ID), extrait par outils/extraire-sae-etablissements.py : fenêtre « i » du périmètre « Établissements »."
     },
     "drees_demographie_ps": {
       "libelle": "DREES — La démographie des professionnels de santé depuis 2012 (RPPS)",

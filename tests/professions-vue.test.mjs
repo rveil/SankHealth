@@ -140,7 +140,7 @@ test('navigateur : case « Professions », colonne, zoom au clic, à 1440 et 390
         await page.goto(env.adresse);
         await page.waitForSelector('[data-noeud]');
         // la case « Professions » du groupe « Par métier » ouvre la vue
-        await page.locator('.hf-famille.metiers .hf-choix').click();
+        await page.locator('.hf-famille.metiers .hf-choix', { hasText: 'Professionnels' }).click();
         await page.waitForSelector('[data-noeud="met_medecins"]');
         await dessinAJour(page);
         assert.match(page.url(), /perimetre=professions/);

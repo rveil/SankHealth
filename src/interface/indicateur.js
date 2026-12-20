@@ -23,7 +23,7 @@ import {
 } from '../contexte.js';
 import { tuilePathologies, rapprochement, SOURCES as SOURCES_PATHOLOGIES } from '../pathologies-vue.js';
 import { remunerations, SOURCES as SOURCES_PROFESSIONS } from '../professions-vue.js';
-import { CarteProfessions } from './carte.js';
+import { CarteProfessions, CarteEtablissements } from './carte.js';
 import { serieOndamVote } from '../ondam-vote.js';
 import { SerieOndamVote } from './ondam-vote.js';
 import { Courbe } from './courbe.js';
@@ -85,6 +85,15 @@ export function contenuIndicateur(app, tuile) {
     c.statut = 'estime';
     c.remunerations = r;
     c.sources.push(A.csbm.source, ...SOURCES_PROFESSIONS, 'drees_demographie_ps', 'ign_admin_express');
+  } else if (tuile === 'etablissements') {
+    // soins des établissements de santé (version 0.78.0) : mêmes montants que les blocs hospitaliers de la CSBM
+    const perim = M.PERIMETRES.etablissements;
+    if (!perim) return null;
+    c.titre = `${perim.libelle} — ${perim.nom_complet}`;
+    c.montant = fmt(Y.etablissements);
+    c.statut = 'estime';
+    c.etablissements = true;
+    c.sources.push(A.csbm.source, 'drees_sae_bases', 'drees_demographie_ps', 'ign_admin_express');
   } else if (tuile === 'reste_a_charge') {
     c.titre = t.titre;
     c.montant = points(100 * Y.fin.menages);
@@ -111,12 +120,12 @@ export function contenuIndicateur(app, tuile) {
 export const GROUPES_ONGLETS = [
   { titre: 'Par agrégats de dépenses', ids: ['agregats', 'csbm', 'ondam', 'dcsi'] },
   { titre: 'Par finalités', ids: ['pathologies'] },
-  { titre: 'Par offreur de soins', ids: ['professions'] },
+  { titre: 'Par offreur de soins', ids: ['professions', 'etablissements'] },
   { titre: 'Autres indicateurs clés', ids: ['reste_a_charge', 'importations'] },
 ];
 export const ONGLETS_INFO = [
   { id: 'agregats', libelle: 'Pourquoi 3 agrégats\u00a0?' }, { id: 'csbm', libelle: 'CSBM' }, { id: 'ondam', libelle: 'ONDAM' }, { id: 'dcsi', libelle: 'DCSi' },
-  { id: 'pathologies', libelle: 'Pathologies' }, { id: 'professions', libelle: 'Professionnels' }, { id: 'reste_a_charge', libelle: 'Reste à charge' }, { id: 'importations', libelle: 'Importations' },
+  { id: 'pathologies', libelle: 'Pathologies' }, { id: 'professions', libelle: 'Professionnels' }, { id: 'etablissements', libelle: 'Établissements' }, { id: 'reste_a_charge', libelle: 'Reste à charge' }, { id: 'importations', libelle: 'Importations' },
 ];
 
 // Rangée d'onglets : flèches gauche et droite, Début et Fin (sélection automatique, le focus suit).
@@ -221,6 +230,11 @@ export function FenetreIndicateur({ app, fermer }) {
       <div class="rubrique">Où exercent les professionnels</div>
       <${CarteProfessions} annee=${S.year} sources=${app.props.donnees.sources.sources} textes=${t.carte}
         couleurs=${{ salaires: app.nodeColor({ kind: 'dest', group: 'salaires' }), revenus: app.nodeColor({ kind: 'dest', group: 'revenus' }), ecart: k => app.couleurEcart(k) }} />`;
+  } else if (tuile === 'etablissements' && c.etablissements) {
+    // carte, courbe et tableau des établissements de santé (SAE), données lues à la demande
+    const M = app.props.modele, famille = id => { const a = M.AGG_ACTEURS.find(x => x.id === id); return a ? app.nodeColor({ kind: 'acteur', id, cat: a.cat }) : null; };
+    graphique = html`<${CarteEtablissements} annee=${S.year} sources=${app.props.donnees.sources.sources} textes=${t.carte}
+      couleurs=${Object.fromEntries(['agg_es_pub', 'agg_espic', 'agg_es_priv'].map(id => [id, famille(id)]))} />`;
   }
 
   return html`<${Fenetre} titreId=${titreId} classe="large hf-indicateur-fenetre" fermer=${fermer}>

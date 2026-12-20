@@ -30,7 +30,7 @@ test('enregistrements : effectifs et densités par année, unité, statut, sourc
   assert.ok(enrs.length >= 120, `${enrs.length} enregistrements`);
   for (const { chemin, enr } of enrs) {
     assert.equal(enr.annee, null, chemin);
-    assert.ok(['pour 100 000 habitants', 'personnes'].includes(enr.unite), chemin);
+    assert.ok(['pour 100 000 habitants', 'personnes', 'établissements'].includes(enr.unite), chemin);
     assert.ok(STATUTS.includes(enr.statut), chemin);
     assert.ok(enr.source in REGISTRE, `${chemin} : ${enr.source}`);
     assert.ok(enr.reference && enr.date_controle, chemin);
