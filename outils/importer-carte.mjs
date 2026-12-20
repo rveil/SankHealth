@@ -125,7 +125,8 @@ function seriesInfirmiers() {
 // ---- Professions de la carte (libellés à valider par l'auteur) ----
 const MED = s => l => l.specialites_agregees === s;
 // ruptures de série : année à partir de laquelle la série change (null : toute la série)
-const RUPTURE_2024 = { annee: 2024, texte: 'En 2024, la date d’extraction du RPPS a changé ; la DREES a reconstitué l’activité au 1er janvier.' };
+// DREES, note « Lisez-moi » de la démographie des professionnels de santé, p. 6 (sources/drees-professions/drees-lisez-moi-demographie-ps-extrait.txt)
+const RUPTURE_2024 = { annee: 2024, texte: 'En 2024, le RPPS a été extrait au 30 septembre ; la DREES a reconstitué l’activité au 1er janvier.' };
 export const PROFESSIONS_CARTE = [
   { id: 'medecins', profession: 'medecins', libelle: 'Médecins', fichier: 'medecins.csv', filtre: MED('00-Ensemble'), feuille: 'Médecins RPPS 2012-2026.xlsx', ruptures: [RUPTURE_2024] },
   { id: 'med_generalistes', profession: 'medecins', libelle: 'Médecins généralistes', fichier: 'medecins.csv', filtre: MED('1-Médecine générale'), feuille: 'Médecins RPPS 2012-2026.xlsx', ruptures: [RUPTURE_2024] },
