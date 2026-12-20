@@ -1,0 +1,3 @@
+# Fichiers compilés de Python (outils/*.py)
+__pycache__/
+*.pyc
