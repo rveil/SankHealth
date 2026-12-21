@@ -93,13 +93,16 @@ function bloc(titre, champ, nature, elements, annee, opts = {}) {
 const LIBERAUX_RPPS = 'Libéraux : exercice libéral exclusif, ou mixte (à la fois libéral et salarié), compté avec les libéraux.';
 const CHAMP_RPPS = `Personnes en activité, RPPS (DREES), France entière. ${LIBERAUX_RPPS}`;
 // a_valider (version 0.82, libellés alignés sur la note « Lisez-moi » de la DREES,
-// sources/drees-professions/drees-lisez-moi-demographie-ps-extrait.txt, p. 1) : pour les
-// paramédicaux passés de l'ADELI au RPPS (orthophonistes, pédicures-podologues), le RPPS compte
-// les professionnels « en exercice », et non « en activité » (professions à ordre, ADELI).
+// sources/drees-professions/drees-lisez-moi-demographie-ps-extrait.txt, p. 1 et 3-4) : la DREES
+// compte « en exercice » les professions paramédicales sans ordre professionnel passées au RPPS
+// (orthophonistes, orthoptistes, ergothérapeutes…), « actifs occupés » (en activité) les
+// professions à ordre (médecins, chirurgiens-dentistes, sages-femmes, pharmaciens,
+// masseurs-kinésithérapeutes, pédicures-podologues) et les professions de l'ADELI.
 const CHAMP_RPPS_EXERCICE = `Personnes en exercice, RPPS (DREES), France entière. ${LIBERAUX_RPPS}`;
-const CHAMP_RPPS_AUTRES_PS = `Personnes en activité (masseurs-kinésithérapeutes, chirurgiens-dentistes, sages-femmes) ou en exercice (orthophonistes, pédicures-podologues), RPPS (DREES), France entière. ${LIBERAUX_RPPS}`;
+const CHAMP_RPPS_ORTHO_PODO = `Personnes en exercice (orthophonistes, sans ordre professionnel) ou en activité (pédicures-podologues, profession à ordre), RPPS (DREES), France entière. ${LIBERAUX_RPPS}`;
+const CHAMP_RPPS_AUTRES_PS = `Personnes en activité (masseurs-kinésithérapeutes, chirurgiens-dentistes, sages-femmes, pédicures-podologues) ou en exercice (orthophonistes), RPPS (DREES), France entière. ${LIBERAUX_RPPS}`;
 const CHAMP_DENSITE = 'Densité : libéraux exclusifs et mixtes pour 100 000 habitants, population estimée par l’Insee (somme des densités publiées).';
-// a_valider (version 0.82) : « en activité » dans l'ADELI, « en exercice » dans le RPPS (même note de la DREES)
+// a_valider (version 0.82) : auxiliaires (sans ordre) « en activité » dans l'ADELI, « en exercice » dans le RPPS (même note de la DREES)
 const CHAMP_ADELI = 'Personnes en activité dans le répertoire ADELI au 1er janvier jusqu’en 2024, puis en exercice dans le RPPS, quand il publie le mode d’exercice, France entière (DREES) ; « libéraux ou mixtes » : exercice libéral exclusif ou mixte (ADELI), somme des deux (RPPS). Le passage d’un répertoire à l’autre rompt la série.';
 
 // Libéraux d'une profession ou d'une spécialité : exclusifs, mixtes, ensemble, puis densité si publiée.
@@ -269,11 +272,11 @@ function blocsOffreur(donnees, id, A, perimetre) {
     dentistes: () => [blocLiberaux(L.dentistes, 'Chirurgiens-dentistes libéraux', A, dens(R.dentistes), '', 'dentistes', 'rpps_liberaux_hors_csbm')],
     sage_femmes: () => [blocLiberaux(L.sages_femmes, 'Sages-femmes libérales', A, dens(R.sages_femmes), '', 'paramed_clinique', 'rpps_liberaux_clinique')],
     orthophonistes: () => [blocLiberaux(L.orthophonistes, 'Orthophonistes libéraux', A, null, '', 'paramed_clinique', 'rpps_liberaux_clinique', null, CHAMP_RPPS_EXERCICE)],
-    podologues: () => [blocLiberaux(L.podologues, 'Pédicures-podologues libéraux', A, null, '', 'paramed_clinique', 'rpps_liberaux_clinique', null, CHAMP_RPPS_EXERCICE)],
+    podologues: () => [blocLiberaux(L.podologues, 'Pédicures-podologues libéraux', A, null, '', 'paramed_clinique', 'rpps_liberaux_clinique')],
     orthoptistes: () => [blocAuxiliaire(AX, 'orthoptistes', 'Orthoptistes', A, 'auxiliaires')],
     autres_auxiliaires: () => [blocAuxiliairesLiberaux(AX, ['psychologues', 'ergotherapeutes', 'psychomotriciens', 'dieteticiens'], 'Autres auxiliaires médicaux : libéraux ou mixtes', A, 'autres_auxiliaires')],
     autres_ps: () => [
-      bloc('Orthophonistes et pédicures-podologues : libéraux ou mixtes', `${CHAMP_RPPS_EXERCICE} Une ligne par profession (orthophonistes : depuis le 1er janvier 2025).`, 'rpps',
+      bloc('Orthophonistes et pédicures-podologues : libéraux ou mixtes', `${CHAMP_RPPS_ORTHO_PODO} Une ligne par profession (orthophonistes : depuis le 1er janvier 2025).`, 'rpps',
         [ligneProf('Orthophonistes', L.orthophonistes), ligneProf('Pédicures-podologues', L.podologues)], A, { exercice: 'liberal', encart: 'auxiliaires', champ: 'rpps_liberaux_clinique' }),
       auxiliaires(),
     ],
@@ -332,15 +335,16 @@ function modesOffreur(donnees, modele, id, annee) {
 // montant du bloc (ou de sa composante, dans un regroupement) pour le périmètre, il porte
 // les dimensions qui diffèrent (ecartChamp) ; s'il n'y en a aucune, pas d'encart.
 // Encarts : [{ texte, dimensions }], en tête de l'onglet, une fois chacun.
-// Champ des répertoires (data/effectifs.json, « champs_repertoires », version 0.81, d'après la note
+// Champ des répertoires (data/effectifs.json, « champs_repertoires », version 0.81, révisé en 0.82 :
+// « rpps_sans_ordre » pour les seuls blocs des professions sans ordre — auxiliaires, orthophonistes — d'après la note
 // « Lisez-moi » de la DREES) : ajouté au champ des blocs ADELI et RPPS, une seule fois par onglet
 // (« dits » : phrases déjà ajoutées à un bloc précédent).
 function completerChamp(donnees, b, dits) {
   const R = (donnees.effectifs || {}).champs_repertoires;
   if (!R || typeof b.champ !== 'string') return;
   const phrases = [];
-  if (b.champ.startsWith(CHAMP_ADELI)) phrases.push(R.adeli, R.rpps_paramedicaux);
-  else if (b.champ.includes('(orthophonistes : depuis le 1er janvier 2025)') || /^Orthophonistes /.test(b.titre || '')) phrases.push(R.rpps_paramedicaux);
+  if (b.champ.startsWith(CHAMP_ADELI)) phrases.push(R.adeli, R.rpps_sans_ordre);
+  else if (b.champ.includes('(orthophonistes : depuis le 1er janvier 2025)') || /^Orthophonistes /.test(b.titre || '')) phrases.push(R.rpps_sans_ordre);
   // champ des professions à ordre : sur le total publié, tous modes d'exercice (onglet imprimable en trois pages au plus)
   else if (b.champ.startsWith(CHAMP_RPPS_TOUS)) phrases.push(R.rpps_ordres);
   const ajout = phrases.filter(p => p && !dits.has(p)).map(p => (dits.add(p), p)).join(' ');
@@ -455,7 +459,7 @@ function blocsMetier(donnees, prof, ex, A) {
     aides_soignants: () => [blocSaeCategorie(H, 'aides_soignants', 'Aides-soignants salariés des établissements de santé', SAE3, A, 'metier_sae', 'sae_metier')],
     autres_ps: () => [
       voit('salarie') ? blocSaeCategorie(H, 'autres_soignants', 'Autres soignants et médico-techniques salariés des établissements de santé', SAE3, A, 'metier_autres_ps', 'sae_metier') : null,
-      voit('liberal') ? bloc('Orthophonistes et pédicures-podologues : libéraux ou mixtes', `${CHAMP_RPPS_EXERCICE} Une ligne par profession (orthophonistes : depuis le 1er janvier 2025).`, 'rpps', [ligneProf('Orthophonistes', L.orthophonistes), ligneProf('Pédicures-podologues', L.podologues)], A, { exercice: 'liberal', encart: 'metier_autres_ps', champ: 'rpps_metier_liberal' }) : null,
+      voit('liberal') ? bloc('Orthophonistes et pédicures-podologues : libéraux ou mixtes', `${CHAMP_RPPS_ORTHO_PODO} Une ligne par profession (orthophonistes : depuis le 1er janvier 2025).`, 'rpps', [ligneProf('Orthophonistes', L.orthophonistes), ligneProf('Pédicures-podologues', L.podologues)], A, { exercice: 'liberal', encart: 'metier_autres_ps', champ: 'rpps_metier_liberal' }) : null,
       voit('liberal') ? blocAuxiliairesLiberaux(AX, AUX_LIB, 'Orthoptistes et autres auxiliaires : libéraux ou mixtes', A, 'metier_autres_ps', 'adeli_metier') : null,
     ],
     transports: () => [
@@ -506,7 +510,7 @@ function blocsSous(donnees, sous, A) {
     mk_liberaux: () => [lib(L.kines, 'Masseurs-kinésithérapeutes libéraux', null)],
     as_hospitaliers: () => [sae('aides_soignants', 'Aides-soignants salariés des hôpitaux publics et non lucratifs', HOSP)],
     as_cliniques: () => [sae('aides_soignants', 'Aides-soignants salariés des cliniques', CLIN)],
-    aps_liberaux: () => [bloc('Orthophonistes et pédicures-podologues : libéraux ou mixtes', `${CHAMP_RPPS_EXERCICE} Une ligne par profession (orthophonistes : depuis le 1er janvier 2025).`, 'rpps', [ligneProf('Orthophonistes', L.orthophonistes), ligneProf('Pédicures-podologues', L.podologues)], A, { exercice: 'liberal', encart: 'metier_liberal', champ: 'rpps_metier_liberal' }),
+    aps_liberaux: () => [bloc('Orthophonistes et pédicures-podologues : libéraux ou mixtes', `${CHAMP_RPPS_ORTHO_PODO} Une ligne par profession (orthophonistes : depuis le 1er janvier 2025).`, 'rpps', [ligneProf('Orthophonistes', L.orthophonistes), ligneProf('Pédicures-podologues', L.podologues)], A, { exercice: 'liberal', encart: 'metier_liberal', champ: 'rpps_metier_liberal' }),
       blocAuxiliairesLiberaux(AX, AUX_LIB, 'Orthoptistes et autres auxiliaires : libéraux ou mixtes', A, 'metier_liberal', 'adeli_metier')],
     aps_hospitaliers: () => [sae('autres_soignants', 'Autres soignants et médico-techniques salariés des hôpitaux publics et non lucratifs', HOSP)],
     aps_cliniques: () => [sae('autres_soignants', 'Autres soignants et médico-techniques salariés des cliniques', CLIN)],

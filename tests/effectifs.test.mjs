@@ -532,37 +532,46 @@ test('champ des répertoires (note « Lisez-moi » de la DREES) : ADELI, paramé
   const extrait = fs.readFileSync(path.join(RACINE, 'sources/drees-professions/drees-lisez-moi-demographie-ps-extrait.txt'), 'utf8');
   assert.match(extrait, /moins de 62 ans/);
   assert.match(extrait, /en exercice, et non plus en activité/);
+  // version 0.82 : la règle tient à l'ordre professionnel (p. 3-4), pas au caractère paramédical
+  assert.match(extrait, /professions paramédicales sans ordre professionnel/);
+  assert.match(extrait, /kinésithérapeutes, pharmaciens, pédicures-podologues et sages-femmes\), sont présentés les effectifs d’actifs occupés/);
+  assert.match(extrait, /orthophonistes, les ergothérapeutes et les techniciens de laboratoires, sont présentés les effectifs recensés au RPPS, en exercice/);
+  assert.match(C.rpps_sans_ordre, /sans ordre professionnel/);
+  assert.match(C.rpps_sans_ordre, /pédicures-podologues[^.]*restent comptées en activité/);
+  assert.doesNotMatch(C.rupture, /en exercice/, 'rupture générale : sans passage à « en exercice »');
+  assert.match(C.rupture_sans_ordre, /sans ordre professionnel, et compte les professionnels en exercice/);
   assert.match(extrait, /Services de santé de Armées/);
   const champs = r => (r ? r.blocs || r : []).map(b => b.champ);
   const ortho = champs(effectifsOffreur(donnees, 'orthoptistes', 2024, 'csbm')).join(' ');
-  assert.ok(ortho.includes(C.adeli) && ortho.includes(C.rpps_paramedicaux), 'orthoptistes : ADELI et RPPS');
-  assert.ok(champs(effectifsOffreur(donnees, 'orthophonistes', 2025, 'csbm')).join(' ').includes(C.rpps_paramedicaux), 'orthophonistes : en exercice');
+  assert.ok(ortho.includes(C.adeli) && ortho.includes(C.rpps_sans_ordre), 'orthoptistes : ADELI et RPPS');
+  assert.ok(champs(effectifsOffreur(donnees, 'orthophonistes', 2025, 'csbm')).join(' ').includes(C.rpps_sans_ordre), 'orthophonistes : en exercice');
+  // pédicures-podologues (profession à ordre) : ni « en exercice », ni la phrase des professions sans ordre
+  assert.ok(champs(effectifsOffreur(donnees, 'podologues', 2025, 'csbm')).every(c => !c.includes(C.rpps_sans_ordre) && !c.includes('en exercice')), 'podologues : en activité');
   const med = champs(effectifsMetier(donnees, 'met_medecins', 2025));
   assert.equal(med.filter(c => c.includes(C.rpps_ordres)).length, 1, 'médecins : champ des professions à ordre, une fois');
   // la rupture de série des auxiliaires reprend le même texte
-  assert.equal(donnees.effectifs.auxiliaires.orthoptistes.ensemble_rpps.rupture.texte, C.rupture);
+  // la rupture de série des auxiliaires (sans ordre) reprend le texte « sans ordre »
+  for (const [p, x] of Object.entries(donnees.effectifs.auxiliaires)) for (const k of ['ensemble_rpps', 'liberal_rpps']) if (x[k]) assert.equal(x[k].rupture.texte, C.rupture_sans_ordre, `${p}.${k}`);
 });
 
-// Version 0.82 (décision de l'auteur) : pour les paramédicaux passés de l'ADELI au RPPS
-// (orthophonistes, pédicures-podologues ; auxiliaires après le passage), le RPPS compte les
-// professionnels « en exercice » (note « Lisez-moi » de la DREES) ; « en activité » reste pour
-// les professions à ordre au RPPS et pour l'ADELI avant le passage.
-test('libellés de champ : « en exercice » pour les paramédicaux au RPPS, « en activité » ailleurs', () => {
+// Version 0.82 (décision de l'auteur, note « Lisez-moi » de la DREES, p. 3-4) : « en exercice »
+// pour les professions paramédicales sans ordre au RPPS (orthophonistes, auxiliaires après le
+// passage) ; « en activité » pour les professions à ordre (pédicures-podologues et
+// kinésithérapeutes compris) et pour l'ADELI avant le passage.
+test('libellés de champ : « en exercice » pour les professions sans ordre au RPPS, « en activité » ailleurs', () => {
   const champs = r => (r ? r.blocs || r : []).map(b => b.champ);
   const premier = c => c.split(/[.;]/)[0];
-  for (const id of ['orthophonistes', 'podologues']) {
-    const c = champs(effectifsOffreur(donnees, id, 2025, 'csbm'));
-    assert.ok(c.length && c.every(x => x.startsWith('Personnes en exercice, RPPS')), `${id} : ${c.map(premier)}`);
-  }
-  const autres = champs(effectifsOffreur(donnees, 'autres_ps', 2025, 'csbm'));
-  assert.ok(autres[0].startsWith('Personnes en exercice, RPPS'), 'autres_ps : orthophonistes et podologues en exercice');
+  const c = champs(effectifsOffreur(donnees, 'orthophonistes', 2025, 'csbm'));
+  assert.ok(c.length && c.every(x => x.startsWith('Personnes en exercice, RPPS')), `orthophonistes : ${c.map(premier)}`);
+  const ORTHO_PODO = /^Personnes en exercice \(orthophonistes, sans ordre professionnel\) ou en activité \(pédicures-podologues, profession à ordre\), RPPS/;
+  assert.match(champs(effectifsOffreur(donnees, 'autres_ps', 2025, 'csbm'))[0], ORTHO_PODO, 'autres_ps');
   const agg = champs(effectifsOffreur(donnees, 'agg_paramed', 2025, 'csbm'))[0];
-  assert.match(agg, /^Personnes en activité \(masseurs-kinésithérapeutes, chirurgiens-dentistes, sages-femmes\) ou en exercice \(orthophonistes, pédicures-podologues\), RPPS/);
+  assert.match(agg, /^Personnes en activité \(masseurs-kinésithérapeutes, chirurgiens-dentistes, sages-femmes, pédicures-podologues\) ou en exercice \(orthophonistes\), RPPS/);
   // auxiliaires : en activité dans l'ADELI, en exercice dans le RPPS
   const aux = champs(effectifsOffreur(donnees, 'orthoptistes', 2024, 'csbm'))[0];
   assert.match(aux, /^Personnes en activité dans le répertoire ADELI au 1er janvier jusqu’en 2024, puis en exercice dans le RPPS/);
   // professions à ordre au RPPS : en activité
-  for (const id of ['agg_med', 'mk', 'dentistes', 'sage_femmes']) {
+  for (const id of ['agg_med', 'mk', 'dentistes', 'sage_femmes', 'podologues']) {
     const c = champs(effectifsOffreur(donnees, id, 2025, 'csbm'));
     assert.ok(c.length && c.every(x => !x.includes('en exercice,') && x.startsWith('Personnes en activité')), `${id} : ${c.map(premier)}`);
   }
@@ -572,5 +581,5 @@ test('libellés de champ : « en exercice » pour les paramédicaux au RPPS, « 
   }
   // vue métier des auxiliaires : orthophonistes et podologues en exercice
   const aps = champs(effectifsMetier(donnees, 'met_aps_liberaux', 2025));
-  assert.ok(aps.length && aps[0].startsWith('Personnes en exercice, RPPS'), `met_aps_liberaux : ${aps.map(premier)}`);
+  assert.ok(aps.length && ORTHO_PODO.test(aps[0]), `met_aps_liberaux : ${aps.map(premier)}`);
 });

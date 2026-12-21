@@ -5,11 +5,20 @@ p. 6, « Traitement des données par la Drees » :
 Note : En 2024, l'extraction a été réalisée au 30 septembre. La Drees a reconstruit l’activité des professionnels de santé au 1er janvier en utilisant les dates de début et de fin d'activité. »
 
 p. 1, « Sources utilisées » :
+« En 2012, les dentistes, les médecins, les pharmaciens et les sages-femmes sont enregistrés par leur Ordre, au RPPS. Les kinésithérapeutes ont basculé au répertoire RPPS en 2017, les pédicures-podologues en 2018, les infirmières en 2022. Les dernières professions ont basculé dans le RPPS en octobre 2024. ADELI est désormais décommissionné. »
 « Pour ces dernières professions, des professions paramédicales, cette bascule a une conséquence sur les données disponibles. Pour les professions paramédicales, nous comptabilisons les professionnels en exercice, et non plus en activité comme précédemment avec Adeli ou comme les professions médicales. […] L’effectif de professionnels en exercice est plus important que celui des professionnels en activité. »
 Note 1 : « Les effectifs RPPS au 1er janvier de l’année n sont redressés avec les effectifs SAE au 31 décembre de l’année n-1. Pour la dernière année diffusée, les effectifs SAE n'étant pas disponibles, le redressement est fait à partir des effectifs SAE au 31 décembre de l’année n-2, puis révisé l’année suivante. »
 
 p. 3, « Champ » (professions à ordre) :
 « Le champ pris en compte dans les tableaux est l’ensemble des professionnels ayant déclaré au moins une activité en cours libérale ou salariée, remplaçante ou non, en France. Il exclut les bénévoles, les étudiants, internes ou docteurs juniors, et les professionnels travaillant exclusivement pour les Services de santé de Armées (SSA). »
+
+p. 3, « Champ » (professions paramédicales sans ordre professionnel recensées dans le RPPS) :
+« Le champ pris en compte dans les tableaux est l’ensemble des professionnels en exercice professionnel civil, en France. Il exclut les professionnels ayant des exercices professionnels exclusivement étudiants ou pour les Services de santé de Armées (SSA). »
+
+p. 3-4, « Indicateurs proposés » :
+Professions à ordre recensées dans le RPPS : « Pour les autres professionnels de santé recensés dans le RPPS (chirurgiens-dentistes, kinésithérapeutes, pharmaciens, pédicures-podologues et sages-femmes), sont présentés les effectifs d’actifs occupés au 1er janvier de l’année […] »
+Professions paramédicales sans ordre professionnel recensées dans le RPPS depuis 2025 : « Pour les orthophonistes, les ergothérapeutes et les techniciens de laboratoires, sont présentés les effectifs recensés au RPPS, en exercice au 1er janvier de l’année […] » ; de même pour les audioprothésistes et opticiens-lunetiers (« en exercice au 1er janvier de l’année ») et pour les orthoptistes, psychomotriciens, manipulateurs ERM et professionnels de l’appareillage (« en exercice au 1er janvier de l’année »).
+Professions recensées dans le répertoire ADELI jusqu’à leur bascule : « sont présentés les effectifs d’actifs occupés au 1er janvier de l’année […] »
 
 p. 5, ADELI :
 « Pour limiter le biais lié à la sous-déclaration des cessations d'activité au répertoire, seuls les effectifs de moins de 62 ans sont considérés dans les fichiers. »

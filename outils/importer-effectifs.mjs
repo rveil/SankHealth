@@ -73,15 +73,21 @@ function specialites() {
 // Champ des répertoires (version 0.81) : DREES, note « Lisez-moi » de la démographie des professionnels de
 // santé (sources/drees-professions/drees-lisez-moi-demographie-ps-extrait.txt, p. 1, 3, 5 et 6). Textes à
 // valider, ajoutés par src/effectifs.js au champ des blocs ADELI et RPPS ; « rupture » : texte de la
-// rupture de série des professions passées de l'ADELI au RPPS.
+// rupture de série des professions passées de l'ADELI au RPPS. Version 0.82 (p. 3-4) : la DREES compte
+// « en exercice » les professions paramédicales sans ordre professionnel, « actifs occupés » (en
+// activité) les professions à ordre, pédicures-podologues et kinésithérapeutes compris ; la rupture
+// vaut pour toute bascule, le passage à « en exercice » pour les seules professions sans ordre.
 const CHAMPS_REPERTOIRES = {
   adeli: 'L’ADELI ne retient que les professionnels de moins de 62 ans, pour limiter l’effet des cessations d’activité non déclarées.',
-  rpps_paramedicaux: 'Pour les professions paramédicales passées de l’ADELI au RPPS, le RPPS compte les professionnels en exercice, et non plus en activité : l’effectif est plus élevé.',
+  rpps_sans_ordre: 'Pour les professions paramédicales sans ordre professionnel, passées de l’ADELI au RPPS en octobre 2024, le RPPS compte les professionnels en exercice, et non plus en activité : l’effectif est plus élevé. Les professions à ordre (pédicures-podologues, masseurs-kinésithérapeutes…) restent comptées en activité.',
   rpps_ordres: 'Remplaçants compris ; hors bénévoles, étudiants, internes et docteurs juniors, et praticiens du seul service de santé des armées.',
-  rupture: 'Rupture de série : à cette date, le RPPS remplace le répertoire ADELI pour cette profession et compte les professionnels en exercice, et non plus en activité ; l’écart avec l’année précédente n’est pas une évolution.',
+  rupture: 'Rupture de série : à cette date, le RPPS remplace le répertoire ADELI pour cette profession ; l’écart avec l’année précédente n’est pas une évolution.',
+  rupture_sans_ordre: 'Rupture de série : à cette date, le RPPS remplace le répertoire ADELI pour cette profession, sans ordre professionnel, et compte les professionnels en exercice, et non plus en activité ; l’écart avec l’année précédente n’est pas une évolution.',
 };
 // Rupture de série : première année du RPPS, après le répertoire ADELI (signalée dans l'onglet quand elle est retenue).
-const rupture = v => ({ annee: Math.min(...Object.keys(v).map(Number)), texte: CHAMPS_REPERTOIRES.rupture });
+const rupture = (v, sansOrdre) => ({ annee: Math.min(...Object.keys(v).map(Number)), texte: sansOrdre ? CHAMPS_REPERTOIRES.rupture_sans_ordre : CHAMPS_REPERTOIRES.rupture });
+// Auxiliaires du site : professions paramédicales sans ordre professionnel (note de la DREES, p. 3-4).
+const SANS_ORDRE = true;
 
 // Auxiliaires : ADELI (2021-2024) et RPPS (2025-2026), libéraux ou mixtes et ensemble.
 const AUX = ['orthoptistes', 'audioprothesistes', 'psychologues', 'ergotherapeutes', 'psychomotriciens', 'dieteticiens'];
@@ -97,12 +103,12 @@ function auxiliaires() {
     if (!fs.existsSync(path.join(RACINE, fr))) continue;
     const rp = csv(fr);
     const tot = rp.find(l => !('exercice' in l) || l.exercice === '0-Ensemble');
-    x.ensemble_rpps = enr(annees(tot), 'personnes', 'officiel', 'drees_demographie_ps', `${REF_DEMO}, RPPS, effectifs au 1er janvier, France entière, tous modes d’exercice (extrait ${fr})`, { rupture: rupture(annees(tot)) });
+    x.ensemble_rpps = enr(annees(tot), 'personnes', 'officiel', 'drees_demographie_ps', `${REF_DEMO}, RPPS, effectifs au 1er janvier, France entière, tous modes d’exercice (extrait ${fr})`, { rupture: rupture(annees(tot), SANS_ORDRE) });
     const lib = rp.find(l => l.exercice === '1-Libéral'), mix = rp.find(l => l.exercice === '2-Mixte');
     if (lib && mix) {
       const vl = annees(lib), vm = annees(mix);
       const v = Object.fromEntries(Object.keys(vl).filter(k => k in vm).map(k => [k, vl[k] + vm[k]]));
-      if (Object.keys(v).length) x.liberal_rpps = enr(v, 'personnes', 'calcule', 'drees_demographie_ps', `${REF_DEMO}, RPPS, effectifs au 1er janvier, France entière, exercices « Libéral » et « Mixte » (extrait ${fr})`, { methode: 'Libéraux ou mixtes (RPPS) : somme des exercices « Libéral » et « Mixte » publiés (2025 non publié, moins de dix professionnels ou non renseigné).', rupture: rupture(v) });
+      if (Object.keys(v).length) x.liberal_rpps = enr(v, 'personnes', 'calcule', 'drees_demographie_ps', `${REF_DEMO}, RPPS, effectifs au 1er janvier, France entière, exercices « Libéral » et « Mixte » (extrait ${fr})`, { methode: 'Libéraux ou mixtes (RPPS) : somme des exercices « Libéral » et « Mixte » publiés (2025 non publié, moins de dix professionnels ou non renseigné).', rupture: rupture(v, SANS_ORDRE) });
     }
   }
   return r;
