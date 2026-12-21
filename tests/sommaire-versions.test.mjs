@@ -134,66 +134,58 @@ test('sommaire des pages de documentation (ordinateur) : colonne collante, secti
       assert.equal(await nav.isVisible(), false, `${doc} : sommaire imprimé`);
       await page.emulateMedia({ media: 'screen' });
     }
-    // section en cours : suit la lecture, branche dépliée ; un clic met l'ancre à jour
-    // (version 0.81 : le Guide et les Écarts sont en onglets ; le suivi sur plusieurs chapitres se vérifie sur « Limites »)
+    // section en cours : suit la lecture ; un clic met l'ancre à jour (version 0.82 : « Limites »
+    // en onglets, un onglet par chapitre ; le sommaire liste les points de l'onglet affiché)
     await page.goto(`${env.adresse}limites.html`);
     await page.waitForSelector('html[data-charge="oui"]');
+    const onglet = page.locator('.doc-bande [role="tab"]').nth(2);
+    await onglet.click();
     const courant = () => page.locator('.doc-sommaire a[aria-current="location"]').textContent();
-    const chapitres = await page.locator('.doc-sommaire-niveau1 > li.a-enfants > a').evaluateAll(as => as.map(a => ({ href: a.getAttribute('href'), texte: a.textContent })));
+    const chapitres = await page.locator('.doc-sommaire-niveau1 > li > a').evaluateAll(as => as.map(a => ({ href: a.getAttribute('href'), texte: a.textContent })));
     assert.ok(chapitres.length >= 4, `${chapitres.length} chapitres`);
-    const sections = async i => page.locator('.doc-sommaire-niveau1 > li', { has: page.locator(`:scope > a[href="${chapitres[i].href}"]`) }).locator('.doc-sommaire-niveau2 a').evaluateAll(as => as.map(a => ({ href: a.getAttribute('href'), texte: a.textContent })));
-    const s1 = (await sections(1))[0], s2 = (await sections(2))[0], s3 = (await sections(3))[0];
+    assert.equal(await page.locator('.doc-sommaire-titre').textContent(), await onglet.textContent(), 'titre de la colonne : l’onglet affiché');
     assert.equal(await courant(), chapitres[0].texte, 'premier chapitre en cours à l’arrivée');
     const lire = async s => { await page.locator(`[id="${s.href.slice(1)}"]`).evaluate(e => e.scrollIntoView()); await page.waitForFunction(t => document.querySelector('.doc-sommaire a[aria-current]')?.textContent === t, s.texte); };
-    // une section (h3) en cours : surlignée, son chapitre déplié et signalé, les autres chapitres repliés
-    await lire(s1);
-    const chapitreCourant = page.locator('.doc-sommaire-niveau1 > li.chapitre-courant');
-    assert.equal(await chapitreCourant.locator(':scope > a').textContent(), chapitres[1].texte);
-    assert.equal(await chapitreCourant.locator(':scope > .doc-sommaire-bascule').getAttribute('aria-expanded'), 'true');
-    assert.equal(await page.locator('.doc-sommaire-niveau1 > li.a-enfants > .doc-sommaire-bascule[aria-expanded="true"]').count(), 1);
-    assert.equal(await page.locator(`.doc-sommaire a[href="${s2.href}"]`).isVisible(), false, 'section d’un chapitre replié masquée');
-    // déplier un autre chapitre à la main ; il reste ouvert quand la lecture passe ailleurs
-    const basculeDe = href => page.locator('.doc-sommaire-niveau1 > li', { has: page.locator(`:scope > a[href="${href}"]`) }).locator(':scope > .doc-sommaire-bascule');
-    await basculeDe(chapitres[2].href).click();
-    await lire(s3);
-    assert.equal(await basculeDe(chapitres[2].href).getAttribute('aria-expanded'), 'true', 'chapitre ouvert à la main resté ouvert');
-    assert.equal(await basculeDe(chapitres[1].href).getAttribute('aria-expanded'), 'false', 'chapitre ouvert automatiquement refermé');
-    assert.equal(await basculeDe(chapitres[3].href).getAttribute('aria-expanded'), 'true', 'chapitre en cours déplié');
-    // refermé à la main, il le reste
-    await basculeDe(chapitres[2].href).click();
-    await lire(s1);
-    assert.equal(await basculeDe(chapitres[2].href).getAttribute('aria-expanded'), 'false');
-    await basculeDe(chapitres[2].href).click();
-    await page.locator(`.doc-sommaire a[href="${s2.href}"]`).click();
-    await page.waitForFunction(([h, t]) => location.hash === h && document.querySelector('.doc-sommaire a[aria-current]')?.textContent === t, [s2.href, s2.texte]);
-    // un chapitre est une ancre propre
+    await lire(chapitres[2]);
+    await lire(chapitres[1]);
     await page.locator(`.doc-sommaire a[href="${chapitres[3].href}"]`).click();
     await page.waitForFunction(([h, t]) => location.hash === h && document.querySelector('.doc-sommaire a[aria-current]')?.textContent === t, [chapitres[3].href, chapitres[3].texte]);
-    // la colonne reste en place après défilement
+    // la cible de l'ancre s'arrête sous la bande (scroll-margin-top)
+    const [basBande, hautCible] = await page.evaluate(h => [document.querySelector('.doc-bande').getBoundingClientRect().bottom, document.getElementById(h).getBoundingClientRect().top], chapitres[3].href.slice(1));
+    assert.ok(hautCible >= basBande - 1, `ancre sous la bande (${hautCible} / ${basBande})`);
+    // la colonne reste en place après défilement, sous la bande
     const haut = await page.locator('nav.doc-sommaire').evaluate(e => e.getBoundingClientRect().top);
-    const entete = await page.locator('.doc-entete').evaluate(e => e.getBoundingClientRect().bottom);
-    assert.ok(haut >= entete - 9 && haut <= entete + 20, `sommaire sous le bandeau (${haut} / ${entete})`);
-    // clavier : chapitre, puis ses sections ; Entrée suit le lien
-    await page.locator(`.doc-sommaire a[href="${chapitres[3].href}"]`).focus();
+    assert.ok(haut >= basBande - 9 && haut <= basBande + 20, `sommaire sous la bande (${haut} / ${basBande})`);
+    // clavier : un chapitre, puis le suivant ; Entrée suit le lien
+    await page.locator(`.doc-sommaire a[href="${chapitres[2].href}"]`).focus();
     await page.keyboard.press('Tab');
-    assert.equal(await page.evaluate(() => document.activeElement.getAttribute('href')), s3.href);
+    assert.equal(await page.evaluate(() => document.activeElement.getAttribute('href')), chapitres[3].href);
     await page.keyboard.press('Enter');
-    await page.waitForFunction(h => location.hash === h, s3.href);
+    await page.waitForFunction(h => location.hash === h, chapitres[3].href);
+    // chapitres et sections : la branche de la section en cours se déplie, les autres non (« Sources et méthodes », onglet CSBM)
+    await page.goto(`${env.adresse}sources-et-methodes.html#onglet-csbm`);
+    await page.waitForSelector('html[data-charge="oui"]');
+    const branche = page.locator('.doc-sommaire-niveau1 > li.a-enfants').first();
+    const sections = await branche.locator('.doc-sommaire-niveau2 a').evaluateAll(as => as.map(a => ({ href: a.getAttribute('href'), texte: a.textContent })));
+    assert.ok(sections.length >= 5, `${sections.length} sections`);
+    await page.locator(`.doc-sommaire a[href="${sections[1].href}"]`).click();
+    await page.waitForFunction(t => document.querySelector('.doc-sommaire a[aria-current]')?.textContent === t, sections[1].texte);
+    assert.equal(await branche.locator(':scope > .doc-sommaire-bascule').getAttribute('aria-expanded'), 'true');
+    assert.ok(await branche.evaluate(li => li.classList.contains('chapitre-courant')));
     // Guide en onglets : une ancre d'un onglet masqué l'affiche, le sommaire reprend son chapitre et suit la section
     await page.goto(`${env.adresse}guide.html#filtres`);
     await page.waitForSelector('html[data-charge="oui"]');
     await page.waitForFunction(() => document.querySelector('.doc-sommaire a[aria-current]')?.textContent === 'Filtres');
     assert.equal(await page.locator('[role="tab"][aria-selected="true"]').textContent(), 'Détailler et filtrer');
-    assert.deepEqual(await page.locator('.doc-sommaire-niveau1 > li > a').allTextContents(), ['Détailler et filtrer']);
-    assert.equal(await page.locator('[role="tab"]').count(), 7);
-    // sous-sections repliables (h3 des écarts sous leur rubrique) : la branche courante est dépliée
+    // version 0.82 : le nom de l'onglet est dans la bande ; le sommaire liste ses chapitres (h3)
+    assert.equal(await page.locator('.doc-sommaire-niveau1 > li > a', { hasText: 'Détailler et filtrer' }).count(), 0);
+    assert.ok(await page.locator('.doc-sommaire-niveau1 > li > a').count() >= 3);
+    assert.equal(await page.locator('.doc-bande [role="tab"]').count(), 7);
+    // écarts : un onglet par rubrique, le sommaire liste ses points (h3), sans les rubriques internes (h4)
     await page.goto(`${env.adresse}ecarts.html`);
     await page.waitForSelector('html[data-charge="oui"]');
-    // (version 0.81 : un onglet par rubrique ; le sommaire reprend la rubrique affichée et ses points)
-    const bascules = page.locator('.doc-sommaire-bascule');
-    assert.equal(await bascules.count(), 1);
-    assert.equal(await bascules.first().getAttribute('aria-expanded'), 'true', 'branche de la section en cours dépliée');
-    assert.ok(await page.locator('#' + await bascules.first().getAttribute('aria-controls') + ' a').count() >= 2);
+    assert.equal(await page.locator('.doc-sommaire a').count(), await page.locator('[role="tabpanel"]:not([hidden]) section.ecart-point').count());
+    assert.equal(await page.locator('.doc-sommaire a', { hasText: /^(Constat|Hypothèses|Sources)$/ }).count(), 0);
     // version ancienne demandée par l'adresse : son étape s'ouvre
     await page.goto(`${env.adresse}versions.html#v0-24-0`);
     await page.waitForSelector('html[data-charge]');
@@ -216,12 +208,14 @@ test('sommaire au téléphone : bouton « Sommaire » sous le bandeau figé, sec
       assert.equal(await bouton.isVisible(), true, doc);
       assert.equal(await bouton.getAttribute('aria-expanded'), 'false', doc);
       assert.equal(await page.locator('#doc-sommaire-liste').isVisible(), false, `${doc} : liste repliée`);
-      // bandeau figé d'une ligne (64 px au plus) et ligne fine du sommaire juste dessous, après défilement
+      // bandeau figé d'une ligne (64 px au plus), bande de la page dessous (version 0.82), puis
+      // la ligne fine du sommaire, après défilement
       await page.evaluate(() => window.scrollTo(0, 1500));
       await page.waitForTimeout(150);
-      const [e, s] = await page.evaluate(() => [document.querySelector('.doc-entete').getBoundingClientRect(), document.querySelector('.doc-sommaire').getBoundingClientRect()].map(r => [Math.round(r.top), Math.round(r.bottom), Math.round(r.height)]));
+      const [e, b, s] = await page.evaluate(() => [document.querySelector('.doc-entete').getBoundingClientRect(), document.querySelector('.doc-bande').getBoundingClientRect(), document.querySelector('.doc-sommaire').getBoundingClientRect()].map(r => [Math.round(r.top), Math.round(r.bottom), Math.round(r.height)]));
       assert.ok(Math.abs(e[0]) <= 1 && e[2] <= 64, `${doc} : bandeau (${e})`);
-      assert.ok(Math.abs(s[0] - e[1]) <= 1 && s[2] <= 48, `${doc} : ligne du sommaire sous le bandeau (${s})`);
+      assert.ok(Math.abs(b[0] - e[1]) <= 1 && b[2] <= 100, `${doc} : bande sous le bandeau (${b})`);
+      assert.ok(Math.abs(s[0] - b[1]) <= 1 && s[2] <= 48, `${doc} : ligne du sommaire sous la bande (${s})`);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), true, doc);
     }
     // le bouton affiche la section en cours et déroule la liste ; un choix referme
@@ -229,7 +223,7 @@ test('sommaire au téléphone : bouton « Sommaire » sous le bandeau figé, sec
     await page.waitForSelector('html[data-charge="oui"]');
     // (version 0.81 : Guide en onglets ; l'ancre affiche l'onglet « Partager et réutiliser »)
     await page.evaluate(() => { location.hash = '#exports'; });
-    await page.waitForFunction(() => document.querySelector('.doc-sommaire-courant').textContent === 'Partager et réutiliser › Exports, impression et intégration');
+    await page.waitForFunction(() => document.querySelector('.doc-sommaire-courant').textContent === 'Exports, impression et intégration');
     const bouton = page.locator('.doc-sommaire-bouton');
     // toucher à l'endroit affiché (locator.tap ferait défiler vers la place d'origine de l'élément collant)
     const toucher = async loc => { const r = await loc.boundingBox(); await page.touchscreen.tap(r.x + r.width / 2, r.y + r.height / 2); };

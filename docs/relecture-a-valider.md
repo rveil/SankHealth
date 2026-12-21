@@ -388,10 +388,10 @@ Correction :
 ```correction
 ```
 
-**`rpps_paramedicaux`**
+**`rpps_sans_ordre`**
 
-<!-- champ ["rpps_paramedicaux"] -->
-> Pour les professions paramédicales passées de l’ADELI au RPPS, le RPPS compte les professionnels en exercice, et non plus en activité : l’effectif est plus élevé.
+<!-- champ ["rpps_sans_ordre"] -->
+> Pour les professions paramédicales sans ordre professionnel, passées de l’ADELI au RPPS en octobre 2024, le RPPS compte les professionnels en exercice, et non plus en activité : l’effectif est plus élevé. Les professions à ordre (pédicures-podologues, masseurs-kinésithérapeutes…) restent comptées en activité.
 
 Correction :
 
@@ -411,7 +411,17 @@ Correction :
 **`rupture`**
 
 <!-- champ ["rupture"] -->
-> Rupture de série : à cette date, le RPPS remplace le répertoire ADELI pour cette profession et compte les professionnels en exercice, et non plus en activité ; l’écart avec l’année précédente n’est pas une évolution.
+> Rupture de série : à cette date, le RPPS remplace le répertoire ADELI pour cette profession ; l’écart avec l’année précédente n’est pas une évolution.
+
+Correction :
+
+```correction
+```
+
+**`rupture_sans_ordre`**
+
+<!-- champ ["rupture_sans_ordre"] -->
+> Rupture de série : à cette date, le RPPS remplace le répertoire ADELI pour cette profession, sans ordre professionnel, et compte les professionnels en exercice, et non plus en activité ; l’écart avec l’année précédente n’est pas une évolution.
 
 Correction :
 
