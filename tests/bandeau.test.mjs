@@ -55,9 +55,10 @@ async function ouvrirFenetre(page, tuile) {
   await page.getByRole('dialog').waitFor();
   const declencheur = hors ? tuile : await page.evaluate(() => document.querySelector('.hf-sous-titre-info').dataset.tuile);
   if (!hors && tuile !== declencheur) await page.locator(`[data-info-onglet="${tuile}"]`).click();
-  // DCSi (lot 0.79) : le graphique des pays est dans la rubrique « International »
-  const donnees = tuile === 'dcsi' ? page.locator('[data-info-rubrique="international"]') : page.locator('.hf-info-rubriques [role="tab"]').nth(1);
-  if (await donnees.count() && (await donnees.getAttribute('data-info-rubrique')) !== 'sources') await donnees.click();
+  // rubrique du graphique principal de chaque indicateur (gabarit de la version 0.81)
+  const GRAPHIQUE = { csbm: 'financement', ondam: 'depense_publique', dcsi: 'international', pathologies: 'repartition', reste_a_charge: 'distribution', importations: 'evolution' };
+  const donnees = page.locator(`[data-info-rubrique="${GRAPHIQUE[tuile]}"]`);
+  if (await donnees.count()) await donnees.click();
   return declencheur;
 }
 
@@ -130,8 +131,9 @@ test('fenêtres « i » : clavier, contenu de l’année, données accessibles, 
       await page.getByRole('button', { name: '2021', exact: true }).click();
       await page.locator('.hf-sous-titre-info').click();
       await page.getByRole('dialog').waitFor();
+      // le bandeau de l'année ouvre « Chiffres clés » (« Financement » pour la CSBM, version 0.81)
+      await page.locator('[data-info-rubrique="financement"]').click();
       assert.match(await page.locator('.hf-indicateur-fenetre .chiffre-libelle').first().textContent(), /^2021/);
-      await page.locator('[data-info-rubrique="donnees"]').click();
       assert.match(await page.locator('.hf-indicateur-fenetre .hf-graphique-titre').first().textContent(), /2021/);
       await page.keyboard.press('Escape');
       await ouvrirFenetre(page, 'reste_a_charge');

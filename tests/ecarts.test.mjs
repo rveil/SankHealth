@@ -283,9 +283,10 @@ test('navigateur : page des écarts, ancres, renvois des fiches, axe-core (ordin
         for (const p of X.points) assert.equal(await page.locator(`[id="${p.id}"] h3`).count(), 1, p.id);
         // sommaire de la page (0.72, généré depuis les titres) : chaque lien mène à une ancre de la page
         const ancres = await page.locator('.doc-sommaire a').evaluateAll(as => as.map(a => a.getAttribute('href').slice(1)));
-        // un onglet par rubrique (version 0.81) : le sommaire reprend la rubrique affichée, celle de l'ancre, et ses points
-        assert.equal(await page.locator('[role="tab"]').count(), X.rubriques.length);
-        assert.equal(ancres.length, 1 + await page.locator('[role="tabpanel"]:not([hidden]) section.ecart-point').count());
+        // un onglet par rubrique (version 0.81) : la rubrique de l'ancre est affichée ; le sommaire
+        // liste ses points (version 0.82 : le nom de la rubrique est dans la bande, pas dans le sommaire)
+        assert.equal(await page.locator('.doc-bande [role="tab"]').count(), X.rubriques.length);
+        assert.equal(ancres.length, await page.locator('[role="tabpanel"]:not([hidden]) section.ecart-point').count());
         assert.ok(ancres.includes('aci-msp-cpts'));
         for (const a of ancres) assert.equal(await page.locator(`[id="${a}"]`).count(), 1, a);
         // l'ancre de l'adresse est atteinte après le remplissage

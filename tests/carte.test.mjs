@@ -236,15 +236,16 @@ test('navigateur : vues liées de la fenêtre « i » (filtres, carte, courbe, t
         await page.locator('[data-carte-choix="reference"]').check();
         e = await etat();
         assert.match(e.titre, /par rapport à la France entière/);
-        // retouche de l'auteur (0.78.0) : en tendance, la carte seule et une invitation à cliquer ; la courbe
-        // (territoire superposé à la France entière) n'apparaît qu'après le choix d'un territoire
-        assert.ok(await page.locator('[data-carte-invite]').isVisible(), 'invitation à cliquer');
-        assert.ok(!(await page.locator('.hf-carte-droite').first().isVisible()), 'pas de courbe sans territoire');
+        // retouches de l'auteur (0.78.0 puis 0.81) : en tendance, la carte seule, sans volet de droite, même après
+        // un clic : le territoire est mis en évidence et sa valeur s'affiche sous la carte
+        assert.ok(await page.locator('[data-carte-invite]').isVisible(), 'invitation');
+        assert.ok(!(await page.locator('.hf-carte-droite').first().isVisible()), 'pas de volet');
         await page.locator('.hf-carte-territoires path[data-territoire="13"]').click();
-        assert.ok(await page.locator('.hf-carte-droite').first().isVisible(), 'courbe après le clic');
-        assert.deepEqual((await etat()).series, ['france', 'territoire']);
-        assert.equal(await page.locator('[data-carte-invite]').count(), 0);
-        await page.locator('[data-carte-france]').click();
+        await page.mouse.move(2, 2);
+        assert.ok(!(await page.locator('.hf-carte-droite').first().isVisible()), 'toujours pas de volet après le clic');
+        assert.equal(await page.locator('.hf-carte-territoires path[data-territoire="13"]').getAttribute('aria-pressed'), 'true', 'territoire mis en évidence');
+        assert.match(await page.locator('.hf-carte-survol').first().textContent(), /^Bouches-du-Rhône : [+−]?[\d,]+ (% par an|pt par an)/, 'valeur sous la carte');
+        await page.locator('.hf-carte-territoires path[data-territoire="13"]').click();
         // couleurs par mode : salariés et libéraux de teintes différentes
         await page.locator('[data-carte-indicateur="densite"]').click();
         await page.locator('[data-carte-choix="mode"]').selectOption('salarie');
@@ -289,4 +290,56 @@ test('courbe : graduations rondes (pas 1, 2, 2,5 ou 5 × 10^n, trois à cinq), b
   }
   assert.deepEqual(graduationsRondes(213305, 244811).map(v => formaterGraduation(v, 10000)), ['210\u202f000', '220\u202f000', '230\u202f000', '240\u202f000', '250\u202f000']);
   assert.deepEqual(graduationsRondes(329, 353), [320, 330, 340, 350, 360]);
+});
+
+// Retouches de l'auteur (0.81) : échelle de couleurs unique pour les départements et les régions, axe vertical
+// de la courbe commun à tous les territoires (indicateur, mode, période), pas de courbe en tendance.
+test('carte : même échelle de couleurs aux deux découpages ; axe de la courbe indépendant du territoire', () => {
+  for (const indicateur of ['densite', 'tendance']) for (const profession of carte.professions.slice(0, 3).map(p => p.id)) {
+    const dep = donneesCarte(carte, { profession, indicateur, niveau: 'departements' }), reg = donneesCarte(carte, { profession, indicateur, niveau: 'regions' });
+    assert.deepEqual([reg.echelle.min, reg.echelle.max], [dep.echelle.min, dep.echelle.max], `${profession} ${indicateur} : mêmes bornes`);
+    assert.deepEqual(reg.echelle.graduations.map(g => g.texte), dep.echelle.graduations.map(g => g.texte), `${profession} ${indicateur} : même légende`);
+  }
+  for (const [indicateur, niveau] of [['densite', 'departements'], ['densite', 'regions'], ['effectif', 'departements'], ['effectif', 'regions']]) {
+    const sans = donneesCarte(carte, { indicateur, niveau });
+    const codes = Object.keys(carte.fond[niveau]);
+    const avec = codes.slice(0, 5).map(territoire => donneesCarte(carte, { indicateur, niveau, territoire }));
+    const bornes = avec.map(d => d.courbe.bornes);
+    assert.ok(bornes.every(b => b && b[0] < b[1]), `${indicateur} ${niveau} : bornes`);
+    assert.ok(bornes.every(b => b[0] === bornes[0][0] && b[1] === bornes[0][1]), `${indicateur} ${niveau} : même axe quel que soit le territoire`);
+    // les bornes englobent la France et chaque territoire
+    for (const d of avec) {
+      const base = d.courbe.territoire.points[0].valeur;
+      const vs = indicateur === 'effectif' ? d.courbe.territoire.points.map(p => 100 * p.valeur / base) : [...d.courbe.france.map(p => p.valeur), ...d.courbe.territoire.points.map(p => p.valeur)];
+      assert.ok(vs.every(v => v >= d.courbe.bornes[0] - 1e-9 && v <= d.courbe.bornes[1] + 1e-9), `${indicateur} ${niveau} : valeurs dans l’axe`);
+    }
+    if (indicateur === 'densite') assert.deepEqual(sans.courbe.bornes, bornes[0], 'densité : le même axe sans territoire choisi');
+  }
+  assert.equal(donneesCarte(carte, { indicateur: 'tendance', territoire: '13' }).courbe.bornes, null, 'tendance : pas de courbe');
+});
+
+test('navigateur : en densité et en effectif, l’axe de la courbe ne change pas d’un territoire à l’autre ; en tendance, pas de volet', { skip: SAUT, timeout: 120000 }, async t => {
+  const env = await demarrer(t);
+  if (!env) return;
+  try {
+    const { page, journal, contexte } = await ouvrir(env, { viewport: { width: 1440, height: 900 }, volet: 'replie', reducedMotion: 'reduce' });
+    await page.goto(env.adresse + '?perimetre=professions&panneau=info-professions&rubrique=demographie');
+    await page.waitForSelector('.hf-carte svg path');
+    const axe = () => page.locator('.hf-carte-courbe svg text').evaluateAll(l => l.filter(t => t.getAttribute('text-anchor') === 'end').map(t => t.textContent));
+    for (const indicateur of ['densite', 'effectif']) {
+      await page.locator(`[data-carte-indicateur="${indicateur}"]`).click();
+      await page.locator('.hf-carte-territoires path[data-territoire="75"]').click();
+      const a = await axe();
+      await page.locator('.hf-carte-territoires path[data-territoire="48"]').click();
+      const b = await axe();
+      assert.ok(a.length >= 2, `${indicateur} : graduations`);
+      assert.deepEqual(b, a, `${indicateur} : même axe pour Paris et la Lozère`);
+      assert.ok(await page.locator('.hf-carte-droite').isVisible(), `${indicateur} : volet de droite`);
+    }
+    await page.locator('[data-carte-indicateur="tendance"]').click();
+    await page.locator('.hf-carte-territoires path[data-territoire="75"]').click();
+    assert.ok(!(await page.locator('.hf-carte-droite').isVisible()), 'tendance : pas de volet');
+    assert.deepEqual(journal.erreurs, []);
+    await contexte.close();
+  } finally { await env.fermer(); }
 });

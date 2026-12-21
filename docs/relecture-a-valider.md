@@ -1,6 +1,6 @@
 # Relecture des textes à valider
 
-Document de relecture de la version 0.80.0, produit par `node outils/relecture.mjs --ecrire` à partir des marques du site (données `a_valider`, `libelle_a_valider`, `sous_titre_a_valider` ; pages `data-a-valider` et notes « texte provisoire »). 19 passages.
+Document de relecture de la version 0.82.0, produit par `node outils/relecture.mjs --ecrire` à partir des marques du site (données `a_valider`, `libelle_a_valider`, `sous_titre_a_valider`, `<champ>_a_valider` ; pages `data-a-valider` et notes « texte provisoire »). 25 passages.
 
 Mode d’emploi :
 
@@ -87,7 +87,41 @@ Correction :
 ```correction
 ```
 
-### 3. Fenêtre « i » professions
+### 3. Fenêtre « i » csbm
+
+<!-- relecture {"f":"data/textes.json","p":["bandeau","tuiles","csbm"],"m":"dans_le_diagramme_a_valider"} -->
+Emplacement : `data/textes.json` › `bandeau.tuiles.csbm` (marque `dans_le_diagramme_a_valider`)
+
+- [ ] validé
+
+**`dans_le_diagramme`**
+
+<!-- champ ["dans_le_diagramme"] -->
+> Vue par défaut du diagramme ({montant} en {annee}). À gauche, les financeurs (Sécurité sociale, État et collectivités ; organismes complémentaires ; ménages) ; au centre, les offreurs de soins, réunis en trois familles (établissements de santé, soins de ville, biens médicaux) ; à droite, l’emploi des ressources (salaires, revenus libéraux, charges externes, biens et importations, prélèvements obligatoires, amortissements). Seule vue qui détaille cet aval.
+
+Correction :
+
+```correction
+```
+
+### 4. Fenêtre « i » dcsi
+
+<!-- relecture {"f":"data/textes.json","p":["bandeau","tuiles","dcsi"],"m":"dans_le_diagramme_a_valider"} -->
+Emplacement : `data/textes.json` › `bandeau.tuiles.dcsi` (marque `dans_le_diagramme_a_valider`)
+
+- [ ] validé
+
+**`dans_le_diagramme`**
+
+<!-- champ ["dans_le_diagramme"] -->
+> Vue « DCSi » du diagramme ({montant} en {annee}). Les financeurs à gauche et les postes de la dépense au centre : aux trois familles de la CSBM s’ajoutent, en blocs propres, les soins de longue durée, la prévention et la gouvernance. L’aval (emploi des ressources) n’est pas détaillé.
+
+Correction :
+
+```correction
+```
+
+### 5. Fenêtre « i » professions
 
 <!-- relecture {"f":"data/textes.json","p":["bandeau","tuiles","professions"],"m":"a_valider"} -->
 Emplacement : `data/textes.json` › `bandeau.tuiles.professions` (marque `a_valider`)
@@ -157,7 +191,7 @@ Correction :
 **`ne_comprend_pas.0`**
 
 <!-- champ ["ne_comprend_pas",0] -->
-> les cotisations patronales et personnelles, comptées dans « Prélèvements obligatoires »
+> les cotisations patronales des employeurs, comptées dans « Prélèvements obligatoires » (les cotisations salariales et celles des libéraux restent dans les salaires bruts et les revenus)
 
 Correction :
 
@@ -247,7 +281,7 @@ Correction :
 **`carte.bornes`**
 
 <!-- champ ["carte","bornes"] -->
-> Pour que quelques valeurs extrêmes n’écrasent pas les autres, le dégradé est borné entre le cinquième et le quatre-vingt-quinzième centile des territoires affichés (pour la tendance, symétriquement autour du centre) ; au-delà, la couleur sature. La valeur exacte de chaque territoire s’affiche au survol et dans le tableau.
+> Pour que quelques valeurs extrêmes n’écrasent pas les autres, le dégradé est borné entre le cinquième et le quatre-vingt-quinzième centile des départements (pour la tendance, symétriquement autour du centre) ; au-delà, la couleur sature. La même échelle sert aux régions : une couleur a le même sens aux deux découpages. La courbe garde le même axe quel que soit le territoire choisi. La valeur exacte de chaque territoire s’affiche au survol et dans le tableau.
 
 Correction :
 
@@ -267,7 +301,7 @@ Correction :
 **`carte.choisir_tendance`**
 
 <!-- champ ["carte","choisir_tendance"] -->
-> Cliquez un territoire de la carte : sa courbe d’évolution s’affiche, superposée à celle de la France entière.
+> Survolez ou cliquez un territoire : il est mis en évidence et sa valeur s’affiche sous la carte.
 
 Correction :
 
@@ -284,9 +318,60 @@ Correction :
 ```correction
 ```
 
+### 6. Fenêtre « i » etablissements
+
+<!-- relecture {"f":"data/textes.json","p":["bandeau","tuiles","etablissements"],"m":"dans_le_diagramme_a_valider"} -->
+Emplacement : `data/textes.json` › `bandeau.tuiles.etablissements` (marque `dans_le_diagramme_a_valider`)
+
+- [ ] validé
+
+**`dans_le_diagramme`**
+
+<!-- champ ["dans_le_diagramme"] -->
+> La famille « Établissements de santé » de la colonne des offreurs (hôpitaux publics, privé non lucratif aux tarifs publics, cliniques et autres privés) porte leurs dépenses ; la fiche de chacun de ses blocs donne, dans son onglet « Effectifs », le nombre d’établissements et leurs capacités.
+
+Correction :
+
+```correction
+```
+
+### 7. Fenêtre « i » reste_a_charge
+
+<!-- relecture {"f":"data/textes.json","p":["bandeau","tuiles","reste_a_charge"],"m":"dans_le_diagramme_a_valider"} -->
+Emplacement : `data/textes.json` › `bandeau.tuiles.reste_a_charge` (marque `dans_le_diagramme_a_valider`)
+
+- [ ] validé
+
+**`dans_le_diagramme`**
+
+<!-- champ ["dans_le_diagramme"] -->
+> Le bloc « Ménages (reste à charge) », en bas de la colonne des financeurs des vues CSBM et DCSi : sa hauteur est la part de la dépense payée directement par les ménages, et ses flux montrent à quels offreurs elle va. Sa fiche détaille le reste à charge par poste.
+
+Correction :
+
+```correction
+```
+
+### 8. Fenêtre « i » importations
+
+<!-- relecture {"f":"data/textes.json","p":["bandeau","tuiles","importations"],"m":"dans_le_diagramme_a_valider"} -->
+Emplacement : `data/textes.json` › `bandeau.tuiles.importations` (marque `dans_le_diagramme_a_valider`)
+
+- [ ] validé
+
+**`dans_le_diagramme`**
+
+<!-- champ ["dans_le_diagramme"] -->
+> Pas de bloc propre : les importations sont comprises dans la destination « Biens et importations » de la vue CSBM, achats de biens médicaux par les offreurs. L’estimation applique à ces achats les parts importées des comptes nationaux.
+
+Correction :
+
+```correction
+```
+
 ## Fiches des blocs
 
-### 4. Fiches, onglet « Effectifs » : champs_repertoires
+### 9. Fiches, onglet « Effectifs » : champs_repertoires
 
 <!-- relecture {"f":"data/effectifs.json","p":["champs_repertoires"],"m":"a_valider"} -->
 Emplacement : `data/effectifs.json` › `champs_repertoires` (marque `a_valider`)
@@ -303,10 +388,10 @@ Correction :
 ```correction
 ```
 
-**`rpps_paramedicaux`**
+**`rpps_sans_ordre`**
 
-<!-- champ ["rpps_paramedicaux"] -->
-> Pour les professions paramédicales passées de l’ADELI au RPPS, le RPPS compte les professionnels en exercice, et non plus en activité : l’effectif est plus élevé.
+<!-- champ ["rpps_sans_ordre"] -->
+> Pour les professions paramédicales sans ordre professionnel, passées de l’ADELI au RPPS en octobre 2024, le RPPS compte les professionnels en exercice, et non plus en activité : l’effectif est plus élevé. Les professions à ordre (pédicures-podologues, masseurs-kinésithérapeutes…) restent comptées en activité.
 
 Correction :
 
@@ -326,14 +411,24 @@ Correction :
 **`rupture`**
 
 <!-- champ ["rupture"] -->
-> Rupture de série : à cette date, le RPPS remplace le répertoire ADELI pour cette profession et compte les professionnels en exercice, et non plus en activité ; l’écart avec l’année précédente n’est pas une évolution.
+> Rupture de série : à cette date, le RPPS remplace le répertoire ADELI pour cette profession ; l’écart avec l’année précédente n’est pas une évolution.
 
 Correction :
 
 ```correction
 ```
 
-### 5. Fiches, repères : encarts.revenu_liberal_moyen
+**`rupture_sans_ordre`**
+
+<!-- champ ["rupture_sans_ordre"] -->
+> Rupture de série : à cette date, le RPPS remplace le répertoire ADELI pour cette profession, sans ordre professionnel, et compte les professionnels en exercice, et non plus en activité ; l’écart avec l’année précédente n’est pas une évolution.
+
+Correction :
+
+```correction
+```
+
+### 10. Fiches, repères : encarts.revenu_liberal_moyen
 
 <!-- relecture {"f":"data/reperes.json","p":["encarts","revenu_liberal_moyen"],"m":"a_valider"} -->
 Emplacement : `data/reperes.json` › `encarts.revenu_liberal_moyen` (marque `a_valider`)
@@ -350,7 +445,7 @@ Correction :
 ```correction
 ```
 
-### 6. Fiches, repères : encarts.rnai
+### 11. Fiches, repères : encarts.rnai
 
 <!-- relecture {"f":"data/reperes.json","p":["encarts","rnai"],"m":"a_valider"} -->
 Emplacement : `data/reperes.json` › `encarts.rnai` (marque `a_valider`)
@@ -369,7 +464,7 @@ Correction :
 
 ## Vue Professionnels
 
-### 7. Vue Professionnels : textes
+### 12. Vue Professionnels : textes
 
 <!-- relecture {"f":"data/textes.json","p":["professions"],"m":"a_valider"} -->
 Emplacement : `data/textes.json` › `professions` (marque `a_valider`)
@@ -538,7 +633,7 @@ Correction :
 
 ## Démo et thématiques
 
-### 8. Où va l’argent, étape 3 : Les revenus libéraux
+### 13. Où va l’argent, étape 3 : Les revenus libéraux
 
 <!-- relecture {"f":"data/parcours.json","p":["parcours",5,"etapes",2],"m":"a_valider"} -->
 Emplacement : `data/parcours.json` › `parcours.5.etapes.2` (marque `a_valider`)
@@ -565,7 +660,7 @@ Correction :
 ```correction
 ```
 
-### 9. Où va l’argent, étape 4 : Les prélèvements obligatoires
+### 14. Où va l’argent, étape 4 : Les prélèvements obligatoires
 
 <!-- relecture {"f":"data/parcours.json","p":["parcours",5,"etapes",3],"m":"a_valider"} -->
 Emplacement : `data/parcours.json` › `parcours.5.etapes.3` (marque `a_valider`)
@@ -592,7 +687,7 @@ Correction :
 ```correction
 ```
 
-### 10. Que reversent les offreurs en cotisations et en impôts ?, étape 1 : Les prélèvements obligatoires
+### 15. Que reversent les offreurs en cotisations et en impôts ?, étape 1 : Les prélèvements obligatoires
 
 <!-- relecture {"f":"data/parcours.json","p":["parcours",32,"etapes",0],"m":"a_valider"} -->
 Emplacement : `data/parcours.json` › `parcours.32.etapes.0` (marque `a_valider`)
@@ -621,7 +716,7 @@ Correction :
 
 ## Aide des gestes
 
-### 11. Geste : Second clic, double-clic ou Entrée à nouveau
+### 16. Geste : Second clic, double-clic ou Entrée à nouveau
 
 <!-- relecture {"f":"data/textes.json","p":["aide","gestes",2],"m":"a_valider"} -->
 Emplacement : `data/textes.json` › `aide.gestes.2` (marque `a_valider`)
@@ -650,7 +745,7 @@ Correction :
 
 ## Documentation
 
-### 12. Guide d’utilisation : paragraphe n° 1 à valider
+### 17. Guide d’utilisation : paragraphe n° 1 à valider
 
 <!-- relecture {"f":"guide.html","m":"data-a-valider","e":"6d6521f1"} -->
 Emplacement : `guide.html`, élément `<dd data-a-valider>` n° 1 de la page
@@ -667,7 +762,7 @@ Correction :
 ```correction
 ```
 
-### 13. Guide d’utilisation : paragraphe n° 2 à valider
+### 18. Guide d’utilisation : paragraphe n° 2 à valider
 
 <!-- relecture {"f":"guide.html","m":"data-a-valider","e":"8d437d73"} -->
 Emplacement : `guide.html`, élément `<p data-a-valider>` n° 2 de la page
@@ -684,7 +779,7 @@ Correction :
 ```correction
 ```
 
-### 14. Guide d’utilisation : paragraphe n° 3 à valider
+### 19. Guide d’utilisation : paragraphe n° 3 à valider
 
 <!-- relecture {"f":"guide.html","m":"data-a-valider","e":"bee72c83"} -->
 Emplacement : `guide.html`, élément `<p data-a-valider>` n° 3 de la page
@@ -701,10 +796,27 @@ Correction :
 ```correction
 ```
 
-### 15. Guide d’utilisation : paragraphe n° 4 à valider
+### 20. Guide d’utilisation : paragraphe n° 4 à valider
+
+<!-- relecture {"f":"guide.html","m":"data-a-valider","e":"8b2fb548"} -->
+Emplacement : `guide.html`, élément `<p data-a-valider>` n° 4 de la page
+
+- [ ] validé
+
+**`html`**
+
+<!-- champ ["html"] -->
+> <strong>Rubriques des fenêtres « i » (version 0.82).</strong> « Pourquoi 3 agrégats ? » : Explication (texte, puis schéma de recouvrement des trois agrégats), Sources. CSBM : Définition, Financement, Évolution, Sources. ONDAM : Définition, Dépense publique, Évolution, Voté et réalisé, Sources. DCSi : Définition, Évolution, International, Par habitant, Sources. Pathologies : Définition, Répartition, Rapprochement ONDAM, Coûts par patient, Sources. Professionnels : Définition, Rémunération, Démographie, Sources. Reste à charge : Définition, Part des complémentaires, Distribution, Par poste, Sources. Importations : Définition, Ensemble des biens, Évolution, Sources. Établissements : Définition, Capacités, Activité, Sources. Le bandeau de l’année (montant, statut, part du PIB) ouvre la rubrique des chiffres clés, ou celle de l’évolution quand il n’y en a pas. « Évolution » montre la courbe et, dessous, le tableau de ses chiffres (année, montant, évolution annuelle, repère d’inflation). Les adresses des versions précédentes (« rubrique=donnees », « rubrique=definition » et « rubrique=recouvrement » pour les trois agrégats) ouvrent la rubrique qui porte désormais leur contenu. Démographie des professionnels : en « Effectif » et « Densité », le volet de droite (courbe et tableau, France entière et territoire cliqué) garde le même axe quel que soit le territoire ; en « Tendance », pas de volet : un clic met le territoire en évidence et affiche sa valeur sous la carte. Les cartes gardent la même échelle de couleurs aux départements et aux régions (bornes calculées sur les départements).
+
+Correction :
+
+```correction
+```
+
+### 21. Guide d’utilisation : paragraphe n° 5 à valider
 
 <!-- relecture {"f":"guide.html","m":"data-a-valider","e":"a9ccb046"} -->
-Emplacement : `guide.html`, élément `<p data-a-valider>` n° 4 de la page
+Emplacement : `guide.html`, élément `<p data-a-valider>` n° 5 de la page
 
 - [ ] validé
 
@@ -718,10 +830,10 @@ Correction :
 ```correction
 ```
 
-### 16. Guide d’utilisation : paragraphe n° 5 à valider
+### 22. Guide d’utilisation : paragraphe n° 6 à valider
 
 <!-- relecture {"f":"guide.html","m":"data-a-valider","e":"8d4d51b0"} -->
-Emplacement : `guide.html`, élément `<p data-a-valider>` n° 5 de la page
+Emplacement : `guide.html`, élément `<p data-a-valider>` n° 6 de la page
 
 - [ ] validé
 
@@ -735,10 +847,10 @@ Correction :
 ```correction
 ```
 
-### 17. Guide d’utilisation : paragraphe n° 6 à valider
+### 23. Guide d’utilisation : paragraphe n° 7 à valider
 
 <!-- relecture {"f":"guide.html","m":"data-a-valider","e":"09cf8300"} -->
-Emplacement : `guide.html`, élément `<p data-a-valider>` n° 6 de la page
+Emplacement : `guide.html`, élément `<p data-a-valider>` n° 7 de la page
 
 - [ ] validé
 
@@ -754,7 +866,7 @@ Correction :
 
 ## Autres textes
 
-### 18. data/textes.json › fiches.familles.revenus
+### 24. data/textes.json › fiches.familles.revenus
 
 <!-- relecture {"f":"data/textes.json","p":["fiches","familles","revenus"],"m":"a_valider"} -->
 Emplacement : `data/textes.json` › `fiches.familles.revenus` (marque `a_valider`)
@@ -771,7 +883,7 @@ Correction :
 ```correction
 ```
 
-### 19. data/textes.json › fiches.familles.prelevements
+### 25. data/textes.json › fiches.familles.prelevements
 
 <!-- relecture {"f":"data/textes.json","p":["fiches","familles","prelevements"],"m":"a_valider"} -->
 Emplacement : `data/textes.json` › `fiches.familles.prelevements` (marque `a_valider`)

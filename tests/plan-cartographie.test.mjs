@@ -11,6 +11,7 @@ import { SAUT, demarrer } from './navigateur.mjs';
 import { PAGES_DOC } from '../src/documentation/pages.js';
 import { barre } from '../outils/navigation-doc.mjs';
 import { assemblerPlan, adressesDuPlan, ONGLETS_FICHE, ONGLETS_EXPLORER, RUBRIQUES } from '../src/documentation/plan-site.js';
+import { RUBRIQUES as DECLAREES } from '../src/rubriques-info.js';
 import { assemblerCartographie, emplacementDe, donneesFlux, SOURCES_DU_CODE, VUES } from '../src/documentation/cartographie.js';
 import { PERIMETRES, PANNEAUX_INFO, lireEtat, DEMO } from '../src/etat.js';
 import { listerEnregistrements } from '../src/donnees.js';
@@ -40,14 +41,16 @@ const onglets = bloc => [...bloc.matchAll(/\{ id: '(\w+)', libelle: '([^']+)' \}
 test('plan : onglets et rubriques recopiés conformes aux déclarations de l’interface', () => {
   assert.deepEqual(ONGLETS_FICHE, onglets(blocDeclare('src/interface/fiche.js', 'export const ONGLETS = [')));
   assert.deepEqual(ONGLETS_EXPLORER, onglets(blocDeclare('src/interface/explorer.js', 'export const ONGLETS = [')));
+  // version 0.81 : rubriques déclarées une fois (src/rubriques-info.js) ; le plan les reprend telles quelles, et
+  // chaque rubrique a son composant dans la fenêtre (RENDUS de src/interface/indicateur.js)
+  assert.deepEqual(RUBRIQUES, Object.fromEntries(Object.entries(DECLAREES).map(([k, l]) => [k, l.map(r => ({ id: r.id, libelle: r.libelle }))])));
   const t = lireTexte('src/interface/indicateur.js');
-  const bloc = t.slice(t.indexOf('export const RUBRIQUES_INFO = {'), t.indexOf('};', t.indexOf('export const RUBRIQUES_INFO = {')));
-  const lu = {};
-  for (const m of bloc.matchAll(/^\s+(\w+): \[(.*)\],?$/gm)) {
-    lu[m[1]] = [...m[2].matchAll(/DEFINITION|SOURCES_RUBRIQUE|\{ id: '(\w+)', libelle: '([^']+)'/g)]
-      .map(x => (x[0] === 'DEFINITION' ? 'definition:Définition' : x[0] === 'SOURCES_RUBRIQUE' ? 'sources:Méthode et sources' : `${x[1]}:${x[2]}`));
+  const bloc = t.slice(t.indexOf('export const RENDUS = {'), t.indexOf('\n};', t.indexOf('export const RENDUS = {')));
+  for (const [tuile, l] of Object.entries(DECLAREES)) {
+    const debut = bloc.indexOf(`\n  ${tuile}: {`), fin = bloc.indexOf('\n  },', debut);
+    const corps = debut >= 0 ? bloc.slice(debut, fin) : (bloc.match(new RegExp(`\\n  ${tuile}: (\\w+)`)) || [''])[0];
+    for (const r of l.filter(x => !['definition', 'sources'].includes(x.id))) assert.ok(new RegExp(`\\b${r.id}:`).test(corps) || (l.length === 4 && new RegExp(`${tuile}: {`).test(bloc)), `${tuile} › ${r.id} : composant`);
   }
-  assert.deepEqual(Object.fromEntries(Object.entries(RUBRIQUES).map(([k, v]) => [k, v.map(r => `${r.id}:${r.libelle}`)])), lu);
   // chaque fenêtre « i » d'une tuile a ses rubriques dans le plan
   for (const p of PANNEAUX_INFO.filter(x => x !== 'info-agregats')) assert.ok(RUBRIQUES[p.slice(5)], p);
 });

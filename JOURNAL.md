@@ -2,6 +2,19 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.82.0 — 21 décembre 2026
+
+Fenêtre « i » au gabarit commun, documentation en bande collante, champ des répertoires corrigé (demandes de l’auteur).
+
+- **Fenêtre « i »** : rubriques dans un ordre commun (Définition, contexte, chiffres clés, évolution, comparaisons, détail, Sources), aux noms parlants, déclarées une seule fois (src/rubriques-info.js) pour la fenêtre, l’adresse et le Plan du site ; surtitre de la famille du bandeau ; « Pourquoi 3 agrégats ? » en Explication (schéma de recouvrement sous le texte) et Sources ; « Part des complémentaires » pour le reste à charge ; Évolution : courbe et tableau de ses chiffres ; « Méthode et sources » devient « Sources » ; anciennes adresses redirigées. Section « Dans le diagramme » pour cinq indicateurs, montants lus dans les données.
+- **Démographie des professionnels** : en Tendance, plus de volet, le territoire choisi est mis en évidence ; en Effectif et Densité, axe vertical identique quel que soit le territoire ; échelle de couleurs commune aux départements et aux régions (aussi pour la densité des établissements).
+- **Documentation** : titre et onglets en bande collante sur toute la largeur, sur le fond de la page, sous le bandeau blanc des pages ; menu des chapitres dessous, toujours visible ; arborescence commune page, onglets, chapitres, sections ; Lisez-moi, Limites, Plan du site et Contact en onglets ; menu du Glossaire en liste des sigles et termes (plus de lettres) ; recherche du Glossaire non collée au téléphone.
+- **Effectifs** : d’après la note « Lisez-moi » de la DREES (p. 3-4), les professions à ordre (médecins, chirurgiens-dentistes, sages-femmes, pharmaciens, masseurs-kinésithérapeutes, pédicures-podologues) sont comptées en activité, les professions paramédicales sans ordre passées au RPPS en octobre 2024 (orthophonistes, orthoptistes…) en exercice ; libellés de champ et phrases sur les répertoires corrigés en conséquence (la 0.81 étendait à tort « en exercice » aux pédicures-podologues).
+- **Revenus avant cotisations** : la tuile Professionnels et le Guide ne rangent plus les cotisations des libéraux dans les prélèvements obligatoires ; l’ancien lien vers « cotisations des libéraux » ouvre les revenus libéraux.
+- **Relecture** : la marque « <champ>_a_valider » ne recopie que son champ dans le document de relecture.
+- **Tests** : 964.
+- **À valider par l’auteur** : 25 passages du document de relecture (dont « Dans le diagramme » et les phrases sur les répertoires) ; libellés de champ « en activité » / « en exercice » écrits dans src/effectifs.js, hors du document de relecture. Vidéo de présentation à réenregistrer à la fin des chantiers.
+
 ## 0.81.0 — 20 décembre 2026
 
 Revenus libéraux avant cotisations, retouches d’ergonomie, documentation en onglets et relecture (demandes de l’auteur).

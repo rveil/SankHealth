@@ -162,8 +162,9 @@ test('sommaire à deux niveaux : chapitres puis sections, rubriques internes exc
     const contexte = await env.navigateur.newContext({ viewport: { width: 1440, height: 900 } });
     const page = await contexte.newPage();
     const attendus = {
-      // Guide et Écarts en onglets (version 0.81) : le sommaire reprend le chapitre de l'onglet affiché
-      guide: 1, 'lisez-moi': 3, limites: L.chapitres.length, ecarts: 1,
+      // arborescence commune (version 0.82) : dans un onglet né d'un chapitre, le h2 nomme
+      // l'onglet (bande) ; le sommaire liste ses h3 (chapitres) et h4 (sections)
+      guide: null, 'lisez-moi': null, limites: null, ecarts: null,
       // sous-onglets (version 0.80) : le sommaire suit l'onglet affiché, « Principes » à l'ouverture
       'sources-et-methodes': ['Lire cette page', 'Statuts et décompte', 'Source initiale et sources de vérification', 'Valeurs calculées et estimées', 'Valeurs non contrôlées'],
     };
@@ -171,20 +172,30 @@ test('sommaire à deux niveaux : chapitres puis sections, rubriques internes exc
       await page.goto(`${env.adresse}${p}.html`);
       await page.waitForSelector('html[data-charge="oui"]');
       const niveau1 = await page.locator('.doc-sommaire-niveau1 > li > a').allTextContents();
-      if (Array.isArray(n)) assert.deepEqual(niveau1, n, p); else assert.equal(niveau1.length, n, p);
-      // chaque h2 du texte est un chapitre du sommaire, chaque h3 une section sous son chapitre
-      const h2 = await page.locator('.doc-corps h2:not(.sommaire h2)').evaluateAll(es => es.filter(e => !e.closest('.sommaire, details, [hidden]')).length);
-      const h3 = await page.locator('.doc-corps h3').evaluateAll(es => es.filter(e => !e.closest('.sommaire, details, [hidden]')).length);
-      assert.equal(niveau1.length, h2, `${p} : chapitres`);
-      assert.equal(await page.locator('.doc-sommaire-niveau2 a').count(), h3, `${p} : sections`);
+      if (Array.isArray(n)) assert.deepEqual(niveau1, n, p);
+      // chapitres et sections attendus, lus dans les titres visibles du texte
+      const [chap, sect] = await page.evaluate(() => {
+        const vis = [...document.querySelectorAll('.doc-corps h2, .doc-corps h3, .doc-corps h4')].filter(e => !e.closest('.sommaire, details, [hidden]'));
+        const niv = e => (e.tagName === 'H4' && e.closest('section').querySelector('h2, h3, h4') !== e) ? 0 : ({ H2: 1, H3: 2, H4: 3 }[e.tagName] - (e.closest('.onglet-chapitre') ? 1 : 0));
+        return [vis.filter(e => niv(e) === 1).length, vis.filter(e => niv(e) === 2).length];
+      });
+      assert.equal(niveau1.length, chap, `${p} : chapitres`);
+      assert.equal(await page.locator('.doc-sommaire-niveau2 a').count(), sect, `${p} : sections`);
       assert.equal(await page.locator('.doc-sommaire a', { hasText: /^(À quoi ça sert|À la souris|Au clavier|Au toucher|À savoir)/ }).count(), 0, p);
       if (p === 'guide') assert.equal(await page.locator('[role="tab"]').count(), 7, 'un onglet par chapitre du Guide');
       if (p === 'ecarts') assert.equal(await page.locator('[role="tab"]').count(), lireJson('data/ecarts.json').rubriques.length, 'un onglet par rubrique des écarts');
+      if (p === 'lisez-moi') assert.equal(await page.locator('[role="tab"]').count(), 3, 'un onglet par chapitre du Lisez-moi');
+      if (p === 'limites') assert.equal(await page.locator('[role="tab"]').count(), L.chapitres.length, 'un onglet par chapitre des limites');
     }
-    // limites : vrais titres de section, un par point
+    // limites : un onglet par chapitre, vrais titres de point en chapitres du sommaire
     await page.goto(`${env.adresse}limites.html`);
     await page.waitForSelector('html[data-charge="oui"]');
-    assert.deepEqual(await page.locator('.doc-sommaire-niveau2 a').allTextContents(), limitesParChapitre(L).flatMap(c => c.points.map(p => p.titre)));
+    const titres = [];
+    for (const onglet of await page.locator('.doc-bande [role="tab"]').all()) {
+      await onglet.click();
+      titres.push(...await page.locator('.doc-sommaire-niveau1 > li > a').allTextContents());
+    }
+    assert.deepEqual(titres, limitesParChapitre(L).flatMap(c => c.points.map(p => p.titre)));
     // registre : les organismes en sections du chapitre « Registre des sources »
     await page.goto(`${env.adresse}sources-et-methodes.html#sources`);
     await page.waitForSelector('html[data-charge="oui"]');

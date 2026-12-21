@@ -250,11 +250,11 @@ test('page « Glossaire » dans un navigateur : sommaire, recherche, accessibili
       page.on('pageerror', e => erreurs.push(e.message));
       await page.goto(env.adresse + 'glossaire.html');
       await page.waitForSelector('html[data-charge="oui"]');
-      // onglets (version 0.81) : le sommaire reprend le chapitre de l'onglet affiché, puis ses entrées
-      assert.deepEqual(await page.locator('[role="tab"]').allTextContents(), ['Sigles', 'Termes du financement', 'Vocabulaire de l’outil'], nom);
-      assert.deepEqual(await page.locator('.doc-sommaire-niveau1 > li > a').allTextContents(), ['Sigles'], nom);
+      // onglets (version 0.81) dans la bande (version 0.82) : le sommaire liste les entrées de l'onglet affiché, sans lettres
+      assert.deepEqual(await page.locator('.doc-bande [role="tab"]').allTextContents(), ['Sigles', 'Termes du financement', 'Vocabulaire de l’outil'], nom);
       const entreesOnglet = await page.locator('#sigle section.entree').count();
-      assert.equal(await page.locator('.doc-sommaire-niveau2 a, .doc-sommaire-niveau3 a').count(), entreesOnglet, nom);
+      assert.equal(await page.locator('.doc-sommaire-niveau1 > li > a').count(), entreesOnglet, nom);
+      assert.equal(await page.locator('.doc-sommaire-lettres, .doc-sommaire-lettre-bouton').count(), 0, nom);
       // recherche à la frappe
       const champ = page.getByLabel('Rechercher dans le glossaire');
       await champ.fill('dépassement');
@@ -349,9 +349,10 @@ test('infobulles des sigles : guide (survol et clavier) et fiche du diagramme', 
   } finally { await env.fermer(); }
 });
 
-// Version 0.74.2 (demande de l'auteur) : recherche collée sous le bandeau ; sommaire
-// du glossaire en catégories toujours visibles, entrées regroupées par lettre.
-test('glossaire : recherche collante, catégories toujours visibles, entrées par lettre', { skip: SAUT, timeout: 180000 }, async t => {
+// Version 0.74.2 (demande de l'auteur) : recherche collée sous le bandeau. Version 0.82 :
+// bande de la page (titre et onglets) collée sous le bandeau, recherche collée sous la bande
+// sur ordinateur (au téléphone, elle défile) ; le sommaire liste les entrées, sans lettres.
+test('glossaire : bande et recherche collantes, sommaire des entrées sans lettres', { skip: SAUT, timeout: 180000 }, async t => {
   const env = await demarrer(t);
   if (!env) return;
   try {
@@ -360,52 +361,36 @@ test('glossaire : recherche collante, catégories toujours visibles, entrées pa
       const page = await contexte.newPage();
       await page.goto(env.adresse + 'glossaire.html');
       await page.waitForSelector('html[data-charge="oui"]');
-      // regroupement par lettre : une rangée de lettres par catégorie, chaque entrée dans le groupe de son initiale
-      const groupes = await page.locator('.doc-sommaire-lettre').evaluateAll(ls => ls.map(l => [l.dataset.lettre, [...l.querySelectorAll('a')].map(a => a.textContent)]));
-      for (const [lettre, termes] of groupes) for (const terme of termes) assert.equal(terme.normalize('NFD').replace(/[\u0300-\u036f]/g, '').charAt(0).toUpperCase(), lettre, `${nom} : ${terme}`);
-      // onglets (version 0.81) : les lettres de l'onglet affiché
-      assert.equal(groupes.flatMap(g => g[1]).length, await page.locator('[role="tabpanel"]:not([hidden]) section.entree').count());
-      assert.equal(await page.locator('.doc-sommaire-niveau1 > li').count(), 1);
-      for (const li of await page.locator('.doc-sommaire-niveau1 > li').all()) assert.ok(await li.locator('.doc-sommaire-lettre-bouton').count() >= 5, nom);
-      // à l'arrivée : aucune lettre dépliée
-      assert.equal(await page.locator('.doc-sommaire-lettre:not([hidden])').count(), 0);
-      // la recherche reste collée sous le bandeau (et la ligne du sommaire au téléphone) après défilement
+      // les entrées de l'onglet affiché, dans l'ordre de la page, sans rangée de lettres
+      const attendues = await page.locator('[role="tabpanel"]:not([hidden]) section.entree').evaluateAll(es => es.map(e => '#' + e.id));
+      assert.deepEqual(await page.locator('.doc-sommaire-niveau1 > li > a').evaluateAll(as => as.map(a => a.getAttribute('href'))), attendues, nom);
+      assert.equal(await page.locator('.doc-sommaire-lettre, .doc-sommaire-lettres').count(), 0, nom);
       for (const id of ['ondam', 'reste-a-charge', 'zoom']) {
         // l'ancre affiche l'onglet de l'entrée (version 0.81), puis la lecture la suit
         await page.evaluate(i => { location.hash = '#' + i; }, id);
         await page.locator('#' + id).evaluate(e => e.scrollIntoView());
         await page.waitForFunction(i => document.querySelector('.doc-sommaire a[aria-current]')?.getAttribute('href') === '#' + i, id);
-        const [entete, sommaire, recherche, cible] = await page.evaluate(i => [document.querySelector('.doc-entete'), document.querySelector('.doc-sommaire'), document.querySelector('.glossaire-recherche'), document.getElementById(i)].map(e => e.getBoundingClientRect()).map(r => [Math.round(r.top), Math.round(r.bottom), Math.round(r.height)]), id);
+        const [entete, bande, sommaire, recherche, cible] = await page.evaluate(i => [document.querySelector('.doc-entete'), document.querySelector('.doc-bande'), document.querySelector('.doc-sommaire'), document.querySelector('.glossaire-recherche'), document.getElementById(i)].map(e => e.getBoundingClientRect()).map(r => [Math.round(r.top), Math.round(r.bottom), Math.round(r.height)]), id);
         assert.ok(Math.abs(entete[0]) <= 1, `${nom} : bandeau figé`);
         if (nom === 'téléphone') assert.ok(entete[2] <= 64, `${nom} : bandeau de ${entete[2]} px`);
-        const dessous = nom === 'téléphone' ? sommaire[1] : entete[1];
-        assert.ok(Math.abs(recherche[0] - dessous) <= 2, `${nom} : recherche collée (${recherche[0]} / ${dessous})`);
-        assert.ok(cible[0] >= recherche[1] - 1, `${nom} : entrée ${id} visible sous la recherche`);
-        // l'entrée en cours : sa catégorie et sa lettre dépliées, les autres lettres repliées
-        const ouvertes = await page.locator('.doc-sommaire-lettre:not([hidden])').evaluateAll(ls => ls.map(l => [...l.querySelectorAll('a')].map(a => a.getAttribute('href'))));
-        assert.equal(ouvertes.length, 1, `${nom} : une seule lettre dépliée`);
-        assert.ok(ouvertes[0].includes('#' + id), `${nom} : lettre de ${id}`);
-        // sur ordinateur, les trois catégories restent visibles dans la colonne
+        assert.ok(Math.abs(bande[0] - entete[1]) <= 1, `${nom} : bande collée sous le bandeau (${bande[0]} / ${entete[1]})`);
+        assert.ok(sommaire[0] >= bande[1] - 1, `${nom} : sommaire sous la bande (${sommaire[0]} / ${bande[1]})`);
         if (nom === 'ordinateur') {
-          const hauts = await page.locator('.doc-sommaire-niveau1 > li > a').evaluateAll(as => as.map(a => a.getBoundingClientRect().bottom));
-          assert.ok(hauts.every(h => h > 0 && h < 900), `${nom} : catégories visibles (${hauts})`);
-        }
+          assert.ok(Math.abs(recherche[0] - bande[1]) <= 2, `${nom} : recherche collée sous la bande (${recherche[0]} / ${bande[1]})`);
+          assert.ok(cible[0] >= recherche[1] - 1, `${nom} : entrée ${id} visible sous la recherche`);
+          // l'entrée en cours reste visible dans la colonne du sommaire
+          const lien = await page.locator('.doc-sommaire a[aria-current]').evaluate(a => { const r = a.getBoundingClientRect(); return [r.top, r.bottom]; });
+          assert.ok(lien[0] >= sommaire[0] - 1 && lien[1] <= 900, `${nom} : entrée en cours visible dans le sommaire (${lien})`);
+        } else assert.ok(cible[0] >= sommaire[1] - 1, `${nom} : entrée ${id} visible sous la ligne du sommaire (${cible[0]} / ${sommaire[1]})`);
       }
-      // une lettre ouverte à la main
-      if (nom === 'ordinateur') {
-        await page.locator('#tab-sigle').click();
-        const c = page.locator('.doc-sommaire-niveau1 > li').first().locator('.doc-sommaire-lettre-bouton[data-lettre="C"]');
-        // chapitre unique de l'onglet, déplié d'office (version 0.81)
-        assert.equal(await page.locator('.doc-sommaire-niveau1 > li').first().locator('.doc-sommaire-bascule').getAttribute('aria-expanded'), 'true');
-        await c.click();
-        assert.equal(await c.getAttribute('aria-expanded'), 'true');
-        assert.equal(await page.locator('#' + await c.getAttribute('aria-controls')).isVisible(), true);
-        assert.ok(await page.locator('#' + await c.getAttribute('aria-controls') + ' a', { hasText: 'CSBM' }).count() === 1);
-      }
-      // la recherche filtre aussi le sommaire : seules les lettres retenues restent
+      // la recherche filtre aussi le sommaire : seules les entrées retenues restent
       await page.getByLabel('Rechercher dans le glossaire').fill('hôpital');
-      const lettres = await page.locator('.doc-sommaire-lettre-bouton').evaluateAll(bs => bs.filter(b => !b.hidden).length);
-      assert.ok(lettres >= 1 && lettres < 15, `${nom} : ${lettres} lettres`);
+      const retenues = await page.locator('#glossaire section.entree:not([hidden])').evaluateAll(es => es.map(e => '#' + e.id));
+      const liens = await page.locator('.doc-sommaire a').evaluateAll(as => as.filter(a => !a.closest('li[hidden], .doc-sommaire-niveau2[hidden]')).map(a => a.getAttribute('href')));
+      for (const h of retenues) assert.ok(liens.includes(h), `${nom} : ${h} dans le sommaire`);
+      // pendant la recherche, tous les onglets : les chapitres (h2) et leurs entrées retenues, rien d'autre
+      assert.deepEqual(liens.filter(h => !retenues.includes(h) && !['#sigle-titre', '#financement-titre', '#outil-titre'].includes(h)), [], nom);
+      assert.ok(retenues.length >= 1 && retenues.length < 15, `${nom} : ${retenues.length} entrées`);
       await contexte.close();
     }
   } finally { await env.fermer(); }
@@ -427,8 +412,9 @@ test('glossaire en onglets : recherche sur tous les onglets, retour à l’ongle
     const onglets = page.locator('[role="tab"]');
     assert.deepEqual(await onglets.allTextContents(), ['Sigles', 'Termes du financement', 'Vocabulaire de l’outil']);
     assert.equal(await page.locator('[role="tabpanel"]:not([hidden])').count(), 1);
-    // sommaire par lettres conservé dans l'onglet
-    assert.ok(await page.locator('.doc-sommaire-lettre-bouton').count() > 5);
+    // sommaire de l'onglet : ses entrées, sans lettres (version 0.82)
+    assert.equal(await page.locator('.doc-sommaire-lettre-bouton').count(), 0);
+    assert.equal(await page.locator('.doc-sommaire-niveau1 > li > a').count(), await page.locator('#sigle section.entree').count());
     await page.locator('#tab-financement').click();
     const visibles = () => page.locator('section.entree:visible').count();
     const dansOnglet = await visibles();

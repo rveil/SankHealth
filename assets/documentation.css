@@ -23,7 +23,9 @@ a:hover { text-decoration-thickness: 2px; }
 /* Bandeau toujours visible (version 0.30.2) : il reste en haut quand la page
    défile ; les ancres s'arrêtent sous lui. */
 .doc-entete { background: var(--panel); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
-html { scroll-padding-top: calc(var(--hauteur-entete, 120px) + var(--hauteur-recherche, 0px)); }
+/* ancres (version 0.82) : elles s'arrêtent sous le bandeau, la bande de la page,
+   la ligne du sommaire aux largeurs étroites et la recherche du glossaire collée */
+main [id] { scroll-margin-top: calc(var(--hauteur-entete, 120px) + var(--hauteur-recherche, 0px)); }
 .doc-entete-interieur { max-width: 60rem; margin: 0 auto; padding: 14px 16px 0; }
 .doc-marque { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; justify-content: space-between; }
 .doc-marque .surtitre { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
@@ -202,7 +204,7 @@ code { overflow-wrap: anywhere; }
   .doc-entete-interieur, .doc-pied-interieur { max-width: 78rem; }
   main.avec-sommaire { max-width: 78rem; display: grid; grid-template-columns: 16rem minmax(0, 1fr); column-gap: 2.5rem; align-items: start; }
   .doc-sommaire {
-    position: sticky; top: calc(var(--hauteur-entete, 120px) - 8px); max-height: calc(100vh - var(--hauteur-entete, 120px)); overflow-y: auto;
+    position: sticky; top: calc(var(--hauteur-entete, 120px) - 8px); max-height: calc(100vh - var(--hauteur-entete, 120px) - var(--hauteur-pied, 0px)); overflow-y: auto;
     padding: 18px 4px 18px 0; margin-top: -8px; scrollbar-width: thin;
   }
   .doc-corps { min-width: 0; max-width: 50rem; }
@@ -210,7 +212,7 @@ code { overflow-wrap: anywhere; }
 @media (max-width: 1079.98px) {
   main.avec-sommaire { padding-top: 0; }
   .doc-sommaire {
-    position: sticky; top: var(--hauteur-entete-seule, 0px); z-index: 15; background: var(--bg); margin: 0 -16px 16px; padding: 0 16px;
+    position: sticky; top: calc(var(--hauteur-entete-seule, 0px) + var(--hauteur-bande, 0px)); z-index: 15; background: var(--bg); margin: 0 -16px 16px; padding: 0 16px;
     border-bottom: 1px solid var(--line);
   }
   .doc-sommaire-titre { display: none; }
@@ -285,21 +287,14 @@ code { overflow-wrap: anywhere; }
 .aide-titre { font-weight: 600; margin: 0 0 4px; }
 #bug-technique { margin: 0; padding-left: 1.2rem; overflow-wrap: anywhere; }
 
-/* Glossaire (version 0.74.2) : sigles du sommaire par lettre, recherche collée sous le bandeau */
-.doc-sommaire-lettres { display: flex; flex-wrap: wrap; gap: 2px; padding: 4px 0 6px 30px; }
-.doc-sommaire-lettre-bouton {
-  min-width: 26px; height: 26px; padding: 0 4px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel);
-  font: inherit; font-size: 13px; font-weight: 600; color: var(--accent-fort); cursor: pointer;
-}
-.doc-sommaire-lettre-bouton[aria-expanded="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
-.doc-sommaire-lettre-bouton:hover { border-color: var(--accent); }
-.doc-sommaire-niveau3 a { padding-left: 34px; font-size: 13.5px; color: var(--muted); }
-.doc-sommaire-par-lettres { list-style: none; }
+/* Glossaire (version 0.74.2) : recherche collée sous la bande (ordinateur) */
 .glossaire-recherche { position: sticky; top: calc(var(--hauteur-entete, 120px) - 8px); z-index: 12; box-shadow: 0 6px 10px -8px rgba(28, 37, 48, .35); padding: 8px 12px; }
 .glossaire-recherche label { display: inline; margin-right: 8px; }
 .glossaire-etat { display: inline; margin: 0 0 0 8px; }
 .glossaire-recherche input { margin: 4px 0 2px; }
 @media print { .glossaire-recherche { position: static; } }
+/* au téléphone, la recherche défile avec la page : la bande et la ligne du sommaire restent seules en haut */
+@media (max-width: 600px) { .glossaire-recherche { position: static; box-shadow: none; } }
 
 /* « Sources et méthodes » en sous-onglets (version 0.80) : une ligne d'onglets
    qui défile horizontalement si elle déborde ; l'onglet choisi est souligné. */
@@ -365,3 +360,37 @@ code { overflow-wrap: anywhere; }
 @media (max-width: 600px) { .carto-filtres select, .carto-filtres input { flex: 1 1 100%; } }
 .carto-plus > summary { position: relative; cursor: pointer; font-size: 14px; font-weight: 600; color: var(--accent-fort); min-height: 24px; padding: 2px 0 2px 1rem; }
 .lecteur-seul { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Bande de la page (version 0.82) : titre et rangée d'onglets, collés sous le
+   bandeau de la documentation, sur toute la largeur de la fenêtre (fond étendu
+   par une ombre, sans débordement horizontal). Arborescence : Documentation
+   (bandeau) → page (titre) → onglets → chapitres et sections (sommaire). */
+.doc-bande {
+  /* fond de la page (seul le bandeau des pages reste blanc, version 0.82), opaque : le texte défile dessous */
+  position: sticky; top: var(--hauteur-entete-seule, 0px); z-index: 18; background: var(--bg);
+  /* fond et filet du bas étendus à toute la largeur par une image de bordure débordante
+     (débordement visuel seulement : pas de défilement horizontal) */
+  border-image: linear-gradient(to bottom, var(--bg) calc(100% - 1px), var(--line) calc(100% - 1px)) fill 0 / 0 / 0 100vmax;
+  margin: -24px 0 1.2rem; padding: 14px 0 0;
+}
+/* ombre légère sous la bande : le texte qui défile dessous s'en distingue */
+.doc-bande::after {
+  content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 6px; pointer-events: none;
+  border-image: linear-gradient(rgba(28, 37, 48, .10), rgba(28, 37, 48, 0)) fill 0 / 0 / 0 100vmax;
+}
+.doc-bande:not(.avec-onglets) { padding-bottom: 10px; }
+.doc-bande h1 { font-size: 1.7rem; margin: 0 0 4px; }
+.doc-bande .sm-onglets { margin: 0; border-bottom: 0; position: relative; z-index: 1; }
+main.avec-sommaire > .doc-bande { grid-column: 1 / -1; }
+@media (max-width: 1079.98px) { .doc-bande { margin-top: 0; } main.avec-sommaire > .doc-bande { margin-bottom: 0; } }
+@media (max-width: 600px) {
+  .doc-bande { padding-top: 10px; }
+  .doc-bande h1 { font-size: 1.25rem; line-height: 1.25; }
+  .doc-bande .sm-onglets { scrollbar-width: none; margin: 0 -16px; padding: 0 16px; }
+  .doc-bande .sm-onglets::-webkit-scrollbar { display: none; }
+  .doc-bande .sm-onglets [role="tab"] { font-size: 14px; padding: 8px 10px 6px; min-height: 40px; }
+}
+@media print {
+  .doc-bande { position: static; border-image: none; margin: 0; padding: 0; background: none; }
+  .doc-bande::after { display: none; }
+}

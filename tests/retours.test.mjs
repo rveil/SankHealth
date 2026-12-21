@@ -91,9 +91,9 @@ test('page « Contacter l’auteur » dans un navigateur : trois formulaires, co
       // l'adresse n'est pas dans la page avant un clic
       assert.ok(!(await page.content()).includes('sankhealth' + ARROBASE), `${nom} : adresse absente avant le clic`);
       assert.equal(await page.inputValue('#erreur-vue'), 'ONDAM · 2024');
-      // sommaire : les trois parties
-      assert.deepEqual(await page.locator('.doc-sommaire-niveau1 > li > a').allTextContents(), ['Signaler un problème', 'Soumettre une idée', 'Autres demandes']);
-      assert.deepEqual(await page.locator('.doc-sommaire-niveau2 a').allTextContents(), ['Un chiffre me semble faux', 'Quelque chose s’affiche mal']);
+      // les trois parties en onglets dans la bande (version 0.82) ; le sommaire liste les chapitres de l'onglet affiché
+      assert.deepEqual(await page.locator('.doc-bande [role="tab"]').allTextContents(), ['Signaler un problème', 'Soumettre une idée', 'Autres demandes']);
+      assert.deepEqual(await page.locator('.doc-sommaire-niveau1 > li > a').allTextContents(), ['Un chiffre me semble faux', 'Quelque chose s’affiche mal']);
       // « Signaler une erreur » sans le bloc : message, pas de courriel
       const fe = page.locator('#form-erreur');
       await fe.getByRole('button', { name: /Préparer le courriel « Erreur »/ }).click();
@@ -123,6 +123,7 @@ test('page « Contacter l’auteur » dans un navigateur : trois formulaires, co
       assert.match(await fb.locator('.repli-texte').textContent(), /^Objet : \[Bug\] Les libellés se chevauchent\.\n\nCe qui s’affiche mal :\nLes libellés se chevauchent\.[\s\S]*Informations techniques :\nNavigateur : Mozilla\/[^\n]+\nTaille de la fenêtre : \d+ × \d+ px\nStyle du diagramme : Sobre \(par défaut\)[\s\S]*Lien de la vue : https?:\/\/[^\n]*perimetre=ondam&annee=2024[\s\S]*Version du site : \d/);
       // « Soumettre une idée »
       const fi = page.locator('#form-idee');
+      await page.locator('.doc-bande [role="tab"]', { hasText: 'Soumettre une idée' }).click();
       await page.getByLabel(/Ce que je voudrais faire/).fill('Voir les flux par région.');
       nav = page.waitForEvent('framenavigated', { timeout: 2000 }).catch(() => null);
       await fi.getByRole('button', { name: /« Idée »/ }).click();
@@ -130,6 +131,7 @@ test('page « Contacter l’auteur » dans un navigateur : trois formulaires, co
       assert.match(await fi.locator('.repli-texte').textContent(), /^Objet : \[Idée\] Voir les flux par région\.\n\nCe que je voudrais faire :\nVoir les flux par région\.\n\nÀ quoi ça me servirait :/);
       // « Autres demandes »
       const fq = page.locator('#form-question');
+      await page.locator('.doc-bande [role="tab"]', { hasText: 'Autres demandes' }).click();
       await page.getByLabel(/Votre message/).fill('Où est comptée la permanence des soins ?');
       nav = page.waitForEvent('framenavigated', { timeout: 2000 }).catch(() => null);
       await fq.getByRole('button', { name: /« Question »/ }).click();

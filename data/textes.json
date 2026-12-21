@@ -451,6 +451,8 @@
     "tuiles": {
       "csbm": {
         "nature": "Agrégat · comptes de la santé (DREES)",
+        "dans_le_diagramme": "Vue par défaut du diagramme ({montant} en {annee}). À gauche, les financeurs (Sécurité sociale, État et collectivités ; organismes complémentaires ; ménages) ; au centre, les offreurs de soins, réunis en trois familles (établissements de santé, soins de ville, biens médicaux) ; à droite, l’emploi des ressources (salaires, revenus libéraux, charges externes, biens et importations, prélèvements obligatoires, amortissements). Seule vue qui détaille cet aval.",
+        "dans_le_diagramme_a_valider": true,
         "definition": "Valeur des soins et des biens médicaux consommés en France au cours de l’année pour traiter une perturbation de l’état de santé, quel que soit celui qui les paie : Sécurité sociale, État, organismes complémentaires ou ménages.",
         "usages": "Suivre la dépense de soins et sa croissance, en valeur et en volume ; analyser qui la finance (part de la Sécurité sociale, des complémentaires, reste à charge des ménages) ; comparer les grands postes de soins entre eux (hôpital, ville, médicaments, autres biens médicaux).",
         "comprend": [
@@ -503,6 +505,8 @@
       },
       "dcsi": {
         "nature": "Agrégat · comptes de la santé (DREES), norme internationale",
+        "dans_le_diagramme": "Vue « DCSi » du diagramme ({montant} en {annee}). Les financeurs à gauche et les postes de la dépense au centre : aux trois familles de la CSBM s’ajoutent, en blocs propres, les soins de longue durée, la prévention et la gouvernance. L’aval (emploi des ressources) n’est pas détaillé.",
+        "dans_le_diagramme_a_valider": true,
         "definition": "Dépense courante de santé au sens du système international des comptes de la santé (Eurostat, OCDE, OMS) : la CSBM, plus les soins de longue durée, la prévention institutionnelle et la gouvernance du système de santé.",
         "usages": "Mesurer l’effort national de santé au sens le plus large ; seul agrégat des comptes français comparable d’un pays à l’autre ; suivre la part de la santé dans le PIB.",
         "comprend": [
@@ -566,7 +570,7 @@
           "une part estimée : la répartition par profession des salaires du privé et du personnel médical hospitalier (hachures)"
         ],
         "ne_comprend_pas": [
-          "les cotisations patronales et personnelles, comptées dans « Prélèvements obligatoires »",
+          "les cotisations patronales des employeurs, comptées dans « Prélèvements obligatoires » (les cotisations salariales et celles des libéraux restent dans les salaires bruts et les revenus)",
           "le médico-social (EHPAD, services de soins infirmiers à domicile) et les autres dépenses hors CSBM",
           "les salariés des centres de santé, que les sources ne répartissent pas par profession : ils restent « non répartis »"
         ],
@@ -579,15 +583,17 @@
           "encart": "Paris et la petite couronne (Hauts-de-Seine, Seine-Saint-Denis, Val-de-Marne) sont repris en encart agrandi, en haut à gauche ; les départements et régions d’outre-mer, en encarts à gauche (la Guyane au quart de son échelle).",
           "lecture": "Effectif et densité : professionnels en activité, au premier janvier (RPPS) ou en fin d’année (infirmiers), selon le lieu de leur activité la plus récente. L’effectif se lit en cercles de surface proportionnelle au nombre de professionnels ; la densité, pour cent mille habitants, en dégradé continu du plus clair au plus foncé : bleu pour l’exercice salarié, vert pour l’exercice libéral ou mixte, bleu-vert pour l’ensemble.",
           "tendance": "Tendance : évolution annuelle moyenne de la densité sur la période choisie, en dégradé continu centré sur zéro (ou sur l’évolution de la France entière), du bleu (baisse) à l’orange-brun (hausse), comme la comparaison du diagramme. Par rapport à la France entière, l’écart est compté en points d’évolution annuelle.",
-          "bornes": "Pour que quelques valeurs extrêmes n’écrasent pas les autres, le dégradé est borné entre le cinquième et le quatre-vingt-quinzième centile des territoires affichés (pour la tendance, symétriquement autour du centre) ; au-delà, la couleur sature. La valeur exacte de chaque territoire s’affiche au survol et dans le tableau.",
+          "bornes": "Pour que quelques valeurs extrêmes n’écrasent pas les autres, le dégradé est borné entre le cinquième et le quatre-vingt-quinzième centile des départements (pour la tendance, symétriquement autour du centre) ; au-delà, la couleur sature. La même échelle sert aux régions : une couleur a le même sens aux deux découpages. La courbe garde le même axe quel que soit le territoire choisi. La valeur exacte de chaque territoire s’affiche au survol et dans le tableau.",
           "choisir": "Cliquez un territoire de la carte pour afficher sa courbe et son tableau.",
-          "choisir_tendance": "Cliquez un territoire de la carte : sa courbe d’évolution s’affiche, superposée à celle de la France entière.",
+          "choisir_tendance": "Survolez ou cliquez un territoire : il est mis en évidence et sa valeur s’affiche sous la carte.",
           "mise_en_garde": "La densité dit où exercent les professionnels, non l’accès aux soins : elle ne tient compte ni du temps de travail, ni de l’âge de la population, ni des déplacements entre départements. Les infirmiers sont comptés à part, libéraux et salariés, sur une période plus courte."
         }
       },
       "etablissements": {
         "titre": "Établissements — établissements de santé, lits et places",
         "nature": "Établissements de santé · nombre, capacités et activité (statistique annuelle des établissements de santé)",
+        "dans_le_diagramme": "La famille « Établissements de santé » de la colonne des offreurs (hôpitaux publics, privé non lucratif aux tarifs publics, cliniques et autres privés) porte leurs dépenses ; la fiche de chacun de ses blocs donne, dans son onglet « Effectifs », le nombre d’établissements et leurs capacités.",
+        "dans_le_diagramme_a_valider": true,
         "definition": "Établissements de santé de France entière, au sens de la statistique annuelle des établissements de santé (SAE) de la DREES : chaque site géographique compte pour un. La case donne leur nombre et leurs lits et places au 31 décembre de l’année : lits d’hospitalisation complète et places d’hospitalisation partielle en médecine, chirurgie et obstétrique, en soins médicaux et de réadaptation et en psychiatrie, lits de soins de longue durée. Les catégories suivent les trois blocs hospitaliers du diagramme : hôpitaux publics (CHU et CHR, centres hospitaliers) ; privé non lucratif aux tarifs publics, surtout des ESPIC, dont les centres de lutte contre le cancer ; cliniques et autres privés aux tarifs privés. Leurs dépenses se lisent dans le diagramme, en zoomant sur « Établissements de santé ».",
         "usages": "Situer les établissements sur le territoire ; comparer leurs capacités et leur activité par catégorie ; rapprocher ces volumes des montants de la famille « Établissements de santé » du diagramme.",
         "comprend": [
@@ -608,7 +614,7 @@
           "lecture": "Établissements au sens de la statistique annuelle des établissements de santé : chaque site géographique compte pour un, y compris les centres de dialyse, d’hospitalisation à domicile ou de santé mentale qui y répondent. Le nombre d’établissements et le nombre de lits et places se lisent en cercles de surface proportionnelle, partagés entre les trois blocs du diagramme quand toutes les catégories sont affichées ; les lits et places pour mille habitants, en dégradé continu (population au premier janvier de l’année suivante, celle qu’emploie la DREES pour les densités des médecins).",
           "categories": "Les catégories sont celles des blocs du diagramme, par secteur de financement des comptes de la santé : établissements publics ; privés non lucratifs aux tarifs publics (dotation, ex-DG), surtout des ESPIC, dont les centres de lutte contre le cancer ; cliniques et autres privés aux tarifs privés (ex-OQN), y compris les non lucratifs qui en relèvent (dialyse, hospitalisation à domicile et soins médicaux et de réadaptation) et les rares établissements lucratifs financés par dotation, que les comptes de la santé rangent avec le secteur privé. Le filtre « Statut juridique » découpe ces catégories en public, privé non lucratif et privé lucratif.",
           "capacites": "Lits et places au 31 décembre, par activité : médecine, chirurgie et obstétrique, lits d’hospitalisation complète et places d’hospitalisation partielle ; soins médicaux et de réadaptation, lits et places de l’ensemble de l’établissement ; psychiatrie, toutes disciplines, lits d’hospitalisation à temps plein et places d’hospitalisation de jour et de nuit ; soins de longue durée, lits. L’hospitalisation à domicile n’est pas comptée : sa table n’est publiée qu’à partir de la base 2023. La table des soins de suite et de réadaptation a pris le nom de soins médicaux et de réadaptation dans la dernière base, sans changement des variables reprises (tables et variables : page Sources et méthodes et dossier des sources).",
-          "bornes": "Pour que quelques valeurs extrêmes n’écrasent pas les autres, le dégradé est borné entre le cinquième et le quatre-vingt-quinzième centile des territoires affichés ; au-delà, la couleur sature. La valeur exacte de chaque territoire s’affiche au survol et dans le tableau.",
+          "bornes": "Pour que quelques valeurs extrêmes n’écrasent pas les autres, le dégradé est borné entre le cinquième et le quatre-vingt-quinzième centile des départements ; au-delà, la couleur sature ; la même échelle sert aux régions. La valeur exacte de chaque territoire s’affiche au survol et dans le tableau.",
           "choisir": "Cliquez un territoire de la carte pour afficher sa courbe et son tableau.",
           "mise_en_garde": "Un nombre d’établissements ne dit ni leur taille ni leur activité : un centre hospitalier universitaire et un petit centre de dialyse comptent chacun pour un. La population rapportée est celle qu’emploie la DREES pour les densités des médecins."
         }
@@ -616,6 +622,8 @@
       "reste_a_charge": {
         "titre": "Reste à charge des ménages",
         "nature": "Part de la CSBM · comptes de la santé (DREES)",
+        "dans_le_diagramme": "Le bloc « Ménages (reste à charge) », en bas de la colonne des financeurs des vues CSBM et DCSi : sa hauteur est la part de la dépense payée directement par les ménages, et ses flux montrent à quels offreurs elle va. Sa fiche détaille le reste à charge par poste.",
+        "dans_le_diagramme_a_valider": true,
         "definition": "Part de la CSBM que les ménages paient directement, une fois déduits les remboursements de la Sécurité sociale, de l’État et des organismes complémentaires.",
         "usages": "Mesurer l’accessibilité financière des soins ; suivre l’effet des réformes de prise en charge ; comparer le partage du financement entre la Sécurité sociale, les complémentaires et les ménages.",
         "comprend": [
@@ -641,6 +649,8 @@
       "importations": {
         "titre": "Importations de biens médicaux",
         "nature": "Estimation du site · calculée",
+        "dans_le_diagramme": "Pas de bloc propre : les importations sont comprises dans la destination « Biens et importations » de la vue CSBM, achats de biens médicaux par les offreurs. L’estimation applique à ces achats les parts importées des comptes nationaux.",
+        "dans_le_diagramme_a_valider": true,
         "definition": "Estimation de la valeur des biens médicaux consommés en France (médicaments, dispositifs, consommables) fabriqués à l’étranger.",
         "usages": "Donner un ordre de grandeur de la part de la dépense de santé qui rémunère une production étrangère ; éclairer les questions de souveraineté et d’approvisionnement.",
         "comprend": [

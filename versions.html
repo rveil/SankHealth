@@ -37,12 +37,26 @@
 <!-- debut-journal -->
 <section class="etape" id="etape-8" aria-labelledby="etape-8-titre">
 <h2 id="etape-8-titre">Étape 8 · Ergonomie et documentation <span class="statut officiel">en cours</span></h2>
-<p class="etape-periode">Du 14 au 20 décembre 2026 · 23 versions, de 0.69.0 à 0.81.0</p>
+<p class="etape-periode">Du 14 au 21 décembre 2026 · 24 versions, de 0.69.0 à 0.82.0</p>
 <p class="etape-resume">Boutons de l’en-tête, refonte des filtres et de l’affichage, revue d’ergonomie de la version 0.70 et ses suites, pages de documentation.</p>
 <details class="etape-detail" open>
-<summary>Détail des 23 versions</summary>
+<summary>Détail des 24 versions</summary>
+<section class="version" id="v0-82-0" aria-labelledby="v0-82-0-titre">
+  <h3 id="v0-82-0-titre">0.82.0 — 21 décembre 2026 <span class="statut officiel">version en ligne</span></h3>
+  <p>Fenêtre « i » au gabarit commun, documentation en bande collante, champ des répertoires corrigé (demandes de l’auteur).</p>
+  <ul>
+    <li><strong>Fenêtre « i »</strong> : rubriques dans un ordre commun (Définition, contexte, chiffres clés, évolution, comparaisons, détail, Sources), aux noms parlants, déclarées une seule fois (src/rubriques-info.js) pour la fenêtre, l’adresse et le Plan du site ; surtitre de la famille du bandeau ; « Pourquoi 3 agrégats ? » en Explication (schéma de recouvrement sous le texte) et Sources ; « Part des complémentaires » pour le reste à charge ; Évolution : courbe et tableau de ses chiffres ; « Méthode et sources » devient « Sources » ; anciennes adresses redirigées. Section « Dans le diagramme » pour cinq indicateurs, montants lus dans les données.</li>
+    <li><strong>Démographie des professionnels</strong> : en Tendance, plus de volet, le territoire choisi est mis en évidence ; en Effectif et Densité, axe vertical identique quel que soit le territoire ; échelle de couleurs commune aux départements et aux régions (aussi pour la densité des établissements).</li>
+    <li><strong>Documentation</strong> : titre et onglets en bande collante sur toute la largeur, sur le fond de la page, sous le bandeau blanc des pages ; menu des chapitres dessous, toujours visible ; arborescence commune page, onglets, chapitres, sections ; Lisez-moi, Limites, Plan du site et Contact en onglets ; menu du Glossaire en liste des sigles et termes (plus de lettres) ; recherche du Glossaire non collée au téléphone.</li>
+    <li><strong>Effectifs</strong> : d’après la note « Lisez-moi » de la DREES (p. 3-4), les professions à ordre (médecins, chirurgiens-dentistes, sages-femmes, pharmaciens, masseurs-kinésithérapeutes, pédicures-podologues) sont comptées en activité, les professions paramédicales sans ordre passées au RPPS en octobre 2024 (orthophonistes, orthoptistes…) en exercice ; libellés de champ et phrases sur les répertoires corrigés en conséquence (la 0.81 étendait à tort « en exercice » aux pédicures-podologues).</li>
+    <li><strong>Revenus avant cotisations</strong> : la tuile Professionnels et le Guide ne rangent plus les cotisations des libéraux dans les prélèvements obligatoires ; l’ancien lien vers « cotisations des libéraux » ouvre les revenus libéraux.</li>
+    <li><strong>Relecture</strong> : la marque « &lt;champ&gt;_a_valider » ne recopie que son champ dans le document de relecture.</li>
+    <li><strong>Tests</strong> : 964.</li>
+    <li><strong>À valider par l’auteur</strong> : 25 passages du document de relecture (dont « Dans le diagramme » et les phrases sur les répertoires) ; libellés de champ « en activité » / « en exercice » écrits dans src/effectifs.js, hors du document de relecture. Vidéo de présentation à réenregistrer à la fin des chantiers.</li>
+  </ul>
+</section>
 <section class="version" id="v0-81-0" aria-labelledby="v0-81-0-titre">
-  <h3 id="v0-81-0-titre">0.81.0 — 20 décembre 2026 <span class="statut officiel">version en ligne</span></h3>
+  <h3 id="v0-81-0-titre">0.81.0 — 20 décembre 2026</h3>
   <p>Revenus libéraux avant cotisations, retouches d’ergonomie, documentation en onglets et relecture (demandes de l’auteur).</p>
   <ul>
     <li><strong>Revenus libéraux avant cotisations</strong> : les cotisations sociales personnelles des libéraux sont rattachées à leurs revenus, comme les salaires bruts le sont pour les salariés ; la destination « cotisations des libéraux » disparaît ; le périmètre « Professionnels » et les prélèvements obligatoires changent en conséquence ; les repères DREES de revenu libéral moyen, nets de cotisations, portent un encart ; sous-titre « Professionnels » raccourci.</li>

@@ -116,6 +116,17 @@ test('un ancien lien vers « prelevements » ouvre le regroupement', () => {
   assert.equal(e.entite, 'agg_prelev');
 });
 
+test('un ancien lien vers « cot_liberaux » (0.51 à 0.80) ouvre les revenus libéraux', () => {
+  const e = lireEtat('?entite=cot_liberaux', modele);
+  assert.equal(e.entite, 'agg_revenus');
+});
+
+test('la tuile Professionnels ne range plus les cotisations des libéraux dans les prélèvements', () => {
+  const ncp = donnees.textes.bandeau.tuiles.professions.ne_comprend_pas.join(' ');
+  assert.doesNotMatch(ncp, /cotisations patronales et personnelles/);
+  assert.match(ncp, /celles des libéraux restent dans les salaires bruts et les revenus/);
+});
+
 test('la fiche des prélèvements précise que les salaires restent bruts', () => {
   for (const id of [...PO, 'agg_prelev']) {
     const n = { id, kind: 'dest', group: 'prelevements' };

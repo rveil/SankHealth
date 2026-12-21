@@ -87,7 +87,12 @@
     {
       "id": "prelevements",
       "vers": "agg_prelev",
-      "note": "Destination unique des prélèvements obligatoires jusqu’à la version 0.50 ; partagée depuis entre cotisations patronales, cotisations des libéraux et impôts et taxes."
+      "note": "Destination unique des prélèvements obligatoires jusqu’à la version 0.50 ; partagée ensuite entre cotisations patronales, cotisations des libéraux et impôts et taxes, puis, depuis la version 0.81, entre cotisations patronales et impôts et taxes."
+    },
+    {
+      "id": "cot_liberaux",
+      "vers": "agg_revenus",
+      "note": "Cotisations sociales personnelles des libéraux, destination à part de la version 0.51 à la version 0.80 ; rattachées depuis la version 0.81 aux revenus libéraux, comptés avant cotisations."
     }
   ],
   "intermediaires": [
