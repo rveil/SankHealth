@@ -9,6 +9,7 @@
 //
 // assemblerPlan est sans DOM (node --test) ; rendrePlan construit la page.
 
+import { RUBRIQUES as RUBRIQUES_DECLAREES } from '../rubriques-info.js';
 import { PERIMETRES, PANNEAUX_COLONNES, PANNEAUX_INFO, DEMO } from '../etat.js';
 import { PAGES_DOC } from './pages.js';
 
@@ -17,17 +18,8 @@ export const ONGLETS_FICHE = [
   { id: 'effectifs', libelle: 'Effectifs' }, { id: 'sources', libelle: 'Sources' },
 ];
 export const ONGLETS_EXPLORER = [{ id: 'rechercher', libelle: 'Rechercher' }, { id: 'arborescences', libelle: 'Arborescences' }, { id: 'questions', libelle: 'Questions' }];
-const DEF = { id: 'definition', libelle: 'Définition' }, EVO = { id: 'donnees', libelle: 'Évolution et contexte' }, SRC = { id: 'sources', libelle: 'Méthode et sources' };
-export const RUBRIQUES = {
-  csbm: [DEF, EVO, SRC],
-  ondam: [DEF, EVO, SRC],
-  dcsi: [DEF, EVO, { id: 'international', libelle: 'International' }, SRC],
-  pathologies: [DEF, { id: 'donnees', libelle: 'Données' }, SRC],
-  professions: [DEF, { id: 'remuneration', libelle: 'Rémunération' }, { id: 'demographie', libelle: 'Démographie' }, SRC],
-  etablissements: [DEF, { id: 'capacites', libelle: 'Établissements et capacités' }, { id: 'activite', libelle: 'Activité' }, SRC],
-  reste_a_charge: [DEF, { id: 'donnees', libelle: 'Données' }, { id: 'par_poste', libelle: 'Par poste et niveau de vie' }, SRC],
-  importations: [DEF, { id: 'donnees', libelle: 'Données' }, SRC],
-};
+// rubriques des fenêtres « i » : déclaration commune (version 0.81, src/rubriques-info.js)
+export const RUBRIQUES = Object.fromEntries(Object.entries(RUBRIQUES_DECLAREES).map(([k, l]) => [k, l.map(r => ({ id: r.id, libelle: r.libelle }))]));
 const COLONNES = { financeurs: 'Financeurs', modes: 'Modes de rémunération', offreurs: 'Offreurs de soins', intermediaires: 'Intermédiaires', destinations: 'Destinations' };
 // Libellés des tuiles d'indicateur clé (fenêtres « i » qui ne sont pas un périmètre ; depuis la version 0.80, Établissements en fait partie).
 const LIBELLES_TUILES = { etablissements: 'Établissements', reste_a_charge: 'Reste à charge', importations: 'Importations' };

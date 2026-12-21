@@ -9,13 +9,29 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import { RACINE } from './aides.mjs';
 import { SAUT, demarrer, ouvrir } from './navigateur.mjs';
+import { RUBRIQUES as DECLAREES, GABARIT, rubriqueNormalisee } from '../src/rubriques-info.js';
 
 const AXE = path.join(RACINE, 'tests/outils/axe/axe.min.js');
-const RUBRIQUES = {
-  csbm: ['definition', 'donnees', 'sources'], ondam: ['definition', 'donnees', 'sources'], dcsi: ['definition', 'donnees', 'international', 'sources'],
-  pathologies: ['definition', 'donnees', 'sources'], professions: ['definition', 'remuneration', 'demographie', 'sources'],
-  etablissements: ['definition', 'capacites', 'activite', 'sources'], reste_a_charge: ['definition', 'donnees', 'par_poste', 'sources'], importations: ['definition', 'donnees', 'sources'],
-};
+// version 0.81 : rubriques déclarées une fois (src/rubriques-info.js), gabarit commun et noms parlants
+const RUBRIQUES = Object.fromEntries(Object.entries(DECLAREES).map(([k, l]) => [k, l.map(r => r.id)]));
+const FAMILLES = { agregats: 'Par agrégats de dépenses', csbm: 'Par agrégats de dépenses', ondam: 'Par agrégats de dépenses', dcsi: 'Par agrégats de dépenses', pathologies: 'Par finalités', professions: 'Par métier', reste_a_charge: 'Autres indicateurs clés', importations: 'Autres indicateurs clés', etablissements: 'Autres indicateurs clés' };
+
+test('gabarit : ordre commun, première rubrique « Définition » (« Explication » pour les trois agrégats), dernière « Sources », redirections', () => {
+  for (const [tuile, l] of Object.entries(DECLAREES)) {
+    const places = l.map(r => GABARIT.indexOf(r.place));
+    assert.ok(places.every((p, i) => p >= 0 && (!i || p >= places[i - 1])), `${tuile} : ordre du gabarit (${l.map(r => r.place)})`);
+    assert.equal(l[0].place, 'definition', tuile);
+    assert.equal(l[0].libelle, tuile === 'agregats' ? 'Explication' : 'Définition', tuile);
+    assert.deepEqual(l.at(-1), { id: 'sources', libelle: 'Sources', place: 'sources' }, tuile);
+    assert.equal(new Set(l.map(r => r.id)).size, l.length, `${tuile} : identifiants uniques`);
+  }
+  // anciennes adresses : la rubrique qui porte désormais leur contenu ; inconnue : ignorée
+  for (const [tuile, ancien, nouveau] of [['csbm', 'donnees', 'financement'], ['ondam', 'donnees', 'evolution'], ['dcsi', 'donnees', 'evolution'], ['pathologies', 'donnees', 'repartition'],
+    ['reste_a_charge', 'donnees', 'distribution'], ['importations', 'donnees', 'evolution'], ['agregats', 'definition', 'explication'], ['agregats', 'recouvrement', 'explication'], ['professions', 'demographie', 'demographie'], ['csbm', 'inconnue', null]]) {
+    assert.equal(rubriqueNormalisee(tuile, ancien), nouveau, `${tuile} ${ancien}`);
+  }
+});
+
 const OUTILS_COULEUR = `
   window.__rgb = c => { const n = c.match(/[\\d.]+/g).map(Number); const srgb = /color\\(srgb/.test(c); return n.slice(0, 3).map(v => srgb ? v * 255 : v); };
   window.__lum = c => { const [r, g, b] = __rgb(c).map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
@@ -33,7 +49,9 @@ test('fenêtre « i » : rubriques, colonne des indicateurs, accès, lisibilité
         await page.getByRole('dialog').waitFor();
         const liste = await page.locator('.hf-info-rubriques [role="tab"]').evaluateAll(l => l.map(b => b.dataset.infoRubrique));
         assert.deepEqual(liste, ids, `${tuile} : rubriques`);
-        assert.equal(await page.locator('[data-info-rubrique="definition"]').getAttribute('aria-selected'), 'true', `${tuile} : ouverture sur « Définition »`);
+        assert.equal(await page.locator(`[data-info-rubrique="${ids[0]}"]`).getAttribute('aria-selected'), 'true', `${tuile} : ouverture sur la première rubrique`);
+        // surtitre : la famille du bandeau (décision de l'auteur, 0.81)
+        assert.equal(await page.locator('[data-surtitre]').textContent(), FAMILLES[tuile], `${tuile} : surtitre`);
         for (const id of ids) {
           await page.locator(`[data-info-rubrique="${id}"]`).click();
           await page.waitForFunction(r => new URLSearchParams(location.search).get('rubrique') === r, id);
@@ -43,8 +61,14 @@ test('fenêtre « i » : rubriques, colonne des indicateurs, accès, lisibilité
           // les cartes lisent leurs données à la demande : on attend le contenu
           await page.waitForFunction(() => document.querySelector('#hf-info-panneau').textContent.trim().length > 40, null, { timeout: 15000 }).catch(() => {});
           assert.ok((await p.textContent()).trim().length > 40, `${tuile} › ${id} : contenu`);
+          // seuil de découpage (0.81) : 1 400 px au plus, volets fermés
+          const h = await p.evaluate(c => { const k = [...c.children].filter(e => e.getClientRects().length); return k.length ? Math.max(...k.map(e => e.getBoundingClientRect().bottom)) - k[0].getBoundingClientRect().top : 0; });
+          assert.ok(h <= 1400, `${tuile} › ${id} : ${Math.round(h)} px`);
+          // « Évolution » : courbe et tableau des chiffres
+          if (id === 'evolution' && tuile !== 'importations') assert.ok(await p.locator('svg.hf-courbe').count() && await p.locator('[data-evolution-tableau] tbody tr').count() >= 3, `${tuile} : courbe et tableau`);
+          if (id === 'evolution' && tuile === 'importations') assert.ok(await p.locator('details[open] table').count(), 'importations : tableau ouvert');
         }
-        // « Méthode et sources » : sources et lien de signalement
+        // « Sources » : sources (et lien de signalement)
         assert.ok(await page.locator('#hf-info-panneau .sources').count(), `${tuile} : sources`);
       }
       // adresse directe et rubrique inconnue (repli sur la première)
@@ -54,6 +78,13 @@ test('fenêtre « i » : rubriques, colonne des indicateurs, accès, lisibilité
       await page.goto(`${env.adresse}?panneau=info-csbm&rubrique=inconnue`);
       await page.getByRole('dialog').waitFor();
       assert.equal(await page.locator('#hf-info-panneau').getAttribute('data-rubrique'), 'definition');
+      // redirection d'une ancienne adresse : la rubrique et l'adresse suivent
+      await page.goto(`${env.adresse}?panneau=info-ondam&rubrique=donnees`);
+      await page.getByRole('dialog').waitFor();
+      assert.equal(await page.locator('#hf-info-panneau').getAttribute('data-rubrique'), 'evolution');
+      await page.goto(`${env.adresse}?panneau=info-agregats&rubrique=definition`);
+      await page.getByRole('dialog').waitFor();
+      assert.equal(await page.locator('#hf-info-panneau').getAttribute('data-rubrique'), 'explication');
       assert.deepEqual(journal.erreurs, []);
       await contexte.close();
     });
@@ -71,7 +102,7 @@ test('fenêtre « i » : rubriques, colonne des indicateurs, accès, lisibilité
       await page.waitForFunction(() => new URLSearchParams(location.search).get('panneau') === 'info-csbm');
       await page.locator('[data-info-rubrique="definition"]').focus();
       await page.keyboard.press('ArrowRight');
-      assert.equal(await page.evaluate(() => document.activeElement.dataset.infoRubrique), 'donnees');
+      assert.equal(await page.evaluate(() => document.activeElement.dataset.infoRubrique), 'financement');
       await page.keyboard.press('End');
       assert.equal(await page.evaluate(() => document.activeElement.dataset.infoRubrique), 'sources');
       // changer d'indicateur ramène à « Définition »

@@ -3,7 +3,7 @@
 // - extraireMarques(racine) : tous les passages marqués à valider du site :
 //   · données (data/*.json) : clés « a_valider » (l'objet et ses textes, hors
 //     objets imbriqués qui portent leur propre marque), « libelle_a_valider »
-//     (libellé et nom court), « sous_titre_a_valider » (sous-titre) ;
+//     (libellé et nom court), « sous_titre_a_valider » (sous-titre), « <champ>_a_valider » (ce champ seul) ;
 //   · pages (*.html) : éléments « data-a-valider » (leur contenu HTML) et notes
 //     « Ce texte est provisoire » (class="note provisoire"), qui valent pour la page.
 // - genererDocument(marques, ancien) : docs/relecture-a-valider.md, rangé par
@@ -148,6 +148,8 @@ function marquesDonnees(racine) {
         const champs = [];
         if (k === 'libelle_a_valider') for (const c of ['libelle', 'court']) { if (typeof o[c] === 'string') champs.push({ champ: [c], texte: o[c] }); }
         else if (k === 'sous_titre_a_valider') { if (typeof o.sous_titre === 'string') champs.push({ champ: ['sous_titre'], texte: o.sous_titre }); }
+        // « <champ>_a_valider » (version 0.82, par exemple « dans_le_diagramme_a_valider ») : ce seul champ
+        else if (k !== 'a_valider' && typeof o[k.slice(0, -'_a_valider'.length)] === 'string') { const c = k.slice(0, -'_a_valider'.length); champs.push({ champ: [c], texte: o[c] }); }
         else textesDe(o, [], champs);
         res.push({ id: { f: fichier, p: chemin, m: k }, fichier, chemin, marque: k, objet: o, champs, donnees: d });
       }
@@ -247,7 +249,7 @@ export function genererDocument(marques, ancien = '', version = '') {
   for (const m of marques) parGroupe.get(emplacement(m).groupe).push(m);
   const l = [];
   l.push('# Relecture des textes à valider', '');
-  l.push(`Document de relecture${version ? ` de la version ${version}` : ''}, produit par \`node outils/relecture.mjs --ecrire\` à partir des marques du site (données \`a_valider\`, \`libelle_a_valider\`, \`sous_titre_a_valider\` ; pages \`data-a-valider\` et notes « texte provisoire »). ${marques.length} passages.`, '');
+  l.push(`Document de relecture${version ? ` de la version ${version}` : ''}, produit par \`node outils/relecture.mjs --ecrire\` à partir des marques du site (données \`a_valider\`, \`libelle_a_valider\`, \`sous_titre_a_valider\`, \`<champ>_a_valider\` ; pages \`data-a-valider\` et notes « texte provisoire »). ${marques.length} passages.`, '');
   l.push('Mode d’emploi :', '');
   l.push('1. Pour valider un passage tel quel, cocher sa case : `- [x] validé`.');
   l.push('2. Pour le corriger, écrire le texte corrigé, en entier, dans le bloc « correction » du texte concerné, et cocher la case si le passage est validé après correction. Un bloc laissé vide ne change rien.');

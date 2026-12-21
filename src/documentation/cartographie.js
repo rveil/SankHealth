@@ -55,7 +55,7 @@ export function emplacementDe(chemin, donnees) {
     }
     case 'emploi': return { cle: 'colonne-destinations', libelle: 'Colonne « Destinations » (emploi des ressources)', adresse: 'index.html?panneau=colonne-destinations' };
     case 'perspective': return ['population', 'pib', 'ipc'].includes(p[1])
-      ? { cle: 'bandeau', libelle: 'Bandeau (part du PIB, par habitant) et courbes d’évolution', adresse: 'index.html?panneau=info-csbm&rubrique=donnees' }
+      ? { cle: 'bandeau', libelle: 'Bandeau (part du PIB, par habitant) et courbes d’évolution', adresse: 'index.html?panneau=info-csbm&rubrique=evolution' }
       : { cle: 'fiches-detail', libelle: 'Fiches, onglet « Détail » (mise en perspective)', adresse: 'index.html?entite=agg_med' };
     case 'organismes': {
       const O = donnees.organismes || {};
@@ -85,7 +85,7 @@ export function emplacementDe(chemin, donnees) {
 const FICHIERS_TEXTES = {
   textes: ['textes', 'Textes des fiches et des limites', 'index.html?entite=agg_med'],
   nomenclature: ['textes', 'Définitions des périmètres (fenêtres « i »)', 'index.html?panneau=info-csbm&rubrique=definition'],
-  contexte: ['textes', 'Fenêtres « i » du bandeau', 'index.html?panneau=info-csbm&rubrique=donnees'],
+  contexte: ['textes', 'Fenêtres « i » du bandeau', 'index.html?panneau=info-csbm&rubrique=financement'],
   glossaire: ['textes', 'Glossaire', 'glossaire.html'],
   parcours: ['textes', 'Démo et thématiques', 'index.html?panneau=parcours'],
   organismes: ['textes', 'Explorer, organismes', 'index.html?panneau=explorer'],

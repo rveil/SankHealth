@@ -56,6 +56,7 @@
 //
 // Module sans dépendance au navigateur (testable par node --test).
 
+import { rubriqueNormalisee } from './rubriques-info.js';
 import { videoDisponible } from './video.js';
 
 // Fenêtres de l'adresse. La fiche n'en est plus une (0.22.0) : elle suit la
@@ -311,8 +312,9 @@ export function lireEtat(chaine, modele, parcours = [], organismes = []) {
   if (panneau === 'video' && !videoDisponible()) e.panneau = null;
   else if (PANNEAUX.includes(panneau)) e.panneau = panneau;
   if (versEtablissements && !e.panneau) e.panneau = 'info-etablissements';
-  // rubrique de la fenêtre « i » (version 0.79.0 : « rubrique=demographie ») ; vérifiée par la fenêtre
-  if (e.panneau && PANNEAUX_INFO.includes(e.panneau) && /^[a-z_]{2,30}$/.test(p.get('rubrique') || '')) e.rubrique = p.get('rubrique');
+  // rubrique de la fenêtre « i » (version 0.79.0 : « rubrique=demographie ») ; version 0.81 : vérifiée ici, les
+  // anciennes rubriques redirigées vers celle qui porte leur contenu (src/rubriques-info.js), les inconnues ignorées
+  if (e.panneau && PANNEAUX_INFO.includes(e.panneau) && /^[a-z_]{2,30}$/.test(p.get('rubrique') || '')) e.rubrique = rubriqueNormalisee(e.panneau.slice(5), p.get('rubrique'));
   // vue « Pathologies » : seuls ses blocs ; ailleurs, aucun des siens
   if (e.entite && !e.entite.startsWith('perimetre.') && (e.perimetre === 'pathologies') !== estBlocPathologie(modele, e.entite)) e.entite = null;
   // vue « Professions » : ses blocs n'existent qu'en elle ; les destinations n'y existent pas

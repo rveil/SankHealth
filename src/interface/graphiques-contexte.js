@@ -57,7 +57,7 @@ class Mesure extends Component {
 }
 
 // Figure commune : titre-message, lecture et statut, SVG, légende éventuelle, note, tableau.
-function Figure({ id, titre, statut, lecture, legende, dessin, avant, apres, tableau, note, classe }) {
+function Figure({ id, titre, statut, lecture, legende, dessin, avant, apres, tableau, note, classe, ouvert = false }) {
   return html`<figure class=${'hf-graphique' + (classe ? ' ' + classe : '')} aria-labelledby=${id + '-titre'}>
     <figcaption>
       <span class="hf-graphique-titre" id=${id + '-titre'}>${exposants(titre)}</span>
@@ -68,7 +68,7 @@ function Figure({ id, titre, statut, lecture, legende, dessin, avant, apres, tab
     ${legende && legende.length ? html`<ul class="hf-graphique-legende" aria-hidden="true">${legende.map(l => html`<li key=${l.classe + l.libelle}><span class=${'pastille ' + l.classe}></span>${l.libelle}</li>`)}</ul>` : null}
     ${apres || null}
     ${note ? html`<p class="hf-graphique-note">${note}</p>` : null}
-    ${tableau ? html`<details class="hf-graphique-donnees">
+    ${tableau ? html`<details class="hf-graphique-donnees" open=${ouvert}>
       <summary>Voir les données</summary>
       <div class="hf-graphique-tableau" tabindex="0" role="region" aria-label=${'Données : ' + titre}><table>
         <caption class="hf-invisible">${titre}</caption>
@@ -305,7 +305,8 @@ const colonnes = (n, L, G = 2) => {
   const pas = (L - G - 2) / (n + 0.6);
   return { pas, cx: i => G + (i + (i === n - 1 ? 0.6 : 0)) * pas + pas / 2 };
 };
-export function GraphiquesDeciles({ r, textes, messages, id = 'hf-g-deciles' }) {
+// parties (fenêtre « i », 0.81) : figures à afficher, parmi revenu, euros et dispersion
+export function GraphiquesDeciles({ r, textes, messages, id = 'hf-g-deciles', parties = ['revenu', 'euros', 'dispersion'] }) {
   const n = r.revenu.length, M = messages;
   // 1. primes et reste à charge après complémentaire, en % du revenu
   const dessin1 = L => {
@@ -352,14 +353,14 @@ export function GraphiquesDeciles({ r, textes, messages, id = 'hf-g-deciles' }) 
   };
   const avecAnnee = m => ({ ...m, annee: r.annee });
   return html`<div class="hf-graphiques">
-    <${Figure} id=${id} titre=${remplir(textes.titre, avecAnnee(M.revenu))} statut=${r.prov.revenu.statut} lecture=${textes.lecture} dessin=${dessin1}
+    ${parties.includes('revenu') ? html`<${Figure} id=${id} titre=${remplir(textes.titre, avecAnnee(M.revenu))} statut=${r.prov.revenu.statut} lecture=${textes.lecture} dessin=${dessin1}
       legende=${[{ classe: 'g-menages', libelle: 'Reste à charge après complémentaire' }, { classe: 'g-neutre-2', libelle: 'Primes des complémentaires' }]}
       note=${'Reste à charge en part du revenu lu sur le graphique publié (non étiqueté), au centième de point près. ' + textes.mise_en_garde}
-      tableau=${{ entetes: ['Dixième de niveau de vie', 'Primes', 'Reste à charge', 'Total'], lignes: r.revenu.map(l => [l.libelle, points(l.primes), points(l.rac, 2), points(l.primes + l.rac)]) }} />
-    <${Figure} id=${id + '-e'} titre=${remplir(textes.titre_euros, avecAnnee(M.euros))} statut=${r.prov.euros.statut} lecture=${textes.lecture_euros} dessin=${dessin2}
+      tableau=${{ entetes: ['Dixième de niveau de vie', 'Primes', 'Reste à charge', 'Total'], lignes: r.revenu.map(l => [l.libelle, points(l.primes), points(l.rac, 2), points(l.primes + l.rac)]) }} />` : null}
+    ${parties.includes('euros') ? html`<${Figure} id=${id + '-e'} titre=${remplir(textes.titre_euros, avecAnnee(M.euros))} statut=${r.prov.euros.statut} lecture=${textes.lecture_euros} dessin=${dessin2}
       legende=${[{ classe: 'g-neutre-2', libelle: 'Avant complémentaire (après assurance maladie obligatoire)' }, { classe: 'g-menages', libelle: 'Après complémentaire' }]}
-      tableau=${{ entetes: ['Dixième de niveau de vie', 'Avant complémentaire', 'Après complémentaire'], lignes: r.euros.map(l => [l.libelle, `${l.avantAmc}${ESPACE}€`, `${l.apresAmc}${ESPACE}€`]) }} />
-    ${M.dispersion ? html`<${Figure} id=${id + '-d'} titre=${remplir(textes.titre_dispersion, avecAnnee(M.dispersion))} statut=${r.prov.dispersion.statut} lecture=${textes.lecture_dispersion} dessin=${dessin3}
+      tableau=${{ entetes: ['Dixième de niveau de vie', 'Avant complémentaire', 'Après complémentaire'], lignes: r.euros.map(l => [l.libelle, `${l.avantAmc}${ESPACE}€`, `${l.apresAmc}${ESPACE}€`]) }} />` : null}
+    ${M.dispersion && parties.includes('dispersion') ? html`<${Figure} id=${id + '-d'} titre=${remplir(textes.titre_dispersion, avecAnnee(M.dispersion))} statut=${r.prov.dispersion.statut} lecture=${textes.lecture_dispersion} dessin=${dessin3}
       tableau=${{ entetes: ['Dixième de taux d’effort', 'Effort total'], lignes: r.dispersion.map(l => [l.libelle, points(l.valeur)]) }} />` : null}
   </div>`;
 }
@@ -377,7 +378,8 @@ const etiquetteAnnee = (l, actif, pas) => l.repere || actif || (pas > 30 ? true 
 // Ordonnée du libellé d'une année : 2000 et 2010, côte à côte, décalés quand la place manque.
 const yAnnee = (l, pas, H) => (l.repere && pas < 36 && l.annee === 2000 ? H - 15 : H - 4);
 const anneeCourte = (l, actif, pas) => (pas > 30 || l.repere || actif ? l.annee : String(l.annee).slice(2));
-export function GraphiqueBalance({ b, textes, annee, message, id = 'hf-g-balance' }) {
+// parties (fenêtre « i », 0.81) : « sante » (évolution du solde, tableau ouvert) et « total » (ensemble des biens)
+export function GraphiqueBalance({ b, textes, annee, message, id = 'hf-g-balance', parties = ['sante', 'total'], tableauOuvert = false }) {
   const lignes = b.lignes;
   const large = L => L >= 600;
   // panneau 1 : soldes par poste (barres empilées autour de zéro) et solde santé (ligne)
@@ -446,12 +448,12 @@ export function GraphiqueBalance({ b, textes, annee, message, id = 'hf-g-balance
   const titre = message.debut ? remplir(textes.titre, message) : remplir(textes.titre_repli, message);
   const legende = [...b.postes.map(p => ({ classe: CLASSES_POSTES[p.id], libelle: `${p.court} (${p.nomenclature})` })), { classe: 'g-point-legende', libelle: 'Solde de l’ensemble des produits de santé' }];
   return html`<div class="hf-graphiques">
-    <${Figure} id=${id} titre=${titre} statut=${b.prov.statut} lecture=${remplir(textes.lecture, { debut: b.debut, fin: b.fin })} dessin=${dessin1}
+    ${parties.includes('sante') ? html`<${Figure} id=${id} titre=${titre} statut=${b.prov.statut} ouvert=${tableauOuvert} lecture=${remplir(textes.lecture, { debut: b.debut, fin: b.fin })} dessin=${dessin1}
       legende=${legende}
       note=${`2000 et 2010 : repères de l’analyse annuelle des douanes ; ${b.debut} à ${b.fin} : séries annuelles. ` + textes.mise_en_garde}
-      tableau=${{ entetes: ['Année', ...b.postes.map(p => p.court), 'Ensemble santé', 'Ensemble des biens'], lignes: b.lignes.map(l => [String(l.annee), ...b.postes.map(p => solde(l.postes[p.id])), solde(l.sante), solde(l.total)]) }} />
-    <${Figure} id=${id + '-t'} titre=${remplir(textes.titre_total, message)} statut=${b.prov.statut} dessin=${dessin2} classe="hf-graphique-second"
-      lecture=${textes.lecture_total} />
+      tableau=${{ entetes: ['Année', ...b.postes.map(p => p.court), 'Ensemble santé', 'Ensemble des biens'], lignes: b.lignes.map(l => [String(l.annee), ...b.postes.map(p => solde(l.postes[p.id])), solde(l.sante), solde(l.total)]) }} />` : null}
+    ${parties.includes('total') ? html`<${Figure} id=${id + '-t'} titre=${remplir(textes.titre_total, message)} statut=${b.prov.statut} dessin=${dessin2} classe=${parties.includes('sante') ? 'hf-graphique-second' : ''}
+      lecture=${textes.lecture_total} />` : null}
   </div>`;
 }
 

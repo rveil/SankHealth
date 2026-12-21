@@ -94,7 +94,15 @@ export function donneesCarte(carte, choix = {}, anneeVue = null) {
     return t == null ? null : c.reference === 'france' && tFrance != null ? t - tFrance : t;
   };
   const territoires = Object.entries(fond).map(([code, t]) => ({ code, nom: t.nom, valeur: valeurCarte(code) }));
-  const valeurs = territoires.map(t => t.valeur);
+  // échelle de couleurs unique pour les départements et les régions (retouche de l'auteur, 0.81) : les
+  // bornes sont calculées sur les départements (niveau le plus fin), pour l'indicateur, la profession, le
+  // mode et la période, puis appliquées telles quelles aux régions (moyennes : une partie de l'échelle)
+  const valeurCarteDe = (niveau, code) => {
+    if (c.indicateur !== 'tendance') return valeurDe(p, c.indicateur, c.mode, niveau, c.fin, code);
+    const t = tendanceDe(niveau, code);
+    return t == null ? null : c.reference === 'france' && tFrance != null ? t - tFrance : t;
+  };
+  const valeurs = c.indicateur === 'effectif' ? territoires.map(t => t.valeur) : Object.keys(carte.fond.departements).map(code => valeurCarteDe('departements', code));
   // échelle : dégradé continu borné aux centiles (densité, tendance) ; cercles proportionnels (effectif)
   let echelle;
   if (c.indicateur === 'tendance') {
@@ -123,6 +131,17 @@ export function donneesCarte(carte, choix = {}, anneeVue = null) {
   const indicCourbe = c.indicateur === 'effectif' ? 'effectif' : 'densite';
   const annees = c.annees.filter(a => a >= c.debut && a <= c.fin);
   const serie = (niveau, code) => annees.map(a => ({ annee: a, valeur: valeurDe(p, indicCourbe, c.mode, niveau, a, code) })).filter(x => x.valeur != null);
+  // axe vertical commun (retouche de l'auteur, 0.81) : bornes calculées une fois sur tous les territoires du
+  // découpage et la France entière, pour l'indicateur, le mode et la période ; le territoire choisi ne change
+  // pas l'échelle. Effectif avec un territoire : base 100 au début de la période, bornes sur toutes les séries
+  const bornesCourbe = base100 => {
+    const vs = [];
+    for (const [niveau, code] of [['france', 'FR'], ...Object.keys(fond).map(k => [c.niveau, k])]) {
+      const s = serie(niveau, code);
+      for (const x of s) vs.push(base100 ? 100 * x.valeur / s[0].valeur : x.valeur);
+    }
+    return vs.length ? [Math.min(...vs), Math.max(...vs)] : null;
+  };
   const nomTerritoire = c.territoire ? fond[c.territoire].nom : 'France entière';
   // tableau : années × modes, pour le territoire choisi (France entière par défaut)
   const [nivT, codeT] = c.territoire ? [c.niveau, c.territoire] : ['france', 'FR'];
@@ -136,7 +155,8 @@ export function donneesCarte(carte, choix = {}, anneeVue = null) {
     ...c, format: c.indicateur === 'tendance' && c.reference === 'france' ? 'ecart' : c.indicateur, libelle: p.libelle, libelleMode: L[c.mode], libellesModes: L, territoires, tableauCarte: tri, echelle,
     dateFin: auDate(c.fin, c.situation), dateDebut: auDate(c.debut, c.situation),
     france: c.indicateur === 'tendance' ? tFrance : valeurDe(p, c.indicateur, c.mode, 'france', c.fin, 'FR'),
-    courbe: { indicateur: indicCourbe, france: serie('france', 'FR'), territoire: c.territoire ? { nom: nomTerritoire, points: serie(c.niveau, c.territoire) } : null },
+    courbe: { indicateur: indicCourbe, france: serie('france', 'FR'), territoire: c.territoire ? { nom: nomTerritoire, points: serie(c.niveau, c.territoire) } : null,
+      bornes: c.indicateur === 'tendance' ? null : bornesCourbe(indicCourbe === 'effectif' && !!c.territoire) },
     tableau, ruptures: p.ruptures || [], nomTerritoire,
     sansDonnee: territoires.filter(t => t.valeur == null).map(t => t.nom),
     statut: enr ? enr.statut : null, source: enr ? enr.source : null, referenceSource: enr ? enr.reference : null, methode: enr ? enr.methode || null : null,
@@ -293,7 +313,9 @@ export function donneesEtablissements(carte, choix = {}, anneeVue = null) {
     const m = arrondiLisible(max);
     echelle = { type: 'cercles', max, reperes: [m, arrondiLisible(m / 4), arrondiLisible(m / 16)].filter((v, i, a) => v > 0 && a.indexOf(v) === i) };
   } else {
-    echelle = { type: 'sequentiel', min: centile(vals, CENTILES[0]), max: centile(vals, CENTILES[1]) };
+    // échelle unique pour les départements et les régions (0.81) : bornes calculées sur les départements
+    const valsDep = Object.keys(carte.fond.departements).map(code => valeur(c.categorie, 'departements', c.fin, code));
+    echelle = { type: 'sequentiel', min: centile(valsDep, CENTILES[0]), max: centile(valsDep, CENTILES[1]) };
     echelle.graduations = [echelle.min, (echelle.min + echelle.max) / 2, echelle.max].map(v => ({ valeur: v, texte: nf1(v) }));
   }
   for (const t of territoires) {
