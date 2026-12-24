@@ -112,7 +112,7 @@ test('fiche des professions (lot 3) : nature, texte, repères publiés, sources'
   for (const id of ids) {
     const f = ficheMetier(modele, donnees, id);
     assert.ok(f && f.nature && f.role, id);
-    assert.ok(f.aValider, id);
+    assert.ok(!f.aValider, `${id} : validé par l’auteur`);
     for (const s of f.sources) assert.ok(donnees.sources.sources[s], `${id} : source ${s}`);
     for (const l of f.lignes) assert.doesNotMatch(l.texte + l.note, /NaN|undefined/, id);
   }
