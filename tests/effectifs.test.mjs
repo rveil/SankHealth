@@ -528,7 +528,7 @@ test('onglet Effectifs : unité dans l’en-tête quand elle est commune, colonn
 
 test('champ des répertoires (note « Lisez-moi » de la DREES) : ADELI, paramédicaux en exercice, professions à ordre, une fois par onglet', () => {
   const C = donnees.effectifs.champs_repertoires;
-  assert.equal(C.a_valider, true, 'textes à valider par l’auteur');
+  assert.equal(C.a_valider, undefined, 'validé par l’auteur (relecture de la 0.82)');
   const extrait = fs.readFileSync(path.join(RACINE, 'sources/drees-professions/drees-lisez-moi-demographie-ps-extrait.txt'), 'utf8');
   assert.match(extrait, /moins de 62 ans/);
   assert.match(extrait, /en exercice, et non plus en activité/);

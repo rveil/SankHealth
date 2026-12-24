@@ -442,8 +442,7 @@
             "isoler": true,
             "detailler": true
           },
-          "texte": "Les revenus libéraux ({revenus}) sont les recettes des professionnels moins leurs charges professionnelles, avant cotisations sociales personnelles et impôt sur le revenu, comme les salaires sont comptés bruts : ce n’est pas une dépense de soins par professionnel. Le zoom les décompose par profession.",
-          "a_valider": true
+          "texte": "Les revenus libéraux ({revenus}) sont ce qui reste aux professionnels une fois payées les charges de leur activité : loyer, salariés, matériel. Ils doivent encore payer dessus leurs cotisations sociales personnelles et leur impôt sur le revenu. Les salaires sont comptés de la même façon : bruts. Le zoom détaille ces revenus par profession."
         },
         {
           "titre": "Les prélèvements obligatoires",
@@ -452,8 +451,7 @@
             "isoler": true,
             "detailler": true
           },
-          "texte": "Les prélèvements obligatoires ({prelev}) se décomposent en cotisations patronales ({cot_employeurs}) et impôts et taxes ({impots}), dont environ {hop_impots} versés par les hôpitaux publics et les ESPIC, surtout au titre de la taxe sur les salaires. Les cotisations personnelles des libéraux restent dans leurs revenus, comme les cotisations salariales dans les salaires bruts.",
-          "a_valider": true
+          "texte": "Les prélèvements obligatoires ({prelev}) se décomposent en cotisations patronales ({cot_employeurs}) et impôts et taxes ({impots}), dont environ {hop_impots} versés par les hôpitaux publics et les ESPIC, surtout au titre de la taxe sur les salaires. Les cotisations personnelles des libéraux restent dans leurs revenus, comme les cotisations salariales dans les salaires bruts."
         },
         {
           "titre": "Biens et importations",
@@ -1297,8 +1295,7 @@
             "isoler": true,
             "detailler": true
           },
-          "texte": "Le zoom sur les prélèvements obligatoires ({prelev}) les décompose : cotisations patronales ({cot_employeurs}), impôts et taxes ({impots}). Les salaires restent bruts : les cotisations salariales et la CSG sont comptées avec eux ; de même, les revenus libéraux sont comptés avant cotisations sociales personnelles.",
-          "a_valider": true
+          "texte": "Le zoom sur les prélèvements obligatoires ({prelev}) les décompose : cotisations patronales ({cot_employeurs}), impôts et taxes ({impots}). Les salaires restent bruts : les cotisations salariales et la CSG sont comptées avec eux ; de même, les revenus libéraux sont comptés avant cotisations sociales personnelles."
         }
       ]
     },

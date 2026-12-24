@@ -83,11 +83,9 @@
       "id": "professions",
       "libelle": "Professionnels",
       "nom_complet": "Rémunération des professionnels de la CSBM, par métier",
-      "note": "Salaires versés et revenus libéraux tirés des honoraires des professionnels de la CSBM ({montant} en {annee}, soit {part} de la CSBM), par métier : mêmes montants que les destinations « Salaires » et « Revenus libéraux », quels que soient le statut, le lieu et le mode d’exercice, en partie par estimation. Le diagramme ne montre que cette rémunération : à gauche, la part de chaque financeur et de chaque offreur qui y va, au prorata.",
+      "note": "Salaires bruts et revenus libéraux avant cotisations des professionnels de la CSBM ({montant} en {annee}, soit {part} de la CSBM), par métier : mêmes montants que les destinations « Salaires » et « Revenus libéraux », quels que soient le statut, le lieu et le mode d’exercice, en partie par estimation. Le diagramme ne montre que cette rémunération : à gauche, la part de chaque financeur et de chaque offreur qui y va, au prorata.",
       "sous_titre": "Salaires bruts et revenus libéraux avant cotisations, par métier.",
-      "sous_titre_a_valider": true,
-      "indicateur": "Rémunération par métier",
-      "a_valider": true
+      "indicateur": "Rémunération par métier"
     }
   ],
   "professions": [

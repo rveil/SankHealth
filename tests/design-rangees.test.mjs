@@ -63,7 +63,7 @@ test('rangées du haut : sous-titre, consigne, état de la vue, contours, bandea
         await page.getByRole('dialog').waitFor();
         assert.equal(await page.locator('[data-info-onglet="professions"]').getAttribute('aria-selected'), 'true', sel);
         assert.equal(await page.locator('[data-info-rubrique="definition"]').getAttribute('aria-selected'), 'true', sel);
-        assert.match(await page.locator('.hf-info-perimetre').textContent(), /Salaires versés et revenus libéraux tirés des honoraires des professionnels de la CSBM[\s\S]*\(\d+.+Md€\sen\s\d{4}/);
+        assert.match(await page.locator('.hf-info-perimetre').textContent(), /Salaires bruts et revenus libéraux avant cotisations des professionnels de la CSBM[\s\S]*\(\d+.+Md€\sen\s\d{4}/);
         await page.keyboard.press('Escape');
         await page.getByRole('dialog').waitFor({ state: 'detached' });
       }

@@ -3577,11 +3577,10 @@
     "textes": {"meme_entite": "Même entité juridique que le montant de cette fiche, toutes activités comprises."}
   },
   "champs_repertoires": {
-    "adeli": "L’ADELI ne retient que les professionnels de moins de 62 ans, pour limiter l’effet des cessations d’activité non déclarées.",
+    "adeli": "Pour l’ADELI, la DREES ne retient que les professionnels de moins de 62 ans, pour limiter l’effet des cessations d’activité non déclarées.",
     "rpps_sans_ordre": "Pour les professions paramédicales sans ordre professionnel, passées de l’ADELI au RPPS en octobre 2024, le RPPS compte les professionnels en exercice, et non plus en activité : l’effectif est plus élevé. Les professions à ordre (pédicures-podologues, masseurs-kinésithérapeutes…) restent comptées en activité.",
     "rpps_ordres": "Remplaçants compris ; hors bénévoles, étudiants, internes et docteurs juniors, et praticiens du seul service de santé des armées.",
     "rupture": "Rupture de série : à cette date, le RPPS remplace le répertoire ADELI pour cette profession ; l’écart avec l’année précédente n’est pas une évolution.",
-    "rupture_sans_ordre": "Rupture de série : à cette date, le RPPS remplace le répertoire ADELI pour cette profession, sans ordre professionnel, et compte les professionnels en exercice, et non plus en activité ; l’écart avec l’année précédente n’est pas une évolution.",
-    "a_valider": true
+    "rupture_sans_ordre": "Rupture de série : à cette date, le RPPS remplace le répertoire ADELI pour cette profession, sans ordre professionnel, et compte les professionnels en exercice, et non plus en activité ; l’écart avec l’année précédente n’est pas une évolution."
   }
 }

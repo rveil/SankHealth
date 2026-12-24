@@ -78,7 +78,7 @@ function specialites() {
 // activité) les professions à ordre, pédicures-podologues et kinésithérapeutes compris ; la rupture
 // vaut pour toute bascule, le passage à « en exercice » pour les seules professions sans ordre.
 const CHAMPS_REPERTOIRES = {
-  adeli: 'L’ADELI ne retient que les professionnels de moins de 62 ans, pour limiter l’effet des cessations d’activité non déclarées.',
+  adeli: 'Pour l’ADELI, la DREES ne retient que les professionnels de moins de 62 ans, pour limiter l’effet des cessations d’activité non déclarées.',
   rpps_sans_ordre: 'Pour les professions paramédicales sans ordre professionnel, passées de l’ADELI au RPPS en octobre 2024, le RPPS compte les professionnels en exercice, et non plus en activité : l’effectif est plus élevé. Les professions à ordre (pédicures-podologues, masseurs-kinésithérapeutes…) restent comptées en activité.',
   rpps_ordres: 'Remplaçants compris ; hors bénévoles, étudiants, internes et docteurs juniors, et praticiens du seul service de santé des armées.',
   rupture: 'Rupture de série : à cette date, le RPPS remplace le répertoire ADELI pour cette profession ; l’écart avec l’année précédente n’est pas une évolution.',
@@ -437,7 +437,7 @@ export function construire() {
     montants: MONTANTS,
     encarts: ENCARTS,
     notes_champ: { textes: NOTES_CHAMP },
-    champs_repertoires: { ...CHAMPS_REPERTOIRES, a_valider: true },
+    champs_repertoires: { ...CHAMPS_REPERTOIRES },
   };
 }
 
