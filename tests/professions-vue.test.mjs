@@ -101,9 +101,9 @@ test('export CSV de la vue : nœuds et flux, colonne « Professions »', () => {
   assert.ok(csv.filter(l => l[0] === 'Flux').length > 20);
 });
 
-test('fiche des professions (lot 3) : nature, texte, repères publiés, sources, a_valider', () => {
+test('fiche des professions (lot 3) : nature, texte, repères publiés, sources', () => {
   const T = donnees.textes.professions;
-  assert.ok(T.a_valider);
+  assert.equal(T.a_valider, undefined, 'validé par l’auteur (relecture de la 0.82)');
   // aucun montant ni pourcentage écrit à la main
   assert.doesNotMatch(JSON.stringify([T.roles, T.exercice, T.evolution]), /\d/);
   assert.match(ficheMetier(modele, donnees, 'met_medecins').evolution, /celles de 20\d\d,/);
@@ -112,7 +112,7 @@ test('fiche des professions (lot 3) : nature, texte, repères publiés, sources,
   for (const id of ids) {
     const f = ficheMetier(modele, donnees, id);
     assert.ok(f && f.nature && f.role, id);
-    assert.ok(f.aValider, id);
+    assert.ok(!f.aValider, `${id} : validé par l’auteur`);
     for (const s of f.sources) assert.ok(donnees.sources.sources[s], `${id} : source ${s}`);
     for (const l of f.lignes) assert.doesNotMatch(l.texte + l.note, /NaN|undefined/, id);
   }
@@ -155,7 +155,7 @@ test('navigateur : case « Professions », colonne, zoom au clic, à 1440 et 390
         await page.locator('.hf-sous-titre-info').click();
         await page.getByRole('dialog').waitFor();
         const bandeau = await page.locator('[data-bandeau="professions"]').textContent();
-        assert.match(bandeau, /^Salaires versés et revenus libéraux tirés des honoraires/);
+        assert.match(bandeau, /^Salaires bruts et revenus libéraux avant cotisations/);
         assert.doesNotMatch(bandeau, /NaN/);
         await page.keyboard.press('Escape');
         await page.getByRole('dialog').waitFor({ state: 'detached' });

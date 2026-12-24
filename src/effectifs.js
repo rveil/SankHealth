@@ -92,7 +92,7 @@ function bloc(titre, champ, nature, elements, annee, opts = {}) {
 
 const LIBERAUX_RPPS = 'Libéraux : exercice libéral exclusif, ou mixte (à la fois libéral et salarié), compté avec les libéraux.';
 const CHAMP_RPPS = `Personnes en activité, RPPS (DREES), France entière. ${LIBERAUX_RPPS}`;
-// a_valider (version 0.82, libellés alignés sur la note « Lisez-moi » de la DREES,
+// Libellés validés par l'auteur le 24 décembre 2026 (version 0.82, libellés alignés sur la note « Lisez-moi » de la DREES,
 // sources/drees-professions/drees-lisez-moi-demographie-ps-extrait.txt, p. 1 et 3-4) : la DREES
 // compte « en exercice » les professions paramédicales sans ordre professionnel passées au RPPS
 // (orthophonistes, orthoptistes, ergothérapeutes…), « actifs occupés » (en activité) les
@@ -102,7 +102,7 @@ const CHAMP_RPPS_EXERCICE = `Personnes en exercice, RPPS (DREES), France entièr
 const CHAMP_RPPS_ORTHO_PODO = `Personnes en exercice (orthophonistes, sans ordre professionnel) ou en activité (pédicures-podologues, profession à ordre), RPPS (DREES), France entière. ${LIBERAUX_RPPS}`;
 const CHAMP_RPPS_AUTRES_PS = `Personnes en activité (masseurs-kinésithérapeutes, chirurgiens-dentistes, sages-femmes, pédicures-podologues) ou en exercice (orthophonistes), RPPS (DREES), France entière. ${LIBERAUX_RPPS}`;
 const CHAMP_DENSITE = 'Densité : libéraux exclusifs et mixtes pour 100 000 habitants, population estimée par l’Insee (somme des densités publiées).';
-// a_valider (version 0.82) : auxiliaires (sans ordre) « en activité » dans l'ADELI, « en exercice » dans le RPPS (même note de la DREES)
+// Validé par l'auteur le 24 décembre 2026 : auxiliaires (sans ordre) « en activité » dans l'ADELI, « en exercice » dans le RPPS (même note de la DREES)
 const CHAMP_ADELI = 'Personnes en activité dans le répertoire ADELI au 1er janvier jusqu’en 2024, puis en exercice dans le RPPS, quand il publie le mode d’exercice, France entière (DREES) ; « libéraux ou mixtes » : exercice libéral exclusif ou mixte (ADELI), somme des deux (RPPS). Le passage d’un répertoire à l’autre rompt la série.';
 
 // Libéraux d'une profession ou d'une spécialité : exclusifs, mixtes, ensemble, puis densité si publiée.

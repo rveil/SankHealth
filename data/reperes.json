@@ -3904,8 +3904,7 @@
       "dimensions": {
         "defaut": ["population", "activite"]
       },
-      "declaration": "drees_revenu_liberal",
-      "a_valider": true
+      "declaration": "drees_revenu_liberal"
     },
     "rnai": {
       "textes": {
@@ -3914,8 +3913,7 @@
       "dimensions": {
         "defaut": ["population", "activite"]
       },
-      "declaration": "carmf_rnai",
-      "a_valider": true
+      "declaration": "carmf_rnai"
     },
     "depassements": {
       "textes": {
