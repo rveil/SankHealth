@@ -9,7 +9,7 @@ Mode éditeur pour préparer les demandes d’évolution (demande de l’auteur)
 - **Mode éditeur** : `?edition` ajouté à l’adresse d’une page pose un repère sur chaque composant et ouvre un volet ; un clic sur un repère, ou sur un élément visé, ouvre une demande ; la liste se copie avec, pour chaque demande, le repère, l’adresse exacte de la vue, la taille de la fenêtre et la version. Un index de tous les écrans y conduit directement. Il ne modifie pas le site, n’envoie rien et n’écrit rien dans le stockage du navigateur ; il n’est chargé que sur demande.
 - **Relecture** : les trois passages de la 0.84 sont validés ; plus aucun texte en attente.
 - **Vidéo** : découpage adapté à l’interface actuelle, onze plans dont un nouveau sur la cartographie ; la vidéo publiée reste l’ancienne jusqu’au nouvel enregistrement.
-- **Tests** : NNN.
+- **Tests** : 986.
 - **À valider par l’auteur** : rien pour cette version. Voix des plans 9 et 10 de la vidéo à enregistrer.
 
 ## 0.84.0 — 24 décembre 2026

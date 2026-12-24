@@ -34,7 +34,7 @@ test('code : aucun stockage, aucun envoi, chargement sur demande, aucun lien vis
   const code = lireTexte('src/edition/mode.js') + lireTexte('src/edition/composants.js');
   assert.ok(!/localStorage|sessionStorage|indexedDB|document\.cookie|https?:\/\//.test(code));
   assert.deepEqual([...code.matchAll(/fetch\('([^']+)'/g)].map(m => m[1]), ['data/site.json']);
-  for (const f of fs.readdirSync(RACINE).filter(f => f.endsWith('.html'))) assert.ok(!/[?&]edition\b|src\/edition/.test(lireTexte(f)), f);
+  for (const f of fs.readdirSync(RACINE).filter(f => f.endsWith('.html'))) assert.ok(!/(?:href|src|action)="[^"]*(?:[?&]edition\b|src\/edition)/.test(lireTexte(f)), f); // le journal peut le citer, pas y conduire
 });
 
 test('chaque repère se trouve à son adresse', { skip: SAUT, timeout: 240000 }, async t => {
