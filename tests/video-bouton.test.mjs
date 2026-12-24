@@ -22,7 +22,7 @@ test('bouton « Vidéo de présentation » : contraste, position, forme courte, 
       assert.ok(contraste(hex(encre), hex(fond)) >= 4.5, `${style} : ${hex(encre)} sur ${hex(fond)}`);
       await contexte.close();
     }
-    for (const [w, h, visible] of [[1440, 900, 'Vidéo de présentation'], [1280, 720, 'Vidéo'], [1024, 768, 'Vidéo'], [390, 844, 'Vidéo']]) {
+    for (const [w, h, visible] of [[1600, 900, 'Vidéo de présentation'], [1440, 900, 'Vidéo'], [1280, 720, 'Vidéo'], [1024, 768, 'Vidéo'], [390, 844, 'Vidéo']]) {
       const { page, journal, contexte } = await ouvrir(env, { viewport: { width: w, height: h } });
       await page.goto(env.adresse);
       await page.waitForSelector('[data-noeud]');

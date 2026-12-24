@@ -195,7 +195,7 @@ test('démo : fiche au-dessus de la carte, renvois vers les pages du site, flèc
       await page.waitForSelector('[data-noeud]');
       // boutons de l'en-tête, de gauche à droite (version 0.69.0) ; « Vidéo de présentation » en tête quand une vidéo est déclarée (version 0.73.1)
       const noms = await page.locator('.hf-entrees button').evaluateAll(l => l.map(b => b.getAttribute('aria-label') || b.innerText.trim()));
-      assert.deepEqual(noms, [...(videoDisponible() ? ['Vidéo de présentation'] : []), 'Démo', 'Explorer', 'Thèmes', 'Cartographie de l’offre']);
+      assert.deepEqual(noms, [...(videoDisponible() ? ['Vidéo de présentation'] : []), 'Démo', 'Explorer', 'Thèmes', 'Cartes'] /* 1 280 px : forme courte */);
       await page.getByRole('button', { name: 'Thèmes', exact: true }).click();
       const choix = page.getByRole('dialog', { name: 'Parcours thématiques' });
       await choix.waitFor();
