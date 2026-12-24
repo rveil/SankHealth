@@ -2165,7 +2165,9 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 .hf-page-cartes { position: fixed; inset: 0; z-index: 60; overflow: auto; background: var(--bg); color: var(--ink); }
 .hf-page-cartes-tete { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px 24px; padding: 14px 24px 12px; background: var(--panel); border-bottom: 1px solid var(--line); }
 .hf-page-cartes-titre { flex: 1 1 420px; min-width: 0; }
-.hf-page-cartes-titre h1 { margin: 0; font-size: 24px; line-height: 1.2; }
+.hf-page-cartes-titre h1 { margin: 0; font-family: 'Spectral', serif; font-weight: 700; font-size: 26px; line-height: 1.2; }
+/* pas de filet au-dessus des réglages : le panneau de l'onglet porte déjà le cadre */
+.hf-cartes-panneau > .hf-graphique { border-top: 0; margin-top: 0; padding-top: 0; }
 .hf-page-cartes-titre h1:focus { outline: none; }
 .hf-page-cartes-titre .chapo { margin: 4px 0 0; color: var(--muted); max-width: 72ch; }
 .hf-retour-diagramme { order: -1; font-weight: 700; min-height: 40px; background: var(--chipActive); border-color: var(--chipActiveBd); color: var(--chipActiveInk); }
