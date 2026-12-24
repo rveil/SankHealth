@@ -56,6 +56,8 @@ function Courbe({ d, couleurs }) {
   const annees = []; for (let a = a0; a <= a1; a += pasA) annees.push(a);
   const coulDe = s => (s.sous ? couleurs[s.id] || 'var(--muted)' : s.id === 'france' || sous.length ? 'var(--ink)' : couleurs.mode);
   const tirets = s => s.id === 'france' && avecT;
+  // l'ensemble, plus épais que ses sous-ensembles, se distingue même d'une teinte foncée
+  const largeur = s => (s.sous ? 1.8 : sous.length && !tirets(s) ? 3 : s.id === 'france' ? 2 : 2.5);
   const unite = (base100 ? `base 100 ${d.dateDebut}` : c.indicateur === 'effectif' ? (d.uniteNombre || 'personnes') : (d.uniteDensite || 'pour 100 000 habitants')) + (d.situation === 'fin_annee' ? ', en fin d’année' : ', au 1er janvier');
   return html`<div class="hf-carte-courbe">
     <svg viewBox=${`0 0 ${L} ${H}`} role="img" aria-label=${`Courbe ${c.indicateur === 'effectif' ? 'des effectifs' : 'de la densité'} (${unite}), ${series.map(s => s.nom).join(' et ')}, de ${d.debut} à ${d.fin}`}>
@@ -63,7 +65,7 @@ function Courbe({ d, couleurs }) {
       ${annees.map(a => html`<text key=${a} x=${x(a)} y=${H - 8} text-anchor="middle">${a}</text>`)}
       ${d.ruptures.filter(r => r.annee > d.debut && r.annee <= d.fin).map(r => html`<line key=${'r' + r.annee} class="rupture" x1=${x(r.annee - 0.5)} x2=${x(r.annee - 0.5)} y1=${h} y2=${H - b}><title>${r.texte}</title></line>`)}
       ${series.map(s => html`<g key=${s.id} data-serie=${s.id}>
-        <polyline fill="none" stroke=${coulDe(s)} stroke-width=${s.id === 'france' || s.sous ? 2 : 2.5} stroke-dasharray=${tirets(s) ? '5 3' : ''} points=${s.points.map(p => `${x(p.annee)},${y(val(s, p))}`).join(' ')} />
+        <polyline fill="none" stroke=${coulDe(s)} stroke-width=${largeur(s)} stroke-dasharray=${tirets(s) ? '5 3' : ''} points=${s.points.map(p => `${x(p.annee)},${y(val(s, p))}`).join(' ')} />
         ${s.points.map(p => html`<circle key=${p.annee} cx=${x(p.annee)} cy=${y(val(s, p))} r="3" fill=${coulDe(s)}><title>${s.sous && avecT ? `${c.territoire.nom}, ${s.nom.toLowerCase()}` : s.nom}, ${dateSituation(p.annee, d.situation)} : ${formaterValeur(p.valeur, c.indicateur)}</title></circle>`)}
       </g>`)}
     </svg>

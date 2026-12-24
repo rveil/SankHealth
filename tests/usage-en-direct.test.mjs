@@ -540,7 +540,7 @@ test('page d’arrivée : un seul écran, volet replié, étiquettes, menu, lég
     const visible = nom => page.getByRole('button', { name: /^\d{4}$/.test(nom) ? new RegExp(`^${nom}(, données provisoires)?$`) : nom, exact: !/^\d{4}$/.test(nom) }).isVisible();
 
     await t.test('toujours visibles : périmètre, année, Explorer, Démo, filtres, couleurs', async () => {
-      for (const nom of ['CSBM', 'ONDAM', 'DCSi', String(DEF), 'Démo', 'Explorer', 'Thématiques', 'Télécharger', 'Partager', 'Plein écran', 'Style : Sobre', 'Masquer les commandes', 'Zoom avant', 'Zoom arrière', 'Recentrer le diagramme']) assert.ok(await visible(nom), nom);
+      for (const nom of ['CSBM', 'ONDAM', 'DCSi', String(DEF), 'Cartes', 'Démo', 'Explorer', 'Thématiques', 'Télécharger', 'Partager', 'Plein écran', 'Style : Sobre', 'Masquer les commandes', 'Zoom avant', 'Zoom arrière', 'Recentrer le diagramme']) assert.ok(await visible(nom), nom);
       assert.ok(await page.locator('.hf-section-titre', { hasText: 'Filtrer' }).isVisible(), 'intitulé Filtrer');
       // version 0.78.0 : « Apparence » et « Diffuser » nomment leur groupe pour les lecteurs d'écran
       assert.equal(await page.getByRole('group', { name: 'Apparence' }).count(), 1, 'groupe Apparence');

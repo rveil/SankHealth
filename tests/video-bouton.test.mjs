@@ -30,7 +30,7 @@ test('bouton « Vidéo de présentation » : contraste, position, forme courte, 
       assert.equal(await boutons.first().getAttribute('aria-label'), 'Vidéo de présentation', `${w} px : nom accessible complet, en tête`);
       assert.equal((await boutons.first().innerText()).trim(), visible, `${w} px : libellé affiché`);
       const hauts = await boutons.evaluateAll(l => l.map(b => Math.round(b.getBoundingClientRect().top)));
-      assert.equal(new Set(hauts).size, 1, `${w} px : quatre boutons sur une ligne`);
+      assert.equal(new Set(hauts).size, 1, `${w} px : boutons sur une ligne`);
       if (w >= 1280) assert.equal(await page.locator('.hf-entete h1').evaluate(e => Math.round(e.getBoundingClientRect().height) < 35), true, `${w} px : titre sur une ligne`);
       assert.equal(await debordement(page), 0);
       if (w === 1440) {
