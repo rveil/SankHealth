@@ -5,7 +5,8 @@
 // depuis la version 0.72.0). Chaque plan dure la durée de la voix de l'auteur plus une marge
 // (fichiers voix/plan-<n>.<ext>), ou sa durée cible pour un essai sans voix.
 //
-// Usage : node outils/enregistrer-video.mjs <dossier de travail> [dossier de la voix]
+// Usage : node outils/enregistrer-video.mjs <dossier de travail> [dossier de la voix] [--plans 6-10]
+// (--plans : répétition d'une partie des plans, pour contrôler leurs actions)
 // Produit, dans le dossier de travail : images.webm et plans.json (début de
 // chaque plan dans images.webm, en secondes ; durées). Nécessite Playwright et
 // Chromium (non fournis par le dépôt) ; ffprobe pour lire la durée des voix.
@@ -18,7 +19,9 @@ import { createRequire } from 'node:module';
 import { creerServeur, PREFIXE } from './serveur.mjs';
 import { lireDecoupage, fichierSon, dureesDesPlans } from './video-commun.mjs';
 
-const [travail, dossierVoix] = process.argv.slice(2);
+const args = process.argv.slice(2), iPlans = args.indexOf('--plans');
+const [premier, dernier] = iPlans >= 0 ? args.splice(iPlans, 2)[1].split('-').map(Number) : [1, Infinity];
+const [travail, dossierVoix] = args;
 if (!travail) { console.error('Usage : node outils/enregistrer-video.mjs <dossier de travail> [dossier de la voix]'); process.exit(1); }
 fs.mkdirSync(travail, { recursive: true });
 const D = lireDecoupage();
@@ -66,6 +69,7 @@ const versElement = async sel => {
 const plans = [];
 try {
   for (const [i, p] of D.plans.entries()) {
+    if (i + 1 < premier || i + 1 > (dernier || premier)) continue;
     const debut = (Date.now() - t0) / 1000;
     for (const a of p.actions) {
       if ('aller' in a) { await page.goto(base + 'index.html' + a.aller); await page.waitForSelector('[data-noeud]'); await page.mouse.move(...souris); }

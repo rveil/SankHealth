@@ -83,7 +83,13 @@
      "jusqua": 7.7
     },
     {
-     "survoler": "[data-noeud=\"agg_es_pub\"]"
+     "survoler": "[data-noeud=\"fam_etablissements\"]"
+    },
+    {
+     "jusqua": 8.7
+    },
+    {
+     "survoler": "[data-noeud=\"fam_ville\"]"
     },
     {
      "jusqua": 9.6
@@ -121,7 +127,7 @@
      "jusqua": 0.4
     },
     {
-     "cliquer": "[data-noeud=\"agg_med\"]"
+     "cliquer": "[data-noeud=\"fam_ville\"]"
     },
     {
      "jusqua": 4.3
@@ -156,22 +162,34 @@
    "duree_cible": 14.9,
    "actions": [
     {
-     "aller": "?entite=agg_med"
+     "aller": "?entite=fam_ville"
     },
     {
      "jusqua": 0.5
     },
     {
+     "cliquer": "[data-noeud=\"fam_ville\"]"
+    },
+    {
+     "jusqua": 4.4
+    },
+    {
      "cliquer": "[data-noeud=\"agg_med\"]"
     },
     {
-     "jusqua": 4.3
+     "jusqua": 5.4
+    },
+    {
+     "cliquer": "[data-noeud=\"agg_med\"]"
+    },
+    {
+     "jusqua": 7.3
     },
     {
      "survoler": "[data-noeud=\"mg\"]"
     },
     {
-     "jusqua": 6.0
+     "jusqua": 8.2
     },
     {
      "survoler": "[data-noeud=\"ms\"]"
@@ -295,7 +313,7 @@
      "jusqua": 14.0
     },
     {
-     "survoler": "[data-noeud=\"agg_pharma\"]"
+     "survoler": "[data-noeud=\"fam_biens\"]"
     }
    ],
    "texte": "Le bandeau du haut vous permet d’accéder à différentes vues, comme la vision ONDAM, ou bien une décomposition par pathologie. Vous pouvez sélectionner l’année souhaitée, mais aussi comparer deux années entre elles. La couleur vous permet alors de visualiser les vitesses de progression relatives de chaque dépense, sur la période."
@@ -336,7 +354,7 @@
      "jusqua": 14.3
     },
     {
-     "survoler": "[data-noeud=\"agg_es_pub\"]"
+     "survoler": "[data-noeud=\"fam_etablissements\"]"
     }
    ],
    "texte": "Chaque chiffre est qualifié par un statut : officiel quand une source le publie explicitement, calculé quand il a nécessité de recroiser plusieurs chiffres officiels entre eux, et enfin estimé quand il repose sur au moins une hypothèse. Dans ce cas, le bloc est alors hachuré."
