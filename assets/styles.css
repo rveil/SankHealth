@@ -1663,7 +1663,7 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 .hf-carte-dessin path.choisi { stroke: var(--ink); stroke-width: 3; }
 /* effectif (version 0.78.0) : cercles proportionnels sur fond neutre */
 .hf-carte-cercles circle { fill-opacity: .72; stroke: var(--panel); stroke-width: 1.2; pointer-events: none; }
-.hf-carte-cercles circle.survol, .hf-carte-cercles circle.choisi { stroke: var(--ink); stroke-width: 2.5; fill-opacity: .9; }
+.hf-carte-cercles circle.survol, .hf-carte-cercles circle.choisi, .hf-carte-cercles .survol > circle, .hf-carte-cercles .choisi > circle { stroke: var(--ink); stroke-width: 2.5; fill-opacity: .9; }
 .hf-carte[data-indicateur="effectif"] .hf-carte-dessin path { stroke: color-mix(in srgb, var(--muted) 45%, var(--panel)); stroke-width: 1; }
 .hf-carte[data-indicateur="effectif"] .hf-carte-dessin path.choisi { stroke: var(--ink); stroke-width: 3; }
 /* légende continue : barre graduée, valeurs saturées au-delà des bornes */
@@ -1676,7 +1676,7 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 .hf-carte-legende-cercles circle { fill-opacity: .72; stroke: var(--panel); }
 .hf-carte-statuts { list-style: none; padding: 0; margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; }
 .hf-carte-statuts li { display: inline-flex; align-items: center; gap: 5px; }
-.hf-carte-cercles path { fill-opacity: .9; stroke: var(--panel); stroke-width: 1; }
+.hf-carte-cercles path { fill-opacity: .9; stroke: var(--panel); stroke-width: 1; pointer-events: none; }
 .hf-etab-table tr.niveau-2 th { padding-left: 18px; font-weight: 400; }
 .hf-etab-table tr.niveau-1 th, .hf-etab-table tr.niveau-0 th { font-weight: 600; }
 .hf-carte-tableau-defile { overflow-x: auto; }

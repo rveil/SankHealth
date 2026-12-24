@@ -12,7 +12,7 @@
 // valeur (info-bulle, légende, tableau).
 
 export const NIVEAUX = { departements: 'Départements', regions: 'Régions' };
-export const INDICATEURS = { effectif: 'Effectif', densite: 'Densité', tendance: 'Tendance' };
+export const INDICATEURS = { effectif: 'Effectifs', densite: 'Densité', tendance: 'Tendance' };
 export const MODES = ['ensemble', 'liberal', 'salarie'];
 export const SANS_DONNEE = '#d9d9d9';
 // Bornes des dégradés continus (version 0.78.0, décision de l'auteur) : 5e et
@@ -93,7 +93,12 @@ export function donneesCarte(carte, choix = {}, anneeVue = null) {
     const t = tendanceDe(c.niveau, code);
     return t == null ? null : c.reference === 'france' && tFrance != null ? t - tFrance : t;
   };
-  const territoires = Object.entries(fond).map(([code, t]) => ({ code, nom: t.nom, valeur: valeurCarte(code) }));
+  // mode « Ensemble » (0.83) : les sous-ensembles (libéral ou mixte, salarié) pour les camemberts de la carte
+  // et les courbes ; les parts se calculent sur la somme des modes (ensemble et somme diffèrent parfois d'une
+  // unité, par arrondi), la valeur affichée reste l'ensemble publié. Infirmiers : pas de mode « Ensemble »
+  const sousModes = c.mode === 'ensemble' ? c.modes.filter(m => m !== 'ensemble') : [];
+  const partsDe = (niveau, code) => (sousModes.length && c.indicateur === 'effectif' ? sousModes.map(m => ({ id: m, libelle: L[m], valeur: valeurDe(p, 'effectif', m, niveau, c.fin, code) })) : null);
+  const territoires = Object.entries(fond).map(([code, t]) => ({ code, nom: t.nom, valeur: valeurCarte(code), parts: partsDe(c.niveau, code) }));
   // échelle de couleurs unique pour les départements et les régions (retouche de l'auteur, 0.81) : les
   // bornes sont calculées sur les départements (niveau le plus fin), pour l'indicateur, la profession, le
   // mode et la période, puis appliquées telles quelles aux régions (moyennes : une partie de l'échelle)
@@ -130,14 +135,14 @@ export function donneesCarte(carte, choix = {}, anneeVue = null) {
   // courbe : effectif ou densité (la tendance se lit sur la densité), France et territoire choisi
   const indicCourbe = c.indicateur === 'effectif' ? 'effectif' : 'densite';
   const annees = c.annees.filter(a => a >= c.debut && a <= c.fin);
-  const serie = (niveau, code) => annees.map(a => ({ annee: a, valeur: valeurDe(p, indicCourbe, c.mode, niveau, a, code) })).filter(x => x.valeur != null);
+  const serie = (niveau, code, mode = c.mode) => annees.map(a => ({ annee: a, valeur: valeurDe(p, indicCourbe, mode, niveau, a, code) })).filter(x => x.valeur != null);
   // axe vertical commun (retouche de l'auteur, 0.81) : bornes calculées une fois sur tous les territoires du
   // découpage et la France entière, pour l'indicateur, le mode et la période ; le territoire choisi ne change
   // pas l'échelle. Effectif avec un territoire : base 100 au début de la période, bornes sur toutes les séries
   const bornesCourbe = base100 => {
     const vs = [];
-    for (const [niveau, code] of [['france', 'FR'], ...Object.keys(fond).map(k => [c.niveau, k])]) {
-      const s = serie(niveau, code);
+    for (const [niveau, code] of [['france', 'FR'], ...Object.keys(fond).map(k => [c.niveau, k])]) for (const m of [c.mode, ...sousModes]) {
+      const s = serie(niveau, code, m);
       for (const x of s) vs.push(base100 ? 100 * x.valeur / s[0].valeur : x.valeur);
     }
     return vs.length ? [Math.min(...vs), Math.max(...vs)] : null;
@@ -155,7 +160,10 @@ export function donneesCarte(carte, choix = {}, anneeVue = null) {
     ...c, format: c.indicateur === 'tendance' && c.reference === 'france' ? 'ecart' : c.indicateur, libelle: p.libelle, libelleMode: L[c.mode], libellesModes: L, territoires, tableauCarte: tri, echelle,
     dateFin: auDate(c.fin, c.situation), dateDebut: auDate(c.debut, c.situation),
     france: c.indicateur === 'tendance' ? tFrance : valeurDe(p, c.indicateur, c.mode, 'france', c.fin, 'FR'),
+    // courbes des sous-ensembles (0.83) : France entière, ou le seul territoire choisi (l'ensemble de la France
+    // entière reste alors en pointillé, pour comparaison)
     courbe: { indicateur: indicCourbe, france: serie('france', 'FR'), territoire: c.territoire ? { nom: nomTerritoire, points: serie(c.niveau, c.territoire) } : null,
+      sous: sousModes.map(m => ({ id: m, nom: L[m], points: serie(nivT, codeT, m) })),
       bornes: c.indicateur === 'tendance' ? null : bornesCourbe(indicCourbe === 'effectif' && !!c.territoire) },
     tableau, ruptures: p.ruptures || [], nomTerritoire,
     sansDonnee: territoires.filter(t => t.valeur == null).map(t => t.nom),
