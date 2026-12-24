@@ -110,7 +110,7 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 /* version 0.80.0 : reste à charge, importations et établissements */
 .hf-famille.indicateurs { flex: 3 1 0; }
 .hf-famille-intitule { padding: 3px 12px 0; font-size: 11px; line-height: 13px; min-height: 16px; box-sizing: border-box; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.hf-pourquoi { border: 0; background: none; padding: 0; font: inherit; font-size: 11px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.hf-pourquoi { position: relative; z-index: 2; border: 0; background: none; padding: 0; font: inherit; font-size: 11px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
 .hf-pourquoi:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .hf-perimetres, .hf-famille-tuiles { display: flex; flex: 1; min-width: 0; }
 .hf-famille .hf-indicateur { border-right: 0; padding-left: 12px; padding-right: 10px; }
@@ -2083,25 +2083,26 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
    commande accessible au clavier et aux lecteurs d'écran) */
 .hf-root .hf-famille.indicateurs .hf-indicateur { cursor: pointer; }
 .hf-root .hf-famille.indicateurs .hf-indicateur:hover { background: color-mix(in srgb, var(--panel) 55%, var(--bg2)); }
-.hf-root .hf-indicateurs .hf-famille.indicateurs .hf-indicateur .hf-tuile-info { width: 18px; height: 18px; font-size: 11px; border-color: var(--bord-commande); }
+.hf-root .hf-indicateurs .hf-famille .hf-indicateur .hf-tuile-info { width: 18px; height: 18px; font-size: 11px; border-color: var(--bord-commande); }
 /* retouche de l'auteur (0.81) : le « i » suit le nom de la case, sur sa ligne et sa ligne de base, à toutes
    les largeurs (et non plus calé à droite de la case, ou sur la ligne du montant) ; cible d'au moins 24 px
    (zone étendue invisible), 44 px au toucher */
-.hf-root .hf-indicateurs .hf-famille.indicateurs .hf-indicateur .libelle { flex-wrap: nowrap; align-items: baseline; }
-.hf-root .hf-indicateurs .hf-famille.indicateurs .hf-indicateur .hf-tuile-info {
+.hf-root .hf-indicateurs .hf-famille .hf-indicateur .libelle { flex-wrap: nowrap; align-items: baseline; }
+.hf-root .hf-indicateurs .hf-famille .hf-indicateur .hf-tuile-info {
   position: relative; inset: auto; align-self: baseline; width: 24px; height: 24px; margin: -3px -3px -3px -2px;
   border: 0; background: transparent; isolation: isolate;
 }
 /* cercle visible de 18 px, dessiné dans le bouton de 24 px (la cible) */
-.hf-root .hf-indicateurs .hf-famille.indicateurs .hf-indicateur .hf-tuile-info::before {
+.hf-root .hf-indicateurs .hf-famille .hf-indicateur .hf-tuile-info::before {
   content: ''; position: absolute; inset: 3px; z-index: -1; border-radius: 50%; border: 1px solid var(--bord-commande); background: var(--panel);
 }
-.hf-root .hf-indicateurs .hf-famille.indicateurs .hf-indicateur .hf-tuile-info:hover { background: transparent; }
-.hf-root .hf-indicateurs .hf-famille.indicateurs .hf-indicateur .hf-tuile-info:hover::before { background: var(--accentSoft); border-color: var(--accent); }
+.hf-root .hf-indicateurs .hf-famille .hf-indicateur .hf-tuile-info:hover { background: transparent; }
+.hf-root .hf-indicateurs .hf-famille .hf-indicateur .hf-tuile-info:hover::before { background: var(--accentSoft); border-color: var(--accent); }
 /* cases étroites (768 à 1 180 px) : nom et « i » tiennent dans la case */
 @media (min-width: 768px) and (max-width: 1180px) {
-  .hf-root .hf-indicateurs .hf-famille.indicateurs .hf-indicateur .libelle { gap: 3px; }
+  .hf-root .hf-indicateurs .hf-famille .hf-indicateur .libelle { gap: 3px; }
   .hf-root .hf-indicateurs .hf-famille.indicateurs .hf-indicateur .libelle > span { font-size: 10px; letter-spacing: .01em; }
+  .hf-root .hf-indicateurs .hf-famille .hf-indicateur .hf-choix, .hf-root .hf-indicateurs .hf-famille .hf-indicateur .hf-choix[aria-pressed] { font-size: 10px; letter-spacing: .01em; }
 }
 .hf-root .hf-famille.indicateurs .libelle > span { font-weight: 700; letter-spacing: .08em; }
 @media (max-width: 767px) {
@@ -2157,9 +2158,48 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
   .hf-root .hf-famille.indicateurs .libelle > span { letter-spacing: .03em; }
 }
 /* au toucher, le « i » du reste à charge et des importations reprend 24 px (zone étendue de 44 px) */
-@media (pointer: coarse) { .hf-root .hf-indicateurs .hf-famille.indicateurs .hf-indicateur .hf-tuile-info { width: 24px; height: 24px; margin: 0; font-size: 12px; } .hf-root .hf-indicateurs .hf-famille.indicateurs .hf-indicateur .hf-tuile-info::before { inset: 0; } .hf-root .hf-indicateurs .hf-famille.indicateurs .hf-indicateur .hf-tuile-info::after { inset: -10px; } }
+@media (pointer: coarse) { .hf-root .hf-indicateurs .hf-famille .hf-indicateur .hf-tuile-info { width: 24px; height: 24px; margin: 0; font-size: 12px; } .hf-root .hf-indicateurs .hf-famille .hf-indicateur .hf-tuile-info::before { inset: 0; } .hf-root .hf-indicateurs .hf-famille .hf-indicateur .hf-tuile-info::after { inset: -10px; } }
 /* Contraste élevé : la teinte et le fond de la page sont blancs ; un contour délimite chaque famille */
 .hf-root[data-style="contraste"] .hf-famille { box-shadow: inset 0 0 0 1px var(--line); }
+
+/* ==== Schéma des statuts et des tarifs (version 0.83 ; src/interface/schema-statuts.js) ==== */
+.hf-statuts { margin: 14px 0 18px; }
+.hf-statuts-grille { display: grid; grid-template-columns: 116px minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin-top: 8px; }
+.hf-statuts-grille .colonne-ex-dg { grid-column: 2; }
+.hf-statuts-grille .case { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.hf-statuts-grille .case.vide { align-items: center; justify-content: center; padding: 6px; border: 1px dashed var(--line); border-radius: 6px; font-size: 12px; color: var(--muted); text-align: center; }
+.hf-statuts-grille .deux { grid-column: 2 / 4; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.hf-statuts-grille .cadre-espic { grid-column: 1 / 3; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 8px; padding: 6px; margin: 0 -7px; border: 2px dashed var(--bord-commande); border-radius: 10px; }
+.hf-statuts-grille .cadre-espic.actif { border-color: var(--accent); }
+.hf-statuts-grille .cadre-espic > .titre { grid-column: 1 / 3; }
+.hf-statuts-grille button { font: inherit; text-align: left; cursor: pointer; color: var(--ink); min-width: 0; }
+.hf-statuts-grille .titre { width: 100%; padding: 4px 6px; border: 0; border-radius: 6px; background: transparent; font-size: 12.5px; font-weight: 700; line-height: 1.3; }
+.hf-statuts-grille .ligne { align-self: center; }
+.hf-statuts-grille .titre .precision { font-weight: 400; color: var(--muted); }
+.hf-statuts-grille .titre .nombre { font-weight: 400; color: var(--muted); margin-left: 4px; }
+.hf-statuts-grille .ligne .nombre { display: block; margin-left: 0; }
+.hf-statuts-grille .zone { flex: 1 1 88px; display: flex; flex-direction: column; justify-content: center; gap: 1px; min-height: 46px; padding: 6px 8px; border: 1px solid var(--bloc); border-left-width: 5px; border-radius: 6px; background: color-mix(in srgb, var(--bloc) 12%, var(--panel)); font-size: 12.5px; line-height: 1.25; }
+.hf-statuts-grille .zone .nombre { font-weight: 700; }
+.hf-statuts-grille .zone.dedans { background: color-mix(in srgb, var(--bloc) 28%, var(--panel)); box-shadow: 0 0 0 2px var(--bloc); }
+.hf-statuts-grille .zone.dehors { opacity: .55; }
+.hf-statuts-grille .titre:hover, .hf-statuts-grille .titre.actif { background: var(--accentSoft); }
+.hf-statuts-grille button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.hf-statuts-definition { position: sticky; bottom: 0; z-index: 1; min-height: 84px; box-sizing: border-box; margin: 10px 0 8px; padding: 8px 12px; border-left: 3px solid var(--accent); background: var(--accentSoft); font-size: 13.5px; line-height: 1.5; color: var(--ink); }
+.hf-statuts-legende { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 6px; padding: 0; list-style: none; font-size: 12px; color: var(--muted); }
+.hf-statuts .a-valider { position: static; margin: 6px 0 0; }
+.hf-statuts-details summary { cursor: pointer; font-size: 13px; color: var(--accent); }
+.hf-statuts-details dt { margin-top: 8px; font-weight: 700; font-size: 13px; }
+.hf-statuts-details dd { margin: 0; font-size: 13px; line-height: 1.5; }
+@media (max-width: 600px) {
+  .hf-statuts-grille { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .hf-statuts-grille .colonne-ex-dg { grid-column: 1; }
+  .hf-statuts-grille .ligne { grid-column: 1 / 3; }
+  .hf-statuts-grille .ligne .nombre { display: inline; margin-left: 4px; }
+  .hf-statuts-grille .deux { grid-column: 1 / 3; }
+  .hf-statuts-grille .cadre-espic { margin: 0; }
+  .hf-statuts-definition { min-height: 150px; font-size: 13px; }
+}
+@media (pointer: coarse) { .hf-statuts-grille .titre { min-height: 44px; } }
 
 /* Page « Carte de l'offre de soins » (0.83) : vue pleine largeur posée sur le diagramme, qui reste monté dessous */
 .hf-page-cartes { position: fixed; inset: 0; z-index: 60; overflow: auto; background: var(--bg); color: var(--ink); }

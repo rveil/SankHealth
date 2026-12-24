@@ -598,6 +598,97 @@
           "les capacités d’hospitalisation à domicile, publiées par la SAE seulement depuis la base 2023",
           "le médico-social (EHPAD, établissements pour personnes handicapées)"
         ],
+        "schema_statuts": {
+          "a_valider": true,
+          "titre": "Statut juridique et tarifs : deux découpages qui se croisent",
+          "invite": "Survolez ou touchez une zone ou un titre pour lire sa définition. Les lignes donnent le statut juridique ; les colonnes, l’échelle tarifaire ; les couleurs, le bloc du diagramme.",
+          "vide": "Aucun",
+          "vide_lucratif": "{dotation} établissements, comptés à droite",
+          "note": "Nombre d’établissements fin {annee}, d’après la statistique annuelle des établissements de santé (DREES) : chaque site géographique compte pour un.",
+          "legende": [
+            {
+              "bloc": "agg_es_pub",
+              "libelle": "Hôpitaux publics"
+            },
+            {
+              "bloc": "agg_espic",
+              "libelle": "Privé non lucratif aux tarifs publics"
+            },
+            {
+              "bloc": "agg_es_priv",
+              "libelle": "Cliniques et autres privés aux tarifs privés"
+            }
+          ],
+          "ensembles": {
+            "ex_dg": {
+              "libelle": "Tarifs publics",
+              "precision": "ex-DG",
+              "nom": "Tarifs publics (ex-DG)",
+              "definition": "Échelle tarifaire des établissements publics et de la plupart des non lucratifs. Le tarif d’un séjour y comprend la rémunération des médecins. Le nom vient de la dotation globale, qui les finançait avant la tarification à l’activité."
+            },
+            "ex_oqn": {
+              "libelle": "Tarifs privés",
+              "precision": "ex-OQN",
+              "nom": "Tarifs privés (ex-OQN)",
+              "definition": "Échelle tarifaire des cliniques à but lucratif et des autres non lucratifs. Les honoraires des médecins libéraux y sont facturés en plus du tarif du séjour. Le nom vient de l’objectif quantifié national, l’enveloppe qui encadrait leurs dépenses avant la tarification à l’activité."
+            },
+            "public": {
+              "libelle": "Public",
+              "definition": "Établissements publics de santé : CHU et CHR, centres hospitaliers et autres hôpitaux publics. Tous suivent les tarifs publics."
+            },
+            "chu_chr": {
+              "libelle": "CHU et CHR",
+              "definition": "Centres hospitaliers régionaux et universitaires. Le nombre est celui de leurs sites géographiques, et non des CHU eux-mêmes : chacun en compte plusieurs."
+            },
+            "ch": {
+              "libelle": "Centres hospitaliers et autres",
+              "definition": "Tous les autres établissements publics de santé : centres hospitaliers, y compris spécialisés en psychiatrie, et anciens hôpitaux locaux."
+            },
+            "non_lucratif": {
+              "libelle": "Privé non lucratif",
+              "definition": "Établissements privés gérés sans but lucratif, par exemple par une association, une fondation ou une mutuelle. Les uns suivent les tarifs publics, les autres les tarifs privés : le statut juridique ne suffit pas à dire l’échelle tarifaire."
+            },
+            "espic": {
+              "libelle": "ESPIC",
+              "nom": "ESPIC, établissements de santé privés d’intérêt collectif",
+              "definition": "Privés non lucratifs habilités au service public hospitalier, et centres de lutte contre le cancer (code de la santé publique, article L. 6161-5). Il y en a des deux côtés : ESPIC ne veut donc pas dire « aux tarifs publics ». Sans compter ceux des {autres} non lucratifs à un autre tarif, dont la source ne donne pas le détail ici."
+            },
+            "clcc": {
+              "libelle": "CLCC",
+              "nom": "CLCC, centres de lutte contre le cancer",
+              "definition": "Établissements privés non lucratifs spécialisés en cancérologie. Ce sont des ESPIC, aux tarifs publics."
+            },
+            "espic_dg": {
+              "libelle": "Autres ESPIC",
+              "nom": "Autres ESPIC aux tarifs publics",
+              "definition": "ESPIC financés comme les hôpitaux publics, hors centres de lutte contre le cancer."
+            },
+            "espic_oqn": {
+              "libelle": "ESPIC",
+              "nom": "ESPIC aux tarifs privés",
+              "definition": "ESPIC financés comme les cliniques : surtout des centres de dialyse et des structures d’hospitalisation à domicile. Le diagramme compte leurs dépenses avec les cliniques."
+            },
+            "autres_dg": {
+              "libelle": "Autres non lucratifs",
+              "nom": "Non lucratifs hors ESPIC, aux tarifs publics",
+              "definition": "Privés non lucratifs financés comme les hôpitaux publics, sans la qualité d’ESPIC."
+            },
+            "autres_oqn": {
+              "libelle": "Autres non lucratifs",
+              "nom": "Autres non lucratifs, aux tarifs privés",
+              "definition": "Privés non lucratifs financés comme les cliniques, sans la qualité d’ESPIC ; s’y ajoutent {autres} établissements à un autre tarif (tarif d’autorité, notamment), que le site range avec eux."
+            },
+            "lucratif": {
+              "libelle": "Privé lucratif",
+              "definition": "Établissements privés à but lucratif : c’est le sens courant du mot « cliniques ». Le site les range tous aux tarifs privés, comme les comptes de la santé, y compris {dotation} établissements financés par dotation."
+            },
+            "cliniques": {
+              "libelle": "Cliniques",
+              "nom": "Cliniques à but lucratif",
+              "definition": "Le bloc « Cliniques et autres privés aux tarifs privés » du diagramme est plus large : il réunit toute la colonne de droite, non lucratifs compris."
+            }
+          }
+        },
         "graphique": {
           "titre": "Établissements de santé par catégorie et par territoire",
           "lecture": "La carte, la courbe et le tableau comptent les établissements de santé, publics, privés non lucratifs et privés lucratifs, d’après la statistique annuelle des établissements de santé.",

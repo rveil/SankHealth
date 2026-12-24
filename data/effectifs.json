@@ -1147,6 +1147,26 @@
       "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques (data/carte.json, somme des catégories, France entière) : lits et places au 31 décembre, MCO, SMR, psychiatrie et USLD, hors hospitalisation à domicile",
       "date_controle": "2026-12-20",
       "methode": "Somme, pour la France entière, des lits et des places des quatre activités (MCO, SMR, psychiatrie, USLD) et des six catégories de la carte."
+    },
+    "chu_chr": {
+      "valeurs": {"2021": 208, "2022": 209, "2023": 209, "2024": 207, "2025": 212},
+      "unite": "établissements",
+      "annee": 2025,
+      "statut": "calcule",
+      "source": "drees_sae_bases",
+      "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques (data/carte.json, CHU et CHR, France entière) : établissements (entités géographiques) de la table ID",
+      "date_controle": "2026-12-20",
+      "methode": "Comptage des établissements publics de la catégorie regroupée des CHU et CHR (PUB1)."
+    },
+    "ch": {
+      "valeurs": {"2021": 1233, "2022": 1231, "2023": 1219, "2024": 1222, "2025": 1208},
+      "unite": "établissements",
+      "annee": 2025,
+      "statut": "calcule",
+      "source": "drees_sae_bases",
+      "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques (data/carte.json, centres hospitaliers et autres publics, France entière) : établissements (entités géographiques) de la table ID",
+      "date_controle": "2026-12-20",
+      "methode": "Comptage des autres établissements publics."
     }
   },
   "etablissements_mft": {

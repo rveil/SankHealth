@@ -11,7 +11,8 @@
 import { Component } from 'preact';
 import { html } from './html.js';
 import { lireParHttp } from '../donnees.js';
-import { donneesCarte, messageCarte, formaterValeur, couleurMode, melanger, interpoler, arretsSequentiels, arretsDivergents, centreDuChemin, rayon, dateSituation, NIVEAUX, INDICATEURS, donneesEtablissements, messageEtablissements, INDICATEURS_ETAB, STATUTS_ETAB, DETAILS_ETAB, COULEURS_ACTIVITES, graduationsRondes, formaterGraduation } from '../carte.js';
+import { couleursDesBlocs } from '../etablissements.js';
+import { donneesCarte, messageCarte, formaterValeur, couleurMode, interpoler, arretsSequentiels, arretsDivergents, centreDuChemin, rayon, dateSituation, NIVEAUX, INDICATEURS, donneesEtablissements, messageEtablissements, INDICATEURS_ETAB, STATUTS_ETAB, DETAILS_ETAB, COULEURS_ACTIVITES, graduationsRondes, formaterGraduation } from '../carte.js';
 
 // cercles de repère de la légende quand les cercles sont partagés en camemberts : gris neutre (0.83)
 const REPERE_NEUTRE = 'var(--muted)';
@@ -290,7 +291,7 @@ export class CarteEtablissements extends Component {
     const base = d.categorie === 'ensemble' ? (couleurs.agg_es_pub || '#2b6e9e') : null;
     // trois statuts : la teinte hospitalière en trois intensités bien séparées (lisibles en niveaux de gris)
     const teinte = couleurs.agg_es_pub || '#2b6e9e';
-    const couleursStatuts = { public: melanger(teinte, '#000000', 0.3), pnl_tarifs_publics: teinte, tarifs_prives: melanger(teinte, '#ffffff', 0.55) };
+    const blocs = couleursDesBlocs(teinte), couleursStatuts = { public: blocs.agg_es_pub, pnl_tarifs_publics: blocs.agg_espic, tarifs_prives: blocs.agg_es_priv };
     const couleurBase = base || couleursStatuts[statut(d.categorie)] || teinte;
     // parts des camemberts et courbes du détail (0.83) : statuts en trois intensités, activités en quatre teintes
     const couleursParts = { ...couleursStatuts, ...COULEURS_ACTIVITES };

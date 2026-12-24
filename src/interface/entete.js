@@ -62,20 +62,20 @@ export function Bandeau({ app }) {
     { id: 'reste_a_charge', label: 'Reste à charge', value: (Y.fin.menages * 100).toFixed(1).replace('.', ',') + ESPACE + '%', sub: fmt(Y.csbm * Y.fin.menages) + ' · ménages' },
     { id: 'importations', label: 'Importations', value: '≈ ' + fmt(imports.valeur), sub: imports.fourchette ? 'Estimation : ' + fmtFourchette(imports.fourchette) : 'Sorties du territoire (estim.)' },
   ];
-  // Établissements (version 0.80.0, ancien périmètre) : nombre d'établissements de santé et lits et places (SAE)
+  // Établissements (version 0.80.0, ancien périmètre) : nombre d'établissements de santé et lits et places (SAE) ;
+  // en premier depuis la version 0.83 (demande de l'auteur)
   const etab = caseEtablissements(D, S.year);
-  if (etab) kpis.push({ id: 'etablissements', label: 'Établissements', value: entier(etab.nombre), sub: `${entier(etab.litsPlaces)} lits et places${etab.decalee ? ' (' + etab.annee + ')' : ''}` });
+  if (etab) kpis.unshift({ id: 'etablissements', label: 'Établissements', value: entier(etab.nombre), sub: `${entier(etab.litsPlaces)} lits et places${etab.decalee ? ' (' + etab.annee + ')' : ''}` });
 
-  // Bouton « i » d'une tuile : fenêtre explicative (src/interface/indicateur.js). Version 0.79.0 : seuls le reste à
-  // charge et les importations en gardent un, étendu à toute la case ; celui du périmètre choisi est dans la bande
-  // du sous-titre (src/interface/zone-diagramme.js)
+  // Bouton « i » d'une tuile : fenêtre explicative (src/interface/indicateur.js). Version 0.83 (demande
+  // de l'auteur) : de nouveau après chaque titre du bandeau ; celui de la bande du sous-titre reste (src/interface/zone-diagramme.js)
   const boutonInfo = (id, libelle) => S.integre ? null : html`<button type="button" class="hf-tuile-info" data-tuile=${id}
     aria-haspopup="dialog" aria-label=${`À propos : ${libelle}`} title=${`À propos : ${libelle} (définition, usages, champ, contexte)`}
     onClick=${() => app.setState({ panneau: 'info-' + id, rubrique: null })}>i</button>`;
 
   // tuile d'un périmètre (sélecteur, avec son montant)
   const tuile = k => html`<div class=${'hf-indicateur choix' + (S.perimetre === k.id ? ' actif' : '') + (k.ctx ? ' avec-contexte' : '')} key=${k.id}>
-        <div class="libelle"><button type="button" class="hf-puce hf-choix" aria-pressed=${S.perimetre === k.id ? 'true' : 'false'} aria-describedby=${'hf-ind-' + k.id} onClick=${() => app.choisirPerimetre(k.id)}>${k.libelle}</button></div>
+        <div class="libelle"><button type="button" class="hf-puce hf-choix" aria-pressed=${S.perimetre === k.id ? 'true' : 'false'} aria-describedby=${'hf-ind-' + k.id} onClick=${() => app.choisirPerimetre(k.id)}>${k.libelle}</button>${boutonInfo(k.id, k.libelle)}</div>
         <div id=${'hf-ind-' + k.id}>
           <div class="valeur hf-num">${k.value}</div>
           ${k.vote ? html`<div class="detail hf-vote hf-num" title=${`ONDAM réalisé (constat de la Commission des comptes) ; voté : objectif de la loi de financement de la sécurité sociale pour ${S.year}`}>${k.sub}</div>` : html`<div class="detail">${k.sub}</div>`}
