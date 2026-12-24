@@ -19,7 +19,7 @@ export class PageCartes extends Component {
   // le diagramme reste monté sous la page (ses mesures ne bougent pas) mais sort de la lecture et du clavier
   componentDidMount() {
     const page = this.ref.current;
-    this.freres = [...page.parentNode.children].filter(x => x !== page && !x.hasAttribute('inert') && !x.classList.contains('hf-voile'));
+    this.freres = [...page.parentNode.children].filter(x => x !== page && !x.hasAttribute('inert') && !x.classList.contains('hf-voile') && !x.matches('.hf-carte-parcours, .hf-repere'));
     this.freres.forEach(x => { x.setAttribute('inert', ''); x.setAttribute('aria-hidden', 'true'); });
     const titre = page.querySelector('h1');
     if (titre) { titre.setAttribute('tabindex', '-1'); titre.focus({ preventScroll: true }); }

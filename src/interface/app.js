@@ -26,7 +26,7 @@ import { FenetreIndicateur } from './indicateur.js';
 import { PageCartes } from './page-cartes.js';
 import { tuileDuPanneau } from '../contexte.js';
 import { Explorer } from './explorer.js';
-import { Repere, quitterLecture, avancer, lectureCourante, etapeDeLaDemo, fenetreFlottante, ouverturesDeLEtat, FenetreParcours } from './parcours.js';
+import { Repere, CarteParcours, finDeLecture, quitterLecture, avancer, lectureCourante, etapeDeLaDemo, fenetreFlottante, ouverturesDeLEtat, FenetreParcours } from './parcours.js';
 import { FenetreVideo } from './video.js';
 import { Aide } from './aide.js';
 import { Entete, Bandeau } from './entete.js';
@@ -623,6 +623,9 @@ export class App extends Component {
       // fenêtre « i » ouverte depuis la page (0.84) : Échap la ferme et laisse la page
       if (e.key === 'Escape' && S.panneau) this.fermer();
       else if (e.key === 'Escape') this.setState(s => ({ cartes: null, ...(s.retourCartes || {}), retourCartes: null }));
+      // étape de la démo sur cette page (0.86) : les flèches changent d'étape, sauf dans un réglage ou un onglet
+      else if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && S.parcours && !S.panneau && !e.ctrlKey && !e.metaKey && !e.altKey
+        && !SAISIE.test((e.target && e.target.tagName) || '') && !(e.target instanceof Element && e.target.closest('[role="tab"]')) && avancer(this, e.key === 'ArrowRight' ? 1 : -1)) e.preventDefault();
       return;
     }
     // fenêtre modale ouverte : les raccourcis sont suspendus ; le panneau de la
@@ -648,7 +651,7 @@ export class App extends Component {
     }
     if (e.key === '/' && !fenetre && !e.ctrlKey && !e.metaKey && !e.altKey && !SAISIE.test((e.target && e.target.tagName) || '')) {
       e.preventDefault();
-      this.setState({ panneau: 'explorer', ongletExplorer: null });
+      this.setState({ ...finDeLecture(this), panneau: 'explorer', ongletExplorer: null });
       return;
     }
     if ((e.key === 'p' || e.key === 'P') && !fenetre && !e.ctrlKey && !e.metaKey && !e.altKey && !SAISIE.test((e.target && e.target.tagName) || '')) {
@@ -911,6 +914,8 @@ export class App extends Component {
       ${!S.integre && colonneDuPanneau(S.panneau) ? html`<${FenetreColonne} app=${this} fermer=${this.fermer} />` : null}
       ${repere && !S.integre ? html`<${Repere} cible=${repere} />` : null}
       ${S.cartes && !S.integre ? html`<${PageCartes} app=${this} />` : null}
+      ${/* étape de la démo sur la page des cartes : la carte de lecture passe au-dessus d'elle */''}
+      ${S.cartes && S.parcours && !S.integre ? html`<${CarteParcours} app=${this} />` : null}
     </div>`;
   }
 }

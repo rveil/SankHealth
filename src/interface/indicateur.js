@@ -29,6 +29,7 @@ import { serieOndamVote } from '../ondam-vote.js';
 import { SerieOndamVote } from './ondam-vote.js';
 import { Courbe } from './courbe.js';
 import { Pictos } from './pictos.js';
+import { fenetreFlottante } from './parcours.js';
 import { indicesPrix, serieInflation, LIBELLE_REPERE } from '../inflation.js';
 import { rubriquesDe, rubriqueAffichee } from '../rubriques-info.js';
 import { statutDeLaSerie } from '../evolution.js';
@@ -400,7 +401,7 @@ export function FenetreIndicateur({ app, fermer }) {
   const R = rendu(tuile, actif);
   // surtitre (décision de l'auteur, 0.81) : la famille du bandeau ; la nature ouvre « Définition »
   const famille = (GROUPES_ONGLETS.find(g => g.ids.includes(tuile)) || {}).titre;
-  return html`<${Fenetre} titreId=${titreId} classe="large hf-indicateur-fenetre avec-rubriques" fermer=${fermer}>
+  return html`<${Fenetre} titreId=${titreId} classe="large hf-indicateur-fenetre avec-rubriques" fermer=${fermer} flottante=${fenetreFlottante(app)}>
       <div class="tete">
         <div class="tete-ligne">
           <div>

@@ -35,9 +35,9 @@ export function etapeDeLaDemo(app) {
   const p = lectureCourante(app);
   return avecReperes(p) ? p.etapes[Math.min(app.state.etape || 0, p.etapes.length - 1)] : null;
 }
-// Fenêtre de la démo (« Explorer ») : elle ne masque pas la carte de lecture.
-// La fiche, panneau non modal, cohabite avec la carte (sous elle, à droite).
-export const fenetreFlottante = app => !!(etapeDeLaDemo(app) && app.state.panneau === 'explorer');
+// Fenêtre ouverte par l'étape elle-même (fenêtre « i », version 0.86) : flottante, elle ne masque pas la carte
+// de lecture ; celle que le lecteur ouvre est modale. La fiche, panneau non modal, cohabite avec la carte.
+export const fenetreFlottante = app => { const e = etapeDeLaDemo(app); return !!(e && e.etat.panneau && app.state.panneau === e.etat.panneau); };
 
 // Volets et menu que l'étape d'un état ouvre pour montrer sa commande ; les
 // autres sont refermés. Vide hors de la démo.
@@ -88,6 +88,10 @@ export function quitterLecture(app) {
     });
 }
 
+// Ouvrir « Explorer », « Thèmes », la cartographie ou la vidéo met fin à la lecture en cours (version 0.86,
+// demande de l'auteur) : la vue affichée reste, les volets sont rendus comme ils étaient.
+export const finDeLecture = app => (app.state.parcours ? { parcours: null, etape: 0, menuPartager: false, ...(avecReperes(lectureCourante(app)) ? app.voletsAvantDemo || { filtresOuverts: false } : {}) } : {});
+
 export function CarteParcours({ app }) {
   const S = app.state, p = lectureCourante(app);
   if (!p) return null;
@@ -98,11 +102,12 @@ export function CarteParcours({ app }) {
   const etiquette = question ? 'Question' : `${demo ? p.titre : 'Parcours · ' + p.titre} · étape ${i + 1} sur ${p.etapes.length}`;
   // (la démo générale porte son propre titre, « Démo générale »)
   // Version 0.72.0 : « Précédent » et « Suivant » dans un pied fixe ; seul le texte défile au-dessus.
-  return html`<section class="hf-carte-parcours" aria-labelledby="hf-carte-parcours-titre" aria-live="polite">
+  return html`<section class=${'hf-carte-parcours' + (question ? '' : ' guidee')} aria-labelledby="hf-carte-parcours-titre" aria-live="polite">
     <div class="hf-carte-tete">
       <span class="type">${etiquette}</span>
       <button type="button" class="hf-fermer petit" onClick=${quitter} aria-label=${question ? 'Fermer la question' : demo ? 'Quitter la démo' : 'Quitter le parcours'}>×</button>
     </div>
+    ${question ? null : html`<div class="hf-carte-avancee" aria-hidden="true"><span style=${`width:${100 * (i + 1) / p.etapes.length}%`}></span></div>`}
     <div class="hf-carte-texte" tabindex="0">
       <h2 id="hf-carte-parcours-titre">${question ? p.titre : gabarit(etape.titre, v)}</h2>
       <p>${texte || 'Les données nécessaires à cette lecture ne sont pas disponibles pour l’année affichée.'}</p>
