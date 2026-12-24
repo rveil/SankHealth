@@ -396,3 +396,64 @@ test('navigateur : « Effectifs » en mode « Ensemble » : camemberts, légende
     await contexte.close();
   } finally { await env.fermer(); }
 });
+
+// Version 0.83 (lot 3) : page « Carte de l'offre de soins ».
+test('navigateur : page « Carte de l’offre de soins » : bouton « Cartes », onglets, réglages dans l’adresse, « Agrandir », retour', { skip: SAUT, timeout: 180000 }, async t => {
+  const env = await demarrer(t);
+  if (!env) return;
+  const AXE = path.join(RACINE, 'tests/outils/axe/axe.min.js');
+  try {
+    for (const [w, h] of [[1440, 900], [1024, 768], [390, 844]]) {
+      await t.test(`${w} px`, async () => {
+        const { page, journal, contexte } = await ouvrir(env, { viewport: { width: w, height: h }, volet: 'replie', reducedMotion: 'reduce' });
+        await page.goto(env.adresse);
+        await page.waitForSelector('[data-noeud]');
+        // la rangée de boutons de l'en-tête tient sur la largeur, sans déborder
+        const rangee = await page.locator('.hf-entrees .hf-outil').evaluateAll(l => l.map(b => { const r = b.getBoundingClientRect(); return { texte: b.textContent, droite: r.right, haut: Math.round(r.top) }; }));
+        assert.ok(rangee.some(b => b.texte === 'Cartes'), 'bouton « Cartes »');
+        assert.ok(rangee.every(b => b.droite <= w), `boutons dans la largeur (${w} px)`);
+        assert.equal(new Set(rangee.map(b => b.haut)).size, 1, 'une seule rangée');
+        await page.locator('.hf-cartes-bouton').click();
+        await page.waitForSelector('.hf-page-cartes .hf-carte svg path');
+        assert.equal(new URL(page.url()).searchParams.get('cartes'), 'professions');
+        assert.match(await page.locator('[data-cartes-chapeau]').textContent(), /pas des montants/);
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), 0, 'pas de débordement');
+        assert.ok(await page.locator('.hf-principal').evaluate(m => m.closest('[inert]') !== null), 'diagramme hors de la lecture');
+        // réglages dans l'adresse, rouverts au rechargement
+        await page.locator('[data-carte-indicateur="effectif"]').click();
+        await page.locator('.hf-page-cartes .hf-carte-territoires path[data-territoire="13"]').click();
+        await page.waitForFunction(() => new URLSearchParams(location.search).get('carte') === 'indicateur-effectif.territoire-13');
+        await page.reload();
+        await page.waitForSelector('.hf-page-cartes .hf-carte svg path');
+        assert.equal(await page.locator('.hf-page-cartes .hf-carte-territoire strong').textContent(), 'Bouches-du-Rhône');
+        // onglets, au clavier
+        await page.locator('[data-cartes-onglet="professions"]').focus();
+        await page.keyboard.press('ArrowRight');
+        await page.waitForSelector('.hf-page-cartes .hf-carte-etab svg path');
+        assert.equal(await page.locator('[data-cartes-onglet="etablissements"]').getAttribute('aria-selected'), 'true');
+        assert.equal(new URL(page.url()).searchParams.get('cartes'), 'etablissements');
+        if (w === 1440) {
+          await page.addScriptTag({ path: AXE });
+          const r = await page.evaluate(async () => (await window.axe.run(document.querySelector('.hf-page-cartes'), { runOnly: ['wcag2a', 'wcag2aa'] })).violations.map(v => `${v.id} : ${v.nodes.length}`));
+          assert.deepEqual(r, [], 'axe');
+        }
+        await page.locator('[data-retour-diagramme]').click();
+        await page.waitForSelector('[data-noeud]');
+        assert.equal(await page.locator('.hf-page-cartes').count(), 0);
+        assert.equal(new URL(page.url()).searchParams.get('cartes'), null);
+        // « Agrandir » depuis la fenêtre « i » : mêmes réglages ; retour à la fenêtre
+        await page.goto(env.adresse + '?panneau=info-etablissements&rubrique=capacites&carte=indicateur-capacites.detail-activite');
+        await page.waitForSelector('.hf-carte-etab svg path');
+        await page.locator('[data-carte-agrandir="etablissements"]').click();
+        await page.waitForSelector('.hf-page-cartes .hf-carte-etab svg path');
+        assert.equal(await page.locator('.hf-page-cartes [data-etab-choix="detail"]').inputValue(), 'activite');
+        assert.deepEqual(Object.fromEntries(new URL(page.url()).searchParams), { cartes: 'etablissements', carte: 'indicateur-capacites.detail-activite' });
+        await page.keyboard.press('Escape');
+        await page.waitForSelector('.hf-indicateur-fenetre .hf-carte-etab svg path');
+        assert.equal(new URL(page.url()).searchParams.get('rubrique'), 'capacites');
+        assert.deepEqual(journal.erreurs, []);
+        await contexte.close();
+      });
+    }
+  } finally { await env.fermer(); }
+});

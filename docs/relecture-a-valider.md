@@ -1,6 +1,6 @@
 # Relecture des textes à valider
 
-Document de relecture de la version 0.82.1, produit par `node outils/relecture.mjs --ecrire` à partir des marques du site (données `a_valider`, `libelle_a_valider`, `sous_titre_a_valider`, `<champ>_a_valider` ; pages `data-a-valider` et notes « texte provisoire »). 2 passages.
+Document de relecture de la version 0.82.1, produit par `node outils/relecture.mjs --ecrire` à partir des marques du site (données `a_valider`, `libelle_a_valider`, `sous_titre_a_valider`, `<champ>_a_valider` ; pages `data-a-valider` et notes « texte provisoire »). 3 passages.
 
 Mode d’emploi :
 
@@ -41,6 +41,35 @@ Emplacement : `data/textes.json` › `bandeau.tuiles.etablissements.carte` (marq
 
 <!-- champ ["lecture"] -->
 > Établissements au sens de la statistique annuelle des établissements de santé : chaque site géographique compte pour un, y compris les centres de dialyse, d’hospitalisation à domicile ou de santé mentale qui y répondent. Le nombre d’établissements et le nombre de lits et places se lisent en cercles de surface proportionnelle ; le réglage « Détailler par » partage les cercles et la courbe entre les trois blocs du diagramme ou entre les quatre activités, l’un ou l’autre selon les filtres posés ; les lits et places pour mille habitants, en dégradé continu (population au premier janvier de l’année suivante, celle qu’emploie la DREES pour les densités des médecins).
+
+Correction :
+
+```correction
+```
+
+## Autres textes
+
+### 3. data/textes.json › cartes
+
+<!-- relecture {"f":"data/textes.json","p":["cartes"],"m":"a_valider"} -->
+Emplacement : `data/textes.json` › `cartes` (marque `a_valider`)
+
+- [ ] validé
+
+**`titre`**
+
+<!-- champ ["titre"] -->
+> Carte de l’offre de soins
+
+Correction :
+
+```correction
+```
+
+**`chapeau`**
+
+<!-- champ ["chapeau"] -->
+> Où exercent les professionnels de santé et où se trouvent les établissements : des effectifs de personnes et des capacités en lits et places, pas des montants en euros.
 
 Correction :
 

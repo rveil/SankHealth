@@ -23,6 +23,7 @@ import { rendreDiagramme } from './diagramme.js';
 import { contenuFiche, dePerimetre } from './fiche.js';
 import { Limites } from './limites.js';
 import { FenetreIndicateur } from './indicateur.js';
+import { PageCartes } from './page-cartes.js';
 import { tuileDuPanneau } from '../contexte.js';
 import { Explorer } from './explorer.js';
 import { Repere, quitterLecture, avancer, lectureCourante, etapeDeLaDemo, fenetreFlottante, ouverturesDeLEtat, FenetreParcours } from './parcours.js';
@@ -617,6 +618,11 @@ export class App extends Component {
   };
   onKey = e => {
     const S = this.state;
+    // page des cartes (0.83) : les raccourcis du diagramme sont suspendus ; Échap revient au diagramme
+    if (S.cartes && !S.integre) {
+      if (e.key === 'Escape' && !S.panneau) this.setState(s => ({ cartes: null, ...(s.retourCartes || {}), retourCartes: null }));
+      return;
+    }
     // fenêtre modale ouverte : les raccourcis sont suspendus ; le panneau de la
     // fiche et la fenêtre flottante de la démo ne les gênent pas
     const fenetre = !!S.panneau && !fenetreFlottante(this);
@@ -902,6 +908,7 @@ export class App extends Component {
       ${!S.integre && S.panneau === 'video' ? html`<${FenetreVideo} fermer=${this.fermer} />` : null}
       ${!S.integre && colonneDuPanneau(S.panneau) ? html`<${FenetreColonne} app=${this} fermer=${this.fermer} />` : null}
       ${repere && !S.integre ? html`<${Repere} cible=${repere} />` : null}
+      ${S.cartes && !S.integre ? html`<${PageCartes} app=${this} />` : null}
     </div>`;
   }
 }

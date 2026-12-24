@@ -2159,3 +2159,28 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 @media (pointer: coarse) { .hf-root .hf-indicateurs .hf-famille.indicateurs .hf-indicateur .hf-tuile-info { width: 24px; height: 24px; margin: 0; font-size: 12px; } .hf-root .hf-indicateurs .hf-famille.indicateurs .hf-indicateur .hf-tuile-info::before { inset: 0; } .hf-root .hf-indicateurs .hf-famille.indicateurs .hf-indicateur .hf-tuile-info::after { inset: -10px; } }
 /* Contraste élevé : la teinte et le fond de la page sont blancs ; un contour délimite chaque famille */
 .hf-root[data-style="contraste"] .hf-famille { box-shadow: inset 0 0 0 1px var(--line); }
+
+/* Page « Carte de l'offre de soins » (0.83) : vue pleine largeur posée sur le diagramme, qui reste monté dessous */
+.hf-page-cartes { position: fixed; inset: 0; z-index: 60; overflow: auto; background: var(--bg); color: var(--ink); }
+.hf-page-cartes-tete { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px 24px; padding: 14px 24px 12px; background: var(--panel); border-bottom: 1px solid var(--line); }
+.hf-page-cartes-titre { flex: 1 1 420px; min-width: 0; }
+.hf-page-cartes-titre h1 { margin: 0; font-size: 24px; line-height: 1.2; }
+.hf-page-cartes-titre h1:focus { outline: none; }
+.hf-page-cartes-titre .chapo { margin: 4px 0 0; color: var(--muted); max-width: 72ch; }
+.hf-retour-diagramme { order: -1; font-weight: 700; min-height: 40px; background: var(--chipActive); border-color: var(--chipActiveBd); color: var(--chipActiveInk); }
+.hf-retour-diagramme:hover { filter: brightness(1.08); }
+.hf-page-cartes-corps { max-width: 1600px; margin: 0 auto; padding: 4px 24px 32px; }
+.hf-cartes-panneau { background: var(--panel); border: 1px solid var(--line); border-top: 0; border-radius: 0 0 8px 8px; padding: 14px 18px 18px; }
+.hf-cartes-panneau .hf-carte-vues { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+.hf-cartes-panneau .hf-carte-dessin svg { max-height: 74vh; }
+@media (max-width: 899px) { .hf-cartes-panneau .hf-carte-vues { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 599px) {
+  .hf-page-cartes-tete { padding: 10px 12px; }
+  .hf-page-cartes-titre h1 { font-size: 20px; }
+  .hf-page-cartes-corps { padding: 2px 8px 24px; }
+  .hf-cartes-panneau { padding: 10px 8px 14px; }
+}
+/* « Agrandir », dans les fenêtres « i » Démographie et Capacités */
+.hf-carte-entete { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.hf-carte-entete-seul { justify-content: flex-end; margin-bottom: 6px; }
+.hf-carte-entete .rubrique { margin-bottom: 0; }

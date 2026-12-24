@@ -270,20 +270,26 @@ function EvolutionSerie({ app, c, tuile }) {
 // Rémunération (Professionnels) : barres par profession.
 const BarresRemuneration = ({ app, c }) => (c.remunerations ? html`<${BarresProfessions} r=${c.remunerations} textes=${c.textes.graphique} groupes=${app.props.modele.GROUPS} />` : null);
 
-// Réglages d'une carte, portés par l'adresse (0.83) : « carte=… » (src/etat.js)
-export const reglagesCarte = (app, onglet) => ({ choix: app.state[champCarte(onglet)], onChoix: choix => app.setState({ [champCarte(onglet)]: choix }) });
+// Cartes de l'offre de soins (0.83) : mêmes composants dans la fenêtre « i » et dans la page « Carte de l'offre
+// de soins » (src/interface/page-cartes.js). Réglages portés par l'adresse : « carte=… » (src/etat.js).
+export function proprietesCarte(app, onglet) {
+  const { modele: M, donnees: D } = app.props, S = app.state;
+  const commun = { annee: S.year, sources: D.sources.sources, textes: D.textes.bandeau.tuiles[onglet].carte, choix: S[champCarte(onglet)], onChoix: choix => app.setState({ [champCarte(onglet)]: choix }) };
+  if (onglet === 'professions') return { ...commun, couleurs: { salaires: app.nodeColor({ kind: 'dest', group: 'salaires' }), revenus: app.nodeColor({ kind: 'dest', group: 'revenus' }), ecart: k => app.couleurEcart(k) } };
+  const famille = id => { const a = M.AGG_ACTEURS.find(x => x.id === id); return a ? app.nodeColor({ kind: 'acteur', id, cat: a.cat }) : null; };
+  return { ...commun, couleurs: Object.fromEntries(['agg_es_pub', 'agg_espic', 'agg_es_priv'].map(id => [id, famille(id)])) };
+}
+// « Agrandir » : la page des cartes, avec les réglages en cours ; « Retour au diagramme » rouvre la fenêtre
+const BoutonAgrandir = ({ app, onglet }) => html`<button type="button" class="hf-puce hf-carte-agrandir" data-carte-agrandir=${onglet}
+  title="Ouvrir la carte en pleine page, avec les réglages en cours" onClick=${() => app.setState(s => ({ cartes: onglet, retourCartes: { panneau: s.panneau, rubrique: s.rubrique }, panneau: null }))}>Agrandir</button>`;
 
 // Démographie (Professionnels) : carte, courbe et tableau des effectifs et densités (données lues à la demande).
-const CarteDemographie = ({ app, c }) => html`<div class="rubrique">Où exercent les professionnels</div>
-  <${CarteProfessions} annee=${app.state.year} sources=${app.props.donnees.sources.sources} textes=${c.textes.carte} ...${reglagesCarte(app, 'professions')}
-    couleurs=${{ salaires: app.nodeColor({ kind: 'dest', group: 'salaires' }), revenus: app.nodeColor({ kind: 'dest', group: 'revenus' }), ecart: k => app.couleurEcart(k) }} />`;
+const CarteDemographie = ({ app }) => html`<div class="hf-carte-entete"><div class="rubrique">Où exercent les professionnels</div><${BoutonAgrandir} app=${app} onglet="professions" /></div>
+  <${CarteProfessions} ...${proprietesCarte(app, 'professions')} />`;
 
 // Capacités (Établissements) : carte, courbe et tableau de la SAE (données lues à la demande).
-function CarteCapacites({ app, c }) {
-  const M = app.props.modele, famille = id => { const a = M.AGG_ACTEURS.find(x => x.id === id); return a ? app.nodeColor({ kind: 'acteur', id, cat: a.cat }) : null; };
-  return html`<${CarteEtablissements} annee=${app.state.year} sources=${app.props.donnees.sources.sources} textes=${c.textes.carte} ...${reglagesCarte(app, 'etablissements')}
-    couleurs=${Object.fromEntries(['agg_es_pub', 'agg_espic', 'agg_es_priv'].map(id => [id, famille(id)]))} />`;
-}
+const CarteCapacites = ({ app }) => html`<div class="hf-carte-entete hf-carte-entete-seul"><${BoutonAgrandir} app=${app} onglet="etablissements" /></div>
+  <${CarteEtablissements} ...${proprietesCarte(app, 'etablissements')} />`;
 
 // Sources : licence, sources, signalement (« Méthode et sources » jusqu'à la version 0.80).
 const RubriqueSources = ({ app, c, tuile }) => html`${c.textes.licence ? html`<p class="hf-graphique-note hf-licence">${c.textes.licence}</p>` : null}
