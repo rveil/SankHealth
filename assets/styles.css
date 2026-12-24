@@ -2185,3 +2185,15 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 .hf-carte-entete { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .hf-carte-entete-seul { justify-content: flex-end; margin-bottom: 6px; }
 .hf-carte-entete .rubrique { margin-bottom: 0; }
+/* Cartes (0.83) : tableau des établissements compact, toutes les années visibles dans la fenêtre ; sélecteurs
+   « Catégorie » et « Activité » bornés, pour que les réglages tiennent sur moins de lignes */
+.hf-etab-table { font-size: 12.5px; }
+.hf-etab-table th, .hf-etab-table td { padding-left: 4px; padding-right: 4px; }
+.hf-etab-table tbody th { max-width: 11em; }
+.hf-etab-table tr.niveau-2 th { padding-left: 14px; }
+.hf-carte-etab .hf-carte-reglages select[data-etab-choix="categorie"], .hf-carte-etab .hf-carte-reglages select[data-etab-choix="activite"] { max-width: 12em; }
+/* Activité, Détailler par et Période : un groupe qui passe à la ligne d'un bloc */
+.hf-carte-reglages-groupe { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; min-width: 0; max-width: 100%; }
+/* volet de droite un peu plus large : le tableau des cinq années tient dans la fenêtre */
+.hf-carte-etab .hf-carte-vues { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+@media (max-width: 899px) { .hf-carte-etab .hf-carte-vues { grid-template-columns: minmax(0, 1fr); } }

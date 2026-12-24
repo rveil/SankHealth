@@ -245,6 +245,9 @@ export const ACTIVITE_TOUTES = 'toutes';
 // secteurs de financement (catégories de premier niveau, blocs du diagramme) : secteurs des cercles « Tous »
 export const STATUTS_ETAB = ['public', 'pnl_tarifs_publics', 'tarifs_prives'];
 export const STATUT_TOUS = 'tous';
+// libellés courts du tableau des catégories (0.83) : toutes les années tiennent dans la fenêtre ; le libellé
+// complet reste en info-bulle et pour les lecteurs d'écran
+export const LIBELLES_COURTS = { ensemble: 'Tous', public: 'Publics', chu_chr: 'CHU et CHR', ch: 'CH et autres publics', pnl_tarifs_publics: 'Non lucratifs, tarifs publics', clcc: 'CLCC', pnl_tarifs_publics_autres: 'Autres non lucratifs', tarifs_prives: 'Cliniques, tarifs privés' };
 // « Détailler par » (0.83) : camemberts et courbes des lits et places par type d'établissement (les trois
 // catégories de premier niveau) ou par activité ; un type filtré fait passer le détail à l'activité, une
 // activité filtrée au type ; les deux filtrés, pas de détail. Établissements : pas de ventilation par activité
@@ -356,8 +359,21 @@ export function donneesEtablissements(carte, choix = {}, anneeVue = null) {
   // tableau catégories × années, pour le territoire choisi (France entière par défaut)
   const tableau = {
     territoire: nomTerritoire, annees: annees.map(a => ({ annee: a, date: dateSituation(a, c.situation, true) })),
-    lignes: E.categories.map(k => ({ id: k.id, libelle: k.libelle, niveau: k.parent ? 2 : k.id === 'ensemble' ? 0 : 1, valeurs: annees.map(a => formaterValeur(valeur(k.id, nivT, a, codeT), format)) })),
+    // lignes : les catégories ; en détail par activité (0.83), la catégorie choisie puis ses activités
+    detail: c.detailEffectif === 'activite' ? 'activite' : 'categorie',
+    lignes: c.detailEffectif === 'activite'
+      ? [{ id: c.categorie, libelle: cat.libelle, court: LIBELLES_COURTS[c.categorie], niveau: 0, valeurs: annees.map(a => formaterValeur(valeur(c.categorie, nivT, a, codeT), format)) },
+        ...sousEnsembles.map(x => ({ id: x.id, libelle: x.libelle, niveau: 2, valeurs: annees.map(a => formaterValeur(x.valeur(nivT, a, codeT), format)) }))]
+      : E.categories.map(k => ({ id: k.id, libelle: k.libelle, court: LIBELLES_COURTS[k.id], niveau: k.parent ? 2 : k.id === 'ensemble' ? 0 : 1, valeurs: annees.map(a => formaterValeur(valeur(k.id, nivT, a, codeT), format)) })),
   };
+  // axe vertical commun à tous les territoires (0.83, comme pour les professionnels) : maximum sur la France
+  // entière et tous les territoires du découpage, ensemble et sous-ensembles, sur la période ; l'axe part de zéro
+  let maxCourbe = 0;
+  for (const [niv, code] of [['france', 'FR'], ...Object.keys(fond).map(k => [c.niveau, k])]) for (const a of annees) {
+    const v = valeur(c.categorie, niv, a, code);
+    if (v > maxCourbe) maxCourbe = v;
+    for (const x of sousEnsembles) { const w = x.valeur(niv, a, code); if (w > maxCourbe) maxCourbe = w; }
+  }
   const enr = c.indicateur === 'nombre' || !K ? E.indicateurs.chu_chr[c.niveau] : { ...K.indicateurs.mco.lits.ch.departements,
     methode: K.indicateurs.mco.lits.ch.departements.methode + (c.indicateur === 'densite' ? ' Rapportés à la population au 1er janvier de l’année suivante qu’emploie la DREES pour les densités des médecins.' : '') };
   const tri = [...territoires].sort((a, b) => (a.valeur == null) - (b.valeur == null) || (b.valeur || 0) - (a.valeur || 0) || a.nom.localeCompare(b.nom, 'fr'));
@@ -368,7 +384,7 @@ export function donneesEtablissements(carte, choix = {}, anneeVue = null) {
     france: valeur(c.categorie, 'france', c.fin, 'FR'),
     detailsEtab: DETAILS_ETAB, sousEnsembles: sousEnsembles.map(({ id, libelle }) => ({ id, libelle })),
     courbe: { indicateur: format, france: serie('france', 'FR'), territoire: c.territoire ? { nom: nomTerritoire, points: serie(c.niveau, c.territoire) } : null,
-      nomEnsemble: c.categorie === 'ensemble' ? 'Ensemble' : (cat.court || cat.libelle),
+      nomEnsemble: c.categorie === 'ensemble' ? 'Ensemble' : (cat.court || cat.libelle), bornes: maxCourbe > 0 ? [0, maxCourbe] : null,
       sous: sousEnsembles.map(x => ({ id: x.id, nom: x.libelle, points: annees.map(a => ({ annee: a, valeur: x.valeur(nivT, a, codeT) })).filter(p => p.valeur != null) })) },
     sansDonnee: territoires.filter(t => t.valeur == null).map(t => t.nom),
     // statut juridique choisi : « statut » désigne plus bas le statut de la donnée (officiel, calculé…)

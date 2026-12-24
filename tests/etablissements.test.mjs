@@ -245,3 +245,16 @@ test('navigateur : Capacités, statut « Tous » visible, courbes par catégorie
     await contexte.close();
   } finally { await env.fermer(); }
 });
+
+test('retours 0.83 : tableau par activité quand le détail est l’activité ; axe de la courbe commun à tous les territoires', () => {
+  const carte = JSON.parse(fs.readFileSync(path.join(RACINE, 'data/carte.json'), 'utf8'));
+  const d = ch => donneesEtablissements(carte, ch, 2024);
+  const act = d({ indicateur: 'capacites', detail: 'activite' });
+  assert.equal(act.tableau.detail, 'activite');
+  assert.deepEqual(act.tableau.lignes.map(l => l.id), ['ensemble', 'mco', 'smr', 'psy', 'usld']);
+  assert.equal(d({ indicateur: 'capacites' }).tableau.lignes.length, carte.etablissements.categories.length);
+  for (const indicateur of ['nombre', 'capacites', 'densite']) {
+    const a = d({ indicateur, territoire: '75' }).courbe.bornes, b = d({ indicateur, territoire: '48' }).courbe.bornes;
+    assert.ok(a && a[0] === 0 && a[1] > 0, indicateur); assert.deepEqual(a, b, `${indicateur} : même axe pour Paris et la Lozère`);
+  }
+});
