@@ -1,5 +1,5 @@
 {
- "description": "Découpage de la vidéo de présentation (version 0.69.0, réécrit pour l’interface des versions 0.71 et 0.72 : dix plans (version 0.72.1, voix de l’auteur)) : un plan par paragraphe de la voix off. « texte » : ce que dit l’auteur (et les sous-titres, mot pour mot), sans montant ni pourcentage : les chiffres se lisent à l’écran ; « duree_cible » : durée de la voix enregistrée du plan, en secondes (l’image dure exactement la voix, sans marge ; à l’enregistrement, la durée du fichier son plan-<n>.<ext> la remplace) ; « actions » : ce que fait l’enregistreur (outils/enregistrer-video.mjs), dans l’ordre : aller (adresse relative à index.html, paramètres compris), aller_page (autre page du site), attendre (secondes), survoler, cliquer, defiler (sélecteur CSS), saisir (cible, texte, lettre à lettre), curseur (position x, y), choisir (cible, valeur d’une liste), carton (titre, adresse, signature : carton de fin sur la vue estompée), jusqua (attendre jusqu’à cet instant du plan, en secondes : l’action suivante tombe quand la voix la nomme), cliquer_fond (clic sur le fond du diagramme : retour d’un niveau de zoom). Le plan dure au moins sa durée, l’enregistreur attend la fin. Procédure : docs/mise-a-jour.md, « Vidéo de présentation ».",
+ "description": "Découpage de la vidéo de présentation (version 0.69.0, réécrit pour l’interface des versions 0.71 et 0.72 : onze plans (version 0.85, voix de l’auteur ; plan « cartographie » ajouté)) : un plan par paragraphe de la voix off. « texte » : ce que dit l’auteur (et les sous-titres, mot pour mot), sans montant ni pourcentage : les chiffres se lisent à l’écran ; « duree_cible » : durée de la voix enregistrée du plan, en secondes (l’image dure exactement la voix, sans marge ; à l’enregistrement, la durée du fichier son plan-<n>.<ext> la remplace) ; « actions » : ce que fait l’enregistreur (outils/enregistrer-video.mjs), dans l’ordre : aller (adresse relative à index.html, paramètres compris), aller_page (autre page du site), attendre (secondes), survoler, cliquer, defiler (sélecteur CSS), saisir (cible, texte, lettre à lettre), curseur (position x, y), choisir (cible, valeur d’une liste), carton (titre, adresse, signature : carton de fin sur la vue estompée), jusqua (attendre jusqu’à cet instant du plan, en secondes : l’action suivante tombe quand la voix la nomme), cliquer_fond (clic sur le fond du diagramme : retour d’un niveau de zoom). Le plan dure au moins sa durée, l’enregistreur attend la fin. Procédure : docs/mise-a-jour.md, « Vidéo de présentation ».",
  "ecran": {
   "largeur": 1920,
   "hauteur": 1080
@@ -83,7 +83,13 @@
      "jusqua": 7.7
     },
     {
-     "survoler": "[data-noeud=\"agg_es_pub\"]"
+     "survoler": "[data-noeud=\"fam_etablissements\"]"
+    },
+    {
+     "jusqua": 8.7
+    },
+    {
+     "survoler": "[data-noeud=\"fam_ville\"]"
     },
     {
      "jusqua": 9.6
@@ -121,7 +127,7 @@
      "jusqua": 0.4
     },
     {
-     "cliquer": "[data-noeud=\"agg_med\"]"
+     "cliquer": "[data-noeud=\"fam_ville\"]"
     },
     {
      "jusqua": 4.3
@@ -156,22 +162,34 @@
    "duree_cible": 14.9,
    "actions": [
     {
-     "aller": "?entite=agg_med"
+     "aller": "?entite=fam_ville"
     },
     {
      "jusqua": 0.5
     },
     {
+     "cliquer": "[data-noeud=\"fam_ville\"]"
+    },
+    {
+     "jusqua": 4.4
+    },
+    {
      "cliquer": "[data-noeud=\"agg_med\"]"
     },
     {
-     "jusqua": 4.3
+     "jusqua": 5.4
+    },
+    {
+     "cliquer": "[data-noeud=\"agg_med\"]"
+    },
+    {
+     "jusqua": 7.3
     },
     {
      "survoler": "[data-noeud=\"mg\"]"
     },
     {
-     "jusqua": 6.0
+     "jusqua": 8.2
     },
     {
      "survoler": "[data-noeud=\"ms\"]"
@@ -295,7 +313,7 @@
      "jusqua": 14.0
     },
     {
-     "survoler": "[data-noeud=\"agg_pharma\"]"
+     "survoler": "[data-noeud=\"fam_biens\"]"
     }
    ],
    "texte": "Le bandeau du haut vous permet d’accéder à différentes vues, comme la vision ONDAM, ou bien une décomposition par pathologie. Vous pouvez sélectionner l’année souhaitée, mais aussi comparer deux années entre elles. La couleur vous permet alors de visualiser les vitesses de progression relatives de chaque dépense, sur la période."
@@ -336,7 +354,7 @@
      "jusqua": 14.3
     },
     {
-     "survoler": "[data-noeud=\"agg_es_pub\"]"
+     "survoler": "[data-noeud=\"fam_etablissements\"]"
     }
    ],
    "texte": "Chaque chiffre est qualifié par un statut : officiel quand une source le publie explicitement, calculé quand il a nécessité de recroiser plusieurs chiffres officiels entre eux, et enfin estimé quand il repose sur au moins une hypothèse. Dans ce cas, le bloc est alors hachuré."
@@ -379,7 +397,7 @@
   {
    "id": "commencer",
    "titre": "Pour commencer",
-   "duree_cible": 20.1,
+   "duree_cible": 19,
    "actions": [
     {
      "aller": ""
@@ -436,7 +454,42 @@
      "cliquer": "[data-parcours=\"parcours-negociation-medecins\"]"
     }
    ],
-   "texte": "Pour une première visite, la Démo enchaîne quelques vues commentées, et vous permet de découvrir comment naviguer sur la page. Le bouton Explorer vous permet de rechercher un sujet particulier et d’y accéder directement. Enfin le bouton Thématiques vous permet d’explorer un thème en particulier via une succession de vues prédéfinies."
+   "texte": "Pour une première visite, la Démo enchaîne quelques vues commentées, et vous permet de découvrir comment naviguer sur la page. Le bouton Explorer vous permet de rechercher un sujet particulier et d’y accéder directement. Et le bouton Thèmes vous propose une succession de vues prédéfinies sur un sujet donné."
+  },
+  {
+   "id": "cartographie",
+   "titre": "Cartographie de l’offre",
+   "duree_cible": 11.5,
+   "actions": [
+    {
+     "aller": ""
+    },
+    {
+     "jusqua": 0.6
+    },
+    {
+     "cliquer": ".hf-cartes-bouton"
+    },
+    {
+     "jusqua": 4.6
+    },
+    {
+     "cliquer": "[data-cartes-onglet=\"etablissements\"]"
+    },
+    {
+     "jusqua": 6.8
+    },
+    {
+     "cliquer": ".hf-carte-territoires path[data-territoire=\"13\"]"
+    },
+    {
+     "jusqua": 9.0
+    },
+    {
+     "survoler": ".hf-carte-courbe svg"
+    }
+   ],
+   "texte": "Enfin, la Cartographie de l’offre montre où exercent les professionnels de santé, et où se trouvent les établissements, département par département, ainsi que leur évolution dans le temps."
   },
   {
    "id": "fin",

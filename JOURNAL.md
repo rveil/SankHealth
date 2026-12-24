@@ -2,6 +2,16 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.85.0 — 24 décembre 2026
+
+Mode éditeur pour préparer les demandes d’évolution (demande de l’auteur) ; relecture de la 0.84.
+
+- **Mode éditeur** : `?edition` ajouté à l’adresse d’une page pose un repère sur chaque composant et ouvre un volet ; un clic sur un repère, ou sur un élément visé, ouvre une demande ; la liste se copie avec, pour chaque demande, le repère, l’adresse exacte de la vue, la taille de la fenêtre et la version. Un index de tous les écrans y conduit directement. Il ne modifie pas le site, n’envoie rien et n’écrit rien dans le stockage du navigateur ; il n’est chargé que sur demande.
+- **Relecture** : les trois passages de la 0.84 sont validés ; plus aucun texte en attente.
+- **Vidéo** : découpage adapté à l’interface actuelle, onze plans dont un nouveau sur la cartographie ; la vidéo publiée reste l’ancienne jusqu’au nouvel enregistrement.
+- **Tests** : 986.
+- **À valider par l’auteur** : rien pour cette version. Voix des plans 9 et 10 de la vidéo à enregistrer.
+
 ## 0.84.0 — 24 décembre 2026
 
 Cartes : une seule liste de types d’établissement, tableau des évolutions en Tendance (demandes de l’auteur).

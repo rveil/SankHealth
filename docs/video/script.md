@@ -1,6 +1,6 @@
 # Vidéo de présentation : script et consignes d’enregistrement
 
-Version 0.72.1 : texte remanié par l’auteur, dix plans, environ deux minutes et demie, voix de l’auteur déjà enregistrée. Les sous-titres sont tirés mot pour mot de ce texte (`docs/video/decoupage.json`). Aucun montant ni pourcentage n’est dit : les chiffres se lisent à l’écran. Chaque plan dure exactement la durée de sa voix, et les actions à l’écran tombent quand la voix les nomme (instants « jusqua » du découpage).
+Version 0.85 : onze plans, environ deux minutes et quarante secondes. La voix de l’auteur est déjà enregistrée, sauf les plans 9 (« Thèmes ») et 10 (cartographie). Les sous-titres sont tirés mot pour mot de ce texte (`docs/video/decoupage.json`). Aucun montant ni pourcentage n’est dit : les chiffres se lisent à l’écran. Chaque plan dure exactement la durée de sa voix, et les actions à l’écran tombent quand la voix les nomme (instants « jusqua » du découpage).
 
 ## Plan 1 : Accroche (fichier `plan-1`)
 
@@ -12,21 +12,21 @@ Version 0.72.1 : texte remanié par l’auteur, dix plans, environ deux minutes 
 ## Plan 2 : Lire le diagramme (fichier `plan-2`)
 
 - Durée de la voix : 17,6 s ; 45 mots.
-- À l’écran : Survol de la Sécurité sociale, des complémentaires, des ménages, puis des hôpitaux publics, des salaires et des revenus, chacun quand la voix le nomme : leurs flux s’allument et leurs montants s’affichent.
+- À l’écran : Survol de la Sécurité sociale, des complémentaires, des ménages, puis des établissements de santé, des soins de ville, des salaires et des revenus, chacun quand la voix le nomme : leurs flux s’allument et leurs montants s’affichent.
 
 > Le diagramme se lit de gauche à droite. À gauche, ceux qui paient : la Sécurité sociale, les complémentaires, les ménages. Au centre, ceux qui soignent. À droite, ce que devient l’argent : salaires, revenus, achats, cotisations. L’épaisseur de chaque flux correspond à son montant.
 
 ## Plan 3 : La fiche d’un bloc (fichier `plan-3`)
 
 - Durée de la voix : 10,2 s ; 32 mots.
-- À l’écran : Clic sur « Médecins libéraux » : la fiche s’ouvre sur « Essentiel », puis passe par « Évolution », « Détail » et « Sources ».
+- À l’écran : Clic sur « Soins de ville » : la fiche s’ouvre sur « Essentiel », puis passe par « Évolution », « Détail » et « Sources ».
 
 > En cliquant sur un bloc, vous ouvrez la fiche correspondante. Vous y trouverez la description du bloc, son évolution dans le temps, le détail de ce qu’il contient, et les sources utilisées.
 
 ## Plan 4 : Zoomer (fichier `plan-4`)
 
 - Durée de la voix : 14,9 s ; 48 mots.
-- À l’écran : Second clic sur « Médecins libéraux » (zoom : généralistes et spécialistes, survolés quand la voix les nomme), puis clic et zoom sur « Médecins spécialistes » : les spécialités apparaissent.
+- À l’écran : Second clic sur « Soins de ville » (zoom), puis zoom sur « Médecins libéraux » (généralistes et spécialistes, survolés quand la voix les nomme), puis clic et zoom sur « Médecins spécialistes » : les spécialités apparaissent.
 
 > Un second clic sur le même bloc vous permet de zoomer et de visualiser ses composantes. Pour les médecins libéraux, vous pouvez ainsi distinguer les généralistes et les spécialistes. Vous pouvez aussi aller plus loin, et par exemple distinguer chaque spécialité au sein du bloc des médecins spécialistes.
 
@@ -47,7 +47,7 @@ Version 0.72.1 : texte remanié par l’auteur, dix plans, environ deux minutes 
 ## Plan 7 : Statuts (fichier `plan-7`)
 
 - Durée de la voix : 16,7 s ; 46 mots.
-- À l’écran : Ouverture du panneau « Légende » ; survol des statuts « Officiel », « Calculé » puis « Estimé » quand la voix les nomme ; survol d’un bloc hachuré (hôpitaux publics).
+- À l’écran : Ouverture du panneau « Légende » ; survol des statuts « Officiel », « Calculé » puis « Estimé » quand la voix les nomme ; survol d’un bloc hachuré (établissements de santé).
 
 > Chaque chiffre est qualifié par un statut : officiel quand une source le publie explicitement, calculé quand il a nécessité de recroiser plusieurs chiffres officiels entre eux, et enfin estimé quand il repose sur au moins une hypothèse. Dans ce cas, le bloc est alors hachuré.
 
@@ -58,25 +58,32 @@ Version 0.72.1 : texte remanié par l’auteur, dix plans, environ deux minutes 
 
 > Les sources utilisées restent toujours à portée de main, dans les fiches, via un bouton dédié, ou encore de façon très détaillée au sein de la note méthodologique. Les écarts ou incohérences, entre plusieurs sources notamment, sont listés et explicités dans une page dédiée.
 
-## Plan 9 : Pour commencer (fichier `plan-9`)
+## Plan 9 : Pour commencer (fichier `plan-9`, à réenregistrer)
 
-- Durée de la voix : 20,1 s ; 51 mots.
-- À l’écran : La Démo (première étape, puis « Suivant ») ; Explorer (recherche « kiné ») ; Thématiques (la liste, puis l’ouverture du parcours « Les médecins libéraux en négociation »).
+- Durée visée : 19 s ; 49 mots.
+- À l’écran : La Démo (première étape, puis « Suivant ») ; Explorer (recherche « kiné ») ; Thèmes (la liste, puis l’ouverture du parcours « Les médecins libéraux en négociation »).
 
-> Pour une première visite, la Démo enchaîne quelques vues commentées, et vous permet de découvrir comment naviguer sur la page. Le bouton Explorer vous permet de rechercher un sujet particulier et d’y accéder directement. Enfin le bouton Thématiques vous permet d’explorer un thème en particulier via une succession de vues prédéfinies.
+> Pour une première visite, la Démo enchaîne quelques vues commentées, et vous permet de découvrir comment naviguer sur la page. Le bouton Explorer vous permet de rechercher un sujet particulier et d’y accéder directement. Et le bouton Thèmes vous propose une succession de vues prédéfinies sur un sujet donné.
 
-## Plan 10 : Fin (fichier `plan-10`)
+## Plan 10 : Cartographie de l’offre (fichier `plan-10`, nouveau)
 
-- Durée de la voix : 8,2 s ; 26 mots.
+- Durée visée : 11,5 s ; 28 mots.
+- À l’écran : La page « Cartographie de l’offre de soins » : les professionnels, puis les établissements, un clic sur un département et sa courbe.
+
+> Enfin, la Cartographie de l’offre montre où exercent les professionnels de santé, et où se trouvent les établissements, département par département, ainsi que leur évolution dans le temps.
+
+## Plan 11 : Fin (fichier `plan-11`, ancien `plan-10`)
+
+- Durée de la voix : 8,2 s.
 - À l’écran : Carton de fin sobre sur la vue d’ensemble estompée : le titre court, l’adresse du site, la signature « Raphaël Veil ».
 
 > Ce nouvel outil, en libre accès, vous permet donc de visualiser très simplement et très intuitivement les flux financiers qui composent le système de santé français.
 
-Total : 436 mots, 149,1 s (environ deux minutes et demie).
+Total : 457 mots, 159,5 s (environ deux minutes et quarante secondes).
 
 ## Consignes d’enregistrement
 
-- **Un fichier par plan**, nommé `plan-1` à `plan-10`, au format WAV, FLAC, M4A, MP3 ou OGG (par exemple `plan-1.m4a`, celui du dictaphone d’un téléphone). Les déposer ensemble dans un dossier.
+- **Un fichier par plan**, nommé `plan-1` à `plan-11`, au format WAV, FLAC, M4A, MP3 ou OGG (par exemple `plan-1.m4a`, celui du dictaphone d’un téléphone). Les déposer ensemble dans un dossier.
 - **Texte** : lire le texte du plan tel qu’il est écrit, mot pour mot : il sert aussi de sous-titres. Une reprise vaut mieux qu’un mot changé ; recommencer le plan entier en cas d’erreur.
 - **Durée** : viser la durée indiquée, à quelques secondes près, sans se presser ; la vidéo s’allonge d’elle-même si un plan est plus long. Pas de silence long au début ni à la fin du fichier.
 - **Matériel** : un téléphone suffit. Le tenir à une vingtaine de centimètres de la bouche, un peu de côté, sans le toucher pendant la prise ; mode avion pour éviter les notifications.
@@ -86,7 +93,7 @@ Total : 436 mots, 149,1 s (environ deux minutes et demie).
 
 ## Assembler la vidéo finale
 
-À partir d’un dossier `<voix>` qui contient `plan-1` à `plan-10` (un fichier par plan, extension WAV, FLAC, M4A, MP3, OGG ou OPUS), depuis la racine du dépôt :
+À partir d’un dossier `<voix>` qui contient `plan-1` à `plan-11` (un fichier par plan, extension WAV, FLAC, M4A, MP3, OGG ou OPUS), depuis la racine du dépôt :
 
 ```bash
 node outils/enregistrer-video.mjs /tmp/video-travail <voix>

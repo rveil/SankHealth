@@ -15,6 +15,10 @@ import { assemblerPlan, rendrePlan } from './plan-site.js';
 import { baliserSigles } from './sigles.js';
 import { installerRecherche } from './recherche-glossaire.js';
 
+// Mode éditeur (version 0.85) : outil de l'auteur, chargé seulement sur demande (« ?edition ») ou s'il est déjà
+// ouvert dans l'onglet (window.name, qui suit d'une page à l'autre)
+if (new URLSearchParams(location.search).has('edition') || window.name.startsWith('sankhealth-edition:')) import('../edition/mode.js').then(m => m.demarrer());
+
 // Bandeau toujours visible (0.30.2) : les ancres s'arrêtent sous lui (hauteur
 // mesurée) ; au téléphone, l'onglet de la page est amené dans la ligne
 // d'onglets qui défile horizontalement.
