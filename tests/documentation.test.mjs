@@ -230,7 +230,7 @@ test('guide : la démo et les questions de data/parcours.json sont décrites, av
   const g = lireTexte('guide.html');
   const section = (g.match(/<section class="fonctionnalite" id="demo".*?<\/section>/s) || [''])[0];
   const h = sansBalises(section).replace(/\s+/g, ' ');
-  for (const terme of ['démo générale', 'Démo', 'Thématiques', 'Questions', 'Explorer', 'Suivant', 'Autres questions', '?demo', 'halo', 'À essayer', '?panneau=parcours']) assert.ok(h.includes(terme), `« ${terme} » absent de la section du guide`);
+  for (const terme of ['démo générale', 'Démo', 'Thèmes', 'Questions', 'Explorer', 'Suivant', 'Autres questions', '?demo', 'halo', 'À essayer', '?panneau=parcours']) assert.ok(h.includes(terme), `« ${terme} » absent de la section du guide`);
   // chaque démo ou parcours de data/parcours.json est nommé dans la section
   for (const p of lireJson('data/parcours.json').parcours.filter(x => x.type !== 'question')) assert.ok(h.includes(p.type === 'demo' ? 'démo générale' : p.titre), `« ${p.titre} » absent de la section du guide`);
   const lectures = lireJson('data/parcours.json').parcours;

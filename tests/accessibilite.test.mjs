@@ -136,9 +136,9 @@ test('accessibilité : axe-core (WCAG 2.1 AA) et contrastes du diagramme', { ski
         await page.keyboard.press('Escape');
         await reinitialiser(page);
         // choix des parcours thématiques ; démo : carte d'étape ; question d'« Explorer » : carte de lecture
-        await page.getByRole('button', { name: 'Thématiques', exact: true }).click();
+        await page.getByRole('button', { name: 'Thèmes', exact: true }).click();
         await page.getByRole('dialog').waitFor();
-        assert.deepEqual(await axe(page), [], 'fenêtre « Thématiques »');
+        assert.deepEqual(await axe(page), [], 'fenêtre « Thèmes »');
         await page.keyboard.press('Escape');
         await page.getByRole('button', { name: 'Démo', exact: true }).click();
         await page.locator('.hf-carte-parcours').waitFor();

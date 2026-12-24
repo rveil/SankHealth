@@ -408,8 +408,8 @@ test('navigateur : « Effectifs » en mode « Ensemble » : camemberts, légende
   } finally { await env.fermer(); }
 });
 
-// Version 0.83 (lot 3) : page « Carte de l'offre de soins ».
-test('navigateur : page « Carte de l’offre de soins » : bouton « Cartes », onglets, réglages dans l’adresse, « Agrandir », retour', { skip: SAUT, timeout: 180000 }, async t => {
+// Version 0.83 (lot 3) : page « Cartographie de l'offre de soins ».
+test('navigateur : page « Cartographie de l’offre de soins » : son bouton, onglets, réglages dans l’adresse, « Agrandir », retour', { skip: SAUT, timeout: 180000 }, async t => {
   const env = await demarrer(t);
   if (!env) return;
   const AXE = path.join(RACINE, 'tests/outils/axe/axe.min.js');
@@ -420,8 +420,8 @@ test('navigateur : page « Carte de l’offre de soins » : bouton « Cartes »,
         await page.goto(env.adresse);
         await page.waitForSelector('[data-noeud]');
         // la rangée de boutons de l'en-tête tient sur la largeur, sans déborder
-        const rangee = await page.locator('.hf-entrees .hf-outil').evaluateAll(l => l.map(b => { const r = b.getBoundingClientRect(); return { texte: b.textContent, droite: r.right, haut: Math.round(r.top) }; }));
-        assert.ok(rangee.some(b => b.texte === 'Cartes'), 'bouton « Cartes »');
+        const rangee = await page.locator('.hf-entrees .hf-outil').evaluateAll(l => l.map(b => { const r = b.getBoundingClientRect(); return { texte: b.innerText.trim(), droite: r.right, haut: Math.round(r.top) }; }));
+        assert.equal(rangee.at(-1).texte, w >= 1360 ? 'Cartographie de l’offre' : 'Cartes', 'dernier bouton, forme courte sur un petit écran');
         assert.ok(rangee.every(b => b.droite <= w), `boutons dans la largeur (${w} px)`);
         assert.equal(new Set(rangee.map(b => b.haut)).size, 1, 'une seule rangée');
         await page.locator('.hf-cartes-bouton').click();

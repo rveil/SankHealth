@@ -132,10 +132,10 @@ test('clavier : Échap dans « Partager » rend le focus au bouton, Échap quitt
     await page.keyboard.press('Escape');
     assert.equal(await partager.getAttribute('aria-expanded'), 'false');
     assert.equal(await page.evaluate(() => document.activeElement.classList.contains('hf-menu-bouton')), true, 'focus rendu à « Partager »');
-    // « Thématiques » : Échap ferme le choix et rend le focus au bouton ; Échap
-    // quitte un parcours, le focus revient à « Thématiques » ; Échap quitte la
+    // « Thèmes » : Échap ferme le choix et rend le focus au bouton ; Échap
+    // quitte un parcours, le focus revient à « Thèmes » ; Échap quitte la
     // démo, le focus revient à « Démo » (version 0.69.0)
-    const thematiques = page.getByRole('button', { name: 'Thématiques', exact: true });
+    const thematiques = page.getByRole('button', { name: 'Thèmes', exact: true });
     const demo = page.getByRole('button', { name: 'Démo', exact: true });
     const focusSur = classe => page.evaluate(c => document.activeElement.classList.contains(c), classe);
     await thematiques.focus(); await page.keyboard.press('Enter');
@@ -149,7 +149,7 @@ test('clavier : Échap dans « Partager » rend le focus au bouton, Échap quitt
     await page.getByRole('button', { name: /Suivant/ }).focus();
     await page.keyboard.press('Escape');
     await page.locator('.hf-carte-parcours').waitFor({ state: 'detached' });
-    assert.equal(await focusSur('hf-thematiques-bouton'), true, 'focus rendu à « Thématiques »');
+    assert.equal(await focusSur('hf-thematiques-bouton'), true, 'focus rendu à « Thèmes »');
     await demo.focus(); await page.keyboard.press('Enter');
     await page.locator('.hf-carte-parcours').waitFor();
     await page.keyboard.press('Escape');

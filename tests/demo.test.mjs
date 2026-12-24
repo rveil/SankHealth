@@ -190,17 +190,17 @@ test('démo : fiche au-dessus de la carte, renvois vers les pages du site, flèc
       await contexte.close();
     });
 
-    await t.test('« Thématiques » propose les parcours (la démo a son bouton) ; chacun se parcourt étape par étape, sans halo, et se quitte sans changer la vue', async () => {
+    await t.test('« Thèmes » propose les parcours (la démo a son bouton) ; chacun se parcourt étape par étape, sans halo, et se quitte sans changer la vue', async () => {
       await page.goto(env.adresse);
       await page.waitForSelector('[data-noeud]');
       // boutons de l'en-tête, de gauche à droite (version 0.69.0) ; « Vidéo de présentation » en tête quand une vidéo est déclarée (version 0.73.1)
-      const noms = await page.locator('.hf-entrees button').evaluateAll(l => l.map(b => b.getAttribute('aria-label') || b.textContent.trim()));
-      assert.deepEqual(noms, [...(videoDisponible() ? ['Vidéo de présentation'] : []), 'Cartes', 'Démo', 'Explorer', 'Thématiques']);
-      await page.getByRole('button', { name: 'Thématiques', exact: true }).click();
+      const noms = await page.locator('.hf-entrees button').evaluateAll(l => l.map(b => b.getAttribute('aria-label') || b.innerText.trim()));
+      assert.deepEqual(noms, [...(videoDisponible() ? ['Vidéo de présentation'] : []), 'Démo', 'Explorer', 'Thèmes', 'Cartographie de l’offre']);
+      await page.getByRole('button', { name: 'Thèmes', exact: true }).click();
       const choix = page.getByRole('dialog', { name: 'Parcours thématiques' });
       await choix.waitFor();
       assert.deepEqual(await page.locator('[data-parcours]').evaluateAll(b => b.map(x => x.dataset.parcours)), PARCOURS.map(x => x.id), 'six parcours, sans la démo');
-      assert.deepEqual(await axe(page), [], 'fenêtre « Thématiques »');
+      assert.deepEqual(await axe(page), [], 'fenêtre « Thèmes »');
       // autre nom de la fenêtre dans l'adresse
       await page.goto(env.adresse + '?panneau=thematiques');
       await choix.waitFor();

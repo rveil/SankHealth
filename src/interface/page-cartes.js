@@ -1,4 +1,4 @@
-// Page « Carte de l'offre de soins » (version 0.83) : vue pleine largeur de index.html, en deux onglets
+// Page « Cartographie de l'offre de soins » (version 0.83) : vue pleine largeur de index.html, en deux onglets
 // (Professionnels, Établissements), qui reprend les composants des fenêtres « i » Démographie et Capacités
 // (src/interface/carte.js) avec les mêmes propriétés (proprietesCarte, src/interface/indicateur.js). Une vue
 // plutôt qu'une page HTML à part : l'état, l'adresse, les couleurs du diagramme, les sources et la lecture
@@ -43,7 +43,7 @@ export class PageCartes extends Component {
       <header class="hf-page-cartes-tete">
         <button type="button" class="hf-outil hf-retour-diagramme" data-retour-diagramme onClick=${retour}><span aria-hidden="true">←\u00a0</span>Retour au diagramme</button>
         <div class="hf-page-cartes-titre">
-          <h1 id="hf-cartes-titre">${T.titre || 'Carte de l’offre de soins'}</h1>
+          <h1 id="hf-cartes-titre">${T.titre || 'Cartographie de l’offre de soins'}</h1>
           ${T.chapeau ? html`<p class="chapo" data-cartes-chapeau>${T.chapeau}</p>` : null}
         </div>
       </header>

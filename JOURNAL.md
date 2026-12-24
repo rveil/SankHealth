@@ -9,6 +9,7 @@ Cartes : une seule liste de types d’établissement, tableau des évolutions en
 - **Établissements** : une liste unique « Type d’établissement », rangée par statut juridique avec les tarifs précisés, remplace les filtres « Catégorie » et « Statut juridique », dont la plupart des combinaisons étaient vides ou sans effet ; choisir un type montre ses sous-types en camemberts, courbes et tableau ; « Détailler par » reste possible par activité ; les liens de la 0.83 ouvrent le type équivalent.
 - **Professionnels, Tendance** : tableau à droite de la carte, année par année, avec la densité, l’évolution sur un an, l’évolution cumulée depuis le début de la période et la moyenne annuelle ; il suit le territoire choisi.
 - **Page des cartes** : un « i » après le titre de chaque onglet ouvre la fenêtre de l’indicateur par-dessus la carte ; Échap la ferme sans quitter la page.
+- **En-tête** : « Thématiques » devient « Thèmes » ; « Cartes » passe après et devient « Cartographie de l’offre » (« Cartes » sur un petit écran) ; « Vidéo de présentation » s’écrit « Vidéo » en deçà de 1 600 pixels ; la page prend le titre « Cartographie de l’offre de soins ».
 - **Dessin** : les disques d’une seule part ont la même teinte que les secteurs.
 - **Tests** : @@N@@.
 - **À valider par l’auteur** : notes « types » et « lecture » de la carte des établissements, liste du Guide sur les cartes. Vidéo de présentation à réenregistrer à la fin des chantiers.

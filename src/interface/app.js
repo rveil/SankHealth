@@ -6,7 +6,7 @@
 // de navigation (pile.js) et les transitions (transitions.js) ont leur module.
 //
 // Trois niveaux de commandes : toujours visibles (périmètre, année, Vidéo,
-// Démo, Explorer, Thématiques), volet replié (détail, couleurs, filtres, comparaison, style), menu
+// Démo, Explorer, Thèmes), volet replié (détail, couleurs, filtres, comparaison, style), menu
 // « Partager » (lien, exports, présentation).
 //
 // Portage du composant du prototype d'origine (même état, mêmes interactions),

@@ -1615,7 +1615,7 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 .hf-root[data-style="editorial"] .hf-outil.hf-video-bouton:hover { filter: brightness(1.08); }
 .hf-outil.hf-video-bouton:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .hf-video-court { display: none; }
-@media (max-width: 1400px) {
+@media (max-width: 1399px) {
   .hf-video-long { display: none; }
   .hf-video-court { display: inline; }
 }
@@ -2248,3 +2248,8 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 .hf-cartes-infos .hf-tuile-info { pointer-events: auto; margin: 0 0 0 6px; border-color: var(--bord-commande); }
 .hf-root:has(.hf-page-cartes) > .hf-voile { z-index: 65; }
 .hf-etab-table tr.niveau-3 th { padding-left: 24px; font-weight: 400; }
+
+/* En-tête (0.84) : « Cartographie de l'offre » quand la place le permet, « Cartes » sinon ; « Vidéo » laisse sa place */
+.hf-cartes-court { display: none; }
+@media (max-width: 1599px) { .hf-video-long { display: none; } .hf-video-court { display: inline; } }
+@media (max-width: 1359px) { .hf-cartes-long { display: none; } .hf-cartes-court { display: inline; } }

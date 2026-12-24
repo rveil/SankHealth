@@ -51,7 +51,7 @@ Correction :
 
 ### 3. Guide d’utilisation : paragraphe n° 1 à valider
 
-<!-- relecture {"f":"guide.html","m":"data-a-valider","e":"9b83c8c7"} -->
+<!-- relecture {"f":"guide.html","m":"data-a-valider","e":"8ffc21da"} -->
 Emplacement : `guide.html`, élément `<div data-a-valider>` n° 1 de la page
 
 - [ ] validé
@@ -59,9 +59,9 @@ Emplacement : `guide.html`, élément `<div data-a-valider>` n° 1 de la page
 **`html`**
 
 <!-- champ ["html"] -->
-> <p><strong>Carte de l’offre de soins.</strong></p>
+> <p><strong>Cartographie de l’offre de soins.</strong></p>
 >         <ul>
->           <li>Accès : le bouton « Cartes », en haut de la page ; ou « Agrandir », dans les fenêtres « i » Professionnels et Établissements, avec les réglages en cours.</li>
+>           <li>Accès : le bouton « Cartographie de l’offre », ou « Cartes » sur un petit écran, en haut de la page ; ou « Agrandir », dans les fenêtres « i » Professionnels et Établissements, avec les réglages en cours.</li>
 >           <li>Camemberts et courbes : les professionnels se partagent entre exercice libéral ou mixte et exercice salarié ; les lits et places, par type d’établissement ou par activité, selon « Détailler par » ; choisir un type montre ses sous-types.</li>
 >           <li>Un clic sur un territoire affiche sa courbe et son tableau : ses propres nombres ; pour les densités, la France entière s’ajoute en pointillé. En « Tendance », le tableau donne, année par année, l’évolution sur un an et l’évolution cumulée depuis le début de la période.</li>
 >           <li>Les réglages font partie de l’adresse de la page.</li>

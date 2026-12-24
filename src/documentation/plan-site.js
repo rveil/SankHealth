@@ -49,9 +49,9 @@ export function assemblerPlan(donnees) {
   const demo = parcours.find(p => p.id === DEMO);
   const lectures = [
     { id: 'demo', libelle: demo ? demo.titre : 'Démo générale', detail: demo ? `${(demo.etapes || []).length}\u00a0étapes` : '', adresse: adresse('demo') },
-    { id: 'thematiques', libelle: 'Thématiques', detail: 'choix des parcours', adresse: adresse('panneau=parcours'), enfants: parcours.filter(p => p.type === 'parcours').map(p => ({ id: p.id, libelle: p.titre, detail: `${(p.etapes || []).length}\u00a0étapes`, adresse: adresse(`parcours=${p.id}`) })) },
+    { id: 'thematiques', libelle: 'Thèmes', detail: 'choix des parcours', adresse: adresse('panneau=parcours'), enfants: parcours.filter(p => p.type === 'parcours').map(p => ({ id: p.id, libelle: p.titre, detail: `${(p.etapes || []).length}\u00a0étapes`, adresse: adresse(`parcours=${p.id}`) })) },
     { id: 'explorer', libelle: 'Explorer', detail: ONGLETS_EXPLORER.map(o => o.libelle).join(', '), adresse: adresse('panneau=explorer'), enfants: [{ id: 'questions', libelle: `${parcours.filter(p => p.type === 'question').length}\u00a0questions prêtes`, adresse: adresse('panneau=explorer') }] },
-    { id: 'cartes', libelle: 'Carte de l’offre de soins', detail: 'professionnels et établissements, par territoire', adresse: adresse('cartes=professions'), enfants: [
+    { id: 'cartes', libelle: 'Cartographie de l’offre de soins', detail: 'professionnels et établissements, par territoire', adresse: adresse('cartes=professions'), enfants: [
       { id: 'cartes-professions', libelle: 'Professionnels : effectifs et densités', adresse: adresse('cartes=professions') },
       { id: 'cartes-etablissements', libelle: 'Établissements : nombre, lits et places', adresse: adresse('cartes=etablissements') }] },
     { id: 'video', libelle: 'Vidéo de présentation', adresse: adresse('panneau=video') },

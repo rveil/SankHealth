@@ -494,7 +494,7 @@ test('page d’arrivée : un seul écran, volet replié, étiquettes, menu, lég
         assert.equal(await debordement(page), 0);
         // 22 commandes jusqu'à la version 0.46.0, plus les six boutons « i » des tuiles du bandeau
         // (fenêtres explicatives, décision de l'auteur du 11 décembre 2026, version 0.47.0)
-        // 29 depuis la version 0.69.0 (boutons « Démo » et « Thématiques » à la place de « Parcours » ; « Vidéo » en ajoutera un) ;
+        // 29 depuis la version 0.69.0 (boutons « Démo » et « Thèmes » à la place de « Parcours » ; « Vidéo » en ajoutera un) ;
         // 35 depuis la version 0.70.0 : volets « Affichage » et « Filtres » remplacés par trois menus de filtres
         // toujours visibles, trois couleurs, « Éditorial » et trois titres de colonnes-bascules
         // 36 depuis la version 0.71.0 : « Légende » et « Sources » (bande de consigne) à la place de « Légende et sources »,
@@ -542,7 +542,7 @@ test('page d’arrivée : un seul écran, volet replié, étiquettes, menu, lég
     const visible = nom => page.getByRole('button', { name: /^\d{4}$/.test(nom) ? new RegExp(`^${nom}(, données provisoires)?$`) : nom, exact: !/^\d{4}$/.test(nom) }).isVisible();
 
     await t.test('toujours visibles : périmètre, année, Explorer, Démo, filtres, couleurs', async () => {
-      for (const nom of ['CSBM', 'ONDAM', 'DCSi', String(DEF), 'Cartes', 'Démo', 'Explorer', 'Thématiques', 'Télécharger', 'Partager', 'Plein écran', 'Style : Sobre', 'Masquer les commandes', 'Zoom avant', 'Zoom arrière', 'Recentrer le diagramme']) assert.ok(await visible(nom), nom);
+      for (const nom of ['CSBM', 'ONDAM', 'DCSi', String(DEF), 'Démo', 'Explorer', 'Thèmes', 'Cartographie de l’offre', 'Télécharger', 'Partager', 'Plein écran', 'Style : Sobre', 'Masquer les commandes', 'Zoom avant', 'Zoom arrière', 'Recentrer le diagramme']) assert.ok(await visible(nom), nom);
       assert.ok(await page.locator('.hf-section-titre', { hasText: 'Filtrer' }).isVisible(), 'intitulé Filtrer');
       // version 0.78.0 : « Apparence » et « Diffuser » nomment leur groupe pour les lecteurs d'écran
       assert.equal(await page.getByRole('group', { name: 'Apparence' }).count(), 1, 'groupe Apparence');
