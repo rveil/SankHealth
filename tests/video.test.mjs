@@ -48,7 +48,7 @@ test('vidéo : découpage des plans et sous-titres tirés du texte de la voix', 
   const { lireDecoupage, decouperTexte, sousTitresDuPlan, webVTT, dureesDesPlans, debitVideo, LONGUEUR_LIGNE } = await import('../outils/video-commun.mjs');
   const D = lireDecoupage();
   assert.ok(D.plans.length >= 4);
-  assert.equal(D.plans.length, 10, 'dix plans : plan-1 à plan-10 (version 0.72.1, voix de l’auteur)');
+  assert.equal(D.plans.length, 11, 'onze plans : plan-1 à plan-11 (version 0.85, voix de l’auteur)');
   const ids = new Set();
   const actions = ['aller', 'aller_page', 'attendre', 'survoler', 'cliquer', 'defiler', 'saisir', 'curseur', 'choisir', 'carton', 'jusqua', 'cliquer_fond'];
   for (const p of D.plans) {
