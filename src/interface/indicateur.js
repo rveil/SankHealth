@@ -24,6 +24,7 @@ import {
 import { tuilePathologies, rapprochement, bandeauPathologies, SOURCES as SOURCES_PATHOLOGIES } from '../pathologies-vue.js';
 import { remunerations, bandeauProfessions, SOURCES as SOURCES_PROFESSIONS } from '../professions-vue.js';
 import { CarteProfessions, CarteEtablissements } from './carte.js';
+import { champCarte } from '../etat.js';
 import { serieOndamVote } from '../ondam-vote.js';
 import { SerieOndamVote } from './ondam-vote.js';
 import { Courbe } from './courbe.js';
@@ -271,16 +272,25 @@ function EvolutionSerie({ app, c, tuile }) {
 // Rémunération (Professionnels) : barres par profession.
 const BarresRemuneration = ({ app, c }) => (c.remunerations ? html`<${BarresProfessions} r=${c.remunerations} textes=${c.textes.graphique} groupes=${app.props.modele.GROUPS} />` : null);
 
+// Cartes de l'offre de soins (0.83) : mêmes composants dans la fenêtre « i » et dans la page « Carte de l'offre
+// de soins » (src/interface/page-cartes.js). Réglages portés par l'adresse : « carte=… » (src/etat.js).
+export function proprietesCarte(app, onglet) {
+  const D = app.props.donnees, S = app.state;
+  const commun = { annee: S.year, sources: D.sources.sources, textes: D.textes.bandeau.tuiles[onglet].carte, choix: S[champCarte(onglet)], onChoix: choix => app.setState({ [champCarte(onglet)]: choix }) };
+  if (onglet === 'professions') return { ...commun, couleurs: { salaires: app.nodeColor({ kind: 'dest', group: 'salaires' }), revenus: app.nodeColor({ kind: 'dest', group: 'revenus' }), ecart: k => app.couleurEcart(k) } };
+  return { ...commun, couleurs: couleursBlocs(app) };
+}
+// « Agrandir » : la page des cartes, avec les réglages en cours ; « Retour au diagramme » rouvre la fenêtre
+const BoutonAgrandir = ({ app, onglet }) => html`<button type="button" class="hf-puce hf-carte-agrandir" data-carte-agrandir=${onglet}
+  title="Ouvrir la carte en pleine page, avec les réglages en cours" onClick=${() => app.setState(s => ({ cartes: onglet, retourCartes: { panneau: s.panneau, rubrique: s.rubrique }, panneau: null }))}>Agrandir</button>`;
+
 // Démographie (Professionnels) : carte, courbe et tableau des effectifs et densités (données lues à la demande).
-const CarteDemographie = ({ app, c }) => html`<div class="rubrique">Où exercent les professionnels</div>
-  <${CarteProfessions} annee=${app.state.year} sources=${app.props.donnees.sources.sources} textes=${c.textes.carte}
-    couleurs=${{ salaires: app.nodeColor({ kind: 'dest', group: 'salaires' }), revenus: app.nodeColor({ kind: 'dest', group: 'revenus' }), ecart: k => app.couleurEcart(k) }} />`;
+const CarteDemographie = ({ app }) => html`<div class="hf-carte-entete"><div class="rubrique">Où exercent les professionnels</div><${BoutonAgrandir} app=${app} onglet="professions" /></div>
+  <${CarteProfessions} ...${proprietesCarte(app, 'professions')} />`;
 
 // Capacités (Établissements) : carte, courbe et tableau de la SAE (données lues à la demande).
-function CarteCapacites({ app, c }) {
-  return html`<${CarteEtablissements} annee=${app.state.year} sources=${app.props.donnees.sources.sources} textes=${c.textes.carte}
-    couleurs=${couleursBlocs(app)} />`;
-}
+const CarteCapacites = ({ app }) => html`<div class="hf-carte-entete hf-carte-entete-seul"><${BoutonAgrandir} app=${app} onglet="etablissements" /></div>
+  <${CarteEtablissements} ...${proprietesCarte(app, 'etablissements')} />`;
 // couleurs des trois blocs hospitaliers du diagramme (carte et schéma des statuts)
 function couleursBlocs(app) {
   return Object.fromEntries(BLOCS_HOSPITALIERS.map(id => { const a = app.props.modele.AGG_ACTEURS.find(x => x.id === id); return [id, a ? app.nodeColor({ kind: 'acteur', id, cat: a.cat }) : null]; }));

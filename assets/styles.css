@@ -18,6 +18,10 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
   --chip: #efebe0; --chipActive: #1c2530; --chipActiveBd: #1c2530; --chipActiveInk: #ffffff;
   --officiel: #2e7a4a; --calcule: #2f6f9f; --estime: #9a5a12; --focus: #1c2530;
 }
+/* Activités hospitalières des cartes (0.83) : MCO, SMR, psychiatrie, USLD ; distinctes des teintes des catégories,
+   lisibles sous les trois formes de daltonisme, contraste d'au moins 3:1 avec le fond de la carte */
+.hf-root { --act-mco: #c45200; --act-smr: #6f4aa8; --act-psy: #007d6e; --act-usld: #6b3a1f; }
+.hf-root[data-style="editorial"] { --act-mco: #f08a3c; --act-smr: #b39ddb; --act-psy: #4fc3b0; --act-usld: #c8946a; }
 .hf-root[data-style="editorial"] {
   --bg: #10151c; --bg2: #161d26; --panel: #19212b; --panelT: rgba(25,33,43,.85);
   --ink: #f3f1ea; --muted: #9aa7b3; --line: #2a3542; --accent: #e0843b; --accentSoft: #241a12;
@@ -58,21 +62,22 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 /* ---- En-tête : titre et points d'entrée ---- */
 .hf-root [hidden] { display: none !important; }
 .hf-entete {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px 16px;
   padding: 10px 24px; border-bottom: 1px solid var(--line); background: var(--panel);
 }
 .hf-entete h1 { font-family: 'Spectral', serif; font-weight: 700; font-size: 22px; line-height: 1.15; margin: 0; color: var(--ink); }
 .hf-entete .chapo { font-size: 12.5px; color: var(--muted); margin: 2px 0 0; }
 .hf-insecable { white-space: nowrap; }
 .hf-titre { min-width: 0; }
-.hf-entrees { display: flex; gap: 8px; flex: none; }
-.hf-entrees .hf-outil { font-size: 13px; padding: 7px 16px; font-weight: 700; }
+.hf-entrees { display: flex; gap: 6px; flex: none; }
+.hf-entrees .hf-outil { font-size: 13px; padding: 7px 11px; font-weight: 700; }
+/* cinq boutons depuis la version 0.83 (« Cartes ») : marges réduites d'autant, titre et chapô toujours sur une ligne à 1280 px et plus */
 /* tablette : boutons plus serrés, pour laisser au titre la même largeur (version 0.69.0) */
 /* écrans moyens (version 0.73.1) : boutons resserrés, pour que le titre et le chapô tiennent chacun sur une ligne à côté du bouton « Vidéo » */
-@media (max-width: 1400px) { .hf-entrees { gap: 6px; } .hf-entrees .hf-outil { padding: 7px 11px; } }
-@media (max-width: 1100px) { .hf-entrees { gap: 6px; } .hf-entrees .hf-outil { padding: 7px 10px; } }
+@media (max-width: 1400px) { .hf-entrees { gap: 5px; } .hf-entrees .hf-outil { padding: 7px 7px; font-size: 12.5px; } }
+@media (max-width: 1100px) { .hf-entrees { gap: 5px; } .hf-entrees .hf-outil { padding: 7px 8px; } }
 /* téléphone : quatre boutons sur une ligne, dans les marges (version 0.69.0) */
-@media (max-width: 480px) { .hf-entrees { gap: 6px; width: 100%; } .hf-entrees .hf-outil { flex: 1 1 auto; padding: 7px 8px; } }
+@media (max-width: 480px) { .hf-entrees { gap: 5px; width: 100%; } .hf-entrees .hf-outil { flex: 1 1 auto; padding: 7px 6px; } }
 
 /* ---- Puces (boutons de réglage) ---- */
 .hf-puces { display: flex; gap: 5px; }
@@ -1663,7 +1668,7 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 .hf-carte-dessin path.choisi { stroke: var(--ink); stroke-width: 3; }
 /* effectif (version 0.78.0) : cercles proportionnels sur fond neutre */
 .hf-carte-cercles circle { fill-opacity: .72; stroke: var(--panel); stroke-width: 1.2; pointer-events: none; }
-.hf-carte-cercles circle.survol, .hf-carte-cercles circle.choisi { stroke: var(--ink); stroke-width: 2.5; fill-opacity: .9; }
+.hf-carte-cercles circle.survol, .hf-carte-cercles circle.choisi, .hf-carte-cercles .survol > circle, .hf-carte-cercles .choisi > circle { stroke: var(--ink); stroke-width: 2.5; fill-opacity: .9; }
 .hf-carte[data-indicateur="effectif"] .hf-carte-dessin path { stroke: color-mix(in srgb, var(--muted) 45%, var(--panel)); stroke-width: 1; }
 .hf-carte[data-indicateur="effectif"] .hf-carte-dessin path.choisi { stroke: var(--ink); stroke-width: 3; }
 /* légende continue : barre graduée, valeurs saturées au-delà des bornes */
@@ -1676,7 +1681,7 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 .hf-carte-legende-cercles circle { fill-opacity: .72; stroke: var(--panel); }
 .hf-carte-statuts { list-style: none; padding: 0; margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; }
 .hf-carte-statuts li { display: inline-flex; align-items: center; gap: 5px; }
-.hf-carte-cercles path { fill-opacity: .9; stroke: var(--panel); stroke-width: 1; }
+.hf-carte-cercles path { fill-opacity: .9; stroke: var(--panel); stroke-width: 1; pointer-events: none; }
 .hf-etab-table tr.niveau-2 th { padding-left: 18px; font-weight: 400; }
 .hf-etab-table tr.niveau-1 th, .hf-etab-table tr.niveau-0 th { font-weight: 600; }
 .hf-carte-tableau-defile { overflow-x: auto; }
@@ -2195,3 +2200,40 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
   .hf-statuts-definition { min-height: 150px; font-size: 13px; }
 }
 @media (pointer: coarse) { .hf-statuts-grille .titre { min-height: 44px; } }
+
+/* Page « Carte de l'offre de soins » (0.83) : vue pleine largeur posée sur le diagramme, qui reste monté dessous */
+.hf-page-cartes { position: fixed; inset: 0; z-index: 60; overflow: auto; background: var(--bg); color: var(--ink); }
+.hf-page-cartes-tete { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px 24px; padding: 14px 24px 12px; background: var(--panel); border-bottom: 1px solid var(--line); }
+.hf-page-cartes-titre { flex: 1 1 420px; min-width: 0; }
+.hf-page-cartes-titre h1 { margin: 0; font-size: 24px; line-height: 1.2; }
+.hf-page-cartes-titre h1:focus { outline: none; }
+.hf-page-cartes-titre .chapo { margin: 4px 0 0; color: var(--muted); max-width: 72ch; }
+.hf-retour-diagramme { order: -1; font-weight: 700; min-height: 40px; background: var(--chipActive); border-color: var(--chipActiveBd); color: var(--chipActiveInk); }
+.hf-retour-diagramme:hover { filter: brightness(1.08); }
+.hf-page-cartes-corps { max-width: 1600px; margin: 0 auto; padding: 4px 24px 32px; }
+.hf-cartes-panneau { background: var(--panel); border: 1px solid var(--line); border-top: 0; border-radius: 0 0 8px 8px; padding: 14px 18px 18px; }
+.hf-cartes-panneau .hf-carte-vues { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+.hf-cartes-panneau .hf-carte-dessin svg { max-height: 74vh; }
+@media (max-width: 899px) { .hf-cartes-panneau .hf-carte-vues { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 599px) {
+  .hf-page-cartes-tete { padding: 10px 12px; }
+  .hf-page-cartes-titre h1 { font-size: 20px; }
+  .hf-page-cartes-corps { padding: 2px 8px 24px; }
+  .hf-cartes-panneau { padding: 10px 8px 14px; }
+}
+/* « Agrandir », dans les fenêtres « i » Démographie et Capacités */
+.hf-carte-entete { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.hf-carte-entete-seul { justify-content: flex-end; margin-bottom: 6px; }
+.hf-carte-entete .rubrique { margin-bottom: 0; }
+/* Cartes (0.83) : tableau des établissements compact, toutes les années visibles dans la fenêtre ; sélecteurs
+   « Catégorie » et « Activité » bornés, pour que les réglages tiennent sur moins de lignes */
+.hf-etab-table { font-size: 12.5px; }
+.hf-etab-table th, .hf-etab-table td { padding-left: 4px; padding-right: 4px; }
+.hf-etab-table tbody th { max-width: 11em; }
+.hf-etab-table tr.niveau-2 th { padding-left: 14px; }
+.hf-carte-etab .hf-carte-reglages select[data-etab-choix="activite"] { max-width: 12em; }
+/* Activité, Détailler par et Période : un groupe qui passe à la ligne d'un bloc */
+.hf-carte-reglages-groupe { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; min-width: 0; max-width: 100%; }
+/* volet de droite un peu plus large : le tableau des cinq années tient dans la fenêtre */
+.hf-carte-etab .hf-carte-vues { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+@media (max-width: 899px) { .hf-carte-etab .hf-carte-vues { grid-template-columns: minmax(0, 1fr); } }

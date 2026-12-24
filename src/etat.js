@@ -56,7 +56,7 @@
 //
 // Module sans dépendance au navigateur (testable par node --test).
 
-import { rubriqueNormalisee } from './rubriques-info.js';
+import { rubriqueNormalisee, rubriqueAffichee } from './rubriques-info.js';
 import { videoDisponible } from './video.js';
 
 // Fenêtres de l'adresse. La fiche n'en est plus une (0.22.0) : elle suit la
@@ -149,12 +149,37 @@ export function comparaisonPossible(modele, perimetre, annee, reference) {
   return +reference !== anneeDesDonnees(modele, perimetre, +annee);
 }
 
+// Réglages des cartes (version 0.83) : fenêtres « i » Démographie et Capacités, et page « Carte de l'offre de
+// soins » (« cartes=professions » ou « cartes=etablissements »). Ils tiennent dans un seul paramètre,
+// « carte=indicateur-effectif.mode-ensemble.territoire-13 », celui de la carte affichée ; les composants
+// vérifient ensuite chaque valeur (src/carte.js, choixValides et choixEtablissements).
+export const ONGLETS_CARTES = ['professions', 'etablissements'];
+const CLES_CARTE = ['profession', 'mode', 'indicateur', 'niveau', 'debut', 'fin', 'reference', 'territoire', 'categorie', 'statut', 'activite', 'detail'];
+export function lireChoixCarte(chaine) {
+  const choix = {};
+  for (const morceau of String(chaine || '').split('.')) {
+    const m = /^([a-z]+)-([A-Za-z0-9_]{1,40})$/.exec(morceau);
+    if (m && CLES_CARTE.includes(m[1])) choix[m[1]] = /^(debut|fin)$/.test(m[1]) ? +m[2] : m[2];
+  }
+  return Object.keys(choix).length ? choix : null;
+}
+export const ecrireChoixCarte = choix => CLES_CARTE.filter(k => choix && choix[k] != null && /^[A-Za-z0-9_]{1,40}$/.test(String(choix[k]))).map(k => `${k}-${choix[k]}`).join('.');
+// carte affichée : l'onglet de la page des cartes, sinon la rubrique de la fenêtre « i » qui porte une carte
+export function carteAffichee(e) {
+  if (ONGLETS_CARTES.includes(e.cartes)) return e.cartes;
+  if (e.panneau === 'info-professions' && rubriqueAffichee('professions', e.rubrique) === 'demographie') return 'professions';
+  if (e.panneau === 'info-etablissements' && rubriqueAffichee('etablissements', e.rubrique) === 'capacites') return 'etablissements';
+  return null;
+}
+export const champCarte = onglet => (onglet === 'professions' ? 'carteProfessions' : 'carteEtablissements');
+
 // Vue par défaut.
 export function etatParDefaut(modele) {
   return {
     year: modele.DEFAULT_YEAR, perimetre: 'csbm', detail: { fin: false, off: false, dest: false },
     colorMode: 'neutre', theme: 'sobre', activeFin: null, activeOff: null, activeGroup: null,
     entite: null, panneau: null, isoler: false, detailler: false, modes: false, secteurs: false, intermediaires: false, selection: null, comparer: null, reference: 'inflation', periode: null, parcours: null, etape: 0, integre: false, barreMasquee: false, rubrique: null,
+    cartes: null, carteProfessions: null, carteEtablissements: null,
   };
 }
 
@@ -379,6 +404,10 @@ export function lireEtat(chaine, modele, parcours = [], organismes = []) {
   // période de lecture de l'évolution (fiche : taux de croissance annuel moyen), « 2022-2025 »
   const periode = /^(\d{4})-(\d{4})$/.exec(p.get('periode') || '');
   if (periode && annees.includes(periode[1]) && annees.includes(periode[2]) && +periode[1] < +periode[2]) e.periode = { de: +periode[1], a: +periode[2] };
+  // page « Carte de l'offre de soins » et réglages de la carte affichée (0.83)
+  if (ONGLETS_CARTES.includes(p.get('cartes'))) e.cartes = p.get('cartes');
+  const ca = carteAffichee(e);
+  if (ca && p.get('carte')) e[champCarte(ca)] = lireChoixCarte(p.get('carte'));
   const parc = p.get('parcours');
   if ((p.has('demo') || ANCIENS_PARCOURS.includes(parc)) && parcours.includes(DEMO)) {
     e.parcours = DEMO;
@@ -426,6 +455,9 @@ export function ecrireEtat(e, modele) {
   if (e.integre) p.set('integre', '1');
   if (e.barreMasquee) p.set('commandes', 'masquees');
   if (e.parcours) { p.set('parcours', e.parcours); p.set('etape', String((e.etape || 0) + 1)); }
+  if (ONGLETS_CARTES.includes(e.cartes)) p.set('cartes', e.cartes);
+  const ca = carteAffichee(e), ch = ca ? ecrireChoixCarte(e[champCarte(ca)]) : '';
+  if (ch) p.set('carte', ch);
   return p.toString();
 }
 
@@ -433,4 +465,5 @@ export function ecrireEtat(e, modele) {
 export const CHAMPS_ADRESSE = Object.keys({
   year: 0, perimetre: 0, detail: 0, colorMode: 0, theme: 0, activeFin: 0, activeOff: 0, activeGroup: 0,
   entite: 0, panneau: 0, isoler: 0, detailler: 0, modes: 0, secteurs: 0, intermediaires: 0, selection: 0, comparer: 0, reference: 0, periode: 0, parcours: 0, etape: 0, integre: 0, barreMasquee: 0, rubrique: 0,
+  cartes: 0, carteProfessions: 0, carteEtablissements: 0,
 });

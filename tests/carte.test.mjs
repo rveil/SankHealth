@@ -210,7 +210,8 @@ test('navigateur : vues liées de la fenêtre « i » (filtres, carte, courbe, t
         assert.deepEqual(e.colonnes, ['Au', 'Ensemble', 'Libéral ou mixte', 'Salarié']);
         assert.equal(e.annees.length, 15, 'toute la série publiée');
         assert.deepEqual([e.annees[0], e.annees.at(-1)], ['1er janv. 2026', '1er janv. 2012']);
-        assert.deepEqual(e.series, ['france']);
+        // mode « Ensemble » (0.83) : courbe noire de l'ensemble et une courbe par mode
+        assert.deepEqual(e.series, ['france', 'liberal', 'salarie']);
         assert.equal(e.territoire, 'France entière');
         // effectif, période longue, territoire choisi : courbe et tableau filtrés, retour à la France entière
         await page.locator('[data-carte-indicateur="effectif"]').click();
@@ -221,12 +222,12 @@ test('navigateur : vues liées de la fenêtre « i » (filtres, carte, courbe, t
         assert.equal(e.legende, 'cercles');
         assert.ok(e.cercles >= 100, `cercles proportionnels (${e.cercles})`);
         assert.equal(e.territoire, 'Bouches-du-Rhône');
-        assert.deepEqual(e.series, ['france', 'territoire']);
+        assert.deepEqual(e.series, ['france', 'territoire', 'liberal', 'salarie']);
         assert.equal(e.annees.length, 14, "du 1er janvier 2013 au 1er janvier 2026");
         assert.equal(await page.locator('.hf-carte-territoires path[data-territoire="13"]').getAttribute('aria-pressed'), 'true');
         await page.locator('[data-carte-france]').click();
         e = await etat();
-        assert.equal(e.territoire, 'France entière'); assert.deepEqual(e.series, ['france']);
+        assert.equal(e.territoire, 'France entière'); assert.deepEqual(e.series, ['france', 'liberal', 'salarie']);
         // tendance : dégradé divergent continu, référence France entière
         await page.locator('[data-carte-indicateur="tendance"]').click();
         e = await etat();
@@ -341,5 +342,118 @@ test('navigateur : en densité et en effectif, l’axe de la courbe ne change pa
     assert.ok(!(await page.locator('.hf-carte-droite').isVisible()), 'tendance : pas de volet');
     assert.deepEqual(journal.erreurs, []);
     await contexte.close();
+  } finally { await env.fermer(); }
+});
+
+// Version 0.83 (lot 1) : en mode « Ensemble », camemberts libéral ou mixte / salarié et courbes par mode.
+test('mode « Ensemble » : parts par mode sur la somme des modes, courbes des sous-ensembles du territoire choisi', () => {
+  const carte = JSON.parse(fs.readFileSync(path.join(RACINE, 'data/carte.json'), 'utf8'));
+  const d = donneesCarte(carte, { profession: 'kines', mode: 'ensemble', indicateur: 'effectif' }, 2024);
+  for (const t of d.territoires.filter(x => x.valeur != null)) {
+    assert.deepEqual(t.parts.map(x => x.id), ['liberal', 'salarie']);
+    // la valeur affichée reste l'ensemble publié ; la somme des modes peut s'en écarter d'une unité
+    assert.ok(Math.abs(t.parts.reduce((s, x) => s + x.valeur, 0) - t.valeur) <= 2, t.nom);
+  }
+  assert.deepEqual(d.courbe.sous.map(s => s.id), ['liberal', 'salarie']);
+  const avec = donneesCarte(carte, { profession: 'kines', mode: 'ensemble', indicateur: 'densite', territoire: '75' }, 2024);
+  assert.equal(avec.territoires[0].parts, null, 'densité : pas de camembert');
+  const dernier = s => s.points.at(-1).valeur;
+  const P = carte.professions.find(p => p.id === 'kines');
+  assert.equal(dernier(avec.courbe.sous[0]), P.indicateurs.densite.liberal.departements.par_annee[avec.fin]['75'], 'sous-ensembles du territoire choisi');
+  // l'axe reste commun à tous les territoires
+  assert.deepEqual(avec.courbe.bornes, donneesCarte(carte, { profession: 'kines', mode: 'ensemble', indicateur: 'densite', territoire: '48' }, 2024).courbe.bornes);
+  const seul = donneesCarte(carte, { profession: 'kines', mode: 'liberal', indicateur: 'effectif' }, 2024);
+  assert.equal(seul.territoires[0].parts, null); assert.deepEqual(seul.courbe.sous, []);
+  const inf = donneesCarte(carte, { profession: 'infirmiers', indicateur: 'effectif' }, 2024);
+  assert.ok(!inf.modes.includes('ensemble')); assert.equal(inf.territoires[0].parts, null); assert.deepEqual(inf.courbe.sous, []);
+});
+
+test('navigateur : « Effectifs » en mode « Ensemble » : camemberts, légende des parts, valeurs au survol et au clavier', { skip: SAUT, timeout: 120000 }, async t => {
+  const env = await demarrer(t);
+  if (!env) return;
+  try {
+    const { page, journal, contexte } = await ouvrir(env, { viewport: { width: 1440, height: 900 }, volet: 'replie', reducedMotion: 'reduce' });
+    await page.goto(env.adresse + '?perimetre=professions&panneau=info-professions&rubrique=demographie');
+    await page.waitForSelector('.hf-carte svg path');
+    assert.equal(await page.locator('[data-carte-indicateur="effectif"]').textContent(), 'Effectifs');
+    await page.locator('[data-carte-indicateur="effectif"]').click();
+    assert.ok(await page.locator('.hf-carte-cercles path').count() > 100, 'secteurs des camemberts');
+    assert.deepEqual(await page.locator('.hf-carte-statuts li').allTextContents(), ['Libéral ou mixte', 'Salarié']);
+    assert.match(await page.locator('.hf-carte-legende-cercles').getAttribute('aria-label'), /partagés entre libéral ou mixte et salarié/);
+    const p75 = page.locator('.hf-carte-territoires path[data-territoire="75"]');
+    assert.match(await p75.getAttribute('aria-label'), /^Paris : [\d\u202f\u00a0]+ \(libéral ou mixte [\d\u202f\u00a0]+, soit \d+\u00a0% ; salarié [\d\u202f\u00a0]+, soit \d+\u00a0%\)$/);
+    await p75.focus();
+    assert.match(await page.locator('.hf-carte-survol').first().textContent(), /^Paris : .+libéral ou mixte/, 'valeur au clavier');
+    // un clic sur un territoire reste possible malgré les camemberts posés dessus
+    await page.locator('.hf-carte-territoires path[data-territoire="13"]').click();
+    assert.equal(await page.locator('.hf-carte-territoire strong').textContent(), 'Bouches-du-Rhône');
+    assert.match(await page.locator('.hf-carte-courbe .hf-carte-legende').textContent(), /France entière \(ensemble\)EnsembleLibéral ou mixteSalarié/);
+    // un mode seul : disques pleins
+    await page.locator('[data-carte-choix="mode"]').selectOption('salarie');
+    assert.equal(await page.locator('.hf-carte-cercles path').count(), 0);
+    assert.equal(await page.locator('.hf-carte-statuts').count(), 0);
+    assert.deepEqual(journal.erreurs, []);
+    await contexte.close();
+  } finally { await env.fermer(); }
+});
+
+// Version 0.83 (lot 3) : page « Carte de l'offre de soins ».
+test('navigateur : page « Carte de l’offre de soins » : bouton « Cartes », onglets, réglages dans l’adresse, « Agrandir », retour', { skip: SAUT, timeout: 180000 }, async t => {
+  const env = await demarrer(t);
+  if (!env) return;
+  const AXE = path.join(RACINE, 'tests/outils/axe/axe.min.js');
+  try {
+    for (const [w, h] of [[1440, 900], [1024, 768], [390, 844]]) {
+      await t.test(`${w} px`, async () => {
+        const { page, journal, contexte } = await ouvrir(env, { viewport: { width: w, height: h }, volet: 'replie', reducedMotion: 'reduce' });
+        await page.goto(env.adresse);
+        await page.waitForSelector('[data-noeud]');
+        // la rangée de boutons de l'en-tête tient sur la largeur, sans déborder
+        const rangee = await page.locator('.hf-entrees .hf-outil').evaluateAll(l => l.map(b => { const r = b.getBoundingClientRect(); return { texte: b.textContent, droite: r.right, haut: Math.round(r.top) }; }));
+        assert.ok(rangee.some(b => b.texte === 'Cartes'), 'bouton « Cartes »');
+        assert.ok(rangee.every(b => b.droite <= w), `boutons dans la largeur (${w} px)`);
+        assert.equal(new Set(rangee.map(b => b.haut)).size, 1, 'une seule rangée');
+        await page.locator('.hf-cartes-bouton').click();
+        await page.waitForSelector('.hf-page-cartes .hf-carte svg path');
+        assert.equal(new URL(page.url()).searchParams.get('cartes'), 'professions');
+        assert.match(await page.locator('[data-cartes-chapeau]').textContent(), /pas des montants/);
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), 0, 'pas de débordement');
+        assert.ok(await page.locator('.hf-principal').evaluate(m => m.closest('[inert]') !== null), 'diagramme hors de la lecture');
+        // réglages dans l'adresse, rouverts au rechargement
+        await page.locator('[data-carte-indicateur="effectif"]').click();
+        await page.locator('.hf-page-cartes .hf-carte-territoires path[data-territoire="13"]').click();
+        await page.waitForFunction(() => new URLSearchParams(location.search).get('carte') === 'indicateur-effectif.territoire-13');
+        await page.reload();
+        await page.waitForSelector('.hf-page-cartes .hf-carte svg path');
+        assert.equal(await page.locator('.hf-page-cartes .hf-carte-territoire strong').textContent(), 'Bouches-du-Rhône');
+        // onglets, au clavier
+        await page.locator('[data-cartes-onglet="professions"]').focus();
+        await page.keyboard.press('ArrowRight');
+        await page.waitForSelector('.hf-page-cartes .hf-carte-etab svg path');
+        assert.equal(await page.locator('[data-cartes-onglet="etablissements"]').getAttribute('aria-selected'), 'true');
+        assert.equal(new URL(page.url()).searchParams.get('cartes'), 'etablissements');
+        if (w === 1440) {
+          await page.addScriptTag({ path: AXE });
+          const r = await page.evaluate(async () => (await window.axe.run(document.querySelector('.hf-page-cartes'), { runOnly: ['wcag2a', 'wcag2aa'] })).violations.map(v => `${v.id} : ${v.nodes.length}`));
+          assert.deepEqual(r, [], 'axe');
+        }
+        await page.locator('[data-retour-diagramme]').click();
+        await page.waitForSelector('[data-noeud]');
+        assert.equal(await page.locator('.hf-page-cartes').count(), 0);
+        assert.equal(new URL(page.url()).searchParams.get('cartes'), null);
+        // « Agrandir » depuis la fenêtre « i » : mêmes réglages ; retour à la fenêtre
+        await page.goto(env.adresse + '?panneau=info-etablissements&rubrique=capacites&carte=indicateur-capacites.detail-activite');
+        await page.waitForSelector('.hf-carte-etab svg path');
+        await page.locator('[data-carte-agrandir="etablissements"]').click();
+        await page.waitForSelector('.hf-page-cartes .hf-carte-etab svg path');
+        assert.equal(await page.locator('.hf-page-cartes [data-etab-choix="detail"]').inputValue(), 'activite');
+        assert.deepEqual(Object.fromEntries(new URL(page.url()).searchParams), { cartes: 'etablissements', carte: 'indicateur-capacites.detail-activite' });
+        await page.keyboard.press('Escape');
+        await page.waitForSelector('.hf-indicateur-fenetre .hf-carte-etab svg path');
+        assert.equal(new URL(page.url()).searchParams.get('rubrique'), 'capacites');
+        assert.deepEqual(journal.erreurs, []);
+        await contexte.close();
+      });
+    }
   } finally { await env.fermer(); }
 });
