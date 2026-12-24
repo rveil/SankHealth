@@ -2,6 +2,15 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.83.1 — 24 décembre 2026
+
+Relecture des textes de la 0.83 par l’auteur : plus aucun passage en attente de validation.
+
+- **Notes des cartes** : lecture et échelle réécrites plus court, pour les professionnels et les établissements ; « Détailler par » est un choix du lecteur, sauf quand un filtre l’impose.
+- **Guide** : « Carte de l’offre de soins » en liste.
+- **Tests** : 978.
+- **À valider par l’auteur** : rien pour cette version. Vidéo de présentation à réenregistrer à la fin des chantiers.
+
 ## 0.83.0 — 24 décembre 2026
 
 Cartes de l’offre de soins mises en avant et détaillées ; schéma des statuts et des tarifs ; bandeau (demandes de l’auteur).
