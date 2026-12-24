@@ -2294,6 +2294,10 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 .hf-svg .g-femmes { fill: var(--g-femmes); }
 .hf-svg .g-texte-hommes { fill: var(--g-secu); }
 .hf-svg .g-texte-femmes { fill: var(--g-femmes); }
+.hf-svg .g-petit.g-sur-barre { fill: var(--g-sur-fort); font-weight: 600; }
+.hf-svg .g-sur-barre.n-hommes { stroke: var(--g-secu); }
+.hf-svg .g-sur-barre.n-femmes { stroke: var(--g-femmes); }
+.hf-svg .g-contour-lisere { fill: none; stroke: var(--panel); stroke-width: 3.5; opacity: .75; }
 .hf-svg .g-contour { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 4 3; }
 .hf-pyramide-chiffres { display: flex; flex-wrap: wrap; gap: 4px 28px; margin: 6px 0 10px; font-size: 13px; }
 .hf-pyramide-chiffres strong { font-size: 15px; }

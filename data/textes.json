@@ -576,11 +576,9 @@
         "pyramide": {
           "lecture": "{champ}{mode}, {territoire}, par tranche d’âge.{comparaison}",
           "comparaison": " Contour en pointillés : {annee}.",
-          "note": "Les barres ont la même échelle toutes les années, pour les hommes et pour les femmes ; elle change avec la profession, la spécialité et le mode d’exercice.",
-          "tranches_medecins": "Les tranches d’âge des médecins diffèrent de celles des autres professions : elles vont jusqu’à soixante-quinze ans ou plus.",
+          "note": "L’échelle des barres est la même pour toutes les années ; elle change avec la profession, la spécialité et le mode d’exercice.",
           "non_renseigne": "Mode d’exercice non renseigné pour {part} des professionnels, qui ne figurent que dans « Ensemble ».",
-          "une_annee": "Une seule année est publiée : pas de comparaison.",
-          "a_valider": true
+          "une_annee": "Une seule année est publiée : pas de comparaison."
         },
         "carte": {
           "encart": "Paris et la petite couronne (Hauts-de-Seine, Seine-Saint-Denis, Val-de-Marne) sont repris en encart agrandi, en haut à gauche ; les départements et régions d’outre-mer, en encarts à gauche (la Guyane au quart de son échelle).",

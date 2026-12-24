@@ -21,21 +21,28 @@ function dessin(d, L) {
   const x = (sens, v) => c + sens * (g + v * k);
   const contour = (sens, valeurs) => 'M' + [...valeurs.keys()].reverse().map(i => `${x(sens, valeurs[i]).toFixed(1)} ${rang(i) - 1}V${rang(i) + LIGNE - 1}`).join('H').replace(/H(-?[\d.]+) (-?[\d.]+)V/g, 'H$1V');
   const libelle = t => (etroit ? t.replace(/ ans/, '').replace('Moins de', '<').replace(' ou plus', ' +') : t);
-  const cote = (sens, valeurs, avant, classe, nom) => d.tranches.map((t, i) => {
-    const v = valeurs[i], loin = Math.max(v, avant ? avant[i] : 0);
-    return html`<g key=${classe + i}>
-      <rect x=${Math.min(x(sens, 0), x(sens, v)).toFixed(1)} y=${rang(i) + 2} width=${Math.max(v * k, 0.5).toFixed(1)} height=${LIGNE - 6} rx="1" class=${classe}><title>${`${nom}, ${t.toLowerCase()} : ${entier(v)}${avant ? ` (${entier(avant[i])} en ${d.reference.annee})` : ''}`}</title></rect>
-      <text x=${(x(sens, loin) + sens * 5).toFixed(1)} y=${rang(i) + 16} class="g-petit" text-anchor=${sens < 0 ? 'end' : 'start'}>${entier(v)}</text>
-    </g>`;
+  const barres = (sens, valeurs, avant, classe, nom) => d.tranches.map((t, i) => {
+    const v = valeurs[i];
+    return html`<rect key=${classe + i} x=${Math.min(x(sens, 0), x(sens, v)).toFixed(1)} y=${rang(i) + 2} width=${Math.max(v * k, 0.5).toFixed(1)} height=${LIGNE - 6} rx="1" class=${classe}><title>${`${nom}, ${t.toLowerCase()} : ${entier(v)}${avant ? ` (${entier(avant[i])} en ${d.reference.annee})` : ''}`}</title></rect>`;
   });
+  // valeurs par-dessus le contour, contre leur barre, dedans si elles y tiennent : au-delà du contour, elles se
+  // liraient comme celles de l'année comparée ; un liseré les détache du pointillé
+  const nombres = (sens, valeurs, avant, classe) => d.tranches.map((t, i) => {
+    const v = valeurs[i], texte = entier(v), lt = 7 * texte.length + 12, dedans = v * k >= lt;
+    // le pointillé passerait sur le nombre, au bout de la barre : il se range à son pied, côté des âges
+    const pied = dedans && avant && avant[i] * k > v * k - lt && avant[i] * k < v * k + 2;
+    return html`<text key=${'v' + classe + i} x=${(pied ? x(sens, 0) + sens * 5 : x(sens, v) + (dedans ? -sens : sens) * 5).toFixed(1)} y=${rang(i) + 16} class=${'g-petit g-halo' + (dedans ? ' g-sur-barre ' + classe : '')} text-anchor=${(sens < 0) === (dedans && !pied) ? 'start' : 'end'}>${texte}</text>`;
+  });
+  const traces = r => [contour(-1, r.h), contour(1, r.f)];
   const r = d.reference;
   return html`<svg class="hf-svg hf-pyramide-svg" width=${L} height=${H} viewBox=${`0 0 ${L} ${H}`} role="img" aria-labelledby="hf-pyramide-titre hf-pyramide-desc">
     <desc id="hf-pyramide-desc">${`Pyramide des âges, hommes à gauche, femmes à droite. ${d.tranches.map((t, i) => `${t} : ${entier(d.vue.h[i])} hommes, ${entier(d.vue.f[i])} femmes`).join(' ; ')}.`}</desc>
     <text x=${c - g} y="13" text-anchor="end" class="g-libelle g-gras g-texte-hommes">Hommes</text>
     <text x=${c + g} y="13" class="g-libelle g-gras g-texte-femmes">Femmes</text>
-    ${cote(-1, d.vue.h, r && r.h, 'g-hommes', 'Hommes')}${cote(1, d.vue.f, r && r.f, 'g-femmes', 'Femmes')}
+    ${barres(-1, d.vue.h, r && r.h, 'g-hommes', 'Hommes')}${barres(1, d.vue.f, r && r.f, 'g-femmes', 'Femmes')}
+    ${r ? traces(r).flatMap((t, i) => [html`<path key=${'l' + i} d=${t} class="g-contour-lisere" />`, html`<path key=${'c' + i} d=${t} class="g-contour" />`]) : null}
+    ${nombres(-1, d.vue.h, r && r.h, 'n-hommes')}${nombres(1, d.vue.f, r && r.f, 'n-femmes')}
     ${d.tranches.map((t, i) => html`<text key=${'t' + i} x=${c} y=${rang(i) + 16} class="g-libelle" text-anchor="middle">${libelle(t)}</text>`)}
-    ${r ? html`<path d=${contour(-1, r.h)} class="g-contour" /><path d=${contour(1, r.f)} class="g-contour" />` : null}
   </svg>`;
 }
 
@@ -85,7 +92,7 @@ export class Pyramide extends Component {
       <output class="hf-num" aria-hidden="true">${d.annee}</output>
     </div>` : null;
     const chiffres = html`<div class="hf-pyramide-chiffres">${reperesPyramide(d).map(x => html`<div key=${x.id} data-pyramide-chiffre=${x.id}><span class="chiffre-libelle">${x.libelle}</span> <strong class="hf-num">${x.valeur}</strong>${x.avant ? html` <span class="avant">(${x.avant})</span>` : null}${x.detail ? html`<span class="detail">${x.detail}</span>` : null}</div>`)}</div>`;
-    const notes = [textes.note, d.profession === 'medecins' ? textes.tranches_medecins : null, plusieurs ? null : textes.une_annee, d.nonRenseigne ? gabarit(textes.non_renseigne, { part: d.nonRenseigne }) : null, ...d.ruptures].filter(Boolean).join(' ');
+    const notes = [textes.note, plusieurs ? null : textes.une_annee, d.nonRenseigne ? gabarit(textes.non_renseigne, { part: d.nonRenseigne }) : null, ...d.ruptures].filter(Boolean).join(' ');
     const entetes = ['Tranche d’âge', `Hommes, ${d.annee}`, `Femmes, ${d.annee}`, ...(r ? [`Hommes, ${r.annee}`, `Femmes, ${r.annee}`] : [])];
     const ligne = (t, a, b) => [t, entier(a[0]), entier(a[1]), ...(b ? [entier(b[0]), entier(b[1])] : [])];
     const tableau = { entetes, lignes: [...d.tranches.map((t, j) => ligne(t, [d.vue.h[j], d.vue.f[j]], r && [r.h[j], r.f[j]])).reverse(), ligne('Ensemble', [d.vue.hommes, d.vue.femmes], r && [r.hommes, r.femmes])] };

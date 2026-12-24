@@ -245,7 +245,8 @@ test('textes des fenêtres : complets, sans chiffre écrit à la main, gabarits 
   const GABARITS = new Set(['annee', 'rac_part', 'ondam', 'precedente', 'debut', 'fin',
     'proportion', 'rang', 'montant', 'part', 'code_sante', 'code_protection', 'maladie', 'code_maladie', 'montant_maladie',
     'valeur', 'n', 'ue', 'max', 'rang_max', 'dernier', 'avant', 'apres', 'groupe', 'facteur', 'moyenne', 'pharmacie', 'dispositifs',
-    'sante', 'total', 'groupes', 'par_patient', 'personnes', 'commun', 'part_csbm', 'part_ondam', 'dotation', 'autres']);
+    'sante', 'total', 'groupes', 'par_patient', 'personnes', 'commun', 'part_csbm', 'part_ondam', 'dotation', 'autres',
+    'champ', 'mode', 'territoire', 'comparaison']); // pyramide des âges (0.87, src/demographie.js)
   for (const [k, t] of Object.entries(T.tuiles)) {
     for (const champ of ['nature', 'definition', 'usages']) assert.ok(typeof t[champ] === 'string' && t[champ].length > 20, `${k}.${champ}`);
     assert.ok(t.comprend.length && t.ne_comprend_pas.length, `${k} : champ`);
