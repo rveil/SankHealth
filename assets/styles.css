@@ -2191,7 +2191,7 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 .hf-etab-table th, .hf-etab-table td { padding-left: 4px; padding-right: 4px; }
 .hf-etab-table tbody th { max-width: 11em; }
 .hf-etab-table tr.niveau-2 th { padding-left: 14px; }
-.hf-carte-etab .hf-carte-reglages select[data-etab-choix="categorie"], .hf-carte-etab .hf-carte-reglages select[data-etab-choix="activite"] { max-width: 12em; }
+.hf-carte-etab .hf-carte-reglages select[data-etab-choix="activite"] { max-width: 12em; }
 /* Activité, Détailler par et Période : un groupe qui passe à la ligne d'un bloc */
 .hf-carte-reglages-groupe { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; min-width: 0; max-width: 100%; }
 /* volet de droite un peu plus large : le tableau des cinq années tient dans la fenêtre */
