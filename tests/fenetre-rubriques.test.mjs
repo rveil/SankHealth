@@ -22,7 +22,7 @@ test('gabarit : ordre commun, première rubrique « Définition » (« Explicati
     assert.ok(places.every((p, i) => p >= 0 && (!i || p >= places[i - 1])), `${tuile} : ordre du gabarit (${l.map(r => r.place)})`);
     assert.equal(l[0].place, 'definition', tuile);
     assert.equal(l[0].libelle, tuile === 'agregats' ? 'Explication' : 'Définition', tuile);
-    assert.deepEqual(l.at(-1), { id: 'sources', libelle: 'Sources', place: 'sources' }, tuile);
+    assert.deepEqual(l.at(-1), { id: 'sources', libelle: 'Sources', place: 'sources', visuels: [] }, tuile);
     assert.equal(new Set(l.map(r => r.id)).size, l.length, `${tuile} : identifiants uniques`);
   }
   // anciennes adresses : la rubrique qui porte désormais leur contenu ; inconnue : ignorée

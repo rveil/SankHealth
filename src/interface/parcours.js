@@ -157,6 +157,8 @@ export function FenetreParcours({ app, fermer }) {
   <//>`;
 }
 
+// hauteur de la pastille et de sa pointe au-dessus de la commande, oscillation comprise
+const PLACE = 44;
 // La pastille recouvre-t-elle une commande (bouton, lien, liste, case) autre que la commande désignée ?
 const COMMANDES = 'button, a[href], select, input, [role="button"], [role="tab"]';
 function recouvreCommande(p, cible) {
@@ -172,6 +174,8 @@ function recouvreCommande(p, cible) {
     for (const e of document.elementsFromPoint(px, py)) {
       const c = e.closest(COMMANDES);
       if (c && c !== cible && !cible.contains(c) && !c.contains(cible)) return true;
+      // ce qui est sous une fenêtre ou sous la page des cartes n'est ni visible ni atteignable
+      if (e.matches('.hf-fenetre, .hf-page-cartes')) break;
     }
   }
   return false;
@@ -236,7 +240,7 @@ export class Repere extends Component {
     b.style.transform = `translate(${x}px, ${y}px)`;
     b.style.width = w + 'px'; b.style.height = h + 'px';
     // flèche sous la commande, ou au-dessus s'il n'y a pas la place
-    const haut = y + h + 54 > bas && y > 54;
+    const haut = y + h + 54 > bas && y > PLACE;
     b.classList.toggle('haut', haut);
     const cx = x + w / 2;
     const base = Math.min(Math.max(cx, 56), innerWidth - 56) - cx;
@@ -248,7 +252,7 @@ export class Repere extends Component {
     const essais = [];
     for (const e of [0, 28, 56]) {
       for (const d of [0, 48, -48, 96, -96, 144, -144, 200, -200]) essais.push([haut, d, e]);
-      if (y > 54 + e) for (const d of [0, 48, -48, 96, -96, 144, -144]) essais.push([!haut, d, e]);
+      if (y > PLACE + e) for (const d of [0, 48, -48, 96, -96, 144, -144]) essais.push([!haut, d, e]);
     }
     for (const [cote, d, e] of essais) {
       b.classList.toggle('haut', cote);

@@ -57,7 +57,7 @@ Emplacement : `data/parcours.json` › `parcours.0.etapes.1` (marque `texte_a_va
 **`texte`**
 
 <!-- champ ["texte"] -->
-> La Sécurité sociale, l’État et les collectivités financent {secu} de la CSBM ({secu_part}), les organismes complémentaires {amc} ({amc_part}) et les ménages {menages} ({menages_part}) : c’est le reste à charge. La Sécurité sociale est ici décomposée en régimes ; le régime général finance l’essentiel ({amo_rg}).
+> La Sécurité sociale, l’État et les collectivités financent {secu} de la CSBM ({secu_part}), les organismes complémentaires {amc} ({amc_part}) et les ménages {menages} ({menages_part}), c’est-à-dire le reste à charge. La Sécurité sociale est ici décomposée en régimes ; le régime général finance l’essentiel ({amo_rg}).
 
 Correction :
 
@@ -91,7 +91,7 @@ Emplacement : `data/parcours.json` › `parcours.0.etapes.3` (marque `texte_a_va
 **`texte`**
 
 <!-- champ ["texte"] -->
-> Chaque bloc a sa fiche, rangée en onglets ; ici, les médecins libéraux ({med}). Les pictogrammes annoncent ce que chaque onglet contient : graphique, courbe ou tableau. Chaque montant est dit officiel, calculé ou estimé.
+> Chaque bloc a sa fiche, rangée en onglets ; ici, les médecins libéraux ({med}). Les pictogrammes annoncent ce que chaque onglet contient : graphique, courbe ou tableau. Chaque montant porte son statut : officiel, calculé ou estimé.
 
 Correction :
 
@@ -159,7 +159,7 @@ Emplacement : `data/parcours.json` › `parcours.0.etapes.7` (marque `texte_a_va
 **`texte`**
 
 <!-- champ ["texte"] -->
-> La cartographie de l’Assurance Maladie répartit {patho_total} de dépenses remboursées en {annee_patho} entre groupes de pathologies : {patho_tete} en représentent {patho_tete_part}. Son champ n’est celui ni de la CSBM ni de l’ONDAM : l’écart est indiqué, jamais réparti.
+> La cartographie de l’Assurance Maladie répartit {patho_total} de dépenses remboursées en {annee_patho} entre groupes de pathologies : {patho_tete} en représentent {patho_tete_part}. Son champ diffère de celui de la CSBM et de l’ONDAM : ses montants ne s’additionnent pas aux leurs.
 
 Correction :
 
@@ -176,7 +176,7 @@ Emplacement : `data/parcours.json` › `parcours.0.etapes.8` (marque `texte_a_va
 **`texte`**
 
 <!-- champ ["texte"] -->
-> Cette vue réunit les salaires bruts et les revenus libéraux tirés de la CSBM, soit {prof_total}, et les répartit par métier, à l’hôpital, en clinique et en ville. Une part de cette répartition est estimée.
+> Cette vue répartit par métier les salaires bruts et les revenus libéraux issus de la CSBM, soit {prof_total}, que le professionnel exerce à l’hôpital, en clinique ou en ville. Une partie de cette répartition est estimée.
 
 Correction :
 

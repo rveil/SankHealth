@@ -272,7 +272,8 @@ test('M6 : à chaque étape de la démo, la pastille « À essayer », animée, 
   const env = await demarrer(t);
   if (!env) return;
   try {
-    for (const opt of [playwright.devices['iPhone 13'], { viewport: { width: 1024, height: 768 } }, { viewport: { width: 1440, height: 900 } }]) {
+    // trois écrans à la fois : treize étapes, chacune observée sur une période de l'animation
+    await Promise.all([playwright.devices['iPhone 13'], { viewport: { width: 1024, height: 768 } }, { viewport: { width: 1440, height: 900 } }].map(async opt => {
       const { page, contexte, journal } = await ouvrir(env, { ...opt, volet: 'replie' });
       const nom = opt.viewport ? opt.viewport.width : 'téléphone';
       for (let i = 1; i <= N_DEMO; i++) {
@@ -292,6 +293,7 @@ test('M6 : à chaque étape de la démo, la pastille « À essayer », animée, 
                 const c = e.closest('button, a[href], select, input, [role="button"], [role="tab"]');
                 // la commande désignée (sous le halo) n'est pas comptée
                 if (c && !c.closest('.hf-repere') && !touche(c.getBoundingClientRect(), h)) out.add((c.getAttribute('aria-label') || c.textContent).trim().slice(0, 40));
+                if (e.matches('.hf-fenetre, .hf-page-cartes')) break; // dessous : ni visible ni atteignable
               }
             }
             return [...out];
@@ -302,7 +304,7 @@ test('M6 : à chaque étape de la démo, la pastille « À essayer », animée, 
       }
       assert.deepEqual(journal.erreurs, []);
       await contexte.close();
-    }
+    }));
   } finally { await env.fermer(); }
 });
 
