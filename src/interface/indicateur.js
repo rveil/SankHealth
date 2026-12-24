@@ -29,6 +29,7 @@ import { serieOndamVote } from '../ondam-vote.js';
 import { SerieOndamVote } from './ondam-vote.js';
 import { Courbe } from './courbe.js';
 import { Pictos } from './pictos.js';
+import { Pyramide } from './pyramide.js';
 import { fenetreFlottante } from './parcours.js';
 import { indicesPrix, serieInflation, LIBELLE_REPERE } from '../inflation.js';
 import { rubriquesDe, rubriqueAffichee } from '../rubriques-info.js';
@@ -286,7 +287,7 @@ export function proprietesCarte(app, onglet) {
 const BoutonAgrandir = ({ app, onglet }) => html`<button type="button" class="hf-puce hf-carte-agrandir" data-carte-agrandir=${onglet}
   title="Ouvrir la carte en pleine page, avec les réglages en cours" onClick=${() => app.setState(s => ({ cartes: onglet, retourCartes: s.cartes ? s.retourCartes : { panneau: s.panneau, rubrique: s.rubrique }, panneau: null }))}>Agrandir</button>`;
 
-// Démographie (Professionnels) : carte, courbe et tableau des effectifs et densités (données lues à la demande).
+// Cartographie (Professionnels) : carte, courbe et tableau des effectifs et densités (données lues à la demande).
 const CarteDemographie = ({ app }) => html`<div class="hf-carte-entete"><div class="rubrique">Où exercent les professionnels</div><${BoutonAgrandir} app=${app} onglet="professions" /></div>
   <${CarteProfessions} ...${proprietesCarte(app, 'professions')} />`;
 
@@ -336,7 +337,9 @@ export const RENDUS = {
   },
   professions: {
     remuneration: ({ app, c, tuile }) => avecBandeau(tuile, 'remuneration', c, html`<${BarresRemuneration} app=${app} c=${c} />`),
-    demographie: CarteDemographie,
+    // pyramide des âges (0.87) ; la carte, « Démographie » jusqu'à la version 0.86, passe dans « Cartographie »
+    demographie: ({ app }) => html`<${Pyramide} choix=${app.state.pyramide} onChoix=${pyramide => app.setState({ pyramide })} textes=${D_(app).textes.bandeau.tuiles.professions.pyramide} />`,
+    cartographie: CarteDemographie,
   },
   reste_a_charge: {
     complementaire: ({ c, tuile }) => avecBandeau(tuile, 'complementaire', c, c.graphique ? html`<${GraphiquesDeciles} r=${c.graphique} textes=${c.textes.graphique} messages=${messagesDeciles(c.graphique)} parties=${['euros']} />` : null),

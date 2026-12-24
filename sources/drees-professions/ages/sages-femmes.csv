@@ -1,0 +1,178 @@
+indicateur;exercice;specialites_agregees;specialites;tranche_age;sexe;2012;2013;2014;2015;2016;2017;2018;2019;2020;2021;2022;2023;2024;2025;2026
+effectif;0-Ensemble;;;00-Ensemble;0-Ensemble;19552;20322;20960;21604;22299;22724;22824;22956;23175;23541;23764;24354;25404;25760;26428
+effectif;0-Ensemble;;;00-Ensemble;1-Hommes;405;459;511;579;617;629;621;630;639;641;659;676;706;715;739
+effectif;0-Ensemble;;;00-Ensemble;2-Femmes;19147;19863;20449;21025;21682;22095;22203;22326;22536;22900;23105;23678;24698;25045;25689
+effectif;0-Ensemble;;;01-moins de 25 ans;0-Ensemble;658;762;695;727;764;710;474;486;456;608;1070;621;777;775;806
+effectif;0-Ensemble;;;01-moins de 25 ans;1-Hommes;23;30;31;30;17;12;5;5;0;6;11;7;11;8;14
+effectif;0-Ensemble;;;01-moins de 25 ans;2-Femmes;635;732;664;697;747;698;469;481;456;602;1059;614;766;767;792
+effectif;0-Ensemble;;;02-entre 25 et 29 ans;0-Ensemble;3883;3969;3985;3995;3885;3780;3693;3414;3232;3167;3441;3418;3774;3735;3732
+effectif;0-Ensemble;;;02-entre 25 et 29 ans;1-Hommes;222;219;213;232;233;214;179;141;101;61;69;48;50;51;56
+effectif;0-Ensemble;;;02-entre 25 et 29 ans;2-Femmes;3661;3750;3772;3763;3652;3566;3514;3273;3131;3106;3372;3370;3724;3684;3676
+effectif;0-Ensemble;;;03-entre 30 et 34 ans;0-Ensemble;3074;3265;3456;3643;3942;4186;4237;4210;4209;4031;4074;4076;4049;4033;4136
+effectif;0-Ensemble;;;03-entre 30 et 34 ans;1-Hommes;64;105;153;187;227;246;234;230;237;235;237;189;156;116;85
+effectif;0-Ensemble;;;03-entre 30 et 34 ans;2-Femmes;3010;3160;3303;3456;3715;3940;4003;3980;3972;3796;3837;3887;3893;3917;4051
+effectif;0-Ensemble;;;04-entre 35 et 39 ans;0-Ensemble;2536;2603;2765;2927;3026;3103;3288;3459;3630;3876;3879;4318;4371;4418;4337
+effectif;0-Ensemble;;;04-entre 35 et 39 ans;1-Hommes;44;45;50;54;53;65;106;147;182;211;213;232;238;249;250
+effectif;0-Ensemble;;;04-entre 35 et 39 ans;2-Femmes;2492;2558;2715;2873;2973;3038;3182;3312;3448;3665;3666;4086;4133;4169;4087
+effectif;0-Ensemble;;;05-entre 40 et 44 ans;0-Ensemble;2302;2357;2402;2435;2546;2597;2627;2784;2923;2977;2968;3260;3486;3668;3969
+effectif;0-Ensemble;;;05-entre 40 et 44 ans;1-Hommes;18;21;24;32;36;39;40;47;48;49;52;104;140;172;208
+effectif;0-Ensemble;;;05-entre 40 et 44 ans;2-Femmes;2284;2336;2378;2403;2510;2558;2587;2737;2875;2928;2916;3156;3346;3496;3761
+effectif;0-Ensemble;;;06-entre 45 et 49 ans;0-Ensemble;2502;2475;2431;2411;2403;2352;2392;2396;2411;2520;2507;2602;2814;2955;3039
+effectif;0-Ensemble;;;06-entre 45 et 49 ans;1-Hommes;26;24;22;22;21;20;19;22;28;31;31;44;53;51;50
+effectif;0-Ensemble;;;06-entre 45 et 49 ans;2-Femmes;2476;2451;2409;2389;2382;2332;2373;2374;2383;2489;2476;2558;2761;2904;2989
+effectif;0-Ensemble;;;07-entre 50 et 54 ans;0-Ensemble;2304;2371;2431;2446;2450;2495;2453;2400;2378;2364;2342;2351;2415;2423;2516
+effectif;0-Ensemble;;;07-entre 50 et 54 ans;1-Hommes;4;10;12;17;25;25;24;22;23;20;20;20;24;31;34
+effectif;0-Ensemble;;;07-entre 50 et 54 ans;2-Femmes;2300;2361;2419;2429;2425;2470;2429;2378;2355;2344;2322;2331;2391;2392;2482
+effectif;0-Ensemble;;;08-entre 55 et 59 ans;0-Ensemble;1550;1655;1802;1871;2021;2167;2202;2232;2254;2249;2151;2258;2244;2219;2258
+effectif;0-Ensemble;;;08-entre 55 et 59 ans;1-Hommes;3;4;5;5;5;5;10;12;16;24;22;22;22;23;21
+effectif;0-Ensemble;;;08-entre 55 et 59 ans;2-Femmes;1547;1651;1797;1866;2016;2162;2192;2220;2238;2225;2129;2236;2222;2196;2237
+effectif;0-Ensemble;;;09-entre 60 et 64 ans;0-Ensemble;604;707;789;903;971;984;1069;1137;1213;1248;959;1193;1194;1259;1346
+effectif;0-Ensemble;;;09-entre 60 et 64 ans;1-Hommes;1;1;1;0;0;3;4;4;4;4;4;9;10;12;19
+effectif;0-Ensemble;;;09-entre 60 et 64 ans;2-Femmes;603;706;788;903;971;981;1065;1133;1209;1244;955;1184;1184;1247;1327
+effectif;0-Ensemble;;;10- 65 ans et plus;0-Ensemble;139;158;204;246;291;350;389;438;469;501;373;257;280;275;289
+effectif;0-Ensemble;;;10- 65 ans et plus;1-Hommes;0;0;0;0;0;0;0;0;0;0;0;1;2;2;2
+effectif;0-Ensemble;;;10- 65 ans et plus;2-Femmes;139;158;204;246;291;350;389;438;469;501;373;256;278;273;287
+effectif;1-Libéral;;;00-Ensemble;0-Ensemble;2868;3112;3367;3728;4097;4399;4662;4928;5209;5471;5915;6219;6352;6593;6925
+effectif;1-Libéral;;;00-Ensemble;1-Hommes;27;41;54;77;99;105;111;132;140;140;164;170;174;176;185
+effectif;1-Libéral;;;00-Ensemble;2-Femmes;2841;3071;3313;3651;3998;4294;4551;4796;5069;5331;5751;6049;6178;6417;6740
+effectif;1-Libéral;;;01-moins de 25 ans;0-Ensemble;34;66;85;113;156;143;125;114;114;109;251;107;86;81;111
+effectif;1-Libéral;;;01-moins de 25 ans;1-Hommes;0;2;0;4;3;1;0;1;0;0;0;0;0;0;1
+effectif;1-Libéral;;;01-moins de 25 ans;2-Femmes;34;64;85;109;153;142;125;113;114;109;251;107;86;81;110
+effectif;1-Libéral;;;02-entre 25 et 29 ans;0-Ensemble;197;285;408;578;703;833;935;955;946;907;1034;835;783;762;726
+effectif;1-Libéral;;;02-entre 25 et 29 ans;1-Hommes;6;10;16;29;41;41;28;30;27;12;14;6;6;2;2
+effectif;1-Libéral;;;02-entre 25 et 29 ans;2-Femmes;191;275;392;549;662;792;907;925;919;895;1020;829;777;760;724
+effectif;1-Libéral;;;03-entre 30 et 34 ans;0-Ensemble;293;327;370;422;532;640;737;860;992;1061;1163;1288;1276;1252;1260
+effectif;1-Libéral;;;03-entre 30 et 34 ans;1-Hommes;4;10;19;24;32;40;49;51;51;57;66;49;40;30;18
+effectif;1-Libéral;;;03-entre 30 et 34 ans;2-Femmes;289;317;351;398;500;600;688;809;941;1004;1097;1239;1236;1222;1242
+effectif;1-Libéral;;;04-entre 35 et 39 ans;0-Ensemble;361;395;408;429;468;498;548;622;696;813;914;1099;1181;1310;1363
+effectif;1-Libéral;;;04-entre 35 et 39 ans;1-Hommes;8;8;8;7;7;7;16;28;38;44;55;64;67;67;74
+effectif;1-Libéral;;;04-entre 35 et 39 ans;2-Femmes;353;387;400;422;461;491;532;594;658;769;859;1035;1114;1243;1289
+effectif;1-Libéral;;;05-entre 40 et 44 ans;0-Ensemble;456;462;443;466;476;476;492;534;579;625;674;808;865;954;1099
+effectif;1-Libéral;;;05-entre 40 et 44 ans;1-Hommes;1;2;2;5;8;8;9;7;7;8;10;26;36;51;62
+effectif;1-Libéral;;;05-entre 40 et 44 ans;2-Femmes;455;460;441;461;468;468;483;527;572;617;664;782;829;903;1037
+effectif;1-Libéral;;;06-entre 45 et 49 ans;0-Ensemble;521;510;522;515;506;520;520;489;502;532;539;606;680;718;761
+effectif;1-Libéral;;;06-entre 45 et 49 ans;1-Hommes;8;9;8;3;3;2;2;4;6;6;6;11;10;9;9
+effectif;1-Libéral;;;06-entre 45 et 49 ans;2-Femmes;513;501;514;512;503;518;518;485;496;526;533;595;670;709;752
+effectif;1-Libéral;;;07-entre 50 et 54 ans;0-Ensemble;472;488;513;543;530;528;507;527;520;537;536;543;531;552;578
+effectif;1-Libéral;;;07-entre 50 et 54 ans;1-Hommes;0;0;1;5;5;6;7;8;5;5;5;5;6;8;8
+effectif;1-Libéral;;;07-entre 50 et 54 ans;2-Femmes;472;488;512;538;525;522;500;519;515;532;531;538;525;544;570
+effectif;1-Libéral;;;08-entre 55 et 59 ans;0-Ensemble;299;324;359;369;428;469;481;484;499;501;493;516;522;512;529
+effectif;1-Libéral;;;08-entre 55 et 59 ans;1-Hommes;0;0;0;0;0;0;0;2;5;7;7;8;7;5;5
+effectif;1-Libéral;;;08-entre 55 et 59 ans;2-Femmes;299;324;359;369;428;469;481;482;494;494;486;508;515;507;524
+effectif;1-Libéral;;;09-entre 60 et 64 ans;0-Ensemble;169;183;186;210;209;198;228;264;275;312;248;327;323;352;386
+effectif;1-Libéral;;;09-entre 60 et 64 ans;1-Hommes;0;0;0;0;0;0;0;1;1;1;1;1;2;4;6
+effectif;1-Libéral;;;09-entre 60 et 64 ans;2-Femmes;169;183;186;210;209;198;228;263;274;311;247;326;321;348;380
+effectif;1-Libéral;;;10- 65 ans et plus;0-Ensemble;66;72;73;83;89;94;89;79;86;74;63;90;105;100;112
+effectif;1-Libéral;;;10- 65 ans et plus;2-Femmes;66;72;73;83;89;94;89;79;86;74;63;90;105;100;112
+effectif;2-Mixte;;;00-Ensemble;0-Ensemble;1022;1257;1514;1735;1989;2154;2289;2323;2428;2458;2432;2475;2607;2614;2690
+effectif;2-Mixte;;;00-Ensemble;1-Hommes;18;28;43;62;66;71;76;74;83;86;90;88;89;88;90
+effectif;2-Mixte;;;00-Ensemble;2-Femmes;1004;1229;1471;1673;1923;2083;2213;2249;2345;2372;2342;2387;2518;2526;2600
+effectif;2-Mixte;;;01-moins de 25 ans;0-Ensemble;17;26;31;40;39;41;31;22;26;27;52;25;25;18;34
+effectif;2-Mixte;;;01-moins de 25 ans;1-Hommes;0;0;2;0;0;1;1;0;0;0;0;0;0;0;1
+effectif;2-Mixte;;;01-moins de 25 ans;2-Femmes;17;26;29;40;39;40;30;22;26;27;52;25;25;18;33
+effectif;2-Mixte;;;02-entre 25 et 29 ans;0-Ensemble;156;244;316;371;406;405;405;367;325;287;319;229;244;237;237
+effectif;2-Mixte;;;02-entre 25 et 29 ans;1-Hommes;10;10;13;17;15;17;17;10;8;7;10;4;4;4;5
+effectif;2-Mixte;;;02-entre 25 et 29 ans;2-Femmes;146;234;303;354;391;388;388;357;317;280;309;225;240;233;232
+effectif;2-Mixte;;;03-entre 30 et 34 ans;0-Ensemble;164;215;270;338;421;511;541;548;573;548;547;548;498;465;446
+effectif;2-Mixte;;;03-entre 30 et 34 ans;1-Hommes;1;10;18;29;33;34;30;28;36;33;37;34;18;13;12
+effectif;2-Mixte;;;03-entre 30 et 34 ans;2-Femmes;163;205;252;309;388;477;511;520;537;515;510;514;480;452;434
+effectif;2-Mixte;;;04-entre 35 et 39 ans;0-Ensemble;179;207;244;288;329;337;394;436;506;545;554;611;670;669;650
+effectif;2-Mixte;;;04-entre 35 et 39 ans;1-Hommes;1;2;2;5;6;8;18;28;31;36;33;31;42;46;38
+effectif;2-Mixte;;;04-entre 35 et 39 ans;2-Femmes;178;205;242;283;323;329;376;408;475;509;521;580;628;623;612
+effectif;2-Mixte;;;05-entre 40 et 44 ans;0-Ensemble;152;170;207;216;267;299;329;333;352;374;354;389;438;490;542
+effectif;2-Mixte;;;05-entre 40 et 44 ans;1-Hommes;4;4;4;6;5;4;4;5;5;5;5;14;20;20;28
+effectif;2-Mixte;;;05-entre 40 et 44 ans;2-Femmes;148;166;203;210;262;295;325;328;347;369;349;375;418;470;514
+effectif;2-Mixte;;;06-entre 45 et 49 ans;0-Ensemble;156;158;164;184;202;202;214;236;238;265;251;279;301;299;309
+effectif;2-Mixte;;;06-entre 45 et 49 ans;1-Hommes;1;1;2;3;3;4;2;2;2;4;4;4;4;4;3
+effectif;2-Mixte;;;06-entre 45 et 49 ans;2-Femmes;155;157;162;181;199;198;212;234;236;261;247;275;297;295;306
+effectif;2-Mixte;;;07-entre 50 et 54 ans;0-Ensemble;103;128;154;159;168;188;185;172;187;198;181;185;208;203;217
+effectif;2-Mixte;;;07-entre 50 et 54 ans;1-Hommes;0;0;1;1;3;1;2;1;1;1;1;0;0;0;2
+effectif;2-Mixte;;;07-entre 50 et 54 ans;2-Femmes;103;128;153;158;165;187;183;171;186;197;180;185;208;203;215
+effectif;2-Mixte;;;08-entre 55 et 59 ans;0-Ensemble;66;76;92;97;111;119;129;144;150;142;127;141;142;142;155
+effectif;2-Mixte;;;08-entre 55 et 59 ans;1-Hommes;1;1;1;1;1;1;1;0;0;0;0;1;1;1;1
+effectif;2-Mixte;;;08-entre 55 et 59 ans;2-Femmes;65;75;91;96;110;118;128;144;150;142;127;140;141;141;154
+effectif;2-Mixte;;;09-entre 60 et 64 ans;0-Ensemble;26;31;29;30;36;42;50;53;61;60;41;59;73;78;82
+effectif;2-Mixte;;;09-entre 60 et 64 ans;1-Hommes;0;0;0;0;0;1;1;0;0;0;0;0;0;0;0
+effectif;2-Mixte;;;09-entre 60 et 64 ans;2-Femmes;26;31;29;30;36;41;49;53;61;60;41;59;73;78;82
+effectif;2-Mixte;;;10- 65 ans et plus;0-Ensemble;3;2;7;12;10;10;11;12;10;12;6;9;8;13;18
+effectif;2-Mixte;;;10- 65 ans et plus;2-Femmes;3;2;7;12;10;10;11;12;10;12;6;9;8;13;18
+effectif;3-Salarié hospitalier;;;00-Ensemble;0-Ensemble;14148;14599;14621;14645;14664;14599;14239;14017;13758;13573;13253;13367;13873;13830;13953
+effectif;3-Salarié hospitalier;;;00-Ensemble;1-Hommes;344;380;398;418;432;434;411;399;387;379;367;377;393;392;399
+effectif;3-Salarié hospitalier;;;00-Ensemble;2-Femmes;13804;14219;14223;14227;14232;14165;13828;13618;13371;13194;12886;12990;13480;13438;13554
+effectif;3-Salarié hospitalier;;;01-moins de 25 ans;0-Ensemble;589;653;555;559;553;518;307;329;297;327;571;428;581;579;536
+effectif;3-Salarié hospitalier;;;01-moins de 25 ans;1-Hommes;22;28;27;25;14;10;4;3;0;3;6;5;10;8;10
+effectif;3-Salarié hospitalier;;;01-moins de 25 ans;2-Femmes;567;625;528;534;539;508;303;326;297;324;565;423;571;571;526
+effectif;3-Salarié hospitalier;;;02-entre 25 et 29 ans;0-Ensemble;3339;3328;3151;2935;2686;2453;2278;2011;1866;1790;1859;1983;2302;2262;2271
+effectif;3-Salarié hospitalier;;;02-entre 25 et 29 ans;1-Hommes;192;191;175;173;168;150;128;95;60;36;40;32;32;34;40
+effectif;3-Salarié hospitalier;;;02-entre 25 et 29 ans;2-Femmes;3147;3137;2976;2762;2518;2303;2150;1916;1806;1754;1819;1951;2270;2228;2231
+effectif;3-Salarié hospitalier;;;03-entre 30 et 34 ans;0-Ensemble;2491;2616;2686;2747;2843;2889;2794;2651;2482;2254;2176;2027;2016;2020;2086
+effectif;3-Salarié hospitalier;;;03-entre 30 et 34 ans;1-Hommes;59;84;113;130;155;164;145;142;138;133;121;98;89;66;47
+effectif;3-Salarié hospitalier;;;03-entre 30 et 34 ans;2-Femmes;2432;2532;2573;2617;2688;2725;2649;2509;2344;2121;2055;1929;1927;1954;2039
+effectif;3-Salarié hospitalier;;;04-entre 35 et 39 ans;0-Ensemble;1841;1880;1990;2066;2088;2114;2175;2198;2206;2281;2154;2302;2199;2108;2014
+effectif;3-Salarié hospitalier;;;04-entre 35 et 39 ans;1-Hommes;34;34;39;40;39;48;68;86;107;120;114;119;112;118;124
+effectif;3-Salarié hospitalier;;;04-entre 35 et 39 ans;2-Femmes;1807;1846;1951;2026;2049;2066;2107;2112;2099;2161;2040;2183;2087;1990;1890
+effectif;3-Salarié hospitalier;;;05-entre 40 et 44 ans;0-Ensemble;1536;1574;1588;1588;1609;1642;1620;1715;1766;1754;1702;1777;1857;1879;1953
+effectif;3-Salarié hospitalier;;;05-entre 40 et 44 ans;1-Hommes;13;15;17;20;21;25;26;33;34;35;36;61;78;91;100
+effectif;3-Salarié hospitalier;;;05-entre 40 et 44 ans;2-Femmes;1523;1559;1571;1568;1588;1617;1594;1682;1732;1719;1666;1716;1779;1788;1853
+effectif;3-Salarié hospitalier;;;06-entre 45 et 49 ans;0-Ensemble;1549;1567;1504;1485;1485;1432;1457;1466;1464;1473;1436;1450;1532;1607;1638
+effectif;3-Salarié hospitalier;;;06-entre 45 et 49 ans;1-Hommes;17;14;12;15;14;13;13;14;18;19;19;28;35;34;33
+effectif;3-Salarié hospitalier;;;06-entre 45 et 49 ans;2-Femmes;1532;1553;1492;1470;1471;1419;1444;1452;1446;1454;1417;1422;1497;1573;1605
+effectif;3-Salarié hospitalier;;;07-entre 50 et 54 ans;0-Ensemble;1452;1470;1466;1448;1449;1475;1469;1434;1412;1396;1385;1384;1400;1378;1398
+effectif;3-Salarié hospitalier;;;07-entre 50 et 54 ans;1-Hommes;4;10;10;11;17;18;15;13;16;13;13;12;15;20;20
+effectif;3-Salarié hospitalier;;;07-entre 50 et 54 ans;2-Femmes;1448;1460;1456;1437;1432;1457;1454;1421;1396;1383;1372;1372;1385;1358;1378
+effectif;3-Salarié hospitalier;;;08-entre 55 et 59 ans;0-Ensemble;977;1051;1131;1175;1226;1303;1283;1287;1283;1280;1207;1288;1278;1277;1301
+effectif;3-Salarié hospitalier;;;08-entre 55 et 59 ans;1-Hommes;2;3;4;4;4;4;9;10;11;17;15;13;13;14;12
+effectif;3-Salarié hospitalier;;;08-entre 55 et 59 ans;2-Femmes;975;1048;1127;1171;1222;1299;1274;1277;1272;1263;1192;1275;1265;1263;1289
+effectif;3-Salarié hospitalier;;;09-entre 60 et 64 ans;0-Ensemble;321;393;451;521;572;579;625;648;690;690;523;610;582;599;641
+effectif;3-Salarié hospitalier;;;09-entre 60 et 64 ans;1-Hommes;1;1;1;0;0;2;3;3;3;3;3;8;7;5;11
+effectif;3-Salarié hospitalier;;;09-entre 60 et 64 ans;2-Femmes;320;392;450;521;572;577;622;645;687;687;520;602;575;594;630
+effectif;3-Salarié hospitalier;;;10- 65 ans et plus;0-Ensemble;53;67;99;121;153;194;231;278;292;328;240;118;126;121;115
+effectif;3-Salarié hospitalier;;;10- 65 ans et plus;1-Hommes;0;0;0;0;0;0;0;0;0;0;0;1;2;2;2
+effectif;3-Salarié hospitalier;;;10- 65 ans et plus;2-Femmes;53;67;99;121;153;194;231;278;292;328;240;117;124;119;113
+effectif;4-Autre Salarié;;;00-Ensemble;0-Ensemble;1514;1354;1458;1496;1549;1572;1634;1688;1780;2039;2164;2293;2572;2723;2860
+effectif;4-Autre Salarié;;;00-Ensemble;1-Hommes;16;10;16;22;20;19;23;25;29;36;38;41;50;59;65
+effectif;4-Autre Salarié;;;00-Ensemble;2-Femmes;1498;1344;1442;1474;1529;1553;1611;1663;1751;2003;2126;2252;2522;2664;2795
+effectif;4-Autre Salarié;;;01-moins de 25 ans;0-Ensemble;18;17;24;15;16;8;11;21;19;145;196;61;85;97;125
+effectif;4-Autre Salarié;;;01-moins de 25 ans;1-Hommes;1;0;2;1;0;0;0;1;0;3;5;2;1;0;2
+effectif;4-Autre Salarié;;;01-moins de 25 ans;2-Femmes;17;17;22;14;16;8;11;20;19;142;191;59;84;97;123
+effectif;4-Autre Salarié;;;02-entre 25 et 29 ans;0-Ensemble;191;112;110;111;90;89;75;81;95;183;229;371;445;474;498
+effectif;4-Autre Salarié;;;02-entre 25 et 29 ans;1-Hommes;14;8;9;13;9;6;6;6;6;6;5;6;8;11;9
+effectif;4-Autre Salarié;;;02-entre 25 et 29 ans;2-Femmes;177;104;101;98;81;83;69;75;89;177;224;365;437;463;489
+effectif;4-Autre Salarié;;;03-entre 30 et 34 ans;0-Ensemble;126;107;130;136;146;146;165;151;162;168;188;213;259;296;344
+effectif;4-Autre Salarié;;;03-entre 30 et 34 ans;1-Hommes;0;1;3;4;7;8;10;9;12;12;13;8;9;7;8
+effectif;4-Autre Salarié;;;03-entre 30 et 34 ans;2-Femmes;126;106;127;132;139;138;155;142;150;156;175;205;250;289;336
+effectif;4-Autre Salarié;;;04-entre 35 et 39 ans;0-Ensemble;155;121;123;144;141;154;171;203;222;237;257;306;321;331;310
+effectif;4-Autre Salarié;;;04-entre 35 et 39 ans;1-Hommes;1;1;1;2;1;2;4;5;6;11;11;18;17;18;14
+effectif;4-Autre Salarié;;;04-entre 35 et 39 ans;2-Femmes;154;120;122;142;140;152;167;198;216;226;246;288;304;313;296
+effectif;4-Autre Salarié;;;05-entre 40 et 44 ans;0-Ensemble;158;151;164;165;194;180;186;202;226;224;238;286;326;345;375
+effectif;4-Autre Salarié;;;05-entre 40 et 44 ans;1-Hommes;0;0;1;1;2;2;1;2;2;1;1;3;6;10;18
+effectif;4-Autre Salarié;;;05-entre 40 et 44 ans;2-Femmes;158;151;163;164;192;178;185;200;224;223;237;283;320;335;357
+effectif;4-Autre Salarié;;;06-entre 45 et 49 ans;0-Ensemble;276;240;241;227;210;198;201;205;207;250;281;267;301;331;331
+effectif;4-Autre Salarié;;;06-entre 45 et 49 ans;1-Hommes;0;0;0;1;1;1;2;2;2;2;2;1;4;4;5
+effectif;4-Autre Salarié;;;06-entre 45 et 49 ans;2-Femmes;276;240;241;226;209;197;199;203;205;248;279;266;297;327;326
+effectif;4-Autre Salarié;;;07-entre 50 et 54 ans;0-Ensemble;277;285;298;296;303;304;292;267;259;233;240;239;276;290;323
+effectif;4-Autre Salarié;;;07-entre 50 et 54 ans;1-Hommes;0;0;0;0;0;0;0;0;1;1;1;3;3;3;4
+effectif;4-Autre Salarié;;;07-entre 50 et 54 ans;2-Femmes;277;285;298;296;303;304;292;267;258;232;239;236;273;287;319
+effectif;4-Autre Salarié;;;08-entre 55 et 59 ans;0-Ensemble;208;204;220;230;256;276;309;317;322;326;324;313;302;288;273
+effectif;4-Autre Salarié;;;08-entre 55 et 59 ans;1-Hommes;0;0;0;0;0;0;0;0;0;0;0;0;1;3;3
+effectif;4-Autre Salarié;;;08-entre 55 et 59 ans;2-Femmes;208;204;220;230;256;276;309;317;322;326;324;313;301;285;270
+effectif;4-Autre Salarié;;;09-entre 60 et 64 ans;0-Ensemble;88;100;123;142;154;165;166;172;187;186;147;197;216;230;237
+effectif;4-Autre Salarié;;;09-entre 60 et 64 ans;1-Hommes;0;0;0;0;0;0;0;0;0;0;0;0;1;3;2
+effectif;4-Autre Salarié;;;09-entre 60 et 64 ans;2-Femmes;88;100;123;142;154;165;166;172;187;186;147;197;215;227;235
+effectif;4-Autre Salarié;;;10- 65 ans et plus;0-Ensemble;17;17;25;30;39;52;58;69;81;87;64;40;41;41;44
+effectif;4-Autre Salarié;;;10- 65 ans et plus;2-Femmes;17;17;25;30;39;52;58;69;81;87;64;40;41;41;44
+age_moyen;0-Ensemble;;;;0-Ensemble;39.9;40;40.2;40.3;40.5;40.7;41;41.3;41.5;41.5;40.5;41;40.8;40.9;41
+age_moyen;0-Ensemble;;;;1-Hommes;31.1;31.4;31.6;31.8;32.3;32.9;33.8;34.6;35.5;36.3;36;37.6;38.3;38.9;39.4
+age_moyen;0-Ensemble;;;;2-Femmes;40.1;40.2;40.4;40.5;40.7;40.9;41.2;41.5;41.7;41.7;40.6;41.1;40.8;40.9;41
+age_moyen;1-Libéral;;;;0-Ensemble;45;44.2;43.5;42.7;41.9;41.4;41;40.8;40.7;40.8;39.5;40.7;41;41.2;41.4
+age_moyen;1-Libéral;;;;1-Hommes;37;35.1;34.1;32.5;32.2;32.6;33.7;34.6;35.4;36.4;36.2;38.1;38.9;39.9;40.4
+age_moyen;1-Libéral;;;;2-Femmes;45.1;44.4;43.7;42.9;42.1;41.6;41.1;40.9;40.8;40.9;39.6;40.8;41.1;41.2;41.4
+age_moyen;2-Mixte;;;;0-Ensemble;40.2;39.3;38.8;38.4;38.3;38.3;38.5;38.9;39.2;39.5;38.6;39.7;40;40.3;40.5
+age_moyen;2-Mixte;;;;1-Hommes;33.7;33.3;33.3;33.4;34.2;33.7;34.1;34.6;34.5;35.2;34.9;36.1;37.1;37.4;38.2
+age_moyen;2-Mixte;;;;2-Femmes;40.3;39.4;39;38.6;38.4;38.4;38.7;39;39.3;39.7;38.8;39.9;40.1;40.4;40.6
+age_moyen;3-Salarié hospitalier;;;;0-Ensemble;38.4;38.5;38.9;39.3;39.7;40.1;40.6;41.1;41.4;41.7;40.8;40.9;40.4;40.5;40.7
+age_moyen;3-Salarié hospitalier;;;;1-Hommes;30.7;31;31.2;31.4;32.1;32.9;33.9;34.7;35.8;36.7;36.6;38;38.4;38.8;39.3
+age_moyen;3-Salarié hospitalier;;;;2-Femmes;38.6;38.7;39.2;39.5;39.9;40.3;40.8;41.2;41.6;41.8;40.9;41;40.5;40.6;40.7
+age_moyen;4-Autre Salarié;;;;0-Ensemble;44.8;46.3;46.5;46.8;47.3;47.7;47.9;47.6;47.5;45;43.4;43.2;42.6;42.4;42
+age_moyen;4-Autre Salarié;;;;1-Hommes;27.6;28.2;28.9;30.3;31.6;32.5;33.3;33.4;34.5;33.7;33.2;35.4;37.2;39.1;39.6
+age_moyen;4-Autre Salarié;;;;2-Femmes;45;46.5;46.7;47;47.5;47.9;48.1;47.9;47.7;45.2;43.5;43.4;42.7;42.4;42.1

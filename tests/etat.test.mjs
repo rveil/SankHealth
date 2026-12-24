@@ -125,7 +125,7 @@ test('adresse : réglages de la carte affichée (« carte=… ») et page des ca
   const { modele } = await chargerTout();
   assert.deepEqual(lireChoixCarte('indicateur-effectif.mode-ensemble.territoire-2A.debut-2013.inconnu-x.mode-<b>'), { indicateur: 'effectif', mode: 'ensemble', territoire: '2A', debut: 2013 });
   assert.equal(ecrireChoixCarte({ territoire: '13', indicateur: 'effectif', survol: 'x' }), 'indicateur-effectif.territoire-13');
-  const e = lireEtat('panneau=info-professions&rubrique=demographie&carte=indicateur-effectif.territoire-13', modele);
+  const e = lireEtat('panneau=info-professions&rubrique=cartographie&carte=indicateur-effectif.territoire-13', modele);
   assert.deepEqual(e.carteProfessions, { indicateur: 'effectif', territoire: '13' });
   assert.match(ecrireEtat(e, modele), /carte=indicateur-effectif\.territoire-13/);
   // une autre rubrique : pas de carte, le paramètre est ignoré

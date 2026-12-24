@@ -1,0 +1,37 @@
+indicateur;exercice;specialites_agregees;specialites;tranche_age;sexe;2025;2026
+effectif;;;;00-Ensemble;0-Ensemble;6024;6263
+effectif;;;;00-Ensemble;1-Hommes;2868;2955
+effectif;;;;00-Ensemble;2-Femmes;3156;3308
+effectif;;;;01-moins de 25 ans;0-Ensemble;329;309
+effectif;;;;01-moins de 25 ans;1-Hommes;86;84
+effectif;;;;01-moins de 25 ans;2-Femmes;243;225
+effectif;;;;02-entre 25 et 29 ans;0-Ensemble;720;766
+effectif;;;;02-entre 25 et 29 ans;1-Hommes;238;249
+effectif;;;;02-entre 25 et 29 ans;2-Femmes;482;517
+effectif;;;;03-entre 30 et 34 ans;0-Ensemble;725;732
+effectif;;;;03-entre 30 et 34 ans;1-Hommes;278;277
+effectif;;;;03-entre 30 et 34 ans;2-Femmes;447;455
+effectif;;;;04-entre 35 et 39 ans;0-Ensemble;700;744
+effectif;;;;04-entre 35 et 39 ans;1-Hommes;283;296
+effectif;;;;04-entre 35 et 39 ans;2-Femmes;417;448
+effectif;;;;05-entre 40 et 44 ans;0-Ensemble;679;667
+effectif;;;;05-entre 40 et 44 ans;1-Hommes;286;288
+effectif;;;;05-entre 40 et 44 ans;2-Femmes;393;379
+effectif;;;;06-entre 45 et 49 ans;0-Ensemble;647;695
+effectif;;;;06-entre 45 et 49 ans;1-Hommes;320;318
+effectif;;;;06-entre 45 et 49 ans;2-Femmes;327;377
+effectif;;;;07-entre 50 et 54 ans;0-Ensemble;579;591
+effectif;;;;07-entre 50 et 54 ans;1-Hommes;301;305
+effectif;;;;07-entre 50 et 54 ans;2-Femmes;278;286
+effectif;;;;08-entre 55 et 59 ans;0-Ensemble;493;506
+effectif;;;;08-entre 55 et 59 ans;1-Hommes;276;271
+effectif;;;;08-entre 55 et 59 ans;2-Femmes;217;235
+effectif;;;;09-entre 60 et 64 ans;0-Ensemble;439;476
+effectif;;;;09-entre 60 et 64 ans;1-Hommes;273;293
+effectif;;;;09-entre 60 et 64 ans;2-Femmes;166;183
+effectif;;;;10- 65 ans ou plus;0-Ensemble;713;777
+effectif;;;;10- 65 ans ou plus;1-Hommes;527;574
+effectif;;;;10- 65 ans ou plus;2-Femmes;186;203
+age_moyen;;;;;0-Ensemble;44.9;45.3
+age_moyen;;;;;1-Hommes;48.9;49.4
+age_moyen;;;;;2-Femmes;41.2;41.6

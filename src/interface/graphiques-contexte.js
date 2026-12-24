@@ -57,7 +57,7 @@ class Mesure extends Component {
 }
 
 // Figure commune : titre-message, lecture et statut, SVG, légende éventuelle, note, tableau.
-function Figure({ id, titre, statut, lecture, legende, dessin, avant, apres, tableau, note, classe, ouvert = false }) {
+export function Figure({ id, titre, statut, lecture, legende, dessin, avant, apres, tableau, note, classe, ouvert = false }) {
   return html`<figure class=${'hf-graphique' + (classe ? ' ' + classe : '')} aria-labelledby=${id + '-titre'}>
     <figcaption>
       <span class="hf-graphique-titre" id=${id + '-titre'}>${exposants(titre)}</span>

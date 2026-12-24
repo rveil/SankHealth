@@ -2,6 +2,16 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.87.0 — 24 décembre 2026
+
+Pyramide des âges des professionnels de santé (demande de l’auteur).
+
+- **Rubrique « Démographie »** de la fenêtre « i » des professionnels : pyramide par âge et par sexe, France entière, pour dix-huit professions, avec le mode d’exercice et, pour les médecins, la spécialité ; année au choix, défilement des années, contour en pointillés de l’année de comparaison ; part des femmes, part des 60 ans ou plus, effectif et âge moyen ; tableau des données ; réglages dans l’adresse.
+- **La carte** passe dans une rubrique « Cartographie » ; les anciens liens qui portent un réglage de carte y mènent.
+- **Données** : fichiers de la DREES par tranche d’âge et par sexe (RPPS depuis 2012 pour les médecins, chirurgiens-dentistes, pharmaciens et sages-femmes ; années plus courtes pour les autres ; infirmiers et aides-soignants par le SNDS agrégé et la Base Tous salariés). Kinésithérapeutes 2024 écartés, leur répartition par âge étant incomplète ; répertoire ADELI non repris.
+- **Tests** : 993.
+- **À valider par l’auteur** : rien pour cette version ; les textes nouveaux sont validés. Voix des plans 9 et 10 de la vidéo à enregistrer.
+
 ## 0.86.0 — 24 décembre 2026
 
 Pictogrammes sur les onglets, démo élargie et état de la démo visible (demandes de l’auteur).

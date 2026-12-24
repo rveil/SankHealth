@@ -58,6 +58,7 @@
 
 import { rubriqueNormalisee, rubriqueAffichee } from './rubriques-info.js';
 import { videoDisponible } from './video.js';
+import { lireChoixPyramide, ecrireChoixPyramide } from './demographie.js';
 
 // Fenêtres de l'adresse. La fiche n'en est plus une (0.22.0) : elle suit la
 // sélection ; « panneau=fiche » des liens antérieurs est ignoré. Les fenêtres
@@ -149,7 +150,7 @@ export function comparaisonPossible(modele, perimetre, annee, reference) {
   return +reference !== anneeDesDonnees(modele, perimetre, +annee);
 }
 
-// Réglages des cartes (version 0.83) : fenêtres « i » Démographie et Capacités, et page « Carte de l'offre de
+// Réglages des cartes (version 0.83) : fenêtres « i » Cartographie et Capacités, et page « Carte de l'offre de
 // soins » (« cartes=professions » ou « cartes=etablissements »). Ils tiennent dans un seul paramètre,
 // « carte=indicateur-effectif.mode-ensemble.territoire-13 », celui de la carte affichée ; les composants
 // vérifient ensuite chaque valeur (src/carte.js, choixValides et choixEtablissements).
@@ -167,10 +168,12 @@ export const ecrireChoixCarte = choix => CLES_CARTE.filter(k => choix && choix[k
 // carte affichée : l'onglet de la page des cartes, sinon la rubrique de la fenêtre « i » qui porte une carte
 export function carteAffichee(e) {
   if (ONGLETS_CARTES.includes(e.cartes)) return e.cartes;
-  if (e.panneau === 'info-professions' && rubriqueAffichee('professions', e.rubrique) === 'demographie') return 'professions';
+  if (e.panneau === 'info-professions' && rubriqueAffichee('professions', e.rubrique) === 'cartographie') return 'professions';
   if (e.panneau === 'info-etablissements' && rubriqueAffichee('etablissements', e.rubrique) === 'capacites') return 'etablissements';
   return null;
 }
+// pyramide des âges (version 0.87) : ses réglages, « pyramide=… », quand sa rubrique est affichée
+export const pyramideAffichee = e => !e.cartes && e.panneau === 'info-professions' && rubriqueAffichee('professions', e.rubrique) === 'demographie';
 export const champCarte = onglet => (onglet === 'professions' ? 'carteProfessions' : 'carteEtablissements');
 
 // Vue par défaut.
@@ -179,7 +182,7 @@ export function etatParDefaut(modele) {
     year: modele.DEFAULT_YEAR, perimetre: 'csbm', detail: { fin: false, off: false, dest: false },
     colorMode: 'neutre', theme: 'sobre', activeFin: null, activeOff: null, activeGroup: null,
     entite: null, panneau: null, isoler: false, detailler: false, modes: false, secteurs: false, intermediaires: false, selection: null, comparer: null, reference: 'inflation', periode: null, parcours: null, etape: 0, integre: false, barreMasquee: false, rubrique: null,
-    cartes: null, carteProfessions: null, carteEtablissements: null,
+    cartes: null, carteProfessions: null, carteEtablissements: null, pyramide: null,
   };
 }
 
@@ -406,6 +409,9 @@ export function lireEtat(chaine, modele, parcours = [], organismes = []) {
   if (periode && annees.includes(periode[1]) && annees.includes(periode[2]) && +periode[1] < +periode[2]) e.periode = { de: +periode[1], a: +periode[2] };
   // page « Carte de l'offre de soins » et réglages de la carte affichée (0.83)
   if (ONGLETS_CARTES.includes(p.get('cartes'))) e.cartes = p.get('cartes');
+  // liens antérieurs à la version 0.87 : la carte était dans la rubrique « Démographie »
+  if (e.rubrique === 'demographie' && e.panneau === 'info-professions' && p.get('carte')) e.rubrique = 'cartographie';
+  if (pyramideAffichee(e) && p.get('pyramide')) e.pyramide = lireChoixPyramide(p.get('pyramide'));
   const ca = carteAffichee(e);
   if (ca && p.get('carte')) e[champCarte(ca)] = lireChoixCarte(p.get('carte'));
   const parc = p.get('parcours');
@@ -458,6 +464,8 @@ export function ecrireEtat(e, modele) {
   if (ONGLETS_CARTES.includes(e.cartes)) p.set('cartes', e.cartes);
   const ca = carteAffichee(e), ch = ca ? ecrireChoixCarte(e[champCarte(ca)]) : '';
   if (ch) p.set('carte', ch);
+  const py = pyramideAffichee(e) ? ecrireChoixPyramide(e.pyramide) : '';
+  if (py) p.set('pyramide', py);
   return p.toString();
 }
 
@@ -465,5 +473,5 @@ export function ecrireEtat(e, modele) {
 export const CHAMPS_ADRESSE = Object.keys({
   year: 0, perimetre: 0, detail: 0, colorMode: 0, theme: 0, activeFin: 0, activeOff: 0, activeGroup: 0,
   entite: 0, panneau: 0, isoler: 0, detailler: 0, modes: 0, secteurs: 0, intermediaires: 0, selection: 0, comparer: 0, reference: 0, periode: 0, parcours: 0, etape: 0, integre: 0, barreMasquee: 0, rubrique: 0,
-  cartes: 0, carteProfessions: 0, carteEtablissements: 0,
+  cartes: 0, carteProfessions: 0, carteEtablissements: 0, pyramide: 0,
 });

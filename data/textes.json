@@ -573,6 +573,13 @@
           "lecture": "Chaque barre est une profession, de longueur proportionnelle à sa rémunération dans la consommation de soins et de biens médicaux : salaires, puis revenus libéraux.",
           "mise_en_garde": "Une part est estimée : la répartition par profession des salaires des cliniques, des officines, des laboratoires et du personnel médical hospitalier. Les salariés des centres de santé restent « non répartis ». Les montants sont ceux du diagramme : même année, mêmes offreurs."
         },
+        "pyramide": {
+          "lecture": "{champ}{mode}, {territoire}, par tranche d’âge.{comparaison}",
+          "comparaison": " Contour en pointillés : {annee}.",
+          "note": "L’échelle des barres est la même pour toutes les années ; elle change avec la profession, la spécialité et le mode d’exercice.",
+          "non_renseigne": "Mode d’exercice non renseigné pour {part} des professionnels, qui ne figurent que dans « Ensemble ».",
+          "une_annee": "Une seule année est publiée : pas de comparaison."
+        },
         "carte": {
           "encart": "Paris et la petite couronne (Hauts-de-Seine, Seine-Saint-Denis, Val-de-Marne) sont repris en encart agrandi, en haut à gauche ; les départements et régions d’outre-mer, en encarts à gauche (la Guyane au quart de son échelle).",
           "lecture": "Professionnels en activité, au premier janvier (RPPS) ou en fin d’année (infirmiers), selon le lieu de leur activité la plus récente. Effectifs : la surface du cercle est proportionnelle au nombre de professionnels ; en mode « Ensemble », il se partage entre exercice libéral ou mixte et exercice salarié. Densité : plus la couleur est foncée, plus ils sont nombreux pour cent mille habitants ; bleu pour les salariés, vert pour les libéraux ou mixtes, bleu-vert pour l’ensemble.",

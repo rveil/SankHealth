@@ -68,7 +68,8 @@ export function emplacementDe(chemin, donnees) {
       : { cle: 'vue:pathologies-pro', libelle: 'Vue Professionnels', adresse: 'index.html?perimetre=professions' };
     case 'carte': return p[1] === 'etablissements'
       ? fenetre('info-etablissements', 'capacites', 'Fenêtre « i » des établissements, carte')
-      : fenetre('info-professions', 'demographie', 'Fenêtre « i » des professionnels, démographie');
+      : fenetre('info-professions', 'cartographie', 'Fenêtre « i » des professionnels, cartographie');
+    case 'demographie': return fenetre('info-professions', 'demographie', 'Fenêtre « i » des professionnels, pyramide des âges');
     case 'effectifs': return { cle: 'fiches-effectifs', libelle: 'Fiches des offreurs, onglet « Effectifs »', adresse: 'index.html?entite=agg_es_pub' };
     case 'contexte': { const f = CONTEXTE_FENETRE[p[1]]; return f ? fenetre(...f) : fenetre('info-csbm', 'donnees', 'Fenêtres « i » du bandeau'); }
     case 'secteurs': return fiche('agg_med', 'Médecins libéraux, par secteur conventionnel', '&isoler=1&secteurs=1');
@@ -90,6 +91,7 @@ const FICHIERS_TEXTES = {
   parcours: ['textes', 'Démo et thèmes', 'index.html?panneau=parcours'],
   organismes: ['textes', 'Explorer, organismes', 'index.html?panneau=explorer'],
   effectifs: ['textes', 'Fiches des offreurs, onglet « Effectifs »', 'index.html?entite=agg_es_pub'],
+  demographie: ['textes', 'Fenêtre « i » des professionnels : pyramide des âges', 'index.html?panneau=info-professions&rubrique=demographie'],
   carte: ['textes', 'Fenêtres « i » : cartes', 'index.html?panneau=info-etablissements&rubrique=capacites'],
   reperes: ['textes', 'Fiches : repères hors champ', 'index.html?entite=agg_med'],
   revalorisations: ['textes', 'Fiche des médecins libéraux et autres libéraux, revalorisations', 'index.html?entite=agg_med'],
