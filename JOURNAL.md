@@ -2,6 +2,17 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.84.0 — 24 décembre 2026
+
+Cartes : une seule liste de types d’établissement, tableau des évolutions en Tendance (demandes de l’auteur).
+
+- **Établissements** : une liste unique « Type d’établissement », rangée par statut juridique avec les tarifs précisés, remplace les filtres « Catégorie » et « Statut juridique », dont la plupart des combinaisons étaient vides ou sans effet ; choisir un type montre ses sous-types en camemberts, courbes et tableau ; « Détailler par » reste possible par activité ; les liens de la 0.83 ouvrent le type équivalent.
+- **Professionnels, Tendance** : tableau à droite de la carte, année par année, avec la densité, l’évolution sur un an, l’évolution cumulée depuis le début de la période et la moyenne annuelle ; il suit le territoire choisi.
+- **Page des cartes** : un « i » après le titre de chaque onglet ouvre la fenêtre de l’indicateur par-dessus la carte ; Échap la ferme sans quitter la page.
+- **Dessin** : les disques d’une seule part ont la même teinte que les secteurs.
+- **Tests** : @@N@@.
+- **À valider par l’auteur** : notes « types » et « lecture » de la carte des établissements, liste du Guide sur les cartes. Vidéo de présentation à réenregistrer à la fin des chantiers.
+
 ## 0.83.1 — 24 décembre 2026
 
 Relecture des textes de la 0.83 par l’auteur : plus aucun passage en attente de validation.

@@ -282,7 +282,7 @@ export function proprietesCarte(app, onglet) {
 }
 // « Agrandir » : la page des cartes, avec les réglages en cours ; « Retour au diagramme » rouvre la fenêtre
 const BoutonAgrandir = ({ app, onglet }) => html`<button type="button" class="hf-puce hf-carte-agrandir" data-carte-agrandir=${onglet}
-  title="Ouvrir la carte en pleine page, avec les réglages en cours" onClick=${() => app.setState(s => ({ cartes: onglet, retourCartes: { panneau: s.panneau, rubrique: s.rubrique }, panneau: null }))}>Agrandir</button>`;
+  title="Ouvrir la carte en pleine page, avec les réglages en cours" onClick=${() => app.setState(s => ({ cartes: onglet, retourCartes: s.cartes ? s.retourCartes : { panneau: s.panneau, rubrique: s.rubrique }, panneau: null }))}>Agrandir</button>`;
 
 // Démographie (Professionnels) : carte, courbe et tableau des effectifs et densités (données lues à la demande).
 const CarteDemographie = ({ app }) => html`<div class="hf-carte-entete"><div class="rubrique">Où exercent les professionnels</div><${BoutonAgrandir} app=${app} onglet="professions" /></div>

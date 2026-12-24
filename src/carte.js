@@ -158,6 +158,18 @@ export function donneesCarte(carte, choix = {}, anneeVue = null) {
     indicateur: indicCourbe, territoire: nomTerritoire, modes: c.modes.map(m => ({ id: m, libelle: L[m] })),
     lignes: [...annees].reverse().map(a => ({ annee: a, date: dateSituation(a, c.situation, true), valeurs: c.modes.map(m => formaterValeur(valeurDe(p, indicCourbe, m, nivT, a, codeT), indicCourbe)) })),
   };
+  // tendance (demande de l'auteur, 0.84) : densité de chaque année de la période pour le territoire choisi (France
+  // entière par défaut), évolution sur un an et évolution cumulée depuis le début de la période ; en pied,
+  // l'évolution annuelle moyenne que colore la carte (toujours celle du territoire, même quand la carte montre
+  // l'écart à la France entière)
+  const evolution = (v, ref) => (v != null && ref > 0 ? `${signe(Math.round((v / ref - 1) * 1000) / 10)}\u00a0%` : '—');
+  const evolutions = c.indicateur !== 'tendance' ? null : (() => {
+    const v = a => valeurDe(p, 'densite', c.mode, nivT, a, codeT), debut = v(annees[0]);
+    return {
+      territoire: nomTerritoire, moyenne: formaterValeur(tendanceDe(nivT, codeT), 'tendance'),
+      lignes: annees.map((a, i) => ({ annee: a, date: dateSituation(a, c.situation, true), densite: formaterValeur(v(a), 'densite'), annuelle: i ? evolution(v(a), v(annees[i - 1])) : '—', cumulee: i ? evolution(v(a), debut) : '—' })).reverse(),
+    };
+  })();
   const enr = p.indicateurs[c.indicateur === 'tendance' ? 'densite' : c.indicateur][c.mode][c.niveau];
   const tri = [...territoires].sort((a, b) => (a.valeur == null) - (b.valeur == null) || (b.valeur || 0) - (a.valeur || 0) || a.nom.localeCompare(b.nom, 'fr'));
   return {
@@ -169,7 +181,7 @@ export function donneesCarte(carte, choix = {}, anneeVue = null) {
     courbe: { indicateur: indicCourbe, france: serie('france', 'FR'), territoire: c.territoire ? { nom: nomTerritoire, points: serie(c.niveau, c.territoire) } : null,
       sous: sousModes.map(m => ({ id: m, nom: L[m], points: serie(nivT, codeT, m) })),
       bornes: c.indicateur === 'tendance' || nombresDuTerritoire ? null : bornesCourbe(), nombresDuTerritoire },
-    tableau, ruptures: p.ruptures || [], nomTerritoire,
+    tableau, evolutions, ruptures: p.ruptures || [], nomTerritoire,
     sansDonnee: territoires.filter(t => t.valeur == null).map(t => t.nom),
     statut: enr ? enr.statut : null, source: enr ? enr.source : null, referenceSource: enr ? enr.reference : null, methode: enr ? enr.methode || null : null,
     unite: c.indicateur === 'effectif' ? 'personnes' : c.indicateur === 'densite' ? 'pour 100 000 habitants' : c.reference === 'france' ? 'points d’évolution annuelle de la densité, par rapport à la France entière' : 'évolution annuelle moyenne de la densité',
@@ -245,15 +257,32 @@ export const rayon = (v, max, rmax) => (v > 0 && max > 0 ? rmax * Math.sqrt(v / 
 // (cercles proportionnels), lits et places pour 1 000 habitants (dégradé continu borné aux centiles).
 export const INDICATEURS_ETAB = { nombre: 'Établissements', capacites: 'Lits et places', densite: 'Lits et places pour 1 000 habitants' };
 export const ACTIVITE_TOUTES = 'toutes';
-// secteurs de financement (catégories de premier niveau, blocs du diagramme) : secteurs des cercles « Tous »
-export const STATUTS_ETAB = ['public', 'pnl_tarifs_publics', 'tarifs_prives'];
-export const STATUT_TOUS = 'tous';
-// libellés courts du tableau des catégories (0.83) : toutes les années tiennent dans la fenêtre ; le libellé
-// complet reste en info-bulle et pour les lecteurs d'écran
-export const LIBELLES_COURTS = { ensemble: 'Tous', public: 'Publics', chu_chr: 'CHU et CHR', ch: 'CH et autres publics', pnl_tarifs_publics: 'Non lucratifs, tarifs publics', clcc: 'CLCC', pnl_tarifs_publics_autres: 'Autres non lucratifs', tarifs_prives: 'Cliniques, tarifs privés' };
-// « Détailler par » (0.83) : camemberts et courbes des lits et places par type d'établissement (les trois
-// catégories de premier niveau) ou par activité ; un type filtré fait passer le détail à l'activité, une
-// activité filtrée au type ; les deux filtrés, pas de détail. Établissements : pas de ventilation par activité
+// Types d'établissement (version 0.84, décision de l'auteur) : une seule liste, rangée par statut juridique
+// avec l'échelle tarifaire précisée, à la place des filtres « Catégorie » et « Statut juridique », dont 13
+// combinaisons sur 24 étaient vides. « feuilles » : catégories élémentaires et disjointes de data/carte.json ;
+// « enfants » : partition du type, montrée par les camemberts et les courbes ; « liste » : libellé dans la
+// liste, sous son parent ; « bloc » : regroupement du diagramme qui ne suit pas le statut juridique.
+export const TYPES_ETAB = [
+  { id: 'ensemble', libelle: 'Tous les établissements', court: 'Tous', niveau: 0, enfants: ['public', 'non_lucratif', 'lucratif'] },
+  { id: 'public', libelle: 'Publics', niveau: 1, enfants: ['chu_chr', 'ch'] },
+  { id: 'chu_chr', libelle: 'CHU et CHR', niveau: 2 },
+  { id: 'ch', libelle: 'Centres hospitaliers et autres publics', court: 'CH et autres publics', niveau: 2 },
+  { id: 'non_lucratif', libelle: 'Privés non lucratifs', niveau: 1, enfants: ['pnl_tarifs_publics', 'pnl_tarifs_prives'] },
+  { id: 'pnl_tarifs_publics', libelle: 'Privés non lucratifs aux tarifs publics', liste: 'Aux tarifs publics', court: 'Non lucratifs, tarifs publics', niveau: 2, enfants: ['clcc', 'pnl_tarifs_publics_autres'] },
+  { id: 'clcc', libelle: 'Centres de lutte contre le cancer', court: 'CLCC', niveau: 3 },
+  { id: 'pnl_tarifs_publics_autres', libelle: 'Autres privés non lucratifs aux tarifs publics', liste: 'Autres (surtout des ESPIC)', court: 'Autres, tarifs publics', niveau: 3 },
+  { id: 'pnl_tarifs_prives', libelle: 'Privés non lucratifs aux tarifs privés', liste: 'Aux tarifs privés', court: 'Non lucratifs, tarifs privés', niveau: 2 },
+  { id: 'lucratif', libelle: 'Privés lucratifs (cliniques)', court: 'Privés lucratifs', niveau: 1 },
+  { id: 'tarifs_prives', libelle: 'Tous les privés aux tarifs privés', court: 'Privés aux tarifs privés', niveau: 1, bloc: true, enfants: ['pnl_tarifs_prives', 'lucratif'] },
+];
+const TYPE_ETAB = Object.fromEntries(TYPES_ETAB.map(t => [t.id, t]));
+export const feuillesDuType = id => (TYPE_ETAB[id].enfants ? TYPE_ETAB[id].enfants.flatMap(feuillesDuType) : [id]);
+// adresses de la version 0.83 (« categorie-tarifs_prives.statut-prive_non_lucratif ») : le type équivalent
+const ANCIENS_STATUTS = { ensemble: { public: 'public', prive_non_lucratif: 'non_lucratif', prive_lucratif: 'lucratif' }, tarifs_prives: { prive_non_lucratif: 'pnl_tarifs_prives', prive_lucratif: 'lucratif' } };
+export const typeChoisi = choix => { const id = TYPE_ETAB[choix.categorie] ? choix.categorie : 'ensemble'; return (ANCIENS_STATUTS[id] || {})[choix.statut] || id; };
+// « Détailler par » (0.83) : camemberts et courbes des lits et places par type d'établissement (les
+// sous-types du type choisi, 0.84) ou par activité. Un type sans sous-type impose le détail par activité, une
+// activité choisie le détail par type ; les deux, pas de détail. Établissements : pas de ventilation par activité
 export const DETAILS_ETAB = { type: 'Type d’établissement', activite: 'Activité' };
 // teintes des activités, distinctes de celles des catégories (assets/styles.css, --act-*) : écart lisible sous
 // les trois formes de daltonisme, contraste d'au moins 3:1 avec le fond de la carte
@@ -268,10 +297,7 @@ function populationDe(carte, niveau, code, annee) {
 
 export function choixEtablissements(carte, choix = {}, anneeVue = null) {
   const E = carte.etablissements;
-  const cats = E.categories;
-  const categorie = cats.some(c => c.id === choix.categorie) ? choix.categorie : 'ensemble';
-  // filtre secondaire : statut juridique (public, privé non lucratif, privé lucratif)
-  const statut = (E.statuts || []).some(x => x.id === choix.statut) ? choix.statut : STATUT_TOUS;
+  const categorie = typeChoisi(choix), sousTypes = !!TYPE_ETAB[categorie].enfants;
   const indicateur = INDICATEURS_ETAB[choix.indicateur] ? choix.indicateur : 'nombre';
   const niveau = NIVEAUX[choix.niveau] ? choix.niveau : 'departements';
   const annees = E.annees.map(Number);
@@ -281,19 +307,17 @@ export function choixEtablissements(carte, choix = {}, anneeVue = null) {
   const territoire = choix.territoire && carte.fond[niveau][choix.territoire] ? choix.territoire : null;
   const activites = E.capacites ? E.capacites.activites : [];
   const activite = activites.some(a => a.id === choix.activite) ? choix.activite : ACTIVITE_TOUTES;
-  const libre = indicateur !== 'nombre' && categorie === 'ensemble' && activite === ACTIVITE_TOUTES;
+  const parActivite = indicateur !== 'nombre' && activite === ACTIVITE_TOUTES, libre = sousTypes && parActivite;
   const detail = DETAILS_ETAB[choix.detail] ? choix.detail : 'type';
-  const detailEffectif = indicateur === 'nombre' ? (categorie === 'ensemble' ? 'type' : null)
-    : libre ? detail : categorie !== 'ensemble' && activite !== ACTIVITE_TOUTES ? null : categorie !== 'ensemble' ? 'activite' : 'type';
-  return { categorie, statut, indicateur, niveau, fin, debut, territoire, annees, activite, detail, detailEffectif, detailLibre: libre, situation: E.situation || 'fin_annee' };
+  const detailEffectif = libre ? detail : sousTypes ? 'type' : parActivite ? 'activite' : null;
+  return { categorie, indicateur, niveau, fin, debut, territoire, annees, activite, detail, detailEffectif, detailLibre: libre, situation: E.situation || 'fin_annee' };
 }
 
 export function donneesEtablissements(carte, choix = {}, anneeVue = null) {
   const c = choixEtablissements(carte, choix, anneeVue);
-  const E = carte.etablissements, cat = E.categories.find(x => x.id === c.categorie);
+  const E = carte.etablissements, cat = TYPE_ETAB[c.categorie];
   const fond = carte.fond[c.niveau];
-  // feuilles d'une catégorie, restreintes au statut juridique choisi
-  const feuilles = categorie => E.feuilles[categorie].filter(f => c.statut === STATUT_TOUS || E.statut_des_feuilles[f] === c.statut);
+  const feuilles = feuillesDuType;
   const nombre = (categorie, niveau, annee, code) => {
     let t = null;
     for (const f of feuilles(categorie)) {
@@ -301,7 +325,7 @@ export function donneesEtablissements(carte, choix = {}, anneeVue = null) {
       const v = r && r.par_annee[annee] ? r.par_annee[annee][code] : null;
       if (v != null) t = (t || 0) + v;
     }
-    return t == null && feuilles(categorie).length === 0 ? 0 : t;
+    return t;
   };
   // lits et places : somme des catégories élémentaires et des activités choisies ; régions = somme de leurs départements
   const K = E.capacites;
@@ -327,8 +351,8 @@ export function donneesEtablissements(carte, choix = {}, anneeVue = null) {
     return pop ? n / pop * 1e3 : null;
   };
   // sous-ensembles du détail : { id, libelle, valeur(niveau, annee, code) }
-  const libelleCat = id => { const k = E.categories.find(x => x.id === id); return k.court || k.libelle; };
-  const sousEnsembles = c.detailEffectif === 'type' ? STATUTS_ETAB.map(s => ({ id: s, libelle: libelleCat(s), valeur: (niv, a, code) => valeur(s, niv, a, code) }))
+  const libelleCat = id => TYPE_ETAB[id].court || TYPE_ETAB[id].libelle;
+  const sousEnsembles = c.detailEffectif === 'type' ? cat.enfants.map(s => ({ id: s, libelle: libelleCat(s), valeur: (niv, a, code) => valeur(s, niv, a, code) }))
     : c.detailEffectif === 'activite' && K ? K.activites.map(x => ({ id: x.id, libelle: x.court.charAt(0).toUpperCase() + x.court.slice(1), valeur: (niv, a, code) => valeur(c.categorie, niv, a, code, [x.id]) }))
     : [];
   const cerclesParts = c.indicateur !== 'densite' && sousEnsembles.length;
@@ -359,15 +383,16 @@ export function donneesEtablissements(carte, choix = {}, anneeVue = null) {
   const [nivT, codeT] = c.territoire ? [c.niveau, c.territoire] : ['france', 'FR'];
   const nomTerritoire = c.territoire ? fond[c.territoire].nom : 'France entière';
   const serie = (niveau, code) => annees.map(a => ({ annee: a, valeur: valeur(c.categorie, niveau, a, code) })).filter(x => x.valeur != null);
-  // tableau catégories × années, pour le territoire choisi (France entière par défaut)
+  // tableau types × années, pour le territoire choisi (France entière par défaut)
   const tableau = {
     territoire: nomTerritoire, annees: annees.map(a => ({ annee: a, date: dateSituation(a, c.situation, true) })),
-    // lignes : les catégories ; en détail par activité (0.83), la catégorie choisie puis ses activités
+    // lignes : tous les types, dans l'ordre de la liste (le regroupement du diagramme seulement s'il est
+    // choisi) ; en détail par activité (0.83), le type choisi puis ses activités
     detail: c.detailEffectif === 'activite' ? 'activite' : 'categorie',
     lignes: c.detailEffectif === 'activite'
-      ? [{ id: c.categorie, libelle: cat.libelle, court: LIBELLES_COURTS[c.categorie], niveau: 0, valeurs: annees.map(a => formaterValeur(valeur(c.categorie, nivT, a, codeT), format)) },
+      ? [{ id: c.categorie, libelle: cat.libelle, court: libelleCat(c.categorie), niveau: 0, valeurs: annees.map(a => formaterValeur(valeur(c.categorie, nivT, a, codeT), format)) },
         ...sousEnsembles.map(x => ({ id: x.id, libelle: x.libelle, niveau: 2, valeurs: annees.map(a => formaterValeur(x.valeur(nivT, a, codeT), format)) }))]
-      : E.categories.map(k => ({ id: k.id, libelle: k.libelle, court: LIBELLES_COURTS[k.id], niveau: k.parent ? 2 : k.id === 'ensemble' ? 0 : 1, valeurs: annees.map(a => formaterValeur(valeur(k.id, nivT, a, codeT), format)) })),
+      : TYPES_ETAB.filter(k => !k.bloc || k.id === c.categorie).map(k => ({ id: k.id, libelle: k.libelle, court: libelleCat(k.id), niveau: k.niveau, valeurs: annees.map(a => formaterValeur(valeur(k.id, nivT, a, codeT), format)) })),
   };
   // axe vertical commun à tous les territoires (0.83, comme pour les professionnels ; nombres d'un territoire
   // choisi : axe à sa mesure, voir NOMBRES_DU_TERRITOIRE) : maximum sur la France
@@ -384,17 +409,16 @@ export function donneesEtablissements(carte, choix = {}, anneeVue = null) {
   const tri = [...territoires].sort((a, b) => (a.valeur == null) - (b.valeur == null) || (b.valeur || 0) - (a.valeur || 0) || a.nom.localeCompare(b.nom, 'fr'));
   return {
     ...c, format, uniteNombre: c.indicateur === 'nombre' ? 'établissements' : 'lits et places', uniteDensite: 'lits et places pour 1 000 habitants', courbeDepuisZero: true, activites: K ? K.activites : [],
-    libelleActivite: c.activite === ACTIVITE_TOUTES ? 'toutes activités' : ((K.activites.find(a => a.id === c.activite) || {}).court || ''), libelle: (cat.court || cat.libelle) + (c.statut === STATUT_TOUS ? '' : ` (statut ${((E.statuts.find(x => x.id === c.statut) || {}).libelle || '').toLowerCase()})`), statuts: E.statuts || [], categories: E.categories, territoires, tableauCarte: tri, echelle, nomTerritoire, tableau,
+    libelleActivite: c.activite === ACTIVITE_TOUTES ? 'toutes activités' : ((K.activites.find(a => a.id === c.activite) || {}).court || ''), libelle: cat.libelle, types: TYPES_ETAB, territoires, tableauCarte: tri, echelle, nomTerritoire, tableau,
     dateFin: auDate(c.fin, c.situation), dateDebut: auDate(c.debut, c.situation), ruptures: [],
     france: valeur(c.categorie, 'france', c.fin, 'FR'),
-    detailsEtab: DETAILS_ETAB, sousEnsembles: sousEnsembles.map(({ id, libelle }) => ({ id, libelle })),
+    detailsEtab: DETAILS_ETAB, sousEnsembles: sousEnsembles.map(({ id, libelle }) => ({ id, libelle, long: TYPE_ETAB[id] ? TYPE_ETAB[id].libelle : libelle })),
     courbe: { indicateur: format, france: serie('france', 'FR'), territoire: c.territoire ? { nom: nomTerritoire, points: serie(c.niveau, c.territoire) } : null,
       nomEnsemble: c.categorie === 'ensemble' ? 'Ensemble' : (cat.court || cat.libelle), nombresDuTerritoire: nombresEtab,
       bornes: !nombresEtab && maxCourbe > 0 ? [0, maxCourbe] : null,
       sous: sousEnsembles.map(x => ({ id: x.id, nom: x.libelle, points: annees.map(a => ({ annee: a, valeur: x.valeur(nivT, a, codeT) })).filter(p => p.valeur != null) })) },
     sansDonnee: territoires.filter(t => t.valeur == null).map(t => t.nom),
-    // statut juridique choisi : « statut » désigne plus bas le statut de la donnée (officiel, calculé…)
-    statutJuridique: c.statut, statut: enr.statut, source: enr.source, methode: enr.methode,
+    statut: enr.statut, source: enr.source, methode: enr.methode,
     unite: c.indicateur === 'nombre' ? 'établissements' : c.indicateur === 'capacites' ? 'lits et places' : 'lits et places pour 1 000 habitants',
     aValider: !!E.a_valider,
   };
