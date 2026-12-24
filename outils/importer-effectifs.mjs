@@ -446,15 +446,19 @@ export function construire() {
 function etablissementsFrance() {
   const E = JSON.parse(lire('data/carte.json')).etablissements, I = E.capacites.indicateurs;
   const fr = (x, a) => ((x.france.par_annee[a] || {}).FR || 0);
-  const etab = {}, lp = {};
+  const etab = {}, lp = {}, chu = {}, ch = {};
   for (const a of E.capacites.annees) {
     etab[a] = Object.values(E.indicateurs).reduce((s, x) => s + fr(x, a), 0);
+    chu[a] = fr(E.indicateurs.chu_chr, a); ch[a] = fr(E.indicateurs.ch, a);
     lp[a] = Object.values(I).flatMap(t => Object.values(t)).flatMap(c => Object.values(c)).reduce((s, x) => s + fr(x, a), 0);
   }
   const ref = 'DREES, Statistique annuelle des établissements de santé, bases statistiques (data/carte.json, somme des catégories, France entière)';
   return {
     etablissements: enr(etab, 'établissements', 'calcule', 'drees_sae_bases', ref + ' : établissements (entités géographiques) de la table ID', { methode: 'Somme, pour la France entière, des établissements des six catégories de la carte (CHU et CHR, centres hospitaliers, CLCC, autres privés non lucratifs aux tarifs publics, privés non lucratifs aux tarifs privés, privés lucratifs).' }),
     lits_places: enr(lp, 'lits et places', 'calcule', 'drees_sae_bases', ref + ' : lits et places au 31 décembre, MCO, SMR, psychiatrie et USLD, hors hospitalisation à domicile', { methode: 'Somme, pour la France entière, des lits et des places des quatre activités (MCO, SMR, psychiatrie, USLD) et des six catégories de la carte.' }),
+    // établissements publics, par catégorie : schéma des statuts et des tarifs (version 0.83) ; les privés sont dans « etablissements_mft »
+    chu_chr: enr(chu, 'établissements', 'calcule', 'drees_sae_bases', ref.replace('somme des catégories', 'CHU et CHR') + ' : établissements (entités géographiques) de la table ID', { methode: 'Comptage des établissements publics de la catégorie regroupée des CHU et CHR (PUB1).' }),
+    ch: enr(ch, 'établissements', 'calcule', 'drees_sae_bases', ref.replace('somme des catégories', 'centres hospitaliers et autres publics') + ' : établissements (entités géographiques) de la table ID', { methode: 'Comptage des autres établissements publics.' }),
   };
 }
 
