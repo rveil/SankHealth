@@ -6,7 +6,7 @@
 // de navigation (pile.js) et les transitions (transitions.js) ont leur module.
 //
 // Trois niveaux de commandes : toujours visibles (périmètre, année, Vidéo,
-// Démo, Explorer, Thématiques), volet replié (détail, couleurs, filtres, comparaison, style), menu
+// Démo, Explorer, Thèmes), volet replié (détail, couleurs, filtres, comparaison, style), menu
 // « Partager » (lien, exports, présentation).
 //
 // Portage du composant du prototype d'origine (même état, mêmes interactions),
@@ -620,7 +620,9 @@ export class App extends Component {
     const S = this.state;
     // page des cartes (0.83) : les raccourcis du diagramme sont suspendus ; Échap revient au diagramme
     if (S.cartes && !S.integre) {
-      if (e.key === 'Escape' && !S.panneau) this.setState(s => ({ cartes: null, ...(s.retourCartes || {}), retourCartes: null }));
+      // fenêtre « i » ouverte depuis la page (0.84) : Échap la ferme et laisse la page
+      if (e.key === 'Escape' && S.panneau) this.fermer();
+      else if (e.key === 'Escape') this.setState(s => ({ cartes: null, ...(s.retourCartes || {}), retourCartes: null }));
       return;
     }
     // fenêtre modale ouverte : les raccourcis sont suspendus ; le panneau de la

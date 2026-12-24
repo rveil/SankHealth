@@ -1,6 +1,6 @@
 // Version 0.72.0 : bandeau en trois groupes et lien « Pourquoi 3 agrégats ? » ;
 // fenêtre « i » unique à onglets regroupés ; en-tête de la fiche figé (onglets compris) ; pied fixe de la
-// bulle de lecture (Démo, Thématiques) ; titre du site.
+// bulle de lecture (Démo, Thèmes) ; titre du site.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

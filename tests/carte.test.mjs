@@ -237,13 +237,14 @@ test('navigateur : vues liées de la fenêtre « i » (filtres, carte, courbe, t
         await page.locator('[data-carte-choix="reference"]').check();
         e = await etat();
         assert.match(e.titre, /par rapport à la France entière/);
-        // retouches de l'auteur (0.78.0 puis 0.81) : en tendance, la carte seule, sans volet de droite, même après
-        // un clic : le territoire est mis en évidence et sa valeur s'affiche sous la carte
-        assert.ok(await page.locator('[data-carte-invite]').isVisible(), 'invitation');
-        assert.ok(!(await page.locator('.hf-carte-droite').first().isVisible()), 'pas de volet');
+        // demande de l'auteur (0.84) : en tendance, le tableau des évolutions à droite, sans courbe ; il suit le territoire
+        const evo = () => page.locator('[data-carte-evolutions]').evaluate(t => ({ titre: t.caption.textContent, n: t.tBodies[0].rows.length, bas: [...t.tBodies[0].rows].at(-1).textContent }));
+        assert.equal(await page.locator('.hf-carte-courbe').count(), 0, 'pas de courbe');
+        const avant = await evo();
+        assert.match(avant.titre, /France entière/); assert.equal(avant.n, 14); assert.match(avant.bas, /2013.*——$/);
         await page.locator('.hf-carte-territoires path[data-territoire="13"]').click();
         await page.mouse.move(2, 2);
-        assert.ok(!(await page.locator('.hf-carte-droite').first().isVisible()), 'toujours pas de volet après le clic');
+        assert.match((await evo()).titre, /Bouches-du-Rhône/, 'tableau du territoire choisi');
         assert.equal(await page.locator('.hf-carte-territoires path[data-territoire="13"]').getAttribute('aria-pressed'), 'true', 'territoire mis en évidence');
         assert.match(await page.locator('.hf-carte-survol').first().textContent(), /^Bouches-du-Rhône : [+−]?[\d,]+ (% par an|pt par an)/, 'valeur sous la carte');
         await page.locator('.hf-carte-territoires path[data-territoire="13"]').click();
@@ -322,7 +323,7 @@ test('carte : même échelle de couleurs aux deux découpages ; axe de la courbe
   assert.equal(donneesCarte(carte, { indicateur: 'densite', territoire: '48' }).courbe.nombresDuTerritoire, false);
 });
 
-test('navigateur : en densité, l’axe de la courbe ne change pas d’un territoire à l’autre ; en effectifs, les nombres du territoire ; en tendance, pas de volet', { skip: SAUT, timeout: 120000 }, async t => {
+test('navigateur : en densité, l’axe de la courbe ne change pas d’un territoire à l’autre ; en effectifs, les nombres du territoire ; en tendance, un tableau sans courbe', { skip: SAUT, timeout: 120000 }, async t => {
   const env = await demarrer(t);
   if (!env) return;
   try {
@@ -348,7 +349,8 @@ test('navigateur : en densité, l’axe de la courbe ne change pas d’un territ
     }
     await page.locator('[data-carte-indicateur="tendance"]').click();
     await page.locator('.hf-carte-territoires path[data-territoire="75"]').click();
-    assert.ok(!(await page.locator('.hf-carte-droite').isVisible()), 'tendance : pas de volet');
+    assert.ok(await page.locator('[data-carte-evolutions]').isVisible(), 'tendance : tableau des évolutions');
+    assert.equal(await page.locator('.hf-carte-courbe').count(), 0, 'tendance : pas de courbe');
     assert.deepEqual(journal.erreurs, []);
     await contexte.close();
   } finally { await env.fermer(); }
@@ -406,8 +408,8 @@ test('navigateur : « Effectifs » en mode « Ensemble » : camemberts, légende
   } finally { await env.fermer(); }
 });
 
-// Version 0.83 (lot 3) : page « Carte de l'offre de soins ».
-test('navigateur : page « Carte de l’offre de soins » : bouton « Cartes », onglets, réglages dans l’adresse, « Agrandir », retour', { skip: SAUT, timeout: 180000 }, async t => {
+// Version 0.83 (lot 3) : page « Cartographie de l'offre de soins ».
+test('navigateur : page « Cartographie de l’offre de soins » : son bouton, onglets, réglages dans l’adresse, « Agrandir », retour', { skip: SAUT, timeout: 180000 }, async t => {
   const env = await demarrer(t);
   if (!env) return;
   const AXE = path.join(RACINE, 'tests/outils/axe/axe.min.js');
@@ -418,8 +420,8 @@ test('navigateur : page « Carte de l’offre de soins » : bouton « Cartes »,
         await page.goto(env.adresse);
         await page.waitForSelector('[data-noeud]');
         // la rangée de boutons de l'en-tête tient sur la largeur, sans déborder
-        const rangee = await page.locator('.hf-entrees .hf-outil').evaluateAll(l => l.map(b => { const r = b.getBoundingClientRect(); return { texte: b.textContent, droite: r.right, haut: Math.round(r.top) }; }));
-        assert.ok(rangee.some(b => b.texte === 'Cartes'), 'bouton « Cartes »');
+        const rangee = await page.locator('.hf-entrees .hf-outil').evaluateAll(l => l.map(b => { const r = b.getBoundingClientRect(); return { texte: b.innerText.trim(), droite: r.right, haut: Math.round(r.top) }; }));
+        assert.equal(rangee.at(-1).texte, w >= 1360 ? 'Cartographie de l’offre' : 'Cartes', 'dernier bouton, forme courte sur un petit écran');
         assert.ok(rangee.every(b => b.droite <= w), `boutons dans la largeur (${w} px)`);
         assert.equal(new Set(rangee.map(b => b.haut)).size, 1, 'une seule rangée');
         await page.locator('.hf-cartes-bouton').click();
@@ -468,4 +470,21 @@ test('navigateur : page « Carte de l’offre de soins » : bouton « Cartes »,
       });
     }
   } finally { await env.fermer(); }
+});
+
+// Version 0.84 : tableau des évolutions en tendance.
+test('tendance : densité, évolution sur un an et cumulée, cohérentes avec la moyenne annuelle de la carte', () => {
+  const carte = JSON.parse(fs.readFileSync(path.join(RACINE, 'data/carte.json'), 'utf8'));
+  const lire = t => +t.replace(/[\s\u00a0\u202f%]/g, '').replace('−', '-').replace(',', '.');
+  for (const [profession, territoire] of [['medecins', null], ['medecins', '48'], ['kines', '75'], ['infirmiers', '13']]) {
+    const d = donneesCarte(carte, { profession, indicateur: 'tendance', territoire }), E = d.evolutions, l = [...E.lignes].reverse();
+    assert.equal(l.length, d.fin - d.debut + 1); assert.equal(l[0].annee, d.debut);
+    assert.deepEqual([l[0].annuelle, l[0].cumulee], ['—', '—']);
+    // les évolutions annuelles s'enchaînent en l'évolution cumulée, aux arrondis près
+    let k = 1;
+    for (const x of l.slice(1)) { k *= 1 + lire(x.annuelle) / 100; assert.ok(Math.abs((k - 1) * 100 - lire(x.cumulee)) < 0.1 * l.length, `${profession} ${x.annee}`); }
+    const n = l.length - 1, moyenne = (Math.pow(1 + lire(l[n].cumulee) / 100, 1 / n) - 1) * 100;
+    assert.ok(Math.abs(moyenne - parseFloat(E.moyenne.replace('−', '-').replace('+', '').replace(',', '.'))) < 0.11, `${profession} : ${moyenne} / ${E.moyenne}`);
+  }
+  assert.equal(donneesCarte(carte, { indicateur: 'densite' }).evolutions, null);
 });

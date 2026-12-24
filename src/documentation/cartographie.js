@@ -87,7 +87,7 @@ const FICHIERS_TEXTES = {
   nomenclature: ['textes', 'Définitions des périmètres (fenêtres « i »)', 'index.html?panneau=info-csbm&rubrique=definition'],
   contexte: ['textes', 'Fenêtres « i » du bandeau', 'index.html?panneau=info-csbm&rubrique=financement'],
   glossaire: ['textes', 'Glossaire', 'glossaire.html'],
-  parcours: ['textes', 'Démo et thématiques', 'index.html?panneau=parcours'],
+  parcours: ['textes', 'Démo et thèmes', 'index.html?panneau=parcours'],
   organismes: ['textes', 'Explorer, organismes', 'index.html?panneau=explorer'],
   effectifs: ['textes', 'Fiches des offreurs, onglet « Effectifs »', 'index.html?entite=agg_es_pub'],
   carte: ['textes', 'Fenêtres « i » : cartes', 'index.html?panneau=info-etablissements&rubrique=capacites'],

@@ -331,7 +331,7 @@ export function lireEtat(chaine, modele, parcours = [], organismes = []) {
   }
   if (entite && !identifiantsConnus(modele).has(entite) && !organismes.includes(entite)) entite = resoudreAncien(modele, entite);
   if (entite && (identifiantsConnus(modele).has(entite) || organismes.includes(entite))) e.entite = entite;
-  // « thematiques » : autre nom de la fenêtre des parcours (bouton « Thématiques », version 0.69.0) ;
+  // « thematiques » : autre nom de la fenêtre des parcours (bouton « Thèmes », version 0.69.0) ;
   // « video » seulement si la vidéo existe (src/video.js)
   const panneau = p.get('panneau') === 'thematiques' ? 'parcours' : p.get('panneau');
   if (panneau === 'video' && !videoDisponible()) e.panneau = null;

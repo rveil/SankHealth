@@ -132,7 +132,7 @@ test('démo générale : huit vues — vue d’ensemble, qui paie, qui est payé
   // dernière étape : « Partager », « Écarts et incohérences », « Sources et méthodes », Guide ; renvoi vers « Explorer » et « Parcours »
   assert.deepEqual(demo[7].liens.map(l => l.href), ['ecarts.html', 'sources-et-methodes.html', 'guide.html']);
   assert.match(demo[7].texte, /«\sExplorer\s»/);
-  assert.match(demo[7].texte, /«\sThématiques\s»/); // bouton des parcours thématiques (version 0.69.0)
+  assert.match(demo[7].texte, /«\sThèmes\s»/); // bouton des parcours thématiques (« Thématiques » jusqu'à la version 0.83)
   // plus de mécanique d'interface dans la démo : elle est dans le Guide
   for (const e of demo) assert.doesNotMatch(e.texte, /Échap|fil d’Ariane|croix de/i, e.titre);
 });

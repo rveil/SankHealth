@@ -1,5 +1,5 @@
 // Lectures guidées : la démo générale et les parcours thématiques (plusieurs
-// étapes : la démo par le bouton « Démo », les parcours par « Thématiques »
+// étapes : la démo par le bouton « Démo », les parcours par « Thèmes »
 // depuis la version 0.69.0), et
 // les questions d'« Explorer » (une étape). La carte de lecture n'est pas
 // modale : le diagramme reste visible et manipulable. Une lecture dont les
@@ -52,7 +52,7 @@ export function allerEtape(app, parcours, i) {
   app.setState({ ...e, ...(avecReperes(parcours) ? ouverturesDeLEtat(app.props.donnees, e) : { menuPartager: false }), repereSuite: false, hoverNode: null, yOver: {}, z: 1, px: 0, py: 0 });
 }
 // Lance une lecture de plusieurs étapes (démo générale ou parcours) depuis la
-// bouton « Démo » ou de la fenêtre « Thématiques ».
+// bouton « Démo » ou de la fenêtre « Thèmes ».
 export function lancerLecture(app, p) {
   if (!p) return;
   // volets dans l'état où le lecteur les avait laissés : la lecture les ouvre et les referme, puis les rend
@@ -73,14 +73,14 @@ export function avancer(app, pas) {
 // Quitter la lecture en cours (bouton « × », « Terminer », Échap). Quitter la
 // démo (ou un parcours à repères) referme ce qu'elle a ouvert (fenêtre, menu)
 // et rend les volets comme ils étaient ; une question ou un autre parcours
-// laisse la vue affichée. Le focus revient au bouton (« Démo » ou « Thématiques ») qui a lancé
+// laisse la vue affichée. Le focus revient au bouton (« Démo » ou « Thèmes ») qui a lancé
 // la lecture (version 0.48.0).
 export function quitterLecture(app) {
   const p = lectureCourante(app);
   const demo = avecReperes(p);
   app.setState({ parcours: null, etape: 0, ...(!demo ? {} : { panneau: null, menuPartager: false, ...(app.voletsAvantDemo || { filtresOuverts: false }) }) },
     () => {
-      // le bouton qui a lancé la lecture : « Démo » ou « Thématiques » (version 0.69.0)
+      // le bouton qui a lancé la lecture : « Démo » ou « Thèmes » (version 0.69.0)
       const ou = !p || p.type === 'question' ? null : p.type === 'demo' ? '.hf-demo-bouton' : '.hf-thematiques-bouton';
       const bouton = ou && document.querySelector(ou);
       const actif = document.activeElement;
@@ -123,7 +123,7 @@ export function CarteParcours({ app }) {
   </section>`;
 }
 
-// Fenêtre « Thématiques » (version 0.56.0 sous le nom « Parcours » ; depuis la
+// Fenêtre « Thèmes » (version 0.56.0 sous le nom « Parcours » ; depuis la
 // version 0.69.0, la démo générale a son propre bouton et n'y figure plus) :
 // choix d'un parcours thématique. Chaque ligne lance la lecture à sa première
 // étape ; la fenêtre se ferme (la fenêtre ouverte est celle de l'étape).

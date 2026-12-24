@@ -579,7 +579,7 @@
           "tendance": "Tendance : évolution annuelle moyenne de la densité sur la période choisie, en dégradé continu centré sur zéro (ou sur l’évolution de la France entière), du bleu (baisse) à l’orange-brun (hausse), comme la comparaison du diagramme. Par rapport à la France entière, l’écart est compté en points d’évolution annuelle.",
           "bornes": "Pour que quelques valeurs extrêmes n’écrasent pas les autres, les couleurs vont du cinquième au quatre-vingt-quinzième centile des départements (symétriquement autour du centre pour la tendance). La même échelle sert aux régions. Courbe : en effectifs, les nombres du territoire choisi, sur un axe à sa mesure ; en densité, le même axe pour tous les territoires. Valeurs exactes au survol et dans le tableau.",
           "choisir": "Cliquez un territoire de la carte pour afficher sa courbe et son tableau.",
-          "choisir_tendance": "Survolez ou cliquez un territoire : il est mis en évidence et sa valeur s’affiche sous la carte.",
+          "choisir_tendance": "Cliquez un territoire de la carte pour afficher son tableau.",
           "mise_en_garde": "La densité dit où exercent les professionnels, non l’accès aux soins : elle ne tient compte ni du temps de travail, ni de l’âge de la population, ni des déplacements entre départements. Les infirmiers sont comptés à part, libéraux et salariés, sur une période plus courte."
         }
       },
@@ -694,8 +694,10 @@
         },
         "carte": {
           "encart": "Paris et la petite couronne (Hauts-de-Seine, Seine-Saint-Denis, Val-de-Marne) sont repris en encart agrandi, en haut à gauche ; les départements et régions d’outre-mer, en encarts à gauche (la Guyane au quart de son échelle).",
-          "lecture": "Établissements au sens de la statistique annuelle des établissements de santé : chaque site géographique compte pour un, y compris les centres de dialyse, d’hospitalisation à domicile ou de santé mentale. Nombres : la surface du cercle est proportionnelle au nombre d’établissements ou de lits et places, partagé par type d’établissement. Pour les lits et places, « Détailler par » permet de le partager par activité ; un filtre sur l’un impose le détail par l’autre. Densité : plus la couleur est foncée, plus il y a de lits et places pour mille habitants (population au premier janvier de l’année suivante).",
-          "categories": "Les catégories sont celles des blocs du diagramme, par secteur de financement des comptes de la santé : établissements publics ; privés non lucratifs aux tarifs publics (dotation, ex-DG), surtout des ESPIC, dont les centres de lutte contre le cancer ; cliniques et autres privés aux tarifs privés (ex-OQN), y compris les non lucratifs qui en relèvent (dialyse, hospitalisation à domicile et soins médicaux et de réadaptation) et les rares établissements lucratifs financés par dotation, que les comptes de la santé rangent avec le secteur privé. Le filtre « Statut juridique » découpe ces catégories en public, privé non lucratif et privé lucratif.",
+          "lecture": "Établissements au sens de la statistique annuelle des établissements de santé : chaque site géographique compte pour un, y compris les centres de dialyse, d’hospitalisation à domicile ou de santé mentale. Nombres : la surface du cercle est proportionnelle au nombre d’établissements ou de lits et places, partagé entre les sous-types du type choisi. Pour les lits et places, « Détailler par » permet de le partager par activité ; quand un seul détail est possible, il s’applique d’office. Densité : plus la couleur est foncée, plus il y a de lits et places pour mille habitants (population au premier janvier de l’année suivante).",
+          "lecture_a_valider": true,
+          "categories": "Les types sont rangés par statut juridique (public, privé non lucratif, privé lucratif), avec l’échelle tarifaire pour les non lucratifs : tarifs publics (ex-DG), surtout des ESPIC, dont les centres de lutte contre le cancer ; tarifs privés (ex-OQN), surtout la dialyse, l’hospitalisation à domicile et les soins médicaux et de réadaptation. « Tous les privés aux tarifs privés » réunit ces derniers et les cliniques : c’est le bloc du diagramme, d’après les comptes de la santé. Les rares établissements lucratifs financés par dotation sont comptés avec les autres lucratifs.",
+          "categories_a_valider": true,
           "capacites": "Lits et places au 31 décembre, par activité : médecine, chirurgie et obstétrique, lits d’hospitalisation complète et places d’hospitalisation partielle ; soins médicaux et de réadaptation, lits et places de l’ensemble de l’établissement ; psychiatrie, toutes disciplines, lits d’hospitalisation à temps plein et places d’hospitalisation de jour et de nuit ; soins de longue durée, lits. L’hospitalisation à domicile n’est pas comptée : sa table n’est publiée qu’à partir de la base 2023. La table des soins de suite et de réadaptation a pris le nom de soins médicaux et de réadaptation dans la dernière base, sans changement des variables reprises (tables et variables : page Sources et méthodes et dossier des sources).",
           "bornes": "Pour que quelques valeurs extrêmes n’écrasent pas les autres, les couleurs vont du cinquième au quatre-vingt-quinzième centile des départements. La même échelle sert aux régions. Courbe : pour les nombres, ceux du territoire choisi, sur un axe à sa mesure ; pour la densité, le même axe pour tous les territoires. Valeurs exactes au survol et dans le tableau.",
           "choisir": "Cliquez un territoire de la carte pour afficher sa courbe et son tableau.",
@@ -755,7 +757,7 @@
     }
   },
   "cartes": {
-    "titre": "Carte de l’offre de soins",
+    "titre": "Cartographie de l’offre de soins",
     "chapeau": "Où exercent les professionnels de santé et où se trouvent les établissements : des effectifs de personnes et des capacités en lits et places, pas des montants en euros."
   },
   "ondam_vote": {

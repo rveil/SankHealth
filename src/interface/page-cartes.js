@@ -1,4 +1,4 @@
-// Page « Carte de l'offre de soins » (version 0.83) : vue pleine largeur de index.html, en deux onglets
+// Page « Cartographie de l'offre de soins » (version 0.83) : vue pleine largeur de index.html, en deux onglets
 // (Professionnels, Établissements), qui reprend les composants des fenêtres « i » Démographie et Capacités
 // (src/interface/carte.js) avec les mêmes propriétés (proprietesCarte, src/interface/indicateur.js). Une vue
 // plutôt qu'une page HTML à part : l'état, l'adresse, les couleurs du diagramme, les sources et la lecture
@@ -19,7 +19,7 @@ export class PageCartes extends Component {
   // le diagramme reste monté sous la page (ses mesures ne bougent pas) mais sort de la lecture et du clavier
   componentDidMount() {
     const page = this.ref.current;
-    this.freres = [...page.parentNode.children].filter(x => x !== page && !x.hasAttribute('inert'));
+    this.freres = [...page.parentNode.children].filter(x => x !== page && !x.hasAttribute('inert') && !x.classList.contains('hf-voile'));
     this.freres.forEach(x => { x.setAttribute('inert', ''); x.setAttribute('aria-hidden', 'true'); });
     const titre = page.querySelector('h1');
     if (titre) { titre.setAttribute('tabindex', '-1'); titre.focus({ preventScroll: true }); }
@@ -43,14 +43,19 @@ export class PageCartes extends Component {
       <header class="hf-page-cartes-tete">
         <button type="button" class="hf-outil hf-retour-diagramme" data-retour-diagramme onClick=${retour}><span aria-hidden="true">←\u00a0</span>Retour au diagramme</button>
         <div class="hf-page-cartes-titre">
-          <h1 id="hf-cartes-titre">${T.titre || 'Carte de l’offre de soins'}</h1>
+          <h1 id="hf-cartes-titre">${T.titre || 'Cartographie de l’offre de soins'}</h1>
           ${T.chapeau ? html`<p class="chapo" data-cartes-chapeau>${T.chapeau}</p>` : null}
         </div>
       </header>
       <section class="hf-page-cartes-corps" aria-labelledby="hf-cartes-titre">
+        <div class="hf-cartes-rangee">
         <div class="hf-onglets hf-cartes-onglets" role="tablist" aria-label="Offre de soins" onKeyDown=${clavier}>
           ${ONGLETS_CARTES.map(id => html`<button type="button" role="tab" key=${id} id=${'hf-cartes-onglet-' + id} class="hf-onglet" data-cartes-onglet=${id}
             aria-selected=${onglet === id ? 'true' : 'false'} aria-controls="hf-cartes-panneau" tabindex=${onglet === id ? '0' : '-1'} onClick=${() => choisir(id)}>${LIBELLES[id]}</button>`)}
+        </div>
+        ${/* « i » après chaque titre (0.84) : hors de la liste d'onglets, qui n'admet que des onglets ; une copie invisible du titre cale le bouton */''}
+        <div class="hf-cartes-infos">${ONGLETS_CARTES.map(id => html`<span key=${id}><span class="titre" aria-hidden="true">${LIBELLES[id]}</span><button type="button" class="hf-tuile-info" data-cartes-info=${id} aria-haspopup="dialog"
+          aria-label=${`À propos : ${LIBELLES[id]}`} title=${`À propos : ${LIBELLES[id]} (définition, données, sources)`} onClick=${() => app.setState({ panneau: 'info-' + id, rubrique: null })}>i</button></span>`)}</div>
         </div>
         <div class="hf-cartes-panneau" id="hf-cartes-panneau" role="tabpanel" aria-labelledby=${'hf-cartes-onglet-' + onglet}>
           <${Carte} key=${onglet} ...${proprietesCarte(app, onglet)} />

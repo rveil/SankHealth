@@ -1615,7 +1615,7 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 .hf-root[data-style="editorial"] .hf-outil.hf-video-bouton:hover { filter: brightness(1.08); }
 .hf-outil.hf-video-bouton:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .hf-video-court { display: none; }
-@media (max-width: 1400px) {
+@media (max-width: 1399px) {
   .hf-video-long { display: none; }
   .hf-video-court { display: inline; }
 }
@@ -1644,9 +1644,6 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 .hf-carte-niveaux .hf-puce[aria-pressed="true"] { background: var(--ink); color: var(--panel); border-color: var(--ink); }
 .hf-carte-vues { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 22px; align-items: start; }
 /* tendance sans territoire choisi : la carte seule, centrée, à hauteur raisonnable */
-.hf-carte-vues.hf-carte-seule { grid-template-columns: minmax(0, 1fr); }
-.hf-carte-seule .hf-carte-gauche { max-width: 720px; width: 100%; justify-self: center; }
-.hf-carte-invite { margin: 0 0 6px; padding: 6px 10px; border-left: 3px solid var(--accent); background: var(--accentSoft); font-size: 12.5px; color: var(--ink); }
 @media (max-width: 899px) { .hf-carte-vues { grid-template-columns: minmax(0, 1fr); } }
 /* étiquettes de la courbe : la taille du texte de légende, la courbe étant dessinée à sa largeur réelle (0.83) */
 .hf-carte-gauche, .hf-carte-droite { min-width: 0; }
@@ -1681,6 +1678,8 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 .hf-carte-legende-cercles circle { fill-opacity: .72; stroke: var(--panel); }
 .hf-carte-statuts { list-style: none; padding: 0; margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; }
 .hf-carte-statuts li { display: inline-flex; align-items: center; gap: 5px; }
+/* part unique (disque entier) : même opacité que les secteurs */
+.hf-carte-cercles circle.part { fill-opacity: .9; stroke-width: 1; }
 .hf-carte-cercles path { fill-opacity: .9; stroke: var(--panel); stroke-width: 1; pointer-events: none; }
 .hf-etab-table tr.niveau-2 th { padding-left: 18px; font-weight: 400; }
 .hf-etab-table tr.niveau-1 th, .hf-etab-table tr.niveau-0 th { font-weight: 600; }
@@ -2237,3 +2236,20 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 /* volet de droite un peu plus large : le tableau des cinq années tient dans la fenêtre */
 .hf-carte-etab .hf-carte-vues { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
 @media (max-width: 899px) { .hf-carte-etab .hf-carte-vues { grid-template-columns: minmax(0, 1fr); } }
+
+/* Page des cartes (0.84) : un « i » après le titre de chaque onglet, posé sur la rangée ; la fenêtre qu'il ouvre
+   passe au-dessus de la page */
+.hf-cartes-rangee { position: relative; }
+.hf-cartes-onglets { flex-wrap: nowrap; }
+.hf-cartes-onglets .hf-onglet { flex: 1 1 0; padding-right: 44px; }
+.hf-cartes-infos { position: absolute; inset: 0; display: flex; gap: 2px; pointer-events: none; }
+.hf-cartes-infos > span { flex: 1 1 0; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; }
+.hf-cartes-infos .titre { visibility: hidden; }
+.hf-cartes-infos .hf-tuile-info { pointer-events: auto; margin: 0 0 0 6px; border-color: var(--bord-commande); }
+.hf-root:has(.hf-page-cartes) > .hf-voile { z-index: 65; }
+.hf-etab-table tr.niveau-3 th { padding-left: 24px; font-weight: 400; }
+
+/* En-tête (0.84) : « Cartographie de l'offre » quand la place le permet, « Cartes » sinon ; « Vidéo » laisse sa place */
+.hf-cartes-court { display: none; }
+@media (max-width: 1599px) { .hf-video-long { display: none; } .hf-video-court { display: inline; } }
+@media (max-width: 1359px) { .hf-cartes-long { display: none; } .hf-cartes-court { display: inline; } }
