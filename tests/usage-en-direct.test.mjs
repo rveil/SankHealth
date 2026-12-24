@@ -504,9 +504,9 @@ test('page d’arrivée : un seul écran, volet replié, étiquettes, menu, lég
         // 40 depuis la version 0.75.0 : case « Professions » et son bouton « i »
         // 42 depuis la version 0.78.0 : case « Établissements » et son bouton « i » ; 43 avec « En savoir plus »
         // (sous-titre du périmètre, design des rangées)
-        // 44 depuis la version 0.83 : un « i » après chaque titre du bandeau (demande de l'auteur),
-        // et le bouton « Cartes »
-        assert.ok(m.commandes <= (videoDisponible() ? 45 : 44), `${m.commandes} commandes visibles à l’arrivée`);
+        // 44 depuis la version 0.83 : un « i » après chaque titre du bandeau (demande de l'auteur), et plus dans la
+        // bande du sous-titre ; bouton « Cartes »
+        assert.ok(m.commandes <= (videoDisponible() ? 44 : 43), `${m.commandes} commandes visibles à l’arrivée`);
         await contexte.close();
       });
     }

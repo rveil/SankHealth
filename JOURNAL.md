@@ -11,7 +11,7 @@ Cartes de l’offre de soins mises en avant et détaillées ; schéma des statut
 - **Établissements** : courbes par type d’établissement ; réglage « Détailler par » (type d’établissement ou activité : MCO, SMR, psychiatrie, USLD) pour les camemberts, les courbes et le tableau ; le statut juridique « Tous » s’affiche de nouveau.
 - **Territoire choisi** : ses propres nombres, sur un axe à sa mesure, pour les effectifs, les établissements et les lits (la base 100 est supprimée) ; axe commun et France entière en pointillé pour les densités.
 - **Définition des établissements** : tableau croisé du statut juridique et de l’échelle tarifaire (ex-DG, ex-OQN), les ESPIC à cheval ; définition et nombre au survol, au clavier et au toucher ; nombres recoupés chaque année avec la carte et la SAE.
-- **Bandeau** : un « i » après chaque titre ; « Établissements » ouvre les autres indicateurs clés.
+- **Bandeau** : un « i » après chaque titre, à la place de celui de la bande bleue ; « Établissements » ouvre les autres indicateurs clés.
 - **Démo** : la pastille « À essayer » évite les autres commandes sur toute son oscillation.
 - **Tests** : @@N@@.
 - **À valider par l’auteur** : textes de lecture et de bornes des deux cartes, paragraphe « Carte de l’offre de soins » du Guide. Vidéo de présentation à réenregistrer à la fin des chantiers.

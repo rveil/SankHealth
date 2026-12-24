@@ -69,7 +69,7 @@ test('bandeau en groupes, fenêtre « i » à onglets regroupés, « Pourquoi 3 
       await fenetre.waitFor({ state: 'detached' });
       await page.waitForFunction(() => document.activeElement && document.activeElement.classList.contains('hf-pourquoi'));
       // le « i » de la bande du sous-titre ouvre l'onglet du périmètre choisi, sur « Définition » (version 0.79.0)
-      await page.locator('.hf-sous-titre-info').click();
+      await page.locator('.hf-indicateur.choix.actif .hf-tuile-info').click();
       await page.getByRole('dialog').waitFor();
       assert.equal(await page.locator('[data-info-onglet="csbm"]').getAttribute('aria-selected'), 'true');
       assert.equal(await page.locator('[data-info-rubrique="definition"]').getAttribute('aria-selected'), 'true');

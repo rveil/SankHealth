@@ -49,8 +49,8 @@ export const REPERES = {
   // tableau des flux : entrée du menu « Partager » (version 0.71.0)
   tableau: { sel: '.hf-menu-bouton[data-menu-bouton="partager"]' },
   'info-reste': { sel: '[data-tuile="reste_a_charge"]' },
-  // version 0.79.0 : « i » du périmètre choisi, dans la ligne bleue du sous-titre
-  'info-perimetre': { sel: '.hf-sous-titre-info' },
+  // « i » du périmètre choisi, après son titre (version 0.83)
+  'info-perimetre': { sel: '.hf-indicateur.choix.actif .hf-tuile-info' },
 };
 
 const PREFIXE_NOEUD = 'noeud:';

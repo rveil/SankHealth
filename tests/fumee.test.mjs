@@ -108,7 +108,7 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
     await t.test('périmètre, bandeau et filtres inactifs', async () => {
       // version 0.79.0 : le texte du périmètre (montant de l'année) est dans la rubrique « Définition » de sa fenêtre
       const texteDuPerimetre = async () => {
-        await page.locator('.hf-sous-titre-info').click();
+        await page.locator('.hf-indicateur.choix.actif .hf-tuile-info').click();
         await page.getByRole('dialog').waitFor();
         const texte = await page.locator('.hf-info-perimetre').textContent();
         await page.keyboard.press('Escape');

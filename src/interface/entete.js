@@ -68,7 +68,7 @@ export function Bandeau({ app }) {
   if (etab) kpis.unshift({ id: 'etablissements', label: 'Établissements', value: entier(etab.nombre), sub: `${entier(etab.litsPlaces)} lits et places${etab.decalee ? ' (' + etab.annee + ')' : ''}` });
 
   // Bouton « i » d'une tuile : fenêtre explicative (src/interface/indicateur.js). Version 0.83 (demande
-  // de l'auteur) : de nouveau après chaque titre du bandeau ; celui de la bande du sous-titre reste (src/interface/zone-diagramme.js)
+  // de l'auteur) : de nouveau après chaque titre du bandeau, et plus dans la bande du sous-titre
   const boutonInfo = (id, libelle) => S.integre ? null : html`<button type="button" class="hf-tuile-info" data-tuile=${id}
     aria-haspopup="dialog" aria-label=${`À propos : ${libelle}`} title=${`À propos : ${libelle} (définition, usages, champ, contexte)`}
     onClick=${() => app.setState({ panneau: 'info-' + id, rubrique: null })}>i</button>`;

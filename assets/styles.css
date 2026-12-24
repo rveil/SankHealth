@@ -1991,7 +1991,6 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 .hf-sous-titre-annee { color: var(--muted); }
 .hf-sous-titre-fenetre { flex: none; font-size: 12px; font-weight: 700; white-space: nowrap; }
 /* « i » du périmètre choisi, avant le texte en gras (version 0.79.0) */
-.hf-sous-titre .hf-sous-titre-info { flex: none; align-self: center; margin: 0 -6px 0 0; }
 .hf-root.presentation .hf-sous-titre { font-size: 14px; }
 @media (max-width: 1279px) { .hf-sous-titre { font-size: 12px; } }
 @media (max-width: 1100px) { .hf-sous-titre { padding-left: 16px; padding-right: 16px; } }
@@ -2036,7 +2035,6 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
   .hf-sous-titre { flex-wrap: nowrap; align-items: center; gap: 8px; padding-top: 2px; padding-bottom: 2px; }
   .hf-sous-titre-texte { white-space: normal; font-size: 11.5px; line-height: 15px; }
   .hf-sous-titre-nom { display: none; }
-  .hf-sous-titre .hf-sous-titre-info { margin: 0; }
   .hf-sous-titre-fenetre { min-width: 44px; min-height: 44px; margin: -7px 0; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; font-size: 14px; }
   .hf-sous-titre-fenetre-texte { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
