@@ -194,7 +194,7 @@ export class CarteProfessions extends Component {
             <strong>${d.nomTerritoire}</strong>
             ${d.territoire ? html`<button type="button" class="hf-puce" data-carte-france onClick=${() => this.choisir('territoire', null)}>France entière</button>` : html`<span class="hf-graphique-note">${textes.choisir || ''}</span>`}
           </div>
-          <${Courbe} d=${d} couleurs=${{ mode: base }} />
+          <${Courbe} d=${d} couleurs=${{ mode: base, ...couleursModes }} />
           <table class="hf-reperes-table hf-carte-table hf-carte-modes">
             <caption>${d.libelle}, ${d.nomTerritoire} : ${d.tableau.indicateur === 'effectif' ? 'effectifs' : 'densité pour 100 000 habitants'} par mode d’exercice</caption>
             <thead><tr><th scope="col">${d.situation === 'fin_annee' ? 'Situation' : 'Au'}</th>${d.tableau.modes.map(m => html`<th scope="col" key=${m.id}>${m.libelle}</th>`)}</tr></thead>
