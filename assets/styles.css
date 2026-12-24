@@ -18,6 +18,10 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
   --chip: #efebe0; --chipActive: #1c2530; --chipActiveBd: #1c2530; --chipActiveInk: #ffffff;
   --officiel: #2e7a4a; --calcule: #2f6f9f; --estime: #9a5a12; --focus: #1c2530;
 }
+/* Activités hospitalières des cartes (0.83) : MCO, SMR, psychiatrie, USLD ; distinctes des teintes des catégories,
+   lisibles sous les trois formes de daltonisme, contraste d'au moins 3:1 avec le fond de la carte */
+.hf-root { --act-mco: #c45200; --act-smr: #6f4aa8; --act-psy: #007d6e; --act-usld: #6b3a1f; }
+.hf-root[data-style="editorial"] { --act-mco: #f08a3c; --act-smr: #b39ddb; --act-psy: #4fc3b0; --act-usld: #c8946a; }
 .hf-root[data-style="editorial"] {
   --bg: #10151c; --bg2: #161d26; --panel: #19212b; --panelT: rgba(25,33,43,.85);
   --ink: #f3f1ea; --muted: #9aa7b3; --line: #2a3542; --accent: #e0843b; --accentSoft: #241a12;
@@ -58,21 +62,22 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 /* ---- En-tête : titre et points d'entrée ---- */
 .hf-root [hidden] { display: none !important; }
 .hf-entete {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px 16px;
   padding: 10px 24px; border-bottom: 1px solid var(--line); background: var(--panel);
 }
 .hf-entete h1 { font-family: 'Spectral', serif; font-weight: 700; font-size: 22px; line-height: 1.15; margin: 0; color: var(--ink); }
 .hf-entete .chapo { font-size: 12.5px; color: var(--muted); margin: 2px 0 0; }
 .hf-insecable { white-space: nowrap; }
 .hf-titre { min-width: 0; }
-.hf-entrees { display: flex; gap: 8px; flex: none; }
-.hf-entrees .hf-outil { font-size: 13px; padding: 7px 16px; font-weight: 700; }
+.hf-entrees { display: flex; gap: 6px; flex: none; }
+.hf-entrees .hf-outil { font-size: 13px; padding: 7px 11px; font-weight: 700; }
+/* cinq boutons depuis la version 0.83 (« Cartes ») : marges réduites d'autant, titre et chapô toujours sur une ligne à 1280 px et plus */
 /* tablette : boutons plus serrés, pour laisser au titre la même largeur (version 0.69.0) */
 /* écrans moyens (version 0.73.1) : boutons resserrés, pour que le titre et le chapô tiennent chacun sur une ligne à côté du bouton « Vidéo » */
-@media (max-width: 1400px) { .hf-entrees { gap: 6px; } .hf-entrees .hf-outil { padding: 7px 11px; } }
-@media (max-width: 1100px) { .hf-entrees { gap: 6px; } .hf-entrees .hf-outil { padding: 7px 10px; } }
+@media (max-width: 1400px) { .hf-entrees { gap: 5px; } .hf-entrees .hf-outil { padding: 7px 7px; font-size: 12.5px; } }
+@media (max-width: 1100px) { .hf-entrees { gap: 5px; } .hf-entrees .hf-outil { padding: 7px 8px; } }
 /* téléphone : quatre boutons sur une ligne, dans les marges (version 0.69.0) */
-@media (max-width: 480px) { .hf-entrees { gap: 6px; width: 100%; } .hf-entrees .hf-outil { flex: 1 1 auto; padding: 7px 8px; } }
+@media (max-width: 480px) { .hf-entrees { gap: 5px; width: 100%; } .hf-entrees .hf-outil { flex: 1 1 auto; padding: 7px 6px; } }
 
 /* ---- Puces (boutons de réglage) ---- */
 .hf-puces { display: flex; gap: 5px; }
@@ -105,7 +110,7 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 /* version 0.80.0 : reste à charge, importations et établissements */
 .hf-famille.indicateurs { flex: 3 1 0; }
 .hf-famille-intitule { padding: 3px 12px 0; font-size: 11px; line-height: 13px; min-height: 16px; box-sizing: border-box; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.hf-pourquoi { border: 0; background: none; padding: 0; font: inherit; font-size: 11px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.hf-pourquoi { position: relative; z-index: 2; border: 0; background: none; padding: 0; font: inherit; font-size: 11px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
 .hf-pourquoi:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .hf-perimetres, .hf-famille-tuiles { display: flex; flex: 1; min-width: 0; }
 .hf-famille .hf-indicateur { border-right: 0; padding-left: 12px; padding-right: 10px; }
@@ -1643,7 +1648,7 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 .hf-carte-seule .hf-carte-gauche { max-width: 720px; width: 100%; justify-self: center; }
 .hf-carte-invite { margin: 0 0 6px; padding: 6px 10px; border-left: 3px solid var(--accent); background: var(--accentSoft); font-size: 12.5px; color: var(--ink); }
 @media (max-width: 899px) { .hf-carte-vues { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 479px) { .hf-carte-courbe text { font-size: 14px; } }
+/* étiquettes de la courbe : la taille du texte de légende, la courbe étant dessinée à sa largeur réelle (0.83) */
 .hf-carte-gauche, .hf-carte-droite { min-width: 0; }
 .hf-carte-reglages .hf-carte-niveaux, .hf-carte-gauche > .hf-carte-niveaux { flex-wrap: wrap; }
 .hf-carte-gauche > .hf-carte-niveaux { margin-bottom: 4px; }
@@ -1651,7 +1656,7 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 .hf-carte-territoire { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 2px 0 6px; font-size: 14px; }
 .hf-carte-territoire .hf-graphique-note { margin: 0; }
 .hf-carte-courbe svg { display: block; width: 100%; height: auto; overflow: visible; }
-.hf-carte-courbe text { font-size: 12.5px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+.hf-carte-courbe text { font-size: 12px; fill: var(--muted); font-variant-numeric: tabular-nums; }
 .hf-carte-courbe .grille { stroke: var(--line); stroke-width: 1; }
 .hf-carte-courbe .rupture { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 2 3; }
 .hf-carte-legende .hf-trait { display: inline-block; width: 18px; height: 0; }
@@ -1663,7 +1668,7 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 .hf-carte-dessin path.choisi { stroke: var(--ink); stroke-width: 3; }
 /* effectif (version 0.78.0) : cercles proportionnels sur fond neutre */
 .hf-carte-cercles circle { fill-opacity: .72; stroke: var(--panel); stroke-width: 1.2; pointer-events: none; }
-.hf-carte-cercles circle.survol, .hf-carte-cercles circle.choisi { stroke: var(--ink); stroke-width: 2.5; fill-opacity: .9; }
+.hf-carte-cercles circle.survol, .hf-carte-cercles circle.choisi, .hf-carte-cercles .survol > circle, .hf-carte-cercles .choisi > circle { stroke: var(--ink); stroke-width: 2.5; fill-opacity: .9; }
 .hf-carte[data-indicateur="effectif"] .hf-carte-dessin path { stroke: color-mix(in srgb, var(--muted) 45%, var(--panel)); stroke-width: 1; }
 .hf-carte[data-indicateur="effectif"] .hf-carte-dessin path.choisi { stroke: var(--ink); stroke-width: 3; }
 /* légende continue : barre graduée, valeurs saturées au-delà des bornes */
@@ -1676,7 +1681,7 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 .hf-carte-legende-cercles circle { fill-opacity: .72; stroke: var(--panel); }
 .hf-carte-statuts { list-style: none; padding: 0; margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; }
 .hf-carte-statuts li { display: inline-flex; align-items: center; gap: 5px; }
-.hf-carte-cercles path { fill-opacity: .9; stroke: var(--panel); stroke-width: 1; }
+.hf-carte-cercles path { fill-opacity: .9; stroke: var(--panel); stroke-width: 1; pointer-events: none; }
 .hf-etab-table tr.niveau-2 th { padding-left: 18px; font-weight: 400; }
 .hf-etab-table tr.niveau-1 th, .hf-etab-table tr.niveau-0 th { font-weight: 600; }
 .hf-carte-tableau-defile { overflow-x: auto; }
@@ -1986,7 +1991,6 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 .hf-sous-titre-annee { color: var(--muted); }
 .hf-sous-titre-fenetre { flex: none; font-size: 12px; font-weight: 700; white-space: nowrap; }
 /* « i » du périmètre choisi, avant le texte en gras (version 0.79.0) */
-.hf-sous-titre .hf-sous-titre-info { flex: none; align-self: center; margin: 0 -6px 0 0; }
 .hf-root.presentation .hf-sous-titre { font-size: 14px; }
 @media (max-width: 1279px) { .hf-sous-titre { font-size: 12px; } }
 @media (max-width: 1100px) { .hf-sous-titre { padding-left: 16px; padding-right: 16px; } }
@@ -2031,7 +2035,6 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
   .hf-sous-titre { flex-wrap: nowrap; align-items: center; gap: 8px; padding-top: 2px; padding-bottom: 2px; }
   .hf-sous-titre-texte { white-space: normal; font-size: 11.5px; line-height: 15px; }
   .hf-sous-titre-nom { display: none; }
-  .hf-sous-titre .hf-sous-titre-info { margin: 0; }
   .hf-sous-titre-fenetre { min-width: 44px; min-height: 44px; margin: -7px 0; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; font-size: 14px; }
   .hf-sous-titre-fenetre-texte { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
@@ -2078,25 +2081,26 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
    commande accessible au clavier et aux lecteurs d'écran) */
 .hf-root .hf-famille.indicateurs .hf-indicateur { cursor: pointer; }
 .hf-root .hf-famille.indicateurs .hf-indicateur:hover { background: color-mix(in srgb, var(--panel) 55%, var(--bg2)); }
-.hf-root .hf-indicateurs .hf-famille.indicateurs .hf-indicateur .hf-tuile-info { width: 18px; height: 18px; font-size: 11px; border-color: var(--bord-commande); }
+.hf-root .hf-indicateurs .hf-famille .hf-indicateur .hf-tuile-info { width: 18px; height: 18px; font-size: 11px; border-color: var(--bord-commande); }
 /* retouche de l'auteur (0.81) : le « i » suit le nom de la case, sur sa ligne et sa ligne de base, à toutes
    les largeurs (et non plus calé à droite de la case, ou sur la ligne du montant) ; cible d'au moins 24 px
    (zone étendue invisible), 44 px au toucher */
-.hf-root .hf-indicateurs .hf-famille.indicateurs .hf-indicateur .libelle { flex-wrap: nowrap; align-items: baseline; }
-.hf-root .hf-indicateurs .hf-famille.indicateurs .hf-indicateur .hf-tuile-info {
+.hf-root .hf-indicateurs .hf-famille .hf-indicateur .libelle { flex-wrap: nowrap; align-items: baseline; }
+.hf-root .hf-indicateurs .hf-famille .hf-indicateur .hf-tuile-info {
   position: relative; inset: auto; align-self: baseline; width: 24px; height: 24px; margin: -3px -3px -3px -2px;
   border: 0; background: transparent; isolation: isolate;
 }
 /* cercle visible de 18 px, dessiné dans le bouton de 24 px (la cible) */
-.hf-root .hf-indicateurs .hf-famille.indicateurs .hf-indicateur .hf-tuile-info::before {
+.hf-root .hf-indicateurs .hf-famille .hf-indicateur .hf-tuile-info::before {
   content: ''; position: absolute; inset: 3px; z-index: -1; border-radius: 50%; border: 1px solid var(--bord-commande); background: var(--panel);
 }
-.hf-root .hf-indicateurs .hf-famille.indicateurs .hf-indicateur .hf-tuile-info:hover { background: transparent; }
-.hf-root .hf-indicateurs .hf-famille.indicateurs .hf-indicateur .hf-tuile-info:hover::before { background: var(--accentSoft); border-color: var(--accent); }
+.hf-root .hf-indicateurs .hf-famille .hf-indicateur .hf-tuile-info:hover { background: transparent; }
+.hf-root .hf-indicateurs .hf-famille .hf-indicateur .hf-tuile-info:hover::before { background: var(--accentSoft); border-color: var(--accent); }
 /* cases étroites (768 à 1 180 px) : nom et « i » tiennent dans la case */
 @media (min-width: 768px) and (max-width: 1180px) {
-  .hf-root .hf-indicateurs .hf-famille.indicateurs .hf-indicateur .libelle { gap: 3px; }
+  .hf-root .hf-indicateurs .hf-famille .hf-indicateur .libelle { gap: 3px; }
   .hf-root .hf-indicateurs .hf-famille.indicateurs .hf-indicateur .libelle > span { font-size: 10px; letter-spacing: .01em; }
+  .hf-root .hf-indicateurs .hf-famille .hf-indicateur .hf-choix, .hf-root .hf-indicateurs .hf-famille .hf-indicateur .hf-choix[aria-pressed] { font-size: 10px; letter-spacing: .01em; }
 }
 .hf-root .hf-famille.indicateurs .libelle > span { font-weight: 700; letter-spacing: .08em; }
 @media (max-width: 767px) {
@@ -2152,6 +2156,84 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
   .hf-root .hf-famille.indicateurs .libelle > span { letter-spacing: .03em; }
 }
 /* au toucher, le « i » du reste à charge et des importations reprend 24 px (zone étendue de 44 px) */
-@media (pointer: coarse) { .hf-root .hf-indicateurs .hf-famille.indicateurs .hf-indicateur .hf-tuile-info { width: 24px; height: 24px; margin: 0; font-size: 12px; } .hf-root .hf-indicateurs .hf-famille.indicateurs .hf-indicateur .hf-tuile-info::before { inset: 0; } .hf-root .hf-indicateurs .hf-famille.indicateurs .hf-indicateur .hf-tuile-info::after { inset: -10px; } }
+@media (pointer: coarse) { .hf-root .hf-indicateurs .hf-famille .hf-indicateur .hf-tuile-info { width: 24px; height: 24px; margin: 0; font-size: 12px; } .hf-root .hf-indicateurs .hf-famille .hf-indicateur .hf-tuile-info::before { inset: 0; } .hf-root .hf-indicateurs .hf-famille .hf-indicateur .hf-tuile-info::after { inset: -10px; } }
 /* Contraste élevé : la teinte et le fond de la page sont blancs ; un contour délimite chaque famille */
 .hf-root[data-style="contraste"] .hf-famille { box-shadow: inset 0 0 0 1px var(--line); }
+
+/* ==== Schéma des statuts et des tarifs (version 0.83 ; src/interface/schema-statuts.js) ==== */
+.hf-statuts { margin: 14px 0 18px; }
+.hf-statuts-grille { display: grid; grid-template-columns: 116px minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin-top: 8px; }
+.hf-statuts-grille .colonne-ex-dg { grid-column: 2; }
+.hf-statuts-grille .case { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.hf-statuts-grille .case.vide { align-items: center; justify-content: center; padding: 6px; border: 1px dashed var(--line); border-radius: 6px; font-size: 12px; color: var(--muted); text-align: center; }
+.hf-statuts-grille .deux { grid-column: 2 / 4; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.hf-statuts-grille .cadre-espic { grid-column: 1 / 3; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 8px; padding: 6px; margin: 0 -7px; border: 2px dashed var(--bord-commande); border-radius: 10px; }
+.hf-statuts-grille .cadre-espic.actif { border-color: var(--accent); }
+.hf-statuts-grille .cadre-espic > .titre { grid-column: 1 / 3; }
+.hf-statuts-grille button { font: inherit; text-align: left; cursor: pointer; color: var(--ink); min-width: 0; }
+.hf-statuts-grille .titre { width: 100%; padding: 4px 6px; border: 0; border-radius: 6px; background: transparent; font-size: 12.5px; font-weight: 700; line-height: 1.3; }
+.hf-statuts-grille .ligne { align-self: center; }
+.hf-statuts-grille .titre .precision { font-weight: 400; color: var(--muted); }
+.hf-statuts-grille .titre .nombre { font-weight: 400; color: var(--muted); margin-left: 4px; }
+.hf-statuts-grille .ligne .nombre { display: block; margin-left: 0; }
+.hf-statuts-grille .zone { flex: 1 1 88px; display: flex; flex-direction: column; justify-content: center; gap: 1px; min-height: 46px; padding: 6px 8px; border: 1px solid var(--bloc); border-left-width: 5px; border-radius: 6px; background: color-mix(in srgb, var(--bloc) 12%, var(--panel)); font-size: 12.5px; line-height: 1.25; }
+.hf-statuts-grille .zone .nombre { font-weight: 700; }
+.hf-statuts-grille .zone.dedans { background: color-mix(in srgb, var(--bloc) 28%, var(--panel)); box-shadow: 0 0 0 2px var(--bloc); }
+.hf-statuts-grille .zone.dehors { opacity: .55; }
+.hf-statuts-grille .titre:hover, .hf-statuts-grille .titre.actif { background: var(--accentSoft); }
+.hf-statuts-grille button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.hf-statuts-definition { position: sticky; bottom: 0; z-index: 1; min-height: 84px; box-sizing: border-box; margin: 10px 0 8px; padding: 8px 12px; border-left: 3px solid var(--accent); background: var(--accentSoft); font-size: 13.5px; line-height: 1.5; color: var(--ink); }
+.hf-statuts-legende { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 6px; padding: 0; list-style: none; font-size: 12px; color: var(--muted); }
+.hf-statuts .a-valider { position: static; margin: 6px 0 0; }
+.hf-statuts-details summary { cursor: pointer; font-size: 13px; color: var(--accent); }
+.hf-statuts-details dt { margin-top: 8px; font-weight: 700; font-size: 13px; }
+.hf-statuts-details dd { margin: 0; font-size: 13px; line-height: 1.5; }
+@media (max-width: 600px) {
+  .hf-statuts-grille { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .hf-statuts-grille .colonne-ex-dg { grid-column: 1; }
+  .hf-statuts-grille .ligne { grid-column: 1 / 3; }
+  .hf-statuts-grille .ligne .nombre { display: inline; margin-left: 4px; }
+  .hf-statuts-grille .deux { grid-column: 1 / 3; }
+  .hf-statuts-grille .cadre-espic { margin: 0; }
+  .hf-statuts-definition { min-height: 150px; font-size: 13px; }
+}
+@media (pointer: coarse) { .hf-statuts-grille .titre { min-height: 44px; } }
+
+/* Page « Carte de l'offre de soins » (0.83) : vue pleine largeur posée sur le diagramme, qui reste monté dessous */
+.hf-page-cartes { position: fixed; inset: 0; z-index: 60; overflow: auto; background: var(--bg); color: var(--ink); }
+.hf-page-cartes-tete { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px 24px; padding: 14px 24px 12px; background: var(--panel); border-bottom: 1px solid var(--line); }
+.hf-page-cartes-titre { flex: 1 1 420px; min-width: 0; }
+.hf-page-cartes-titre h1 { margin: 0; font-family: 'Spectral', serif; font-weight: 700; font-size: 26px; line-height: 1.2; }
+/* pas de filet au-dessus des réglages : le panneau de l'onglet porte déjà le cadre */
+.hf-cartes-panneau > .hf-graphique { border-top: 0; margin-top: 0; padding-top: 0; }
+.hf-page-cartes-titre h1:focus { outline: none; }
+.hf-page-cartes-titre .chapo { margin: 4px 0 0; color: var(--muted); max-width: 72ch; }
+.hf-retour-diagramme { order: -1; font-weight: 700; min-height: 40px; background: var(--chipActive); border-color: var(--chipActiveBd); color: var(--chipActiveInk); }
+.hf-retour-diagramme:hover { filter: brightness(1.08); }
+.hf-page-cartes-corps { max-width: 1600px; margin: 0 auto; padding: 4px 24px 32px; }
+.hf-cartes-panneau { background: var(--panel); border: 1px solid var(--line); border-top: 0; border-radius: 0 0 8px 8px; padding: 14px 18px 18px; }
+.hf-cartes-panneau .hf-carte-vues { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+.hf-cartes-panneau .hf-carte-dessin svg { max-height: 74vh; }
+@media (max-width: 899px) { .hf-cartes-panneau .hf-carte-vues { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 599px) {
+  .hf-page-cartes-tete { padding: 10px 12px; }
+  .hf-page-cartes-titre h1 { font-size: 20px; }
+  .hf-page-cartes-corps { padding: 2px 8px 24px; }
+  .hf-cartes-panneau { padding: 10px 8px 14px; }
+}
+/* « Agrandir », dans les fenêtres « i » Démographie et Capacités */
+.hf-carte-entete { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.hf-carte-entete-seul { justify-content: flex-end; margin-bottom: 6px; }
+.hf-carte-entete .rubrique { margin-bottom: 0; }
+/* Cartes (0.83) : tableau des établissements compact, toutes les années visibles dans la fenêtre ; sélecteurs
+   « Catégorie » et « Activité » bornés, pour que les réglages tiennent sur moins de lignes */
+.hf-etab-table { font-size: 12.5px; }
+.hf-etab-table th, .hf-etab-table td { padding-left: 4px; padding-right: 4px; }
+.hf-etab-table tbody th { max-width: 11em; }
+.hf-etab-table tr.niveau-2 th { padding-left: 14px; }
+.hf-carte-etab .hf-carte-reglages select[data-etab-choix="activite"] { max-width: 12em; }
+/* Activité, Détailler par et Période : un groupe qui passe à la ligne d'un bloc */
+.hf-carte-reglages-groupe { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; min-width: 0; max-width: 100%; }
+/* volet de droite un peu plus large : le tableau des cinq années tient dans la fenêtre */
+.hf-carte-etab .hf-carte-vues { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+@media (max-width: 899px) { .hf-carte-etab .hf-carte-vues { grid-template-columns: minmax(0, 1fr); } }

@@ -118,3 +118,20 @@ test('ancien identifiant sans membre de niveau 2 : il renvoie à l’offreur qui
   assert.deepEqual(lireEtat('entite=aphp', M), { ...D, entite: 'chu_chr' });
   assert.deepEqual(lireEtat('entite=chu_chr&isoler=1&detailler=1', M), { ...D, entite: 'chu_chr', isoler: true });
 });
+
+// Version 0.83 : réglages des cartes et page « Carte de l'offre de soins » dans l'adresse.
+test('adresse : réglages de la carte affichée (« carte=… ») et page des cartes (« cartes=… »)', async () => {
+  const { lireEtat, ecrireEtat, lireChoixCarte, ecrireChoixCarte } = await import('../src/etat.js');
+  const { modele } = await chargerTout();
+  assert.deepEqual(lireChoixCarte('indicateur-effectif.mode-ensemble.territoire-2A.debut-2013.inconnu-x.mode-<b>'), { indicateur: 'effectif', mode: 'ensemble', territoire: '2A', debut: 2013 });
+  assert.equal(ecrireChoixCarte({ territoire: '13', indicateur: 'effectif', survol: 'x' }), 'indicateur-effectif.territoire-13');
+  const e = lireEtat('panneau=info-professions&rubrique=demographie&carte=indicateur-effectif.territoire-13', modele);
+  assert.deepEqual(e.carteProfessions, { indicateur: 'effectif', territoire: '13' });
+  assert.match(ecrireEtat(e, modele), /carte=indicateur-effectif\.territoire-13/);
+  // une autre rubrique : pas de carte, le paramètre est ignoré
+  assert.equal(lireEtat('panneau=info-professions&rubrique=definition&carte=indicateur-effectif', modele).carteProfessions, null);
+  const p = lireEtat('cartes=etablissements&carte=indicateur-capacites.detail-activite', modele);
+  assert.equal(p.cartes, 'etablissements'); assert.deepEqual(p.carteEtablissements, { indicateur: 'capacites', detail: 'activite' });
+  assert.equal(ecrireEtat(p, modele), 'cartes=etablissements&carte=indicateur-capacites.detail-activite');
+  assert.equal(lireEtat('cartes=autre', modele).cartes, null);
+});

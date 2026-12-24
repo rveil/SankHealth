@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { SAUT, demarrer, ouvrir, debordement } from './navigateur.mjs';
 
 // version 0.80.0 : « Établissements », indicateur clé, après les importations
-const ONGLETS = ['agregats', 'csbm', 'ondam', 'dcsi', 'pathologies', 'professions', 'reste_a_charge', 'importations', 'etablissements'];
+const ONGLETS = ['agregats', 'csbm', 'ondam', 'dcsi', 'pathologies', 'professions', 'etablissements', 'reste_a_charge', 'importations'];
 
 test('bandeau en groupes, fenêtre « i » à onglets regroupés, « Pourquoi 3 agrégats ? », titre du site, à l’ordinateur et au téléphone', { skip: SAUT, timeout: 180000 }, async t => {
   const env = await demarrer(t);
@@ -42,7 +42,7 @@ test('bandeau en groupes, fenêtre « i » à onglets regroupés, « Pourquoi 3 
       // onglets regroupés : trois filets, entre DCSi et Pathologies, entre Pathologies et Professions
       // (groupe « Par métier », version 0.75.0), et entre Professions et Reste à charge
       const ordre = await fenetre.locator('.hf-info-onglets > *').evaluateAll(l => l.map(x => x.dataset.infoOnglet || '|'));
-      assert.deepEqual(ordre, ['agregats', 'csbm', 'ondam', 'dcsi', '|', 'pathologies', '|', 'professions', '|', 'reste_a_charge', 'importations', 'etablissements']);
+      assert.deepEqual(ordre, ['agregats', 'csbm', 'ondam', 'dcsi', '|', 'pathologies', '|', 'professions', '|', 'etablissements', 'reste_a_charge', 'importations']);
       // version 0.82 : « Pourquoi 3 agrégats ? » en rubriques (Explication, Sources) ; le schéma sous le texte d'« Explication »
       assert.equal(await fenetre.locator('#hf-info-panneau').getAttribute('data-rubrique'), 'explication');
       assert.ok(await fenetre.locator('#hf-info-panneau .g-libelle, #hf-info-panneau svg').first().isVisible(), 'schéma d’emboîtement');
@@ -58,7 +58,7 @@ test('bandeau en groupes, fenêtre « i » à onglets regroupés, « Pourquoi 3 
       assert.equal(await fenetre.locator('[data-evolution-agregat="csbm"]').count(), 1);
       await fenetre.locator('[data-info-onglet="csbm"]').focus();
       await page.keyboard.press('End');
-      await page.waitForFunction(() => new URLSearchParams(location.search).get('panneau') === 'info-etablissements'); // dernier onglet (version 0.80.0)
+      await page.waitForFunction(() => new URLSearchParams(location.search).get('panneau') === 'info-importations'); // dernier onglet (version 0.83)
       if (w < 768) {
         const r = await fenetre.boundingBox();
         assert.ok(r.width >= w - 1, 'plein écran au téléphone');
@@ -69,7 +69,7 @@ test('bandeau en groupes, fenêtre « i » à onglets regroupés, « Pourquoi 3 
       await fenetre.waitFor({ state: 'detached' });
       await page.waitForFunction(() => document.activeElement && document.activeElement.classList.contains('hf-pourquoi'));
       // le « i » de la bande du sous-titre ouvre l'onglet du périmètre choisi, sur « Définition » (version 0.79.0)
-      await page.locator('.hf-sous-titre-info').click();
+      await page.locator('.hf-indicateur.choix.actif .hf-tuile-info').click();
       await page.getByRole('dialog').waitFor();
       assert.equal(await page.locator('[data-info-onglet="csbm"]').getAttribute('aria-selected'), 'true');
       assert.equal(await page.locator('[data-info-rubrique="definition"]').getAttribute('aria-selected'), 'true');

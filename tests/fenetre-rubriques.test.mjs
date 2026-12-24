@@ -170,7 +170,7 @@ test('fenêtre « i » : rubriques, colonne des indicateurs, accès, lisibilité
         await page.addScriptTag({ path: AXE });
         const fautes = async sel => page.evaluate(async s => (await window.axe.run(document.querySelector(s), { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa'] }, resultTypes: ['violations'] })).violations.map(v => s + ' : ' + v.id), sel);
         assert.deepEqual([...await fautes('.hf-indicateurs'), ...await fautes('.hf-sous-titre')], [], style);
-        await page.locator('.hf-sous-titre-info').click();
+        await page.locator('.hf-indicateur.choix.actif .hf-tuile-info').click();
         await page.getByRole('dialog').waitFor();
         await page.addScriptTag({ path: AXE });
         assert.deepEqual(await fautes('.hf-indicateur-fenetre'), [], `${style} : fenêtre`);

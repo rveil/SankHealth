@@ -152,7 +152,7 @@ test('navigateur : case « Professions », colonne, zoom au clic, à 1440 et 390
         // version 0.78.0 : vue « Professionnels », colonnes « Lieu et mode d'exercice » et « Métiers (tous modes d'exercice) »
         // version 0.79.0 : sous-titre dans la bande ; texte du périmètre dans la rubrique « Définition » de sa fenêtre
         assert.match(await page.locator('.hf-sous-titre-texte').textContent(), /^Professionnels — Rémunération des professionnels de la CSBM, par métier/);
-        await page.locator('.hf-sous-titre-info').click();
+        await page.locator('.hf-indicateur.choix.actif .hf-tuile-info').click();
         await page.getByRole('dialog').waitFor();
         const bandeau = await page.locator('[data-bandeau="professions"]').textContent();
         assert.match(bandeau, /^Salaires bruts et revenus libéraux avant cotisations/);

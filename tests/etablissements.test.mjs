@@ -165,3 +165,101 @@ test('lits et places : variables de la SAE par activité, cohérence avec l’ex
   assert.ok(dn.france > 2 && dn.france < 5, `MCO pour 1 000 habitants : ${dn.france}`);
   assert.match(messageEtablissements(dn), /\(MCO\), fin 2025 : .+ lits et places pour 1 000 habitants/);
 });
+
+// Version 0.83 (lot 2) : statut « Tous » visible, courbes des catégories, « Détailler par » type ou activité.
+test('« Détailler par » : type ou activité, bascule quand un filtre est posé, absent pour le nombre d’établissements', () => {
+  const carte = JSON.parse(fs.readFileSync(path.join(RACINE, 'data/carte.json'), 'utf8'));
+  const d = ch => donneesEtablissements(carte, ch, 2024);
+  const cas = [
+    [{}, 'type', false], [{ indicateur: 'capacites' }, 'type', true], [{ indicateur: 'capacites', detail: 'activite' }, 'activite', true],
+    [{ indicateur: 'densite', detail: 'activite' }, 'activite', true], [{ indicateur: 'capacites', categorie: 'public' }, 'activite', false],
+    [{ indicateur: 'capacites', activite: 'mco', detail: 'activite' }, 'type', false], [{ indicateur: 'capacites', activite: 'mco', categorie: 'ch' }, null, false],
+    [{ categorie: 'public' }, null, false],
+  ];
+  for (const [ch, attendu, libre] of cas) {
+    const x = d(ch);
+    assert.equal(x.detailEffectif, attendu, JSON.stringify(ch)); assert.equal(x.detailLibre, libre, JSON.stringify(ch));
+  }
+  // camemberts par activité : la somme des parts fait le total des lits et places
+  const act = d({ indicateur: 'capacites', detail: 'activite' });
+  for (const t of act.territoires.filter(x => x.valeur)) assert.equal(t.parts.reduce((s, p) => s + p.valeur, 0), t.valeur, t.nom);
+  assert.deepEqual(act.territoires[0].parts.map(p => p.libelle), ['MCO', 'SMR', 'Psychiatrie', 'USLD']);
+  // courbes : une par catégorie (ou activité), du territoire choisi
+  const dens = d({ indicateur: 'densite', territoire: '75' });
+  assert.deepEqual(dens.courbe.sous.map(s => s.id), ['public', 'pnl_tarifs_publics', 'tarifs_prives']);
+  assert.equal(dens.territoires[0].parts, null, 'densité : dégradé, pas de camembert');
+  // le statut juridique choisi ne se confond plus avec le statut de la donnée
+  assert.equal(d({}).statutJuridique, 'tous');
+  assert.equal(d({ statut: 'public' }).statutJuridique, 'public');
+});
+
+test('teintes des activités : contraste d’au moins 3:1 avec le fond de la carte, dans chaque habillage', () => {
+  const css = fs.readFileSync(path.join(RACINE, 'assets/styles.css'), 'utf8');
+  const lin = c => { c /= 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
+  const L = h => { const [r, g, b] = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b); };
+  const ratio = (a, b) => { const [x, y] = [L(a), L(b)].sort((p, q) => p - q); return (y + 0.05) / (x + 0.05); };
+  const vars = sel => { const m = css.match(new RegExp(sel.replace(/[[\]"]/g, '\\$&') + ' \\{ (--act-[^}]+)\\}')); return Object.fromEntries([...m[1].matchAll(/--act-(\w+): (#[0-9a-f]{6})/g)].map(x => [x[1], x[2]])); };
+  for (const [sel, fonds] of [['.hf-root', ['#efece3', '#ffffff', '#efefec']], ['.hf-root[data-style="editorial"]', ['#161d26']]]) {
+    const v = vars(sel);
+    assert.deepEqual(Object.keys(v), ['mco', 'smr', 'psy', 'usld']);
+    for (const [k, c] of Object.entries(v)) for (const f of fonds) assert.ok(ratio(c, f) >= 3, `${sel} ${k} sur ${f} : ${ratio(c, f).toFixed(2)}`);
+  }
+});
+
+test('navigateur : Capacités, statut « Tous » visible, courbes par catégorie, « Détailler par » retenu dans l’adresse', { skip: SAUT, timeout: 120000 }, async t => {
+  const env = await demarrer(t);
+  if (!env) return;
+  try {
+    const { page, journal, contexte } = await ouvrir(env, { viewport: { width: 1440, height: 900 }, volet: 'replie', reducedMotion: 'reduce' });
+    await page.goto(env.adresse + '?panneau=info-etablissements&rubrique=capacites');
+    await page.waitForSelector('.hf-carte-etab svg path');
+    const statut = page.locator('[data-etab-choix="statut"]');
+    const affiche = () => statut.evaluate(s => (s.selectedIndex >= 0 ? s.options[s.selectedIndex].textContent : ''));
+    assert.equal(await affiche(), 'Tous', 'statut « Tous » affiché');
+    await statut.selectOption('public');
+    assert.equal(await affiche(), 'Public');
+    await statut.selectOption('tous');
+    assert.equal(await affiche(), 'Tous');
+    const series = () => page.locator('.hf-carte-courbe [data-serie]').evaluateAll(l => l.map(x => x.dataset.serie));
+    assert.deepEqual(await series(), ['france', 'public', 'pnl_tarifs_publics', 'tarifs_prives'], 'Établissements : courbes des catégories');
+    assert.equal(await page.locator('[data-etab-choix="detail"]').count(), 0, 'pas de détail par activité pour le nombre');
+    await page.locator('[data-etab-indicateur="capacites"]').click();
+    const detail = page.locator('[data-etab-choix="detail"]');
+    assert.equal(await detail.inputValue(), 'type');
+    await detail.selectOption('activite');
+    assert.deepEqual(await series(), ['france', 'mco', 'smr', 'psy', 'usld']);
+    assert.deepEqual(await page.locator('.hf-carte-statuts li').allTextContents(), ['MCO', 'SMR', 'Psychiatrie', 'USLD']);
+    await page.waitForFunction(() => /detail-activite/.test(new URLSearchParams(location.search).get('carte') || ''));
+    // l'adresse rouvre la même vue
+    await page.reload();
+    await page.waitForSelector('.hf-carte-etab svg path');
+    assert.equal(await page.locator('[data-etab-choix="detail"]').inputValue(), 'activite');
+    assert.equal(await page.locator('[data-etab-indicateur="capacites"]').getAttribute('aria-pressed'), 'true');
+    // une activité filtrée : le détail passe au type, réglage figé
+    await page.locator('[data-etab-choix="activite"]').selectOption('mco');
+    assert.equal(await detail.inputValue(), 'type'); assert.ok(await detail.isDisabled());
+    await page.locator('[data-etab-choix="categorie"]').selectOption('public');
+    assert.equal(await detail.inputValue(), 'aucun');
+    assert.deepEqual(await series(), ['france']);
+    assert.deepEqual(journal.erreurs, []);
+    await contexte.close();
+  } finally { await env.fermer(); }
+});
+
+test('retours 0.83 : tableau par activité quand le détail est l’activité ; axe de la courbe commun en densité, à la mesure du territoire pour les nombres', () => {
+  const carte = JSON.parse(fs.readFileSync(path.join(RACINE, 'data/carte.json'), 'utf8'));
+  const d = ch => donneesEtablissements(carte, ch, 2024);
+  const act = d({ indicateur: 'capacites', detail: 'activite' });
+  assert.equal(act.tableau.detail, 'activite');
+  assert.deepEqual(act.tableau.lignes.map(l => l.id), ['ensemble', 'mco', 'smr', 'psy', 'usld']);
+  assert.equal(d({ indicateur: 'capacites' }).tableau.lignes.length, carte.etablissements.categories.length);
+  // densité : axe commun à tous les territoires ; nombres (décision de l'auteur) : ceux du territoire, axe à sa mesure
+  const a = d({ indicateur: 'densite', territoire: '75' }).courbe.bornes, b = d({ indicateur: 'densite', territoire: '48' }).courbe.bornes;
+  assert.ok(a && a[0] === 0 && a[1] > 0); assert.deepEqual(a, b, 'densité : même axe pour Paris et la Lozère');
+  assert.ok(d({ indicateur: 'densite' }).courbe.bornes, 'densité sans territoire : axe commun');
+  for (const indicateur of ['nombre', 'capacites']) {
+    const x = d({ indicateur, territoire: '48' });
+    assert.equal(x.courbe.bornes, null, indicateur); assert.equal(x.courbe.nombresDuTerritoire, true, indicateur);
+    assert.deepEqual(d({ indicateur }).courbe.bornes[0], 0, `${indicateur} sans territoire : axe commun depuis zéro`);
+  }
+});

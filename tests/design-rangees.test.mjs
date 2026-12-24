@@ -58,7 +58,7 @@ test('rangées du haut : sous-titre, consigne, état de la vue, contours, bandea
 
     await t.test('« i » et « Tout savoir sur ce périmètre » : fenêtre sur la rubrique « Définition » (version 0.79.0)', async () => {
       const { contexte, page } = await ouvrirPage(env, { viewport: { width: 1440, height: 900 } }, 'perimetre=professions');
-      for (const sel of ['.hf-sous-titre-info', '.hf-sous-titre-fenetre']) {
+      for (const sel of ['.hf-indicateur.choix.actif .hf-tuile-info', '.hf-sous-titre-fenetre']) {
         await page.locator(sel).click();
         await page.getByRole('dialog').waitFor();
         assert.equal(await page.locator('[data-info-onglet="professions"]').getAttribute('aria-selected'), 'true', sel);

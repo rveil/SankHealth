@@ -110,7 +110,8 @@ test('cibles : 24 px au moins, 44 px au toucher', { skip: SAUT, timeout: 120000 
     }));
     // version 0.79.0 : reste à charge, importations, et le « i » du périmètre choisi (bande du sous-titre) ;
     // version 0.80.0 : établissements
-    assert.equal(ok.length, 4);
+    // version 0.83 : un « i » par case (huit), plus dans la bande du sous-titre
+    assert.equal(ok.length, 8);
     assert.ok(ok.every(Boolean), 'zone cliquable des boutons « i » : ' + ok);
     // boutons « i » des titres de colonnes du diagramme : zone d'au moins 44 px au toucher
     const hauteur = await o.page.evaluate(() => [...document.querySelectorAll('[data-info] rect')].map(r => r.getBoundingClientRect()).map(r => [r.width, r.height]));

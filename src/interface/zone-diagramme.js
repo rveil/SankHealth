@@ -49,12 +49,10 @@ export function BandeauPerimetre({ bandeau, pathos }) {
 export function SousTitrePerimetre({ app, bandeau }) {
   const S = app.state, perim = app.props.modele.PERIMETRES[S.perimetre];
   if (!perim || !perim.sous_titre) return null;
-  // version 0.79.0 : le « i » du périmètre choisi, avant le texte en gras, et le lien « Tout savoir sur ce
-  // périmètre » ouvrent sa fenêtre sur la rubrique « Définition », qui reprend l'ancien dépliant « En savoir plus »
+  // version 0.79.0 : le lien « Tout savoir sur ce périmètre » ouvre sa fenêtre sur la rubrique « Définition » ;
+  // version 0.83 (demande de l'auteur) : plus de « i » dans la bande, chaque titre du bandeau a le sien
   const ouvrir = () => app.setState({ panneau: 'info-' + S.perimetre, rubrique: 'definition' });
   return html`<div class="hf-sous-titre" data-sous-titre=${S.perimetre}>
-    <button type="button" class="hf-tuile-info hf-sous-titre-info" data-tuile=${S.perimetre} aria-haspopup="dialog"
-      aria-label=${`À propos : ${perim.libelle}`} title=${`À propos : ${perim.libelle} (définition, données, méthode et sources)`} onClick=${ouvrir}>i</button>
     <p class="hf-sous-titre-texte"><strong><span class="hf-sous-titre-lib">${perim.libelle}</span><span class="hf-sous-titre-nom"> — ${perim.nom_complet}</span></strong> · ${perim.sous_titre}${bandeau && bandeau.decalee ? html` <span class="hf-sous-titre-annee">· données ${bandeau.annee}</span>` : null}</p>
     <button type="button" class="hf-lien hf-sous-titre-fenetre" aria-haspopup="dialog" onClick=${ouvrir}><span class="hf-sous-titre-fenetre-texte">Tout savoir<span class="hf-sous-titre-fenetre-suite"> sur ce périmètre</span></span><span class="hf-invisible"> : ${perim.libelle}</span> <span aria-hidden="true">›</span></button>
   </div>`;

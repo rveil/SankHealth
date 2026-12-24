@@ -504,7 +504,9 @@ test('page d’arrivée : un seul écran, volet replié, étiquettes, menu, lég
         // 40 depuis la version 0.75.0 : case « Professions » et son bouton « i »
         // 42 depuis la version 0.78.0 : case « Établissements » et son bouton « i » ; 43 avec « En savoir plus »
         // (sous-titre du périmètre, design des rangées)
-        assert.ok(m.commandes <= (videoDisponible() ? 43 : 42), `${m.commandes} commandes visibles à l’arrivée`);
+        // 44 depuis la version 0.83 : un « i » après chaque titre du bandeau (demande de l'auteur), et plus dans la
+        // bande du sous-titre ; bouton « Cartes »
+        assert.ok(m.commandes <= (videoDisponible() ? 44 : 43), `${m.commandes} commandes visibles à l’arrivée`);
         await contexte.close();
       });
     }
@@ -540,7 +542,7 @@ test('page d’arrivée : un seul écran, volet replié, étiquettes, menu, lég
     const visible = nom => page.getByRole('button', { name: /^\d{4}$/.test(nom) ? new RegExp(`^${nom}(, données provisoires)?$`) : nom, exact: !/^\d{4}$/.test(nom) }).isVisible();
 
     await t.test('toujours visibles : périmètre, année, Explorer, Démo, filtres, couleurs', async () => {
-      for (const nom of ['CSBM', 'ONDAM', 'DCSi', String(DEF), 'Démo', 'Explorer', 'Thématiques', 'Télécharger', 'Partager', 'Plein écran', 'Style : Sobre', 'Masquer les commandes', 'Zoom avant', 'Zoom arrière', 'Recentrer le diagramme']) assert.ok(await visible(nom), nom);
+      for (const nom of ['CSBM', 'ONDAM', 'DCSi', String(DEF), 'Cartes', 'Démo', 'Explorer', 'Thématiques', 'Télécharger', 'Partager', 'Plein écran', 'Style : Sobre', 'Masquer les commandes', 'Zoom avant', 'Zoom arrière', 'Recentrer le diagramme']) assert.ok(await visible(nom), nom);
       assert.ok(await page.locator('.hf-section-titre', { hasText: 'Filtrer' }).isVisible(), 'intitulé Filtrer');
       // version 0.78.0 : « Apparence » et « Diffuser » nomment leur groupe pour les lecteurs d'écran
       assert.equal(await page.getByRole('group', { name: 'Apparence' }).count(), 1, 'groupe Apparence');

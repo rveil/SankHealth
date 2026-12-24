@@ -24,6 +24,7 @@ export function Entete({ app }) {
     </div>
     <div class="hf-entrees">
       ${videoDisponible() ? html`<button type="button" class="hf-outil hf-video-bouton" aria-haspopup="dialog" aria-label="Vidéo de présentation" title="Vidéo de présentation, sous-titrée" onClick=${() => app.setState({ panneau: 'video' })}><span class="hf-video-long">Vidéo de présentation</span><span class="hf-video-court" aria-hidden="true">Vidéo</span></button>` : null}
+      <button type="button" class="hf-outil hf-cartes-bouton" title="Carte de l’offre de soins : professionnels et établissements, par territoire" onClick=${() => app.setState({ cartes: 'professions', panneau: null, retourCartes: null })}>Cartes</button>
       <button type="button" class="hf-outil hf-demo-bouton" title="Démo générale : l’outil en quelques vues commentées" onClick=${() => lancerDemo(app)}>Démo</button>
       <button type="button" class="hf-outil hf-explorer-bouton" aria-keyshortcuts="/" title="Explorer et rechercher (touche /)" onClick=${() => app.setState({ panneau: 'explorer', ongletExplorer: null })}>Explorer</button>
       <button type="button" class="hf-outil hf-thematiques-bouton" aria-haspopup="dialog" title="Parcours thématiques : ONDAM, médecins, hôpital, pathologies, destinations, fonctionnalités" onClick=${() => app.setState({ panneau: 'parcours' })}>Thématiques</button>
@@ -61,20 +62,20 @@ export function Bandeau({ app }) {
     { id: 'reste_a_charge', label: 'Reste à charge', value: (Y.fin.menages * 100).toFixed(1).replace('.', ',') + ESPACE + '%', sub: fmt(Y.csbm * Y.fin.menages) + ' · ménages' },
     { id: 'importations', label: 'Importations', value: '≈ ' + fmt(imports.valeur), sub: imports.fourchette ? 'Estimation : ' + fmtFourchette(imports.fourchette) : 'Sorties du territoire (estim.)' },
   ];
-  // Établissements (version 0.80.0, ancien périmètre) : nombre d'établissements de santé et lits et places (SAE)
+  // Établissements (version 0.80.0, ancien périmètre) : nombre d'établissements de santé et lits et places (SAE) ;
+  // en premier depuis la version 0.83 (demande de l'auteur)
   const etab = caseEtablissements(D, S.year);
-  if (etab) kpis.push({ id: 'etablissements', label: 'Établissements', value: entier(etab.nombre), sub: `${entier(etab.litsPlaces)} lits et places${etab.decalee ? ' (' + etab.annee + ')' : ''}` });
+  if (etab) kpis.unshift({ id: 'etablissements', label: 'Établissements', value: entier(etab.nombre), sub: `${entier(etab.litsPlaces)} lits et places${etab.decalee ? ' (' + etab.annee + ')' : ''}` });
 
-  // Bouton « i » d'une tuile : fenêtre explicative (src/interface/indicateur.js). Version 0.79.0 : seuls le reste à
-  // charge et les importations en gardent un, étendu à toute la case ; celui du périmètre choisi est dans la bande
-  // du sous-titre (src/interface/zone-diagramme.js)
+  // Bouton « i » d'une tuile : fenêtre explicative (src/interface/indicateur.js). Version 0.83 (demande
+  // de l'auteur) : de nouveau après chaque titre du bandeau, et plus dans la bande du sous-titre
   const boutonInfo = (id, libelle) => S.integre ? null : html`<button type="button" class="hf-tuile-info" data-tuile=${id}
     aria-haspopup="dialog" aria-label=${`À propos : ${libelle}`} title=${`À propos : ${libelle} (définition, usages, champ, contexte)`}
     onClick=${() => app.setState({ panneau: 'info-' + id, rubrique: null })}>i</button>`;
 
   // tuile d'un périmètre (sélecteur, avec son montant)
   const tuile = k => html`<div class=${'hf-indicateur choix' + (S.perimetre === k.id ? ' actif' : '') + (k.ctx ? ' avec-contexte' : '')} key=${k.id}>
-        <div class="libelle"><button type="button" class="hf-puce hf-choix" aria-pressed=${S.perimetre === k.id ? 'true' : 'false'} aria-describedby=${'hf-ind-' + k.id} onClick=${() => app.choisirPerimetre(k.id)}>${k.libelle}</button></div>
+        <div class="libelle"><button type="button" class="hf-puce hf-choix" aria-pressed=${S.perimetre === k.id ? 'true' : 'false'} aria-describedby=${'hf-ind-' + k.id} onClick=${() => app.choisirPerimetre(k.id)}>${k.libelle}</button>${boutonInfo(k.id, k.libelle)}</div>
         <div id=${'hf-ind-' + k.id}>
           <div class="valeur hf-num">${k.value}</div>
           ${k.vote ? html`<div class="detail hf-vote hf-num" title=${`ONDAM réalisé (constat de la Commission des comptes) ; voté : objectif de la loi de financement de la sécurité sociale pour ${S.year}`}>${k.sub}</div>` : html`<div class="detail">${k.sub}</div>`}

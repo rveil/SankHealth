@@ -24,8 +24,8 @@ test('téléphone : ruban des tuiles, listes de l’année, dessin dans le premi
     assert.equal(ruban.n, 8);
     assert.equal(ruban.lignes, 1, 'une seule ligne');
     assert.ok(ruban.defile, 'le ruban défile');
-    // version 0.80.0 : « Établissements », indicateur clé, au bout du ruban
-    assert.match(ruban.dernier, /Établissements/, 'indicateurs clés au bout du ruban');
+    // version 0.83 : « Établissements » ouvre les indicateurs clés, « Importations » les ferme
+    assert.match(ruban.dernier, /Importations/, 'indicateurs clés au bout du ruban');
     assert.equal(await debordement(page), 0);
     // année et comparaison : deux listes, les puces masquées
     const annee = page.locator('#hf-annee');

@@ -233,7 +233,9 @@ test('textes des fenêtres : complets, sans chiffre écrit à la main, gabarits 
   // ni montant, ni pourcentage, ni effectif écrit à la main
   const MOIS = 'janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre';
   const ESP = '[ \u00a0\u202f]';
+  // références d'articles de loi admises aussi (« article L. 6161-5 », version 0.83)
   const sansDates = t => t
+    .replace(new RegExp(`article${ESP}[LRD]\\.${ESP}\\d+(-\\d+)*`, 'gu'), '')
     .replace(new RegExp(`(?<![\\d,.])(1er|[12]?\\d|3[01])${ESP}(${MOIS})(?!\\p{L})`, 'gu'), '')
     .replace(new RegExp(`(?<![\\d,.])(19|20)\\d{2}(?!\\d|[,.]\\d|${ESP}*(%|€|Md|M€|millions?|milliards?))`, 'gu'), '');
   assert.ok(!/\d/.test(sansDates(JSON.stringify(textes))), 'chiffre écrit à la main dans textes.bandeau');
@@ -243,7 +245,7 @@ test('textes des fenêtres : complets, sans chiffre écrit à la main, gabarits 
   const GABARITS = new Set(['annee', 'rac_part', 'ondam', 'precedente', 'debut', 'fin',
     'proportion', 'rang', 'montant', 'part', 'code_sante', 'code_protection', 'maladie', 'code_maladie', 'montant_maladie',
     'valeur', 'n', 'ue', 'max', 'rang_max', 'dernier', 'avant', 'apres', 'groupe', 'facteur', 'moyenne', 'pharmacie', 'dispositifs',
-    'sante', 'total', 'groupes', 'par_patient', 'personnes', 'commun', 'part_csbm', 'part_ondam']);
+    'sante', 'total', 'groupes', 'par_patient', 'personnes', 'commun', 'part_csbm', 'part_ondam', 'dotation', 'autres']);
   for (const [k, t] of Object.entries(T.tuiles)) {
     for (const champ of ['nature', 'definition', 'usages']) assert.ok(typeof t[champ] === 'string' && t[champ].length > 20, `${k}.${champ}`);
     assert.ok(t.comprend.length && t.ne_comprend_pas.length, `${k} : champ`);

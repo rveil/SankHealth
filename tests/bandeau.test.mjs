@@ -44,16 +44,16 @@ const debordements = page => page.evaluate(() => {
   return fautes;
 });
 
-// Version 0.79.0 : le « i » du périmètre choisi est dans la bande du sous-titre ; les autres périmètres
+// Version 0.79.0 : la fenêtre du périmètre choisi s'ouvre par le « i » de sa case (version 0.83) ; les autres périmètres
 // s'ouvrent par la colonne (ou les onglets) de la fenêtre ; le reste à charge et les importations gardent
 // leur « i », étendu à toute la case. La fenêtre s'ouvre sur « Définition » : on passe à la première
 // rubrique de données, qui porte les graphiques. Renvoie l'identifiant du déclencheur (focus rendu).
 async function ouvrirFenetre(page, tuile) {
   const hors = tuile === 'reste_a_charge' || tuile === 'importations';
   if (hors) await page.locator(`.hf-indicateurs [data-tuile="${tuile}"]`).click();
-  else await page.locator('.hf-sous-titre-info').click();
+  else await page.locator('.hf-indicateur.choix.actif .hf-tuile-info').click();
   await page.getByRole('dialog').waitFor();
-  const declencheur = hors ? tuile : await page.evaluate(() => document.querySelector('.hf-sous-titre-info').dataset.tuile);
+  const declencheur = hors ? tuile : await page.evaluate(() => document.querySelector('.hf-indicateur.choix.actif .hf-tuile-info').dataset.tuile);
   if (!hors && tuile !== declencheur) await page.locator(`[data-info-onglet="${tuile}"]`).click();
   // rubrique du graphique principal de chaque indicateur (gabarit de la version 0.81)
   const GRAPHIQUE = { csbm: 'financement', ondam: 'depense_publique', dcsi: 'international', pathologies: 'repartition', reste_a_charge: 'distribution', importations: 'evolution' };
@@ -75,7 +75,8 @@ test('bandeau enrichi : contexte et fenêtres « i » à quatre tailles d’écr
         for (const c of contextes) assert.match(c, /du PIB.*€\/hab\./);
         // version 0.79.0 : « i » du reste à charge et des importations, et celui du périmètre choisi (bande du
         // sous-titre) ; version 0.80.0 : celui de la case « Établissements »
-        assert.equal(await page.locator('.hf-tuile-info').count(), 4);
+        // version 0.83 : un « i » par case (huit), plus dans la bande du sous-titre
+        assert.equal(await page.locator('.hf-tuile-info').count(), 8);
         assert.deepEqual(await debordements(page), [], 'bandeau');
         for (const tuile of TUILES) {
           const declencheur = await ouvrirFenetre(page, tuile);
@@ -103,7 +104,7 @@ test('fenêtres « i » : clavier, contenu de l’année, données accessibles, 
   try {
     const { page, journal } = await ouvrir(env, { viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
     await t.test('au clavier : Entrée ouvre, le focus est dans la fenêtre, Échap ferme', async () => {
-      await page.locator('.hf-sous-titre-info').focus();
+      await page.locator('.hf-indicateur.choix.actif .hf-tuile-info').focus();
       await page.keyboard.press('Enter');
       await page.getByRole('dialog').waitFor();
       assert.ok(await page.evaluate(() => document.querySelector('.hf-indicateur-fenetre').contains(document.activeElement)));
@@ -129,7 +130,7 @@ test('fenêtres « i » : clavier, contenu de l’année, données accessibles, 
     });
     await t.test('la fenêtre suit l’année ; le reste à charge par décile reste celui de 2023', async () => {
       await page.getByRole('button', { name: '2021', exact: true }).click();
-      await page.locator('.hf-sous-titre-info').click();
+      await page.locator('.hf-indicateur.choix.actif .hf-tuile-info').click();
       await page.getByRole('dialog').waitFor();
       // le bandeau de l'année ouvre « Chiffres clés » (« Financement » pour la CSBM, version 0.81)
       await page.locator('[data-info-rubrique="financement"]').click();

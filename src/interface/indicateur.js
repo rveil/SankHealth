@@ -24,6 +24,7 @@ import {
 import { tuilePathologies, rapprochement, bandeauPathologies, SOURCES as SOURCES_PATHOLOGIES } from '../pathologies-vue.js';
 import { remunerations, bandeauProfessions, SOURCES as SOURCES_PROFESSIONS } from '../professions-vue.js';
 import { CarteProfessions, CarteEtablissements } from './carte.js';
+import { champCarte } from '../etat.js';
 import { serieOndamVote } from '../ondam-vote.js';
 import { SerieOndamVote } from './ondam-vote.js';
 import { Courbe } from './courbe.js';
@@ -42,7 +43,8 @@ import { ComparaisonsInternationales } from './comparaisons-internationales.js';
 import { activiteHospitaliere } from '../activite-hospitaliere.js';
 import { ActiviteHospitaliere } from './activite-hospitaliere.js';
 import { LienSignaler } from './signaler.js';
-import { caseEtablissements } from '../etablissements.js';
+import { caseEtablissements, FAMILLES as BLOCS_HOSPITALIERS } from '../etablissements.js';
+import { SchemaStatuts } from './schema-statuts.js';
 
 const pastille = statut => statut ? html`<span class=${'hf-statut ' + statut}>${LIBELLES_STATUT[statut]}</span>` : null;
 
@@ -132,11 +134,11 @@ export const GROUPES_ONGLETS = [
   { titre: 'Par agrégats de dépenses', ids: ['agregats', 'csbm', 'ondam', 'dcsi'] },
   { titre: 'Par finalités', ids: ['pathologies'] },
   { titre: 'Par métier', ids: ['professions'] },
-  { titre: 'Autres indicateurs clés', ids: ['reste_a_charge', 'importations', 'etablissements'] },
+  { titre: 'Autres indicateurs clés', ids: ['etablissements', 'reste_a_charge', 'importations'] },
 ];
 export const ONGLETS_INFO = [
   { id: 'agregats', libelle: 'Pourquoi 3 agrégats\u00a0?' }, { id: 'csbm', libelle: 'CSBM' }, { id: 'ondam', libelle: 'ONDAM' }, { id: 'dcsi', libelle: 'DCSi' },
-  { id: 'pathologies', libelle: 'Pathologies' }, { id: 'professions', libelle: 'Professionnels' }, { id: 'reste_a_charge', libelle: 'Reste à charge' }, { id: 'importations', libelle: 'Importations' }, { id: 'etablissements', libelle: 'Établissements' },
+  { id: 'pathologies', libelle: 'Pathologies' }, { id: 'professions', libelle: 'Professionnels' }, { id: 'etablissements', libelle: 'Établissements' }, { id: 'reste_a_charge', libelle: 'Reste à charge' }, { id: 'importations', libelle: 'Importations' },
 ];
 
 // Rangée d'onglets : flèches gauche et droite, Début et Fin (sélection automatique, le focus suit).
@@ -232,6 +234,7 @@ function RubriqueDefinition({ app, c, tuile }) {
   return html`${t.nature ? html`<p class="hf-info-nature">${t.nature}</p>` : null}
     <div class="rubrique">Définition</div>
     <p class="texte">${avecSigles(t.definition)}</p>
+    ${t.schema_statuts ? html`<${SchemaStatuts} donnees=${D} annee=${S.year} textes=${t.schema_statuts} teinte=${couleursBlocs(app).agg_es_pub} />` : null}
     <div class="hf-champ">
       <div><div class="rubrique">Comprend</div><ul>${t.comprend.map(x => html`<li key=${x}>${avecSigles(x)}</li>`)}</ul></div>
       <div><div class="rubrique">Ne comprend pas</div><ul>${t.ne_comprend_pas.map(x => html`<li key=${x}>${avecSigles(x)}</li>`)}</ul></div>
@@ -269,16 +272,28 @@ function EvolutionSerie({ app, c, tuile }) {
 // Rémunération (Professionnels) : barres par profession.
 const BarresRemuneration = ({ app, c }) => (c.remunerations ? html`<${BarresProfessions} r=${c.remunerations} textes=${c.textes.graphique} groupes=${app.props.modele.GROUPS} />` : null);
 
+// Cartes de l'offre de soins (0.83) : mêmes composants dans la fenêtre « i » et dans la page « Carte de l'offre
+// de soins » (src/interface/page-cartes.js). Réglages portés par l'adresse : « carte=… » (src/etat.js).
+export function proprietesCarte(app, onglet) {
+  const D = app.props.donnees, S = app.state;
+  const commun = { annee: S.year, sources: D.sources.sources, textes: D.textes.bandeau.tuiles[onglet].carte, choix: S[champCarte(onglet)], onChoix: choix => app.setState({ [champCarte(onglet)]: choix }) };
+  if (onglet === 'professions') return { ...commun, couleurs: { salaires: app.nodeColor({ kind: 'dest', group: 'salaires' }), revenus: app.nodeColor({ kind: 'dest', group: 'revenus' }), ecart: k => app.couleurEcart(k) } };
+  return { ...commun, couleurs: couleursBlocs(app) };
+}
+// « Agrandir » : la page des cartes, avec les réglages en cours ; « Retour au diagramme » rouvre la fenêtre
+const BoutonAgrandir = ({ app, onglet }) => html`<button type="button" class="hf-puce hf-carte-agrandir" data-carte-agrandir=${onglet}
+  title="Ouvrir la carte en pleine page, avec les réglages en cours" onClick=${() => app.setState(s => ({ cartes: onglet, retourCartes: { panneau: s.panneau, rubrique: s.rubrique }, panneau: null }))}>Agrandir</button>`;
+
 // Démographie (Professionnels) : carte, courbe et tableau des effectifs et densités (données lues à la demande).
-const CarteDemographie = ({ app, c }) => html`<div class="rubrique">Où exercent les professionnels</div>
-  <${CarteProfessions} annee=${app.state.year} sources=${app.props.donnees.sources.sources} textes=${c.textes.carte}
-    couleurs=${{ salaires: app.nodeColor({ kind: 'dest', group: 'salaires' }), revenus: app.nodeColor({ kind: 'dest', group: 'revenus' }), ecart: k => app.couleurEcart(k) }} />`;
+const CarteDemographie = ({ app }) => html`<div class="hf-carte-entete"><div class="rubrique">Où exercent les professionnels</div><${BoutonAgrandir} app=${app} onglet="professions" /></div>
+  <${CarteProfessions} ...${proprietesCarte(app, 'professions')} />`;
 
 // Capacités (Établissements) : carte, courbe et tableau de la SAE (données lues à la demande).
-function CarteCapacites({ app, c }) {
-  const M = app.props.modele, famille = id => { const a = M.AGG_ACTEURS.find(x => x.id === id); return a ? app.nodeColor({ kind: 'acteur', id, cat: a.cat }) : null; };
-  return html`<${CarteEtablissements} annee=${app.state.year} sources=${app.props.donnees.sources.sources} textes=${c.textes.carte}
-    couleurs=${Object.fromEntries(['agg_es_pub', 'agg_espic', 'agg_es_priv'].map(id => [id, famille(id)]))} />`;
+const CarteCapacites = ({ app }) => html`<div class="hf-carte-entete hf-carte-entete-seul"><${BoutonAgrandir} app=${app} onglet="etablissements" /></div>
+  <${CarteEtablissements} ...${proprietesCarte(app, 'etablissements')} />`;
+// couleurs des trois blocs hospitaliers du diagramme (carte et schéma des statuts)
+function couleursBlocs(app) {
+  return Object.fromEntries(BLOCS_HOSPITALIERS.map(id => { const a = app.props.modele.AGG_ACTEURS.find(x => x.id === id); return [id, a ? app.nodeColor({ kind: 'acteur', id, cat: a.cat }) : null]; }));
 }
 
 // Sources : licence, sources, signalement (« Méthode et sources » jusqu'à la version 0.80).

@@ -193,7 +193,7 @@ test('navigateur : vue « Pathologies » à quatre largeurs, gestes, fiche, expo
         }));
         assert.equal(m.debord, 0, 'débordement horizontal');
         // version 0.79.0 : le texte du périmètre est dans la rubrique « Définition » de sa fenêtre
-        await page.locator('.hf-sous-titre-info').click();
+        await page.locator('.hf-indicateur.choix.actif .hf-tuile-info').click();
         await page.getByRole('dialog').waitFor();
         m.bandeau = await page.locator('[data-bandeau="pathologies"]').textContent();
         await page.keyboard.press('Escape');
