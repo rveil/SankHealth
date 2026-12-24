@@ -24,6 +24,7 @@ import {
 import { tuilePathologies, rapprochement, bandeauPathologies, SOURCES as SOURCES_PATHOLOGIES } from '../pathologies-vue.js';
 import { remunerations, bandeauProfessions, SOURCES as SOURCES_PROFESSIONS } from '../professions-vue.js';
 import { CarteProfessions, CarteEtablissements } from './carte.js';
+import { champCarte } from '../etat.js';
 import { serieOndamVote } from '../ondam-vote.js';
 import { SerieOndamVote } from './ondam-vote.js';
 import { Courbe } from './courbe.js';
@@ -269,15 +270,18 @@ function EvolutionSerie({ app, c, tuile }) {
 // Rémunération (Professionnels) : barres par profession.
 const BarresRemuneration = ({ app, c }) => (c.remunerations ? html`<${BarresProfessions} r=${c.remunerations} textes=${c.textes.graphique} groupes=${app.props.modele.GROUPS} />` : null);
 
+// Réglages d'une carte, portés par l'adresse (0.83) : « carte=… » (src/etat.js)
+export const reglagesCarte = (app, onglet) => ({ choix: app.state[champCarte(onglet)], onChoix: choix => app.setState({ [champCarte(onglet)]: choix }) });
+
 // Démographie (Professionnels) : carte, courbe et tableau des effectifs et densités (données lues à la demande).
 const CarteDemographie = ({ app, c }) => html`<div class="rubrique">Où exercent les professionnels</div>
-  <${CarteProfessions} annee=${app.state.year} sources=${app.props.donnees.sources.sources} textes=${c.textes.carte}
+  <${CarteProfessions} annee=${app.state.year} sources=${app.props.donnees.sources.sources} textes=${c.textes.carte} ...${reglagesCarte(app, 'professions')}
     couleurs=${{ salaires: app.nodeColor({ kind: 'dest', group: 'salaires' }), revenus: app.nodeColor({ kind: 'dest', group: 'revenus' }), ecart: k => app.couleurEcart(k) }} />`;
 
 // Capacités (Établissements) : carte, courbe et tableau de la SAE (données lues à la demande).
 function CarteCapacites({ app, c }) {
   const M = app.props.modele, famille = id => { const a = M.AGG_ACTEURS.find(x => x.id === id); return a ? app.nodeColor({ kind: 'acteur', id, cat: a.cat }) : null; };
-  return html`<${CarteEtablissements} annee=${app.state.year} sources=${app.props.donnees.sources.sources} textes=${c.textes.carte}
+  return html`<${CarteEtablissements} annee=${app.state.year} sources=${app.props.donnees.sources.sources} textes=${c.textes.carte} ...${reglagesCarte(app, 'etablissements')}
     couleurs=${Object.fromEntries(['agg_es_pub', 'agg_espic', 'agg_es_priv'].map(id => [id, famille(id)]))} />`;
 }
 

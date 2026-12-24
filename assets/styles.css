@@ -18,6 +18,10 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
   --chip: #efebe0; --chipActive: #1c2530; --chipActiveBd: #1c2530; --chipActiveInk: #ffffff;
   --officiel: #2e7a4a; --calcule: #2f6f9f; --estime: #9a5a12; --focus: #1c2530;
 }
+/* Activités hospitalières des cartes (0.83) : MCO, SMR, psychiatrie, USLD ; distinctes des teintes des catégories,
+   lisibles sous les trois formes de daltonisme, contraste d'au moins 3:1 avec le fond de la carte */
+.hf-root { --act-mco: #c45200; --act-smr: #6f4aa8; --act-psy: #007d6e; --act-usld: #6b3a1f; }
+.hf-root[data-style="editorial"] { --act-mco: #f08a3c; --act-smr: #b39ddb; --act-psy: #4fc3b0; --act-usld: #c8946a; }
 .hf-root[data-style="editorial"] {
   --bg: #10151c; --bg2: #161d26; --panel: #19212b; --panelT: rgba(25,33,43,.85);
   --ink: #f3f1ea; --muted: #9aa7b3; --line: #2a3542; --accent: #e0843b; --accentSoft: #241a12;

@@ -51,7 +51,8 @@ export function suivreLAdresse(app, prevState) {
   // ouvrir ou fermer un panneau, choisir une rubrique de la fenêtre « i », ou régler la période d'une évolution, ne
   // crée pas d'entrée d'historique : précédent et suivant parcourent les
   // vues (sélection, niveaux de zoom)
-  if (changes.every(k => k === 'panneau' || k === 'periode' || k === 'rubrique')) history.replaceState(null, '', q ? '?' + q : location.pathname);
+  // les réglages des cartes non plus (0.83)
+  if (changes.every(k => k === 'panneau' || k === 'periode' || k === 'rubrique' || k === 'carteProfessions' || k === 'carteEtablissements')) history.replaceState(null, '', q ? '?' + q : location.pathname);
   else history.pushState(null, '', q ? '?' + q : location.pathname);
 }
 
