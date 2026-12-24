@@ -2118,6 +2118,14 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 }
 .hf-rubrique-onglet[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
 .hf-rubrique-onglet:hover { color: var(--ink); }
+/* pictogrammes de contenu (0.86) : carte, courbe, graphique, schéma, tableau */
+.hf-picto { flex: none; display: block; }
+.hf-pictos { display: inline-flex; gap: 4px; align-items: center; color: var(--muted); }
+.hf-rubrique-onglet .hf-pictos { margin-left: 6px; vertical-align: -2px; }
+[aria-selected="true"] > .hf-pictos { color: var(--accent); }
+/* fiche : sous le libellé, la largeur est comptée ; la ligne est réservée dans tous les onglets */
+.hf-fiche-onglets .hf-onglet { display: inline-flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 3px; min-height: 49px; }
+.hf-fiche-onglets .hf-picto { width: 12px; height: 12px; }
 @media (pointer: coarse) { .hf-rubrique-onglet { min-height: 44px; } }
 @media (max-width: 767px) { .hf-info-rubriques { margin-bottom: -12px; } }
 /* dès 900 px : indicateurs en colonne à gauche (familles du bandeau), rubriques en haut à droite ; seul le
