@@ -15,6 +15,11 @@ export const NIVEAUX = { departements: 'Départements', regions: 'Régions' };
 export const INDICATEURS = { effectif: 'Effectifs', densite: 'Densité', tendance: 'Tendance' };
 export const MODES = ['ensemble', 'liberal', 'salarie'];
 export const SANS_DONNEE = '#d9d9d9';
+// Courbe d'un territoire choisi, pour les nombres (effectifs, établissements, lits et places ; décision de
+// l'auteur, 0.83) : les vrais nombres du territoire, ensemble et sous-ensembles, sans la France entière, sur
+// un axe à sa mesure partant de zéro, en graduations entières. La densité garde l'axe commun à tous les
+// territoires et la France entière en pointillé. Un seul réglage pour les deux cartes.
+export const NOMBRES_DU_TERRITOIRE = true;
 // Bornes des dégradés continus (version 0.78.0, décision de l'auteur) : 5e et
 // 95e centiles des territoires affichés ; au-delà, la couleur sature.
 export const CENTILES = [0.05, 0.95];
@@ -138,16 +143,14 @@ export function donneesCarte(carte, choix = {}, anneeVue = null) {
   const serie = (niveau, code, mode = c.mode) => annees.map(a => ({ annee: a, valeur: valeurDe(p, indicCourbe, mode, niveau, a, code) })).filter(x => x.valeur != null);
   // axe vertical commun (retouche de l'auteur, 0.81) : bornes calculées une fois sur tous les territoires du
   // découpage et la France entière, pour l'indicateur, le mode et la période ; le territoire choisi ne change
-  // pas l'échelle. Effectif avec un territoire : base 100 au début de la période, bornes sur toutes les séries
-  const bornesCourbe = base100 => {
+  // pas l'échelle. Effectifs d'un territoire choisi (décision de l'auteur, 0.83) : ses vrais nombres, sans la
+  // France entière, sur un axe à sa mesure partant de zéro (nombresDuTerritoire, plus bas)
+  const bornesCourbe = () => {
     const vs = [];
-    for (const [niveau, code] of [['france', 'FR'], ...Object.keys(fond).map(k => [c.niveau, k])]) for (const m of [c.mode, ...sousModes]) {
-      const s = serie(niveau, code, m);
-      if (base100 && !(s.length && s[0].valeur > 0)) continue;
-      for (const x of s) vs.push(base100 ? 100 * x.valeur / s[0].valeur : x.valeur);
-    }
+    for (const [niveau, code] of [['france', 'FR'], ...Object.keys(fond).map(k => [c.niveau, k])]) for (const m of [c.mode, ...sousModes]) for (const x of serie(niveau, code, m)) vs.push(x.valeur);
     return vs.length ? [Math.min(...vs), Math.max(...vs)] : null;
   };
+  const nombresDuTerritoire = NOMBRES_DU_TERRITOIRE && indicCourbe === 'effectif' && !!c.territoire;
   const nomTerritoire = c.territoire ? fond[c.territoire].nom : 'France entière';
   // tableau : années × modes, pour le territoire choisi (France entière par défaut)
   const [nivT, codeT] = c.territoire ? [c.niveau, c.territoire] : ['france', 'FR'];
@@ -158,14 +161,14 @@ export function donneesCarte(carte, choix = {}, anneeVue = null) {
   const enr = p.indicateurs[c.indicateur === 'tendance' ? 'densite' : c.indicateur][c.mode][c.niveau];
   const tri = [...territoires].sort((a, b) => (a.valeur == null) - (b.valeur == null) || (b.valeur || 0) - (a.valeur || 0) || a.nom.localeCompare(b.nom, 'fr'));
   return {
-    ...c, format: c.indicateur === 'tendance' && c.reference === 'france' ? 'ecart' : c.indicateur, libelle: p.libelle, libelleMode: L[c.mode], libellesModes: L, territoires, tableauCarte: tri, echelle,
+    ...c, courbeDepuisZero: nombresDuTerritoire, format: c.indicateur === 'tendance' && c.reference === 'france' ? 'ecart' : c.indicateur, libelle: p.libelle, libelleMode: L[c.mode], libellesModes: L, territoires, tableauCarte: tri, echelle,
     dateFin: auDate(c.fin, c.situation), dateDebut: auDate(c.debut, c.situation),
     france: c.indicateur === 'tendance' ? tFrance : valeurDe(p, c.indicateur, c.mode, 'france', c.fin, 'FR'),
     // courbes des sous-ensembles (0.83) : France entière, ou le seul territoire choisi (l'ensemble de la France
     // entière reste alors en pointillé, pour comparaison)
     courbe: { indicateur: indicCourbe, france: serie('france', 'FR'), territoire: c.territoire ? { nom: nomTerritoire, points: serie(c.niveau, c.territoire) } : null,
       sous: sousModes.map(m => ({ id: m, nom: L[m], points: serie(nivT, codeT, m) })),
-      bornes: c.indicateur === 'tendance' ? null : bornesCourbe(indicCourbe === 'effectif' && !!c.territoire) },
+      bornes: c.indicateur === 'tendance' || nombresDuTerritoire ? null : bornesCourbe(), nombresDuTerritoire },
     tableau, ruptures: p.ruptures || [], nomTerritoire,
     sansDonnee: territoires.filter(t => t.valeur == null).map(t => t.nom),
     statut: enr ? enr.statut : null, source: enr ? enr.source : null, referenceSource: enr ? enr.reference : null, methode: enr ? enr.methode || null : null,
@@ -366,8 +369,10 @@ export function donneesEtablissements(carte, choix = {}, anneeVue = null) {
         ...sousEnsembles.map(x => ({ id: x.id, libelle: x.libelle, niveau: 2, valeurs: annees.map(a => formaterValeur(x.valeur(nivT, a, codeT), format)) }))]
       : E.categories.map(k => ({ id: k.id, libelle: k.libelle, court: LIBELLES_COURTS[k.id], niveau: k.parent ? 2 : k.id === 'ensemble' ? 0 : 1, valeurs: annees.map(a => formaterValeur(valeur(k.id, nivT, a, codeT), format)) })),
   };
-  // axe vertical commun à tous les territoires (0.83, comme pour les professionnels) : maximum sur la France
+  // axe vertical commun à tous les territoires (0.83, comme pour les professionnels ; nombres d'un territoire
+  // choisi : axe à sa mesure, voir NOMBRES_DU_TERRITOIRE) : maximum sur la France
   // entière et tous les territoires du découpage, ensemble et sous-ensembles, sur la période ; l'axe part de zéro
+  const nombresEtab = NOMBRES_DU_TERRITOIRE && c.indicateur !== 'densite' && !!c.territoire;
   let maxCourbe = 0;
   for (const [niv, code] of [['france', 'FR'], ...Object.keys(fond).map(k => [c.niveau, k])]) for (const a of annees) {
     const v = valeur(c.categorie, niv, a, code);
@@ -384,7 +389,8 @@ export function donneesEtablissements(carte, choix = {}, anneeVue = null) {
     france: valeur(c.categorie, 'france', c.fin, 'FR'),
     detailsEtab: DETAILS_ETAB, sousEnsembles: sousEnsembles.map(({ id, libelle }) => ({ id, libelle })),
     courbe: { indicateur: format, france: serie('france', 'FR'), territoire: c.territoire ? { nom: nomTerritoire, points: serie(c.niveau, c.territoire) } : null,
-      nomEnsemble: c.categorie === 'ensemble' ? 'Ensemble' : (cat.court || cat.libelle), bornes: maxCourbe > 0 ? [0, maxCourbe] : null,
+      nomEnsemble: c.categorie === 'ensemble' ? 'Ensemble' : (cat.court || cat.libelle), nombresDuTerritoire: nombresEtab,
+      bornes: !nombresEtab && maxCourbe > 0 ? [0, maxCourbe] : null,
       sous: sousEnsembles.map(x => ({ id: x.id, nom: x.libelle, points: annees.map(a => ({ annee: a, valeur: x.valeur(nivT, a, codeT) })).filter(p => p.valeur != null) })) },
     sansDonnee: territoires.filter(t => t.valeur == null).map(t => t.nom),
     // statut juridique choisi : « statut » désigne plus bas le statut de la donnée (officiel, calculé…)
@@ -405,14 +411,22 @@ export function messageEtablissements(d) {
 
 // Graduations « rondes » d'un axe (version 0.78.0) : pas de 1, 2, 2,5 ou 5 × 10^n,
 // de trois à cinq graduations, bornes arrondies qui englobent [min, max].
-export function graduationsRondes(min, max) {
+// entier (0.83) : pas entiers seulement (nombres d'établissements, de lits, de personnes d'un territoire)
+export function graduationsRondes(min, max, entier = false) {
+  if (entier && !(max > min)) max = min + 1;
   if (!(max > min)) { const m = max || 1; min = min - Math.abs(m) * 0.05; max = max + Math.abs(m) * 0.05; }
   for (const cible of [4, 3, 5]) {
     const brut = (max - min) / cible, e = Math.pow(10, Math.floor(Math.log10(brut)));
     for (const k of [1, 2, 2.5, 5, 10]) {
-      const pas = k * e, bas = Math.floor(min / pas) * pas, haut = Math.ceil(max / pas) * pas, n = Math.round((haut - bas) / pas) + 1;
+      const pas = k * e;
+      if (entier && (pas < 1 || !Number.isInteger(+pas.toPrecision(12)))) continue;
+      const bas = Math.floor(min / pas) * pas, haut = Math.ceil(max / pas) * pas, n = Math.round((haut - bas) / pas) + 1;
       if (n >= 3 && n <= 5) return Array.from({ length: n }, (_, i) => +(bas + i * pas).toPrecision(12));
     }
+  }
+  if (entier) {
+    const pas = Math.max(1, Math.ceil((max - min) / 4)), bas = Math.floor(min / pas) * pas, n = Math.ceil((max - bas) / pas) + 1;
+    return Array.from({ length: Math.max(2, n) }, (_, i) => bas + i * pas);
   }
   const pas = (max - min) / 3;
   return [0, 1, 2, 3].map(i => min + i * pas);

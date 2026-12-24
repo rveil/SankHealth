@@ -222,7 +222,7 @@ test('navigateur : vues liées de la fenêtre « i » (filtres, carte, courbe, t
         assert.equal(e.legende, 'cercles');
         assert.ok(e.cercles >= 100, `cercles proportionnels (${e.cercles})`);
         assert.equal(e.territoire, 'Bouches-du-Rhône');
-        assert.deepEqual(e.series, ['france', 'territoire', 'liberal', 'salarie']);
+        assert.deepEqual(e.series, ['territoire', 'liberal', 'salarie']);
         assert.equal(e.annees.length, 14, "du 1er janvier 2013 au 1er janvier 2026");
         assert.equal(await page.locator('.hf-carte-territoires path[data-territoire="13"]').getAttribute('aria-pressed'), 'true');
         await page.locator('[data-carte-france]').click();
@@ -301,7 +301,7 @@ test('carte : même échelle de couleurs aux deux découpages ; axe de la courbe
     assert.deepEqual([reg.echelle.min, reg.echelle.max], [dep.echelle.min, dep.echelle.max], `${profession} ${indicateur} : mêmes bornes`);
     assert.deepEqual(reg.echelle.graduations.map(g => g.texte), dep.echelle.graduations.map(g => g.texte), `${profession} ${indicateur} : même légende`);
   }
-  for (const [indicateur, niveau] of [['densite', 'departements'], ['densite', 'regions'], ['effectif', 'departements'], ['effectif', 'regions']]) {
+  for (const [indicateur, niveau] of [['densite', 'departements'], ['densite', 'regions']]) {
     const sans = donneesCarte(carte, { indicateur, niveau });
     const codes = Object.keys(carte.fond[niveau]);
     const avec = codes.slice(0, 5).map(territoire => donneesCarte(carte, { indicateur, niveau, territoire }));
@@ -310,16 +310,19 @@ test('carte : même échelle de couleurs aux deux découpages ; axe de la courbe
     assert.ok(bornes.every(b => b[0] === bornes[0][0] && b[1] === bornes[0][1]), `${indicateur} ${niveau} : même axe quel que soit le territoire`);
     // les bornes englobent la France et chaque territoire
     for (const d of avec) {
-      const base = d.courbe.territoire.points[0].valeur;
-      const vs = indicateur === 'effectif' ? d.courbe.territoire.points.map(p => 100 * p.valeur / base) : [...d.courbe.france.map(p => p.valeur), ...d.courbe.territoire.points.map(p => p.valeur)];
+      const vs = [...d.courbe.france.map(p => p.valeur), ...d.courbe.territoire.points.map(p => p.valeur)];
       assert.ok(vs.every(v => v >= d.courbe.bornes[0] - 1e-9 && v <= d.courbe.bornes[1] + 1e-9), `${indicateur} ${niveau} : valeurs dans l’axe`);
     }
     if (indicateur === 'densite') assert.deepEqual(sans.courbe.bornes, bornes[0], 'densité : le même axe sans territoire choisi');
   }
   assert.equal(donneesCarte(carte, { indicateur: 'tendance', territoire: '13' }).courbe.bornes, null, 'tendance : pas de courbe');
+  // effectifs d'un territoire choisi (décision de l'auteur, 0.83) : ses vrais nombres, axe à sa mesure depuis zéro
+  const eff = donneesCarte(carte, { indicateur: 'effectif', territoire: '48' });
+  assert.equal(eff.courbe.bornes, null); assert.equal(eff.courbe.nombresDuTerritoire, true); assert.equal(eff.courbeDepuisZero, true);
+  assert.equal(donneesCarte(carte, { indicateur: 'densite', territoire: '48' }).courbe.nombresDuTerritoire, false);
 });
 
-test('navigateur : en densité et en effectif, l’axe de la courbe ne change pas d’un territoire à l’autre ; en tendance, pas de volet', { skip: SAUT, timeout: 120000 }, async t => {
+test('navigateur : en densité, l’axe de la courbe ne change pas d’un territoire à l’autre ; en effectifs, les nombres du territoire ; en tendance, pas de volet', { skip: SAUT, timeout: 120000 }, async t => {
   const env = await demarrer(t);
   if (!env) return;
   try {
@@ -334,7 +337,13 @@ test('navigateur : en densité et en effectif, l’axe de la courbe ne change pa
       await page.locator('.hf-carte-territoires path[data-territoire="48"]').click();
       const b = await axe();
       assert.ok(a.length >= 2, `${indicateur} : graduations`);
-      assert.deepEqual(b, a, `${indicateur} : même axe pour Paris et la Lozère`);
+      if (indicateur === 'densite') assert.deepEqual(b, a, `${indicateur} : même axe pour Paris et la Lozère`);
+      else {
+        // effectifs : axe à la mesure du territoire, depuis zéro, sans courbe France entière
+        assert.notDeepEqual(b, a, 'effectifs : axe propre à la Lozère');
+        assert.equal(b[0], '0');
+        assert.deepEqual(await page.locator('.hf-carte-courbe [data-serie]').evaluateAll(l => l.map(x => x.dataset.serie)), ['territoire', 'liberal', 'salarie']);
+      }
       assert.ok(await page.locator('.hf-carte-droite').isVisible(), `${indicateur} : volet de droite`);
     }
     await page.locator('[data-carte-indicateur="tendance"]').click();
@@ -387,7 +396,7 @@ test('navigateur : « Effectifs » en mode « Ensemble » : camemberts, légende
     // un clic sur un territoire reste possible malgré les camemberts posés dessus
     await page.locator('.hf-carte-territoires path[data-territoire="13"]').click();
     assert.equal(await page.locator('.hf-carte-territoire strong').textContent(), 'Bouches-du-Rhône');
-    assert.match(await page.locator('.hf-carte-courbe .hf-carte-legende').textContent(), /France entière \(ensemble\)EnsembleLibéral ou mixteSalarié/);
+    assert.match(await page.locator('.hf-carte-courbe .hf-carte-legende').textContent(), /^EnsembleLibéral ou mixteSalarié/);
     // un mode seul : disques pleins
     await page.locator('[data-carte-choix="mode"]').selectOption('salarie');
     assert.equal(await page.locator('.hf-carte-cercles path').count(), 0);
@@ -417,6 +426,9 @@ test('navigateur : page « Carte de l’offre de soins » : bouton « Cartes »,
         await page.waitForSelector('.hf-page-cartes .hf-carte svg path');
         assert.equal(new URL(page.url()).searchParams.get('cartes'), 'professions');
         assert.match(await page.locator('[data-cartes-chapeau]').textContent(), /pas des montants/);
+        // étiquettes de l'axe de la courbe à la taille du texte de légende, même dans la page (courbe non grossie)
+        const hauteurs = await page.locator('.hf-page-cartes .hf-carte-courbe svg text').evaluateAll(l => l.map(t => t.getBoundingClientRect().height));
+        assert.ok(hauteurs.length && hauteurs.every(x => x < 18), `étiquettes de ${Math.max(...hauteurs).toFixed(1)} px`);
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), 0, 'pas de débordement');
         assert.ok(await page.locator('.hf-principal').evaluate(m => m.closest('[inert]') !== null), 'diagramme hors de la lecture');
         // réglages dans l'adresse, rouverts au rechargement

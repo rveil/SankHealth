@@ -1648,7 +1648,7 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 .hf-carte-seule .hf-carte-gauche { max-width: 720px; width: 100%; justify-self: center; }
 .hf-carte-invite { margin: 0 0 6px; padding: 6px 10px; border-left: 3px solid var(--accent); background: var(--accentSoft); font-size: 12.5px; color: var(--ink); }
 @media (max-width: 899px) { .hf-carte-vues { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 479px) { .hf-carte-courbe text { font-size: 14px; } }
+/* étiquettes de la courbe : la taille du texte de légende, la courbe étant dessinée à sa largeur réelle (0.83) */
 .hf-carte-gauche, .hf-carte-droite { min-width: 0; }
 .hf-carte-reglages .hf-carte-niveaux, .hf-carte-gauche > .hf-carte-niveaux { flex-wrap: wrap; }
 .hf-carte-gauche > .hf-carte-niveaux { margin-bottom: 4px; }
@@ -1656,7 +1656,7 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 .hf-carte-territoire { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 2px 0 6px; font-size: 14px; }
 .hf-carte-territoire .hf-graphique-note { margin: 0; }
 .hf-carte-courbe svg { display: block; width: 100%; height: auto; overflow: visible; }
-.hf-carte-courbe text { font-size: 12.5px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+.hf-carte-courbe text { font-size: 12px; fill: var(--muted); font-variant-numeric: tabular-nums; }
 .hf-carte-courbe .grille { stroke: var(--line); stroke-width: 1; }
 .hf-carte-courbe .rupture { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 2 3; }
 .hf-carte-legende .hf-trait { display: inline-block; width: 18px; height: 0; }
@@ -2205,7 +2205,9 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 .hf-page-cartes { position: fixed; inset: 0; z-index: 60; overflow: auto; background: var(--bg); color: var(--ink); }
 .hf-page-cartes-tete { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px 24px; padding: 14px 24px 12px; background: var(--panel); border-bottom: 1px solid var(--line); }
 .hf-page-cartes-titre { flex: 1 1 420px; min-width: 0; }
-.hf-page-cartes-titre h1 { margin: 0; font-size: 24px; line-height: 1.2; }
+.hf-page-cartes-titre h1 { margin: 0; font-family: 'Spectral', serif; font-weight: 700; font-size: 26px; line-height: 1.2; }
+/* pas de filet au-dessus des réglages : le panneau de l'onglet porte déjà le cadre */
+.hf-cartes-panneau > .hf-graphique { border-top: 0; margin-top: 0; padding-top: 0; }
 .hf-page-cartes-titre h1:focus { outline: none; }
 .hf-page-cartes-titre .chapo { margin: 4px 0 0; color: var(--muted); max-width: 72ch; }
 .hf-retour-diagramme { order: -1; font-weight: 700; min-height: 40px; background: var(--chipActive); border-color: var(--chipActiveBd); color: var(--chipActiveInk); }

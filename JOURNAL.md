@@ -2,6 +2,20 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.83.0 — 24 décembre 2026
+
+Cartes de l’offre de soins mises en avant et détaillées ; schéma des statuts et des tarifs ; bandeau (demandes de l’auteur).
+
+- **Page « Carte de l’offre de soins »** : cartes des professionnels et des établissements en pleine largeur, par le bouton « Cartes » de l’en-tête ou « Agrandir » dans les fenêtres « i » ; mêmes composants que les fenêtres ; tous les réglages des cartes passent dans l’adresse.
+- **Professionnels** : « Effectifs » au pluriel ; en mode « Ensemble », camemberts et courbes par mode d’exercice (libéral ou mixte, salarié), en effectifs et en densité.
+- **Établissements** : courbes par type d’établissement ; réglage « Détailler par » (type d’établissement ou activité : MCO, SMR, psychiatrie, USLD) pour les camemberts, les courbes et le tableau ; le statut juridique « Tous » s’affiche de nouveau.
+- **Territoire choisi** : ses propres nombres, sur un axe à sa mesure, pour les effectifs, les établissements et les lits (la base 100 est supprimée) ; axe commun et France entière en pointillé pour les densités.
+- **Définition des établissements** : tableau croisé du statut juridique et de l’échelle tarifaire (ex-DG, ex-OQN), les ESPIC à cheval ; définition et nombre au survol, au clavier et au toucher ; nombres recoupés chaque année avec la carte et la SAE.
+- **Bandeau** : un « i » après chaque titre ; « Établissements » ouvre les autres indicateurs clés.
+- **Démo** : la pastille « À essayer » évite les autres commandes sur toute son oscillation.
+- **Tests** : @@N@@.
+- **À valider par l’auteur** : textes de lecture et de bornes des deux cartes, paragraphe « Carte de l’offre de soins » du Guide. Vidéo de présentation à réenregistrer à la fin des chantiers.
+
 ## 0.82.1 — 24 décembre 2026
 
 Relecture des textes de la 0.82 par l’auteur : plus aucun passage en attente de validation.

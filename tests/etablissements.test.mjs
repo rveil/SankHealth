@@ -246,15 +246,20 @@ test('navigateur : Capacités, statut « Tous » visible, courbes par catégorie
   } finally { await env.fermer(); }
 });
 
-test('retours 0.83 : tableau par activité quand le détail est l’activité ; axe de la courbe commun à tous les territoires', () => {
+test('retours 0.83 : tableau par activité quand le détail est l’activité ; axe de la courbe commun en densité, à la mesure du territoire pour les nombres', () => {
   const carte = JSON.parse(fs.readFileSync(path.join(RACINE, 'data/carte.json'), 'utf8'));
   const d = ch => donneesEtablissements(carte, ch, 2024);
   const act = d({ indicateur: 'capacites', detail: 'activite' });
   assert.equal(act.tableau.detail, 'activite');
   assert.deepEqual(act.tableau.lignes.map(l => l.id), ['ensemble', 'mco', 'smr', 'psy', 'usld']);
   assert.equal(d({ indicateur: 'capacites' }).tableau.lignes.length, carte.etablissements.categories.length);
-  for (const indicateur of ['nombre', 'capacites', 'densite']) {
-    const a = d({ indicateur, territoire: '75' }).courbe.bornes, b = d({ indicateur, territoire: '48' }).courbe.bornes;
-    assert.ok(a && a[0] === 0 && a[1] > 0, indicateur); assert.deepEqual(a, b, `${indicateur} : même axe pour Paris et la Lozère`);
+  // densité : axe commun à tous les territoires ; nombres (décision de l'auteur) : ceux du territoire, axe à sa mesure
+  const a = d({ indicateur: 'densite', territoire: '75' }).courbe.bornes, b = d({ indicateur: 'densite', territoire: '48' }).courbe.bornes;
+  assert.ok(a && a[0] === 0 && a[1] > 0); assert.deepEqual(a, b, 'densité : même axe pour Paris et la Lozère');
+  assert.ok(d({ indicateur: 'densite' }).courbe.bornes, 'densité sans territoire : axe commun');
+  for (const indicateur of ['nombre', 'capacites']) {
+    const x = d({ indicateur, territoire: '48' });
+    assert.equal(x.courbe.bornes, null, indicateur); assert.equal(x.courbe.nombresDuTerritoire, true, indicateur);
+    assert.deepEqual(d({ indicateur }).courbe.bornes[0], 0, `${indicateur} sans territoire : axe commun depuis zéro`);
   }
 });
