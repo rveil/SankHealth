@@ -1,0 +1,212 @@
+indicateur;exercice;specialites_agregees;specialites;tranche_age;sexe;2025;2026
+effectif;0-Ensemble;;;00-Ensemble;0-Ensemble;51179;53550
+effectif;0-Ensemble;;;00-Ensemble;1-Hommes;20248;20945
+effectif;0-Ensemble;;;00-Ensemble;2-Femmes;30931;32605
+effectif;0-Ensemble;;;01-moins de 25 ans;0-Ensemble;5143;5191
+effectif;0-Ensemble;;;01-moins de 25 ans;1-Hommes;1210;1293
+effectif;0-Ensemble;;;01-moins de 25 ans;2-Femmes;3933;3898
+effectif;0-Ensemble;;;02-entre 25 et 29 ans;0-Ensemble;7251;7710
+effectif;0-Ensemble;;;02-entre 25 et 29 ans;1-Hommes;1904;1977
+effectif;0-Ensemble;;;02-entre 25 et 29 ans;2-Femmes;5347;5733
+effectif;0-Ensemble;;;03-entre 30 et 34 ans;0-Ensemble;8158;7985
+effectif;0-Ensemble;;;03-entre 30 et 34 ans;1-Hommes;2727;2540
+effectif;0-Ensemble;;;03-entre 30 et 34 ans;2-Femmes;5431;5445
+effectif;0-Ensemble;;;04-entre 35 et 39 ans;0-Ensemble;8911;9308
+effectif;0-Ensemble;;;04-entre 35 et 39 ans;1-Hommes;3630;3675
+effectif;0-Ensemble;;;04-entre 35 et 39 ans;2-Femmes;5281;5633
+effectif;0-Ensemble;;;05-entre 40 et 44 ans;0-Ensemble;5946;6366
+effectif;0-Ensemble;;;05-entre 40 et 44 ans;1-Hommes;2429;2629
+effectif;0-Ensemble;;;05-entre 40 et 44 ans;2-Femmes;3517;3737
+effectif;0-Ensemble;;;06-entre 45 et 49 ans;0-Ensemble;4983;5210
+effectif;0-Ensemble;;;06-entre 45 et 49 ans;1-Hommes;2245;2250
+effectif;0-Ensemble;;;06-entre 45 et 49 ans;2-Femmes;2738;2960
+effectif;0-Ensemble;;;07-entre 50 et 54 ans;0-Ensemble;3734;4053
+effectif;0-Ensemble;;;07-entre 50 et 54 ans;1-Hommes;1760;1928
+effectif;0-Ensemble;;;07-entre 50 et 54 ans;2-Femmes;1974;2125
+effectif;0-Ensemble;;;08-entre 55 et 59 ans;0-Ensemble;2233;2543
+effectif;0-Ensemble;;;08-entre 55 et 59 ans;1-Hommes;1107;1217
+effectif;0-Ensemble;;;08-entre 55 et 59 ans;2-Femmes;1126;1326
+effectif;0-Ensemble;;;09-entre 60 et 64 ans;0-Ensemble;1558;1653
+effectif;0-Ensemble;;;09-entre 60 et 64 ans;1-Hommes;860;909
+effectif;0-Ensemble;;;09-entre 60 et 64 ans;2-Femmes;698;744
+effectif;0-Ensemble;;;10- 65 ans ou plus;0-Ensemble;3262;3531
+effectif;0-Ensemble;;;10- 65 ans ou plus;1-Hommes;2376;2527
+effectif;0-Ensemble;;;10- 65 ans ou plus;2-Femmes;886;1004
+effectif;1-Libéral;;;00-Ensemble;0-Ensemble;ND;8789
+effectif;1-Libéral;;;00-Ensemble;1-Hommes;ND;4925
+effectif;1-Libéral;;;00-Ensemble;2-Femmes;ND;3864
+effectif;1-Libéral;;;01-moins de 25 ans;0-Ensemble;ND;234
+effectif;1-Libéral;;;01-moins de 25 ans;1-Hommes;ND;72
+effectif;1-Libéral;;;01-moins de 25 ans;2-Femmes;ND;162
+effectif;1-Libéral;;;02-entre 25 et 29 ans;0-Ensemble;ND;455
+effectif;1-Libéral;;;02-entre 25 et 29 ans;1-Hommes;ND;163
+effectif;1-Libéral;;;02-entre 25 et 29 ans;2-Femmes;ND;292
+effectif;1-Libéral;;;03-entre 30 et 34 ans;0-Ensemble;ND;739
+effectif;1-Libéral;;;03-entre 30 et 34 ans;1-Hommes;ND;334
+effectif;1-Libéral;;;03-entre 30 et 34 ans;2-Femmes;ND;405
+effectif;1-Libéral;;;04-entre 35 et 39 ans;0-Ensemble;ND;1417
+effectif;1-Libéral;;;04-entre 35 et 39 ans;1-Hommes;ND;741
+effectif;1-Libéral;;;04-entre 35 et 39 ans;2-Femmes;ND;676
+effectif;1-Libéral;;;05-entre 40 et 44 ans;0-Ensemble;ND;1319
+effectif;1-Libéral;;;05-entre 40 et 44 ans;1-Hommes;ND;699
+effectif;1-Libéral;;;05-entre 40 et 44 ans;2-Femmes;ND;620
+effectif;1-Libéral;;;06-entre 45 et 49 ans;0-Ensemble;ND;1446
+effectif;1-Libéral;;;06-entre 45 et 49 ans;1-Hommes;ND;808
+effectif;1-Libéral;;;06-entre 45 et 49 ans;2-Femmes;ND;638
+effectif;1-Libéral;;;07-entre 50 et 54 ans;0-Ensemble;ND;1182
+effectif;1-Libéral;;;07-entre 50 et 54 ans;1-Hommes;ND;732
+effectif;1-Libéral;;;07-entre 50 et 54 ans;2-Femmes;ND;450
+effectif;1-Libéral;;;08-entre 55 et 59 ans;0-Ensemble;ND;755
+effectif;1-Libéral;;;08-entre 55 et 59 ans;1-Hommes;ND;456
+effectif;1-Libéral;;;08-entre 55 et 59 ans;2-Femmes;ND;299
+effectif;1-Libéral;;;09-entre 60 et 64 ans;0-Ensemble;ND;483
+effectif;1-Libéral;;;09-entre 60 et 64 ans;1-Hommes;ND;325
+effectif;1-Libéral;;;09-entre 60 et 64 ans;2-Femmes;ND;158
+effectif;1-Libéral;;;10- 65 ans ou plus;0-Ensemble;ND;759
+effectif;1-Libéral;;;10- 65 ans ou plus;1-Hommes;ND;595
+effectif;1-Libéral;;;10- 65 ans ou plus;2-Femmes;ND;164
+effectif;2-Mixte;;;00-Ensemble;0-Ensemble;ND;524
+effectif;2-Mixte;;;00-Ensemble;1-Hommes;ND;268
+effectif;2-Mixte;;;00-Ensemble;2-Femmes;ND;256
+effectif;2-Mixte;;;01-moins de 25 ans;0-Ensemble;ND;34
+effectif;2-Mixte;;;01-moins de 25 ans;1-Hommes;ND;8
+effectif;2-Mixte;;;01-moins de 25 ans;2-Femmes;ND;26
+effectif;2-Mixte;;;02-entre 25 et 29 ans;0-Ensemble;ND;46
+effectif;2-Mixte;;;02-entre 25 et 29 ans;1-Hommes;ND;21
+effectif;2-Mixte;;;02-entre 25 et 29 ans;2-Femmes;ND;25
+effectif;2-Mixte;;;03-entre 30 et 34 ans;0-Ensemble;ND;77
+effectif;2-Mixte;;;03-entre 30 et 34 ans;1-Hommes;ND;42
+effectif;2-Mixte;;;03-entre 30 et 34 ans;2-Femmes;ND;35
+effectif;2-Mixte;;;04-entre 35 et 39 ans;0-Ensemble;ND;110
+effectif;2-Mixte;;;04-entre 35 et 39 ans;1-Hommes;ND;58
+effectif;2-Mixte;;;04-entre 35 et 39 ans;2-Femmes;ND;52
+effectif;2-Mixte;;;05-entre 40 et 44 ans;0-Ensemble;ND;95
+effectif;2-Mixte;;;05-entre 40 et 44 ans;1-Hommes;ND;47
+effectif;2-Mixte;;;05-entre 40 et 44 ans;2-Femmes;ND;48
+effectif;2-Mixte;;;06-entre 45 et 49 ans;0-Ensemble;ND;74
+effectif;2-Mixte;;;06-entre 45 et 49 ans;1-Hommes;ND;42
+effectif;2-Mixte;;;06-entre 45 et 49 ans;2-Femmes;ND;32
+effectif;2-Mixte;;;07-entre 50 et 54 ans;0-Ensemble;ND;45
+effectif;2-Mixte;;;07-entre 50 et 54 ans;1-Hommes;ND;28
+effectif;2-Mixte;;;07-entre 50 et 54 ans;2-Femmes;ND;17
+effectif;2-Mixte;;;08-entre 55 et 59 ans;0-Ensemble;ND;25
+effectif;2-Mixte;;;08-entre 55 et 59 ans;1-Hommes;ND;11
+effectif;2-Mixte;;;08-entre 55 et 59 ans;2-Femmes;ND;14
+effectif;2-Mixte;;;09-entre 60 et 64 ans;0-Ensemble;ND;10
+effectif;2-Mixte;;;09-entre 60 et 64 ans;1-Hommes;ND;4
+effectif;2-Mixte;;;09-entre 60 et 64 ans;2-Femmes;ND;6
+effectif;2-Mixte;;;10- 65 ans ou plus;0-Ensemble;ND;8
+effectif;2-Mixte;;;10- 65 ans ou plus;1-Hommes;ND;7
+effectif;2-Mixte;;;10- 65 ans ou plus;2-Femmes;ND;1
+effectif;3-Salarié hospitalier;;;00-Ensemble;0-Ensemble;ND;46
+effectif;3-Salarié hospitalier;;;00-Ensemble;1-Hommes;ND;10
+effectif;3-Salarié hospitalier;;;00-Ensemble;2-Femmes;ND;36
+effectif;3-Salarié hospitalier;;;01-moins de 25 ans;0-Ensemble;ND;2
+effectif;3-Salarié hospitalier;;;01-moins de 25 ans;2-Femmes;ND;2
+effectif;3-Salarié hospitalier;;;02-entre 25 et 29 ans;0-Ensemble;ND;14
+effectif;3-Salarié hospitalier;;;02-entre 25 et 29 ans;1-Hommes;ND;3
+effectif;3-Salarié hospitalier;;;02-entre 25 et 29 ans;2-Femmes;ND;11
+effectif;3-Salarié hospitalier;;;03-entre 30 et 34 ans;0-Ensemble;ND;9
+effectif;3-Salarié hospitalier;;;03-entre 30 et 34 ans;1-Hommes;ND;1
+effectif;3-Salarié hospitalier;;;03-entre 30 et 34 ans;2-Femmes;ND;8
+effectif;3-Salarié hospitalier;;;04-entre 35 et 39 ans;0-Ensemble;ND;8
+effectif;3-Salarié hospitalier;;;04-entre 35 et 39 ans;2-Femmes;ND;8
+effectif;3-Salarié hospitalier;;;05-entre 40 et 44 ans;0-Ensemble;ND;2
+effectif;3-Salarié hospitalier;;;05-entre 40 et 44 ans;1-Hommes;ND;0
+effectif;3-Salarié hospitalier;;;05-entre 40 et 44 ans;2-Femmes;ND;2
+effectif;3-Salarié hospitalier;;;06-entre 45 et 49 ans;0-Ensemble;ND;3
+effectif;3-Salarié hospitalier;;;06-entre 45 et 49 ans;1-Hommes;ND;3
+effectif;3-Salarié hospitalier;;;07-entre 50 et 54 ans;0-Ensemble;ND;4
+effectif;3-Salarié hospitalier;;;07-entre 50 et 54 ans;1-Hommes;ND;1
+effectif;3-Salarié hospitalier;;;07-entre 50 et 54 ans;2-Femmes;ND;3
+effectif;3-Salarié hospitalier;;;08-entre 55 et 59 ans;0-Ensemble;ND;1
+effectif;3-Salarié hospitalier;;;08-entre 55 et 59 ans;2-Femmes;ND;1
+effectif;3-Salarié hospitalier;;;09-entre 60 et 64 ans;0-Ensemble;ND;2
+effectif;3-Salarié hospitalier;;;09-entre 60 et 64 ans;1-Hommes;ND;1
+effectif;3-Salarié hospitalier;;;09-entre 60 et 64 ans;2-Femmes;ND;1
+effectif;3-Salarié hospitalier;;;10- 65 ans ou plus;0-Ensemble;ND;1
+effectif;3-Salarié hospitalier;;;10- 65 ans ou plus;1-Hommes;ND;1
+effectif;4-Autre Salarié;;;00-Ensemble;0-Ensemble;ND;29080
+effectif;4-Autre Salarié;;;00-Ensemble;1-Hommes;ND;9453
+effectif;4-Autre Salarié;;;00-Ensemble;2-Femmes;ND;19627
+effectif;4-Autre Salarié;;;01-moins de 25 ans;0-Ensemble;ND;4230
+effectif;4-Autre Salarié;;;01-moins de 25 ans;1-Hommes;ND;1024
+effectif;4-Autre Salarié;;;01-moins de 25 ans;2-Femmes;ND;3206
+effectif;4-Autre Salarié;;;02-entre 25 et 29 ans;0-Ensemble;ND;5653
+effectif;4-Autre Salarié;;;02-entre 25 et 29 ans;1-Hommes;ND;1388
+effectif;4-Autre Salarié;;;02-entre 25 et 29 ans;2-Femmes;ND;4265
+effectif;4-Autre Salarié;;;03-entre 30 et 34 ans;0-Ensemble;ND;5110
+effectif;4-Autre Salarié;;;03-entre 30 et 34 ans;1-Hommes;ND;1531
+effectif;4-Autre Salarié;;;03-entre 30 et 34 ans;2-Femmes;ND;3579
+effectif;4-Autre Salarié;;;04-entre 35 et 39 ans;0-Ensemble;ND;5124
+effectif;4-Autre Salarié;;;04-entre 35 et 39 ans;1-Hommes;ND;1884
+effectif;4-Autre Salarié;;;04-entre 35 et 39 ans;2-Femmes;ND;3240
+effectif;4-Autre Salarié;;;05-entre 40 et 44 ans;0-Ensemble;ND;3081
+effectif;4-Autre Salarié;;;05-entre 40 et 44 ans;1-Hommes;ND;1167
+effectif;4-Autre Salarié;;;05-entre 40 et 44 ans;2-Femmes;ND;1914
+effectif;4-Autre Salarié;;;06-entre 45 et 49 ans;0-Ensemble;ND;2292
+effectif;4-Autre Salarié;;;06-entre 45 et 49 ans;1-Hommes;ND;845
+effectif;4-Autre Salarié;;;06-entre 45 et 49 ans;2-Femmes;ND;1447
+effectif;4-Autre Salarié;;;07-entre 50 et 54 ans;0-Ensemble;ND;1642
+effectif;4-Autre Salarié;;;07-entre 50 et 54 ans;1-Hommes;ND;643
+effectif;4-Autre Salarié;;;07-entre 50 et 54 ans;2-Femmes;ND;999
+effectif;4-Autre Salarié;;;08-entre 55 et 59 ans;0-Ensemble;ND;917
+effectif;4-Autre Salarié;;;08-entre 55 et 59 ans;1-Hommes;ND;380
+effectif;4-Autre Salarié;;;08-entre 55 et 59 ans;2-Femmes;ND;537
+effectif;4-Autre Salarié;;;09-entre 60 et 64 ans;0-Ensemble;ND;494
+effectif;4-Autre Salarié;;;09-entre 60 et 64 ans;1-Hommes;ND;237
+effectif;4-Autre Salarié;;;09-entre 60 et 64 ans;2-Femmes;ND;257
+effectif;4-Autre Salarié;;;10- 65 ans ou plus;0-Ensemble;ND;537
+effectif;4-Autre Salarié;;;10- 65 ans ou plus;1-Hommes;ND;354
+effectif;4-Autre Salarié;;;10- 65 ans ou plus;2-Femmes;ND;183
+effectif;5-Non renseigné;;;00-Ensemble;0-Ensemble;ND;15111
+effectif;5-Non renseigné;;;00-Ensemble;1-Hommes;ND;6289
+effectif;5-Non renseigné;;;00-Ensemble;2-Femmes;ND;8822
+effectif;5-Non renseigné;;;01-moins de 25 ans;0-Ensemble;ND;691
+effectif;5-Non renseigné;;;01-moins de 25 ans;1-Hommes;ND;189
+effectif;5-Non renseigné;;;01-moins de 25 ans;2-Femmes;ND;502
+effectif;5-Non renseigné;;;02-entre 25 et 29 ans;0-Ensemble;ND;1542
+effectif;5-Non renseigné;;;02-entre 25 et 29 ans;1-Hommes;ND;402
+effectif;5-Non renseigné;;;02-entre 25 et 29 ans;2-Femmes;ND;1140
+effectif;5-Non renseigné;;;03-entre 30 et 34 ans;0-Ensemble;ND;2050
+effectif;5-Non renseigné;;;03-entre 30 et 34 ans;1-Hommes;ND;632
+effectif;5-Non renseigné;;;03-entre 30 et 34 ans;2-Femmes;ND;1418
+effectif;5-Non renseigné;;;04-entre 35 et 39 ans;0-Ensemble;ND;2649
+effectif;5-Non renseigné;;;04-entre 35 et 39 ans;1-Hommes;ND;992
+effectif;5-Non renseigné;;;04-entre 35 et 39 ans;2-Femmes;ND;1657
+effectif;5-Non renseigné;;;05-entre 40 et 44 ans;0-Ensemble;ND;1869
+effectif;5-Non renseigné;;;05-entre 40 et 44 ans;1-Hommes;ND;716
+effectif;5-Non renseigné;;;05-entre 40 et 44 ans;2-Femmes;ND;1153
+effectif;5-Non renseigné;;;06-entre 45 et 49 ans;0-Ensemble;ND;1395
+effectif;5-Non renseigné;;;06-entre 45 et 49 ans;1-Hommes;ND;552
+effectif;5-Non renseigné;;;06-entre 45 et 49 ans;2-Femmes;ND;843
+effectif;5-Non renseigné;;;07-entre 50 et 54 ans;0-Ensemble;ND;1180
+effectif;5-Non renseigné;;;07-entre 50 et 54 ans;1-Hommes;ND;524
+effectif;5-Non renseigné;;;07-entre 50 et 54 ans;2-Femmes;ND;656
+effectif;5-Non renseigné;;;08-entre 55 et 59 ans;0-Ensemble;ND;845
+effectif;5-Non renseigné;;;08-entre 55 et 59 ans;1-Hommes;ND;370
+effectif;5-Non renseigné;;;08-entre 55 et 59 ans;2-Femmes;ND;475
+effectif;5-Non renseigné;;;09-entre 60 et 64 ans;0-Ensemble;ND;664
+effectif;5-Non renseigné;;;09-entre 60 et 64 ans;1-Hommes;ND;342
+effectif;5-Non renseigné;;;09-entre 60 et 64 ans;2-Femmes;ND;322
+effectif;5-Non renseigné;;;10- 65 ans ou plus;0-Ensemble;ND;2226
+effectif;5-Non renseigné;;;10- 65 ans ou plus;1-Hommes;ND;1570
+effectif;5-Non renseigné;;;10- 65 ans ou plus;2-Femmes;ND;656
+age_moyen;0-Ensemble;;;;0-Ensemble;39.9;40.2
+age_moyen;0-Ensemble;;;;1-Hommes;44.1;44.4
+age_moyen;0-Ensemble;;;;2-Femmes;37.2;37.5
+age_moyen;1-Libéral;;;;0-Ensemble;ND;46.3
+age_moyen;1-Libéral;;;;1-Hommes;ND;48.6
+age_moyen;1-Libéral;;;;2-Femmes;ND;43.3
+age_moyen;2-Mixte;;;;0-Ensemble;ND;40
+age_moyen;2-Mixte;;;;1-Hommes;ND;41.1
+age_moyen;2-Mixte;;;;2-Femmes;ND;38.9
+age_moyen;3-Salarié hospitalier;;;;0-Ensemble;ND;37.1
+age_moyen;3-Salarié hospitalier;;;;1-Hommes;ND;44.8
+age_moyen;3-Salarié hospitalier;;;;2-Femmes;ND;34.9
+age_moyen;4-Autre Salarié;;;;0-Ensemble;ND;35.8
+age_moyen;4-Autre Salarié;;;;1-Hommes;ND;38.4
+age_moyen;4-Autre Salarié;;;;2-Femmes;ND;34.6
+age_moyen;5-Non renseigné;;;;0-Ensemble;ND;45.2
+age_moyen;5-Non renseigné;;;;1-Hommes;ND;50.4
+age_moyen;5-Non renseigné;;;;2-Femmes;ND;41.5

@@ -2122,7 +2122,8 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 .hf-picto { flex: none; display: block; }
 /* position : le nom masqué reste dans l'onglet, sans élargir la fenêtre au téléphone */
 .hf-pictos { position: relative; display: inline-flex; gap: 4px; align-items: center; color: var(--muted); }
-.hf-rubrique-onglet .hf-pictos { margin-left: 6px; vertical-align: -2px; }
+.hf-rubrique-onglet { display: inline-flex; align-items: center; }
+.hf-rubrique-onglet .hf-pictos { margin-left: 6px; }
 [aria-selected="true"] > .hf-pictos { color: var(--accent); }
 /* fiche : sous le libellé, la largeur est comptée ; la ligne est réservée dans tous les onglets */
 .hf-fiche-onglets .hf-onglet { display: inline-flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 3px; min-height: 49px; }
@@ -2283,3 +2284,22 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 @media (min-width: 1024px) {
   .hf-root .hf-fenetre.large.hf-indicateur-fenetre.hf-flottante { right: auto; left: 24px; top: 72px; width: min(1000px, calc(100vw - 340px - 48px)); height: calc(100vh - 96px); max-height: none; }
 }
+
+/* ---- Pyramide des âges (version 0.87) ---- */
+.hf-root { --g-femmes: #7d5aa0; }
+.hf-root[data-style="editorial"] { --g-femmes: #b094d6; }
+.hf-root[data-style="contraste"] { --g-femmes: #5b2a86; }
+.hf-root[data-style="daltonisme"] { --g-femmes: #b84d00; }
+.hf-svg .g-hommes { fill: var(--g-secu); }
+.hf-svg .g-femmes { fill: var(--g-femmes); }
+.hf-svg .g-texte-hommes { fill: var(--g-secu); }
+.hf-svg .g-texte-femmes { fill: var(--g-femmes); }
+.hf-svg .g-contour { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.hf-pyramide-chiffres { display: flex; flex-wrap: wrap; gap: 4px 28px; margin: 6px 0 10px; font-size: 13px; }
+.hf-pyramide-chiffres strong { font-size: 15px; }
+.hf-pyramide-chiffres .avant { color: var(--muted); }
+.hf-pyramide-chiffres .detail { display: block; font-size: 12px; color: var(--muted); }
+.hf-pyramide-temps { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 0 10px; }
+.hf-pyramide-temps input { flex: 1 1 90px; min-width: 80px; max-width: 420px; min-height: 28px; accent-color: var(--accent); }
+.hf-pyramide-temps output { font-weight: 700; }
+@media (prefers-reduced-motion: no-preference) { .hf-pyramide-svg rect { transition: x .35s ease, width .35s ease; } }

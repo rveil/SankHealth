@@ -23,7 +23,7 @@ export const RUBRIQUES = {
   ondam: [DEFINITION, R('depense_publique', 'Dépense publique', 'contexte', 'graphique'), R('evolution', 'Évolution', 'evolution', 'courbe', 'tableau'), R('vote', 'Voté et réalisé', 'evolution', 'tableau'), SOURCES],
   dcsi: [DEFINITION, R('evolution', 'Évolution', 'evolution', 'courbe', 'tableau'), R('international', 'International', 'comparaisons', 'graphique'), R('par_habitant', 'Par habitant', 'detail', 'tableau'), SOURCES],
   pathologies: [DEFINITION, R('repartition', 'Répartition', 'chiffres', 'graphique'), R('rapprochement', 'Rapprochement ONDAM', 'comparaisons', 'graphique'), R('couts', 'Coûts par patient', 'detail', 'graphique'), SOURCES],
-  professions: [DEFINITION, R('remuneration', 'Rémunération', 'chiffres', 'graphique'), R('demographie', 'Démographie', 'comparaisons', 'carte', 'courbe', 'tableau'), SOURCES],
+  professions: [DEFINITION, R('remuneration', 'Rémunération', 'chiffres', 'graphique'), R('demographie', 'Démographie', 'comparaisons', 'graphique'), R('cartographie', 'Cartographie', 'comparaisons', 'carte', 'courbe', 'tableau'), SOURCES],
   reste_a_charge: [DEFINITION, R('complementaire', 'Part des complémentaires', 'chiffres', 'graphique'), R('distribution', 'Distribution', 'comparaisons', 'graphique'), R('par_poste', 'Par poste', 'detail', 'tableau'), SOURCES],
   importations: [DEFINITION, R('ensemble_biens', 'Ensemble des biens', 'contexte', 'graphique'), R('evolution', 'Évolution', 'evolution', 'graphique', 'tableau'), SOURCES],
   etablissements: [{ ...DEFINITION, visuels: ['schema'] }, R('capacites', 'Capacités', 'chiffres', 'carte', 'courbe', 'tableau'), R('activite', 'Activité', 'detail', 'tableau'), SOURCES],

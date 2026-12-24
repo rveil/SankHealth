@@ -182,7 +182,7 @@ test('navigateur : vues liées de la fenêtre « i » (filtres, carte, courbe, t
     for (const [w, h] of [[1440, 900], [390, 844]]) {
       await t.test(`${w} px`, async () => {
         const { page, journal, contexte } = await ouvrir(env, { viewport: { width: w, height: h }, volet: 'replie', reducedMotion: 'reduce' });
-        await page.goto(env.adresse + '?perimetre=professions&annee=2025&panneau=info-professions&rubrique=demographie');
+        await page.goto(env.adresse + '?perimetre=professions&annee=2025&panneau=info-professions&rubrique=cartographie');
         await page.waitForSelector('.hf-carte svg path');
         const etat = () => page.evaluate(() => ({
           debord: document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -328,7 +328,7 @@ test('navigateur : en densité, l’axe de la courbe ne change pas d’un territ
   if (!env) return;
   try {
     const { page, journal, contexte } = await ouvrir(env, { viewport: { width: 1440, height: 900 }, volet: 'replie', reducedMotion: 'reduce' });
-    await page.goto(env.adresse + '?perimetre=professions&panneau=info-professions&rubrique=demographie');
+    await page.goto(env.adresse + '?perimetre=professions&panneau=info-professions&rubrique=cartographie');
     await page.waitForSelector('.hf-carte svg path');
     const axe = () => page.locator('.hf-carte-courbe svg text').evaluateAll(l => l.filter(t => t.getAttribute('text-anchor') === 'end').map(t => t.textContent));
     for (const indicateur of ['densite', 'effectif']) {
@@ -384,7 +384,7 @@ test('navigateur : « Effectifs » en mode « Ensemble » : camemberts, légende
   if (!env) return;
   try {
     const { page, journal, contexte } = await ouvrir(env, { viewport: { width: 1440, height: 900 }, volet: 'replie', reducedMotion: 'reduce' });
-    await page.goto(env.adresse + '?perimetre=professions&panneau=info-professions&rubrique=demographie');
+    await page.goto(env.adresse + '?perimetre=professions&panneau=info-professions&rubrique=cartographie');
     await page.waitForSelector('.hf-carte svg path');
     assert.equal(await page.locator('[data-carte-indicateur="effectif"]').textContent(), 'Effectifs');
     await page.locator('[data-carte-indicateur="effectif"]').click();

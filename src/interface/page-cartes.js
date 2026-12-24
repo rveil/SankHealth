@@ -1,5 +1,5 @@
 // Page « Cartographie de l'offre de soins » (version 0.83) : vue pleine largeur de index.html, en deux onglets
-// (Professionnels, Établissements), qui reprend les composants des fenêtres « i » Démographie et Capacités
+// (Professionnels, Établissements), qui reprend les composants des fenêtres « i » Cartographie et Capacités
 // (src/interface/carte.js) avec les mêmes propriétés (proprietesCarte, src/interface/indicateur.js). Une vue
 // plutôt qu'une page HTML à part : l'état, l'adresse, les couleurs du diagramme, les sources et la lecture
 // des données restent ceux de l'application, sans second démarrage. Tous les réglages sont dans l'adresse

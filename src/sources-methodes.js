@@ -156,6 +156,13 @@ export const DESCRIPTEURS = {
     const ex = ({ ...(C.exercices || {}), ...(pr.libelles_exercices || {}) })[p[5]] || humaniser(p[5]);
     return { libelle: `${p[4] === 'effectif' ? 'Effectif' : 'Densité pour 100 000 habitants'} : ${pr.libelle} (${ex.toLowerCase()}), ${niv(p[6])}`, annee: null };
   },
+  // Pyramide des âges de la fenêtre « i » des professionnels (version 0.87)
+  demographie: (p, donnees) => {
+    const pr = p[1] === 'professions' ? ((donnees.demographie || {}).professions || [])[+p[2]] : null;
+    if (!pr || p[3] !== 'series') return null;
+    const sp = (pr.specialites || []).find(x => x.id === p[4] && x.id !== 'toutes'), mode = { ensemble: 'ensemble', liberal: 'libéral ou mixte', salarie: 'salarié' }[p[5]] || humaniser(p[5]);
+    return { libelle: `Effectif par âge et par sexe : ${pr.libelle}${sp ? ', ' + sp.libelle.toLowerCase() : ''} (${mode})`, annee: null };
+  },
   // Onglet « Effectifs » des fiches, extension (version 0.78.0) : RPPS, ADELI, Ésane, groupes de cliniques, structures.
   effectifs: (p, donnees) => {
     const X = donnees.effectifs || {};
@@ -229,6 +236,7 @@ export function ongletDe(chemin, donnees = {}) {
     case 'reperes': return p[1] === 'activite_hospitaliere' ? 'etablissements' : 'csbm';
     case 'pathologies': return 'pathologies';
     case 'professions': return p[1] === 'reperes_offreurs' ? 'etablissements' : 'professionnels';
+    case 'demographie': return 'professionnels';
     case 'carte': case 'effectifs': return 'etablissements';
     case 'contexte': return 'indicateurs';
     default: return 'csbm';
@@ -260,7 +268,7 @@ export function verificationsDe(enr) {
 // entre que dans une vue qui la montre (option « secteurs », décision de
 // l'auteur du 13 décembre 2026).
 function enregistrementsDuDiagramme(donnees, { secteurs = false } = {}) {
-  return FICHIERS_CHIFFRES.filter(f => donnees[f] && f !== 'pathologies' && f !== 'contexte' && f !== 'revalorisations' && f !== 'professions' && f !== 'effectifs' && f !== 'reperes' && f !== 'carte' && (secteurs || f !== 'secteurs')).flatMap(f => listerEnregistrements(donnees[f], f));
+  return FICHIERS_CHIFFRES.filter(f => donnees[f] && f !== 'pathologies' && f !== 'contexte' && f !== 'revalorisations' && f !== 'professions' && f !== 'effectifs' && f !== 'reperes' && f !== 'carte' && f !== 'demographie' && (secteurs || f !== 'secteurs')).flatMap(f => listerEnregistrements(donnees[f], f));
 }
 
 // Nom court d'un organisme du registre (« organismes »), sinon son nom.

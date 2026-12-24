@@ -88,3 +88,30 @@ Fichiers du même jeu (« La démographie des professionnels de santé depuis 20
 | `rpps-psychomotriciens-france.csv` | `Psychomotriciens_RPPS2025-2026.xlsx`, sans mode d'exercice (`e582384687fb81497464600a78f81004131ff7ceef770807460ff453ff0073c7`) | `1869e672eca1c4f3df52c8fdcd9fe122a28d2991ec773ee3663ac89ffb8b6ff9` |
 
 Le répertoire ADELI (jusqu'au 1er janvier 2024) et le RPPS (à partir de 2025, pour ces professions) ne comptent pas exactement les mêmes personnes : la série est rompue en 2025, ce que dit le champ de l'onglet. Le RPPS 2025 ne publie pas le mode d'exercice des audioprothésistes (« ND ») ; il ne le publie pas du tout pour les orthoptistes et les psychomotriciens. Les effectifs par mode d'exercice des médecins, chirurgiens-dentistes, sages-femmes, pharmaciens et masseurs-kinésithérapeutes (libéral, mixte, salarié hospitalier, autre salarié) sont lus dans les extraits `demographie-*-2021-2026.csv` ci-dessus (lignes France entière, tous secteurs).
+
+## Pyramides des âges (version 0.87.0)
+
+Dix-huit fichiers du même jeu, téléchargés le 24 décembre 2026 par l'API du catalogue (licence Ouverte v2.0), extraits par `outils/extraire-rpps-ages.py` dans `ages/` : France entière (hors Mayotte pour la Base Tous salariés), tous secteurs d'activité ; feuilles « Effectifs » (par tranche d'âge, sexe, mode d'exercice et, pour les médecins, spécialité) et « Ages moyens » quand elle existe ; toutes les années publiées ; valeurs sans modification (« ND » : non diffusé). Lus par `outils/importer-demographie.mjs`, qui produit `data/demographie.json`.
+
+| Extrait | Fichier source (SHA-256) | SHA-256 de l'extrait |
+|---|---|---|
+| `ages/medecins.csv` | `Médecins RPPS 2012-2026.xlsx` (`16481f22ab583c6426fe3dc8d76b30021b32e2ec8f024a66d275b11999269a08`) | `f8464872c46c5a04b9073be2cf04c69b979235977991f4ff5896ae590cdedcf5` |
+| `ages/dentistes.csv` | `Chirurgiens-dentistes RPPS 2012-2026.xlsx` (`9f00c6d795bd1a02e5b0893ed5605234530b018465288c727d0707b38257d437`) | `6148e777d632d91bed8b4f3f3c75a5b4029047e2a931fca80a62307929af5500` |
+| `ages/pharmaciens.csv` | `Pharmaciens RPPS 2012-2026.xlsx` (`a5a694ea46289ac34c5606bcfe9e077b3f5395e580c7840542b296cbc56e392f`) | `ed4f3b89165d163b6beaf6837f613f65efc5556d718257315fdaca1124ec3db6` |
+| `ages/sages-femmes.csv` | `Sages-femmes RPPS 2012-2026.xlsx` (`65e6cacfd5534e251785800fd6bc85c5747807876d0853a677f927767359293b`) | `825c38ff48c8f245a42b957ec8f1b9751c7329930d996a1d61f60274b87e2d5b` |
+| `ages/kines.csv` | `Kinésithérapeutes RPPS 2017-2026.xlsx` (`eb5f1def7f77eea51f66e872aeed9999085d7f27eda123a7af35947a464749e1`) | `1ad8da9cdf5a049a65e8b11ec398680870bd70d7ad5631f3748e58946898f876` |
+| `ages/pedicures-podologues.csv` | `Pédicures-podologues RPPS 2018-2026.xlsx` (`af004d52bb65121e0569fea5565d4734d08e2af32610ba8527611d111d470342`) | `0b4e17d14c22c5aed5b2dc425b9e245ca8ade0f0c47a6e35e4a7116a8c5f5bb4` |
+| `ages/infirmieres-liberales.csv` | `Infirmières libérales SNDS 2012-2023.xlsx` (`b38f63fa021a0427f2cc791547547b23c0deee85deca8676a4261966f642c6e2`) | `dd72f076f6ff67310f2f4f074e9619edac0d8367398bb33a874526a13eb6d128` |
+| `ages/infirmieres-salariees.csv` | `Infirmières salariées BTS 2013-2023.xlsx` (`2be2b96c0b28d97dd63debbfc207fac55e369acb8ea4e34395df8113feaafdb4`) | `585f243d0f8b191cb0e53f395e514ab738b4bed96c520fbefedc3afe9f821017` |
+| `ages/aides-soignantes.csv` | `Aides-soignantes BTS 2013-2021.xlsx` (`72d092e19a3a359edc6017b37b09dff20f7b19fd1b3fb21ee4ee28dabe5b1bac`) | `01a4f80f4e9d15fd61db13ae4459ce2fb0c6d0556681d95091420449590442b2` |
+| `ages/orthophonistes.csv` | `Orthophonistes_RPPS2025-2026.xlsx` (`73b3a4c99dba927a7bfe70f1e136c4648be8d50b65469169eb86cf31d3d62292`) | `e543eab1204492eea82ec1a6be89665bb3a2b7fc294540323444436e9244a4b7` |
+| `ages/orthoptistes.csv` | `Orthoptistes_RPPS2025-2026.xlsx` (`38963285b7765279955c69303843f9dd83de872b8d08329a4000311fa9d23dbc`) | `ab69c3d9e5e015b358f4106bf9c2533173ab176e117329909d148b413f2af83f` |
+| `ages/ergotherapeutes.csv` | `Ergothérapeutes_RPPS2025-2026.xlsx` (`ca7ade3e71c8a126ad58986d7b38d36773dda15178fc66a46e7e399780b87cc2`) | `28635547d60afb9f447bc477713d8542d77426a76bba653a1094cdf2d15c3668` |
+| `ages/psychomotriciens.csv` | `Psychomotriciens_RPPS2025-2026.xlsx` (`e582384687fb81497464600a78f81004131ff7ceef770807460ff453ff0073c7`) | `dd5c89c1bdd1d24dc64f607a2c2c0e66f4565b3f384d14d33b052712e864cf97` |
+| `ages/manipulateurs-erm.csv` | `Manipulateurs ERM_RPPS2025-2026.xlsx` (`1d7f05c274904243906bfc57ff4558037ce895c1398317cd3e1c87a1e7e6d0e2`) | `d4abd3125b9f41d8193a246b1ef7df5f31428aeb74cc1f872fe90f8c214acd89` |
+| `ages/techniciens-laboratoire.csv` | `Techniciens de laboratoire_RPPS2025-2026.xlsx` (`9bc5f151732d885ad468917f41f2259cc2fe929dbe32cbf1939d000161273035`) | `6033e504018bb9d922e3200aa326874a96b2cf4ba18122f93af0e2b6ac217878` |
+| `ages/audioprothesistes.csv` | `Audioprothésistes_RPPS2025-2026.xlsx` (`01a6b6c08e9a1fd6acdc3e69dbca550a8d69268739fd7d346d840ed8c33c245b`) | `9b9bd5225c108b7ea25e876e7df3a8e3a48f046e9d7478ca8e6e425690cda5d7` |
+| `ages/opticiens-lunetiers.csv` | `Opticiens-lunetiers_RPPS2025-2026.xlsx` (`01f4ba9cac59c1f4d4be712268c0ea8348f55d2e5de1c9f414eb93bd5e6e4422`) | `bf3a0d6d195abb8f6763e78ae14107f1707f1c5dfa4cd9bb16d0cbf6c19376f6` |
+| `ages/appareillage.csv` | `Professionnels de l’appareillage_RPPS2025-2026.xlsx` (`f97206e11c1dc81506fcc92f7377bb368724ab2f78ab673fb3328aff9ad95c53`) | `b247901f24ed1ae768410ed951698bb267393fe9da28fd4d57db83017bf468a4` |
+
+Masseurs-kinésithérapeutes, 2024 : les tranches d'âge publiées totalisent 99 149 personnes pour un effectif de 104 231 ; l'année est écartée de la pyramide. Les fichiers ADELI (2012 à 2024) ne sont pas repris : effectifs limités aux moins de 62 ans, série rompue au passage au RPPS. Les psychologues et les diététiciens, publiés dans le seul ADELI, n'ont donc pas de pyramide.

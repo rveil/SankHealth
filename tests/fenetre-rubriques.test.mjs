@@ -72,9 +72,9 @@ test('fenêtre « i » : rubriques, colonne des indicateurs, accès, lisibilité
         assert.ok(await page.locator('#hf-info-panneau .sources').count(), `${tuile} : sources`);
       }
       // adresse directe et rubrique inconnue (repli sur la première)
-      await page.goto(`${env.adresse}?perimetre=professions&panneau=info-professions&rubrique=demographie`);
+      await page.goto(`${env.adresse}?perimetre=professions&panneau=info-professions&rubrique=cartographie`);
       await page.waitForSelector('.hf-carte');
-      assert.equal(await page.locator('[data-info-rubrique="demographie"]').getAttribute('aria-selected'), 'true');
+      assert.equal(await page.locator('[data-info-rubrique="cartographie"]').getAttribute('aria-selected'), 'true');
       await page.goto(`${env.adresse}?panneau=info-csbm&rubrique=inconnue`);
       await page.getByRole('dialog').waitFor();
       assert.equal(await page.locator('#hf-info-panneau').getAttribute('data-rubrique'), 'definition');

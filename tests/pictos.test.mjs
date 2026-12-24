@@ -28,7 +28,7 @@ test('pictogrammes : fenêtres « i », la déclaration suit le contenu dessiné
         if (vu !== attendu) ecarts.push(`${tuile}/${r.id} : déclaré ${attendu || 'rien'}, dessiné ${vu || 'rien'}`);
         const onglet = page.locator(`[data-info-rubrique="${r.id}"]`);
         if (await pictos(onglet) !== attendu) ecarts.push(`${tuile}/${r.id} : pictogrammes`);
-        if (r.id === 'demographie') assert.equal((await onglet.textContent()).trim(), 'Démographie (carte, courbe et tableau)');
+        if (r.id === 'cartographie') assert.equal((await onglet.textContent()).trim(), 'Cartographie (carte, courbe et tableau)');
       }
     }));
     assert.deepEqual(ecarts, []);

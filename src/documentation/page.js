@@ -104,6 +104,7 @@ try {
   if (document.getElementById('registre')) {
     // carte de la fenêtre « i » (version 0.75.0) : lue à la demande par le site, ici pour le registre
     try { donnees.carte = await lireParHttp()('carte.json'); } catch { /* registre sans la carte */ }
+    try { donnees.demographie = await lireParHttp()('demographie.json'); } catch { /* registre sans la pyramide */ }
     const r = assemblerSourcesMethodes(donnees);
     remplir('decompte', rendreDecompte(r.decompte));
     remplir('registre', rendreRegistre(r.sources));
@@ -122,6 +123,7 @@ try {
   // cartographie des données et plan du site (version 0.80)
   if (document.getElementById('carto-tableau')) {
     try { donnees.carte = donnees.carte || await lireParHttp()('carte.json'); } catch { /* cartographie sans la carte */ }
+    try { donnees.demographie = donnees.demographie || await lireParHttp()('demographie.json'); } catch { /* cartographie sans la pyramide */ }
     const c = assemblerCartographie(donnees);
     remplir('carto-schema', rendreSchema(c));
     remplir('carto-tableau', rendreTableau(c));

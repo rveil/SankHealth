@@ -52,7 +52,7 @@ export function suivreLAdresse(app, prevState) {
   // crée pas d'entrée d'historique : précédent et suivant parcourent les
   // vues (sélection, niveaux de zoom)
   // les réglages des cartes non plus (0.83)
-  if (changes.every(k => k === 'panneau' || k === 'periode' || k === 'rubrique' || k === 'carteProfessions' || k === 'carteEtablissements')) history.replaceState(null, '', q ? '?' + q : location.pathname);
+  if (changes.every(k => k === 'panneau' || k === 'periode' || k === 'rubrique' || k === 'carteProfessions' || k === 'carteEtablissements' || k === 'pyramide')) history.replaceState(null, '', q ? '?' + q : location.pathname);
   else history.pushState(null, '', q ? '?' + q : location.pathname);
 }
 
