@@ -43,15 +43,14 @@
       "id": "demo",
       "type": "demo",
       "titre": "Démo générale",
-      "resume": "L’outil en treize vues : qui paie, qui est payé, la fiche d’un bloc, le zoom, l’ONDAM et ses écarts, la fenêtre d’un indicateur, les pathologies, les métiers, la comparaison d’années, la cartographie de l’offre, la recherche et le partage.",
+      "resume": "L’outil en treize vues commentées : lire le diagramme, ouvrir une fiche, zoomer, changer de périmètre, comparer, cartographier, chercher et partager.",
       "etapes": [
         {
           "titre": "Vue d’ensemble",
           "etat": {},
           "cible": "annees",
           "commande": "Choisissez une autre année au-dessus du diagramme : tous les montants suivent, y compris dans ces textes.",
-          "texte": "La consommation de soins et de biens médicaux (CSBM) atteint {csbm} en {annee}{provisoire}, soit environ {csbm_hab} par habitant et {csbm_pib} du PIB. Le diagramme se lit de gauche à droite : qui paie, qui soigne, à quoi sert l’argent. Plus un flux est épais, plus le montant est élevé ; les hachures signalent une estimation.",
-          "texte_a_valider": true
+          "texte": "La consommation de soins et de biens médicaux (CSBM) atteint {csbm} en {annee}{provisoire}, soit environ {csbm_hab} par habitant et {csbm_pib} du PIB. Le diagramme se lit de gauche à droite : qui paie, qui soigne, à quoi sert l’argent. Plus un flux est épais, plus le montant est élevé ; les hachures signalent une estimation."
         },
         {
           "titre": "Qui paie",
@@ -63,8 +62,7 @@
           },
           "cible": "couleur-amont",
           "commande": "Le menu « Couleur des flux » ; sur « Amont », chaque flux prend la couleur de celui qui paie.",
-          "texte": "La Sécurité sociale, l’État et les collectivités financent {secu} de la CSBM ({secu_part}), les organismes complémentaires {amc} ({amc_part}) et les ménages {menages} ({menages_part}), c’est-à-dire le reste à charge. La Sécurité sociale est ici décomposée en régimes ; le régime général finance l’essentiel ({amo_rg}).",
-          "texte_a_valider": true
+          "texte": "La Sécurité sociale, l’État et les collectivités financent {secu} de la CSBM ({secu_part}), les organismes complémentaires {amc} ({amc_part}) et les ménages {menages} ({menages_part}), c’est-à-dire le reste à charge. La Sécurité sociale est ici décomposée en régimes ; le régime général finance l’essentiel ({amo_rg})."
         },
         {
           "titre": "Qui est payé, et à quoi sert l’argent",
@@ -73,8 +71,7 @@
           },
           "cible": "noeud:agg_es_pub",
           "commande": "Cliquez sur un bloc du diagramme, ici « Hôpitaux publics » : ses flux ressortent et sa fiche s’ouvre.",
-          "texte": "Les hôpitaux publics reçoivent {hop_pub}, soit {hop_pub_part} de la CSBM ; les médecins libéraux {med} et les pharmacies {pharma}. Sur l’ensemble de la CSBM, {salaires} vont aux salaires, {revenus} aux revenus libéraux et {biens} aux achats de biens : cette colonne est estimée à partir des comptes des offreurs.",
-          "texte_a_valider": true
+          "texte": "Les hôpitaux publics reçoivent {hop_pub}, soit {hop_pub_part} de la CSBM ; les médecins libéraux {med} et les pharmacies {pharma}. Sur l’ensemble de la CSBM, {salaires} vont aux salaires, {revenus} aux revenus libéraux et {biens} aux achats de biens : cette colonne est estimée à partir des comptes des offreurs."
         },
         {
           "titre": "La fiche d’un bloc",
@@ -83,8 +80,7 @@
           },
           "cible": "fiche-onglets",
           "commande": "Ouvrez l’onglet « Évolution » : la courbe du bloc et sa croissance annuelle moyenne.",
-          "texte": "Chaque bloc a sa fiche, rangée en onglets ; ici, les médecins libéraux ({med}). Les pictogrammes annoncent ce que chaque onglet contient : graphique, courbe ou tableau. Chaque montant porte son statut : officiel, calculé ou estimé.",
-          "texte_a_valider": true
+          "texte": "Chaque bloc a sa fiche, rangée en onglets ; ici, les médecins libéraux ({med}). Les pictogrammes annoncent ce que chaque onglet contient : graphique, courbe ou tableau. Chaque montant porte son statut : officiel, calculé ou estimé."
         },
         {
           "titre": "Zoomer sur un bloc",
@@ -95,8 +91,7 @@
           },
           "cible": "ariane",
           "commande": "Cliquez une seconde fois sur un bloc pour zoomer ; la bande bleue rappelle le chemin parcouru et permet de remonter.",
-          "texte": "Le zoom sur les médecins libéraux ne garde que leurs flux et les décompose : généralistes ({mg}) et spécialistes ({ms}), puis chaque spécialité. Une case les présente aussi par secteur conventionnel : secteur 1 ({med_s1}), secteur 2 avec Optam ({med_s2o}) ou sans ({med_s2n}), estimés.",
-          "texte_a_valider": true
+          "texte": "Le zoom sur les médecins libéraux ne garde que leurs flux et les décompose : généralistes ({mg}) et spécialistes ({ms}), puis chaque spécialité. Une case les présente aussi par secteur conventionnel : secteur 1 ({med_s1}), secteur 2 avec Optam ({med_s2o}) ou sans ({med_s2n}), estimés."
         },
         {
           "titre": "L’ONDAM et ses écarts",
@@ -111,8 +106,7 @@
               "href": "ecarts.html"
             }
           ],
-          "texte": "L’ONDAM réalisé ({ondam}) suit les dépenses des régimes obligatoires d’assurance maladie : il comprend des postes absents de la CSBM, comme les indemnités journalières ({ij}). Chaque écart est affiché sous son nom et expliqué dans « Écarts et incohérences ». La dépense courante au sens international (DCSi, {dcsi}) est plus large encore.",
-          "texte_a_valider": true
+          "texte": "L’ONDAM réalisé ({ondam}) suit les dépenses des régimes obligatoires d’assurance maladie : il comprend des postes absents de la CSBM, comme les indemnités journalières ({ij}). Chaque écart est affiché sous son nom et expliqué dans « Écarts et incohérences ». La dépense courante au sens international (DCSi, {dcsi}) est plus large encore."
         },
         {
           "titre": "La fenêtre d’un indicateur",
@@ -123,8 +117,7 @@
           },
           "cible": "info-rubriques",
           "commande": "Changez d’onglet : « Voté et réalisé » rapproche l’objectif voté du montant constaté.",
-          "texte": "Le « i » de chaque indicateur ouvre sa fenêtre : ce qu’il comprend, ses graphiques, son évolution, ses sources. Ici, l’ONDAM depuis {annee_debut}, en courbe et en tableau, jusqu’à {ondam} en {annee}. La liste des indicateurs mène aux autres, dont le reste à charge, les importations et les établissements.",
-          "texte_a_valider": true
+          "texte": "Le « i » de chaque indicateur ouvre sa fenêtre : ce qu’il comprend, ses graphiques, son évolution, ses sources. Ici, l’ONDAM depuis {annee_debut}, en courbe et en tableau, jusqu’à {ondam} en {annee}. La liste des indicateurs mène aux autres, dont le reste à charge, les importations et les établissements."
         },
         {
           "titre": "Les dépenses par pathologie",
@@ -133,8 +126,7 @@
           },
           "cible": "perimetre-pathologies",
           "commande": "La case « Pathologies » ouvre cette vue ; son « i » montre les pathologies les plus coûteuses.",
-          "texte": "La cartographie de l’Assurance Maladie répartit {patho_total} de dépenses remboursées en {annee_patho} entre groupes de pathologies : {patho_tete} en représentent {patho_tete_part}. Son champ diffère de celui de la CSBM et de l’ONDAM : ses montants ne s’additionnent pas aux leurs.",
-          "texte_a_valider": true
+          "texte": "La cartographie de l’Assurance Maladie répartit {patho_total} de dépenses remboursées en {annee_patho} entre groupes de pathologies : {patho_tete} en représentent {patho_tete_part}. Son champ diffère de celui de la CSBM et de l’ONDAM : ses montants ne s’additionnent pas aux leurs."
         },
         {
           "titre": "La rémunération par métier",
@@ -143,8 +135,7 @@
           },
           "cible": "perimetre-professions",
           "commande": "La case « Professionnels » ouvre cette vue ; un clic sur un métier donne ses effectifs et ses revenus.",
-          "texte": "Cette vue répartit par métier les salaires bruts et les revenus libéraux issus de la CSBM, soit {prof_total}, que le professionnel exerce à l’hôpital, en clinique ou en ville. Une partie de cette répartition est estimée.",
-          "texte_a_valider": true
+          "texte": "Cette vue répartit par métier les salaires bruts et les revenus libéraux avant cotisations issus de la CSBM, soit {prof_total}, que le professionnel exerce à l’hôpital, en clinique ou en ville. Une partie de cette répartition est estimée."
         },
         {
           "titre": "Comparer deux années",
@@ -154,8 +145,7 @@
           "cible": "comparer",
           "commande": "La liste « Comparer à » choisit l’année de référence.",
           "texte_si_debut": "{annee} est l’année de départ de la série : la CSBM atteint {csbm}, soit environ {csbm_hab} par habitant. Choisissez une autre année pour voir son évolution et l’écart de chaque poste.",
-          "texte": "Entre {annee_debut} et {annee}, la CSBM passe de {csbm_debut} à {csbm}, soit {evol_csbm_pct} en euros courants. L’écart de chaque poste s’affiche entre parenthèses, et la couleur des flux dit s’il croît plus ou moins vite que les prix.",
-          "texte_a_valider": true
+          "texte": "Entre {annee_debut} et {annee}, la CSBM passe de {csbm_debut} à {csbm}, soit {evol_csbm_pct} en euros courants. L’écart de chaque poste s’affiche entre parenthèses, et la couleur des flux dit s’il croît plus ou moins vite que les prix."
         },
         {
           "titre": "La cartographie de l’offre",
@@ -164,16 +154,14 @@
           },
           "cible": "cartes-onglets",
           "commande": "Passez de « Professionnels » à « Établissements », puis cliquez sur un territoire : sa courbe et son tableau s’affichent.",
-          "texte": "Cette page montre où exercent les professionnels de santé et où se trouvent les établissements, par département ou par région : effectifs, densité, lits et places, et leur évolution. Ce sont des personnes et des capacités, pas des montants.",
-          "texte_a_valider": true
+          "texte": "Cette page montre où exercent les professionnels de santé et où se trouvent les établissements, par département ou par région : effectifs, densité, lits et places, et leur évolution."
         },
         {
           "titre": "Chercher, ou suivre un thème",
           "etat": {},
           "cible": "explorer-bouton",
           "commande": "Cliquez sur « Explorer », ou appuyez sur la touche « / » : la démo s’arrête et la recherche s’ouvre.",
-          "texte": "« Explorer » cherche un financeur, une profession, un organisme ou une question, et y répond avec les données : par exemple, que reste-t-il à la charge des ménages ? {menages} en {annee}. Juste à côté, « Thèmes » propose des parcours commentés : ONDAM, médecins, hôpital, pathologies, destinations, fonctionnalités.",
-          "texte_a_valider": true
+          "texte": "« Explorer » cherche un financeur, une profession, un organisme ou une question, et y répond avec les données : par exemple, que reste-t-il à la charge des ménages ? {menages} en {annee}. Juste à côté, « Thèmes » propose des parcours commentés : ONDAM, médecins, hôpital, pathologies, destinations, fonctionnalités."
         },
         {
           "titre": "Partager et vérifier",
@@ -194,11 +182,9 @@
               "href": "guide.html"
             }
           ],
-          "texte": "Chaque vue a son lien, qui rouvre exactement ce que vous voyez : ici, {csbm} en {annee}. Les pages de documentation donnent les sources, les méthodes et ce qui ne se rapproche pas. À vous de jouer : « Explorer » pour une recherche, « Thèmes » pour un parcours.",
-          "texte_a_valider": true
+          "texte": "Chaque vue a son lien, qui rouvre exactement ce que vous voyez : ici, {csbm} en {annee}. Les pages de documentation donnent les sources, les méthodes et les écarts non expliqués. Pour continuer : « Explorer » pour une recherche, « Thèmes » pour un parcours."
         }
-      ],
-      "resume_a_valider": true
+      ]
     },
     {
       "id": "parcours-ondam",

@@ -6,12 +6,14 @@ Reconstitué à partir de l'historique git. La version courante est dans `data/s
 
 Pictogrammes sur les onglets, démo élargie et état de la démo visible (demandes de l’auteur).
 
-- **Pictogrammes** : dans les fenêtres « i » et dans la fiche, chaque onglet annonce ce qu’il contient (carte, courbe, graphique, schéma, tableau), avant de l’ouvrir ; un test compare l’annonce au contenu dessiné.
+- **Pictogrammes** : dans les fenêtres « i » et dans la fiche, chaque onglet annonce ce qu’il contient (carte, courbe, graphique, schéma, tableau), avant de l’ouvrir ; les cartes ont pour pictogramme la silhouette de la France ; un test compare l’annonce au contenu dessiné.
 - **Démo générale** : treize vues au lieu de huit, textes raccourcis ; elle montre en plus la fiche et ses onglets, la fenêtre d’un indicateur, les métiers, la cartographie de l’offre et la recherche ; barre d’avancement sur la carte de lecture.
 - **Démo en cours** : son bouton passe en bleu, avec une croix qui la quitte ; ouvrir « Explorer », « Thèmes », « Cartographie de l’offre » ou la vidéo y met fin, comme la touche « / ».
+- **En-tête** : « Thèmes » passe avant « Explorer ».
 - **Page des cartes** : « Retour au diagramme » à droite, à la place du bouton qui ouvre la page.
-- **Tests** : NNN.
-- **À valider par l’auteur** : textes des treize étapes de la démo et son résumé ; paragraphe du Guide sur les pictogrammes. Voix des plans 9 et 10 de la vidéo à enregistrer.
+- **Tests** : 989.
+- **Relecture** : les quinze textes nouveaux sont validés par l’auteur ; plus aucun texte en attente.
+- **À valider par l’auteur** : rien pour cette version. Voix des plans 9 et 10 de la vidéo à enregistrer.
 
 ## 0.85.0 — 24 décembre 2026
 
