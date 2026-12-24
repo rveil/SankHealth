@@ -599,7 +599,6 @@
           "le médico-social (EHPAD, établissements pour personnes handicapées)"
         ],
         "schema_statuts": {
-          "a_valider": true,
           "titre": "Statut juridique et tarifs : deux découpages qui se croisent",
           "invite": "Survolez ou touchez une zone ou un titre pour lire sa définition. Les lignes donnent le statut juridique ; les colonnes, l’échelle tarifaire ; les couleurs, le bloc du diagramme.",
           "vide": "Aucun",
@@ -758,7 +757,6 @@
     }
   },
   "cartes": {
-    "a_valider": true,
     "titre": "Carte de l’offre de soins",
     "chapeau": "Où exercent les professionnels de santé et où se trouvent les établissements : des effectifs de personnes et des capacités en lits et places, pas des montants en euros."
   },

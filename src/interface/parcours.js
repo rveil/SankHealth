@@ -154,11 +154,12 @@ export function FenetreParcours({ app, fermer }) {
 
 // La pastille recouvre-t-elle une commande (bouton, lien, liste, case) autre que la commande désignée ?
 const COMMANDES = 'button, a[href], select, input, [role="button"], [role="tab"]';
-function recouvreCommande(p, cible, haut = false) {
+function recouvreCommande(p, cible) {
   if (!p) return false;
-  // zone balayée par la pastille animée : elle oscille de 6 px en s'éloignant de la commande
+  // zone balayée par la pastille animée : elle oscille de 6 px, et la mesure tombe à un moment quelconque de
+  // l'oscillation ; 6 px de part et d'autre couvrent toutes ses positions (version 0.83)
   const b = p.getBoundingClientRect();
-  const r = { left: b.left, right: b.right, top: b.top - (haut ? 6 : 0), bottom: b.bottom + (haut ? 0 : 6) };
+  const r = { left: b.left, right: b.right, top: b.top - 6, bottom: b.bottom + 6 };
   if (r.left < 2 || r.right > innerWidth - 2) return true;
   // points répartis sur la pastille (4 colonnes, 3 rangées) : une petite commande ne passe pas entre eux
   for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) {
@@ -223,7 +224,7 @@ export class Repere extends Component {
     // d'elle (diagramme redessiné, bandeau ajouté) et qu'elle recouvre désormais une commande
     if (cle === this.cle) {
       this.images = (this.images || 0) + 1;
-      if (this.images % 20 || !recouvreCommande(b.querySelector('.hf-fleche-texte'), el, b.classList.contains('haut'))) return;
+      if (this.images % 20 || !recouvreCommande(b.querySelector('.hf-fleche-texte'), el)) return;
     }
     this.cle = cle;
     b.style.display = 'block';
@@ -248,7 +249,7 @@ export class Repere extends Component {
       b.classList.toggle('haut', cote);
       b.style.setProperty('--decalage', base + d + 'px');
       b.style.setProperty('--ecart', e + 'px');
-      if (!recouvreCommande(b.querySelector('.hf-fleche-texte'), el, cote)) return;
+      if (!recouvreCommande(b.querySelector('.hf-fleche-texte'), el)) return;
     }
     b.classList.toggle('haut', haut);
     b.style.setProperty('--decalage', base + 'px');
