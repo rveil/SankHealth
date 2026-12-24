@@ -1,6 +1,6 @@
 # Relecture des textes à valider
 
-Document de relecture de la version 0.82.1, produit par `node outils/relecture.mjs --ecrire` à partir des marques du site (données `a_valider`, `libelle_a_valider`, `sous_titre_a_valider`, `<champ>_a_valider` ; pages `data-a-valider` et notes « texte provisoire »). 4 passages.
+Document de relecture de la version 0.82.1, produit par `node outils/relecture.mjs --ecrire` à partir des marques du site (données `a_valider`, `libelle_a_valider`, `sous_titre_a_valider`, `<champ>_a_valider` ; pages `data-a-valider` et notes « texte provisoire »). 6 passages.
 
 Mode d’emploi :
 
@@ -30,7 +30,24 @@ Correction :
 ```correction
 ```
 
-### 2. Fenêtre « i » etablissements, schema_statuts
+### 2. Fenêtre « i » professions, carte
+
+<!-- relecture {"f":"data/textes.json","p":["bandeau","tuiles","professions","carte"],"m":"bornes_a_valider"} -->
+Emplacement : `data/textes.json` › `bandeau.tuiles.professions.carte` (marque `bornes_a_valider`)
+
+- [ ] validé
+
+**`bornes`**
+
+<!-- champ ["bornes"] -->
+> Pour que quelques valeurs extrêmes n’écrasent pas les autres, le dégradé est borné entre le cinquième et le quatre-vingt-quinzième centile des départements (pour la tendance, symétriquement autour du centre) ; au-delà, la couleur sature. La même échelle sert aux régions : une couleur a le même sens aux deux découpages. En densité, la courbe garde le même axe quel que soit le territoire choisi ; en effectifs, elle montre les nombres du territoire choisi, sur un axe à sa mesure qui part de zéro. La valeur exacte de chaque territoire s’affiche au survol et dans le tableau.
+
+Correction :
+
+```correction
+```
+
+### 3. Fenêtre « i » etablissements, schema_statuts
 
 <!-- relecture {"f":"data/textes.json","p":["bandeau","tuiles","etablissements","schema_statuts"],"m":"a_valider"} -->
 Emplacement : `data/textes.json` › `bandeau.tuiles.etablissements.schema_statuts` (marque `a_valider`)
@@ -477,7 +494,7 @@ Correction :
 ```correction
 ```
 
-### 3. Fenêtre « i » etablissements, carte
+### 4. Fenêtre « i » etablissements, carte
 
 <!-- relecture {"f":"data/textes.json","p":["bandeau","tuiles","etablissements","carte"],"m":"lecture_a_valider"} -->
 Emplacement : `data/textes.json` › `bandeau.tuiles.etablissements.carte` (marque `lecture_a_valider`)
@@ -494,9 +511,26 @@ Correction :
 ```correction
 ```
 
+### 5. Fenêtre « i » etablissements, carte
+
+<!-- relecture {"f":"data/textes.json","p":["bandeau","tuiles","etablissements","carte"],"m":"bornes_a_valider"} -->
+Emplacement : `data/textes.json` › `bandeau.tuiles.etablissements.carte` (marque `bornes_a_valider`)
+
+- [ ] validé
+
+**`bornes`**
+
+<!-- champ ["bornes"] -->
+> Pour que quelques valeurs extrêmes n’écrasent pas les autres, le dégradé est borné entre le cinquième et le quatre-vingt-quinzième centile des départements ; au-delà, la couleur sature ; la même échelle sert aux régions. La courbe garde le même axe quel que soit le territoire choisi ; en nombre d’établissements et en lits et places, elle montre les nombres du territoire choisi, sur un axe à sa mesure qui part de zéro. La valeur exacte de chaque territoire s’affiche au survol et dans le tableau.
+
+Correction :
+
+```correction
+```
+
 ## Autres textes
 
-### 4. data/textes.json › cartes
+### 6. data/textes.json › cartes
 
 <!-- relecture {"f":"data/textes.json","p":["cartes"],"m":"a_valider"} -->
 Emplacement : `data/textes.json` › `cartes` (marque `a_valider`)

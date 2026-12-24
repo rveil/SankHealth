@@ -8,7 +8,7 @@
 // Entrée pour le choisir), la légende donne les bornes des classes, et des
 // tableaux équivalents suivent la carte et la courbe.
 
-import { Component } from 'preact';
+import { Component, createRef } from 'preact';
 import { html } from './html.js';
 import { lireParHttp } from '../donnees.js';
 import { couleursDesBlocs } from '../etablissements.js';
@@ -30,30 +30,29 @@ export const chargerCarte = () => (promesse = promesse || lireParHttp()('carte.j
 
 
 // Courbe France entière (et territoire choisi), en SVG simple, avec tableau équivalent dans la figure parente.
-function Courbe({ d, couleurs }) {
+function DessinCourbe({ d, couleurs, largeur: L = 420 }) {
   // sous-ensembles (0.83) : une courbe par mode d'exercice ou par catégorie, sous la courbe noire de l'ensemble ;
-  // avec un territoire choisi, ce sont les siens, et l'ensemble de la France entière passe en pointillé
+  // avec un territoire choisi, ce sont les siens. Densité : l'ensemble de la France entière en pointillé, pour
+  // comparaison ; nombres (nombresDuTerritoire, src/carte.js) : le territoire seul, en vrais nombres
   const c = d.courbe, sous = (c.sous || []).filter(s => s.points.length);
   const avecT = !!(c.territoire && c.territoire.points.length), ens = c.nomEnsemble || 'Ensemble';
-  const series = [{ id: 'france', nom: sous.length ? (avecT ? `France entière (${ens.toLowerCase()})` : ens) : 'France entière', points: c.france }];
+  const seulT = avecT && !!c.nombresDuTerritoire;
+  const series = seulT ? [] : [{ id: 'france', nom: sous.length ? (avecT ? `France entière (${ens.toLowerCase()})` : ens) : 'France entière', points: c.france }];
   if (avecT) series.push({ id: 'territoire', nom: sous.length ? ens : c.territoire.nom, points: c.territoire.points });
   series.push(...sous.map(s => ({ ...s, sous: true })));
   const tous = series.flatMap(s => s.points);
   if (!tous.length) return html`<p class="hf-graphique-note">Aucune valeur publiée pour cette période.</p>`;
-  // l'effectif national écrase celui d'un territoire : la courbe passe alors en base 100
-  const base100 = c.indicateur === 'effectif' && avecT;
-  // en base 100, une série partie de zéro n'a pas d'indice
-  if (base100) for (let i = series.length - 1; i >= 0; i--) if (!(series[i].points[0] && series[i].points[0].valeur > 0)) series.splice(i, 1);
-  const val = (s, p) => (base100 ? 100 * p.valeur / s.points[0].valeur : p.valeur);
+  const val = (s, p) => p.valeur;
   const vs = series.flatMap(s => s.points.map(p => val(s, p)));
-  const L = 420, H = 170, dr = 18, h = 12, b = 24;
+  // L : largeur réelle en pixels (Courbe la mesure), pour que les étiquettes gardent la taille du texte de légende
+  const H = Math.round(Math.min(280, Math.max(170, L * 0.42))), dr = 18, h = 12, b = 24;
   // axe : graduations rondes qui englobent les données (depuis zéro pour les nombres d'établissements)
   // bornes communes à tous les territoires (Professionnels, 0.81) : le territoire choisi ne change pas l'axe
   const [bmin, bmax] = c.bornes || [Math.min(...vs), Math.max(...vs)];
-  const graduations = graduationsRondes(d.courbeDepuisZero ? 0 : Math.min(bmin, ...vs), Math.max(bmax, ...vs));
+  const graduations = graduationsRondes(d.courbeDepuisZero ? 0 : Math.min(bmin, ...vs), Math.max(bmax, ...vs), seulT);
   const min = graduations[0], max = graduations[graduations.length - 1], pasGrad = graduations[1] - graduations[0];
-  // marge gauche à la mesure des étiquettes (« 300 000 » au téléphone, où le texte est plus grand) : 9 unités par signe
-  const g = Math.max(46, 14 + 9 * Math.max(...graduations.map(v => formaterGraduation(v, pasGrad).length)));
+  // marge gauche à la mesure des étiquettes (« 300 000 ») : 7 pixels par signe à 12 px
+  const g = Math.max(36, 14 + 7 * Math.max(...graduations.map(v => formaterGraduation(v, pasGrad).length)));
   const a0 = d.debut, a1 = d.fin;
   const x = a => g + (a1 === a0 ? (L - g - dr) / 2 : (a - a0) * (L - g - dr) / (a1 - a0));
   const y = v => h + (max - v) * (H - h - b) / (max - min);
@@ -62,15 +61,15 @@ function Courbe({ d, couleurs }) {
   const coulDe = s => (s.sous ? couleurs[s.id] || 'var(--muted)' : s.id === 'france' || sous.length ? 'var(--ink)' : couleurs.mode);
   const tirets = s => s.id === 'france' && avecT;
   // l'ensemble, plus épais que ses sous-ensembles, se distingue même d'une teinte foncée
-  const largeur = s => (s.sous ? 1.8 : sous.length && !tirets(s) ? 3 : s.id === 'france' ? 2 : 2.5);
-  const unite = (base100 ? `base 100 ${d.dateDebut}` : c.indicateur === 'effectif' ? (d.uniteNombre || 'personnes') : (d.uniteDensite || 'pour 100 000 habitants')) + (d.situation === 'fin_annee' ? ', en fin d’année' : ', au 1er janvier');
+  const epaisseur = s => (s.sous ? 1.8 : sous.length && !tirets(s) ? 3 : s.id === 'france' ? 2 : 2.5);
+  const unite = (c.indicateur === 'effectif' ? (d.uniteNombre || 'personnes') : (d.uniteDensite || 'pour 100 000 habitants')) + (d.situation === 'fin_annee' ? ', en fin d’année' : ', au 1er janvier');
   return html`<div class="hf-carte-courbe">
     <svg viewBox=${`0 0 ${L} ${H}`} role="img" aria-label=${`Courbe ${c.indicateur === 'effectif' ? 'des effectifs' : 'de la densité'} (${unite}), ${series.map(s => s.nom).join(' et ')}, de ${d.debut} à ${d.fin}`}>
       ${graduations.map(v => html`<g key=${v}><line x1=${g} x2=${L - dr} y1=${y(v)} y2=${y(v)} class="grille" /><text x=${g - 6} y=${y(v) + 4} text-anchor="end">${formaterGraduation(v, pasGrad)}</text></g>`)}
       ${annees.map(a => html`<text key=${a} x=${x(a)} y=${H - 8} text-anchor="middle">${a}</text>`)}
       ${d.ruptures.filter(r => r.annee > d.debut && r.annee <= d.fin).map(r => html`<line key=${'r' + r.annee} class="rupture" x1=${x(r.annee - 0.5)} x2=${x(r.annee - 0.5)} y1=${h} y2=${H - b}><title>${r.texte}</title></line>`)}
       ${series.map(s => html`<g key=${s.id} data-serie=${s.id}>
-        <polyline fill="none" stroke=${coulDe(s)} stroke-width=${largeur(s)} stroke-dasharray=${tirets(s) ? '5 3' : ''} points=${s.points.map(p => `${x(p.annee)},${y(val(s, p))}`).join(' ')} />
+        <polyline fill="none" stroke=${coulDe(s)} stroke-width=${epaisseur(s)} stroke-dasharray=${tirets(s) ? '5 3' : ''} points=${s.points.map(p => `${x(p.annee)},${y(val(s, p))}`).join(' ')} />
         ${s.points.map(p => html`<circle key=${p.annee} cx=${x(p.annee)} cy=${y(val(s, p))} r="3" fill=${coulDe(s)}><title>${s.sous && avecT ? `${c.territoire.nom}, ${s.nom.toLowerCase()}` : s.nom}, ${dateSituation(p.annee, d.situation)} : ${formaterValeur(p.valeur, c.indicateur)}</title></circle>`)}
       </g>`)}
     </svg>
@@ -79,6 +78,19 @@ function Courbe({ d, couleurs }) {
       <li class="hf-carte-unite">${unite}</li>
     </ul>
   </div>`;
+}
+
+// La courbe se dessine à la largeur de son conteneur (fenêtre « i » ou page des cartes, 0.83) : une unité du
+// dessin vaut un pixel, les étiquettes de l'axe gardent la taille du texte de légende
+class Courbe extends Component {
+  constructor(props) { super(props); this.ref = createRef(); this.state = { largeur: 420 }; }
+  componentDidMount() {
+    const mesurer = () => { const l = this.ref.current && Math.round(this.ref.current.clientWidth); if (l && Math.abs(l - this.state.largeur) > 2) this.setState({ largeur: Math.max(260, l) }); };
+    mesurer();
+    if (typeof ResizeObserver !== 'undefined') { this.obs = new ResizeObserver(mesurer); this.obs.observe(this.ref.current); }
+  }
+  componentWillUnmount() { if (this.obs) this.obs.disconnect(); }
+  render(props, { largeur }) { return html`<div class="hf-carte-courbe-cadre" ref=${this.ref}><${DessinCourbe} ...${props} largeur=${largeur} /></div>`; }
 }
 
 export class CarteProfessions extends Component {
