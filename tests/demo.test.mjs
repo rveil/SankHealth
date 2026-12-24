@@ -145,8 +145,7 @@ test('démo : fiche au-dessus de la carte, renvois vers les pages du site, flèc
       await page.locator('body').click({ position: { x: 5, y: 5 } });
       await page.keyboard.press('ArrowRight');
       await page.waitForFunction(n => new URLSearchParams(location.search).get('etape') === String(n + 1), etapeFiche);
-      assert.equal(p().get('entite'), 'agg_med', 'étape suivante : le zoom sur les médecins libéraux');
-      assert.equal(p().get('isoler'), '1');
+      assert.equal(p().get('entite'), 'agg_med', 'étape suivante : la fiche des médecins libéraux');
       await page.keyboard.press('ArrowLeft');
       await page.waitForFunction(n => new URLSearchParams(location.search).get('etape') === String(n), etapeFiche);
       // Échap ferme la fiche et désélectionne le bloc ; la démo reste ouverte
@@ -195,7 +194,7 @@ test('démo : fiche au-dessus de la carte, renvois vers les pages du site, flèc
       await page.waitForSelector('[data-noeud]');
       // boutons de l'en-tête, de gauche à droite (version 0.69.0) ; « Vidéo de présentation » en tête quand une vidéo est déclarée (version 0.73.1)
       const noms = await page.locator('.hf-entrees button').evaluateAll(l => l.map(b => b.getAttribute('aria-label') || b.innerText.trim()));
-      assert.deepEqual(noms, [...(videoDisponible() ? ['Vidéo de présentation'] : []), 'Démo', 'Explorer', 'Thèmes', 'Cartes'] /* 1 280 px : forme courte */);
+      assert.deepEqual(noms, [...(videoDisponible() ? ['Vidéo de présentation'] : []), 'Démo', 'Thèmes', 'Explorer', 'Cartes'] /* 1 280 px : forme courte */);
       await page.getByRole('button', { name: 'Thèmes', exact: true }).click();
       const choix = page.getByRole('dialog', { name: 'Parcours thématiques' });
       await choix.waitFor();
@@ -312,4 +311,68 @@ test('démo : accessibilité (axe-core, WCAG 2.1 AA) de chaque étape, dans les 
   } finally {
     await env.fermer();
   }
+});
+
+test('démo en cours : bouton en bleu avec une croix ; « Explorer », « Thèmes », la cartographie, la vidéo et « / » y mettent fin ; fenêtre « i » et page des cartes', { skip: SAUT, timeout: 180000 }, async t => {
+  const env = await demarrer(t);
+  if (!env) return;
+  try {
+    for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+      const { page, contexte, journal } = await ouvrir(env, { volet: 'replie', viewport });
+      const carte = page.locator('.hf-carte-parcours'), bouton = page.locator('.hf-demo-bouton');
+      const fond = sel => page.locator(sel).evaluate(e => getComputedStyle(e).backgroundColor);
+      const params = () => new URL(page.url()).searchParams;
+      await page.goto(env.adresse); await page.waitForSelector('[data-noeud]');
+      assert.equal(await bouton.getAttribute('aria-pressed'), 'false');
+      const bleu = videoDisponible() ? await fond('.hf-video-bouton') : null;
+      const fins = [['.hf-explorer-bouton', () => page.locator('.hf-explorer').waitFor()], ['.hf-thematiques-bouton', () => page.getByRole('dialog', { name: 'Parcours thématiques' }).waitFor()],
+        ['.hf-cartes-bouton', () => page.locator('.hf-page-cartes').waitFor()], ...(videoDisponible() ? [['.hf-video-bouton', () => page.getByRole('dialog').waitFor()]] : []), ['/', () => page.locator('.hf-explorer').waitFor()]];
+      for (const [sel, ouvert] of fins) {
+        await page.goto(env.adresse); await page.waitForSelector('[data-noeud]');
+        await bouton.click(); await carte.waitFor();
+        assert.equal(await bouton.getAttribute('aria-pressed'), 'true');
+        await page.mouse.move(2, 2);
+        if (bleu) { assert.equal(await fond('.hf-demo-bouton'), bleu); assert.notEqual(await fond('.hf-video-bouton'), bleu, 'un seul bouton en bleu'); }
+        if (sel === '/') { await page.locator('body').click({ position: { x: 3, y: 3 } }); await page.keyboard.press('/'); } else await page.locator(sel).click();
+        await ouvert();
+        assert.equal(await carte.count(), 0, `${sel} : la démo est terminée`);
+        assert.equal(params().get('parcours'), null, sel);
+        assert.equal(await bouton.getAttribute('aria-pressed'), 'false');
+      }
+      // le bouton actif quitte la démo
+      await page.goto(env.adresse + '?demo=1'); await carte.waitFor();
+      await bouton.click();
+      assert.equal(await carte.count(), 0);
+      // un parcours thématique : « Thèmes » en bleu
+      await page.goto(env.adresse + '?parcours=parcours-ondam&etape=1'); await carte.waitFor();
+      if (bleu) assert.equal(await fond('.hf-thematiques-bouton'), bleu);
+
+      // fenêtre « i » de l'étape : flottante, sans voile ; « Suivant » reste accessible, et la carte ne la recouvre pas
+      const iInfo = DEMO.findIndex(e => e.etat.panneau) + 1, iCartes = DEMO.findIndex(e => e.etat.cartes) + 1;
+      await page.goto(`${env.adresse}?demo=${iInfo}`);
+      const info = page.locator('.hf-indicateur-fenetre'); await info.waitFor();
+      assert.equal(await page.locator('.hf-voile').count(), 0);
+      const [a, b] = [await info.boundingBox(), await carte.boundingBox()];
+      assert.ok(a.x + a.width <= b.x + 1 || a.y + a.height <= b.y + 1, `fenêtre et carte séparées (${JSON.stringify([a, b])})`);
+      await page.getByRole('button', { name: 'Suivant →' }).click();
+      await info.waitFor({ state: 'detached' });
+      // page des cartes : la carte de lecture passe au-dessus, les flèches changent d'étape, la page se referme
+      await page.goto(`${env.adresse}?demo=${iCartes}`);
+      await page.locator('.hf-page-cartes').waitFor();
+      assert.equal(await carte.count(), 1);
+      const suivant = page.getByRole('button', { name: 'Suivant →' });
+      assert.ok(await suivant.evaluate(e => { const r = e.getBoundingClientRect(); return e.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); }), '« Suivant » au-dessus de la page');
+      await page.locator('#hf-cartes-titre').click();
+      await page.keyboard.press('ArrowRight');
+      await page.locator('.hf-page-cartes').waitFor({ state: 'detached' });
+      assert.equal(params().get('etape'), String(iCartes + 1));
+      assert.equal(await page.locator('.hf-entete[inert]').count(), 0, 'le diagramme redevient utilisable');
+      await page.keyboard.press('ArrowLeft');
+      await page.locator('.hf-page-cartes').waitFor();
+      await suivant.click();
+      await page.locator('.hf-page-cartes').waitFor({ state: 'detached' });
+      assert.deepEqual(journal.erreurs, []);
+      await contexte.close();
+    }
+  } finally { await env.fermer(); }
 });

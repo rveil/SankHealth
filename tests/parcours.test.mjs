@@ -22,7 +22,7 @@ test('une démo générale de huit étapes, des parcours thématiques, des quest
   const demos = P.filter(p => p.type === 'demo'), parcours = P.filter(p => p.type === 'parcours'), questions = P.filter(p => p.type === 'question');
   assert.equal(demos.length, 1);
   assert.equal(demos.length + parcours.length + questions.length, P.length, 'chaque lecture est la démo, un parcours ou une question');
-  assert.equal(demos[0].etapes.length, 8, `démo : ${demos[0].etapes.length} étapes`);
+  assert.equal(demos[0].etapes.length, 13, `démo : ${demos[0].etapes.length} étapes`);
   assert.equal(demos[0].titre, 'Démo générale');
   assert.deepEqual(demos[0].etapes[0].etat, {}, 'la démo part de la vue par défaut');
   assert.deepEqual(demos[0].etapes[demos[0].etapes.length - 1].etat, {}, 'et y revient');
@@ -67,7 +67,8 @@ test('chaque gabarit est résolu, pour chaque année', () => {
       const t = texteEtape(e, v);
       assert.ok(t, `${y} ${p.id} « ${e.titre} » : variable manquante (${(e.texte.match(/\{\w+\}/g) || []).filter(x => !(x.slice(1, -1) in v))})`);
       assert.doesNotMatch(gabarit(e.titre, v), /\{\w+\}/);
-      assert.match(t, /Md€|€|%/, 'un ordre de grandeur est cité');
+      // la page des cartes montre des personnes et des capacités, pas des montants (0.86)
+      if (!e.etat.cartes) assert.match(t, /Md€|€|%/, 'un ordre de grandeur est cité');
     }
   }
 });
@@ -114,25 +115,28 @@ test('démo et fonctionnalités : chaque étape désigne une commande connue et 
   for (const q of P.filter(p => p.type === 'question')) for (const e of q.etapes) assert.equal(e.cible, undefined, q.id);
 });
 
-test('démo générale : huit vues — vue d’ensemble, qui paie, qui est payé, zoom, ONDAM et écarts, pathologies, comparaison, partage', () => {
+test('démo générale : treize vues (version 0.86) — du diagramme à la fiche, au zoom, aux périmètres, aux fenêtres « i », à la cartographie, à la recherche et au partage', () => {
   const demo = P.find(p => p.type === 'demo').etapes;
-  assert.deepEqual(demo.map(e => e.cible), ['annees', 'couleur-amont', 'noeud:agg_es_pub', 'ariane', 'perimetre-ondam', 'perimetre-pathologies', 'comparer', 'partager']);
+  assert.deepEqual(demo.map(e => e.cible), ['annees', 'couleur-amont', 'noeud:agg_es_pub', 'fiche-onglets', 'ariane', 'perimetre-ondam', 'info-rubriques', 'perimetre-pathologies', 'perimetre-professions', 'comparer', 'cartes-onglets', 'explorer-bouton', 'partager']);
   // « qui paie » zoome sur la Sécurité sociale, décomposée
   assert.equal(demo[1].etat.entite, 'secu');
   assert.ok(demo[1].etat.isoler && demo[1].etat.detailler);
   // l'ONDAM vient tôt (quatrième vue), avec ses écarts et un renvoi vers la page qui les explique
   // zoom sur les médecins libéraux, décomposés
-  assert.equal(demo[3].etat.entite, 'agg_med');
-  assert.ok(demo[3].etat.isoler && demo[3].etat.detailler);
-  assert.equal(demo[4].etat.perimetre, 'ondam');
-  assert.ok(demo[4].liens.some(l => l.href === 'ecarts.html'));
-  assert.match(demo[4].texte, /Écarts et incohérences/);
-  assert.equal(demo[5].etat.perimetre, 'pathologies');
-  assert.ok(demo[6].etat.comparer, 'comparaison d’années');
+  assert.equal(demo[4].etat.entite, 'agg_med');
+  assert.ok(demo[4].etat.isoler && demo[4].etat.detailler);
+  assert.equal(demo[5].etat.perimetre, 'ondam');
+  assert.ok(demo[5].liens.some(l => l.href === 'ecarts.html'));
+  assert.match(demo[5].texte, /Écarts et incohérences/);
+  assert.equal(demo[6].etat.panneau, 'info-ondam');
+  assert.equal(demo[7].etat.perimetre, 'pathologies');
+  assert.equal(demo[8].etat.perimetre, 'professions');
+  assert.ok(demo[9].etat.comparer, 'comparaison d’années');
+  assert.equal(demo[10].etat.cartes, 'professions');
   // dernière étape : « Partager », « Écarts et incohérences », « Sources et méthodes », Guide ; renvoi vers « Explorer » et « Parcours »
-  assert.deepEqual(demo[7].liens.map(l => l.href), ['ecarts.html', 'sources-et-methodes.html', 'guide.html']);
-  assert.match(demo[7].texte, /«\sExplorer\s»/);
-  assert.match(demo[7].texte, /«\sThèmes\s»/); // bouton des parcours thématiques (« Thématiques » jusqu'à la version 0.83)
+  assert.deepEqual(demo[12].liens.map(l => l.href), ['ecarts.html', 'sources-et-methodes.html', 'guide.html']);
+  assert.match(demo[12].texte, /«\sExplorer\s»/);
+  assert.match(demo[12].texte, /«\sThèmes\s»/); // bouton des parcours thématiques (« Thématiques » jusqu'à la version 0.83)
   // plus de mécanique d'interface dans la démo : elle est dans le Guide
   for (const e of demo) assert.doesNotMatch(e.texte, /Échap|fil d’Ariane|croix de/i, e.titre);
 });

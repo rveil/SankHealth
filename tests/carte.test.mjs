@@ -451,6 +451,10 @@ test('navigateur : page « Cartographie de l’offre de soins » : son bouton, o
           const r = await page.evaluate(async () => (await window.axe.run(document.querySelector('.hf-page-cartes'), { runOnly: ['wcag2a', 'wcag2aa'] })).violations.map(v => `${v.id} : ${v.nodes.length}`));
           assert.deepEqual(r, [], 'axe');
         }
+        // « Retour au diagramme » à droite, là où se trouvait le bouton qui ouvre la page
+        const retour = await page.locator('[data-retour-diagramme]').boundingBox();
+        assert.ok(retour.x + retour.width <= w && retour.x + retour.width > w - 40, `retour à droite : ${retour.x + retour.width}`);
+        if (w > 390) assert.ok(rangee.at(-1).droite - 20 > retour.x && rangee.at(-1).droite - 20 < retour.x + retour.width && rangee.at(-1).haut + 15 > retour.y && rangee.at(-1).haut + 15 < retour.y + retour.height, 'sous la souris');
         await page.locator('[data-retour-diagramme]').click();
         await page.waitForSelector('[data-noeud]');
         assert.equal(await page.locator('.hf-page-cartes').count(), 0);

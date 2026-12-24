@@ -22,7 +22,7 @@ test('fiche en onglets : clavier, onglets vides absents, onglet gardé d’une f
       const liste = panneau.getByRole('tablist', { name: 'Rubriques de la fiche' });
       await liste.waitFor();
       const onglets = liste.getByRole('tab');
-      assert.deepEqual(await onglets.allTextContents(), ['Essentiel', 'Évolution', 'Détail', 'Effectifs', 'Sources']);
+      assert.deepEqual((await onglets.allTextContents()).map(x => x.replace(/ \(.*\)$/, '')) /* pictogrammes : « (courbe et tableau) » */, ['Essentiel', 'Évolution', 'Détail', 'Effectifs', 'Sources']);
       // un seul onglet sélectionné, un seul panneau visible, relié à son onglet
       const etat = () => page.evaluate(() => ({
         choisi: [...document.querySelectorAll('.hf-panneau [role="tab"]')].filter(o => o.getAttribute('aria-selected') === 'true').map(o => o.dataset.onglet),

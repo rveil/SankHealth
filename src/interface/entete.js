@@ -1,4 +1,4 @@
-// En-tête (titre ; boutons « Vidéo », « Démo », « Explorer », « Thèmes »,
+// En-tête (titre ; boutons « Vidéo », « Démo », « Thèmes », « Explorer »,
 // « Cartographie de l'offre », version 0.84) et bandeau des indicateurs :
 // périmètres avec leur montant (le sélecteur), indicateurs clés, années.
 
@@ -10,24 +10,27 @@ import { comparaisonPossible } from '../etat.js';
 import { tuilePathologies } from '../pathologies-vue.js';
 import { tuileProfessions } from '../professions-vue.js';
 import { ondamVote } from '../ondam-vote.js';
-import { lancerDemo } from './parcours.js';
+import { lancerDemo, quitterLecture, finDeLecture, lectureCourante } from './parcours.js';
 import { caseEtablissements } from '../etablissements.js';
 import { videoDisponible } from '../video.js';
 
 const ESPACE = '\u00a0';
 
 export function Entete({ app }) {
-  return html`<header class="hf-entete">
+  // lecture en cours (version 0.86) : son bouton passe en bleu et porte une croix ; « Démo » la quitte
+  const type = (lectureCourante(app) || {}).type, demo = type === 'demo', theme = type === 'parcours';
+  const ouvrir = etat => app.setState({ ...finDeLecture(app), ...etat });
+  return html`<header class=${'hf-entete' + (demo || theme ? ' en-lecture' : '')}>
     <div class="hf-titre">
       <h1>Les flux financiers du système de santé français : d’où vient l’argent, et <span class="hf-insecable">où va-t-il ?</span></h1>
       <p class="chapo">Survolez un bloc pour voir les flux et les montants, cliquez dessus pour ouvrir sa fiche détaillée, cliquez à nouveau pour zoomer et explorer son contenu.</p>
     </div>
     <div class="hf-entrees">
-      ${videoDisponible() ? html`<button type="button" class="hf-outil hf-video-bouton" aria-haspopup="dialog" aria-label="Vidéo de présentation" title="Vidéo de présentation, sous-titrée" onClick=${() => app.setState({ panneau: 'video' })}><span class="hf-video-long">Vidéo de présentation</span><span class="hf-video-court" aria-hidden="true">Vidéo</span></button>` : null}
-      <button type="button" class="hf-outil hf-demo-bouton" title="Démo générale : l’outil en quelques vues commentées" onClick=${() => lancerDemo(app)}>Démo</button>
-      <button type="button" class="hf-outil hf-explorer-bouton" aria-keyshortcuts="/" title="Explorer et rechercher (touche /)" onClick=${() => app.setState({ panneau: 'explorer', ongletExplorer: null })}>Explorer</button>
-      <button type="button" class="hf-outil hf-thematiques-bouton" aria-haspopup="dialog" title="Parcours thématiques : ONDAM, médecins, hôpital, pathologies, destinations, fonctionnalités" onClick=${() => app.setState({ panneau: 'parcours' })}>Thèmes</button>
-      <button type="button" class="hf-outil hf-cartes-bouton" title="Cartographie de l’offre de soins : professionnels et établissements, par territoire" onClick=${() => app.setState({ cartes: 'professions', panneau: null, retourCartes: null })}><span class="hf-cartes-long">Cartographie de l’offre</span><span class="hf-cartes-court">Cartes</span></button>
+      ${videoDisponible() ? html`<button type="button" class="hf-outil hf-video-bouton" aria-haspopup="dialog" aria-label="Vidéo de présentation" title="Vidéo de présentation, sous-titrée" onClick=${() => ouvrir({ panneau: 'video' })}><span class="hf-video-long">Vidéo de présentation</span><span class="hf-video-court" aria-hidden="true">Vidéo</span></button>` : null}
+      <button type="button" class="hf-outil hf-demo-bouton" aria-pressed=${demo ? 'true' : 'false'} title=${demo ? 'Démo en cours : cliquer pour la quitter' : 'Démo générale : l’outil en quelques vues commentées'} onClick=${() => (demo ? quitterLecture(app) : lancerDemo(app))}>Démo${demo ? html`<span class="hf-croix" aria-hidden="true">×</span>` : null}</button>
+      <button type="button" class=${'hf-outil hf-thematiques-bouton' + (theme ? ' en-cours' : '')} aria-haspopup="dialog" title="Parcours thématiques : ONDAM, médecins, hôpital, pathologies, destinations, fonctionnalités" onClick=${() => ouvrir({ panneau: 'parcours' })}>Thèmes</button>
+      <button type="button" class="hf-outil hf-explorer-bouton" aria-keyshortcuts="/" title="Explorer et rechercher (touche /)" onClick=${() => ouvrir({ panneau: 'explorer', ongletExplorer: null })}>Explorer</button>
+      <button type="button" class="hf-outil hf-cartes-bouton" title="Cartographie de l’offre de soins : professionnels et établissements, par territoire" onClick=${() => ouvrir({ cartes: 'professions', panneau: null, retourCartes: null })}><span class="hf-cartes-long">Cartographie de l’offre</span><span class="hf-cartes-court">Cartes</span></button>
     </div>
   </header>`;
 }

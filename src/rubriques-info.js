@@ -10,22 +10,23 @@
 // place de chaque rubrique dans le gabarit
 export const GABARIT = ['definition', 'contexte', 'chiffres', 'evolution', 'comparaisons', 'detail', 'sources'];
 
-const R = (id, libelle, place) => ({ id, libelle, place });
+// visuels : pictogrammes de l'onglet (version 0.86, src/interface/pictos.js) ; tests/pictos.test.mjs les compare au contenu dessiné
+const R = (id, libelle, place, ...visuels) => ({ id, libelle, place, visuels });
 const DEFINITION = R('definition', 'Définition', 'definition');
 const SOURCES = R('sources', 'Sources', 'sources');
 
 export const RUBRIQUES = {
   // « Pourquoi 3 agrégats ? » (décision de l'auteur) : en rubriques comme les autres ; la première s'appelle « Explication »
   // retour de l'auteur : le schéma de recouvrement sous le texte de « Explication »
-  agregats: [R('explication', 'Explication', 'definition'), SOURCES],
-  csbm: [DEFINITION, R('financement', 'Financement', 'chiffres'), R('evolution', 'Évolution', 'evolution'), SOURCES],
-  ondam: [DEFINITION, R('depense_publique', 'Dépense publique', 'contexte'), R('evolution', 'Évolution', 'evolution'), R('vote', 'Voté et réalisé', 'evolution'), SOURCES],
-  dcsi: [DEFINITION, R('evolution', 'Évolution', 'evolution'), R('international', 'International', 'comparaisons'), R('par_habitant', 'Par habitant', 'detail'), SOURCES],
-  pathologies: [DEFINITION, R('repartition', 'Répartition', 'chiffres'), R('rapprochement', 'Rapprochement ONDAM', 'comparaisons'), R('couts', 'Coûts par patient', 'detail'), SOURCES],
-  professions: [DEFINITION, R('remuneration', 'Rémunération', 'chiffres'), R('demographie', 'Démographie', 'comparaisons'), SOURCES],
-  reste_a_charge: [DEFINITION, R('complementaire', 'Part des complémentaires', 'chiffres'), R('distribution', 'Distribution', 'comparaisons'), R('par_poste', 'Par poste', 'detail'), SOURCES],
-  importations: [DEFINITION, R('ensemble_biens', 'Ensemble des biens', 'contexte'), R('evolution', 'Évolution', 'evolution'), SOURCES],
-  etablissements: [DEFINITION, R('capacites', 'Capacités', 'chiffres'), R('activite', 'Activité', 'detail'), SOURCES],
+  agregats: [R('explication', 'Explication', 'definition', 'schema'), SOURCES],
+  csbm: [DEFINITION, R('financement', 'Financement', 'chiffres', 'graphique'), R('evolution', 'Évolution', 'evolution', 'courbe', 'tableau'), SOURCES],
+  ondam: [DEFINITION, R('depense_publique', 'Dépense publique', 'contexte', 'graphique'), R('evolution', 'Évolution', 'evolution', 'courbe', 'tableau'), R('vote', 'Voté et réalisé', 'evolution', 'tableau'), SOURCES],
+  dcsi: [DEFINITION, R('evolution', 'Évolution', 'evolution', 'courbe', 'tableau'), R('international', 'International', 'comparaisons', 'graphique'), R('par_habitant', 'Par habitant', 'detail', 'tableau'), SOURCES],
+  pathologies: [DEFINITION, R('repartition', 'Répartition', 'chiffres', 'graphique'), R('rapprochement', 'Rapprochement ONDAM', 'comparaisons', 'graphique'), R('couts', 'Coûts par patient', 'detail', 'graphique'), SOURCES],
+  professions: [DEFINITION, R('remuneration', 'Rémunération', 'chiffres', 'graphique'), R('demographie', 'Démographie', 'comparaisons', 'carte', 'courbe', 'tableau'), SOURCES],
+  reste_a_charge: [DEFINITION, R('complementaire', 'Part des complémentaires', 'chiffres', 'graphique'), R('distribution', 'Distribution', 'comparaisons', 'graphique'), R('par_poste', 'Par poste', 'detail', 'tableau'), SOURCES],
+  importations: [DEFINITION, R('ensemble_biens', 'Ensemble des biens', 'contexte', 'graphique'), R('evolution', 'Évolution', 'evolution', 'graphique', 'tableau'), SOURCES],
+  etablissements: [{ ...DEFINITION, visuels: ['schema'] }, R('capacites', 'Capacités', 'chiffres', 'carte', 'courbe', 'tableau'), R('activite', 'Activité', 'detail', 'tableau'), SOURCES],
 };
 // les noms parlants attendent la validation de l'auteur
 export const RUBRIQUES_A_VALIDER = true;

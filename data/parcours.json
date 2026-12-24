@@ -43,14 +43,14 @@
       "id": "demo",
       "type": "demo",
       "titre": "Démo générale",
-      "resume": "L’outil en huit vues : qui paie, qui est payé, le zoom, l’ONDAM et ses écarts, la vue Pathologies, la comparaison d’années et le partage. Les gestes et les commandes sont décrits dans le Guide.",
+      "resume": "L’outil en treize vues commentées : lire le diagramme, ouvrir une fiche, zoomer, changer de périmètre, comparer, cartographier, chercher et partager.",
       "etapes": [
         {
           "titre": "Vue d’ensemble",
           "etat": {},
           "cible": "annees",
-          "commande": "Les puces « Année » changent l’année affichée : les montants de cette démo suivent.",
-          "texte": "La consommation de soins et de biens médicaux (CSBM) atteint {csbm} en {annee}{provisoire}, soit environ {csbm_hab} par habitant et {csbm_pib} du PIB. Le diagramme se lit de gauche à droite : qui paie, qui est payé, puis ce que deviennent ces sommes. L’épaisseur d’un flux est proportionnelle à son montant ; les nœuds hachurés sont des estimations. Les offreurs de soins sont d’abord réunis en trois familles : établissements de santé, soins de ville et biens médicaux ; cliquer sur le titre de leur colonne affiche les dix blocs, puis leur détail."
+          "commande": "Choisissez une autre année au-dessus du diagramme : tous les montants suivent, y compris dans ces textes.",
+          "texte": "La consommation de soins et de biens médicaux (CSBM) atteint {csbm} en {annee}{provisoire}, soit environ {csbm_hab} par habitant et {csbm_pib} du PIB. Le diagramme se lit de gauche à droite : qui paie, qui soigne, à quoi sert l’argent. Plus un flux est épais, plus le montant est élevé ; les hachures signalent une estimation."
         },
         {
           "titre": "Qui paie",
@@ -61,17 +61,26 @@
             "detailler": true
           },
           "cible": "couleur-amont",
-          "commande": "Au-dessus du diagramme, entre « Légende » et « Style » : le menu « Couleur des flux », réglé sur « Amont », colore chaque flux selon son financeur.",
-          "texte": "La Sécurité sociale, l’État et les collectivités financent {secu} de la CSBM ({secu_part}), les organismes complémentaires {amc} ({amc_part}) et les ménages {menages} ({menages_part}) : ce dernier montant est le reste à charge. Le zoom sur la Sécurité sociale la décompose en régimes, vus comme financeurs : depuis la protection universelle maladie, le régime général finance l’essentiel ({amo_rg}), y compris les prestations de droit commun des régimes agricoles et spéciaux."
+          "commande": "Le menu « Couleur des flux » ; sur « Amont », chaque flux prend la couleur de celui qui paie.",
+          "texte": "La Sécurité sociale, l’État et les collectivités financent {secu} de la CSBM ({secu_part}), les organismes complémentaires {amc} ({amc_part}) et les ménages {menages} ({menages_part}), c’est-à-dire le reste à charge. La Sécurité sociale est ici décomposée en régimes ; le régime général finance l’essentiel ({amo_rg})."
         },
         {
-          "titre": "Qui est payé, et où va l’argent",
+          "titre": "Qui est payé, et à quoi sert l’argent",
           "etat": {
             "entite": "agg_es_pub"
           },
           "cible": "noeud:agg_es_pub",
-          "commande": "Un clic sur un bloc du diagramme, ici « Hôpitaux publics », le sélectionne : ses flux sont mis en avant et sa fiche s’affiche à côté du diagramme.",
-          "texte": "Les hôpitaux publics reçoivent {hop_pub}, soit {hop_pub_part} de la CSBM ; les médecins de ville {med} et les pharmacies {pharma}. Sur l’ensemble de la CSBM, les offreurs affectent ensuite {salaires} aux salaires, {revenus} aux revenus libéraux, {prelev} aux prélèvements obligatoires et {biens} aux achats de biens, dont environ {imports} d’importations : cette colonne est estimée à partir des comptes des offreurs."
+          "commande": "Cliquez sur un bloc du diagramme, ici « Hôpitaux publics » : ses flux ressortent et sa fiche s’ouvre.",
+          "texte": "Les hôpitaux publics reçoivent {hop_pub}, soit {hop_pub_part} de la CSBM ; les médecins libéraux {med} et les pharmacies {pharma}. Sur l’ensemble de la CSBM, {salaires} vont aux salaires, {revenus} aux revenus libéraux et {biens} aux achats de biens : cette colonne est estimée à partir des comptes des offreurs."
+        },
+        {
+          "titre": "La fiche d’un bloc",
+          "etat": {
+            "entite": "agg_med"
+          },
+          "cible": "fiche-onglets",
+          "commande": "Ouvrez l’onglet « Évolution » : la courbe du bloc et sa croissance annuelle moyenne.",
+          "texte": "Chaque bloc a sa fiche, rangée en onglets ; ici, les médecins libéraux ({med}). Les pictogrammes annoncent ce que chaque onglet contient : graphique, courbe ou tableau. Chaque montant porte son statut : officiel, calculé ou estimé."
         },
         {
           "titre": "Zoomer sur un bloc",
@@ -81,8 +90,8 @@
             "detailler": true
           },
           "cible": "ariane",
-          "commande": "Un second clic sur un bloc sélectionné zoome ; la bande bleue du fil d’Ariane, sous la barre d’outils, rappelle le chemin parcouru et permet de remonter.",
-          "texte": "Le zoom sur les médecins libéraux ({med}) ne garde que leurs flux et les décompose : généralistes ({mg}) et spécialistes ({ms}), puis chaque spécialité. Une case propose le même bloc par secteur conventionnel : secteur 1 ({med_s1}), secteur 2 avec Optam ({med_s2o}) et sans Optam ({med_s2n}), estimés."
+          "commande": "Cliquez une seconde fois sur un bloc pour zoomer ; la bande bleue rappelle le chemin parcouru et permet de remonter.",
+          "texte": "Le zoom sur les médecins libéraux ne garde que leurs flux et les décompose : généralistes ({mg}) et spécialistes ({ms}), puis chaque spécialité. Une case les présente aussi par secteur conventionnel : secteur 1 ({med_s1}), secteur 2 avec Optam ({med_s2o}) ou sans ({med_s2n}), estimés."
         },
         {
           "titre": "L’ONDAM et ses écarts",
@@ -90,14 +99,25 @@
             "perimetre": "ondam"
           },
           "cible": "perimetre-ondam",
-          "commande": "Les quatre cases « CSBM », « ONDAM », « DCSi » et « Pathologies » choisissent le périmètre ; ici, « ONDAM ».",
+          "commande": "Les quatre cases « CSBM », « ONDAM », « DCSi » et « Pathologies » changent de périmètre, comme celle des professionnels.",
           "liens": [
             {
               "texte": "Écarts et incohérences",
               "href": "ecarts.html"
             }
           ],
-          "texte": "L’ONDAM réalisé ({ondam}) suit les dépenses des régimes obligatoires d’assurance maladie : il comprend les indemnités journalières ({ij}) et des postes hors CSBM. Ces écarts sont affichés sous leur nom, jamais absorbés ; leur explication figure dans « Écarts et incohérences ». La dépense courante de santé au sens international ({dcsi}) ajoute à la CSBM les soins de longue durée, la prévention et la gouvernance."
+          "texte": "L’ONDAM réalisé ({ondam}) suit les dépenses des régimes obligatoires d’assurance maladie : il comprend des postes absents de la CSBM, comme les indemnités journalières ({ij}). Chaque écart est affiché sous son nom et expliqué dans « Écarts et incohérences ». La dépense courante au sens international (DCSi, {dcsi}) est plus large encore."
+        },
+        {
+          "titre": "La fenêtre d’un indicateur",
+          "etat": {
+            "perimetre": "ondam",
+            "panneau": "info-ondam",
+            "rubrique": "evolution"
+          },
+          "cible": "info-rubriques",
+          "commande": "Changez d’onglet : « Voté et réalisé » rapproche l’objectif voté du montant constaté.",
+          "texte": "Le « i » de chaque indicateur ouvre sa fenêtre : ce qu’il comprend, ses graphiques, son évolution, ses sources. Ici, l’ONDAM depuis {annee_debut}, en courbe et en tableau, jusqu’à {ondam} en {annee}. La liste des indicateurs mène aux autres, dont le reste à charge, les importations et les établissements."
         },
         {
           "titre": "Les dépenses par pathologie",
@@ -105,8 +125,17 @@
             "perimetre": "pathologies"
           },
           "cible": "perimetre-pathologies",
-          "commande": "La case « Pathologies », à droite des trois agrégats, ouvre la vue par pathologie ; son bouton « i » montre les pathologies les plus coûteuses.",
-          "texte": "La cartographie de l’Assurance Maladie répartit {patho_total} de dépenses remboursées en {annee_patho} entre groupes de pathologies : {patho_tete} en représentent {patho_tete_part}. Elle ne se raccorde ni aux financeurs, ni à la CSBM, ni à l’ONDAM ; « En savoir plus », dans la ligne bleue du périmètre, rappelle l’écart, qui n’est jamais réparti."
+          "commande": "La case « Pathologies » ouvre cette vue ; son « i » montre les pathologies les plus coûteuses.",
+          "texte": "La cartographie de l’Assurance Maladie répartit {patho_total} de dépenses remboursées en {annee_patho} entre groupes de pathologies : {patho_tete} en représentent {patho_tete_part}. Son champ diffère de celui de la CSBM et de l’ONDAM : ses montants ne s’additionnent pas aux leurs."
+        },
+        {
+          "titre": "La rémunération par métier",
+          "etat": {
+            "perimetre": "professions"
+          },
+          "cible": "perimetre-professions",
+          "commande": "La case « Professionnels » ouvre cette vue ; un clic sur un métier donne ses effectifs et ses revenus.",
+          "texte": "Cette vue répartit par métier les salaires bruts et les revenus libéraux avant cotisations issus de la CSBM, soit {prof_total}, que le professionnel exerce à l’hôpital, en clinique ou en ville. Une partie de cette répartition est estimée."
         },
         {
           "titre": "Comparer deux années",
@@ -114,15 +143,31 @@
             "comparer": "debut"
           },
           "cible": "comparer",
-          "commande": "Dans la case « Année », la liste « Comparer à » choisit l’année de référence.",
-          "texte": "Entre {annee_debut} et {annee}, la CSBM passe de {csbm_debut} à {csbm}, soit {evol_csbm_pct} en euros courants, sans correction de l’inflation. L’écart de chaque poste est affiché entre parenthèses, et la couleur des flux dit s’il croît plus ou moins vite que les prix (inflation de la période) ou, au choix, que l’ensemble de la vue ; la fiche d’un bloc donne sa courbe et sa croissance annuelle moyenne.",
-          "texte_si_debut": "{annee} est l’année de départ de la série : la CSBM atteint {csbm}, soit environ {csbm_hab} par habitant. Choisissez une autre année pour voir son évolution et l’écart de chaque poste."
+          "commande": "La liste « Comparer à » choisit l’année de référence.",
+          "texte_si_debut": "{annee} est l’année de départ de la série : la CSBM atteint {csbm}, soit environ {csbm_hab} par habitant. Choisissez une autre année pour voir son évolution et l’écart de chaque poste.",
+          "texte": "Entre {annee_debut} et {annee}, la CSBM passe de {csbm_debut} à {csbm}, soit {evol_csbm_pct} en euros courants. L’écart de chaque poste s’affiche entre parenthèses, et la couleur des flux dit s’il croît plus ou moins vite que les prix."
         },
         {
-          "titre": "Partager, vérifier, aller plus loin",
+          "titre": "La cartographie de l’offre",
+          "etat": {
+            "cartes": "professions"
+          },
+          "cible": "cartes-onglets",
+          "commande": "Passez de « Professionnels » à « Établissements », puis cliquez sur un territoire : sa courbe et son tableau s’affichent.",
+          "texte": "Cette page montre où exercent les professionnels de santé et où se trouvent les établissements, par département ou par région : effectifs, densité, lits et places, et leur évolution."
+        },
+        {
+          "titre": "Chercher, ou suivre un thème",
+          "etat": {},
+          "cible": "explorer-bouton",
+          "commande": "Cliquez sur « Explorer », ou appuyez sur la touche « / » : la démo s’arrête et la recherche s’ouvre.",
+          "texte": "« Explorer » cherche un financeur, une profession, un organisme ou une question, et y répond avec les données : par exemple, que reste-t-il à la charge des ménages ? {menages} en {annee}. Juste à côté, « Thèmes » propose des parcours commentés : ONDAM, médecins, hôpital, pathologies, destinations, fonctionnalités."
+        },
+        {
+          "titre": "Partager et vérifier",
           "etat": {},
           "cible": "partager",
-          "commande": "Le menu « Partager », dans le groupe de boutons en bas à droite du diagramme : copier le lien, copier le code d’intégration, voir le tableau des flux ; à côté, « Télécharger » donne l’image, le classeur, les données et l’impression ; juste dessous, « Plein écran » agrandit le diagramme.",
+          "commande": "Le menu « Partager » copie le lien de la vue ; à côté, « Télécharger » donne l’image, le classeur et les données.",
           "liens": [
             {
               "texte": "Écarts et incohérences",
@@ -137,7 +182,7 @@
               "href": "guide.html"
             }
           ],
-          "texte": "Retour à la vue d’ensemble : {csbm} en {annee}. Chaque vue a son lien, que le menu « Partager » copie. La fiche d’un bloc donne sa source et son statut ; « Écarts et incohérences » recense ce qui ne se rapproche pas. Pour aller plus loin, « Explorer » cherche un bloc ou une question, et « Thèmes » propose des parcours : ONDAM, médecins, hôpital, pathologies, destinations, fonctionnalités."
+          "texte": "Chaque vue a son lien, qui rouvre exactement ce que vous voyez : ici, {csbm} en {annee}. Les pages de documentation donnent les sources, les méthodes et les écarts non expliqués. Pour continuer : « Explorer » pour une recherche, « Thèmes » pour un parcours."
         }
       ]
     },
@@ -765,7 +810,11 @@
           "titre": "Un taux par offreur",
           "etat": {
             "colorMode": "amont",
-            "detail": {"fin": false, "off": true, "dest": false}
+            "detail": {
+              "fin": false,
+              "off": true,
+              "dest": false
+            }
           },
           "texte": "Colorés par financeur, les flux montrent, pour chaque offreur, la part de la Sécurité sociale, de l’État et des collectivités : {pec_hop_pub} pour les hôpitaux publics ({hop_pub}), {pec_cliniques} pour les cliniques et autres privés aux tarifs privés, {pec_med} pour les médecins libéraux, {pec_pharma} pour les pharmacies, {pec_paramed} pour les autres professionnels de ville et {pec_optique} pour l’optique et les dispositifs médicaux. Ce n’est pas le taux réglementaire de prise en charge, mais un taux constaté : la part effectivement financée par la Sécurité sociale, l’État et les collectivités, qui tient compte des exonérations (affections de longue durée notamment), des dépassements, des franchises et des dépenses non remboursables. Le partage entre hôpitaux publics et ESPIC est estimé."
         }

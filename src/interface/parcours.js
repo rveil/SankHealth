@@ -35,9 +35,9 @@ export function etapeDeLaDemo(app) {
   const p = lectureCourante(app);
   return avecReperes(p) ? p.etapes[Math.min(app.state.etape || 0, p.etapes.length - 1)] : null;
 }
-// Fenêtre de la démo (« Explorer ») : elle ne masque pas la carte de lecture.
-// La fiche, panneau non modal, cohabite avec la carte (sous elle, à droite).
-export const fenetreFlottante = app => !!(etapeDeLaDemo(app) && app.state.panneau === 'explorer');
+// Fenêtre ouverte par l'étape elle-même (fenêtre « i », version 0.86) : flottante, elle ne masque pas la carte
+// de lecture ; celle que le lecteur ouvre est modale. La fiche, panneau non modal, cohabite avec la carte.
+export const fenetreFlottante = app => { const e = etapeDeLaDemo(app); return !!(e && e.etat.panneau && app.state.panneau === e.etat.panneau); };
 
 // Volets et menu que l'étape d'un état ouvre pour montrer sa commande ; les
 // autres sont refermés. Vide hors de la démo.
@@ -88,6 +88,10 @@ export function quitterLecture(app) {
     });
 }
 
+// Ouvrir « Explorer », « Thèmes », la cartographie ou la vidéo met fin à la lecture en cours (version 0.86,
+// demande de l'auteur) : la vue affichée reste, les volets sont rendus comme ils étaient.
+export const finDeLecture = app => (app.state.parcours ? { parcours: null, etape: 0, menuPartager: false, ...(avecReperes(lectureCourante(app)) ? app.voletsAvantDemo || { filtresOuverts: false } : {}) } : {});
+
 export function CarteParcours({ app }) {
   const S = app.state, p = lectureCourante(app);
   if (!p) return null;
@@ -98,11 +102,12 @@ export function CarteParcours({ app }) {
   const etiquette = question ? 'Question' : `${demo ? p.titre : 'Parcours · ' + p.titre} · étape ${i + 1} sur ${p.etapes.length}`;
   // (la démo générale porte son propre titre, « Démo générale »)
   // Version 0.72.0 : « Précédent » et « Suivant » dans un pied fixe ; seul le texte défile au-dessus.
-  return html`<section class="hf-carte-parcours" aria-labelledby="hf-carte-parcours-titre" aria-live="polite">
+  return html`<section class=${'hf-carte-parcours' + (question ? '' : ' guidee')} aria-labelledby="hf-carte-parcours-titre" aria-live="polite">
     <div class="hf-carte-tete">
       <span class="type">${etiquette}</span>
       <button type="button" class="hf-fermer petit" onClick=${quitter} aria-label=${question ? 'Fermer la question' : demo ? 'Quitter la démo' : 'Quitter le parcours'}>×</button>
     </div>
+    ${question ? null : html`<div class="hf-carte-avancee" aria-hidden="true"><span style=${`width:${100 * (i + 1) / p.etapes.length}%`}></span></div>`}
     <div class="hf-carte-texte" tabindex="0">
       <h2 id="hf-carte-parcours-titre">${question ? p.titre : gabarit(etape.titre, v)}</h2>
       <p>${texte || 'Les données nécessaires à cette lecture ne sont pas disponibles pour l’année affichée.'}</p>
@@ -152,6 +157,8 @@ export function FenetreParcours({ app, fermer }) {
   <//>`;
 }
 
+// hauteur de la pastille et de sa pointe au-dessus de la commande, oscillation comprise
+const PLACE = 44;
 // La pastille recouvre-t-elle une commande (bouton, lien, liste, case) autre que la commande désignée ?
 const COMMANDES = 'button, a[href], select, input, [role="button"], [role="tab"]';
 function recouvreCommande(p, cible) {
@@ -167,6 +174,8 @@ function recouvreCommande(p, cible) {
     for (const e of document.elementsFromPoint(px, py)) {
       const c = e.closest(COMMANDES);
       if (c && c !== cible && !cible.contains(c) && !c.contains(cible)) return true;
+      // ce qui est sous une fenêtre ou sous la page des cartes n'est ni visible ni atteignable
+      if (e.matches('.hf-fenetre, .hf-page-cartes')) break;
     }
   }
   return false;
@@ -231,7 +240,7 @@ export class Repere extends Component {
     b.style.transform = `translate(${x}px, ${y}px)`;
     b.style.width = w + 'px'; b.style.height = h + 'px';
     // flèche sous la commande, ou au-dessus s'il n'y a pas la place
-    const haut = y + h + 54 > bas && y > 54;
+    const haut = y + h + 54 > bas && y > PLACE;
     b.classList.toggle('haut', haut);
     const cx = x + w / 2;
     const base = Math.min(Math.max(cx, 56), innerWidth - 56) - cx;
@@ -243,7 +252,7 @@ export class Repere extends Component {
     const essais = [];
     for (const e of [0, 28, 56]) {
       for (const d of [0, 48, -48, 96, -96, 144, -144, 200, -200]) essais.push([haut, d, e]);
-      if (y > 54 + e) for (const d of [0, 48, -48, 96, -96, 144, -144]) essais.push([!haut, d, e]);
+      if (y > PLACE + e) for (const d of [0, 48, -48, 96, -96, 144, -144]) essais.push([!haut, d, e]);
     }
     for (const [cote, d, e] of essais) {
       b.classList.toggle('haut', cote);

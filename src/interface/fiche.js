@@ -55,6 +55,7 @@ import { revalorisationsDe, parAnnee, entreAnnees, libelleMesure, dateCourte } f
 import { ondamVote } from '../ondam-vote.js';
 import { avecSigles } from './sigles.js';
 import { LienSignaler } from './signaler.js';
+import { PictosDuPanneau } from './pictos.js';
 
 // Blocs dont la fiche renvoie à la fenêtre « Établissements » (version 0.80.0).
 const BLOCS_ETABLISSEMENTS = ['fam_etablissements', 'agg_es_pub', 'agg_espic', 'agg_es_priv'];
@@ -767,7 +768,7 @@ export function Fiche({ fiche, fermer, app, filtre = null, repliee = false, depl
         ${presents.length > 1 ? html`<div class="hf-fiche-onglets" role="tablist" aria-label="Rubriques de la fiche" onKeyDown=${clavier}>
           ${presents.map(o => html`<button type="button" role="tab" key=${o.id} id=${'hf-onglet-' + o.id} class="hf-onglet" data-onglet=${o.id}
             aria-selected=${o.id === actif ? 'true' : 'false'} aria-controls=${'hf-onglet-panneau-' + o.id} tabindex=${o.id === actif ? '0' : '-1'}
-            onClick=${() => choisir(o.id)}>${o.libelle}</button>`)}
+            onClick=${() => choisir(o.id)}>${o.libelle}<${PictosDuPanneau} cible=${'hf-onglet-panneau-' + o.id} /></button>`)}
         </div>` : null}
       </div>
       <div class="corps" id="hf-fiche-corps">

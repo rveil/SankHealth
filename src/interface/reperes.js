@@ -29,6 +29,10 @@ export const REPERES = {
   'detail-offreurs': { sel: '[data-bascule="off"][role="button"]' },
   'perimetre-ondam': { dans: '.hf-indicateurs', bouton: 'ONDAM' },
   'perimetre-pathologies': { dans: '.hf-indicateurs', bouton: 'Pathologies' },
+  // vue des métiers, fenêtre « i » et page des cartes (version 0.86)
+  'perimetre-professions': { dans: '.hf-indicateurs', bouton: 'Professionnels' },
+  'info-rubriques': { sel: '.hf-info-rubriques' },
+  'cartes-onglets': { sel: '.hf-cartes-onglets' },
   'explorer-recherche': { sel: '#hf-recherche-champ' },
   'explorer-questions': { sel: '#hf-onglet-questions' },
   'fiche-onglets': { sel: '.hf-panneau .hf-fiche-onglets', ouvre: 'fiche' },

@@ -253,7 +253,7 @@ export function Scene({ app, diagramme, fiche, filtreFiche, ficheRepliee, dePeri
     </div>
     </div>
     ${S.parcours || fiche || accueil ? html`<div class=${'hf-cote' + (S.parcours && fiche ? ' double' : '') + (!S.parcours && !fiche ? ' accueil' : '')}>
-      ${S.parcours ? html`<${CarteParcours} app=${app} />` : null}
+      ${S.parcours && !S.cartes ? html`<${CarteParcours} app=${app} />` : null}
       ${!fiche && !S.parcours ? html`<${PanneauAccueil} app=${app} />` : null}
       <${Fiche} fiche=${fiche} fermer=${app.fermerFiche} app=${app} indice=${app.survolTactile && zoomSel && fiche && fiche.id === selId ? 'Touchez à nouveau le bloc pour zoomer' : null}
         filtre=${filtreFiche ? filtreFiche.cle : null} repliee=${ficheRepliee} deplier=${() => app.setState({ ficheDepliee: !S.ficheDepliee })} />

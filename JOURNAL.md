@@ -2,6 +2,19 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.86.0 — 24 décembre 2026
+
+Pictogrammes sur les onglets, démo élargie et état de la démo visible (demandes de l’auteur).
+
+- **Pictogrammes** : dans les fenêtres « i » et dans la fiche, chaque onglet annonce ce qu’il contient (carte, courbe, graphique, schéma, tableau), avant de l’ouvrir ; les cartes ont pour pictogramme la silhouette de la France ; un test compare l’annonce au contenu dessiné.
+- **Démo générale** : treize vues au lieu de huit, textes raccourcis ; elle montre en plus la fiche et ses onglets, la fenêtre d’un indicateur, les métiers, la cartographie de l’offre et la recherche ; barre d’avancement sur la carte de lecture.
+- **Démo en cours** : son bouton passe en bleu, avec une croix qui la quitte ; ouvrir « Explorer », « Thèmes », « Cartographie de l’offre » ou la vidéo y met fin, comme la touche « / ».
+- **En-tête** : « Thèmes » passe avant « Explorer ».
+- **Page des cartes** : « Retour au diagramme » à droite, à la place du bouton qui ouvre la page.
+- **Tests** : 989.
+- **Relecture** : les quinze textes nouveaux sont validés par l’auteur ; plus aucun texte en attente.
+- **À valider par l’auteur** : rien pour cette version. Voix des plans 9 et 10 de la vidéo à enregistrer.
+
 ## 0.85.0 — 24 décembre 2026
 
 Mode éditeur pour préparer les demandes d’évolution (demande de l’auteur) ; relecture de la 0.84.

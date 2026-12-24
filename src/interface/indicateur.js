@@ -28,6 +28,8 @@ import { champCarte } from '../etat.js';
 import { serieOndamVote } from '../ondam-vote.js';
 import { SerieOndamVote } from './ondam-vote.js';
 import { Courbe } from './courbe.js';
+import { Pictos } from './pictos.js';
+import { fenetreFlottante } from './parcours.js';
 import { indicesPrix, serieInflation, LIBELLE_REPERE } from '../inflation.js';
 import { rubriquesDe, rubriqueAffichee } from '../rubriques-info.js';
 import { statutDeLaSerie } from '../evolution.js';
@@ -307,7 +309,7 @@ export const RENDUS = {
   agregats: {
     // texte, puis le schéma de recouvrement des trois agrégats (retour de l'auteur, 0.82)
     explication: ({ c }) => html`<p class="hf-info-nature">${c.textes.nature}</p><p class="texte">${c.textes.introduction}</p>
-      <${SchemaEmboitement} e=${c.emboitement} textes=${c.textes.schema} message=${messageEmboitement(c.emboitement)} />`,
+      <div data-schema=""><${SchemaEmboitement} e=${c.emboitement} textes=${c.textes.schema} message=${messageEmboitement(c.emboitement)} /></div>`,
   },
   csbm: {
     financement: ({ app, c, tuile }) => {
@@ -366,7 +368,7 @@ function RubriquesInfo({ app, tuile, actif }) {
   };
   return html`<div class="hf-info-rubriques" role="tablist" aria-label="Rubriques" onKeyDown=${clavier}>
     ${liste.map(o => html`<button type="button" role="tab" key=${o.id} id=${'hf-info-rubrique-' + o.id} class="hf-rubrique-onglet" data-info-rubrique=${o.id} data-gabarit=${o.place}
-      aria-selected=${o.id === actif ? 'true' : 'false'} aria-controls="hf-info-panneau" tabindex=${o.id === actif ? '0' : '-1'} onClick=${() => choisir(o.id)}>${o.libelle}</button>`)}
+      aria-selected=${o.id === actif ? 'true' : 'false'} aria-controls="hf-info-panneau" tabindex=${o.id === actif ? '0' : '-1'} onClick=${() => choisir(o.id)}>${o.libelle}<${Pictos} visuels=${o.visuels} /></button>`)}
   </div>`;
 }
 
@@ -399,7 +401,7 @@ export function FenetreIndicateur({ app, fermer }) {
   const R = rendu(tuile, actif);
   // surtitre (décision de l'auteur, 0.81) : la famille du bandeau ; la nature ouvre « Définition »
   const famille = (GROUPES_ONGLETS.find(g => g.ids.includes(tuile)) || {}).titre;
-  return html`<${Fenetre} titreId=${titreId} classe="large hf-indicateur-fenetre avec-rubriques" fermer=${fermer}>
+  return html`<${Fenetre} titreId=${titreId} classe="large hf-indicateur-fenetre avec-rubriques" fermer=${fermer} flottante=${fenetreFlottante(app)}>
       <div class="tete">
         <div class="tete-ligne">
           <div>

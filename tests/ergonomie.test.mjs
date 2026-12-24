@@ -5,9 +5,12 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { chargerTout } from './aides.mjs';
 import { SAUT, demarrer, ouvrir, dessinAJour, filtrer, playwright } from './navigateur.mjs';
 import { indexDesEntites, rechercher } from '../src/index-entites.js';
+
+const N_DEMO = JSON.parse(fs.readFileSync(new URL('../data/parcours.json', import.meta.url), 'utf8')).parcours.find(p => p.type === 'demo').etapes.length;
 
 const { modele, donnees } = await chargerTout();
 const LARGEURS = [[1024, 768], [1280, 720], [1440, 900]];
@@ -269,10 +272,11 @@ test('M6 : à chaque étape de la démo, la pastille « À essayer », animée, 
   const env = await demarrer(t);
   if (!env) return;
   try {
-    for (const opt of [playwright.devices['iPhone 13'], { viewport: { width: 1024, height: 768 } }, { viewport: { width: 1440, height: 900 } }]) {
+    // trois écrans à la fois : treize étapes, chacune observée sur une période de l'animation
+    await Promise.all([playwright.devices['iPhone 13'], { viewport: { width: 1024, height: 768 } }, { viewport: { width: 1440, height: 900 } }].map(async opt => {
       const { page, contexte, journal } = await ouvrir(env, { ...opt, volet: 'replie' });
       const nom = opt.viewport ? opt.viewport.width : 'téléphone';
-      for (let i = 1; i <= 8; i++) {
+      for (let i = 1; i <= N_DEMO; i++) {
         await page.goto(env.adresse + '?demo=' + i);
         await page.waitForSelector('[data-noeud]');
         await page.waitForTimeout(1800);
@@ -289,6 +293,7 @@ test('M6 : à chaque étape de la démo, la pastille « À essayer », animée, 
                 const c = e.closest('button, a[href], select, input, [role="button"], [role="tab"]');
                 // la commande désignée (sous le halo) n'est pas comptée
                 if (c && !c.closest('.hf-repere') && !touche(c.getBoundingClientRect(), h)) out.add((c.getAttribute('aria-label') || c.textContent).trim().slice(0, 40));
+                if (e.matches('.hf-fenetre, .hf-page-cartes')) break; // dessous : ni visible ni atteignable
               }
             }
             return [...out];
@@ -299,7 +304,7 @@ test('M6 : à chaque étape de la démo, la pastille « À essayer », animée, 
       }
       assert.deepEqual(journal.erreurs, []);
       await contexte.close();
-    }
+    }));
   } finally { await env.fermer(); }
 });
 

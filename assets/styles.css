@@ -2118,6 +2118,15 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 }
 .hf-rubrique-onglet[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
 .hf-rubrique-onglet:hover { color: var(--ink); }
+/* pictogrammes de contenu (0.86) : carte, courbe, graphique, schéma, tableau */
+.hf-picto { flex: none; display: block; }
+/* position : le nom masqué reste dans l'onglet, sans élargir la fenêtre au téléphone */
+.hf-pictos { position: relative; display: inline-flex; gap: 4px; align-items: center; color: var(--muted); }
+.hf-rubrique-onglet .hf-pictos { margin-left: 6px; vertical-align: -2px; }
+[aria-selected="true"] > .hf-pictos { color: var(--accent); }
+/* fiche : sous le libellé, la largeur est comptée ; la ligne est réservée dans tous les onglets */
+.hf-fiche-onglets .hf-onglet { display: inline-flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 3px; min-height: 49px; }
+.hf-fiche-onglets .hf-picto:not([data-picto="carte"]) { width: 12px; height: 12px; }
 @media (pointer: coarse) { .hf-rubrique-onglet { min-height: 44px; } }
 @media (max-width: 767px) { .hf-info-rubriques { margin-bottom: -12px; } }
 /* dès 900 px : indicateurs en colonne à gauche (familles du bandeau), rubriques en haut à droite ; seul le
@@ -2209,6 +2218,8 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 .hf-page-cartes-titre .chapo { margin: 4px 0 0; color: var(--muted); max-width: 72ch; }
 .hf-retour-diagramme { order: -1; font-weight: 700; min-height: 40px; background: var(--chipActive); border-color: var(--chipActiveBd); color: var(--chipActiveInk); }
 .hf-retour-diagramme:hover { filter: brightness(1.08); }
+/* page des cartes : bouton à droite, là où la souris vient d'ouvrir la page (0.86) */
+.hf-page-cartes .hf-retour-diagramme { order: 0; margin-left: auto; }
 .hf-page-cartes-corps { max-width: 1600px; margin: 0 auto; padding: 4px 24px 32px; }
 .hf-cartes-panneau { background: var(--panel); border: 1px solid var(--line); border-top: 0; border-radius: 0 0 8px 8px; padding: 14px 18px 18px; }
 .hf-cartes-panneau .hf-carte-vues { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
@@ -2217,6 +2228,7 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 @media (max-width: 599px) {
   .hf-page-cartes-tete { padding: 10px 12px; }
   .hf-page-cartes-titre h1 { font-size: 20px; }
+  .hf-page-cartes .hf-retour-diagramme { order: -1; }
   .hf-page-cartes-corps { padding: 2px 8px 24px; }
   .hf-cartes-panneau { padding: 10px 8px 14px; }
 }
@@ -2253,3 +2265,21 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 .hf-cartes-court { display: none; }
 @media (max-width: 1599px) { .hf-video-long { display: none; } .hf-video-court { display: inline; } }
 @media (max-width: 1359px) { .hf-cartes-long { display: none; } .hf-cartes-court { display: inline; } }
+
+/* ---- Lecture guidée en cours (version 0.86) : « Démo » (ou « Thèmes ») en bleu, seule en bleu ; carte bordée ---- */
+.hf-root .hf-entete .hf-demo-bouton[aria-pressed="true"], .hf-root .hf-entete .hf-thematiques-bouton.en-cours { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+.hf-root[data-style="editorial"] .hf-entete :is(.hf-demo-bouton[aria-pressed="true"], .hf-thematiques-bouton.en-cours) { color: #10151c; }
+.hf-root .hf-entete .hf-demo-bouton[aria-pressed="true"]:hover, .hf-root .hf-entete .hf-thematiques-bouton.en-cours:hover { background: var(--accent); border-color: var(--accent); filter: brightness(1.12); }
+.hf-demo-bouton .hf-croix { margin-left: 6px; font-weight: 400; }
+.hf-root .hf-entete.en-lecture .hf-outil.hf-video-bouton { background: var(--panel); border-color: var(--bord-commande); color: var(--ink); }
+.hf-carte-parcours.guidee { border-top: 4px solid var(--accent); }
+.hf-carte-avancee { flex: none; height: 3px; margin: 8px 18px 0; border-radius: 2px; background: var(--line); overflow: hidden; }
+.hf-carte-avancee span { display: block; height: 100%; background: var(--accent); }
+/* étape sur la page des cartes : carte de lecture au-dessus de la page, en bas à droite */
+.hf-root > .hf-carte-parcours { position: fixed; right: 16px; bottom: 16px; z-index: 66; width: min(360px, calc(100vw - 32px)); max-height: 45vh; background: var(--panel); border-radius: 12px; box-shadow: 0 6px 24px rgba(0, 0, 0, .25); }
+.hf-root.avec-parcours .hf-page-cartes-corps { padding-bottom: 40vh; }
+@media (max-width: 767px) { .hf-root > .hf-carte-parcours { left: 8px; right: 8px; bottom: 8px; width: auto; max-height: 32vh; } }
+/* étape dans une fenêtre « i » : elle laisse libres l'en-tête et la colonne de la carte de lecture */
+@media (min-width: 1024px) {
+  .hf-root .hf-fenetre.large.hf-indicateur-fenetre.hf-flottante { right: auto; left: 24px; top: 72px; width: min(1000px, calc(100vw - 340px - 48px)); height: calc(100vh - 96px); max-height: none; }
+}

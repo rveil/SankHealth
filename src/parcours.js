@@ -13,6 +13,7 @@ import { contexte, effectif, honorairesParProfessionnel } from './perspective.js
 import { groupesPathologies, bullesPathologies, comparaisonInternationale, messageInternational, resteAChargeDeciles, messagesDeciles, balanceSante, messageBalance, evolutionOndam } from './contexte.js';
 import { etatParDefaut, anneeDesDonnees } from './etat.js';
 import { grapheDeLaVue } from './vue.js';
+import { montantPerimetre } from './professions-vue.js';
 import { reperesDuNoeud } from './exercice-coordonne.js';
 
 // Variables des gabarits pour une année.
@@ -28,7 +29,7 @@ export function variablesParcours(modele, donnees, annee) {
     annee: String(annee), annee_debut: String(debut), provisoire: Y.provisoire ? ' (données provisoires)' : '',
     csbm: fmt(Y.csbm), dcsi: fmt(Y.dcsi), ondam: fmt(Y.ondam),
     csbm_debut: fmt(modele.YEARS[debut].csbm), evol_csbm_pct: pctEcart(Y.csbm / modele.YEARS[debut].csbm - 1),
-    imports: fmt(modele.importations(annee)),
+    imports: fmt(modele.importations(annee)), prof_total: fmt(montantPerimetre(modele, annee)),
   };
   const noeud = (g, id, nom, total = Y.csbm) => {
     const n = g.nodes[id];
