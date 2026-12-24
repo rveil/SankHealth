@@ -63,6 +63,7 @@ src/
                         transitions), diagramme, fiche et son panneau latéral, limites,
                         tableau des flux, fenêtre modale, export d'image, couleurs, contrastes ;
                         courbe (sparkline : fiches, infobulle, lecture par organisme) et evolution (croissance annuelle moyenne, prix et volume) depuis la version 0.43.0
+  edition/              mode éditeur (version 0.85, `?edition`), chargé à la demande : registre des composants (composants) et repères, volet, copie des demandes (mode)
 vendor/                 Preact et htm, copiés de leurs paquets npm (voir vendor/LISEZMOI.md)
 outils/
   serveur.mjs           serveur local qui reproduit l'adresse GitHub Pages

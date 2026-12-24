@@ -6,6 +6,10 @@ import { chargerDonnees, lireParHttp } from './donnees.js';
 import { creerModele } from './modele.js';
 import { definirGlossaire } from './interface/sigles.js';
 
+// Mode éditeur (version 0.85) : outil de l'auteur, chargé seulement sur demande (« ?edition ») ou s'il est déjà
+// ouvert dans l'onglet (window.name, qui suit d'une page à l'autre)
+if (new URLSearchParams(location.search).has('edition') || window.name.startsWith('sankhealth-edition:')) import('./edition/mode.js').then(m => m.demarrer());
+
 const racine = document.getElementById('app');
 
 try {
