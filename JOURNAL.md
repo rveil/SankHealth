@@ -13,7 +13,7 @@ Cartes de l’offre de soins mises en avant et détaillées ; schéma des statut
 - **Définition des établissements** : tableau croisé du statut juridique et de l’échelle tarifaire (ex-DG, ex-OQN), les ESPIC à cheval ; définition et nombre au survol, au clavier et au toucher ; nombres recoupés chaque année avec la carte et la SAE.
 - **Bandeau** : un « i » après chaque titre, à la place de celui de la bande bleue ; « Établissements » ouvre les autres indicateurs clés.
 - **Démo** : la pastille « À essayer » évite les autres commandes sur toute son oscillation.
-- **Tests** : @@N@@.
+- **Tests** : 978.
 - **À valider par l’auteur** : textes de lecture et de bornes des deux cartes, paragraphe « Carte de l’offre de soins » du Guide. Vidéo de présentation à réenregistrer à la fin des chantiers.
 
 ## 0.82.1 — 24 décembre 2026
