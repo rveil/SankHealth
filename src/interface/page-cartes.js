@@ -41,11 +41,12 @@ export class PageCartes extends Component {
     const Carte = onglet === 'professions' ? CarteProfessions : CarteEtablissements;
     return html`<div class="hf-page-cartes" data-cartes=${onglet} ref=${this.ref}>
       <header class="hf-page-cartes-tete">
-        <button type="button" class="hf-outil hf-retour-diagramme" data-retour-diagramme onClick=${retour}><span aria-hidden="true">←\u00a0</span>Retour au diagramme</button>
         <div class="hf-page-cartes-titre">
           <h1 id="hf-cartes-titre">${T.titre || 'Cartographie de l’offre de soins'}</h1>
           ${T.chapeau ? html`<p class="chapo" data-cartes-chapeau>${T.chapeau}</p>` : null}
         </div>
+        ${/* à droite (0.86), sous la souris : à la place du bouton « Cartographie de l’offre » qui ouvre la page */''}
+        <button type="button" class="hf-outil hf-retour-diagramme" data-retour-diagramme onClick=${retour}><span aria-hidden="true">←\u00a0</span>Retour au diagramme</button>
       </header>
       <section class="hf-page-cartes-corps" aria-labelledby="hf-cartes-titre">
         <div class="hf-cartes-rangee">
