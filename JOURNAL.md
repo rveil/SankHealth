@@ -2,6 +2,16 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.82.1 — 24 décembre 2026
+
+Relecture des textes de la 0.82 par l’auteur : plus aucun passage en attente de validation.
+
+- **Textes corrigés** : champ de l’ADELI (la limite de 62 ans est celle des tableaux de la DREES, non du répertoire) ; importations (part importée par type de bien : comptes nationaux de l’Insee pour les médicaments, avis du CESE de 2015 pour les dispositifs médicaux et les consommables) ; étape « Les revenus libéraux » de la démo ; note des Professionnels (« Salaires bruts et revenus libéraux avant cotisations ») ; « Ne comprend pas » des Professionnels ; place du bloc des ménages dans la fenêtre Reste à charge.
+- **Guide** : « Sélection et zoom » réécrit en deux listes courtes ; mentions des versions passées retirées (elles restent dans ce journal).
+- **Relecture** : les 25 passages de la 0.82 et les libellés de champ de l’onglet Effectifs sont validés ; les mentions « texte provisoire » correspondantes disparaissent.
+- **Tests** : 964.
+- **À valider par l’auteur** : rien pour cette version. Vidéo de présentation à réenregistrer à la fin des chantiers.
+
 ## 0.82.0 — 21 décembre 2026
 
 Fenêtre « i » au gabarit commun, documentation en bande collante, champ des répertoires corrigé (demandes de l’auteur).
