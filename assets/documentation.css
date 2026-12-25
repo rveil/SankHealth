@@ -394,3 +394,9 @@ main.avec-sommaire > .doc-bande { grid-column: 1 / -1; }
   .doc-bande { position: static; border-image: none; margin: 0; padding: 0; background: none; }
   .doc-bande::after { display: none; }
 }
+
+/* bouton du mode éditeur (version 0.88) : discret, cible de 24 px */
+.edition-bouton { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 4px; background: none; color: var(--muted); cursor: pointer; }
+.edition-bouton:hover { color: var(--accent); }
+.edition-bouton:focus-visible { outline: 2px solid var(--focus, var(--accent)); outline-offset: 1px; }
+@media print { .edition-bouton { display: none; } }

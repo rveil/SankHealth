@@ -506,7 +506,8 @@ test('page d’arrivée : un seul écran, volet replié, étiquettes, menu, lég
         // (sous-titre du périmètre, design des rangées)
         // 44 depuis la version 0.83 : un « i » après chaque titre du bandeau (demande de l'auteur), et plus dans la
         // bande du sous-titre ; bouton « Cartes »
-        assert.ok(m.commandes <= (videoDisponible() ? 44 : 43), `${m.commandes} commandes visibles à l’arrivée`);
+        // 45 depuis la version 0.88 : icône du mode éditeur, au pied (demande de l'auteur)
+        assert.ok(m.commandes <= (videoDisponible() ? 45 : 44), `${m.commandes} commandes visibles à l’arrivée`);
         await contexte.close();
       });
     }

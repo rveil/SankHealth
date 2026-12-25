@@ -2,6 +2,15 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.88.0 — 25 décembre 2026
+
+Correction de la vue « Professionnels » détaillée ; accès au mode éditeur (demandes de l’auteur).
+
+- **Colonne des métiers détaillée** : les accolades « Salaires » et « Revenus libéraux » couvraient chacune toute la colonne, et leurs noms et montants se superposaient. L’accolade réunit désormais un métier, avec son montant total ; dessous, ses blocs s’appellent « Salariés », « Libéraux », « Hospitaliers », « Cliniques » ou « Cabinets ». Plus aucun nom n’est coupé.
+- **Mode éditeur** : une icône discrète au pied de chaque page l’ouvre ; un mot de passe est demandé, y compris par l’adresse. Le site n’en garde qu’une empreinte, et le volet permet d’en choisir un autre.
+- **Tests** : 994, dont un qui refuse deux libellés superposés dans les colonnes de droite.
+- **À valider par l’auteur** : rien pour cette version. Voix des plans 9 et 10 de la vidéo à enregistrer.
+
 ## 0.87.0 — 24 décembre 2026
 
 Pyramide des âges des professionnels de santé (demande de l’auteur).

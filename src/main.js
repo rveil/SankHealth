@@ -6,9 +6,10 @@ import { chargerDonnees, lireParHttp } from './donnees.js';
 import { creerModele } from './modele.js';
 import { definirGlossaire } from './interface/sigles.js';
 
-// Mode éditeur (version 0.85) : outil de l'auteur, chargé seulement sur demande (« ?edition ») ou s'il est déjà
-// ouvert dans l'onglet (window.name, qui suit d'une page à l'autre)
-if (new URLSearchParams(location.search).has('edition') || window.name.startsWith('sankhealth-edition:')) import('./edition/mode.js').then(m => m.demarrer());
+// Mode éditeur (version 0.85) : outil de l'auteur, chargé seulement sur demande. Déjà ouvert dans l'onglet
+// (window.name, qui suit d'une page à l'autre), il reprend ; « ?edition » demande d'abord le mot de passe (0.88)
+if (window.name.startsWith('sankhealth-edition:')) import('./edition/mode.js').then(m => m.demarrer());
+else if (new URLSearchParams(location.search).has('edition')) import('./edition/acces.js').then(m => m.demander());
 
 const racine = document.getElementById('app');
 

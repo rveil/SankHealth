@@ -130,7 +130,9 @@ Pyramide des âges (`data/demographie.json`, version 0.87) : mêmes fichiers DRE
 
 ## 3 duodecies. Mode éditeur (demandes d'évolution)
 
-Ajouter `?edition` à l'adresse d'une page du site (`index.html?edition`, `guide.html?edition`) pose un repère sur chaque composant et ouvre un volet : cliquer un repère, ou « Viser » un élément précis, écrire la demande, puis « Copier mes demandes » et les coller dans la conversation. Chaque demande porte le repère, l'adresse exacte de la vue, la taille de la fenêtre et la version. « Index » liste tous les écrans et y conduit. Le mode ne modifie pas le site, n'envoie rien et n'écrit rien dans le stockage du navigateur : la liste vit dans l'onglet et disparaît à sa fermeture ; « Quitter » le ferme.
+L'icône crayon, au pied de chaque page, ou `?edition` ajouté à l'adresse, demande un mot de passe (version 0.88), puis pose un repère sur chaque composant et ouvre un volet : cliquer un repère, ou « Viser » un élément précis, écrire la demande, puis « Copier mes demandes » et les coller dans la conversation. Chaque demande porte le repère, l'adresse exacte de la vue, la taille de la fenêtre et la version. « Index » liste tous les écrans et y conduit. Le mode ne modifie pas le site, n'envoie rien et n'écrit rien dans le stockage du navigateur : la liste vit dans l'onglet et disparaît à sa fermeture ; « Quitter » le ferme.
+
+Mot de passe : le code étant public, il écarte les curieux et ne protège aucun secret. `src/edition/empreinte.js` n'en garde que l'empreinte (PBKDF2, SHA-256, sel). Pour en changer : « Mot de passe », dans le volet, calcule l'empreinte du nouveau ; la recopier dans ce fichier et publier. Il est redemandé dans chaque nouvel onglet.
 
 Un composant ajouté, déplacé ou retiré se déclare dans `src/edition/composants.js` : repère à la suite, jamais réattribué ; sélecteur, fichiers, adresse où le trouver. `tests/edition.test.mjs` vérifie que chaque repère se trouve à son adresse.
 

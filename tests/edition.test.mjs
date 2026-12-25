@@ -6,10 +6,21 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { pbkdf2Sync } from 'node:crypto';
 import { lireTexte, RACINE } from './aides.mjs';
 import { SAUT, demarrer } from './navigateur.mjs';
 import { COMPOSANTS, texteDesDemandes } from '../src/edition/composants.js';
 import { RUBRIQUES } from '../src/rubriques-info.js';
+
+// mot de passe d'essai : les tests remplacent l'empreinte publiée, dont ils ignorent le mot de passe
+const MOT = 'mot de passe d’essai', SEL = '00112233445566778899aabbccddeeff';
+const EMPREINTE_ESSAI = `${SEL}.1000.${pbkdf2Sync(MOT.normalize('NFC'), Buffer.from(SEL, 'hex'), 1000, 32, 'sha256').toString('hex')}`;
+const empreinteDEssai = contexte => contexte.route('**/src/edition/empreinte.js', r => r.fulfill({ contentType: 'text/javascript', body: `export const EMPREINTE = '${EMPREINTE_ESSAI}';` }));
+async function entrer(page) {
+  await page.locator('#edition-mot').fill(MOT);
+  await page.locator('#edition-acces [type="submit"]').click();
+  await page.locator('.ed-volet').waitFor();
+}
 
 const AXE = path.join(RACINE, 'tests/outils/axe/axe.min.js');
 
@@ -30,8 +41,9 @@ test('texte copié : repère, demande, élément, vue, fenêtre et version', () 
   for (const x of ['1.2.3', 'B2', 'Bandeau', 'Case ONDAM', 'autre', 'index.html?annee=2024', '1440 × 900']) assert.ok(t.includes(x), x);
 });
 
-test('code : aucun stockage, aucun envoi, chargement sur demande, aucun lien visible', () => {
-  const code = lireTexte('src/edition/mode.js') + lireTexte('src/edition/composants.js');
+test('code : aucun stockage, aucun envoi, chargement sur demande, mot de passe sous forme d’empreinte', () => {
+  const code = ['mode', 'composants', 'acces', 'calcul', 'empreinte'].map(f => lireTexte(`src/edition/${f}.js`)).join('');
+  assert.match(lireTexte('src/edition/empreinte.js'), /EMPREINTE = '[0-9a-f]{32}\.600000\.[0-9a-f]{64}'/);
   assert.ok(!/localStorage|sessionStorage|indexedDB|document\.cookie|https?:\/\//.test(code));
   assert.deepEqual([...code.matchAll(/fetch\('([^']+)'/g)].map(m => m[1]), ['data/site.json']);
   for (const f of fs.readdirSync(RACINE).filter(f => f.endsWith('.html'))) assert.ok(!/(?:href|src|action)="[^"]*(?:[?&]edition\b|src\/edition)/.test(lireTexte(f)), f); // le journal peut le citer, pas y conduire
@@ -42,9 +54,11 @@ test('chaque repère se trouve à son adresse', { skip: SAUT, timeout: 240000 },
   try {
     const vues = [...new Set(COMPOSANTS.map(c => c.vue))], manque = [], erreurs = [];
     await Promise.all([0, 1, 2].map(async () => {
-      const page = await (await s.navigateur.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
+      const contexte = await s.navigateur.newContext({ viewport: { width: 1440, height: 900 } });
+      await empreinteDEssai(contexte);
+      const page = await contexte.newPage();
       page.on('pageerror', e => erreurs.push(e.message));
-      await page.goto(s.adresse + '?edition'); await page.locator('.ed-volet').waitFor();
+      await page.goto(s.adresse + '?edition'); await entrer(page);
       for (let v = vues.shift(); v; v = vues.shift()) {
         await page.goto(s.adresse + v);
         for (const c of COMPOSANTS.filter(x => x.vue === v)) {
@@ -62,6 +76,7 @@ test('parcours : rien sans « ?edition » ; demander, viser, changer de page, co
   const s = await demarrer(t); if (!s) return;
   try {
     const contexte = await s.navigateur.newContext({ viewport: { width: 1440, height: 900 }, permissions: ['clipboard-read', 'clipboard-write'] });
+    await empreinteDEssai(contexte);
     const page = await contexte.newPage(), demandes = [], erreurs = [];
     page.setDefaultTimeout(10000);
     page.on('request', r => demandes.push(r.url())); page.on('pageerror', e => erreurs.push(e.message)); page.on('dialog', d => d.accept());
@@ -69,7 +84,23 @@ test('parcours : rien sans « ?edition » ; demander, viser, changer de page, co
     assert.equal(await page.locator('#edition').count(), 0);
     assert.ok(!demandes.some(u => u.includes('/src/edition/')), 'rien de chargé sans le paramètre');
 
+    // bouton discret au pied : mot de passe demandé, refusé s'il est faux, abandon par Échap
+    await page.locator('.hf-pied .edition-bouton').click();
+    await page.locator('#edition-mot').fill('faux /'); await page.keyboard.press('Enter');
+    await page.getByText('Mot de passe incorrect.').waitFor();
+    assert.equal(await page.locator('#edition').count(), 0);
+    assert.equal(await page.locator('.hf-explorer').count(), 0, 'la saisie ne déclenche aucun raccourci');
+    await page.keyboard.press('Escape');
+    assert.equal(await page.locator('#edition-acces').count(), 0);
+    await page.locator('.hf-pied .edition-bouton').click(); await entrer(page);
+    await page.locator('[data-action="quitter"]').click();
+    // l'adresse seule ne suffit pas
     await page.goto(s.adresse + '?annee=2024&edition');
+    await page.locator('#edition-mot').waitFor();
+    assert.equal(await page.locator('#edition').count(), 0);
+    await page.addScriptTag({ path: AXE });
+    assert.deepEqual(await page.evaluate(async () => (await window.axe.run('#edition-acces', { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] })).violations.map(v => v.id)), []);
+    await entrer(page);
     await page.locator('[data-repere="B2"]').click();
     assert.match(await page.locator('[data-choisi]').textContent(), /B2 · Bandeau › Case ONDAM/);
     // les raccourcis du site ne réagissent pas à la saisie
@@ -106,8 +137,21 @@ test('parcours : rien sans « ?edition » ; demander, viser, changer de page, co
     await page.locator('[data-action="aller-G5"]').click();
     await page.locator('[data-choisi]').filter({ hasText: 'G5' }).waitFor();
 
+    // nouveau mot de passe : seule son empreinte sort du navigateur
+    await page.locator('[data-action="mot"]').click();
+    await page.getByLabel('Nouveau mot de passe').fill('un autre mot'); await page.getByLabel('Le même, une seconde fois').fill('un autre mot');
+    await page.locator('[data-action="empreinte"]').click();
+    await page.locator('[data-empreinte]').waitFor();
+    const e = await page.locator('[data-empreinte]').inputValue();
+    const [, sel, tours, valeur] = /: ([0-9a-f]{32})\.(\d+)\.([0-9a-f]{64})$/.exec(e);
+    assert.equal(pbkdf2Sync('un autre mot', Buffer.from(sel, 'hex'), +tours, 32, 'sha256').toString('hex'), valeur);
+
     await page.locator('[data-action="quitter"]').click();
     assert.equal(await page.locator('#edition').count(), 0);
+    // documentation : même bouton
+    await page.goto(s.adresse + 'guide.html');
+    await page.locator('.doc-pied .edition-bouton').click(); await entrer(page);
+    await page.locator('[data-action="quitter"]').click();
     await page.goto(s.adresse); await page.locator('[data-noeud]').first().waitFor();
     assert.equal(await page.locator('#edition').count(), 0);
     assert.deepEqual(erreurs, []);
@@ -115,7 +159,7 @@ test('parcours : rien sans « ?edition » ; demander, viser, changer de page, co
 
     // téléphone : le volet tient dans la page
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto(s.adresse + '?edition'); await page.locator('.ed-volet').waitFor();
+    await page.goto(s.adresse + '?edition'); await entrer(page);
     const r = await page.locator('.ed-volet').boundingBox();
     assert.ok(r.x >= 0 && r.x + r.width <= 390);
   } finally { await s.fermer(); }

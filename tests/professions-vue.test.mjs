@@ -190,3 +190,43 @@ test('navigateur : case « Professions », colonne, zoom au clic, à 1440 et 390
     }
   } finally { await env.fermer(); }
 });
+
+// Constat de l'auteur (25 décembre 2026) : colonne des métiers détaillée, les accolades « Salaires » et
+// « Revenus libéraux » couvraient toute la colonne et leurs libellés se superposaient. Une accolade par métier.
+test('navigateur : colonnes de droite détaillées, aucun libellé superposé ; une accolade et un montant par métier', { skip: SAUT, timeout: 180000 }, async t => {
+  const env = await demarrer(t); if (!env) return;
+  try {
+    for (const viewport of [{ width: 1440, height: 826 }, { width: 1920, height: 1000 }]) {
+      const { page, journal, contexte } = await ouvrir(env, { viewport, volet: 'replie' });
+      for (const q of ['perimetre=professions&detail=dest', 'perimetre=professions&detail=dest&annee=2021', 'perimetre=professions&detail=dest,off&annee=2024&comparer=2021', 'detail=dest', 'perimetre=dcsi&detail=dest']) {
+        await page.goto(env.adresse + '?' + q);
+        await page.waitForSelector('[data-noeud]');
+        const m = await page.evaluate(async () => {
+          await document.fonts.ready; await new Promise(r => setTimeout(r, 400));
+          const svg = document.querySelector('.hf-diagramme svg'), L = svg.getBoundingClientRect();
+          const T = [...svg.querySelectorAll('text')].map(e => ({ t: e.textContent, r: e.getBoundingClientRect() })).filter(x => x.r.width && x.r.left > L.left + L.width * 0.55);
+          const chocs = [];
+          // deux lignes d'un même libellé se touchent : 3 px de recouvrement admis
+          for (let i = 0; i < T.length; i++) for (let j = i + 1; j < T.length; j++) {
+            const [a, b] = [T[i].r, T[j].r];
+            if (Math.min(a.right, b.right) - Math.max(a.left, b.left) > 2 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 5) chocs.push(`${T[i].t} / ${T[j].t}`);
+          }
+          const col3 = [...svg.querySelectorAll('[data-noeud][data-col="3"]')].map(n => n.dataset.noeud), lib = id => svg.querySelector(`[data-libelle-de="${CSS.escape(id)}"]`);
+          const dehors = [...svg.querySelectorAll('[data-noeud] rect, [data-accolade-texte], [data-libelle-de]')].filter(e => { const r = e.getBoundingClientRect(); return r.bottom > L.bottom + 1 || r.right > L.right + 1; }).map(e => e.textContent || e.parentNode.dataset.noeud);
+          return { dehors, chocs, sansLibelle: col3.filter(id => !lib(id)), coupes: col3.filter(id => lib(id) && /…/.test(lib(id).textContent)), accolades: [...svg.querySelectorAll('path[data-accolade]')].map(x => x.dataset.accolade), textes: [...svg.querySelectorAll('[data-accolade-texte]')].map(x => x.textContent).join(' | ') };
+        });
+        assert.deepEqual(m.chocs, [], `${viewport.width} px, ${q}`);
+        if (!q.includes('professions')) { assert.deepEqual(m.accolades, []); continue; }
+        assert.deepEqual(m.coupes, [], `${viewport.width} px, ${q} : noms entiers`);
+        // sous le bandeau de comparaison, le dessin est bas : un très petit bloc peut n'avoir son nom qu'au survol
+        if (!q.includes('comparer')) assert.deepEqual(m.sansLibelle, [], `${viewport.width} px, ${q} : chaque bloc a son nom`);
+        assert.deepEqual(m.dehors, [], `${viewport.width} px, ${q} : rien hors du dessin`);
+        assert.ok(m.accolades.length >= 9 && new Set(m.accolades).size === m.accolades.length, m.accolades.join());
+        assert.ok(['medecins', 'infirmiers', 'administratifs'].every(x => m.accolades.includes(x)) && !m.accolades.includes('salaires'));
+        assert.match(m.textes, /Médecins.*Md€.*Infirmiers.*Md€/);
+      }
+      assert.deepEqual(journal.erreurs, []);
+      await contexte.close();
+    }
+  } finally { await env.fermer(); }
+});

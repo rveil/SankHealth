@@ -35,13 +35,25 @@ export function computeGraph(graphe, dims, yOver, familles) {
   // ----- regrouper par colonne, ordonner -----
   const byCol = Object.fromEntries(COLS.map(c => [c, []]));
   Object.values(nodes).forEach(n => byCol[n.col].push(n));
-  const groupKey = n => n.col === 1 ? (n.so || n.cat) : n.col === 3 ? n.group : n.col === 0.5 ? n.groupe : (n.kind === 'ecart' ? 'ecart' : null);
+  // colonne des métiers détaillée (version 0.88) : salariés et libéraux d'un même métier se suivent ; l'accolade
+  // réunit donc un métier, et non une famille (« Salaires », « Revenus libéraux »), éparse dans toute la colonne
+  const metiers = byCol[3].filter(n => n.metier).map(n => n.metier.profession);
+  const parMetier = new Set(metiers).size > 1 && new Set(metiers).size < metiers.length;
+  const cleAccolade = n => (parMetier && n.metier ? n.metier.profession : n.group);
+  const groupKey = n => n.col === 1 ? (n.so || n.cat) : n.col === 3 ? cleAccolade(n) : n.col === 0.5 ? n.groupe : (n.kind === 'ecart' ? 'ecart' : null);
   const orderVal = n => n.col === 1 ? (n.blockOrder * 1000 + n.order) : n.order;
   COLS.forEach(c => byCol[c].sort((a, b) => orderVal(a) - orderVal(b)));
   const hauteur = n => n.value + (n.excedent || 0);
 
   // écart entre deux nœuds voisins d'une colonne : entre groupes, entre nœuds
-  const ecartEntre = (a, b) => (groupKey(a) !== groupKey(b) ? GGAP : gap);
+  // (sous une accolade de métier, la place d'un libellé par bloc, même très mince)
+  const ecartBrut = (a, b) => {
+    const e = groupKey(a) !== groupKey(b) ? GGAP : gap;
+    return parMetier && a.metier ? Math.max(e, dims.pasLibelle || 12) : e;
+  };
+  // dessin bas (bandeau de comparaison, petit écran) : les écarts laissent au moins un tiers de la hauteur aux blocs
+  const serre = !parMetier ? 1 : Math.min(1, 0.66 * (h - 2 * padY) / byCol[3].slice(1).reduce((t, n, i) => t + ecartBrut(byCol[3][i], n), 0));
+  const ecartEntre = (a, b) => ecartBrut(a, b) * (a.metier ? serre : 1);
   function colGaps(items) {
     let g = 0;
     for (let i = 1; i < items.length; i++) g += ecartEntre(items[i - 1], items[i]);
@@ -71,6 +83,17 @@ export function computeGraph(graphe, dims, yOver, familles) {
       const grands = items.filter(n => hauteur(n) * ky >= MIN_MODE).reduce((s, n) => s + hauteur(n), 0);
       if (petits.length * MIN_MODE + grands * ky <= dispo + 1e-6 || !grands) break;
       ky = Math.max(1e-6, (dispo - petits.length * MIN_MODE) / grands);
+    }
+  }
+
+  // colonne des métiers détaillée : même règle, pour que ses nombreux petits blocs tiennent dans le dessin
+  if (parMetier) {
+    const items = byCol[3], dispo = availH - colGaps(items);
+    for (let i = 0; i < 4; i++) {
+      const petits = items.filter(n => hauteur(n) * ky < minH(n)), somme = items.filter(n => hauteur(n) * ky >= minH(n)).reduce((s, n) => s + hauteur(n), 0);
+      const place = dispo - petits.reduce((s, n) => s + minH(n), 0);
+      if (!somme || somme * ky <= place + 1e-6) break;
+      ky = Math.max(1e-6, place / somme);
     }
   }
 
@@ -118,8 +141,8 @@ export function computeGraph(graphe, dims, yOver, familles) {
   // ----- accolades des familles de destinations (colonne 3) -----
   const seen = {};
   byCol[3].forEach(n => {
-    const g = n.group;
-    if (!seen[g]) seen[g] = { group: g, label: familles[g].label, color: familles[g].color, x: n.x + n.w, y0: n.y, y1: n.y + n.h, total: 0, count: 0 };
+    const g = cleAccolade(n), f = parMetier && n.metier ? { label: n.metierCourt, color: null } : familles[g];
+    if (!seen[g]) seen[g] = { group: g, label: f.label, color: f.color, x: n.x + n.w, y0: n.y, y1: n.y + n.h, total: 0, count: 0, ...(parMetier ? { metier: true } : {}) };
     seen[g].y1 = n.y + n.h; seen[g].total += n.value; seen[g].count += 1;
   });
   const groups = Object.values(seen);
