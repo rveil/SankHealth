@@ -2,6 +2,14 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.88.1 — 25 décembre 2026
+
+Mode éditeur : mot de passe choisi par l’auteur.
+
+- **Mode éditeur** : l’empreinte du mot de passe de l’auteur remplace celle du mot de passe provisoire.
+- **Tests** : 994.
+- **À valider par l’auteur** : rien pour cette version. Voix des plans 9 et 10 de la vidéo à enregistrer.
+
 ## 0.88.0 — 25 décembre 2026
 
 Correction de la vue « Professionnels » détaillée ; accès au mode éditeur (demandes de l’auteur).
