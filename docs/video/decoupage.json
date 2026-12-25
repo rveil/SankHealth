@@ -489,7 +489,7 @@
      "survoler": ".hf-carte-courbe svg"
     }
    ],
-   "texte": "Enfin, la Cartographie de l’offre montre où exercent les professionnels de santé, et où se trouvent les établissements, département par département, ainsi que leur évolution dans le temps."
+   "texte": "Enfin, la Cartographie de l’offre montre où exercent les professionnels de santé, et où se trouvent les établissements, jusqu’à une maille départementale, et l’évolution de l’offre dans le temps."
   },
   {
    "id": "fin",

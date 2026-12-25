@@ -70,7 +70,7 @@ Version 0.85 : onze plans, environ deux minutes et quarante secondes. La voix de
 - Durée visée : 11,5 s ; 28 mots.
 - À l’écran : La page « Cartographie de l’offre de soins » : les professionnels, puis les établissements, un clic sur un département et sa courbe.
 
-> Enfin, la Cartographie de l’offre montre où exercent les professionnels de santé, et où se trouvent les établissements, département par département, ainsi que leur évolution dans le temps.
+> Enfin, la Cartographie de l’offre montre où exercent les professionnels de santé, et où se trouvent les établissements, jusqu’à une maille départementale, et l’évolution de l’offre dans le temps.
 
 ## Plan 11 : Fin (fichier `plan-11`, ancien `plan-10`)
 
