@@ -4,24 +4,7 @@
 // écrit nulle part : src/edition/empreinte.js n'en garde qu'une empreinte (PBKDF2, SHA-256, sel), calculée par
 // « Mot de passe », dans le volet du mode éditeur. Rien n'est écrit dans le stockage du navigateur : le mot de
 // passe est redemandé dans chaque nouvel onglet.
-import { EMPREINTE } from './empreinte.js';
-
-const enTexte = octets => [...new Uint8Array(octets)].map(x => x.toString(16).padStart(2, '0')).join('');
-const enOctets = t => Uint8Array.from(t.match(/../g).map(x => parseInt(x, 16)));
-
-async function deriver(mot, sel, tours) {
-  const cle = await crypto.subtle.importKey('raw', new TextEncoder().encode(mot.normalize('NFC')), 'PBKDF2', false, ['deriveBits']);
-  return enTexte(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: enOctets(sel), iterations: tours }, cle, 256));
-}
-// empreinte d'un nouveau mot de passe : « sel.tours.valeur », à recopier dans src/edition/empreinte.js
-export async function empreinteDe(mot, tours = 600000) {
-  const sel = enTexte(crypto.getRandomValues(new Uint8Array(16)));
-  return `${sel}.${tours}.${await deriver(mot, sel, tours)}`;
-}
-export async function verifier(mot) {
-  const [sel, tours, valeur] = EMPREINTE.split('.');
-  return await deriver(mot, sel, +tours) === valeur;
-}
+import { verifier } from './calcul.js';
 
 const CSS = `
 #edition-acces { width: min(340px, calc(100vw - 32px)); padding: 18px; border: 2px solid #a3195b; border-radius: 10px; background: #fff; color: #1c2530; font: 14px/1.45 system-ui, sans-serif; }

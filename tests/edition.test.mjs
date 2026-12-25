@@ -42,7 +42,7 @@ test('texte copié : repère, demande, élément, vue, fenêtre et version', () 
 });
 
 test('code : aucun stockage, aucun envoi, chargement sur demande, mot de passe sous forme d’empreinte', () => {
-  const code = ['mode', 'composants', 'acces', 'empreinte'].map(f => lireTexte(`src/edition/${f}.js`)).join('');
+  const code = ['mode', 'composants', 'acces', 'calcul', 'empreinte'].map(f => lireTexte(`src/edition/${f}.js`)).join('');
   assert.match(lireTexte('src/edition/empreinte.js'), /EMPREINTE = '[0-9a-f]{32}\.600000\.[0-9a-f]{64}'/);
   assert.ok(!/localStorage|sessionStorage|indexedDB|document\.cookie|https?:\/\//.test(code));
   assert.deepEqual([...code.matchAll(/fetch\('([^']+)'/g)].map(m => m[1]), ['data/site.json']);

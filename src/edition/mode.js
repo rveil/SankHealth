@@ -5,7 +5,7 @@
 // l'onglet (window.name, qui suit d'une page du site à l'autre et disparaît à la fermeture).
 // Chargé à la demande par src/main.js et src/documentation/page.js ; aucune dépendance à l'application.
 import { COMPOSANTS, ECRANS, texteDesDemandes } from './composants.js';
-import { empreinteDe } from './acces.js';
+import { empreinteDe } from './calcul.js';
 
 const PREFIXE = 'sankhealth-edition:';
 
