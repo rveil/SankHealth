@@ -2307,3 +2307,10 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 .hf-pyramide-temps input { flex: 1 1 90px; min-width: 80px; max-width: 420px; min-height: 28px; accent-color: var(--accent); }
 .hf-pyramide-temps output { font-weight: 700; }
 @media (prefers-reduced-motion: no-preference) { .hf-pyramide-svg rect { transition: x .35s ease, width .35s ease; } }
+
+/* bouton du mode éditeur (version 0.88) : discret, cible de 24 px */
+.edition-bouton { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 4px; background: none; color: var(--muted); cursor: pointer; }
+.edition-bouton:hover { color: var(--accent); }
+.edition-bouton:focus-visible { outline: 2px solid var(--focus, var(--accent)); outline-offset: 1px; }
+@media print { .edition-bouton { display: none; } }
+.hf-pied .edition-bouton { display: inline-flex; padding: 0; }

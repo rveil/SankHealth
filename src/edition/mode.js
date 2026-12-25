@@ -5,6 +5,7 @@
 // l'onglet (window.name, qui suit d'une page du site à l'autre et disparaît à la fermeture).
 // Chargé à la demande par src/main.js et src/documentation/page.js ; aucune dépendance à l'application.
 import { COMPOSANTS, ECRANS, texteDesDemandes } from './composants.js';
+import { empreinteDe } from './acces.js';
 
 const PREFIXE = 'sankhealth-edition:';
 
@@ -30,6 +31,7 @@ const CSS = `
 #edition button.ed-b[aria-pressed="true"], #edition button.ed-b.plein { background: #a3195b; border-color: #a3195b; color: #fff; }
 #edition button.ed-b:disabled { opacity: .5; cursor: default; }
 #edition button:focus-visible, #edition textarea:focus-visible, #edition a:focus-visible { outline: 3px solid #1c6fd1; outline-offset: 1px; }
+#edition input { width: 100%; margin: 0 0 6px; padding: 6px 8px; min-height: 34px; border: 1px solid #767676; border-radius: 6px; font: inherit; color: inherit; background: #fff; }
 #edition textarea { width: 100%; min-height: 70px; margin: 6px 0; padding: 6px 8px; border: 1px solid #767676; border-radius: 6px; font: inherit; color: inherit; background: #fff; }
 #edition p { margin: 0 0 8px; }
 #edition .ed-gris { color: #555d65; font-size: 12px; overflow-wrap: anywhere; }
@@ -168,6 +170,21 @@ export function demarrer() {
     const p = new URLSearchParams(location.search);
     if (p.has('edition')) history.replaceState(history.state, '', vueCourante());
   }
+  // nouveau mot de passe : son empreinte se calcule ici, seule elle se recopie dans la conversation
+  function motDePasse() {
+    const champ = libelle => el('input', { type: 'password', autocomplete: 'new-password', 'aria-label': libelle, placeholder: libelle });
+    const a = champ('Nouveau mot de passe'), b = champ('Le même, une seconde fois'), dit = el('p', { role: 'status' });
+    const calculer = async () => {
+      if (a.value.length < 8) { dit.textContent = 'Huit caractères au moins.'; return; }
+      if (a.value !== b.value) { dit.textContent = 'Les deux saisies diffèrent.'; return; }
+      dit.textContent = 'Calcul en cours…';
+      const e = `Empreinte du mode éditeur : ${await empreinteDe(a.value)}`, z = el('textarea', { readonly: true, 'aria-label': 'Empreinte à copier', 'data-empreinte': '' });
+      z.value = e; a.value = b.value = '';
+      let copie = false; try { await navigator.clipboard.writeText(e); copie = true; } catch { /* à copier à la main */ }
+      dit.replaceChildren(copie ? 'Copiée : colle-la dans la conversation. L’ancien mot de passe reste valable jusqu’à la prochaine publication.' : 'À copier et à coller dans la conversation :', z);
+    };
+    return [el('p', {}, 'Choisis un mot de passe : seule son empreinte est à transmettre, jamais le mot de passe.'), a, b, el('p', {}, bouton('Calculer l’empreinte', calculer, { plein: true, nom: 'empreinte' })), dit];
+  }
   const aller = c => { etat.vise = c.id; garder(); const cible = new URL(c.vue, location.href); if (cible.href === location.href) location.reload(); else location.href = cible.href; };
 
   function saisie() {
@@ -194,13 +211,14 @@ export function demarrer() {
         bouton('Repères', () => { etat.reperes = !etat.reperes; dessiner(); poser(); }, { presse: etat.reperes, nom: 'reperes' }),
         bouton('Viser', () => { etat.viser = !etat.viser; encadrer(null); dessiner(); }, { presse: etat.viser, nom: 'viser' }),
         bouton('Index', () => { etat.vue = etat.vue === 'index' ? 'demandes' : 'index'; etat.reduit = false; dessiner(); }, { presse: etat.vue === 'index', nom: 'index' }),
+        bouton('Mot de passe', () => { etat.vue = etat.vue === 'mot' ? 'demandes' : 'mot'; etat.reduit = false; dessiner(); }, { presse: etat.vue === 'mot', nom: 'mot' }),
         bouton(etat.droite ? '⇤' : '⇥', () => { etat.droite = !etat.droite; dessiner(); }, { nom: 'cote' }),
         bouton(etat.reduit ? 'Déplier' : 'Réduire', () => { etat.reduit = !etat.reduit; dessiner(); }, { nom: 'reduire' }),
         bouton('Quitter', quitter, { nom: 'quitter' }),
         etat.demandes.length ? bouton(etat.demandes.length === 1 ? 'Copier ma demande' : `Copier mes ${etat.demandes.length} demandes`, copier, { plein: true, nom: 'copier' }) : null,
         etat.viser ? el('span', { class: 'ed-aide', role: 'status' }, 'Clique l’élément à viser dans la page (Échap pour annuler).') : etat.reduit ? el('span', { class: 'ed-aide' }, 'Clique un repère pour écrire une demande.') : null),
       el('div', { class: 'ed-corps' },
-        ...(etat.vue === 'index' ? index() : [...saisie(), etat.message ? el('p', { role: 'status' }, etat.message) : null, ...liste(), el('p', { class: 'ed-gris' }, 'La liste vit dans cet onglet : copie-la avant de le fermer.')])));
+        ...(etat.vue === 'index' ? index() : etat.vue === 'mot' ? motDePasse() : [...saisie(), etat.message ? el('p', { role: 'status' }, etat.message) : null, ...liste(), el('p', { class: 'ed-gris' }, 'La liste vit dans cet onglet : copie-la avant de le fermer.')])));
     volet.querySelector('[data-action="cote"]').setAttribute('aria-label', etat.droite ? 'Mettre le volet à gauche' : 'Mettre le volet à droite');
     if (meme) volet.querySelector('.ed-corps').scrollTop = defile;
   }

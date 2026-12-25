@@ -61,6 +61,8 @@ export function creerProfessions(donnees) {
 // du diagramme est celui des professions (Salaires + Revenus libéraux de la CSBM).
 export const PREFIXE = 'met_';
 export const EXERCICES = ['salarie', 'liberal'];
+// colonne détaillée (version 0.88) : sous l'accolade de son métier, un bloc ne répète pas le nom du métier
+const DANS_METIER = { salarie: 'Salariés', liberal: 'Libéraux', as_hospitaliers: 'Hospitaliers', as_cliniques: 'Cliniques', adm_hospitaliers: 'Hospitaliers', adm_cliniques: 'Cliniques', adm_cabinets: 'Cabinets' };
 const LIB_EXERCICE = { salarie: 'salariés', liberal: 'libéraux' };
 
 export function creerMetiers(donnees, combiner) {
@@ -129,7 +131,7 @@ export function creerMetiers(donnees, combiner) {
   const ordreSous = Object.fromEntries(SOUS.map((s, i) => [s.id, i]));
   function noeud(id) {
     const x = parseId(id);
-    const base = { id, label: libelle(id), court: court(id), kind: 'dest', col: 3, value: 0, metier: x };
+    const base = { id, label: libelle(id), court: court(id), kind: 'dest', col: 3, value: 0, metier: x, metierCourt: professionParId[x.profession].court, metierLibelle: professionParId[x.profession].libelle, dansMetier: DANS_METIER[x.type === 'exercice' ? x.exercice : x.sous] || null };
     const o = ordreProf[x.profession] * 100;
     if (x.type === 'profession') return { ...base, group: 'metiers', order: o };
     if (x.type === 'exercice') return { ...base, group: x.exercice === 'salarie' ? 'salaires' : 'revenus', order: o + (x.exercice === 'salarie' ? 1 : 50) };

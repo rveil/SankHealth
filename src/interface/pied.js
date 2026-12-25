@@ -3,6 +3,7 @@
 // (signature, documentation, version, limites).
 
 import { PAGES_DOC } from '../documentation/pages.js';
+import { CRAYON } from '../documentation/crayon.js';
 import { html } from './html.js';
 import { adresseVue } from './adresse.js';
 import { dateLongue } from '../format.js';
@@ -36,6 +37,8 @@ export function Pied({ app }) {
         <span>Version ${site.version}</span>
         <span>Mise à jour : ${dateLongue(site.mise_a_jour)}</span>
         <button type="button" class="hf-lien prototype" title="Limites de cette version" onClick=${() => app.setState({ panneau: 'limites' })}>${pied.prototype}</button>
+        <button type="button" class="edition-bouton" title="Mode éditeur (accès protégé)" aria-label="Mode éditeur (accès protégé)" dangerouslySetInnerHTML=${{ __html: CRAYON }}
+          onClick=${() => import('../edition/acces.js').then(m => m.demander())}></button>
       </span>
     </footer>
   `;

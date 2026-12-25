@@ -72,7 +72,7 @@ export function rendreDiagramme(app) {
   // sous-objectifs. La marge droite ne dépend plus du détail des destinations.
   const positions = csbm ? { 0: 0, 0.5: 0.25, 1: 0.5, 2: 0.75, 3: 1 }
     : isOndam ? { 0: 0, 1: 1 / 3 } : pathos ? { 0: 0, 1: 0.5, 2: 1 } : { 0: 0, 0.5: 0.5, 1: 1 };
-  const dims = { w: W, h: H, padL, padR: pathos ? 300 : 322, padY, nodeW: 13, gap: pathos ? 4 : 5, groupGap: isOndam ? 44 : 16, positions, intermediairesHorsFlux: !pathos };
+  const dims = { w: W, h: H, padL, padR: pathos ? 300 : 322, padY, nodeW: 13, gap: pathos ? 4 : 5, groupGap: isOndam ? 44 : 16, positions, intermediairesHorsFlux: !pathos, pasLibelle: 12 * F };
   const g = computeGraph(vue.graphe, dims, S.yOver, modele.GROUPS);
   app.vue = vue;
   app.graph = g;
@@ -109,6 +109,12 @@ export function rendreDiagramme(app) {
     return col1.length ? Math.max(...col1.map(n => n.x)) + 150 : dims.w / 2;
   })();
   const accoladesAval = !ondamMode && g.groups.some(gr => gr.count >= 2);
+  // accolades par métier (version 0.88) : leurs blocs ont un libellé court, elles prennent plus de place
+  const parMetier = g.groups.some(gr => gr.metier);
+  const sousAccolade = n => parMetier && !!n.metier && g.groups.some(gr => gr.group === n.metier.profession && gr.count >= 2);
+  // abscisse des accolades : juste après le plus long de ces libellés courts ; sinon, une place fixe à droite
+  const courts = Object.values(g.nodes).filter(n => sousAccolade(n));
+  const xAccolades = courts.length ? Math.max(...courts.map(n => n.x + n.w + 6 + largeurTexte(n.dansMetier || n.court, 11.5 * F, 600))) + 12 : dims.w - 148;
   // Secteurs conventionnels (version 0.54.0) : une vue ne montre qu'un
   // découpage. Les secteurs d'un même bloc (zoom sur une spécialité, case
   // cochée au zoom des médecins libéraux, des généralistes ou des
@@ -126,8 +132,8 @@ export function rendreDiagramme(app) {
     if (isOndam) return n.col === 0 ? g.colX(1) - 4 : xAccoladesOndam - 4;
     if (ondamMode) return n.col === 0 ? g.colX(1) - 4 : Infinity;
     // colonne suivante qui a des nœuds (version 0.71.0 : une colonne optionnelle vide laisse sa place)
-    if (n.col < 3) { const c = colonnesPleines.find(x => x > n.col); return c != null ? g.colX(c) - 4 : (accoladesAval ? dims.w - 148 - 4 : Infinity); }
-    return accoladesAval ? dims.w - 148 - 4 : Infinity;
+    if (n.col < 3) { const c = colonnesPleines.find(x => x > n.col); return c != null ? g.colX(c) - 4 : (accoladesAval ? xAccolades - 4 : Infinity); }
+    return accoladesAval && (!parMetier || sousAccolade(n)) ? xAccolades - 4 : Infinity;
   };
   const financeursCourts = Object.fromEntries([...modele.FINANCEURS, ...modele.FIN_DETAIL].map(f => [f.id, f.short]));
   // vue ONDAM : le financeur est celui de l'objectif (régimes obligatoires), pas le financeur combiné de la CSBM
@@ -146,7 +152,8 @@ export function rendreDiagramme(app) {
     let hautSuivant = Infinity;
     for (let i = arr.length - 1; i >= 0; i--) {
       const n = arr[i], cy = n.y + n.h / 2;
-      deuxLignes[n.id] = n.h > (n.col === 0.5 ? 24 : 9) * F && n.kind !== 'ecart' && cy + 13 * F <= hautSuivant + 1;
+      // métiers détaillés : le montant ne vient qu'au survol, le libellé reste centré sur son bloc
+      deuxLignes[n.id] = !(parMetier && n.metier) && n.h > (n.col === 0.5 ? 24 : 9) * F && n.kind !== 'ecart' && cy + 13 * F <= hautSuivant + 1;
       hautSuivant = (deuxLignes[n.id] ? cy - F : cy + 3 * F) - 10 * F;
     }
   });
@@ -214,9 +221,11 @@ export function rendreDiagramme(app) {
     // un libellé se clique comme son bloc (sélection, puis zoom) : il ne compte pas comme un clic dans le vide du diagramme (version 0.45.0)
     const lc = { 'font-family': POLICE, 'paint-order': 'stroke', stroke: P.halo, 'stroke-width': 3, 'stroke-linejoin': 'round', style: 'cursor: pointer; transition: opacity .2s', opacity: dimv,
       onPointerDown: app.onNodeDown(n.id), onClick: app.onNodeClick(n.id) };
-    const cy = n.y + n.h / 2, big = deuxLignes[n.id];
+    const cy = n.y + n.h / 2, big = deuxLignes[n.id] || (parMetier && !!n.metier && hov === n.id);
     const taille = (n.col === 0 && !ecart ? 12.5 : 11.5) * F, poids = n.col === 0 && !ecart ? 700 : 600;
-    const txt0 = n.kind === 'dest' ? tronquer(n.metier && n.label.length > 30 ? n.court : n.label, 30) : n.secteurDe ? (nomSecteur(n) ? n.libelleBande : n.libelleBloc) : n.label;
+    // métier d'un seul bloc : son nom et son montant, sans accolade
+    const seul = parMetier && !!n.metier && !sousAccolade(n);
+    const txt0 = sousAccolade(n) && n.dansMetier ? n.dansMetier : seul && n.label.length > 30 ? n.metierLibelle : n.kind === 'dest' ? tronquer(n.metier && n.label.length > 30 ? n.court : n.label, 30) : n.secteurDe ? (nomSecteur(n) ? n.libelleBande : n.libelleBloc) : n.label;
     const xTexte = n.x + n.w + 6;
     // nœud d'écart (version 0.38.0) : libellé ajusté lui aussi, place du montant déduite
     const txt = ecart
@@ -224,12 +233,12 @@ export function rendreDiagramme(app) {
       : ajusterLibelle(txt0, taille, poids, limiteDroite(n) - xTexte, n.secteurDe ? (nomSecteur(n) ? n.courtBande : n.courtBloc) : financeursCourts[n.id] || n.court);
     // nœud d'écart : libellé et montant sur une seule ligne, pour rester dans
     // l'emprise du nœud (souvent placé en bas de colonne)
-    const valeurEcart = ecart ? html`<tspan font-style="normal" font-size=${10.5 * F}>${' · ' + fmt(n.value)}</tspan>` : null;
+    const valeurEcart = ecart ? html`<tspan font-style="normal" font-size=${10.5 * F}>${' · ' + fmt(n.value)}</tspan>` : seul ? html`<tspan font-size=${10.5 * F} fill=${P.muted}>${'\u00a0\u00a0' + fmt(n.value)}</tspan>` : null;
     // vue ONDAM : un poste seul dans son sous-objectif n'est pas libellé, le
     // libellé du sous-objectif (accolade) suffit et ne doit pas le chevaucher
     const soSeul = sansLibelle(n) || (masque[n.id] && hov !== n.id);
     obstacles.push({ x0: n.x, x1: n.x + n.w, y0: n.y, y1: n.y + n.h });
-    if (!soSeul) obstacles.push(boiteTexte(xTexte, big ? cy - F : cy + 3 * F, typeof txt === 'string' ? txt + (ecart ? ' · ' + fmt(n.value) : '') : String(txt), taille, poids));
+    if (!soSeul) obstacles.push(boiteTexte(xTexte, big ? cy - F : cy + 3 * F, typeof txt === 'string' ? txt + (ecart || seul ? ' · ' + fmt(n.value) : '') : String(txt), taille, poids));
     if (!soSeul) libelles.push(html`<text key=${'l' + n.id} data-col=${n.col} data-libelle-de=${n.id} x=${xTexte} y=${big ? cy - F : cy + 3 * F} text-anchor="start"
       font-size=${taille} font-weight=${poids}
       font-style=${ecart ? 'italic' : null} fill=${ecart ? P.muted : P.ink} ...${lc}>${txt}${valeurEcart}</text>`);
@@ -238,7 +247,7 @@ export function rendreDiagramme(app) {
     // les financeurs (composantes d'un financeur zoomé, version 0.26.0), et
     // pour les destinations (famille de destinations zoomée)
     const colDetailed = (n.kind === 'financeur' && det.fin && !vue.filtres.entite) || (n.kind === 'acteur' && det.off && !vue.filtres.entite) || (n.kind === 'dest' && det.dest && !vue.filtres.entite);
-    const showVal = isOndam || ecart ? false : (!colDetailed || hov === n.id);
+    const showVal = isOndam || ecart || seul ? false : (!colDetailed || hov === n.id);
     // dernière colonne : le montant ne déborde pas sur l'accolade de sa famille
     const tientAvantAccolade = n.col !== 3 || xTexte + largeurTexte(fmt(n.value) + ecartNoeud(n), 10.5 * F, 600) <= limiteDroite(n);
     if (showVal && !soSeul && (big || hov === n.id) && (tientAvantAccolade || hov === n.id)) {
@@ -282,10 +291,20 @@ export function rendreDiagramme(app) {
       accolades.push(html`<text key=${'obv' + so.id} x=${xB + 20} y=${ym + 14 * F} text-anchor="start" font-size=${12 * F} font-weight="600" fill=${P.muted} font-family=${POLICE}>${'≈ ' + fmt(total)}${votes[so.id] ? html`<tspan font-weight="500"> · ${nomRepere.replace(/^ONDAM /, '')} ${fmt(votes[so.id].initial.valeur)}</tspan>` : null}</text>`);
     });
   } else {
-    const xB = dims.w - 148;
+    const xB = xAccolades;
     g.groups.forEach(gr => {
       if (gr.count < 2) return;
       const ym = (gr.y0 + gr.y1) / 2;
+      if (gr.metier) {
+        // nom et montant sur deux lignes, ou sur une seule quand le métier est trop mince
+        const deux = gr.y1 - gr.y0 >= 24 * F, montant = fmt(gr.total);
+        // montant sur la même ligne : seulement s'il tient avant le bord
+        const tient = xB + 15 + largeurTexte(gr.label, 11.5 * F, 700) + largeurTexte('\u00a0\u00a0' + montant, 10.5 * F, 600) <= dims.w - 2;
+        accolades.push(html`<path key=${'br' + gr.group} data-accolade=${gr.group} d=${bracePath(xB, gr.y0 + 1, gr.y1 - 1, 7)} fill="none" stroke=${P.muted} stroke-width="1.4" opacity="0.8" />`);
+        accolades.push(html`<text key=${'brt' + gr.group} data-accolade-texte=${gr.group} x=${xB + 15} y=${deux ? ym - 3 * F : ym + 4 * F} text-anchor="start" font-size=${11.5 * F} font-weight="700" fill=${P.ink} font-family=${POLICE}>${gr.label}${deux || !tient ? null : html`<tspan font-size=${10.5 * F} font-weight="600" fill=${P.muted}>${'\u00a0\u00a0' + montant}</tspan>`}</text>`);
+        if (deux) accolades.push(html`<text key=${'brv' + gr.group} data-accolade-texte=${gr.group} x=${xB + 15} y=${ym + 11 * F} text-anchor="start" font-size=${10.5 * F} font-weight="600" fill=${P.muted} font-family=${POLICE}>${montant}</text>`);
+        return;
+      }
       accolades.push(html`<path key=${'br' + gr.group} d=${bracePath(xB, gr.y0 + 1, gr.y1 - 1, 9)} fill="none" stroke=${gr.color} stroke-width="1.6" opacity="0.8" />`);
       accolades.push(html`<text key=${'brt' + gr.group} x=${xB + 16} y=${ym - 3 * F} text-anchor="start" font-size=${12.5 * F} font-weight="700" fill=${lisible(gr.color)} font-family=${POLICE}>${gr.label}</text>`);
       accolades.push(html`<text key=${'brv' + gr.group} x=${xB + 16} y=${ym + 11 * F} text-anchor="start" font-size=${10.5 * F} font-weight="600" fill=${P.muted} font-family=${POLICE}>${fmt(gr.total)}</text>`);

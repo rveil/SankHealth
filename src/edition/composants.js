@@ -98,6 +98,7 @@ export const ECRANS = [
   ] },
   { titre: 'Pied du diagramme', composants: [
     c('P1', 'Pied de page', '.hf-pied', I + 'pied.js'),
+    c('P2', 'Bouton du mode éditeur', '.hf-pied .edition-bouton', [I + 'pied.js', 'src/edition/acces.js']),
   ] },
 ];
 export const COMPOSANTS = ECRANS.flatMap(e => e.composants.map(x => ({ ...x, ecran: e.titre })));

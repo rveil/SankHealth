@@ -14,10 +14,23 @@ import { assemblerCartographie, rendreSchema, rendreTableau, rendreFlux, rendreN
 import { assemblerPlan, rendrePlan } from './plan-site.js';
 import { baliserSigles } from './sigles.js';
 import { installerRecherche } from './recherche-glossaire.js';
+import { CRAYON } from './crayon.js';
 
-// Mode éditeur (version 0.85) : outil de l'auteur, chargé seulement sur demande (« ?edition ») ou s'il est déjà
-// ouvert dans l'onglet (window.name, qui suit d'une page à l'autre)
-if (new URLSearchParams(location.search).has('edition') || window.name.startsWith('sankhealth-edition:')) import('../edition/mode.js').then(m => m.demarrer());
+// Mode éditeur (version 0.85) : outil de l'auteur, chargé seulement sur demande. Déjà ouvert dans l'onglet
+// (window.name, qui suit d'une page à l'autre), il reprend ; « ?edition » demande d'abord le mot de passe (0.88)
+if (window.name.startsWith('sankhealth-edition:')) import('../edition/mode.js').then(m => m.demarrer());
+else if (new URLSearchParams(location.search).has('edition')) import('../edition/acces.js').then(m => m.demander());
+// bouton discret, au pied de la page
+{
+  const pied = document.querySelector('.doc-pied-interieur');
+  if (pied) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'edition-bouton'; b.title = 'Mode éditeur (accès protégé)'; b.setAttribute('aria-label', b.title);
+    b.innerHTML = CRAYON;
+    b.addEventListener('click', () => import('../edition/acces.js').then(m => m.demander()));
+    pied.append(b);
+  }
+}
 
 // Bandeau toujours visible (0.30.2) : les ancres s'arrêtent sous lui (hauteur
 // mesurée) ; au téléphone, l'onglet de la page est amené dans la ligne
