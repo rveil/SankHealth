@@ -68,10 +68,19 @@ export function rendreDiagramme(app) {
   // Colonnes à place fixe (version 0.23.0), affichées ou non : en CSBM, cinq
   // colonnes équidistantes (financeurs, modes de rémunération, offreurs,
   // intermédiaires, destinations) ; en DCSi, trois (financeurs, modes,
-  // postes) ; en ONDAM, les postes au tiers, pour laisser la place aux
-  // sous-objectifs. La marge droite ne dépend plus du détail des destinations.
+  // postes) ; en ONDAM, les postes et leurs sous-objectifs occupent toute la largeur (demande de l'auteur,
+  // version 0.89 ; les postes étaient au tiers) : à droite des postes, la place de leurs libellés, celle de
+  // l'accolade, puis le nom le plus long des sous-objectifs et les boutons flottants ; le reste va aux flux.
+  // La marge droite ne dépend plus du détail des destinations.
+  const ondam = (() => {
+    if (!isOndam) return null;
+    // petit écran : la partie visible du dessin, pour que les sous-objectifs restent à l'écran
+    const libre = Math.min(W, Vw) - padL - 26 - 20 - Math.max(...modele.SO.map(so => largeurTexte(so.libelle, 14 * F, 700))) - 56 / e;
+    const libelles = Math.min(250, Math.max(150, libre * 0.32));
+    return { libelles, position: Math.max(1 / 3, (13 + libre - libelles) / (W - padL - 322 - 13)) };
+  })();
   const positions = csbm ? { 0: 0, 0.5: 0.25, 1: 0.5, 2: 0.75, 3: 1 }
-    : isOndam ? { 0: 0, 1: 1 / 3 } : pathos ? { 0: 0, 1: 0.5, 2: 1 } : { 0: 0, 0.5: 0.5, 1: 1 };
+    : isOndam ? { 0: 0, 1: ondam.position } : pathos ? { 0: 0, 1: 0.5, 2: 1 } : { 0: 0, 0.5: 0.5, 1: 1 };
   const dims = { w: W, h: H, padL, padR: pathos ? 300 : 322, padY, nodeW: 13, gap: pathos ? 4 : 5, groupGap: isOndam ? 44 : 16, positions, intermediairesHorsFlux: !pathos, pasLibelle: 12 * F };
   const g = computeGraph(vue.graphe, dims, S.yOver, modele.GROUPS);
   app.vue = vue;
@@ -106,7 +115,7 @@ export function rendreDiagramme(app) {
   // ----- limite droite des libellés : colonne suivante, ou accolades -----
   const xAccoladesOndam = (() => {
     const col1 = Object.values(g.nodes).filter(n => n.col === 1);
-    return col1.length ? Math.max(...col1.map(n => n.x)) + 150 : dims.w / 2;
+    return isOndam && col1.length ? Math.max(...col1.map(n => n.x)) + 13 + ondam.libelles : dims.w / 2;
   })();
   const accoladesAval = !ondamMode && g.groups.some(gr => gr.count >= 2);
   // accolades par métier (version 0.88) : leurs blocs ont un libellé court, elles prennent plus de place
@@ -328,7 +337,7 @@ export function rendreDiagramme(app) {
   // chaque titre part du bord gauche de sa colonne de nœuds ; s'il manque de
   // place avant le titre suivant (petits écrans), sa forme courte
   const xSuivant = c => pathos ? (c < 2 ? g.colX(c + 1) : Infinity)
-    : c === 0 ? g.colX(isOndam || !modesVisibles ? 1 : 0.5) : c === 1 ? (isOndam ? g.colX(1) + 170 : ondamMode ? Infinity : g.colX(intermVisibles ? 2 : 3)) : metiers && app.taille ? app.taille().W : Infinity;
+    : c === 0 ? g.colX(isOndam || !modesVisibles ? 1 : 0.5) : c === 1 ? (isOndam ? xAccoladesOndam + 20 : ondamMode ? Infinity : g.colX(intermVisibles ? 2 : 3)) : metiers && app.taille ? app.taille().W : Infinity;
   const FORMES_TITRE = pathos ? { 0: ['GROUPES DE PATHOLOGIES', 'PATHOLOGIES'], 1: ['GRANDS POSTES', 'GRANDS P.'] }
     : metiers ? { 1: ['LIEU ET MODE D’EXERCICE', 'LIEU D’EXERCICE', 'EXERCICE'], 3: ['MÉTIERS (TOUS MODES D’EXERCICE)', 'MÉTIERS'] }
     : { 1: csbm ? ['OFFREURS DE SOINS', 'OFFREURS'] : ['POSTES DE DÉPENSES', 'POSTES'] };
@@ -338,7 +347,7 @@ export function rendreDiagramme(app) {
   // vue « Pathologies » (version 0.80.0) : seul le titre des groupes peut être une bascule (niveau des sous-groupes)
   const avecBascule = c => !!(app.basculesColonnes && app.basculesColonnes() && (pathos ? c === 0 && app.basculesColonnes().fin.possible : { 0: 1, 1: 1, 3: 1 }[c]));
   const titres = capCols.filter(c => !avecBascule(c)).map(c => cap('cap' + c, g.colX(c), 'start', titresAffiches[c]));
-  if (isOndam) titres.push(cap('capO', g.colX(1) + 170, 'start', 'SOUS-OBJECTIFS ONDAM'));
+  if (isOndam) titres.push(cap('capO', xAccoladesOndam + 20, 'start', 'SOUS-OBJECTIFS ONDAM'));
   // Boutons « i » (version 0.24.0), à droite du titre de chaque colonne : ils
   // ouvrent sa fenêtre (arborescence de la colonne, ou blocs qui rendent actif
   // le titre d'une colonne optionnelle). Hors de l'image exportée. Avec les

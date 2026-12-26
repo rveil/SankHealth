@@ -147,3 +147,30 @@ test('navigateur : tuile, fenêtre « i », fiche et repères du diagramme (1440
     }
   } finally { await env.fermer(); }
 });
+
+// Demande de l'auteur (0.89) : la vue ONDAM était tassée dans la moitié gauche du dessin.
+test('navigateur : la vue ONDAM occupe la largeur du dessin, sans rien couper ni passer sous les boutons', { skip: SAUT, timeout: 120000 }, async t => {
+  const env = await demarrer(t);
+  if (!env) return;
+  try {
+    for (const [width, height] of [[1728, 869], [1440, 826], [1920, 1000], [1024, 768]]) {
+      const { page, contexte } = await ouvrir(env, { viewport: { width, height }, volet: 'replie' });
+      for (const q of ['?perimetre=ondam', '?perimetre=ondam&detail=off']) {
+        await page.goto(env.adresse + q);
+        await page.waitForSelector('[data-noeud]');
+        await page.evaluate(async () => { await document.fonts.ready; await new Promise(r => setTimeout(r, 300)); });
+        const m = await page.evaluate(() => {
+          const svg = document.querySelector('.hf-diagramme svg'), L = svg.getBoundingClientRect(), so = [...svg.querySelectorAll('text')].filter(x => /^(Établissements et services médico-sociaux|Soins de ville|Établissements de santé|SOUS-OBJECTIFS ONDAM)$/.test(x.textContent.trim()));
+          const droite = Math.max(...so.map(x => x.getBoundingClientRect().right));
+          return { part: (droite - L.left) / L.width, coupe: droite > L.right, coupes: [...svg.querySelectorAll('[data-libelle-de]')].map(x => x.textContent).filter(x => /…/.test(x)) };
+        });
+        assert.equal(m.coupe, false, `${width} px ${q} : sous-objectifs dans le dessin`);
+        if (width >= 1440) {
+          assert.ok(m.part > 0.8, `${width} px ${q} : ${Math.round(100 * m.part)} % de la largeur`);
+          assert.deepEqual(m.coupes, [], `${width} px ${q} : libellés entiers`);
+        }
+      }
+      await contexte.close();
+    }
+  } finally { await env.fermer(); }
+});

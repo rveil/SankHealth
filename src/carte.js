@@ -56,7 +56,7 @@ export function choixValides(carte, choix = {}, anneeVue = null) {
   const p = carte.professions.find(x => x.id === choix.profession) || carte.professions[0];
   const modes = p.modes;
   const mode = modes.includes(choix.mode || choix.exercice) ? (choix.mode || choix.exercice) : modes[0];
-  const indicateur = INDICATEURS[choix.indicateur] ? choix.indicateur : 'densite';
+  const indicateur = INDICATEURS[choix.indicateur] ? choix.indicateur : Object.keys(INDICATEURS)[0]; // le premier bouton (version 0.89 ; densité jusque-là)
   const niveau = NIVEAUX[choix.niveau] ? choix.niveau : 'departements';
   const annees = p.annees.map(Number);
   const situation = p.situation || 'premier_janvier';
@@ -298,7 +298,7 @@ function populationDe(carte, niveau, code, annee) {
 export function choixEtablissements(carte, choix = {}, anneeVue = null) {
   const E = carte.etablissements;
   const categorie = typeChoisi(choix), sousTypes = !!TYPE_ETAB[categorie].enfants;
-  const indicateur = INDICATEURS_ETAB[choix.indicateur] ? choix.indicateur : 'nombre';
+  const indicateur = INDICATEURS_ETAB[choix.indicateur] ? choix.indicateur : Object.keys(INDICATEURS_ETAB)[0];
   const niveau = NIVEAUX[choix.niveau] ? choix.niveau : 'departements';
   const annees = E.annees.map(Number);
   const fin = annees.includes(+choix.fin) ? +choix.fin : annees.includes(+anneeVue) ? +anneeVue : annees[annees.length - 1];

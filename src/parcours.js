@@ -232,7 +232,9 @@ export function reponseQuestion(question, variables) {
 export function etatEtape(modele, parcours, i, etatCourant) {
   const etape = parcours.etapes[i];
   const d = etatParDefaut(modele);
-  const e = { ...d, theme: etatCourant.theme, year: etatCourant.year, ...etape.etat, parcours: parcours.id, etape: i, panneau: etape.etat.panneau || null };
+  // réglages des cartes et de la pyramide choisis avant la lecture : gardés (version 0.89)
+  const choix = Object.fromEntries(['carteProfessions', 'carteEtablissements', 'pyramide'].map(k => [k, etatCourant[k] || null]));
+  const e = { ...d, ...choix, theme: etatCourant.theme, year: etatCourant.year, ...etape.etat, parcours: parcours.id, etape: i, panneau: etape.etat.panneau || null };
   // vue « Pathologies » (version 0.72.1) : une année publiée par la cartographie
   e.year = anneeDesDonnees(modele, e.perimetre, e.year);
   if (etape.etat.comparer === 'debut') e.comparer = +Object.keys(modele.YEARS).sort()[0];

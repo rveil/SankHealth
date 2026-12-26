@@ -30,7 +30,7 @@ export function Entete({ app }) {
       <button type="button" class="hf-outil hf-demo-bouton" aria-pressed=${demo ? 'true' : 'false'} title=${demo ? 'Démo en cours : cliquer pour la quitter' : 'Démo générale : l’outil en quelques vues commentées'} onClick=${() => (demo ? quitterLecture(app) : lancerDemo(app))}>Démo${demo ? html`<span class="hf-croix" aria-hidden="true">×</span>` : null}</button>
       <button type="button" class=${'hf-outil hf-thematiques-bouton' + (theme ? ' en-cours' : '')} aria-haspopup="dialog" title="Parcours thématiques : ONDAM, médecins, hôpital, pathologies, destinations, fonctionnalités" onClick=${() => ouvrir({ panneau: 'parcours' })}>Thèmes</button>
       <button type="button" class="hf-outil hf-explorer-bouton" aria-keyshortcuts="/" title="Explorer et rechercher (touche /)" onClick=${() => ouvrir({ panneau: 'explorer', ongletExplorer: null })}>Explorer</button>
-      <button type="button" class="hf-outil hf-cartes-bouton" title="Cartographie de l’offre de soins : professionnels et établissements, par territoire" onClick=${() => ouvrir({ cartes: 'professions', panneau: null, retourCartes: null })}><span class="hf-cartes-long">Cartographie de l’offre</span><span class="hf-cartes-court">Cartes</span></button>
+      <button type="button" class="hf-outil hf-cartes-bouton" title="Cartographie de l’offre de soins : professionnels et établissements, par territoire" onClick=${() => ouvrir({ cartes: app.dernierOngletCartes || 'professions', panneau: null, retourCartes: null })}><span class="hf-cartes-long">Cartographie de l’offre</span><span class="hf-cartes-court">Cartes</span></button>
     </div>
   </header>`;
 }

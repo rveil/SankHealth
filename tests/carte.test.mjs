@@ -14,7 +14,7 @@ import { SAUT, demarrer, ouvrir } from './navigateur.mjs';
 import { construire, ecrire } from '../outils/importer-carte.mjs';
 import { listerEnregistrements } from '../src/donnees.js';
 import { STATUTS } from '../src/statut.js';
-import { donneesCarte, choixValides, centile, position, tcam, messageCarte, formaterValeur, couleurMode, melanger, interpoler, arretsSequentiels, arretsDivergents, centreDuChemin, rayon, dateSituation } from '../src/carte.js';
+import { donneesCarte, choixValides, centile, position, tcam, messageCarte, formaterValeur, couleurMode, melanger, interpoler, arretsSequentiels, arretsDivergents, centreDuChemin, rayon, dateSituation, INDICATEURS, INDICATEURS_ETAB } from '../src/carte.js';
 
 const { donnees } = await chargerTout();
 const carte = JSON.parse(fs.readFileSync(path.join(RACINE, 'data/carte.json'), 'utf8'));
@@ -106,7 +106,7 @@ test('dégradés continus bornés aux centiles, cercles, période par défaut, d
   assert.equal(dateSituation(2023, 'fin_annee'), 'fin 2023');
   // période par défaut : toute la série, jusqu'au 1er janvier N+1 de la vue N
   const c = choixValides(carte, { profession: 'inconnue', mode: 'x', niveau: 'y', indicateur: 'z', fin: 1990 }, 2024);
-  assert.deepEqual([c.profession, c.mode, c.niveau, c.indicateur, c.fin, c.debut], ['medecins', 'ensemble', 'departements', 'densite', 2025, 2012]);
+  assert.deepEqual([c.profession, c.mode, c.niveau, c.indicateur, c.fin, c.debut], ['medecins', 'ensemble', 'departements', 'effectif' /* premier bouton (0.89) */, 2025, 2012]);
   assert.equal(choixValides(carte, {}, 2025).fin, 2026, 'vue 2025 : situation au 1er janvier 2026');
   assert.equal(choixValides(carte, {}, 2005).fin, 2026, 'année absente : la dernière publiée');
   assert.equal(choixValides(carte, { profession: 'kines' }, 2025).debut, 2017, 'kinésithérapeutes : depuis 2017');
@@ -120,7 +120,7 @@ test('dégradés continus bornés aux centiles, cercles, période par défaut, d
   assert.equal(d.tableau.lignes[0].date, 'fin 2022');
   assert.equal(d.tableau.territoire, 'France entière');
   // densité : dégradé séquentiel borné aux 5e et 95e centiles, positions saturées au-delà
-  const dens0 = donneesCarte(carte, {}, 2025);
+  const dens0 = donneesCarte(carte, { indicateur: 'densite' }, 2025);
   assert.equal(dens0.echelle.type, 'sequentiel');
   const vals = dens0.territoires.map(t => t.valeur);
   assert.ok(Math.abs(dens0.echelle.min - centile(vals, 0.05)) < 1e-9 && Math.abs(dens0.echelle.max - centile(vals, 0.95)) < 1e-9);
@@ -183,6 +183,9 @@ test('navigateur : vues liées de la fenêtre « i » (filtres, carte, courbe, t
       await t.test(`${w} px`, async () => {
         const { page, journal, contexte } = await ouvrir(env, { viewport: { width: w, height: h }, volet: 'replie', reducedMotion: 'reduce' });
         await page.goto(env.adresse + '?perimetre=professions&annee=2025&panneau=info-professions&rubrique=cartographie');
+        // premier bouton par défaut (version 0.89) : effectifs, en cercles
+        await page.locator('[data-carte-indicateur="effectif"][aria-pressed="true"]').waitFor();
+        await page.locator('[data-carte-indicateur="densite"]').click();
         await page.waitForSelector('.hf-carte svg path');
         const etat = () => page.evaluate(() => ({
           debord: document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -491,4 +494,48 @@ test('tendance : densité, évolution sur un an et cumulée, cohérentes avec la
     assert.ok(Math.abs(moyenne - parseFloat(E.moyenne.replace('−', '-').replace('+', '').replace(',', '.'))) < 0.11, `${profession} : ${moyenne} / ${E.moyenne}`);
   }
   assert.equal(donneesCarte(carte, { indicateur: 'densite' }).evolutions, null);
+});
+
+// Demande de l'auteur (0.89) : le premier bouton par défaut ; ensuite, la page rouvre sur le dernier onglet et les derniers réglages.
+test('navigateur : page des cartes rouverte sur le dernier onglet et les derniers réglages, aussi après « précédent » et après la démo', { skip: SAUT, timeout: 120000 }, async t => {
+  const env = await demarrer(t);
+  if (!env) return;
+  try {
+    const { page, journal, contexte } = await ouvrir(env, { viewport: { width: 1440, height: 900 }, volet: 'replie' });
+    const actif = attribut => page.locator(`[${attribut}][aria-pressed="true"]`).getAttribute(attribut);
+    const ouvre = async () => { await page.locator('.hf-cartes-bouton').click(); await page.locator('.hf-page-cartes .hf-carte-dessin').waitFor(); };
+    await page.goto(env.adresse); await page.waitForSelector('[data-noeud]');
+    await ouvre();
+    assert.equal(await actif('data-carte-indicateur'), Object.keys(INDICATEURS)[0], 'professionnels : premier bouton');
+    await page.locator('[data-carte-indicateur="tendance"]').click();
+    await page.locator('[data-cartes-onglet="etablissements"]').click();
+    await page.locator('[data-etab-indicateur]').first().waitFor();
+    assert.equal(await actif('data-etab-indicateur'), Object.keys(INDICATEURS_ETAB)[0], 'établissements : premier bouton');
+    await page.locator('[data-etab-indicateur="densite"]').click();
+    const verifier = async quand => {
+      assert.equal(await page.locator('.hf-page-cartes').getAttribute('data-cartes'), 'etablissements', `${quand} : dernier onglet`);
+      assert.equal(await actif('data-etab-indicateur'), 'densite', `${quand} : établissements`);
+      await page.locator('[data-cartes-onglet="professions"]').click();
+      await page.locator('[data-carte-indicateur]').first().waitFor();
+      assert.equal(await actif('data-carte-indicateur'), 'tendance', `${quand} : professionnels`);
+      await page.locator('[data-cartes-onglet="etablissements"]').click();
+      await page.locator('[data-etab-indicateur]').first().waitFor();
+    };
+    await page.locator('[data-retour-diagramme]').click();
+    await page.locator('.hf-indicateurs .hf-choix', { hasText: 'ONDAM' }).click();
+    await ouvre(); await verifier('après un autre périmètre');
+    // « précédent » du navigateur : l'adresse du diagramme ne porte pas ces réglages, ils sont gardés
+    await page.locator('[data-retour-diagramme]').click();
+    await page.locator('.hf-indicateurs .hf-choix', { hasText: 'DCSi' }).click();
+    await page.waitForFunction(() => /perimetre=dcsi/.test(location.search));
+    await page.goBack();
+    await page.waitForFunction(() => /perimetre=ondam/.test(location.search));
+    await ouvre(); await verifier('après « précédent »');
+    await page.locator('[data-retour-diagramme]').click();
+    await page.locator('.hf-demo-bouton').click();
+    await page.getByRole('button', { name: 'Suivant →' }).click();
+    await ouvre(); await verifier('après la démo');
+    assert.deepEqual(journal.erreurs, []);
+    await contexte.close();
+  } finally { await env.fermer(); }
 });
