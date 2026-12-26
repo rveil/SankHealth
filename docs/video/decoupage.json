@@ -33,7 +33,7 @@
      ]
     },
     {
-     "jusqua": 4.0
+     "jusqua": 4
     },
     {
      "curseur": [
@@ -148,7 +148,7 @@
      "cliquer": "[data-onglet=\"detail\"]"
     },
     {
-     "jusqua": 9.0
+     "jusqua": 9
     },
     {
      "cliquer": "[data-onglet=\"sources\"]"
@@ -245,7 +245,7 @@
      "cliquer": "[data-entete=\"modes\"]"
     },
     {
-     "jusqua": 13.0
+     "jusqua": 13
     },
     {
      "curseur": [
@@ -295,7 +295,7 @@
      "cliquer": ".hf-annees .hf-puces button:has-text(\"2025\")"
     },
     {
-     "jusqua": 9.0
+     "jusqua": 9
     },
     {
      "choisir": {
@@ -304,13 +304,13 @@
      }
     },
     {
-     "jusqua": 11.0
+     "jusqua": 11
     },
     {
      "survoler": ".hf-comparaison .hf-echelle-barre"
     },
     {
-     "jusqua": 14.0
+     "jusqua": 14
     },
     {
      "survoler": "[data-noeud=\"fam_biens\"]"
@@ -403,13 +403,13 @@
      "aller": ""
     },
     {
-     "jusqua": 1.0
+     "jusqua": 1
     },
     {
      "cliquer": ".hf-demo-bouton"
     },
     {
-     "jusqua": 4.0
+     "jusqua": 4
     },
     {
      "cliquer": ".hf-carte-actions .suivant"
@@ -421,40 +421,40 @@
      "aller": ""
     },
     {
-     "jusqua": 7.0
+     "jusqua": 7
+    },
+    {
+     "cliquer": ".hf-thematiques-bouton"
+    },
+    {
+     "jusqua": 10.4
+    },
+    {
+     "cliquer": "[data-parcours=\"parcours-negociation-medecins\"]"
+    },
+    {
+     "jusqua": 11.6
+    },
+    {
+     "aller": ""
+    },
+    {
+     "jusqua": 12.2
     },
     {
      "cliquer": ".hf-explorer-bouton"
     },
     {
-     "jusqua": 8.8
+     "jusqua": 13.6
     },
     {
      "saisir": {
       "cible": "#hf-recherche-champ",
       "texte": "kiné"
      }
-    },
-    {
-     "jusqua": 12.0
-    },
-    {
-     "aller": ""
-    },
-    {
-     "jusqua": 12.6
-    },
-    {
-     "cliquer": ".hf-thematiques-bouton"
-    },
-    {
-     "jusqua": 16.5
-    },
-    {
-     "cliquer": "[data-parcours=\"parcours-negociation-medecins\"]"
     }
    ],
-   "texte": "Pour une première visite, la Démo enchaîne quelques vues commentées, et vous permet de découvrir comment naviguer sur la page. Le bouton Explorer vous permet de rechercher un sujet particulier et d’y accéder directement. Et le bouton Thèmes vous propose une succession de vues prédéfinies sur un sujet donné."
+   "texte": "Pour une première visite, la Démo enchaîne quelques vues commentées, et vous permet de découvrir comment naviguer sur la page. Le bouton Thèmes vous propose une succession de vues prédéfinies sur un sujet donné. Et le bouton Explorer vous permet de rechercher un sujet particulier et d’y accéder directement."
   },
   {
    "id": "cartographie",
@@ -483,13 +483,13 @@
      "cliquer": ".hf-carte-territoires path[data-territoire=\"13\"]"
     },
     {
-     "jusqua": 9.0
+     "jusqua": 9
     },
     {
      "survoler": ".hf-carte-courbe svg"
     }
    ],
-   "texte": "Enfin, la Cartographie de l’offre montre où exercent les professionnels de santé, et où se trouvent les établissements, département par département, ainsi que leur évolution dans le temps."
+   "texte": "Enfin, la Cartographie de l’offre montre où exercent les professionnels de santé, et où se trouvent les établissements, jusqu’à une maille départementale, et l’évolution de l’offre dans le temps."
   },
   {
    "id": "fin",

@@ -3,7 +3,7 @@
 // d'une entrée d'historique à chaque changement de vue, adresse de la vue
 // affichée (lien partagé, intégration).
 
-import { lireEtat, ecrireEtat, etatParDefaut, CHAMPS_ADRESSE } from '../etat.js';
+import { lireEtat, ecrireEtat, etatParDefaut, CHAMPS_ADRESSE, ONGLETS_CARTES, carteAffichee, champCarte, pyramideAffichee } from '../etat.js';
 import { etatEtape } from '../parcours.js';
 import { idsOrganismes } from '../organismes.js';
 import { ouverturesDeLEtat } from './parcours.js';
@@ -31,7 +31,11 @@ export function etatDeLAdresse(app) {
 export function restaurerLAdresse(app) {
   app.restauration = true;
   const e = etatDeLAdresse(app);
-  app.setState({ ...e, ...ouverturesDeLEtat(app.props.donnees, e), repereSuite: false, hoverNode: null, yOver: {}, z: 1, px: 0, py: 0 }, () => { app.restauration = false; });
+  // réglages des cartes et de la pyramide que cette adresse n'affiche pas : gardés pour le retour sur leur page (0.89)
+  const vue = carteAffichee(e), garde = {};
+  for (const onglet of ONGLETS_CARTES) if (vue !== onglet) garde[champCarte(onglet)] = app.state[champCarte(onglet)];
+  if (!pyramideAffichee(e)) garde.pyramide = app.state.pyramide;
+  app.setState({ ...e, ...garde, ...ouverturesDeLEtat(app.props.donnees, e), repereSuite: false, hoverNode: null, yOver: {}, z: 1, px: 0, py: 0 }, () => { app.restauration = false; });
 }
 
 // Au montage : adresse complétée (état d'une étape de parcours), sans nouvelle entrée d'historique.

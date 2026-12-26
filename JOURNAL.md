@@ -2,6 +2,16 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.89.0 — 26 décembre 2026
+
+Vue ONDAM sur toute la largeur ; réglages des cartes (premières demandes préparées dans le mode éditeur).
+
+- **ONDAM** : les postes et les sous-objectifs, tassés dans la moitié gauche, occupent toute la largeur du dessin ; les libellés des postes ne sont plus coupés sur grand écran.
+- **Cartes** : « Effectifs », premier bouton, est l’indicateur par défaut des professionnels, à la place de la densité. La page rouvre ensuite sur le dernier onglet et les derniers réglages choisis pendant la visite, y compris après « précédent » ou après la démo ; rien n’est gardé d’une visite à l’autre.
+- **Vidéo** : textes des plans 9 et 10 revus.
+- **Tests** : 996.
+- **À valider par l’auteur** : rien pour cette version. Voix des plans 9 et 10 de la vidéo à enregistrer.
+
 ## 0.88.1 — 25 décembre 2026
 
 Mode éditeur : mot de passe choisi par l’auteur.

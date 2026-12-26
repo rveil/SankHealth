@@ -28,6 +28,7 @@ export class PageCartes extends Component {
   render({ app }) {
     const S = app.state, T = app.props.donnees.textes.cartes || {};
     const onglet = ONGLETS_CARTES.includes(S.cartes) ? S.cartes : 'professions';
+    app.dernierOngletCartes = onglet; // « Cartographie de l'offre » y revient (version 0.89)
     const retour = () => app.setState(s => ({ cartes: null, ...(s.retourCartes || {}), retourCartes: null }));
     const choisir = id => app.setState({ cartes: id });
     // flèches gauche et droite entre les onglets (motif des onglets de l'ARIA)

@@ -1,6 +1,6 @@
 # Vidéo de présentation : script et consignes d’enregistrement
 
-Version 0.85 : onze plans, environ deux minutes et quarante secondes. La voix de l’auteur est déjà enregistrée, sauf les plans 9 (« Thèmes ») et 10 (cartographie). Les sous-titres sont tirés mot pour mot de ce texte (`docs/video/decoupage.json`). Aucun montant ni pourcentage n’est dit : les chiffres se lisent à l’écran. Chaque plan dure exactement la durée de sa voix, et les actions à l’écran tombent quand la voix les nomme (instants « jusqua » du découpage).
+Version 0.85 : onze plans, environ deux minutes et quarante secondes. La voix de l’auteur est déjà enregistrée, sauf les plans 9 (« Thèmes » et « Explorer ») et 10 (cartographie). Les sous-titres sont tirés mot pour mot de ce texte (`docs/video/decoupage.json`). Aucun montant ni pourcentage n’est dit : les chiffres se lisent à l’écran. Chaque plan dure exactement la durée de sa voix, et les actions à l’écran tombent quand la voix les nomme (instants « jusqua » du découpage).
 
 ## Plan 1 : Accroche (fichier `plan-1`)
 
@@ -61,16 +61,16 @@ Version 0.85 : onze plans, environ deux minutes et quarante secondes. La voix de
 ## Plan 9 : Pour commencer (fichier `plan-9`, à réenregistrer)
 
 - Durée visée : 19 s ; 49 mots.
-- À l’écran : La Démo (première étape, puis « Suivant ») ; Explorer (recherche « kiné ») ; Thèmes (la liste, puis l’ouverture du parcours « Les médecins libéraux en négociation »).
+- À l’écran : La Démo (première étape, puis « Suivant ») ; Thèmes (la liste, puis l’ouverture du parcours « Les médecins libéraux en négociation ») ; Explorer (recherche « kiné »).
 
-> Pour une première visite, la Démo enchaîne quelques vues commentées, et vous permet de découvrir comment naviguer sur la page. Le bouton Explorer vous permet de rechercher un sujet particulier et d’y accéder directement. Et le bouton Thèmes vous propose une succession de vues prédéfinies sur un sujet donné.
+> Pour une première visite, la Démo enchaîne quelques vues commentées, et vous permet de découvrir comment naviguer sur la page. Le bouton Thèmes vous propose une succession de vues prédéfinies sur un sujet donné. Et le bouton Explorer vous permet de rechercher un sujet particulier et d’y accéder directement.
 
 ## Plan 10 : Cartographie de l’offre (fichier `plan-10`, nouveau)
 
 - Durée visée : 11,5 s ; 28 mots.
 - À l’écran : La page « Cartographie de l’offre de soins » : les professionnels, puis les établissements, un clic sur un département et sa courbe.
 
-> Enfin, la Cartographie de l’offre montre où exercent les professionnels de santé, et où se trouvent les établissements, département par département, ainsi que leur évolution dans le temps.
+> Enfin, la Cartographie de l’offre montre où exercent les professionnels de santé, et où se trouvent les établissements, jusqu’à une maille départementale, et l’évolution de l’offre dans le temps.
 
 ## Plan 11 : Fin (fichier `plan-11`, ancien `plan-10`)
 
