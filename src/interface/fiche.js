@@ -138,10 +138,10 @@ export function contenuFiche(app, id) {
   // composante d'un financeur (régime, AME, famille de complémentaires…)
   const finInfo = financeurDuNoeud(app, n);
   if (finInfo) { nature = finInfo.nature; role = finInfo.role; }
-  // mode de rémunération (colonne des modes de la vue isolée d'un offreur)
+  // mode de paiement (colonne des modes de la vue isolée d'un offreur)
   const modeInfo = modeDuNoeud(app, n);
   if (modeInfo) nature = modeInfo.nature;
-  // offreur : ses modes de rémunération de l'année, ou la lacune qui en tient lieu
+  // offreur : ses modes de paiement de l'année, ou la lacune qui en tient lieu
   const modes = modeInfo ? null : modesDeLOffreur(app, n.id);
   // médecins libéraux par secteur conventionnel (version 0.53.0) : bande, ou bloc ventilable
   const secteurs = secteursDuNoeud(app, n);
@@ -322,18 +322,18 @@ function financeurDuNoeud(app, n) {
   };
 }
 
-// Mode de rémunération (src/remunerations.js) : nature et méthode ; null pour un autre nœud.
+// Mode de paiement (src/remunerations.js) : nature et méthode ; null pour un autre nœud.
 function modeDuNoeud(app, n) {
   const { modele } = app.props, MO = modele.MODES;
   if (!MO || !MO.estMode(n.id)) return null;
   const m = MO.mode(n.id), parent = modele.NIVEAUX ? modele.NIVEAUX.libelleDe(m.parent) : m.parent;
   return {
-    nature: `Mode de rémunération · ${parent}`,
+    nature: `Mode de paiement · ${parent}`,
     methode: m.financement.methode + ` Référence : ${m.financement.reference}`,
   };
 }
 
-// Modes de rémunération d'un offreur (ou d'une famille d'un seul offreur) pour
+// Modes de paiement d'un offreur (ou d'une famille d'un seul offreur) pour
 // l'année : { lignes, total, source } ; ou { lacune } ; null si sans objet.
 function modesDeLOffreur(app, id) {
   const { modele } = app.props, S = app.state, MO = modele.MODES;
@@ -966,14 +966,14 @@ export function Effectifs({ e, sources }) {
   </div>`;
 }
 
-// Rubrique « Modes de rémunération » de la fiche d'un offreur.
+// Rubrique « Modes de paiement » de la fiche d'un offreur.
 function ModesRemuneration({ m, app }) {
   if (m.lacune) return html`<div class="hf-modes">
-    <div class="rubrique">Modes de rémunération</div>
+    <div class="rubrique">Modes de paiement</div>
     <p class="hf-perspective-note">Non ventilés dans les sources consultées. ${m.lacune}</p>
   </div>`;
   return html`<div class="hf-modes">
-    <div class="rubrique">Modes de rémunération · ${app.state.year}</div>
+    <div class="rubrique">Modes de paiement · ${app.state.year}</div>
     ${m.ecart ? html`<p class="hf-perspective-note">${m.ecart}</p>` : null}
     <div class="flux">
       ${m.lignes.map((l, i) => html`<div class=${'flux-ligne' + (i >= 3 ? ' hf-impression-masque' : '')} data-mode=${l.id}>

@@ -247,9 +247,9 @@ export class App extends Component {
     const zoome = id => !!(S.isoler && S.entite === id);
     const cible = cibleModes(M, S);
     const modes = modesAffiches(S)
-      ? { etat: 'enfonce', titre: 'Masquer les modes de rémunération', activer: () => this.basculerModes(S.entite) }
-      : cible ? { etat: 'actif', titre: zoome(cible) ? `Afficher les modes de rémunération de « ${nom(cible)} »` : `Zoomer sur « ${nom(cible)} » avec ses modes de rémunération`, activer: () => this.basculerModes(cible) }
-        : { etat: 'grise', titre: 'Modes de rémunération : sélectionnez un offreur qui en a (médecins, centres de santé, établissements…)', activer: null };
+      ? { etat: 'enfonce', titre: 'Masquer les modes de paiement', activer: () => this.basculerModes(S.entite) }
+      : cible ? { etat: 'actif', titre: zoome(cible) ? `Afficher les modes de paiement de « ${nom(cible)} »` : `Zoomer sur « ${nom(cible)} » avec ses modes de paiement`, activer: () => this.basculerModes(cible) }
+        : { etat: 'grise', titre: 'Modes de paiement : sélectionnez un offreur qui en a (médecins, centres de santé, établissements…)', activer: null };
     const fixe = estIntermediaire(M, S.entite);
     const ci = fixe ? null : cibleIntermediaires(M, S, this.graph);
     const intermediaires = fixe ? { etat: 'grise', titre: 'Intermédiaires affichés (bloc choisi)', activer: null }

@@ -13,13 +13,14 @@
 import { PREFIXE_PERIMETRE } from './perspective.js';
 import { idEntiteOrganisme, mesuresAnnee } from './organismes.js';
 import { offreurDeLaProfession } from './etat.js';
+import { familleOffreurs } from './familles-offreurs.js';
 
 export const TYPES = [
   { id: 'perimetres', libelle: 'Périmètres' },
   { id: 'pathologies', libelle: 'Pathologies (dépenses remboursées par pathologie)' },
   { id: 'financeurs', libelle: 'Financeurs' },
   { id: 'offreurs', libelle: 'Offreurs de soins et postes de dépenses' },
-  { id: 'modes', libelle: 'Modes de rémunération (forfaits, contrats, exercice coordonné…)' },
+  { id: 'modes', libelle: 'Modes de paiement (forfaits, contrats, exercice coordonné…)' },
   { id: 'professions', libelle: 'Métiers' },
   { id: 'intermediaires', libelle: 'Intermédiaires' },
   { id: 'destinations', libelle: 'Destinations (emploi des ressources)' },
@@ -172,12 +173,14 @@ export function indexDesEntites(modele, donnees, annee) {
     }
   }
 
-  // Modes de rémunération (version 0.15.0) : sous leur offreur, qui s'ouvre
-  // zoomé par mode de rémunération ; chaque mode y est sélectionné
+  // Modes de paiement (version 0.15.0) : sous leur offreur, qui s'ouvre
+  // zoomé par mode de paiement ; chaque mode y est sélectionné
   const MO = modele.MODES;
-  if (MO) for (const o of Object.keys(MO.GROUPES)) {
+  // groupes communs (établissements, hôpitaux publics ; version 0.90) en tête
+  const nomme = id => { const f = familleOffreurs(modele, id); return f ? { label: f.libelle, value: f.blocs.reduce((t, b) => t + (agr.nodes[b] ? agr.nodes[b].value : 0), 0) } : null; };
+  if (MO) for (const o of [...Object.keys(MO.COMMUNS), ...Object.keys(MO.GROUPES).filter(x => !MO.COMMUNS[x])]) {
     const liste = MO.modesAnnee(o, annee);
-    const n = det.nodes[o];
+    const n = det.nodes[o] || agr.nodes[o] || nomme(o);
     if (!liste || !n) continue;
     ajouter('modes', 'modes.' + o, n.label, n.value, 'csbm', { entite: o, isoler: true, modes: true });
     for (const m of liste) if (m.valeur > 1e-9) ajouter('modes', m.id, m.libelle, m.valeur, 'csbm', { entite: o, isoler: true, modes: true, selection: m.id }, 1, { offreur: o });

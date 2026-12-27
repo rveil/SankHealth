@@ -674,7 +674,7 @@ test('page d’arrivée : un seul écran, volet replié, étiquettes, menu, lég
       const m = await page.evaluate(() => {
         const g = s => document.querySelector(s).getBoundingClientRect().left;
         const svg = document.querySelector('.hf-diagramme svg');
-        const titres = [...svg.querySelectorAll('text[letter-spacing]')].map(t => ({ texte: t.textContent.replace(/\s[\u203a\u2304]$/, '').replace(/^RÉMUNÉRATION$/, 'MODES DE RÉMUNÉRATION'), x: t.getBoundingClientRect().left }));
+        const titres = [...svg.querySelectorAll('text[letter-spacing]')].map(t => ({ texte: t.textContent.replace(/\s[\u203a\u2304]$/, '').replace(/^PAIEMENT$/, 'MODES DE PAIEMENT'), x: t.getBoundingClientRect().left }));
         const colonnes = [0, 1, 2, 3].map(c => Math.min(...[...svg.querySelectorAll(`[data-noeud][data-col="${c}"] rect`)].map(r => r.getBoundingClientRect().left)));
         // début du texte de la bande (consigne, ou fil d'Ariane à sa place, version 0.80.0)
         const bande = [...document.querySelectorAll('.hf-consigne-texte, .hf-bandes > .hf-bandeau-vue')].find(e => e.offsetParent);

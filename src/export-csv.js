@@ -14,8 +14,8 @@ export const ENTETES = ['Type', 'Identifiant', 'Libellé', 'Colonne', 'Origine',
 const COLONNES = ['Financeurs', 'Offreurs de soins', 'Intermédiaires', 'Destinations'];
 // vue « Pathologies » : groupes, grands postes, postes
 export const COLONNES_PATHOLOGIES = ['Groupes de pathologies', 'Grands postes', 'Postes'];
-// colonne 0,5 : modes de rémunération (vue isolée d'un offreur)
-export const colonneDe = (c, perimetre) => (perimetre === 'pathologies' ? COLONNES_PATHOLOGIES[c] : c === 0.5 ? 'Modes de rémunération' : COLONNES[c]);
+// colonne 0,5 : modes de paiement (vue isolée d'un offreur)
+export const colonneDe = (c, perimetre) => (perimetre === 'pathologies' ? COLONNES_PATHOLOGIES[c] : c === 0.5 ? 'Modes de paiement' : COLONNES[c]);
 
 // Montant en Md€ au million près, virgule décimale.
 export function nombreFr(v) {

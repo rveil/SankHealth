@@ -49,7 +49,7 @@ test('composantes d’office au zoom ; modes par l’en-tête du diagramme seule
   assert.deepEqual(etatModes(M, avec({ entite: 'mode.mg.fmt', isoler: true, modes: true }), 'mode.mg.fmt'), { entite: 'mg', isoler: true, selection: null, detailler: true, modes: false });
 });
 
-test('en-tête « Modes de rémunération » : grisé sans offreur qui en a, actif sur la sélection ou le zoom, enfoncé quand ils sont affichés', () => {
+test('en-tête « Modes de paiement » : grisé sans offreur qui en a, actif sur la sélection ou le zoom, enfoncé quand ils sont affichés', () => {
   assert.equal(cibleModes(M, D), null, 'vue d’ensemble : grisé');
   assert.equal(cibleModes(M, avec({ entite: 'mg' })), 'mg', 'bloc sélectionné qui a des modes');
   assert.equal(cibleModes(M, avec({ entite: 'menages' })), null);

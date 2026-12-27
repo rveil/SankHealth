@@ -66,7 +66,7 @@ export function rendreDiagramme(app) {
   // dernière colonne, et des accolades quand les destinations sont détaillées
   const padL = Math.min(60, (S.marge || 24) / e);
   // Colonnes à place fixe (version 0.23.0), affichées ou non : en CSBM, cinq
-  // colonnes équidistantes (financeurs, modes de rémunération, offreurs,
+  // colonnes équidistantes (financeurs, modes de paiement, offreurs,
   // intermédiaires, destinations) ; en DCSi, trois (financeurs, modes,
   // postes) ; en ONDAM, les postes et leurs sous-objectifs occupent toute la largeur (demande de l'auteur,
   // version 0.89 ; les postes étaient au tiers) : à droite des postes, la place de leurs libellés, celle de
@@ -374,7 +374,7 @@ export function rendreDiagramme(app) {
     financeurs: 'Arborescence des financeurs',
     offreurs: metiers ? 'Arborescence des lieux et modes d’exercice' : csbm ? 'Arborescence des offreurs de soins' : 'Arborescence des postes de dépenses',
     destinations: metiers ? 'Arborescence des métiers' : 'Arborescence des destinations',
-    modes: 'Comment afficher les modes de rémunération',
+    modes: 'Comment afficher les modes de paiement',
     intermediaires: 'Comment afficher les intermédiaires',
   };
   const COLONNE_DU_TITRE = { 0: 'financeurs', 1: 'offreurs', 3: 'destinations' };
@@ -457,13 +457,13 @@ export function rendreDiagramme(app) {
     </g>` });
     return x - 6 + w;
   };
-  // « Modes de rémunération », entre les financeurs et les offreurs (hors ONDAM)
+  // « Modes de paiement », entre les financeurs et les offreurs (hors ONDAM)
   if (modesVisibles) {
     const o = optionnelles.modes;
     const x = Math.max(g.colX(0.5), (finTitre[0] || 0) + 10), place = g.colX(1) - x - 8;
     const fin = entete({
-      cle: 'modes', x, place, etat: o.etat, formes: ['MODES DE RÉMUNÉRATION', 'RÉMUNÉRATION', 'MODES'],
-      libelle: 'Modes de rémunération', titre: o.titre, activer: o.activer,
+      cle: 'modes', x, place, etat: o.etat, formes: ['MODES DE PAIEMENT', 'PAIEMENT', 'MODES'],
+      libelle: 'Modes de paiement', titre: o.titre, activer: o.activer,
     });
     info('modes', fin + 1, LIBELLES_INFO.modes, '?');
   }

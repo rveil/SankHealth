@@ -46,6 +46,23 @@
       {"id": "fam_biens", "libelle": "Biens médicaux", "court": "Biens médicaux", "couleur": "#d98a3c", "blocs": ["agg_pharma", "agg_biens"]}
     ]
   },
+  "modes_communs": [
+    {"entite": "fam_etablissements", "offreurs": ["chu_chr", "ch", "espic", "cliniques"], "libelle": "par mode de paiement (liste commune aux secteurs ex-DG et ex-OQN)", "a_valider": true,
+      "methode": "Somme des modes de chaque type d’établissement rangés sous ce mode commun, financeur par financeur. Secteur ex-DG (hôpitaux publics et privé non lucratif aux tarifs publics) : structure des financements 2024 de l’Assurance maladie, appliquée à toutes les années et à tous ses établissements. Secteur ex-OQN (cliniques) : montants publiés par la DREES.",
+      "modes": [
+      {"id": "sejours", "libelle": "Séjours et séances (MCO, HAD, dialyse)", "court": "Séjours et séances", "groupe": "activite", "de": ["sejours", "mco", "had", "dialyse"], "description": "Tarifs des séjours et des séances de médecine, chirurgie, obstétrique, de l’hospitalisation à domicile et de la dialyse. Pour les cliniques, ce montant comprend aussi les dotations et forfaits annuels de médecine, chirurgie, obstétrique, que la source ne sépare pas."},
+      {"id": "dotations", "libelle": "Dotations et forfaits", "court": "Dotations et forfaits", "groupe": "forfaits", "de": ["migac", "urgences", "forfaits", "ifaq"], "description": "Missions d’intérêt général et aide à la contractualisation, dotations des urgences, forfaits annuels et incitation financière à la qualité des hôpitaux publics et du privé non lucratif aux tarifs publics. Ceux des cliniques sont comptés avec leurs séjours."},
+      {"id": "psy", "libelle": "Psychiatrie (dotations)", "court": "Psychiatrie", "groupe": "forfaits", "de": ["psy"], "description": "Financement de la psychiatrie : dotations du modèle de 2022, communes aux deux secteurs."},
+      {"id": "smr", "libelle": "Soins médicaux et de réadaptation (séjours et dotations)", "court": "SMR", "groupe": "forfaits", "de": ["smr"], "description": "Financement mixte des soins médicaux et de réadaptation depuis juillet 2023 : séjours, dotation populationnelle, plateaux techniques spécialisés et missions d’intérêt général."},
+      {"id": "en_sus", "libelle": "Médicaments et dispositifs en sus", "court": "Produits en sus", "groupe": "activite", "de": ["en_sus", "medicaments_sus", "dm_sus"], "description": "Médicaments et dispositifs médicaux des listes en sus, remboursés en plus du tarif du séjour."},
+      {"id": "ace", "libelle": "Actes et consultations externes", "court": "Consultations externes", "groupe": "activite", "de": ["ace"], "description": "Consultations et actes réalisés à l’hôpital sans hospitalisation. En clinique, ils sont payés aux praticiens, sous forme d’honoraires."},
+      {"id": "honoraires", "libelle": "Honoraires des praticiens libéraux", "court": "Honoraires", "groupe": "activite", "de": ["honoraires", "contrats", "cotisations"], "description": "Honoraires des praticiens libéraux exerçant en clinique, rémunérations contractuelles et prise en charge de leurs cotisations. Les tarifs ex-OQN ne les comprennent pas ; les tarifs ex-DG couvrent les médecins, salariés de l’établissement."},
+      {"id": "cures", "libelle": "Cures thermales (forfaits)", "court": "Cures thermales", "groupe": "activite", "de": ["cures"], "description": "Forfaits de surveillance médicale et de soins thermaux."},
+      {"id": "non_ventile", "libelle": "Patients, complémentaires et État (non ventilé)", "court": "Non ventilé", "groupe": "cotisations", "de": ["etat", "patients"], "description": "Part des soins des hôpitaux publics et du privé non lucratif aux tarifs publics payée par les patients, les complémentaires, l’État et les collectivités : la source ne la répartit pas entre les modes de paiement."}
+      ]},
+    {"entite": "agg_es_pub", "offreurs": ["chu_chr", "ch"], "libelle": "par mode de paiement (structure du secteur ex-DG et dotation socle des MERRI, estimées)", "a_valider": true,
+      "methode": "Somme des modes des CHU et CHR et des centres hospitaliers, financeur par financeur : structure des financements 2024 de l’Assurance maladie au secteur ex-DG, appliquée à toutes les années."}
+  ],
   "perimetres": [
     {
       "id": "csbm",

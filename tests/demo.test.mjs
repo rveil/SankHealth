@@ -236,11 +236,11 @@ test('démo : fiche au-dessus de la carte, renvois vers les pages du site, flèc
       assert.equal(await carte.count(), 0);
       assert.equal(p().get('parcours'), null);
       assert.equal(p().get('perimetre'), 'ondam', 'la vue est gardée');
-      // négociation : le zoom sur les généralistes par mode de rémunération
+      // négociation : le zoom sur les généralistes par mode de paiement
       const neg = PARCOURS.find(x => x.id === 'parcours-negociation-medecins').etapes;
       await page.goto(`${env.adresse}?parcours=parcours-negociation-medecins&etape=${neg.findIndex(e => e.etat.modes) + 1}`);
       await page.locator('[data-noeud^="mode.mg."]').first().waitFor();
-      assert.match(await carte.textContent(), /Les généralistes, par mode de rémunération/);
+      assert.match(await carte.textContent(), /Les généralistes, par mode de paiement/);
       // recherche : une phrase retrouve le parcours
       await page.keyboard.press('/');
       await page.getByRole('searchbox').fill('négociation conventionnelle des médecins');

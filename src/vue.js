@@ -31,7 +31,7 @@
 //   - niveaux des financeurs (src/financeurs.js, CSBM) : une composante
 //     (régime, AME, famille de complémentaires…) s'affiche parmi celles de son
 //     parent ; zoomée et décomposée, elle cède la place aux siennes ;
-//   - modes de rémunération (src/remunerations.js) : dans la vue isolée d'un
+//   - modes de paiement (src/remunerations.js) : dans la vue isolée d'un
 //     offreur qui en a (« modes »), ou d'un de ses modes, une colonne des
 //     modes s'insère entre les financeurs et l'offreur ; pas en ONDAM ;
 //   - secteurs conventionnels (src/secteurs.js, version 0.54.0) : le zoom sur
@@ -124,15 +124,16 @@ export function optionsDeLaVue(modele, e) {
   if (modes) e = { ...e, detailler: false };
   const zoomOffreurs = !!(N && e.isoler && ent && e.perimetre !== 'ondam' && ((MO && MO.estMode(ent)) || N.niveauDe(ent) != null));
   if (N && e.isoler && ent && e.perimetre !== 'ondam' && MO && MO.estMode(ent)) {
-    // un mode s'affiche avec son offreur, au niveau 1
-    det.off = true;
+    // un mode s'affiche avec son offreur, au niveau 1 (groupe commun de toute une famille : au niveau des blocs)
+    det.off = !(MO.COMMUNS[modes] && estFamilleOffreurs(modele, modes));
   } else if (N && e.isoler && ent && e.perimetre !== 'ondam') {
     const niveau = N.niveauDe(ent);
     if (niveau === 2) { detailMembres = N.membre(ent).parent; det.off = true; }
     else if (niveau === 0 || niveau === 1) {
       const d = e.detailler ? N.detailDe(ent, e.perimetre) : null;
       if (d && d.parentMembres) detailMembres = d.parentMembres;
-      det.off = niveau === 1 || !!d;
+      // hôpitaux publics par mode : les CHU et les centres hospitaliers, chacun avec ses modes
+      det.off = niveau === 1 || !!d || !!(modes && MO.COMMUNS[modes]);
       // zoom sur une famille décomposée en types, colonne détaillée (version
       // 0.70.0) : chaque type cède la place à son détail
       if (!detailMembres && niveau === 0 && d && e.detail && e.detail.off) {

@@ -17,7 +17,7 @@ export function legendeDeLaVue(graphe, modele, perimetre) {
   }
   const sections = [
     { id: 'financeurs', titre: 'Financeurs', elements: [] },
-    { id: 'modes', titre: 'Modes de rémunération', elements: [] },
+    { id: 'modes', titre: 'Modes de paiement', elements: [] },
     { id: 'offreurs', titre: perimetre === 'professions' ? 'Lieu et mode d’exercice' : perimetre === 'csbm' ? 'Offreurs de soins' : 'Postes de dépenses', elements: [] },
     { id: 'intermediaires', titre: 'Intermédiaires', elements: [] },
     { id: 'destinations', titre: 'Destinations', elements: [] },

@@ -1,4 +1,4 @@
-// Modes de rémunération des offreurs de soins (version 0.15.0).
+// Modes de paiement des offreurs de soins (version 0.15.0).
 //
 // Dans la vue isolée d'un offreur (type d'offreur de niveau 1, ou famille qui
 // n'en compte qu'un), la commande « Par mode de
@@ -28,6 +28,13 @@
 // Les modes forment la colonne 0,5 du graphe (mise-en-page.js la place entre
 // financeurs et offreurs) ; leur identifiant est « mode.<offreur>.<mode> ».
 //
+// Groupes communs (version 0.90) : la commande vaut aussi pour la famille des
+// établissements et pour les hôpitaux publics, blocs de plusieurs offreurs. Une
+// liste commune (data/nomenclature.json, « modes_communs ») range les modes de
+// chaque offreur ; le montant d'un mode commun est la somme des leurs, offreur
+// par offreur et financeur par financeur. Dans le zoom, les flux des modes
+// vont aux blocs affichés, chacun avec les siens.
+//
 // Sans dépendance au navigateur.
 
 import { provenance, combiner, HYPOTHESE } from './statut.js';
@@ -54,6 +61,34 @@ export function creerModes(donnees, M, N) {
   }
   for (const l of R.lacunes || []) for (const o of l.offreurs) LACUNES[o] = l.motif;
 
+  // Groupes communs : { entite, offreurs, modes: [{ id, libelle, court, groupe, description, de: [modes des offreurs] }] },
+  // ou, sans liste (« modes » absent), les modes que ses offreurs ont en commun.
+  const COMMUNS = {};
+  const statutLePlusFaible = l => (['estime', 'calcule', 'officiel'].find(s => l.some(x => x === s)) || 'estime');
+  const additionner = l => l.reduce((t, f) => { for (const [k, v] of Object.entries(f || {})) t[k] = (t[k] || 0) + v; return t; }, {});
+  for (const g of (donnees.nomenclature && donnees.nomenclature.modes_communs) || []) {
+    const membres = g.offreurs.filter(o => GROUPES[o]);
+    if (membres.length !== g.offreurs.length) continue;
+    const gabarits = g.modes || GROUPES[membres[0]].modes.map(m => ({ id: m.id, libelle: m.libelle, court: m.court, groupe: m.groupe, description: m.description, de: [m.id] }));
+    const parOffreur = {};
+    const modes = gabarits.map(({ de, ...m }) => {
+      const sources = membres.flatMap(o => GROUPES[o].modes.filter(x => de.includes(x.id)).map(x => ({ o, x })));
+      for (const { o, x } of sources) (parOffreur[o] = parOffreur[o] || {})[x.id] = m.id;
+      const annees = Object.keys(sources[0].x.financement.par_annee);
+      const f0 = sources[0].x.financement;
+      return { ...m, financement: {
+        par_annee: Object.fromEntries(annees.map(a => [a, additionner(sources.map(({ x }) => x.financement.par_annee[a]))])),
+        unite: f0.unite, statut: statutLePlusFaible(sources.map(({ x }) => x.financement.statut)), source: f0.source,
+        reference: [...new Set(sources.map(({ x }) => x.financement.reference))].join(' ; '),
+        date_controle: sources.map(({ x }) => x.financement.date_controle).sort()[0] || null,
+        methode: g.methode,
+      } };
+    });
+    GROUPES[g.entite] = { offreur: g.entite, libelle: g.libelle, reference: modes[0].financement.reference, modes, commun: true, ecart_champ: (GROUPES[membres[0]] || {}).ecart_champ };
+    COMMUNS[g.entite] = { offreurs: membres, parOffreur };
+    modes.forEach((m, i) => { const id = PREFIXE_MODE + g.entite + '.' + m.id; MODES[id] = { ...m, id, cle: m.id, parent: g.entite, rang: i }; });
+  }
+
   const estMode = id => typeof id === 'string' && !!MODES[id];
   const mode = id => MODES[id] || null;
   const aModes = id => !!GROUPES[id];
@@ -66,6 +101,7 @@ export function creerModes(donnees, M, N) {
   function offreurDe(id) {
     if (!id) return null;
     if (MODES[id]) return MODES[id].parent;
+    if (COMMUNS[id]) return id;
     if (N && N.estMembre(id)) return null;
     if (offreurs[id]) return aModes(id) ? id : null;
     const os = offreursDeFamille(id);
@@ -98,51 +134,89 @@ export function creerModes(donnees, M, N) {
     return f && graphe.nodes[f] && offreursDeFamille(f).length === 1 ? [f] : [];
   }
 
+  // Parts à ventiler : { ts, liste, fo } pour chaque groupe de nœuds du graphe et ses modes (id, financement
+  // de l'année, prov, rang). Un offreur : une part. Un groupe commun : une par offreur affiché, ou par bloc
+  // qui en réunit plusieurs (sommes).
+  function partsDuGraphe(graphe, offreurId, annee) {
+    const finDe = o => offreurs[o] && offreurs[o].financement.par_annee[annee];
+    if (!COMMUNS[offreurId]) {
+      const liste = modesAnnee(offreurId, annee), fo = finDe(offreurId), ts = cibles(graphe, offreurId);
+      return liste && fo && ts.length ? [{ ts, liste, fo }] : [];
+    }
+    const { offreurs: os, parOffreur } = COMMUNS[offreurId];
+    const commun = (o, m) => PREFIXE_MODE + offreurId + '.' + parOffreur[o][m.cle];
+    const listeDe = groupe => {
+      const r = {};
+      for (const o of groupe) for (const m of modesAnnee(o, annee) || []) {
+        const id = commun(o, m), x = r[id] || (r[id] = { ...MODES[id], financement: {}, provs: [] });
+        x.financement = additionner([x.financement, m.financement]);
+        x.provs.push(m.prov);
+      }
+      return Object.values(r).sort((x, y) => x.rang - y.rang).map(({ provs, ...x }) => ({ ...x, prov: combiner(...provs), valeur: somme(x.financement) }));
+    };
+    const blocDe = o => M.AGG_ACTEUR_MAP[o];
+    const parts = [], vus = new Set();
+    for (const o of os) {
+      if (vus.has(o)) continue;
+      // bloc affiché à la place de ses offreurs : somme de ceux du groupe
+      const bloc = !graphe.nodes[o] && graphe.nodes[blocDe(o)] ? blocDe(o) : null;
+      const groupe = bloc ? os.filter(x => blocDe(x) === bloc) : [o];
+      groupe.forEach(x => vus.add(x));
+      const ts = bloc ? [bloc] : cibles(graphe, o);
+      const fins = groupe.map(finDe);
+      if (ts.length && fins.every(Boolean)) parts.push({ ts, liste: listeDe(groupe), fo: additionner(fins) });
+    }
+    return parts;
+  }
+
   // Insère la colonne des modes de offreurId dans le graphe (modifié en place).
   function insererModes(graphe, offreurId, annee) {
-    const liste = modesAnnee(offreurId, annee);
-    const o = offreurs[offreurId];
-    const fo = o && o.financement.par_annee[annee];
-    const ts = cibles(graphe, offreurId);
-    if (!liste || !fo || !ts.length) return graphe;
-    const T = new Set(ts);
+    const parts = partsDuGraphe(graphe, offreurId, annee);
     const composantes = id => { const f = M.FINANCEURS.find(x => x.id === id); return f ? f.composantes : [id]; };
-    const entrants = graphe.links.filter(l => T.has(l.b) && graphe.nodes[l.a] && graphe.nodes[l.a].kind === 'financeur');
-    if (!entrants.length) return graphe;
-    // provenance des nœuds cibles : celle de leur financement, inchangée par l'insertion
-    for (const t of ts) {
-      const n = graphe.nodes[t];
-      if (!n.prov) n.prov = combiner(...entrants.filter(l => l.b === t).map(l => l.prov));
+    const versModes = {}, depuisModes = {}, valeurs = {}, info = {};
+    const remplaces = new Set();
+    let P = null;
+    for (const { ts, liste, fo } of parts) {
+      const T = new Set(ts);
+      const entrants = graphe.links.filter(l => T.has(l.b) && graphe.nodes[l.a] && graphe.nodes[l.a].kind === 'financeur');
+      if (!entrants.length) continue;
+      P = P || graphe.nodes[ts[0]];
+      // provenance des nœuds cibles : celle de leur financement, inchangée par l'insertion
+      for (const t of ts) {
+        const n = graphe.nodes[t];
+        if (!n.prov) n.prov = combiner(...entrants.filter(l => l.b === t).map(l => l.prov));
+      }
+      const membres = ts.length > 1 || graphe.nodes[ts[0]].membreDe;
+      liste.forEach(m => { info[m.id] = info[m.id] || m; });
+      for (const l of entrants) {
+        remplaces.add(l);
+        const detail = l.detail || Object.fromEntries(composantes(l.a).map(c => [c, fo[c] ? l.value * fo[c] / somme(fo, composantes(l.a)) : 0]));
+        let distribue = 0;
+        liste.forEach((m, i) => {
+          const det = Object.fromEntries(Object.entries(detail).map(([c, x]) => [c, fo[c] ? x * (m.financement[c] || 0) / fo[c] : 0]));
+          // le dernier mode reçoit le reste du flux, pour une somme exacte
+          let v = i === liste.length - 1 ? l.value - distribue : somme(det);
+          if (v < 0) v = 0;
+          distribue += v;
+          if (!(v > SEUIL_FLUX)) return;
+          valeurs[m.id] = (valeurs[m.id] || 0) + v;
+          const k1 = l.a + '>' + m.id;
+          const a = versModes[k1] || (versModes[k1] = { a: l.a, b: m.id, value: 0, financeur: l.financeur, group: null, kind: 'fin', prov: m.prov, detail: {} });
+          a.value += v;
+          if (a.prov !== m.prov) a.prov = combiner(a.prov, m.prov);
+          for (const c in det) a.detail[c] = (a.detail[c] || 0) + det[c];
+          if (l.bas != null) { a.bas = (a.bas || 0) + l.bas * v / l.value; a.haut = (a.haut || 0) + l.haut * v / l.value; }
+          const k2 = m.id + '>' + l.b;
+          const b = depuisModes[k2] || (depuisModes[k2] = { a: m.id, b: l.b, value: 0, _fin: {}, group: null, kind: 'fin', prov: membres ? combiner(m.prov, l.prov, HYPOTHESE) : m.prov, modeDe: offreurId });
+          b.value += v;
+          b._fin[l.financeur] = (b._fin[l.financeur] || 0) + v;
+        });
+      }
     }
-    const membres = ts.length > 1 || graphe.nodes[ts[0]].membreDe;
-    const versModes = {}, depuisModes = {};
-    const valeurs = Object.fromEntries(liste.map(m => [m.id, 0]));
-    for (const l of entrants) {
-      const detail = l.detail || Object.fromEntries(composantes(l.a).map(c => [c, fo[c] ? l.value * fo[c] / somme(fo, composantes(l.a)) : 0]));
-      let distribue = 0;
-      liste.forEach((m, i) => {
-        const det = Object.fromEntries(Object.entries(detail).map(([c, x]) => [c, fo[c] ? x * (m.financement[c] || 0) / fo[c] : 0]));
-        // le dernier mode reçoit le reste du flux, pour une somme exacte
-        let v = i === liste.length - 1 ? l.value - distribue : somme(det);
-        if (v < 0) v = 0;
-        distribue += v;
-        if (!(v > SEUIL_FLUX)) return;
-        valeurs[m.id] += v;
-        const k1 = l.a + '>' + m.id;
-        const a = versModes[k1] || (versModes[k1] = { a: l.a, b: m.id, value: 0, financeur: l.financeur, group: null, kind: 'fin', prov: m.prov, detail: {} });
-        a.value += v;
-        for (const c in det) a.detail[c] = (a.detail[c] || 0) + det[c];
-        if (l.bas != null) { a.bas = (a.bas || 0) + l.bas * v / l.value; a.haut = (a.haut || 0) + l.haut * v / l.value; }
-        const k2 = m.id + '>' + l.b;
-        const b = depuisModes[k2] || (depuisModes[k2] = { a: m.id, b: l.b, value: 0, _fin: {}, group: null, kind: 'fin', prov: membres ? combiner(m.prov, l.prov, HYPOTHESE) : m.prov, modeDe: offreurId });
-        b.value += v;
-        b._fin[l.financeur] = (b._fin[l.financeur] || 0) + v;
-      });
-    }
+    if (!remplaces.size) return graphe;
     const liensModes = Object.values(depuisModes).map(({ _fin, ...b }) => ({ ...b, financeur: Object.keys(_fin).sort((x, y) => _fin[y] - _fin[x])[0] }));
-    graphe.links = [...graphe.links.filter(l => !entrants.includes(l)), ...Object.values(versModes), ...liensModes];
-    const P = graphe.nodes[ts[0]];
-    liste.forEach((m, i) => {
+    graphe.links = [...graphe.links.filter(l => !remplaces.has(l)), ...Object.values(versModes), ...liensModes];
+    Object.values(info).sort((x, y) => x.rang - y.rang).forEach((m, i) => {
       if (!(valeurs[m.id] > SEUIL_FLUX)) return;
       graphe.nodes[m.id] = {
         id: m.id, label: m.libelle, court: m.court, kind: 'mode', col: COLONNE_MODES, cat: P.cat, groupe: m.groupe,
@@ -160,5 +234,5 @@ export function creerModes(donnees, M, N) {
     return [...(N ? N.chemin(m.parent) : []), { id, libelle: m.court || m.libelle, niveau: 'mode' }];
   }
 
-  return { GROUPES, MODES, LACUNES, estMode, mode, aModes, groupe, lacune, offreurDe, modesPossibles, modesAnnee, insererModes, cibles, chemin };
+  return { GROUPES, MODES, LACUNES, COMMUNS, estMode, mode, aModes, groupe, lacune, offreurDe, modesPossibles, modesAnnee, insererModes, cibles, chemin };
 }

@@ -1,6 +1,6 @@
 // Fenêtres des titres de colonnes (version 0.24.0, src/arborescences.js) :
 // arborescences des financeurs, des offreurs et des destinations ; blocs qui
-// rendent actifs les titres « Modes de rémunération » et « Intermédiaires ».
+// rendent actifs les titres « Modes de paiement » et « Intermédiaires ».
 // Chaque bloc cliquable ouvre une vue où il figure.
 
 import test from 'node:test';
@@ -153,10 +153,10 @@ test('navigateur : boutons « i » des titres de colonnes, fenêtre, bloc ouvert
     // « i » pour les colonnes à arborescence, « ? » pour les colonnes optionnelles (version 0.30.0), au nom
     // accessible distinct de celui du bouton « ? » de l'aide des gestes
     assert.deepEqual(await page.locator('[data-info] text').evaluateAll(l => l.map(t => t.textContent)), ['i', '?', 'i', '?', 'i']);
-    assert.equal(await page.locator('[data-info="modes"]').getAttribute('aria-label'), 'Comment afficher les modes de rémunération');
+    assert.equal(await page.locator('[data-info="modes"]').getAttribute('aria-label'), 'Comment afficher les modes de paiement');
     assert.equal(await page.locator('[data-info="intermediaires"]').getAttribute('aria-label'), 'Comment afficher les intermédiaires');
     const aide = await page.locator('.hf-aide-bouton').getAttribute('aria-label');
-    assert.ok(aide && !['Comment afficher les modes de rémunération', 'Comment afficher les intermédiaires'].includes(aide), 'noms distincts');
+    assert.ok(aide && !['Comment afficher les modes de paiement', 'Comment afficher les intermédiaires'].includes(aide), 'noms distincts');
     // au clavier : Entrée ouvre la fenêtre (dans l'adresse), Échap la ferme et rend le focus au bouton
     await page.locator('[data-info="offreurs"]').focus();
     await page.keyboard.press('Enter');
@@ -180,7 +180,7 @@ test('navigateur : boutons « i » des titres de colonnes, fenêtre, bloc ouvert
     await page.waitForFunction(() => document.activeElement && !!document.activeElement.closest('.hf-panneau'));
     // modes : l'offreur s'ouvre avec la colonne des modes ; un filtre est retiré
     await page.goto(env.adresse + '?financeur=menages&panneau=colonne-modes');
-    const modes = page.getByRole('dialog', { name: 'Modes de rémunération' });
+    const modes = page.getByRole('dialog', { name: 'Modes de paiement' });
     await modes.waitFor();
     await modes.locator('[data-bloc="mg"]').click();
     await modes.waitFor({ state: 'detached' });

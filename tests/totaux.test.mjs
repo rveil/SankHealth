@@ -126,7 +126,7 @@ test('ONDAM : les indemnités journalières égalent leur montant publié', () =
   }
 });
 
-// Part Sécurité sociale (assiette de la vue ONDAM) d'un mode de rémunération transféré.
+// Part Sécurité sociale (assiette de la vue ONDAM) d'un mode de paiement transféré.
 const honorairesClinique = (annee, t) => {
   const mode = C.modes_remuneration.groupes.find(g => g.offreur === t.offreur).modes.find(m => m.id === t.mode);
   const m = mode.financement.par_annee[annee] || {};

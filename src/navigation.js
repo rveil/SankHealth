@@ -12,7 +12,7 @@
 //     financeur composé → financeurs détaillés → groupes de régimes, AME,
 //     familles de complémentaires → régimes, depuis la version 0.26.0, en CSBM) ;
 //   - colonnes optionnelles, par les en-têtes du diagramme, avec la même
-//     logique depuis la version 0.23.0 : « Modes de rémunération » (entre les
+//     logique depuis la version 0.23.0 : « Modes de paiement » (entre les
 //     financeurs et les offreurs) quand le bloc zoomé ou sélectionné a des
 //     modes ; « Intermédiaires » (entre les offreurs et les destinations)
 //     quand les flux du bloc zoomé ou sélectionné passent par eux. Pour le bloc
@@ -42,7 +42,7 @@ export const VUE_ENSEMBLE = { entite: null, isoler: false, detailler: false, mod
 // niveau 2 et un mode n'en ont pas.
 export const aDesComposantes = (modele, id, perimetre) => !!id && (estFamilleOffreurs(modele, id) || (!estMembre(modele, id) && !estMode(modele, id) && detaillable(modele, id, perimetre)));
 
-// Les modes de rémunération sont-ils proposés pour ce bloc ? Offreur (ou
+// Les modes de paiement sont-ils proposés pour ce bloc ? Offreur (ou
 // famille d'un seul offreur) qui a des modes, hors ONDAM ; pas un membre de
 // niveau 2.
 export const modesProposes = (modele, id, perimetre) => !!id && perimetre !== 'pathologies' && !estMembre(modele, id) && !estMode(modele, id) && modesPossibles(modele, id, perimetre);
@@ -91,7 +91,7 @@ const garderSecteurs = (modele, etat, id, enfant = null) => !!(secteursPossibles
 // Champ « secteurs » d'un changement d'état : écrit seulement s'il change.
 const champSecteurs = (etat, v) => ((etat && etat.secteurs) || v ? { secteurs: v } : {});
 
-// En-tête « Modes de rémunération » : bloc dont il affiche (ou retire) les
+// En-tête « Modes de paiement » : bloc dont il affiche (ou retire) les
 // modes, null s'il est grisé. Bloc zoomé qui a des modes (ou mode zoomé),
 // sinon bloc sélectionné qui en a.
 export function cibleModes(modele, etat) {
@@ -274,7 +274,7 @@ export function etatClicVide(modele, etat) {
 // Ouvrir une entité (« Explorer », liens des fiches) : elle est sélectionnée
 // et sa fiche s'affiche (la fenêtre ouverte se ferme) ; un membre de niveau 2
 // est sélectionné dans le zoom de son offreur, décomposé ; un mode, dans le
-// zoom de son offreur par mode de rémunération.
+// zoom de son offreur par mode de paiement.
 export function etatOuverture(modele, id) {
   // financeur détaillé masqué (« amo », assiette des parts des régimes) : aucune
   // vue ne l'affiche depuis la version 0.31.2, son financeur du diagramme

@@ -17,7 +17,7 @@ export function computeGraph(graphe, dims, yOver, familles) {
   const padL = dims.padL != null ? dims.padL : 120;
   const padR = dims.padR != null ? dims.padR : 240;
   const GGAP = dims.groupGap != null ? dims.groupGap : 16;
-  // Colonne des modes de rémunération (0,5, vue isolée d'un offreur) : par
+  // Colonne des modes de paiement (0,5, vue isolée d'un offreur) : par
   // défaut, elle prend une place entière entre les financeurs et les offreurs ;
   // sans elle, les quatre colonnes gardent leur position d'origine.
   // dims.positions (version 0.23.0) fixe la place de chaque colonne, en

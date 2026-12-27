@@ -258,7 +258,10 @@ export function creerNiveaux(donnees, M) {
     if (MEMBRES[id]) return MEMBRES[id].libelle;
     if (FIN && FIN.estNoeud(id)) return FIN.libelleDe(id);
     const x = [...M.FINANCEURS, ...M.FIN_DETAIL, ...M.AGG_ACTEURS, ...M.ACTEURS, ...M.AGG_DEST, ...M.DESTINATIONS].find(n => n.id === id);
-    return x ? x.label : id;
+    if (x) return x.label;
+    // famille d'offreurs (version 0.90 : elle a ses modes de paiement)
+    const f = (((donnees.nomenclature || {}).familles_offreurs || {}).familles || []).find(y => y.id === id);
+    return f ? f.libelle : id;
   };
   const offreursDe = famille => Object.keys(M.AGG_ACTEUR_MAP).filter(id => M.AGG_ACTEUR_MAP[id] === famille);
   const destinationsDe = agg => M.DESTINATIONS.filter(d => M.AGG_DEST_MAP[d.id] === agg).map(d => d.id);

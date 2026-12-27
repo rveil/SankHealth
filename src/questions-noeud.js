@@ -59,7 +59,7 @@ export function questionsDuNoeud(modele, donnees, g, etat, id) {
       : { id: 'aval', texte: `Où va l’argent ${de}${NBSP}?`, etat: zoom('aval') });
   }
   if (n.kind !== 'ecart' && !estMembre(modele, id) && !estMode(modele, id) && modesProposes(modele, id, etat.perimetre)) {
-    c.push({ id: 'modes', texte: `Par quels modes de rémunération passent les recettes ${de}${NBSP}?`, etat: etatModes(modele, { ...etat, isoler: false, entite: null }, id) });
+    c.push({ id: 'modes', texte: `Par quels modes de paiement passent les recettes ${de}${NBSP}?`, etat: etatModes(modele, { ...etat, isoler: false, entite: null }, id) });
   }
   if (n.kind !== 'ecart' && evolution) c.push(evolution);
   if (n.kind !== 'ecart' && amont.length > 1) { const p = premier(amont, 'a'); c.push({ id: 'premier-amont', texte: `Qui alimente le plus ${le}${NBSP}?`, etat: { ...etatOuverture(modele, p) } }); }

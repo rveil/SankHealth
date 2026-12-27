@@ -1162,7 +1162,7 @@
       "definition": "Rémunération d’un montant fixé à l’avance, versée pour une période, un patient suivi ou une mission plutôt qu’à l’acte.",
       "origine": "site",
       "renvois": [
-        "#modes-de-remuneration"
+        "#modes-de-paiement"
       ]
     },
     {
@@ -1476,7 +1476,7 @@
       "id": "colonne",
       "terme": "colonne",
       "categorie": "outil",
-      "definition": "Ensemble des blocs de même nature : financeurs, modes de rémunération, offreurs, intermédiaires, destinations.",
+      "definition": "Ensemble des blocs de même nature : financeurs, modes de paiement, offreurs, intermédiaires, destinations.",
       "origine": "site",
       "renvois": [
         "guide.html#detail"
@@ -1518,14 +1518,14 @@
       ]
     },
     {
-      "id": "modes-de-remuneration",
-      "terme": "modes de rémunération",
+      "id": "modes-de-paiement",
+      "terme": "modes de paiement",
       "categorie": "outil",
       "definition": "Colonne facultative qui décompose le paiement d’un offreur : actes, forfaits, dotations, primes.",
       "origine": "site",
       "renvois": [
         "guide.html#remunerations",
-        "limites.html#limite-modes-de-remuneration"
+        "limites.html#limite-modes-de-paiement"
       ]
     },
     {

@@ -17,7 +17,7 @@
 // identifiants retirés (anciens_offreurs de consommation.json, comme « aphp »)
 // renvoient au membre qui reprend l'organisme, sinon à l'offreur qui les absorbe.
 //
-// Modes de rémunération (src/remunerations.js, version 0.15.0) : « modes=1 »
+// Modes de paiement (src/remunerations.js, version 0.15.0) : « modes=1 »
 // insère, dans la vue isolée d'un offreur qui en a, la colonne de ses modes de
 // rémunération ; un mode (« mode.<offreur>.<mode> ») n'existe que dans cette
 // vue (« isoler » et « modes » sont alors implicites). « modes » et
@@ -34,7 +34,7 @@
 //     « ms@s1 ») montre ses composantes dans ce secteur ; un membre dans un
 //     secteur (« spec_orl@s1 ») est un niveau final. Une bande en entité
 //     implique « secteurs » ; sans « isoler », elle est sélectionnée dans le
-//     zoom de son parent. Exclusif des modes de rémunération (les modes
+//     zoom de son parent. Exclusif des modes de paiement (les modes
 //     l'emportent). Adresses de la version 0.53.0 : elles ouvrent la vue
 //     équivalente (une bande sélectionnée sous un type ouvre le zoom de son
 //     parent dans le chemin par secteur).
@@ -196,12 +196,12 @@ export function estIntermediaire(modele, id) {
   return !!(id && modele.ACTEURS.some(a => a.id === id && a.interm));
 }
 
-// Mode de rémunération (colonne des modes de la vue isolée d'un offreur).
+// Mode de paiement (colonne des modes de la vue isolée d'un offreur).
 export function estMode(modele, id) {
   return !!(id && modele.MODES && modele.MODES.estMode(id));
 }
 
-// L'entité peut-elle être vue par mode de rémunération dans ce périmètre ?
+// L'entité peut-elle être vue par mode de paiement dans ce périmètre ?
 export function modesPossibles(modele, id, perimetre) {
   return !!(id && modele.MODES && modele.MODES.modesPossibles(id, perimetre));
 }
