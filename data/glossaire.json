@@ -1042,6 +1042,15 @@
       "origine": "site"
     },
     {
+      "id": "usld",
+      "terme": "USLD",
+      "forme": "unité de soins de longue durée",
+      "categorie": "sigle",
+      "definition": "Unité hospitalière pour des personnes âgées très dépendantes dont l’état demande une surveillance médicale constante.",
+      "origine": "site",
+      "renvois": []
+    },
+    {
       "id": "vih",
       "terme": "VIH",
       "forme": "virus de l’immunodéficience humaine",

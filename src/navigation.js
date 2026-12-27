@@ -96,6 +96,10 @@ const champSecteurs = (etat, v) => ((etat && etat.secteurs) || v ? { secteurs: v
 // sinon bloc sélectionné qui en a.
 export function cibleModes(modele, etat) {
   if (etat.perimetre === 'ondam') return null;
+  // zoom sur un groupe qui a une liste commune (établissements, hôpitaux publics), modes masqués : le bloc
+  // sélectionné à l'intérieur, s'il a ses propres modes, l'emporte
+  const dedans = blocSelectionne(etat), communs = (modele.MODES || {}).COMMUNS || {};
+  if (etat.isoler && !etat.modes && communs[etat.entite] && dedans && modesProposes(modele, dedans, etat.perimetre)) return dedans;
   if (etat.isoler && etat.entite && (estMode(modele, etat.entite) || modesProposes(modele, etat.entite, etat.perimetre))) return etat.entite;
   const sel = blocSelectionne(etat);
   return sel && modesProposes(modele, sel, etat.perimetre) ? sel : null;

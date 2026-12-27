@@ -37,8 +37,8 @@ test('montants : un groupe commun totalise ses offreurs, financeur par financeur
 
 test('zoom sur la famille et sur les hôpitaux publics : conservation, blocs inchangés, chacun avec ses modes', () => {
   for (const p of ['csbm', 'dcsi', 'professions']) for (const [id, blocs] of [['fam_etablissements', ['agg_es_pub', 'agg_espic', 'agg_es_priv']], ['agg_es_pub', ['chu_chr', 'ch']]]) {
-    for (const y of Object.keys(modele.YEARS)) {
-      const q = `perimetre=${p}&annee=${y}&entite=${id}&isoler=1`;
+    for (const y of Object.keys(modele.YEARS)) for (const d of ['', '&detail=fin']) {
+      const q = `perimetre=${p}${d}&annee=${y}&entite=${id}&isoler=1`;
       const g = vue(q + '&modes=1').graphe, s = vue(q).graphe;
       const col = Object.values(g.nodes).filter(n => n.kind === 'mode');
       assert.ok(col.length >= 9, `${q} : ${col.length} modes`);

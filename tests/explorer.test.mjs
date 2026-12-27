@@ -321,7 +321,7 @@ test('navigateur : onglet « Arborescences », choix de l’arbre par puces, à 
           await groupe.waitFor();
         };
         await ouvrirOnglet('');
-        assert.equal(await groupe.getByRole('button').count(), 8);
+        assert.equal(await groupe.getByRole('button').count(), 9);
         assert.equal(await puce('Organismes').count(), 0, 'plus de puce « Organismes » (version 0.62.0) : la recherche les trouve');
         assert.equal(await groupe.locator('[aria-pressed="true"]').count(), 1, 'une seule puce enfoncée');
         assert.equal(await puce('Financeurs').getAttribute('aria-pressed'), 'true', 'Financeurs par défaut');

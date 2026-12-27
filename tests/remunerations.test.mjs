@@ -204,7 +204,8 @@ test('hôpitaux publics et ESPIC : structure ex-DG par différence, commune hors
 });
 
 test('insertion des modes : sommes conservées, toutes années, CSBM et DCSi, financeurs détaillés ou non, offreur détaillé ou non', () => {
-  for (const o of Object.keys(MO.GROUPES)) for (const annee of ANNEES) for (const perimetre of ['csbm', 'dcsi']) for (const detailFin of [false, true]) {
+  // groupes communs : tests/modes-communs.test.mjs
+  for (const o of Object.keys(MO.GROUPES).filter(x => !MO.COMMUNS[x])) for (const annee of ANNEES) for (const perimetre of ['csbm', 'dcsi']) for (const detailFin of [false, true]) {
     for (const membres of [false, true]) {
       if (membres && !modele.NIVEAUX.aMembres(o)) continue;
       const opts = { perimetre, detailOff: true, detailFin, ...(membres ? { detailMembres: o } : {}) };
