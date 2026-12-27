@@ -663,6 +663,16 @@ Correction :
 ```correction
 ```
 
+**`activites.1.rupture.texte`**
+
+<!-- champ ["activites",1,"rupture","texte"] -->
+> Séances du secteur ex-OQN : dans cette source, les établissements non lucratifs, surtout des centres de dialyse, ne déclarent presque plus de séances après 2023. C’est vraisemblablement une rupture de déclaration, et non une baisse d’activité ; la part de ce secteur est sous-estimée depuis.
+
+Correction :
+
+```correction
+```
+
 **`activites.2.libelle`**
 
 <!-- champ ["activites",2,"libelle"] -->

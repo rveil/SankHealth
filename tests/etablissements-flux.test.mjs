@@ -131,6 +131,8 @@ test('activité, volumes : sommes des lignes de la SAE, chaque année et dans ch
   }
   assert.deepEqual(volumesHospitaliers(donnees, 2022, 'journees').absentes.map(x => x.id), ['had']);
   assert.deepEqual(volumesHospitaliers(donnees, 2025, 'journees').absentes, []);
+  // séances du non lucratif ex-OQN : rupture de déclaration signalée
+  assert.equal(volumesHospitaliers(donnees, 2025, 'venues').activites.find(x => x.id === 'seances').rupture.tarif, 'ex_oqn');
   assert.equal(volumeNomme(51250118, 'journées').replace(/\s/g, ' '), '51,3 M de journées');
   assert.equal(fmtVolume(459029).replace(/\s/g, ' '), '459 029');
 });

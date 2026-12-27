@@ -33,6 +33,8 @@ export class GraphiquesActivite extends Component {
   }
 }
 
+// ruptures de la source : signalées sous les deux graphiques, sans taux d'évolution
+const ruptures = v => v.activites.filter(a => a.rupture).map(a => ' ' + a.rupture.texte).join('');
 const legende = v => html`<ul class="hf-graphique-legende" aria-hidden="true">${v.categories.map(c => html`<li key=${c.id}><span class="pastille" style=${{ background: c.couleur }}></span>${c.libelle}</li>`)}</ul>`;
 
 // Qui fait quoi : une barre à 100 % par activité, les catégories dans l'ordre des secteurs (ex-DG à gauche, ex-OQN à droite).
@@ -63,7 +65,7 @@ function Parts({ v, textes }) {
   const message = { annee: v.annee, activite: v.max.libelle, part: pc(v.max.partOqn), activite_min: v.min.libelle, part_min: pc(v.min.partOqn), unite: u.nom };
   const absentes = v.absentes.length ? ' ' + gabarit(textes.absentes, { activites: v.absentes.map(a => a.libelle).join(', '), annee: v.annee }) : '';
   return html`<${Figure} id=${id} classe="hf-g-activite" titre=${gabarit(textes.titre, message)} statut=${v.statut} lecture=${gabarit(textes.lecture, message)}
-    avant=${legende(v)} dessin=${dessin} note=${`${u.titre}${NB}: ${u.description.charAt(0).toLowerCase() + u.description.slice(1)}${absentes}`}
+    avant=${legende(v)} dessin=${dessin} note=${`${u.titre}${NB}: ${u.description.charAt(0).toLowerCase() + u.description.slice(1)}${absentes}${ruptures(v)}`}
     tableau=${{ entetes: [u.libelle, ...v.categories.map(c => c.libelle), 'Total'], lignes: v.activites.map(a => [a.libelle, ...a.parts.map(p => `${fmtEntier(p.valeur)} (${pc(p.part)})`), fmtEntier(a.total)]) }} />`;
 }
 
@@ -86,12 +88,12 @@ function Evolutions({ v, textes }) {
           const P = s.points, t = v.tarifs.find(q => q.id === s.id), d0 = P[0], f = P[P.length - 1];
           if (!P.length) return null;
           // l'étiquette passe sous la ligne quand l'autre secteur est juste au-dessus
-          const dessous = hauts[k] > hauts[1 - k] && hauts[k] - hauts[1 - k] < 30, dy = dessous ? 15 : -8;
+          const dessous = hauts[k] > hauts[1 - k] && hauts[k] - hauts[1 - k] < 30, dy = dessous ? 18 : -8;
           return html`<g key=${s.id}>
             <path d=${P.map((p, j) => `${j ? 'L' : 'M'}${x(p.annee).toFixed(1)},${y(p.valeur).toFixed(1)}`).join('')} fill="none" stroke=${t.couleur} stroke-width="2" stroke-linejoin="round" />
             ${P.map(p => html`<circle key=${p.annee} cx=${x(p.annee).toFixed(1)} cy=${y(p.valeur).toFixed(1)} r=${p === d0 || p === f ? 4 : 3} fill=${t.couleur} stroke="var(--panel)" stroke-width="1.5"><title>${`${a.libelle}, ${t.libelle}, ${p.annee}${NB}: ${volumeNomme(p.valeur, u.nom)}`}</title></circle>`)}
             <text x=${x(d0.annee).toFixed(1)} y=${(y(d0.valeur) + dy).toFixed(1)} class="g-petit g-halo">${fmtVolume(d0.valeur)}</text>
-            ${P.length > 1 ? html`<text x=${x(f.annee).toFixed(1)} y=${(y(f.valeur) + dy).toFixed(1)} text-anchor="end" class="g-petit g-halo g-gras">${fmtVolume(f.valeur)} (${pctEcart(f.valeur / d0.valeur - 1)})</text>` : null}
+            ${P.length > 1 ? html`<text x=${x(f.annee).toFixed(1)} y=${(y(f.valeur) + dy).toFixed(1)} text-anchor="end" class="g-petit g-halo g-gras">${fmtVolume(f.valeur)}${a.rupture && a.rupture.tarif === s.id ? '' : ` (${pctEcart(f.valeur / d0.valeur - 1)})`}</text>` : null}
           </g>`;
         })}
         ${[v.annees[0], v.annees[v.annees.length - 1]].map((an, k) => html`<text key=${an} x=${x(an).toFixed(1)} y=${Y + H - 4} text-anchor=${k ? 'end' : 'start'} class="g-petit">${an}</text>`)}
@@ -102,5 +104,5 @@ function Evolutions({ v, textes }) {
   const lignes = v.activites.flatMap(a => a.series.map(s => [`${a.libelle}, ${v.tarifs.find(t => t.id === s.id).libelle}`, ...v.annees.map(an => { const p = s.points.find(q => q.annee === an); return p ? fmtEntier(p.valeur) : '—'; })]));
   return html`<${Figure} id=${id} classe="hf-g-activite hf-g-courbes" titre=${gabarit(textes.evolution_titre, { debut: v.annees[0], fin: v.annees[v.annees.length - 1] })} statut=${v.statut} lecture=${textes.evolution_lecture}
     avant=${html`<ul class="hf-graphique-legende" aria-hidden="true">${v.tarifs.map(t => html`<li key=${t.id}><span class="pastille" style=${{ background: t.couleur }}></span>${t.libelle}</li>`)}</ul>`}
-    dessin=${dessin} tableau=${{ entetes: [u.libelle, ...v.annees.map(String)], lignes }} />`;
+    dessin=${dessin} note=${ruptures(v).trim() || null} tableau=${{ entetes: [u.libelle, ...v.annees.map(String)], lignes }} />`;
 }

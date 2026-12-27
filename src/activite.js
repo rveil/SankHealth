@@ -36,7 +36,7 @@ export function volumesHospitaliers(donnees, anneeDemandee, uniteId = null) {
     const x = T.activites.find(y => y.id === id);
     const total = volume(id, toutes, annee);
     return {
-      id, libelle: (x.libelles && x.libelles[unite.id]) || x.libelle, court: (x.libelles && x.libelles[unite.id]) || x.court, total,
+      id, rupture: x.rupture || null, libelle: (x.libelles && x.libelles[unite.id]) || x.libelle, court: (x.libelles && x.libelles[unite.id]) || x.court, total,
       parts: total == null ? [] : T.categories.map(c => ({ id: c.id, valeur: volume(id, c.feuilles, annee), part: total ? volume(id, c.feuilles, annee) / total : 0 })),
       partOqn: total ? T.categories.filter(c => c.tarif === 'ex_oqn').reduce((t, c) => t + volume(id, c.feuilles, annee), 0) / total : null,
       // évolution : un point par année publiée et par secteur tarifaire
