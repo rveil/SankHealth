@@ -26,7 +26,7 @@ export const RUBRIQUES = {
   professions: [DEFINITION, R('remuneration', 'Rémunération', 'chiffres', 'graphique'), R('demographie', 'Démographie', 'comparaisons', 'graphique'), R('cartographie', 'Cartographie', 'comparaisons', 'carte', 'courbe', 'tableau'), SOURCES],
   reste_a_charge: [DEFINITION, R('complementaire', 'Part des complémentaires', 'chiffres', 'graphique'), R('distribution', 'Distribution', 'comparaisons', 'graphique'), R('par_poste', 'Par poste', 'detail', 'tableau'), SOURCES],
   importations: [DEFINITION, R('ensemble_biens', 'Ensemble des biens', 'contexte', 'graphique'), R('evolution', 'Évolution', 'evolution', 'graphique', 'tableau'), SOURCES],
-  etablissements: [{ ...DEFINITION, visuels: ['schema'] }, R('capacites', 'Capacités', 'chiffres', 'carte', 'courbe', 'tableau'), R('activite', 'Activité', 'detail', 'graphique', 'courbe'), SOURCES],
+  etablissements: [{ ...DEFINITION, visuels: ['schema'] }, R('capacites', 'Capacités', 'chiffres', 'carte', 'courbe', 'tableau'), R('activite', 'Activité', 'detail', 'courbe', 'graphique'), SOURCES],
 };
 // les noms parlants attendent la validation de l'auteur
 export const RUBRIQUES_A_VALIDER = true;

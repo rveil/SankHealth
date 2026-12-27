@@ -17,8 +17,8 @@ const { modele } = await chargerTout();
 const carte = JSON.parse(fs.readFileSync(path.join(RACINE, 'data/carte.json'), 'utf8'));
 const proche = (a, b, eps = 1e-6) => Math.abs(a - b) < eps;
 
-test('le périmètre « Établissements » (version 0.90) compte une activité, sans total en euros ; la famille « Établissements de santé » réunit les trois blocs hospitaliers', () => {
-  assert.ok(modele.PERIMETRES.etablissements && modele.ACTIVITE);
+test('le périmètre « Établissements » (version 0.90) dit comment ils sont payés ; la famille « Établissements de santé » réunit les trois blocs hospitaliers', () => {
+  assert.ok(modele.PERIMETRES.etablissements && modele.ETABLISSEMENTS);
   assert.deepEqual([...FAMILLES].sort(), [...modele.FAMILLES_OFFREURS.familles.find(f => f.id === 'fam_etablissements').blocs].sort());
   for (const y of Object.keys(modele.YEARS)) assert.equal(modele.YEARS[y].etablissements, undefined, `${y} : pas de montant de vue`);
 });

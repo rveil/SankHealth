@@ -100,7 +100,7 @@ function Evolutions({ v, textes }) {
     return svgDe(id, L, lig * (H + 18), textes.evolution_lecture, panneaux);
   };
   const lignes = v.activites.flatMap(a => a.series.map(s => [`${a.libelle}, ${v.tarifs.find(t => t.id === s.id).libelle}`, ...v.annees.map(an => { const p = s.points.find(q => q.annee === an); return p ? fmtEntier(p.valeur) : '—'; })]));
-  return html`<${Figure} id=${id} classe="hf-g-activite" titre=${gabarit(textes.evolution_titre, { debut: v.annees[0], fin: v.annees[v.annees.length - 1] })} statut=${v.statut} lecture=${textes.evolution_lecture}
+  return html`<${Figure} id=${id} classe="hf-g-activite hf-g-courbes" titre=${gabarit(textes.evolution_titre, { debut: v.annees[0], fin: v.annees[v.annees.length - 1] })} statut=${v.statut} lecture=${textes.evolution_lecture}
     avant=${html`<ul class="hf-graphique-legende" aria-hidden="true">${v.tarifs.map(t => html`<li key=${t.id}><span class="pastille" style=${{ background: t.couleur }}></span>${t.libelle}</li>`)}</ul>`}
     dessin=${dessin} tableau=${{ entetes: [u.libelle, ...v.annees.map(String)], lignes }} />`;
 }
