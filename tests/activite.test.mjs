@@ -109,6 +109,10 @@ test('exports et recherche : volumes entiers avec leur unité ; les blocs se tro
   const index = indexDesEntites(modele, donnees, 2025);
   const x = rechercher(index, 'centres de lutte contre le cancer', 20).find(e => e.id === 'eta.clcc');
   assert.ok(x && x.etat.perimetre === 'etablissements' && /journées/.test(x.montantTexte));
+  // arbre : chaque catégorie sous son secteur
+  const t = index.filter(e => e.type === 'activite').map(e => e.id), sous = id => t.slice(t.indexOf(id) + 1).filter(y => y.startsWith('eta.') || y.startsWith('tar.'));
+  assert.deepEqual(sous('tar.ex_oqn'), ['eta.pnl_tarifs_prives', 'eta.lucratif']);
+  assert.deepEqual(sous('tar.ex_dg').slice(0, 5), ['eta.ch', 'eta.chu_chr', 'eta.pnl_tarifs_publics_autres', 'eta.clcc', 'tar.ex_oqn']);
 });
 
 test('interface : case, unités, fiche, retour à la CSBM, accessibilité', { skip: SAUT, timeout: 120000 }, async t => {

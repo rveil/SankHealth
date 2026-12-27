@@ -13,7 +13,7 @@
 import { PREFIXE_PERIMETRE } from './perspective.js';
 import { idEntiteOrganisme, mesuresAnnee } from './organismes.js';
 import { offreurDeLaProfession } from './etat.js';
-import { volumeNomme } from './activite-vue.js';
+import { fmtVolume, volumeNomme } from './activite-vue.js';
 import { familleOffreurs } from './familles-offreurs.js';
 
 export const TYPES = [
@@ -97,10 +97,12 @@ export function indexDesEntites(modele, donnees, annee) {
     const id0 = PREFIXE_PERIMETRE + 'etablissements';
     entrees.push({ type: 'perimetres', id: id0, libelle: `${P.libelle} — ${P.nom_complet}`, montant: tot, montantTexte: volumeNomme(tot, u), part: null, perimetre: 'etablissements', niveau: 0, etat: etat(id0),
       termes: [`${P.libelle} ${P.nom_complet}`, 'activité hospitalière', ...AC.UNITES.map(x => x.titre), ...(synonymes[id0] || [])].map(normaliser), partLibelle });
-    for (const id of AC.ids()) {
+    // chaque catégorie sous son secteur tarifaire
+    const parent = id => AC.noeud(id).tarif && `tar.${AC.noeud(id).tarif}`;
+    for (const id of AC.ids().filter(x => !parent(x)).flatMap(x => [x, ...AC.ids().filter(y => parent(y) === x)])) {
       const n = AC.noeud(id), v = AC.valeurDe(id, annee, u.id);
       if (!(v > 0)) continue;
-      entrees.push({ type: 'activite', id, libelle: n.libelle, montant: v, montantTexte: volumeNomme(v, u), part: v / tot, perimetre: 'etablissements', niveau: n.type === 'categorie' ? 1 : 0, etat: etat(id),
+      entrees.push({ type: 'activite', id, libelle: n.libelle, montant: v, montantTexte: volumeNomme(v, u), montantCourt: fmtVolume(v), part: v / tot, perimetre: 'etablissements', niveau: n.type === 'categorie' ? 1 : 0, etat: etat(id),
         termes: [n.libelle, `${n.court} activité`, ...(synonymes[id] || [])].map(normaliser), partLibelle });
     }
   }

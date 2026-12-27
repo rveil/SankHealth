@@ -51,7 +51,7 @@ export function arbreDepuisIndex(lignes) {
   const racines = [], pile = [];
   for (const e of lignes) {
     const n = { id: e.id, libelle: e.libelle, montant: e.montant, etat: e.etat || null, enfants: [], niveaux: 1, attr: 'data-entite',
-      texteMontant: e.montantTexte || (e.montant == null ? '—' : fmt(e.montant)), info: null };
+      texteMontant: e.montantCourt || e.montantTexte || (e.montant == null ? '—' : fmt(e.montant)), info: null };
     const niveau = e.niveau || 0;
     while (pile.length > niveau) pile.pop();
     (pile.length ? pile[pile.length - 1].enfants : racines).push(n);
@@ -250,11 +250,12 @@ export class Explorer extends Component {
         a.id === 'professions' ? html`<p class="hf-perspective-note">Exercice libéral et centres de santé : les professionnels salariés des établissements figurent dans les salaires hospitaliers (destinations).</p>` : null,
         html`<${Arbre} noeuds=${arbreDepuisIndex(parType(a.id))} ouvrir=${parIndex} libelle=${titre(a)} />`];
     }
+    const V = M.ACTIVITE, volumes = a.id === 'activite' && V ? V.unite(null) : null;
     return [
       html`<div key="puces" class="hf-puces hf-choix-arbre" role="group" aria-label="Arbre affiché" onKeyDown=${this.onCleArbres}>
         ${ARBRES.map(x => html`<${Puce} key=${x.id} label=${libellePuce(x)} actif=${x.id === a.id} onClick=${() => this.setState({ arbre: x.id })} />`)}
       </div>`,
-      html`<p key="note" class="hf-perspective-note">Montants de l’année ${S.year}, périmètre ${M.PERIMETRES[S.perimetre].libelle}, comme dans les fenêtres « i » des titres de colonnes. Un clic ouvre le bloc dans le diagramme, sa fiche ouverte. La recherche couvre toutes les entités.</p>`,
+      volumes ? html`<p key="note" class="hf-perspective-note">${volumes.titre}, ${S.year} (des volumes, pas des euros). Un clic ouvre le bloc dans le périmètre « Établissements », sa fiche ouverte.</p>` : html`<p key="note" class="hf-perspective-note">Montants de l’année ${S.year}, périmètre ${M.PERIMETRES[S.perimetre].libelle}, comme dans les fenêtres « i » des titres de colonnes. Un clic ouvre le bloc dans le diagramme, sa fiche ouverte. La recherche couvre toutes les entités.</p>`,
       html`<section key=${'arbre-' + a.id} class="hf-explorer-section" aria-labelledby="hf-ex-arbre">
         <h3 id="hf-ex-arbre">${titre(a)}</h3>${corps}</section>`,
     ];
@@ -323,7 +324,7 @@ export class Explorer extends Component {
       <div class="corps" id="hf-explorer-panneau" role="tabpanel" aria-labelledby=${'hf-onglet-' + onglet} tabindex="-1"
         ref=${el => { this.liste = el; }} onKeyDown=${this.onCleListe}>
         ${contenu}
-        <p class="hf-perspective-note">Montants de l’année ${S.year}, en milliards d’euros courants ; part du périmètre de rattachement (CSBM, sauf mention). Les destinations sont estimées (profils d’emploi des offreurs).</p>
+        <p class="hf-perspective-note">Montants de l’année ${S.year}, en milliards d’euros courants ; part du périmètre de rattachement (CSBM, sauf mention) ; activité des établissements en volumes. Les destinations sont estimées (profils d’emploi des offreurs).</p>
       </div>
     <//>`;
   }

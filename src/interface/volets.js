@@ -21,7 +21,7 @@ const MODES_COULEUR_PATHOLOGIES = [
 ];
 // Périmètre « Établissements » (version 0.90) : par défaut, la couleur du secteur tarifaire.
 const MODES_COULEUR_ACTIVITE = [
-  { id: 'neutre', label: 'Secteur', desc: 'La couleur du flux = celle de son secteur tarifaire (tarifs publics, ex-DG ; tarifs privés, ex-OQN)' },
+  { id: 'neutre', label: 'Secteur', desc: 'La couleur du flux = celle de son secteur : tarifs publics (ex-DG) ou tarifs privés (ex-OQN)' },
   ...MODES_COULEUR.slice(1),
 ];
 export const modesCouleur = perimetre => (perimetre === 'pathologies' ? MODES_COULEUR_PATHOLOGIES : perimetre === 'etablissements' ? MODES_COULEUR_ACTIVITE : MODES_COULEUR);
