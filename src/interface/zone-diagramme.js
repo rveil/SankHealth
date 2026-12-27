@@ -303,7 +303,7 @@ const CONSIGNES = {
   dcsi: 'qui paie → quels postes de dépense',
   ondam: 'qui paie → quels sous-objectifs et postes',
   pathologies: 'pathologies → grands postes → postes de soins',
-  etablissements: 'qui paie → quel secteur tarifaire → quelle activité → quelle règle de paiement',
+  etablissements: 'qui paie → quel secteur → quelle activité → quelle règle',
   professions: 'qui paie → où et comment ils exercent → quel métier',
 };
 const NB = '\u00a0';

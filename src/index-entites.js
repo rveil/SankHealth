@@ -283,8 +283,8 @@ export function rechercher(index, requete, limite = 12) {
       let s = 1;
       if (t === q) s = i === 0 ? 5 : 4;
       else if (t.startsWith(q)) s = i === 0 ? 3 : 2;
-      // un organisme ne passe pas devant un nœud du diagramme à correspondance égale
-      if (e.type === 'organismes') s -= 1.5;
+      // un organisme, ou un bloc du périmètre « Établissements », ne passe pas devant un nœud du diagramme de la CSBM
+      if (e.type === 'organismes' || e.type === 'etablissements') s -= 1.5;
       score = Math.max(score, s);
     });
     if (score >= 0) res.push({ e, score });
