@@ -11,7 +11,6 @@
 // premières lettres d'un libellé).
 
 import { Component } from 'preact';
-import { Puce } from './volets.js';
 import { html } from './html.js';
 import { fmt } from '../format.js';
 import { filtrePossible, CHAMP_FILTRE, COLONNES_NIVEAUX } from '../niveaux-colonnes.js';
@@ -151,24 +150,17 @@ export class MenuFiltre extends Component {
 export function nombreDeFiltres(filtres) {
   return filtres ? [filtres.financeur, filtres.offreur, filtres.destination].filter(Boolean).length : 0;
 }
-// Périmètre « Établissements » (version 0.90) : pas de filtre, mais l'unité dans laquelle l'activité est comptée.
-function ChoixUnite({ app }) {
-  const V = app.props.modele.ACTIVITE, u = V.unite(app.state.unite);
-  return html`<div class="hf-puces hf-unites" data-unites="">
-    ${V.UNITES.map(x => html`<${Puce} key=${x.id} label=${x.libelle} actif=${x.id === u.id} titre=${null} onClick=${() => app.choisirUnite(x.id)} />`)}
-  </div>`;
-}
 export function SectionFiltrer({ app, filtres }) {
   const S = app.state;
-  const pathos = S.perimetre === 'pathologies';
+  const pathos = S.perimetre === 'pathologies' || S.perimetre === 'etablissements';
   const valeurs = { fin: filtres && filtres.financeur, off: filtres && filtres.offreur, dest: filtres && filtres.destination };
   const raisons = {
     fin: S.perimetre === 'ondam' ? 'Sans objet en ONDAM : un seul financeur, l’assurance maladie obligatoire' : 'Sans objet dans ce périmètre',
     off: 'Sans objet dans ce périmètre', dest: 'Les destinations ne sont décrites que pour la CSBM',
   };
   return html`<div class=${'hf-outils-section hf-section-filtrer' + (S.filtresOuverts ? ' ouverte' : '')} id="hf-filtres" role="group" aria-labelledby="hf-titre-filtrer">
-    <span class="hf-section-titre" id="hf-titre-filtrer">${S.perimetre === 'etablissements' ? 'Compter en' : 'Filtrer'}</span>
-    ${S.perimetre === 'etablissements' ? html`<${ChoixUnite} app=${app} />` : pathos ? html`<span class="hf-filtres-note">Pas de filtre dans la vue « Pathologies » : zoomez sur un bloc.</span>`
+    <span class="hf-section-titre" id="hf-titre-filtrer">Filtrer</span>
+    ${pathos ? html`<span class="hf-filtres-note">Pas de filtre dans la vue « ${app.props.modele.PERIMETRES[S.perimetre].libelle} » : zoomez sur un bloc.</span>`
       : html`${COLONNES_NIVEAUX.map(c => html`<${MenuFiltre} key=${c.cle} app=${app} cle=${c.cle} valeur=${valeurs[c.cle]} titre=${titreFiltre(c.cle, S.perimetre)}
           inactif=${!filtrePossible(S.perimetre, c.cle)} raison=${raisons[c.cle]} choisir=${id => app.filtrer(c.cle, { [CHAMP_FILTRE[c.cle]]: id })} />`)}
 `}

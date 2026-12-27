@@ -1,5 +1,5 @@
 // Établissements de santé : nombre et capacités de la case du bandeau, schéma des statuts et des tarifs.
-// Leur périmètre (version 0.90) compte leur activité, en volumes : src/activite.js. Un premier périmètre
+// Leur périmètre (version 0.90) dit comment ils sont payés : src/etablissements-flux.js. Un premier périmètre
 // (versions 0.78.0 et 0.79.0), la CSBM réduite aux blocs hospitaliers, avait été supprimé : doublon du
 // zoom sur la famille d'offreurs « Établissements de santé » (src/familles-offreurs.js).
 

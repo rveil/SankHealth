@@ -84,7 +84,7 @@ export function creerModes(donnees, M, N) {
         methode: g.methode,
       } };
     });
-    GROUPES[g.entite] = { offreur: g.entite, libelle: g.libelle, reference: modes[0].financement.reference, modes, commun: true, ecart_champ: (GROUPES[membres[0]] || {}).ecart_champ };
+    GROUPES[g.entite] = { offreur: g.entite, libelle: g.libelle, titre: g.titre || null, singulier: g.singulier || null, reference: modes[0].financement.reference, modes, commun: true, ecart_champ: (GROUPES[membres[0]] || {}).ecart_champ };
     COMMUNS[g.entite] = { offreurs: membres, parOffreur };
     modes.forEach((m, i) => { const id = PREFIXE_MODE + g.entite + '.' + m.id; MODES[id] = { ...m, id, cle: m.id, parent: g.entite, rang: i }; });
   }
@@ -224,6 +224,7 @@ export function creerModes(donnees, M, N) {
       };
     });
     graphe.modes = offreurId;
+    if (GROUPES[offreurId].titre) graphe.titreModes = GROUPES[offreurId].titre;
     return graphe;
   }
 

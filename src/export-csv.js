@@ -6,6 +6,7 @@
 
 import { LIBELLES_STATUT } from './statut.js';
 import { sourcesDuNoeud } from './fiches.js';
+import { cleFlux } from './comparaison.js';
 import { classeDuFlux, classeDesPoints, ecartEnPoints, ecartAnnuel, estNouveau, nAnnees, libelleClasse, tauxReference, typeReference, nomReference } from './differentiel.js';
 
 export const BOM = '﻿';
@@ -14,10 +15,10 @@ export const ENTETES = ['Type', 'Identifiant', 'Libellé', 'Colonne', 'Origine',
 const COLONNES = ['Financeurs', 'Offreurs de soins', 'Intermédiaires', 'Destinations'];
 // vue « Pathologies » : groupes, grands postes, postes
 export const COLONNES_PATHOLOGIES = ['Groupes de pathologies', 'Grands postes', 'Postes'];
-// activité des établissements (version 0.90)
-export const COLONNES_ACTIVITE = ['Activités', 'Secteurs tarifaires', 'Établissements'];
+// périmètre « Établissements » (version 0.90)
+export const COLONNES_ETABLISSEMENTS = ['Financeurs', 'Secteurs tarifaires', 'Activités', 'Règles de paiement'];
 // colonne 0,5 : modes de paiement (vue isolée d'un offreur)
-export const colonneDe = (c, perimetre) => (perimetre === 'pathologies' ? COLONNES_PATHOLOGIES[c] : perimetre === 'etablissements' ? COLONNES_ACTIVITE[c] : c === 0.5 ? 'Modes de paiement' : COLONNES[c]);
+export const colonneDe = (c, perimetre) => (perimetre === 'pathologies' ? COLONNES_PATHOLOGIES[c] : perimetre === 'etablissements' ? COLONNES_ETABLISSEMENTS[c] : c === 0.5 ? 'Modes de paiement' : COLONNES[c]);
 
 // Montant en Md€ au million près, virgule décimale.
 export function nombreFr(v) {
@@ -66,20 +67,17 @@ export function lignesCsv({ graphe, modele, donnees, annee, perimetre, filtre = 
       k && k !== 'aval' ? fr1(p) : '', k && k !== 'aval' ? fr1(pa) : '', k ? libelleClasse(k, ref) + (estNouveau(e) && k !== 'aval' ? ' (nouveau)' : '') : ''];
   };
   const refTexte = type === 'inflation' ? `inflation ${c ? c.annee : ''}-${annee}` : 'croissance ' + nomReference(ref).de + (nomReference(ref).filtres ? ' : ' + nomReference(ref).filtres : '');
-  // activité des établissements : volumes entiers, dans l'unité de la vue
-  const volumes = perimetre === 'etablissements' && modele.ACTIVITE ? modele.ACTIVITE.unite(graphe.unite) : null;
-  const nombre = volumes ? v => String(Math.round(v)) : nombreFr, unite = volumes ? volumes.nom : 'Md€';
   const lignes = [c ? [...ENTETES, `Montant ${c.annee}`, `Écart ${c.annee}-${annee} (Md€, euros courants)`, `Écart ${c.annee}-${annee} (%)`,
     `Écart à la référence (points, ${refTexte})`, 'Écart annuel moyen à la référence (points par an)', 'Classe de couleur'] : ENTETES];
   for (const n of noeuds) {
-    lignes.push(['Nœud', n.id, n.label, colonneDe(n.col, perimetre), '', '', nombre(n.value), unite, annee, libPerimetre,
+    lignes.push(['Nœud', n.id, n.label, (n.kind === 'mode' && graphe.titreModes) || colonneDe(n.col, perimetre), '', '', nombreFr(n.value), 'Md€', annee, libPerimetre,
       statut(n.prov), controle(n.prov), sources(n).join(' ; '), donneesAnnee, ...enPlus(c && c.noeuds[n.id], n.kind === 'ecart' ? '' : null)]);
   }
   for (const l of flux) {
     const a = graphe.nodes[l.a], b = graphe.nodes[l.b];
     const src = [...new Set([...sources(a), ...sources(b)])];
-    lignes.push(['Flux', l.a + '>' + l.b, a.label + ' → ' + b.label, '', a.label, b.label, nombre(l.value), unite, annee, libPerimetre,
-      statut(l.prov), controle(l.prov), src.join(' ; '), donneesAnnee, ...enPlus(c && c.liens[l.a + '>' + l.b], c ? classeDuFlux(c, graphe, l) : null)]);
+    lignes.push(['Flux', cleFlux(l), a.label + ' → ' + b.label, '', a.label, b.label, nombreFr(l.value), 'Md€', annee, libPerimetre,
+      statut(l.prov), controle(l.prov), src.join(' ; '), donneesAnnee, ...enPlus(c && c.liens[cleFlux(l)], c ? classeDuFlux(c, graphe, l) : null)]);
   }
   return lignes;
 }

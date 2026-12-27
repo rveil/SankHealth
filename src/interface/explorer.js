@@ -7,6 +7,7 @@
 // fiche dans le panneau. Pleinement utilisable au téléphone (liste, sans diagramme).
 
 import { Component } from 'preact';
+import { PART_DE as PART_ETABLISSEMENTS } from '../etablissements-vue.js';
 import { html } from './html.js';
 import { Fenetre } from './fenetre.js';
 import { Puce } from './volets.js';
@@ -35,7 +36,7 @@ export const ARBRES = [
   { id: 'destinations', libelle: 'Destinations', colonne: true },
   { id: 'pathologies', libelle: 'Pathologies' },
   { id: 'professions', libelle: 'Métiers' },
-  { id: 'activite', libelle: 'Établissements' },
+  { id: 'etablissements', libelle: 'Établissements' },
 ];
 
 // Onglets d'« Explorer » (version 0.56.0).
@@ -51,7 +52,7 @@ export function arbreDepuisIndex(lignes) {
   const racines = [], pile = [];
   for (const e of lignes) {
     const n = { id: e.id, libelle: e.libelle, montant: e.montant, etat: e.etat || null, enfants: [], niveaux: 1, attr: 'data-entite',
-      texteMontant: e.montantCourt || e.montantTexte || (e.montant == null ? '—' : fmt(e.montant)), info: null };
+      texteMontant: e.montant == null ? '—' : fmt(e.montant), info: null };
     const niveau = e.niveau || 0;
     while (pile.length > niveau) pile.pop();
     (pile.length ? pile[pile.length - 1].enfants : racines).push(n);
@@ -61,10 +62,6 @@ export function arbreDepuisIndex(lignes) {
   racines.forEach(profondeur);
   return racines;
 }
-
-// Périmètre « Établissements » (version 0.90), en volumes : les arbres des colonnes et les flux par montant
-// restent ceux de la CSBM ; un bloc choisi y ouvre la CSBM.
-const contexte = app => (app.state.perimetre === 'etablissements' ? { ...app.state, perimetre: 'csbm', entite: null, isoler: false, selection: null } : app.state);
 
 export class Explorer extends Component {
   constructor(props) {
@@ -142,7 +139,7 @@ export class Explorer extends Component {
     return html`<li key=${e.type + e.id} class=${'hf-explorer-ligne' + (e.niveau ? ' sous' : '') + (e.niveau === 2 ? ' sous2' : '') + (e.niveau > 2 ? ' sous3' : '')}>
       <button type="button" data-entite=${e.id} onClick=${() => this.ouvrir(e)}>
         <span class="nom">${e.libelle}${libType ? html`<span class="type"> · ${libType}</span>` : null}</span>
-        <span class="hf-num montant">${e.montant != null ? (e.montantTexte || (organisme ? md(e.montant) : fmt(e.montant))) : '—'}</span>
+        <span class="hf-num montant">${e.montant != null ? (organisme ? md(e.montant) : fmt(e.montant)) : '—'}</span>
         <span class=${organisme ? 'part champ' : 'hf-num part'}>${part}</span>
       </button>
     </li>`;
@@ -151,7 +148,7 @@ export class Explorer extends Component {
   // Flux d'au moins le seuil saisi (milliards d'euros), pour l'année et le
   // périmètre affichés : chaque extrémité sélectionne son bloc.
   fluxSection(seuil) {
-    const { app } = this.props, S = contexte(app), M = app.props.modele;
+    const { app } = this.props, S = app.state, M = app.props.modele;
     const flux = fluxAuDessus(M, S.year, S.perimetre, seuil), MAX = 40;
     const lib = M.PERIMETRES[S.perimetre].libelle;
     return html`<section key="flux" class="hf-explorer-section" aria-labelledby="hf-ex-flux">
@@ -164,7 +161,7 @@ export class Explorer extends Component {
           <span aria-hidden="true"> → </span><span class="hf-invisible"> vers </span>
           <button type="button" data-flux-bloc=${f.b} onClick=${() => app.ouvrirEtat(f.etatB)}>${f.libelleB}</button></span>
         <span class="hf-num montant">${fmt(f.valeur)}</span>
-        <span class="hf-num part">${f.part != null ? `${pct(f.part, 1)} ${S.perimetre === 'pathologies' ? 'du total de la cartographie' : dePerimetre(lib)}` : ''}</span>
+        <span class="hf-num part">${f.part != null ? `${pct(f.part, 1)} ${S.perimetre === 'pathologies' ? 'du total de la cartographie' : S.perimetre === 'etablissements' ? PART_ETABLISSEMENTS : dePerimetre(lib)}` : ''}</span>
       </li>`)}</ul>
     </section>`;
   }
@@ -213,7 +210,7 @@ export class Explorer extends Component {
   // version 0.62.0, se trouvent par la recherche). Le choix de l'arbre tient
   // tant qu'« Explorer » est ouvert (état du composant).
   arbreChoisi() {
-    return this.state.arbre || ({ pathologies: 'pathologies', etablissements: 'activite' }[this.props.app.state.perimetre] || 'financeurs');
+    return this.state.arbre || ({ pathologies: 'pathologies', etablissements: 'etablissements' }[this.props.app.state.perimetre] || 'financeurs');
   }
   onCleArbres = ev => {
     if (!['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp'].includes(ev.key)) return;
@@ -224,7 +221,7 @@ export class Explorer extends Component {
     boutons[j].focus();
   };
   arborescencesSection(index) {
-    const { app } = this.props, S = contexte(app), M = app.props.modele;
+    const { app } = this.props, S = app.state, M = app.props.modele;
     const parIndex = n => app.ouvrirEtat(n.etat);
     const parType = id => index.filter(e => e.type === id);
     const choisi = this.arbreChoisi();
@@ -234,7 +231,7 @@ export class Explorer extends Component {
     let corps;
     if (a.colonne) {
       const c = COLONNES.find(x => x.id === a.id);
-      const contenu = S.perimetre === 'pathologies' ? { vide: 'La vue Pathologies n’a pas cette colonne : son arbre est sous la puce « Pathologies ».', groupes: [], niveaux: [] } : contenuColonne(M, S, c.id);
+      const contenu = S.perimetre === 'pathologies' || S.perimetre === 'etablissements' ? { vide: `La vue ${M.PERIMETRES[S.perimetre].libelle} n’a pas cette colonne : son arbre est sous la puce « ${M.PERIMETRES[S.perimetre].libelle} ».`, groupes: [], niveaux: [] } : contenuColonne(M, S, c.id);
       const arbre = estArbre(c), niveaux = arbre && !contenu.vide ? phraseNiveaux(contenu) : null;
       corps = [
         niveaux ? html`<p class="hf-colonne-niveaux">${niveaux}</p>` : null,
@@ -243,19 +240,18 @@ export class Explorer extends Component {
         ...contenu.groupes.filter(g => g.noeuds.length).map((g, i) => html`<div key=${i}>
           ${g.titre ? html`<h4>${g.titre}</h4>` : null}
           ${g.note ? html`<p class="hf-perspective-note">${g.note}</p>` : null}
-          <${Arbre} noeuds=${g.noeuds} ouvrir=${n => app.ouvrirBloc({ ...n.etat, ...(S.perimetre !== app.state.perimetre ? { perimetre: S.perimetre } : {}) }, n.id)} libelle=${g.titre || titre(a)} arbre=${arbre} />
+          <${Arbre} noeuds=${g.noeuds} ouvrir=${n => app.ouvrirBloc(n.etat, n.id)} libelle=${g.titre || titre(a)} arbre=${arbre} />
         </div>`)];
     } else {
       corps = [
         a.id === 'professions' ? html`<p class="hf-perspective-note">Exercice libéral et centres de santé : les professionnels salariés des établissements figurent dans les salaires hospitaliers (destinations).</p>` : null,
         html`<${Arbre} noeuds=${arbreDepuisIndex(parType(a.id))} ouvrir=${parIndex} libelle=${titre(a)} />`];
     }
-    const V = M.ACTIVITE, volumes = a.id === 'activite' && V ? V.unite(null) : null;
     return [
       html`<div key="puces" class="hf-puces hf-choix-arbre" role="group" aria-label="Arbre affiché" onKeyDown=${this.onCleArbres}>
         ${ARBRES.map(x => html`<${Puce} key=${x.id} label=${libellePuce(x)} actif=${x.id === a.id} onClick=${() => this.setState({ arbre: x.id })} />`)}
       </div>`,
-      volumes ? html`<p key="note" class="hf-perspective-note">${volumes.titre}, ${S.year} (des volumes, pas des euros). Un clic ouvre le bloc dans le périmètre « Établissements », sa fiche ouverte.</p>` : html`<p key="note" class="hf-perspective-note">Montants de l’année ${S.year}, périmètre ${M.PERIMETRES[S.perimetre].libelle}, comme dans les fenêtres « i » des titres de colonnes. Un clic ouvre le bloc dans le diagramme, sa fiche ouverte. La recherche couvre toutes les entités.</p>`,
+      html`<p key="note" class="hf-perspective-note">Montants de l’année ${S.year}, périmètre ${M.PERIMETRES[S.perimetre].libelle}, comme dans les fenêtres « i » des titres de colonnes. Un clic ouvre le bloc dans le diagramme, sa fiche ouverte. La recherche couvre toutes les entités.</p>`,
       html`<section key=${'arbre-' + a.id} class="hf-explorer-section" aria-labelledby="hf-ex-arbre">
         <h3 id="hf-ex-arbre">${titre(a)}</h3>${corps}</section>`,
     ];
@@ -318,13 +314,13 @@ export class Explorer extends Component {
             aria-label="Lister les flux d’au moins (Md€)" title=${AIDE_SEUIL} aria-describedby="hf-seuil-aide" aria-invalid=${this.state.seuil && seuil == null ? 'true' : 'false'}
             onInput=${ev => { clearTimeout(this.minuterie); this.setState({ seuil: ev.target.value }); }} />
           <span id="hf-seuil-unite" class="hf-seuil-unite" title=${AIDE_SEUIL}>Md€</span>
-          <span id="hf-seuil-aide" class="hf-perspective-note">${this.state.seuil && seuil == null ? 'Saisissez un nombre, par exemple 10 ou 2,5.' : `Année ${S.year}, périmètre ${M.PERIMETRES[contexte(app).perimetre].libelle} ; le diagramme et les montants des nœuds ne changent pas.`}</span>
+          <span id="hf-seuil-aide" class="hf-perspective-note">${this.state.seuil && seuil == null ? 'Saisissez un nombre, par exemple 10 ou 2,5.' : `Année ${S.year}, périmètre ${M.PERIMETRES[S.perimetre].libelle} ; le diagramme et les montants des nœuds ne changent pas.`}</span>
         </div>` : null}
       </div>
       <div class="corps" id="hf-explorer-panneau" role="tabpanel" aria-labelledby=${'hf-onglet-' + onglet} tabindex="-1"
         ref=${el => { this.liste = el; }} onKeyDown=${this.onCleListe}>
         ${contenu}
-        <p class="hf-perspective-note">Montants de l’année ${S.year}, en milliards d’euros courants ; part du périmètre de rattachement (CSBM, sauf mention) ; activité des établissements en volumes. Les destinations sont estimées (profils d’emploi des offreurs).</p>
+        <p class="hf-perspective-note">Montants de l’année ${S.year}, en milliards d’euros courants ; part du périmètre de rattachement (CSBM, sauf mention). Les destinations sont estimées (profils d’emploi des offreurs).</p>
       </div>
     <//>`;
   }

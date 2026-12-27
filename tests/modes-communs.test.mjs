@@ -7,7 +7,7 @@ import { chargerTout } from './aides.mjs';
 import { SAUT, demarrer } from './navigateur.mjs';
 import { grapheDeLaVue } from '../src/vue.js';
 import { lireEtat, ecrireEtat } from '../src/etat.js';
-import { modesProposes, etatModes, cibleModes } from '../src/navigation.js';
+import { modesProposes, etatModes, cibleModes, titreDesModes } from '../src/navigation.js';
 
 const { modele, donnees } = await chargerTout();
 const MO = modele.MODES;
@@ -41,7 +41,7 @@ test('zoom sur la famille et sur les hôpitaux publics : conservation, blocs inc
       const q = `perimetre=${p}${d}&annee=${y}&entite=${id}&isoler=1`;
       const g = vue(q + '&modes=1').graphe, s = vue(q).graphe;
       const col = Object.values(g.nodes).filter(n => n.kind === 'mode');
-      assert.ok(col.length >= 9, `${q} : ${col.length} modes`);
+      assert.ok(col.length >= (id === 'agg_es_pub' ? 9 : 6), `${q} : ${col.length} modes`);
       assert.ok(proche(g.total, s.total), `${q} : total`);
       for (const b of blocs) assert.ok(g.nodes[b] && proche(g.nodes[b].value, s.nodes[b].value), `${q} : ${b}`);
       for (const m of col) {
@@ -52,12 +52,14 @@ test('zoom sur la famille et sur les hôpitaux publics : conservation, blocs inc
       assert.ok(!g.links.some(l => g.nodes[l.a].kind === 'financeur' && blocs.includes(l.b)), 'plus de flux direct');
     }
   }
-  // les honoraires ne vont qu'aux cliniques, les consultations externes qu'au secteur ex-DG
+  // les praticiens libéraux n'exercent qu'en clinique ; les trois activités sont communes aux trois blocs
   const g = vue('entite=fam_etablissements&isoler=1&modes=1').graphe;
   const vers = m => g.links.filter(l => l.a === `mode.fam_etablissements.${m}`).map(l => l.b).sort();
   assert.deepEqual(vers('honoraires'), ['agg_es_priv']);
-  assert.deepEqual(vers('ace'), ['agg_es_pub', 'agg_espic']);
-  assert.deepEqual(vers('sejours'), ['agg_es_priv', 'agg_es_pub', 'agg_espic']);
+  assert.deepEqual(vers('non_ventile'), ['agg_es_pub', 'agg_espic']);
+  for (const m of ['mco', 'smr', 'psy']) assert.deepEqual(vers(m), ['agg_es_priv', 'agg_es_pub', 'agg_espic'], m);
+  assert.equal(titreDesModes(modele, 'fam_etablissements').titre, 'Activités');
+  assert.equal(titreDesModes(modele, 'agg_es_pub').titre, 'Modes de paiement');
 });
 
 test('navigation et adresse : proposés sur la famille et les hôpitaux publics, un mode s’ouvre dans leur zoom', () => {
@@ -67,8 +69,8 @@ test('navigation et adresse : proposés sur la famille et les hôpitaux publics,
   assert.equal(cibleModes(modele, e), 'fam_etablissements');
   const z = { ...e, ...etatModes(modele, e, 'fam_etablissements') };
   assert.equal(ecrireEtat(z, modele), 'entite=fam_etablissements&isoler=1&modes=1');
-  const m = lireEtat('entite=mode.fam_etablissements.sejours', modele);
+  const m = lireEtat('entite=mode.fam_etablissements.psy', modele);
   assert.ok(m.isoler && m.modes);
-  const g = vue('entite=mode.fam_etablissements.sejours').graphe;
-  assert.ok(proche(g.total, somme(MO.modesAnnee('fam_etablissements', modele.DEFAULT_YEAR).find(x => x.cle === 'sejours').financement), 1e-5));
+  const g = vue('entite=mode.fam_etablissements.psy').graphe;
+  assert.ok(proche(g.total, somme(MO.modesAnnee('fam_etablissements', modele.DEFAULT_YEAR).find(x => x.cle === 'psy').financement), 1e-5));
 });

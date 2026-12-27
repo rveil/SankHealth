@@ -593,7 +593,7 @@
       "etablissements": {
         "titre": "Établissements — établissements de santé, lits et places",
         "nature": "Établissements de santé · nombre, capacités et activité (statistique annuelle des établissements de santé)",
-        "dans_le_diagramme": "De gauche à droite : l’activité, le secteur tarifaire (ex-DG ou ex-OQN), la catégorie d’établissements. La vue compte des volumes, au choix : journées, séjours, venues d’un jour, lits et places. Les dépenses des établissements se lisent dans la CSBM, en zoomant sur la famille « Établissements de santé » ; sa colonne « Modes de paiement » montre comment chaque secteur est payé.",
+        "dans_le_diagramme": "De gauche à droite : les financeurs, le secteur tarifaire (ex-DG ou ex-OQN), l’activité et la règle de paiement. Les montants sont ceux de la famille « Établissements de santé » de la CSBM. L’activité en volumes (journées, séjours, venues, lits et places) est dans la rubrique « Activité » de cette fenêtre.",
         "dans_le_diagramme_a_valider": true,
         "definition": "Établissements de santé de France entière, au sens de la statistique annuelle des établissements de santé (SAE) de la DREES : chaque site géographique compte pour un. La case donne leur nombre et leurs lits et places au 31 décembre de l’année : lits d’hospitalisation complète et places d’hospitalisation partielle en médecine, chirurgie et obstétrique, en soins médicaux et de réadaptation et en psychiatrie, lits de soins de longue durée. Les catégories suivent les trois blocs hospitaliers du diagramme : hôpitaux publics (CHU et CHR, centres hospitaliers) ; privé non lucratif aux tarifs publics, surtout des ESPIC, dont les centres de lutte contre le cancer ; cliniques et autres privés aux tarifs privés. Leurs dépenses se lisent dans le diagramme, en zoomant sur « Établissements de santé ».",
         "usages": "Situer les établissements sur le territoire ; comparer leurs capacités et leur activité par catégorie ; rapprocher ces volumes des montants de la famille « Établissements de santé » du diagramme.",
@@ -605,6 +605,16 @@
           "les capacités d’hospitalisation à domicile, publiées par la SAE seulement depuis la base 2023",
           "le médico-social (EHPAD, établissements pour personnes handicapées)"
         ],
+        "activite": {
+          "a_valider": true,
+          "compter": "Compter en",
+          "titre": "Part du secteur ex-OQN : {part} pour « {activite} », {part_min} pour « {activite_min} »",
+          "lecture": "En {annee}, répartition de chaque activité entre les catégories d’établissements ; à droite, le volume total.",
+          "absentes": "{activites} : non publié pour {annee}.",
+          "evolution_titre": "Évolution de l’activité par secteur tarifaire, {debut}-{fin}",
+          "evolution_lecture": "Chaque activité a sa propre échelle, depuis zéro. À droite, le dernier volume et son évolution depuis le premier point.",
+          "tableaux": "Tous les indicateurs de la source, par activité"
+        },
         "schema_statuts": {
           "titre": "Statut juridique et tarifs : deux découpages qui se croisent",
           "invite": "Survolez ou touchez une zone ou un titre pour lire sa définition. Les lignes donnent le statut juridique ; les colonnes, l’échelle tarifaire ; les couleurs, le bloc du diagramme.",

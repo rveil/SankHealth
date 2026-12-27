@@ -42,9 +42,9 @@ import { NEUTRE } from './couleurs.js';
 import { palette as paletteDuStyle, couleurDuStyle, neutreDuStyle, opaciteDuStyle, habillageDuStyle } from './styles-dessin.js';
 import { fmt, pctEcart } from '../format.js';
 import { gabarit } from '../donnees.js';
-import { PERIMETRE_ACTIVITE, estVueAPart, perimetreDuBloc, anneeDesDonnees, estMembre, detaillable, estMode, modesPossibles, estIntermediaire, secteursPossibles, estBandeSecteur } from '../etat.js';
+import { estVueAPart, perimetreDuBloc, anneeDesDonnees, estMembre, detaillable, estMode, modesPossibles, estIntermediaire, secteursPossibles, estBandeSecteur } from '../etat.js';
 import {
-  VUE_ENSEMBLE, blocSelectionne, dejaZoome, idFiche, etatSelection, etatModes, cibleModes, modesAffiches, intermediairesAffiches, etatIntermediaires,
+  VUE_ENSEMBLE, blocSelectionne, dejaZoome, idFiche, etatSelection, etatModes, cibleModes, titreDesModes, modesAffiches, intermediairesAffiches, etatIntermediaires,
   cibleIntermediaires, etatIntermediairesDe, etatZoom, cheminDe, etatRemonter, etatClicVide, etatOuverture, etatFermeture, blocDesFiltres, zoomUtile, etatSecteurs,
 } from '../navigation.js';
 import { filtresActifs, bascules, libelleNoeudFiltre } from '../vue.js';
@@ -54,7 +54,7 @@ import { colonneDuPanneau } from '../arborescences.js';
 import { classeDuFlux, couleurClasse, OPACITE as OPACITE_ECART } from '../differentiel.js';
 import { TITRE as TITRE_SITE } from '../documentation/citation.js';
 import { bandeauPathologies, PART_DE as PART_PATHOLOGIES } from '../pathologies-vue.js';
-import { bandeauActivite, uniteAffichee, fmtVolume } from '../activite-vue.js';
+import { bandeauEtablissements, PART_DE as PART_ETABLISSEMENTS } from '../etablissements-vue.js';
 import { bandeauProfessions } from '../professions-vue.js';
 
 const DETAIL_VIDE = { fin: false, off: false, dest: false };
@@ -126,9 +126,9 @@ export class App extends Component {
     this.focusPanneau = true;
     if (estOrganisme(id) && S.isoler && S.entite && (changes.perimetre || S.perimetre) === S.perimetre) { this.setState({ selection: id, panneau: null, ficheDepliee: true, hoverNode: null }); return; }
     // vue « Pathologies » : un de ses blocs l'ouvre ; un bloc d'un autre périmètre la quitte
-    // (de même pour l'activité des établissements, version 0.90)
+    // (de même pour le périmètre « Établissements », version 0.90)
     const aPart = perimetreDuBloc(this.props.modele, id);
-    const perimetre = aPart ? { perimetre: aPart } : estVueAPart(changes.perimetre || S.perimetre) && !estPerimetre(id) ? { perimetre: 'csbm' } : {};
+    const perimetre = aPart ? { perimetre: aPart } : estVueAPart(changes.perimetre || S.perimetre) ? { perimetre: 'csbm' } : {};
     // la case des secteurs ne reste cochée que pour une bande (zoom de son bloc, par secteur)
     this.setState({ secteurs: false, ...etatOuverture(this.props.modele, id), ficheDepliee: true, hoverNode: null, yOver: {}, z: 1, px: 0, py: 0, ...changes, ...perimetre });
   };
@@ -165,14 +165,6 @@ export class App extends Component {
   filtrer = (cle, changes) => {
     this.dernierFiltre = cle;
     this.setState({ ...changes, hoverNode: null });
-  };
-  // Montant de la vue affichée, mis en forme : euros, ou volume dans le périmètre « Établissements » (version 0.90).
-  fmt = v => (this.state.perimetre === PERIMETRE_ACTIVITE ? fmtVolume(v) : fmt(v));
-  // Unité du périmètre « Établissements » : un bloc sans volume dans la nouvelle unité est quitté.
-  choisirUnite = unite => {
-    const S = this.state, V = this.props.modele.ACTIVITE, u = V.unite(unite).id, vide = id => !!id && V.estNoeud(id) && !V.noeudDe(id, S.year, u);
-    transitionFondu(this);
-    this.setState({ unite: u === V.DEFAUT ? null : u, hoverNode: null, yOver: {}, ...(vide(S.entite) ? VUE_ENSEMBLE : vide(S.selection) ? { selection: null } : {}) });
   };
   // Bloc d'un filtre dont la fiche s'affiche, faute de bloc choisi.
   filtreDeLaFiche() {
@@ -256,9 +248,11 @@ export class App extends Component {
     const nom = id => (cheminDe(M, id).slice(-1)[0] || {}).libelle || id;
     const zoome = id => !!(S.isoler && S.entite === id);
     const cible = cibleModes(M, S);
+    // « Modes de paiement », ou « Activités » pour l'ensemble des établissements (version 0.90)
+    const T = titreDesModes(M, modesAffiches(S) ? S.entite : cible), t = T.titre.toLowerCase();
     const modes = modesAffiches(S)
-      ? { etat: 'enfonce', titre: 'Masquer les modes de paiement', activer: () => this.basculerModes(S.entite) }
-      : cible ? { etat: 'actif', titre: zoome(cible) ? `Afficher les modes de paiement de « ${nom(cible)} »` : `Zoomer sur « ${nom(cible)} » avec ses modes de paiement`, activer: () => this.basculerModes(cible) }
+      ? { etat: 'enfonce', colonne: T.titre, titre: `Masquer les ${t}`, activer: () => this.basculerModes(S.entite) }
+      : cible ? { etat: 'actif', colonne: T.titre, titre: zoome(cible) ? `Afficher les ${t} de « ${nom(cible)} »` : `Zoomer sur « ${nom(cible)} » avec ses ${t}`, activer: () => this.basculerModes(cible) }
         : { etat: 'grise', titre: 'Modes de paiement : sélectionnez un offreur qui en a (médecins, centres de santé, établissements…)', activer: null };
     const fixe = estIntermediaire(M, S.entite);
     const ci = fixe ? null : cibleIntermediaires(M, S, this.graph);
@@ -272,7 +266,7 @@ export class App extends Component {
   choisirPerimetre = p => {
     const S = this.state, M = this.props.modele;
     // vue « Pathologies » (version 0.46.0) : ses blocs n'existent pas ailleurs, ni ceux des autres périmètres chez elle
-    // (de même pour l'activité des établissements, version 0.90)
+    // (de même pour le périmètre « Établissements », version 0.90)
     if (p !== S.perimetre && (estVueAPart(p) || estVueAPart(S.perimetre))) {
       if (S.isoler) transitionZoom(this, null, false);
       // année (version 0.72.1) : en vue « Pathologies », une année publiée par la cartographie ;
@@ -723,7 +717,7 @@ export class App extends Component {
 
   reinitialiser = () => this.setState({
     activeFin: null, activeOff: null, activeGroup: null, perimetre: 'csbm', colorMode: 'neutre', detail: DETAIL_VIDE,
-    entite: null, isoler: false, detailler: false, modes: false, secteurs: false, intermediaires: false, selection: null, unite: null, panneau: null, comparer: null, periode: null, parcours: null, etape: 0,
+    entite: null, isoler: false, detailler: false, modes: false, secteurs: false, intermediaires: false, selection: null, panneau: null, comparer: null, periode: null, parcours: null, etape: 0,
     z: 1, px: 0, py: 0, yOver: {}, hoverNode: null, ficheDepliee: false,
   });
 
@@ -807,8 +801,8 @@ export class App extends Component {
     if (S.colorMode === 'aval') return this.nodeColor(this.graph.nodes[l.b]);
     // vue « Pathologies » : couleur du grand poste du flux (réglage par défaut)
     if (S.perimetre === 'pathologies' && l.grand_poste && this.graph && this.graph.nodes['gp.' + l.grand_poste]) return this.nodeColor(this.graph.nodes['gp.' + l.grand_poste]);
-    // activité des établissements : couleur du secteur tarifaire du flux (réglage par défaut)
-    if (S.perimetre === PERIMETRE_ACTIVITE && l.tarif && this.graph && this.graph.nodes[l.tarif]) return this.nodeColor(this.graph.nodes[l.tarif]);
+    // périmètre « Établissements » : couleur du secteur tarifaire du flux (réglage par défaut)
+    if (l.tarif) return couleurDuStyle(this.props.modele.ETABLISSEMENTS.noeud(l.tarif).couleur, this.styleDessin());
     return neutreDuStyle(NEUTRE, this.styleDessin());
   }
   // Les filtres (financeur, destination, profession) ne sont plus des
@@ -861,12 +855,12 @@ export class App extends Component {
 
     // Bandeau de périmètre (hors CSBM) ; vue « Pathologies » : champ, année affichée et rapprochement, toujours visibles
     const bandeau = pathos ? bandeauPathologies(M, D, S.year)
-      : S.perimetre === PERIMETRE_ACTIVITE ? bandeauActivite(M, S.year, S.unite)
+      : S.perimetre === 'etablissements' ? bandeauEtablissements(M, S.year)
       : S.perimetre === 'professions' ? bandeauProfessions(M, S.year)
       : S.perimetre !== 'csbm'
         ? { titre: perim.libelle + ' — ' + perim.nom_complet, note: gabarit(perim.note, { montant: fmt(Y[S.perimetre]), annee: S.year }) }
         : null;
-    const dePerim = pathos ? PART_PATHOLOGIES : S.perimetre === PERIMETRE_ACTIVITE ? uniteAffichee(M, S).de : dePerimetre(perim.libelle);
+    const dePerim = pathos ? PART_PATHOLOGIES : S.perimetre === 'etablissements' ? PART_ETABLISSEMENTS : dePerimetre(perim.libelle);
 
     // Entité choisie (vue d'entité) et filtres actifs
     const vue = this.vue;

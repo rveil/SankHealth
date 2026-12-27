@@ -3,6 +3,7 @@
 // (testé sous Node) ; la bibliothèque du classeur est chargée à part
 // (src/interface/export-classeur.js), au clic seulement.
 
+import { cleFlux } from './comparaison.js';
 import { LIBELLES_STATUT } from './statut.js';
 import { sourcesDuNoeud } from './fiches.js';
 import { elementsAffiches, colonneDe } from './export-csv.js';
@@ -67,12 +68,9 @@ export function feuillesClasseur({ graphe, modele, donnees, annee, perimetre, fi
     const propre = n.kind === 'financeur' || (so && posteEgalSousObjectif(donnees, n.id));
     return [so ? so.libelle : n.kind === 'financeur' ? 'ONDAM total' : '', v && propre ? v.initial.valeur : null, v && propre ? v.rectifie.valeur : null];
   };
-  // activité des établissements (version 0.90) : volumes, dans l'unité de la vue
-  const volumes = perimetre === 'etablissements' && modele.ACTIVITE ? modele.ACTIVITE.unite(graphe.unite) : null;
-  const colonneMontant = volumes ? volumes.libelle : 'Montant (Md€)';
-  const lignesNoeuds = [['Identifiant', 'Libellé', 'Colonne', colonneMontant, 'Année', 'Périmètre', 'Statut', 'Contrôlé le', 'Sources', ...enteteCmp, ...enteteVote]];
+  const lignesNoeuds = [['Identifiant', 'Libellé', 'Colonne', 'Montant (Md€)', 'Année', 'Périmètre', 'Statut', 'Contrôlé le', 'Sources', ...enteteCmp, ...enteteVote]];
   for (const n of noeuds) {
-    lignesNoeuds.push([n.id, n.label, colonneDe(n.col, perimetre), arrondi(n.value), annee, libPerimetre, statutDe(n.prov), controleDe(n.prov), sources(n).join(' ; '), ...valeursCmp(c && c.noeuds[n.id], n.kind === 'ecart' ? '' : null), ...valeursVote(n)]);
+    lignesNoeuds.push([n.id, n.label, (n.kind === 'mode' && graphe.titreModes) || colonneDe(n.col, perimetre), arrondi(n.value), annee, libPerimetre, statutDe(n.prov), controleDe(n.prov), sources(n).join(' ; '), ...valeursCmp(c && c.noeuds[n.id], n.kind === 'ecart' ? '' : null), ...valeursVote(n)]);
   }
   // onglet « ONDAM voté » (vue ONDAM) : total et sous-objectifs, toutes les années
   const lignesVote = [['Année', 'Identifiant', 'Libellé', 'ONDAM voté (Md€)', 'Loi (voté)', 'ONDAM rectifié (Md€)', 'Loi (rectifié)', 'ONDAM réalisé (Md€)', 'Écart réalisé − voté (Md€)', 'Écart réalisé − voté (%)', 'Écart réalisé − rectifié (Md€)', 'Écart réalisé − rectifié (%)', 'Précaution', 'Sources']];
@@ -82,22 +80,22 @@ export function feuillesClasseur({ graphe, modele, donnees, annee, perimetre, fi
     const r1 = x => Math.round(10 * x) / 10, r3 = x => Math.round(1000 * x) / 1000;
     lignesVote.push([v.annee, cle, v.libelle, v.initial.valeur, v.initial.loi, v.rectifie.valeur, v.rectifie.loi, v.realise.valeur, r1(v.ecartInitial.md), r3(v.ecartInitial.part), r1(v.ecartRectifie.md), r3(v.ecartRectifie.part), v.delicate || '', v.sources.join(' ; ')]);
   }
-  const lignesFlux = [['Origine', 'Destination', 'Identifiant origine', 'Identifiant destination', colonneMontant, 'Année', 'Périmètre', 'Statut', 'Contrôlé le', 'Sources', ...enteteCmp]];
+  const lignesFlux = [['Origine', 'Destination', 'Identifiant origine', 'Identifiant destination', 'Montant (Md€)', 'Année', 'Périmètre', 'Statut', 'Contrôlé le', 'Sources', ...enteteCmp]];
   for (const l of flux) {
     const a = graphe.nodes[l.a], b = graphe.nodes[l.b];
     lignesFlux.push([a.label, b.label, l.a, l.b, arrondi(l.value), annee, libPerimetre, statutDe(l.prov), controleDe(l.prov),
-      [...new Set([...sources(a), ...sources(b)])].join(' ; '), ...valeursCmp(c && c.liens[l.a + '>' + l.b], c ? classeDuFlux(c, graphe, l) : null)]);
+      [...new Set([...sources(a), ...sources(b)])].join(' ; '), ...valeursCmp(c && c.liens[cleFlux(l)], c ? classeDuFlux(c, graphe, l) : null)]);
   }
 
   // séries : nœuds de la vue affichée, une colonne de montant et de statut par année
   // vue « Pathologies » : années publiées de la cartographie seulement
-  const annees = (perimetre === 'pathologies' && modele.PATHOLOGIES ? modele.PATHOLOGIES.annees() : volumes ? modele.ACTIVITE.annees() : Object.keys(modele.YEARS).map(Number)).sort((x, y) => x - y);
+  const annees = (perimetre === 'pathologies' && modele.PATHOLOGIES ? modele.PATHOLOGIES.annees() : Object.keys(modele.YEARS).map(Number)).sort((x, y) => x - y);
   const graphes = Object.fromEntries(annees.map(a => [a, a === annee ? graphe : (graphePourAnnee ? graphePourAnnee(a) : null)]));
   const libAnnee = a => `${a}${provisoire(a) ? ' (provisoire)' : ''}`;
-  const lignesSeries = [['Identifiant', 'Libellé', 'Colonne', ...annees.map(a => volumes ? `${volumes.libelle} ${libAnnee(a)}` : `Montant ${libAnnee(a)} (Md€)`), ...annees.map(a => `Statut ${a}`), 'Sources']];
+  const lignesSeries = [['Identifiant', 'Libellé', 'Colonne', ...annees.map(a => `Montant ${libAnnee(a)} (Md€)`), ...annees.map(a => `Statut ${a}`), 'Sources']];
   for (const n of noeuds) {
     const par = annees.map(a => (graphes[a] && graphes[a].nodes[n.id]) || null);
-    lignesSeries.push([n.id, n.label, colonneDe(n.col, perimetre), ...par.map(x => (x ? arrondi(x.value) : null)), ...par.map(x => (x ? statutDe(x.prov) : '')), sources(n).join(' ; ')]);
+    lignesSeries.push([n.id, n.label, (n.kind === 'mode' && graphe.titreModes) || colonneDe(n.col, perimetre), ...par.map(x => (x ? arrondi(x.value) : null)), ...par.map(x => (x ? statutDe(x.prov) : '')), sources(n).join(' ; ')]);
   }
   // repère d'inflation (version 0.64.0) : indice des prix à la consommation, une valeur par année,
   // en dernière ligne (même colonnes d'années) ; ce n'est pas un montant de la vue
@@ -124,11 +122,11 @@ export function feuillesClasseur({ graphe, modele, donnees, annee, perimetre, fi
     ['Titre', TITRE],
     ['Périmètre', libPerimetre],
     ['Année', `${annee}${provisoire(annee) ? ' (données provisoires)' : ''}`],
-    [volumes ? `Total de la vue (${volumes.nom})` : 'Total de la vue (Md€)', total],
+    ['Total de la vue (Md€)', total],
     ...(filtre ? [['Vue filtrée', filtre]] : []),
     ...(c ? [['Comparaison', `${c.annee} → ${annee}`]] : []),
     ...reglages.map(([k, v]) => [k, v]),
-    ['Unité', (volumes ? `${volumes.titre} ; une` : 'Md€, euros courants ; une') + ' ligne par nœud (onglet « Nœuds ») et par flux (onglet « Flux »)'],
+    ['Unité', 'Md€, euros courants ; une ligne par nœud (onglet « Nœuds ») et par flux (onglet « Flux »)'],
     ['Statuts', 'Officiel : repris d’une publication ; Calculé : dérivé de chiffres officiels par une règle explicite ; Estimation : hypothèse de l’auteur. Les nœuds hachurés du diagramme sont des estimations.'],
     ['Onglets', 'Flux, Nœuds, Séries (montant et statut par année, nœuds de la vue ; en dernière ligne, l’indice des prix à la consommation, repère d’inflation), Sources (registre), Écarts (écarts et incohérences connus)' + (ondam ? ', ONDAM voté (objectif initial et rectifié, réalisé et écarts, total et sous-objectifs, toutes les années).' : '.')],
     ['Indice des prix (IPC)', 'Dernière ligne de l’onglet « Séries » : indice des prix à la consommation de l’Insee, ensemble des ménages, moyennes annuelles, base 100 en 2015. Repère seulement : les montants restent en euros courants ; « si la dépense avait suivi l’inflation » = montant de la première année × IPC de l’année ÷ IPC de la première année.'],

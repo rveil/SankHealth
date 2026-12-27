@@ -11,7 +11,7 @@ import { tuilePathologies } from '../pathologies-vue.js';
 import { tuileProfessions } from '../professions-vue.js';
 import { ondamVote } from '../ondam-vote.js';
 import { lancerDemo, quitterLecture, finDeLecture, lectureCourante } from './parcours.js';
-import { caseEtablissements } from '../etablissements.js';
+import { tuileEtablissements } from '../etablissements-vue.js';
 import { videoDisponible } from '../video.js';
 
 const ESPACE = '\u00a0';
@@ -65,11 +65,11 @@ export function Bandeau({ app }) {
     { id: 'reste_a_charge', label: 'Reste à charge', value: (Y.fin.menages * 100).toFixed(1).replace('.', ',') + ESPACE + '%', sub: fmt(Y.csbm * Y.fin.menages) + ' · ménages' },
     { id: 'importations', label: 'Importations', value: '≈ ' + fmt(imports.valeur), sub: imports.fourchette ? 'Estimation : ' + fmtFourchette(imports.fourchette) : 'Sorties du territoire (estim.)' },
   ];
-  // Établissements (version 0.80.0, ancien périmètre) : nombre d'établissements de santé et lits et places (SAE) ;
-  // en premier depuis la version 0.83 (demande de l'auteur)
-  const etab = caseEtablissements(D, S.year);
-  // version 0.90 : la case ouvre de nouveau un périmètre, l'activité des établissements ; mêmes chiffres
-  if (etab && M.ACTIVITE) choixPerimetre.push({ id: 'etablissements', libelle: M.PERIMETRES.etablissements.libelle, value: entier(etab.nombre), sub: `${entier(etab.litsPlaces)} lits et places${etab.decalee ? ' (' + etab.annee + ')' : ''}` });
+  // Établissements (version 0.90) : de nouveau un périmètre, leur financement ; montant, puis nombre d'établissements (SAE)
+  if (M.ETABLISSEMENTS) {
+    const t = tuileEtablissements(M, D, S.year);
+    choixPerimetre.push({ id: 'etablissements', libelle: M.PERIMETRES.etablissements.libelle, value: fmt(t.valeur), sub: t.sous });
+  }
 
   // Bouton « i » d'une tuile : fenêtre explicative (src/interface/indicateur.js). Version 0.83 (demande
   // de l'auteur) : de nouveau après chaque titre du bandeau, et plus dans la bande du sous-titre
@@ -146,7 +146,7 @@ export function Annees({ app }) {
         ${Object.keys(M.YEARS).map(y => html`<option value=${y} disabled=${nonPubliee(y)} aria-label=${nonPubliee(y) ? raison(y) : prov(y) ? `${y}, données provisoires` : null}>${y}${nonPubliee(y) ? ' (non publiée)' : M.YEARS[y].provisoire ? ' (prov.)' : ''}</option>`)}
       </select>`}
       <div class=${'reglage-note' + (decalee ? ' decalee' : '') + (note ? '' : ' vide')}>${note || ESPACE}</div>
-      ${S.perimetre === 'etablissements' ? null : html`<${Comparer} app=${app} />`}
+      <${Comparer} app=${app} />
     </div>`;
 }
 

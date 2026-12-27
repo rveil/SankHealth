@@ -20,7 +20,7 @@
 // Module sans dépendance au navigateur (testé par node --test).
 
 import { estIntermediaire, PANNEAUX_COLONNES } from './etat.js';
-import { etatZoom, aDesComposantes, modesProposes } from './navigation.js';
+import { etatZoom, aDesComposantes, modesProposes, titreDesModes } from './navigation.js';
 import { amontCsbm, avalCsbm } from './etat.js';
 import { intermediairesPossibles } from './vue.js';
 import { perimetreAvecFamilles, familleDuBloc, familleOffreurs } from './familles-offreurs.js';
@@ -253,7 +253,8 @@ function modes(modele, b) {
   const info = id => {
     const l = modele.MODES.modesAnnee(offreurDe(id), b.year);
     const k = l ? l.filter(m => m.valeur > 1e-9).length : 0;
-    return k ? `${k} mode${k > 1 ? 's' : ''}` : null;
+    const nom = titreDesModes(modele, id).titre === 'Activités' ? 'activité' : 'mode';
+    return k ? `${k} ${nom}${k > 1 ? 's' : ''}` : null;
   };
   const noeuds = [];
   for (const r of modele.AGG_ACTEURS) {

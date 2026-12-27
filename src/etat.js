@@ -81,17 +81,17 @@ export const COULEURS = ['neutre', 'amont', 'aval'];
 // un style inconnu de l'adresse est ignoré (style sobre)
 export const STYLES = ['sobre', 'editorial', 'contraste', 'daltonisme'];
 export const PERIMETRES = ['csbm', 'ondam', 'dcsi', 'pathologies', 'professions', 'etablissements'];
-// Périmètre « Établissements » (version 0.90, src/activite.js) : l'activité des établissements, en
-// volumes. Un périmètre du même nom, la CSBM réduite aux blocs hospitaliers, a existé en versions 0.78.0
+// Périmètre « Établissements » (version 0.90, src/etablissements-flux.js) : comment ils sont payés
+// (secteur tarifaire, activité, règle de paiement). Un périmètre du même nom, la CSBM réduite aux blocs hospitaliers, a existé en versions 0.78.0
 // et 0.79.0 : une adresse de ce périmètre qui désigne un bloc de la CSBM ouvre ce bloc dans la CSBM.
-export const PERIMETRE_ACTIVITE = 'etablissements';
-// Vues à part, avec leurs propres blocs, ni financeurs ni destinations : pathologies, activité des établissements.
-export const estVueAPart = p => p === 'pathologies' || p === PERIMETRE_ACTIVITE;
-export const vueAPart = (modele, p) => (p === 'pathologies' ? modele.PATHOLOGIES : p === PERIMETRE_ACTIVITE ? modele.ACTIVITE : null) || null;
+export const PERIMETRE_ETABLISSEMENTS = 'etablissements';
+// Vues à part, avec leurs propres blocs, ni financeurs ni destinations : pathologies, établissements.
+export const estVueAPart = p => p === 'pathologies' || p === PERIMETRE_ETABLISSEMENTS;
+export const vueAPart = (modele, p) => (p === 'pathologies' ? modele.PATHOLOGIES : p === PERIMETRE_ETABLISSEMENTS ? modele.ETABLISSEMENTS : null) || null;
 // Vue à part à laquelle appartient un bloc, ou null.
-export const perimetreDuBloc = (modele, id) => (estBlocPathologie(modele, id) ? 'pathologies' : estBlocActivite(modele, id) ? PERIMETRE_ACTIVITE : null);
-export function estBlocActivite(modele, id) {
-  return !!(id && modele.ACTIVITE && modele.ACTIVITE.estNoeud(id));
+export const perimetreDuBloc = (modele, id) => (estBlocPathologie(modele, id) ? 'pathologies' : estBlocEtablissements(modele, id) ? PERIMETRE_ETABLISSEMENTS : null);
+export function estBlocEtablissements(modele, id) {
+  return !!(id && modele.ETABLISSEMENTS && modele.ETABLISSEMENTS.estNoeud(id));
 }
 // Périmètre « Professions » (version 0.75.0, src/professions.js) : la CSBM
 // dont la colonne des destinations cède la place aux professions ; en amont
@@ -156,8 +156,6 @@ export function anneeDesDonnees(modele, perimetre, annee) {
 export function comparaisonPossible(modele, perimetre, annee, reference) {
   if (reference == null || !modele.YEARS[reference]) return false;
   if (perimetre === 'pathologies' && modele.PATHOLOGIES && !modele.PATHOLOGIES.annees().includes(+reference)) return false;
-  // activité des établissements : des volumes, sans rapport avec l'inflation ni avec un agrégat ; les fiches donnent l'évolution
-  if (perimetre === PERIMETRE_ACTIVITE) return false;
   return +reference !== anneeDesDonnees(modele, perimetre, +annee);
 }
 
@@ -192,7 +190,7 @@ export function etatParDefaut(modele) {
   return {
     year: modele.DEFAULT_YEAR, perimetre: 'csbm', detail: { fin: false, off: false, dest: false },
     colorMode: 'neutre', theme: 'sobre', activeFin: null, activeOff: null, activeGroup: null,
-    entite: null, panneau: null, isoler: false, detailler: false, modes: false, secteurs: false, intermediaires: false, selection: null, unite: null, comparer: null, reference: 'inflation', periode: null, parcours: null, etape: 0, integre: false, barreMasquee: false, rubrique: null,
+    entite: null, panneau: null, isoler: false, detailler: false, modes: false, secteurs: false, intermediaires: false, selection: null, comparer: null, reference: 'inflation', periode: null, parcours: null, etape: 0, integre: false, barreMasquee: false, rubrique: null,
     cartes: null, carteProfessions: null, carteEtablissements: null, pyramide: null,
   };
 }
@@ -263,8 +261,8 @@ export function financeurCompose(modele, id) {
 export function detaillable(modele, id, perimetre) {
   // vue « Pathologies » : un groupe qui a des sous-groupes
   if (perimetre === 'pathologies' || estBlocPathologie(modele, id)) return perimetre === 'pathologies' && !!(modele.PATHOLOGIES && modele.PATHOLOGIES.aEnfants(id));
-  // activité des établissements : aucun bloc ne se décompose
-  if (perimetre === PERIMETRE_ACTIVITE || estBlocActivite(modele, id)) return false;
+  // établissements : aucun bloc ne se décompose
+  if (perimetre === PERIMETRE_ETABLISSEMENTS || estBlocEtablissements(modele, id)) return false;
   // vue « Professions » : une profession ou un exercice qui se décompose
   if (estBlocMetier(modele, id)) return perimetre === PERIMETRE_PROFESSIONS && modele.METIERS.decomposable(id);
   if (amontCsbm(perimetre) && financeurCompose(modele, id)) return true;
@@ -301,7 +299,7 @@ export function identifiantsConnus(modele) {
     ...(modele.MODES ? Object.keys(modele.MODES.MODES) : []),
     ...(modele.FINANCEURS_NIV ? Object.keys(modele.FINANCEURS_NIV.NOEUDS) : []),
     ...(modele.PATHOLOGIES ? modele.PATHOLOGIES.ids() : []),
-    ...(modele.ACTIVITE ? modele.ACTIVITE.ids() : []),
+    ...(modele.ETABLISSEMENTS ? modele.ETABLISSEMENTS.ids() : []),
     ...(modele.METIERS ? modele.METIERS.ids() : []),
   ]);
   Object.defineProperty(modele, '_ids', { value: ids, enumerable: false });
@@ -321,10 +319,9 @@ export function lireEtat(chaine, modele, parcours = [], organismes = []) {
   const perimetre = p.get('perimetre');
   if (PERIMETRES.includes(perimetre)) e.perimetre = perimetre;
   // ancien périmètre du même nom : un bloc de la CSBM s'ouvre dans la CSBM ; données absentes : la CSBM
-  if (e.perimetre === PERIMETRE_ACTIVITE) {
+  if (e.perimetre === PERIMETRE_ETABLISSEMENTS) {
     const x = p.get('entite');
-    if (!modele.ACTIVITE || (x && !x.startsWith('perimetre.') && !estBlocActivite(modele, x) && (identifiantsConnus(modele).has(x) || resoudreAncien(modele, x)))) e.perimetre = 'csbm';
-    else if (modele.ACTIVITE.estUnite(p.get('unite')) && p.get('unite') !== modele.ACTIVITE.DEFAUT) e.unite = p.get('unite');
+    if (!modele.ETABLISSEMENTS || (x && !x.startsWith('perimetre.') && !estBlocEtablissements(modele, x) && (identifiantsConnus(modele).has(x) || resoudreAncien(modele, x)))) e.perimetre = 'csbm';
   }
   // vue « Pathologies » (version 0.72.1) : l'année est une année publiée par la cartographie
   // (une ancienne adresse « annee=2025 » s'ouvre sur la dernière année publiée)
@@ -452,7 +449,6 @@ export function ecrireEtat(e, modele) {
   // vue « Pathologies » (version 0.72.1) : l'année par défaut est la dernière publiée par la cartographie
   if (e.year !== anneeDesDonnees(modele, e.perimetre, d.year)) p.set('annee', String(e.year));
   if (e.perimetre !== d.perimetre) p.set('perimetre', e.perimetre);
-  if (e.perimetre === PERIMETRE_ACTIVITE && e.unite && modele.ACTIVITE && modele.ACTIVITE.estUnite(e.unite) && e.unite !== modele.ACTIVITE.DEFAUT) p.set('unite', e.unite);
   const det = DETAILS.filter(k => e.detail && e.detail[k]);
   if (det.length) p.set('detail', det.join(','));
   if (e.colorMode !== d.colorMode) p.set('couleurs', e.colorMode);

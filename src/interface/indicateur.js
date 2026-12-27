@@ -21,7 +21,7 @@ import {
   resteAChargeDeciles, balanceSante, points, evolutionOndam, messageCsbm, messageEmboitement, messageCofog,
   messageInternational, messagesDeciles, messageBalance, groupesPathologies, bullesPathologies,
 } from '../contexte.js';
-import { bandeauActivite } from '../activite-vue.js';
+import { bandeauEtablissements } from '../etablissements-vue.js';
 import { tuilePathologies, rapprochement, bandeauPathologies, SOURCES as SOURCES_PATHOLOGIES } from '../pathologies-vue.js';
 import { remunerations, bandeauProfessions, SOURCES as SOURCES_PROFESSIONS } from '../professions-vue.js';
 import { CarteProfessions, CarteEtablissements } from './carte.js';
@@ -45,6 +45,7 @@ import { RacParPoste } from './reperes-financeurs.js';
 import { comparaisonsInternationales } from '../international.js';
 import { ComparaisonsInternationales } from './comparaisons-internationales.js';
 import { activiteHospitaliere } from '../activite-hospitaliere.js';
+import { GraphiquesActivite } from './graphiques-activite.js';
 import { ActiviteHospitaliere } from './activite-hospitaliere.js';
 import { LienSignaler } from './signaler.js';
 import { caseEtablissements, FAMILLES as BLOCS_HOSPITALIERS } from '../etablissements.js';
@@ -231,7 +232,7 @@ const avecBandeau = (tuile, id, c, contenu) => html`${rubriqueDuBandeau(tuile) =
 // note du périmètre (l'ancien dépliant « En savoir plus » de la bande du sous-titre).
 function RubriqueDefinition({ app, c, tuile }) {
   const t = c.textes, M = app.props.modele, D = app.props.donnees, S = app.state;
-  const bandeau = M.PERIMETRES[tuile] ? bandeauDuPerimetre(M, D, tuile, S.year, S.unite) : null;
+  const bandeau = M.PERIMETRES[tuile] ? bandeauDuPerimetre(M, D, tuile, S.year) : null;
   const dansLeDiagramme = t.dans_le_diagramme
     ? html`<p class="texte hf-info-perimetre" data-bandeau=${tuile} data-a-valider=${t.dans_le_diagramme_a_valider ? '' : null}>${avecSigles(gabarit(t.dans_le_diagramme, { montant: c.montant, annee: c.annee }))}</p>`
     : bandeau ? html`<p class="texte hf-info-perimetre" data-bandeau=${bandeau.perimetre || tuile}>${avecSigles(bandeau.note)}${bandeau.decalage ? html` <strong class="hf-decalage">${bandeau.decalage}</strong>` : null}${bandeau.rapprochement ? html` <span class="hf-rapprochement">${bandeau.rapprochement} <span class="hf-statut calcule">Calculé</span></span>` : null}</p>` : null;
@@ -353,8 +354,11 @@ export const RENDUS = {
   },
   etablissements: {
     capacites: ({ app, c, tuile }) => avecBandeau(tuile, 'capacites', c, html`<${CarteCapacites} app=${app} c=${c} />`),
-    activite: ({ app }) => html`<div class="rubrique">Activité hospitalière par catégorie d’établissements</div>
-      <${ActiviteHospitaliere} a=${activiteHospitaliere(D_(app), app.state.year)} sources=${D_(app).sources} />`,
+    // graphiques (version 0.90, demande de l'auteur), puis les tableaux de la source, repliés
+    activite: ({ app, c }) => html`<${GraphiquesActivite} donnees=${D_(app)} annee=${app.state.year} textes=${c.textes.activite} />
+      <details class="hf-graphique-donnees hf-activite-tableaux"><summary>${c.textes.activite.tableaux}</summary>
+        <${ActiviteHospitaliere} a=${activiteHospitaliere(D_(app), app.state.year)} sources=${D_(app).sources} />
+      </details>`,
   },
 };
 const rendu = (tuile, id) => (id === 'definition' ? RubriqueDefinition : id === 'sources' ? RubriqueSources : (RENDUS[tuile] || {})[id]);
@@ -378,12 +382,12 @@ function RubriquesInfo({ app, tuile, actif }) {
 
 // Bandeau de périmètre (montant de l'année, rapprochement, année affichée) : la rubrique
 // « Définition » le reprend, et l'impression de la vue l'affiche sous le diagramme.
-export function bandeauDuPerimetre(M, D, perimetre, annee, uniteId = null) {
+export function bandeauDuPerimetre(M, D, perimetre, annee) {
   const perim = M.PERIMETRES[perimetre], Y = M.YEARS[annee];
   if (!perim) return null;
   if (perimetre === 'pathologies') return bandeauPathologies(M, D, annee);
   if (perimetre === 'professions') return bandeauProfessions(M, annee);
-  if (perimetre === 'etablissements') return bandeauActivite(M, annee, uniteId);
+  if (perimetre === 'etablissements') return bandeauEtablissements(M, annee);
   if (perimetre === 'csbm') return { perimetre, titre: perim.libelle + ' — ' + perim.nom_complet, note: perim.note };
   return { perimetre, titre: perim.libelle + ' — ' + perim.nom_complet, note: gabarit(perim.note, { montant: fmt(Y[perimetre]), annee }) };
 }

@@ -9,11 +9,11 @@ import { tableDesCouleurs } from './couleurs.js';
 import { couleurDuStyle, contourNoeud } from './styles-dessin.js';
 import { assurerContraste } from './contraste.js';
 import { dePerimetre } from './fiche.js';
-import { fmt as fmtEuros, pct, tronquer, pctEcart } from '../format.js';
-import { uniteAffichee } from '../activite-vue.js';
+import { fmt, pct, tronquer, pctEcart } from '../format.js';
 import { LIBELLES_STATUT } from '../statut.js';
 import { grapheDeLaVue, nomsReferences } from '../vue.js';
-import { comparer } from '../comparaison.js';
+import { comparer, cleFlux } from '../comparaison.js';
+import { PART_DE as PART_ETABLISSEMENTS } from '../etablissements-vue.js';
 import { descriptionEcart, descriptionEcartNoeud, referenceComparaison } from '../differentiel.js';
 import { indicesPrix, inflationPeriode } from '../inflation.js';
 import { reperesOndam, md1 } from '../ondam-vote.js';
@@ -45,10 +45,9 @@ export function rendreDiagramme(app) {
   const S = app.state, P = app.palette();
   const isOndam = S.perimetre === 'ondam';
   // vue « Pathologies » (version 0.46.0) : trois colonnes, groupes › grands postes › postes, tous les flux dessinés
-  // (« pathos » : vue à part ; de même l'activité des établissements, version 0.90 : activités › secteurs › catégories, en volumes)
-  const activite = S.perimetre === 'etablissements';
-  const pathos = S.perimetre === 'pathologies' || activite;
-  const fmt = app.fmt || fmtEuros;
+  // (« pathos » : vue à part ; de même le périmètre « Établissements », version 0.90, en quatre colonnes)
+  const etab = S.perimetre === 'etablissements';
+  const pathos = S.perimetre === 'pathologies' || etab;
   // vue « Professions » (version 0.75.0) : la mise en page de la CSBM, colonne des professions à droite
   const metiers = S.perimetre === 'professions';
   const csbm = S.perimetre === 'csbm' || metiers;
@@ -84,7 +83,7 @@ export function rendreDiagramme(app) {
     return { libelles, position: Math.max(1 / 3, (13 + libre - libelles) / (W - padL - 322 - 13)) };
   })();
   const positions = csbm ? { 0: 0, 0.5: 0.25, 1: 0.5, 2: 0.75, 3: 1 }
-    : isOndam ? { 0: 0, 1: ondam.position } : pathos ? { 0: 0, 1: 0.5, 2: 1 } : { 0: 0, 0.5: 0.5, 1: 1 };
+    : isOndam ? { 0: 0, 1: ondam.position } : etab ? { 0: 0, 1: 0.32, 2: 0.66, 3: 1 } : pathos ? { 0: 0, 1: 0.5, 2: 1 } : { 0: 0, 0.5: 0.5, 1: 1 };
   const dims = { w: W, h: H, padL, padR: pathos ? 300 : 322, padY, nodeW: 13, gap: pathos ? 4 : 5, groupGap: isOndam ? 44 : 16, positions, intermediairesHorsFlux: !pathos, pasLibelle: 12 * F };
   const g = computeGraph(vue.graphe, dims, S.yOver, modele.GROUPS);
   app.vue = vue;
@@ -102,7 +101,7 @@ export function rendreDiagramme(app) {
   const { z, px, py } = S;
   // nœud mis en avant : survolé, sinon l'entité choisie
   const hov = app.enAvant();
-  const deLaVue = activite ? uniteAffichee(modele, S).de : pathos ? 'du total de la cartographie' : dePerimetre(modele.PERIMETRES[S.perimetre].libelle);
+  const deLaVue = etab ? PART_ETABLISSEMENTS : pathos ? 'du total de la cartographie' : dePerimetre(modele.PERIMETRES[S.perimetre].libelle);
   // texte coloré sur le fond du diagramme : couleur ajustée au contraste AA
   const lisible = c => assurerContraste(c, P.bg, 4.5);
 
@@ -113,7 +112,7 @@ export function rendreDiagramme(app) {
     // financeurs et postes (vue ONDAM, version 0.36.0)
     .filter(l => fluxDessine(l))
     .sort((a, b) => app.linkOpacity(a) - app.linkOpacity(b))
-    .map(l => html`<path key=${l.a + '>' + l.b} d=${linkPath(l)} fill="none" stroke=${app.linkColor(l)}
+    .map(l => html`<path key=${cleFlux(l)} d=${linkPath(l)} fill="none" stroke=${app.linkColor(l)}
       stroke-width=${l.width} stroke-opacity=${app.linkOpacity(l)} stroke-linecap="butt" style="transition: stroke-opacity .2s" data-classe=${comp ? app.classeEcart(l) : null}>${comp ? html`<title>${g.nodes[l.a].label} → ${g.nodes[l.b].label} : ${descriptionEcart(comp, g, l).texte}</title>` : null}</path>`);
 
   // ----- limite droite des libellés : colonne suivante, ou accolades -----
@@ -141,7 +140,7 @@ export function rendreDiagramme(app) {
   // jamais au-delà du bord du dessin (version 0.78.0 : un libellé long prend sa forme courte)
   const limiteDroite = n => Math.min(dims.w - 4, limiteColonne(n));
   const limiteColonne = n => {
-    if (pathos) return n.col < 2 ? g.colX(n.col + 1) - 4 : Infinity;
+    if (pathos) return n.col < (etab ? 3 : 2) ? g.colX(n.col + 1) - 4 : Infinity;
     if (isOndam) return n.col === 0 ? g.colX(1) - 4 : xAccoladesOndam - 4;
     if (ondamMode) return n.col === 0 ? g.colX(1) - 4 : Infinity;
     // colonne suivante qui a des nœuds (version 0.71.0 : une colonne optionnelle vide laisse sa place)
@@ -332,17 +331,17 @@ export function rendreDiagramme(app) {
   const optionnelles = app.colonnesOptionnelles && !pathos ? app.colonnesOptionnelles() : null;
   const modesVisibles = !!optionnelles && !isOndam && optionnelles.modes.etat !== 'grise';
   const intermVisibles = !!optionnelles && !ondamMode && (optionnelles.intermediaires.etat !== 'grise' || Object.values(g.nodes).some(n => n.col === 2));
-  const capT = activite ? ['ACTIVITÉS', 'SECTEURS TARIFAIRES', 'ÉTABLISSEMENTS', ''] : pathos ? ['GROUPES DE PATHOLOGIES', 'GRANDS POSTES', 'POSTES', ''] : ondamMode ? ['FINANCEURS', col1Cap, '', ''] : ['FINANCEURS', col1Cap, null, metiers ? 'MÉTIERS (TOUS MODES D’EXERCICE)' : 'DESTINATIONS'];
-  const capCols = pathos ? [0, 1, 2] : ondamMode ? [0, 1] : [0, 1, 3];
+  const capT = etab ? ['FINANCEURS', 'SECTEURS TARIFAIRES', 'ACTIVITÉS', 'RÈGLES DE PAIEMENT'] : pathos ? ['GROUPES DE PATHOLOGIES', 'GRANDS POSTES', 'POSTES', ''] : ondamMode ? ['FINANCEURS', col1Cap, '', ''] : ['FINANCEURS', col1Cap, null, metiers ? 'MÉTIERS (TOUS MODES D’EXERCICE)' : 'DESTINATIONS'];
+  const capCols = etab ? [0, 1, 2, 3] : pathos ? [0, 1, 2] : ondamMode ? [0, 1] : [0, 1, 3];
   const cap = (key, x, anchor, texte) => html`<text key=${key} x=${x} y=${13 * F} text-anchor=${anchor} font-size=${10.5 * F} font-weight="700" letter-spacing="0.1em" fill=${P.muted} font-family=${POLICE}>${texte}</text>`;
   // largeur d'un titre (lettres espacées de 0,1 em)
   const largeurTitre = t => largeurTexte(t, 10.5 * F, 700) + t.length * 1.05 * F;
   const INFO = 20 * F; // place du bouton « i » à droite d'un titre
   // chaque titre part du bord gauche de sa colonne de nœuds ; s'il manque de
   // place avant le titre suivant (petits écrans), sa forme courte
-  const xSuivant = c => pathos ? (c < 2 ? g.colX(c + 1) : Infinity)
+  const xSuivant = c => pathos ? (c < (etab ? 3 : 2) ? g.colX(c + 1) : Infinity)
     : c === 0 ? g.colX(isOndam || !modesVisibles ? 1 : 0.5) : c === 1 ? (isOndam ? xAccoladesOndam + 20 : ondamMode ? Infinity : g.colX(intermVisibles ? 2 : 3)) : metiers && app.taille ? app.taille().W : Infinity;
-  const FORMES_TITRE = activite ? { 1: ['SECTEURS TARIFAIRES', 'SECTEURS'] } : pathos ? { 0: ['GROUPES DE PATHOLOGIES', 'PATHOLOGIES'], 1: ['GRANDS POSTES', 'GRANDS P.'] }
+  const FORMES_TITRE = etab ? { 1: ['SECTEURS TARIFAIRES', 'SECTEURS'], 3: ['RÈGLES DE PAIEMENT', 'RÈGLES'] } : pathos ? { 0: ['GROUPES DE PATHOLOGIES', 'PATHOLOGIES'], 1: ['GRANDS POSTES', 'GRANDS P.'] }
     : metiers ? { 1: ['LIEU ET MODE D’EXERCICE', 'LIEU D’EXERCICE', 'EXERCICE'], 3: ['MÉTIERS (TOUS MODES D’EXERCICE)', 'MÉTIERS'] }
     : { 1: csbm ? ['OFFREURS DE SOINS', 'OFFREURS'] : ['POSTES DE DÉPENSES', 'POSTES'] };
   const texteTitre = c => (FORMES_TITRE[c] || [capT[c]]).find((f, i, l) => i === l.length - 1 || g.colX(c) + largeurTitre(f) + INFO + 8 <= xSuivant(c));
@@ -466,8 +465,8 @@ export function rendreDiagramme(app) {
     const o = optionnelles.modes;
     const x = Math.max(g.colX(0.5), (finTitre[0] || 0) + 10), place = g.colX(1) - x - 8;
     const fin = entete({
-      cle: 'modes', x, place, etat: o.etat, formes: ['MODES DE PAIEMENT', 'PAIEMENT', 'MODES'],
-      libelle: 'Modes de paiement', titre: o.titre, activer: o.activer,
+      cle: 'modes', x, place, etat: o.etat, formes: o.colonne === 'Activités' ? ['ACTIVITÉS'] : ['MODES DE PAIEMENT', 'PAIEMENT', 'MODES'],
+      libelle: o.colonne || 'Modes de paiement', titre: o.titre, activer: o.activer,
     });
     info('modes', fin + 1, LIBELLES_INFO.modes, '?');
   }
@@ -506,7 +505,7 @@ export function rendreDiagramme(app) {
   }
 
   return html`<svg width="100%" height="100%" viewBox=${`0 0 ${Vw} ${Vh}`} role="group"
-      aria-label=${activite ? `Diagramme de l’activité des établissements de santé, ${uniteAffichee(modele, S).titre.toLowerCase()}, ${g.year}${g.filtre ? ', vue zoomée' : ''}` : pathos ? `Diagramme des dépenses remboursées par pathologie, ${g.year}${g.filtre ? ', vue zoomée' : ''}` : `Diagramme des flux financiers, ${modele.PERIMETRES[S.perimetre].libelle} ${S.year}${g.filtre ? ', vue filtrée' : ''}`} aria-describedby="hf-diagramme-aide"
+      aria-label=${etab ? `Diagramme du financement des établissements de santé, ${g.year}${g.filtre ? ', vue zoomée' : ''}` : pathos ? `Diagramme des dépenses remboursées par pathologie, ${g.year}${g.filtre ? ', vue zoomée' : ''}` : `Diagramme des flux financiers, ${modele.PERIMETRES[S.perimetre].libelle} ${S.year}${g.filtre ? ', vue filtrée' : ''}`} aria-describedby="hf-diagramme-aide"
       style=${{ display: 'block', cursor: app.action && app.action.t === 'pan' ? 'grabbing' : 'grab' }}>
     <defs>
       <pattern id="hf-hatch" width="5" height="5" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">

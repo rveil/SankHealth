@@ -2316,6 +2316,10 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 @media print { .edition-bouton { display: none; } }
 .hf-pied .edition-bouton { display: inline-flex; padding: 0; }
 
-/* Périmètre « Établissements » (version 0.90) : unité de compte, à la place des filtres */
+/* Rubrique « Activité » des établissements (version 0.90) : unité de compte, puis les graphiques */
+.hf-unites-ligne { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 4px 0 6px; }
 .hf-unites { flex-wrap: wrap; }
+.hf-g-activite .hf-graphique-legende { margin: 0 0 8px; }
+.hf-activite-tableaux { border-top: 1px solid var(--line); padding-top: 10px; }
 @media (max-width: 767px) { .hf-unites .hf-puce { min-height: 44px; padding-left: 14px; padding-right: 14px; } }
+.hf-svg .g-axe { stroke: var(--line); stroke-width: 1; }

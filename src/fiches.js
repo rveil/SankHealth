@@ -50,8 +50,8 @@ export function sourcesDuNoeud(modele, donnees, n) {
   if (n && ['pathologie', 'grand_poste', 'poste'].includes(n.kind)) {
     return ['ameli_cartographie', 'ameli_cartographie_methode'].map(s => donnees.sources.sources[s]).filter(s => s && s.libelle).map(s => s.libelle);
   }
-  // activité des établissements (version 0.90) : la SAE
-  if (n && n.kind === 'activite') return ['drees_sae_bases'].map(s => donnees.sources.sources[s]).filter(s => s && s.libelle).map(s => s.libelle);
+  // périmètre « Établissements » (version 0.90)
+  if (n && n.kind === 'etablissement') return ['drees_cns', 'plfss_2026_annexe6'].map(s => donnees.sources.sources[s]).filter(s => s && s.libelle).map(s => s.libelle);
   return texteDuNoeud(modele, donnees.textes, n, donnees.organismes).sources
     .map(s => donnees.sources.sources[s])
     .filter(s => s && s.libelle)

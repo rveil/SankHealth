@@ -105,6 +105,13 @@ export function cibleModes(modele, etat) {
   return sel && modesProposes(modele, sel, etat.perimetre) ? sel : null;
 }
 
+// Titre de la colonne pour un bloc : « Modes de paiement », ou celui de sa liste commune (« Activités »
+// pour l'ensemble des établissements, version 0.90).
+export function titreDesModes(modele, id) {
+  const MO = modele.MODES, g = MO && id ? MO.groupe(MO.offreurDe(id)) : null;
+  return { titre: (g && g.titre) || 'Modes de paiement', singulier: (g && g.singulier) || 'Mode de paiement' };
+}
+
 // Les modes sont-ils affichés ?
 export const modesAffiches = etat => !!(etat.isoler && etat.entite && etat.modes);
 
@@ -228,8 +235,8 @@ function cheminSansFamille(modele, id) {
   }
   // vue « Pathologies » (version 0.46.0) : groupe › sous-groupe ; grand poste › poste
   if (modele.PATHOLOGIES && modele.PATHOLOGIES.estNoeud(id)) return modele.PATHOLOGIES.chemin(id);
-  // activité des établissements (version 0.90) : secteur tarifaire › catégorie
-  if (modele.ACTIVITE && modele.ACTIVITE.estNoeud(id)) return modele.ACTIVITE.chemin(id);
+  // établissements (version 0.90) : un seul niveau
+  if (modele.ETABLISSEMENTS && modele.ETABLISSEMENTS.estNoeud(id)) return modele.ETABLISSEMENTS.chemin(id);
   // vue « Professions » (version 0.75.0) : profession › exercice › sous-profession
   if (modele.METIERS && modele.METIERS.estNoeud(id)) return modele.METIERS.chemin(id);
   if (modele.MODES) return modele.MODES.chemin(id);
