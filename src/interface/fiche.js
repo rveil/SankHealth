@@ -47,6 +47,7 @@ import { evolutionDeLaFiche, statutDeLaSerie } from '../evolution.js';
 import { structureFinancement } from '../structure-financement.js';
 import { reperesDuNoeud, sourcesDesReperes } from '../exercice-coordonne.js';
 import { questionsDuNoeud } from '../questions-noeud.js';
+import { contenuFicheActivite, fichePerimetreActivite } from '../activite-vue.js';
 import { contenuFichePathologie, fichePerimetrePathologies, PERIMETRE as PATHOLOGIES } from '../pathologies-vue.js';
 import { montantPerimetre } from '../professions-vue.js';
 import { OndamVote, voteDuNoeud } from './ondam-vote.js';
@@ -75,6 +76,8 @@ export function contenuFiche(app, id) {
   if (estPerimetre(id)) return ficheDuPerimetre(app, id.slice(PREFIXE_PERIMETRE.length));
   // vue « Pathologies » (version 0.46.0) : fiche d'un groupe, d'un grand poste ou d'un poste
   if (modele.PATHOLOGIES && modele.PATHOLOGIES.estNoeud(id)) return fichePathologie(app, id);
+  // activité des établissements (version 0.90)
+  if (modele.ACTIVITE && modele.ACTIVITE.estNoeud(id)) return ficheActivite(app, id);
   if (estOrganisme(id)) return contenuFicheOrganisme(app, id);
   // graphe où l'entité figure comme un nœud (avant son détail, s'il est affiché)
   let base = app.vue ? (app.vue.base.nodes[id] ? app.vue.base : app.vue.baseEntite || app.vue.base) : app.graph;
@@ -390,6 +393,7 @@ function ficheDuPerimetre(app, p) {
   const { modele, donnees } = app.props, S = app.state;
   const perim = modele.PERIMETRES[p];
   if (!perim) return null;
+  if (p === 'etablissements') return modele.ACTIVITE ? fichePerimetreActivite(modele, donnees, S.year, S.unite) : null;
   if (p === PATHOLOGIES) return modele.PATHOLOGIES ? fichePerimetrePathologies(modele, donnees, S.year) : null;
   const Y = modele.YEARS[S.year];
   const m = montantEntite(modele, S, PREFIXE_PERIMETRE + p, S.year);
@@ -427,6 +431,13 @@ function fichePathologie(app, id) {
   if (!f) return null;
   const couleurDe = x => (x ? app.nodeColor((app.graph && app.graph.nodes[x]) || V.noeudDe(x, S.year)) : '#999');
   return { ...f, flux: f.flux.map(l => ({ ...l, couleur: couleurDe(l.id) })) };
+}
+
+// Fiche d'un bloc du périmètre « Établissements » : contenu de src/activite-vue.js, couleurs du dessin.
+function ficheActivite(app, id) {
+  const { modele, donnees } = app.props, S = app.state, V = modele.ACTIVITE;
+  const couleurDe = x => { const n = (app.graph && app.graph.nodes[x]) || V.noeudDe(x, S.year, S.unite); return n ? app.nodeColor(n) : '#999'; };
+  return contenuFicheActivite(modele, donnees, id, S.year, S.unite, couleurDe);
 }
 
 function gabaritPerimetre(perim, Y, annee, modele) {
@@ -623,6 +634,9 @@ export function contenusOnglets(fiche, app) {
     fiche.aValider ? html`<p class="a-valider">Texte provisoire, en attente de validation.</p>` : null,
     p && p.financeurs ? html`<${Financeurs} f=${p.financeurs} />` : null,
     fiche.ceQueFinance ? html`<${CeQueFinance} c=${fiche.ceQueFinance} id=${fiche.id} app=${app} />` : null,
+    // répartition d'un bloc du périmètre « Établissements » (version 0.90)
+    fiche.repartition ? html`<${BarreParts} cle="repartition" titre=${fiche.repartition.titre} lignes=${fiche.repartition.lignes}
+      ouvrir=${app && !app.state.integre ? id => app.ouvrirEntite(id, { unite: app.state.unite }) : null} />` : null,
     fluxFinance ? flux : null,
     fiche.secteurs ? html`<${ParSecteur} s=${fiche.secteurs} app=${app} />` : null,
     fiche.metier && fiche.metier.lignes.length ? html`<${ReperesMetier} m=${fiche.metier} />` : null,
@@ -793,7 +807,7 @@ function LignesPerspective({ lignes }) {
       <dt>${l.libelle}</dt>
       <dd>
         ${l.encart ? html`<${EncartChamp} encarts=${[l.encart]} />` : null}
-        ${l.serie ? html`<${Courbe} serie=${l.serie} statut=${l.statutSerie} indices=${l.indices} reperes=${l.reperes} />` : null}
+        ${l.serie ? html`<${Courbe} serie=${l.serie} statut=${l.statutSerie} indices=${l.indices} reperes=${l.reperes} format=${l.format} />` : null}
         <span class="hf-num">${l.texte}</span> ${pastille(l.statut)}
         ${l.note ? html`<div class="hf-perspective-note">${l.note}</div>` : null}
       </dd>
@@ -838,18 +852,18 @@ const SEUIL_ETIQUETTE = 0.12;
 const encre = c => (/^#[0-9a-f]{6}$/i.test(c || '') ? encreSur(c) : '#ffffff');
 function BarreParts({ cle, titre, lignes, note = null, lien = null, classe = '', ouvrir = null, attrs = {} }) {
   const idTitre = 'hf-parts-' + cle;
-  const resume = lignes.map(l => `${l.label} : ${pct(l.part, 1)} (${fmt(l.valeur)})`).join(' ; ');
+  const resume = lignes.map(l => `${l.label} : ${pct(l.part, 1)} (${l.texte || fmt(l.valeur)})`).join(' ; ');
   return html`<section class=${'hf-parts ' + classe} data-parts=${cle} aria-labelledby=${idTitre} ...${attrs}>
     <div class="rubrique" id=${idTitre}>${titre}</div>
     ${note}
     <div class="hf-parts-barre" role="img" aria-label=${`${titre} : ${resume}`}>
       ${lignes.map(l => html`<span class="hf-parts-seg" key=${l.id || l.label} data-part=${l.id || null} style=${{ flexGrow: l.part, background: l.couleur, color: encre(l.couleur) }}
-        title=${`${l.label} : ${pct(l.part, 1)} · ${fmt(l.valeur)}`}>${l.part >= SEUIL_ETIQUETTE ? html`<span class="hf-num">${Math.round(100 * l.part)}\u00a0%</span>` : null}</span>`)}
+        title=${`${l.label} : ${pct(l.part, 1)} · ${l.texte || fmt(l.valeur)}`}>${l.part >= SEUIL_ETIQUETTE ? html`<span class="hf-num">${Math.round(100 * l.part)}\u00a0%</span>` : null}</span>`)}
     </div>
     ${/* légende : doublon du nom de la figure, sauf quand ses noms ouvrent les fiches (composition d'une famille) */ ''}
     <ul class="hf-parts-legende" aria-hidden=${ouvrir ? null : 'true'} aria-label=${ouvrir ? titre : null}>
       ${lignes.map(l => html`<li key=${l.id || l.label}><span class="pastille" style=${{ background: l.couleur }}></span><span class="nom">${ouvrir
-        ? html`<button type="button" class="hf-lien" data-bloc-famille=${l.id} onClick=${() => ouvrir(l.id)}>${l.label}</button>` : l.label}</span> <span class="hf-num valeur">${pct(l.part, 1)} · ${fmt(l.valeur)}</span></li>`)}
+        ? html`<button type="button" class="hf-lien" data-bloc-famille=${l.id} onClick=${() => ouvrir(l.id)}>${l.label}</button>` : l.label}</span> <span class="hf-num valeur">${pct(l.part, 1)} · ${l.texte || fmt(l.valeur)}</span></li>`)}
     </ul>
     ${lien}
   </section>`;

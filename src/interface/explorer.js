@@ -35,6 +35,7 @@ export const ARBRES = [
   { id: 'destinations', libelle: 'Destinations', colonne: true },
   { id: 'pathologies', libelle: 'Pathologies' },
   { id: 'professions', libelle: 'Métiers' },
+  { id: 'activite', libelle: 'Établissements' },
 ];
 
 // Onglets d'« Explorer » (version 0.56.0).
@@ -50,7 +51,7 @@ export function arbreDepuisIndex(lignes) {
   const racines = [], pile = [];
   for (const e of lignes) {
     const n = { id: e.id, libelle: e.libelle, montant: e.montant, etat: e.etat || null, enfants: [], niveaux: 1, attr: 'data-entite',
-      texteMontant: e.montant == null ? '—' : fmt(e.montant), info: null };
+      texteMontant: e.montantTexte || (e.montant == null ? '—' : fmt(e.montant)), info: null };
     const niveau = e.niveau || 0;
     while (pile.length > niveau) pile.pop();
     (pile.length ? pile[pile.length - 1].enfants : racines).push(n);
@@ -60,6 +61,10 @@ export function arbreDepuisIndex(lignes) {
   racines.forEach(profondeur);
   return racines;
 }
+
+// Périmètre « Établissements » (version 0.90), en volumes : les arbres des colonnes et les flux par montant
+// restent ceux de la CSBM ; un bloc choisi y ouvre la CSBM.
+const contexte = app => (app.state.perimetre === 'etablissements' ? { ...app.state, perimetre: 'csbm', entite: null, isoler: false, selection: null } : app.state);
 
 export class Explorer extends Component {
   constructor(props) {
@@ -137,7 +142,7 @@ export class Explorer extends Component {
     return html`<li key=${e.type + e.id} class=${'hf-explorer-ligne' + (e.niveau ? ' sous' : '') + (e.niveau === 2 ? ' sous2' : '') + (e.niveau > 2 ? ' sous3' : '')}>
       <button type="button" data-entite=${e.id} onClick=${() => this.ouvrir(e)}>
         <span class="nom">${e.libelle}${libType ? html`<span class="type"> · ${libType}</span>` : null}</span>
-        <span class="hf-num montant">${e.montant != null ? (organisme ? md(e.montant) : fmt(e.montant)) : '—'}</span>
+        <span class="hf-num montant">${e.montant != null ? (e.montantTexte || (organisme ? md(e.montant) : fmt(e.montant))) : '—'}</span>
         <span class=${organisme ? 'part champ' : 'hf-num part'}>${part}</span>
       </button>
     </li>`;
@@ -146,7 +151,7 @@ export class Explorer extends Component {
   // Flux d'au moins le seuil saisi (milliards d'euros), pour l'année et le
   // périmètre affichés : chaque extrémité sélectionne son bloc.
   fluxSection(seuil) {
-    const { app } = this.props, S = app.state, M = app.props.modele;
+    const { app } = this.props, S = contexte(app), M = app.props.modele;
     const flux = fluxAuDessus(M, S.year, S.perimetre, seuil), MAX = 40;
     const lib = M.PERIMETRES[S.perimetre].libelle;
     return html`<section key="flux" class="hf-explorer-section" aria-labelledby="hf-ex-flux">
@@ -208,7 +213,7 @@ export class Explorer extends Component {
   // version 0.62.0, se trouvent par la recherche). Le choix de l'arbre tient
   // tant qu'« Explorer » est ouvert (état du composant).
   arbreChoisi() {
-    return this.state.arbre || (this.props.app.state.perimetre === 'pathologies' ? 'pathologies' : 'financeurs');
+    return this.state.arbre || ({ pathologies: 'pathologies', etablissements: 'activite' }[this.props.app.state.perimetre] || 'financeurs');
   }
   onCleArbres = ev => {
     if (!['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp'].includes(ev.key)) return;
@@ -219,7 +224,7 @@ export class Explorer extends Component {
     boutons[j].focus();
   };
   arborescencesSection(index) {
-    const { app } = this.props, S = app.state, M = app.props.modele;
+    const { app } = this.props, S = contexte(app), M = app.props.modele;
     const parIndex = n => app.ouvrirEtat(n.etat);
     const parType = id => index.filter(e => e.type === id);
     const choisi = this.arbreChoisi();
@@ -238,7 +243,7 @@ export class Explorer extends Component {
         ...contenu.groupes.filter(g => g.noeuds.length).map((g, i) => html`<div key=${i}>
           ${g.titre ? html`<h4>${g.titre}</h4>` : null}
           ${g.note ? html`<p class="hf-perspective-note">${g.note}</p>` : null}
-          <${Arbre} noeuds=${g.noeuds} ouvrir=${n => app.ouvrirBloc(n.etat, n.id)} libelle=${g.titre || titre(a)} arbre=${arbre} />
+          <${Arbre} noeuds=${g.noeuds} ouvrir=${n => app.ouvrirBloc({ ...n.etat, ...(S.perimetre !== app.state.perimetre ? { perimetre: S.perimetre } : {}) }, n.id)} libelle=${g.titre || titre(a)} arbre=${arbre} />
         </div>`)];
     } else {
       corps = [
@@ -312,7 +317,7 @@ export class Explorer extends Component {
             aria-label="Lister les flux d’au moins (Md€)" title=${AIDE_SEUIL} aria-describedby="hf-seuil-aide" aria-invalid=${this.state.seuil && seuil == null ? 'true' : 'false'}
             onInput=${ev => { clearTimeout(this.minuterie); this.setState({ seuil: ev.target.value }); }} />
           <span id="hf-seuil-unite" class="hf-seuil-unite" title=${AIDE_SEUIL}>Md€</span>
-          <span id="hf-seuil-aide" class="hf-perspective-note">${this.state.seuil && seuil == null ? 'Saisissez un nombre, par exemple 10 ou 2,5.' : `Année ${S.year}, périmètre ${M.PERIMETRES[S.perimetre].libelle} ; le diagramme et les montants des nœuds ne changent pas.`}</span>
+          <span id="hf-seuil-aide" class="hf-perspective-note">${this.state.seuil && seuil == null ? 'Saisissez un nombre, par exemple 10 ou 2,5.' : `Année ${S.year}, périmètre ${M.PERIMETRES[contexte(app).perimetre].libelle} ; le diagramme et les montants des nœuds ne changent pas.`}</span>
         </div>` : null}
       </div>
       <div class="corps" id="hf-explorer-panneau" role="tabpanel" aria-labelledby=${'hf-onglet-' + onglet} tabindex="-1"

@@ -20,13 +20,13 @@ test('bandeau en groupes, fenêtre « i » à onglets regroupés, « Pourquoi 3 
       // titre : forme longue dans l'en-tête, forme courte dans l'onglet du navigateur
       assert.match(await page.locator('.hf-entete h1').textContent(), /^Les flux financiers du système de santé français\s: d’où vient l’argent, et où va-t-il\s\?$/);
       assert.equal(await page.title(), 'Les flux financiers du système de santé français');
-      // quatre groupes intitulés (« Par métier », version 0.75.0) ; la tuile Pathologies seule dans « Par finalités »
+      // quatre groupes intitulés (« Par offreurs de soins », version 0.90) ; la tuile Pathologies seule dans « Par finalités »
       assert.deepEqual(await page.locator('.hf-famille-intitule').evaluateAll(l => l.map(x => x.textContent.replace(/\s+/g, ' ').trim())),
-        ['Par agrégats de dépenses · Pourquoi 3 agrégats ?', 'Par finalités', 'Par métier', 'Autres indicateurs clés']);
+        ['Par agrégats de dépenses · Pourquoi 3 agrégats ?', 'Par finalités', 'Par offreurs de soins', 'Autres indicateurs clés']);
       assert.equal(await page.locator('.hf-famille.finalites .hf-indicateur').count(), 1);
-      // version 0.80.0 : « Par métier », Professionnels seul ; « Établissements » parmi les indicateurs clés
-      assert.equal(await page.locator('.hf-famille.metiers .hf-indicateur').count(), 1);
-      assert.equal(await page.locator('.hf-famille.indicateurs .hf-indicateur').count(), 3);
+      // version 0.90 : « Par offreurs de soins », Professionnels et Établissements
+      assert.equal(await page.locator('.hf-famille.offreurs .hf-indicateur').count(), 2);
+      assert.equal(await page.locator('.hf-famille.indicateurs .hf-indicateur').count(), 2);
       assert.equal(await page.locator('.hf-bande-agregats').count(), 0, 'plus de bande');
       // lien « Pourquoi 3 agrégats ? » : ouvre la fenêtre sur l'onglet du même nom
       const bande = page.locator('.hf-pourquoi');
@@ -40,9 +40,9 @@ test('bandeau en groupes, fenêtre « i » à onglets regroupés, « Pourquoi 3 
       assert.match(await fenetre.locator('[data-info-onglet="agregats"]').textContent(), /^Pourquoi 3 agrégats\s\?$/);
       assert.equal((await fenetre.locator('.nature').first().textContent()).trim(), 'Par agrégats de dépenses', 'surtitre : sans répéter l’onglet');
       // onglets regroupés : trois filets, entre DCSi et Pathologies, entre Pathologies et Professions
-      // (groupe « Par métier », version 0.75.0), et entre Professions et Reste à charge
+      // (groupe « Par offreurs de soins », version 0.90), et entre Établissements et Reste à charge
       const ordre = await fenetre.locator('.hf-info-onglets > *').evaluateAll(l => l.map(x => x.dataset.infoOnglet || '|'));
-      assert.deepEqual(ordre, ['agregats', 'csbm', 'ondam', 'dcsi', '|', 'pathologies', '|', 'professions', '|', 'etablissements', 'reste_a_charge', 'importations']);
+      assert.deepEqual(ordre, ['agregats', 'csbm', 'ondam', 'dcsi', '|', 'pathologies', '|', 'professions', 'etablissements', '|', 'reste_a_charge', 'importations']);
       // version 0.82 : « Pourquoi 3 agrégats ? » en rubriques (Explication, Sources) ; le schéma sous le texte d'« Explication »
       assert.equal(await fenetre.locator('#hf-info-panneau').getAttribute('data-rubrique'), 'explication');
       assert.ok(await fenetre.locator('#hf-info-panneau .g-libelle, #hf-info-panneau svg').first().isVisible(), 'schéma d’emboîtement');

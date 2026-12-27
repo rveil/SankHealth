@@ -99,8 +99,8 @@ test('titres de colonnes : crans des offreurs, autres titres cliquables seulemen
   for (const q of ['entite=fam_ville&isoler=1', 'entite=agg_med&isoler=1', 'offreur=agg_med', 'detail=off&entite=agg_med']) assert.equal(b(q).off.possible, false, q);
 });
 
-test('adresse : crans, anciens liens, redirection de l’ancien périmètre Établissements', () => {
-  assert.ok(!PERIMETRES.includes('etablissements'));
+test('adresse : crans, anciens liens, dont ceux de l’ancien périmètre Établissements', () => {
+  assert.ok(PERIMETRES.includes('etablissements'), 'de nouveau un périmètre, l’activité (version 0.90)');
   for (const q of ['detail=off', 'perimetre=ondam&detail=off', 'detail=fin%2Coff%2Cdest']) assert.equal(ecrireEtat(lireEtat(q, modele), modele), q, q);
   // « off2 » (troisième cran de la version 0.80.0) : les dix blocs
   assert.equal(ecrireEtat(lireEtat('detail=off2', modele), modele), 'detail=off');
@@ -111,10 +111,10 @@ test('adresse : crans, anciens liens, redirection de l’ancien périmètre Éta
   // « off3 » (version de travail) se lit comme « off »
   assert.equal(lireEtat('detail=off3', modele).detail.off, true);
   const e = lireEtat('perimetre=etablissements', modele);
-  assert.equal(e.perimetre, 'csbm');
-  assert.equal(e.panneau, 'info-etablissements');
+  assert.equal(e.perimetre, 'etablissements');
+  assert.equal(e.panneau, null);
   assert.equal(lireEtat('perimetre=etablissements&panneau=info-csbm', modele).panneau, 'info-csbm');
-  assert.equal(lireEtat('perimetre=etablissements&entite=agg_es_pub&isoler=1', modele).entite, 'agg_es_pub');
+  assert.deepEqual((x => [x.perimetre, x.entite])(lireEtat('perimetre=etablissements&entite=agg_es_pub&isoler=1', modele)), ['csbm', 'agg_es_pub']);
 });
 
 test('navigation : fil d’Ariane à trois niveaux, zoom sur une famille, remontée', () => {
@@ -210,19 +210,19 @@ test('navigateur : clavier sur le titre des offreurs, fiche de famille, case « 
     await page.locator('[data-fiche-etablissements]').click();
     await page.waitForSelector('[role="dialog"]');
     assert.equal(new URL(page.url()).searchParams.get('panneau'), 'info-etablissements');
-    // case « Établissements » : ouvre la fenêtre sans changer le diagramme
+    // « i » de la case « Établissements » : ouvre la fenêtre sans changer le diagramme
     await page.goto(env.adresse);
     await page.waitForSelector('[data-noeud="fam_ville"]');
     const avant = await page.locator('[data-noeud]').count();
-    await page.locator('.hf-famille.indicateurs .hf-indicateur', { hasText: 'Établissements' }).click();
+    await page.locator('.hf-tuile-info[data-tuile="etablissements"]').click();
     await page.waitForSelector('[role="dialog"]');
     assert.equal(new URL(page.url()).searchParams.get('panneau'), 'info-etablissements');
     assert.equal(new URL(page.url()).searchParams.get('perimetre'), null);
     assert.equal(await page.locator('[data-noeud]').count(), avant);
-    // ancien lien du périmètre : vue CSBM, fenêtre ouverte
+    // le périmètre (version 0.90) : sa case est active
     await page.goto(env.adresse + '?perimetre=etablissements');
-    await page.waitForSelector('[role="dialog"]');
-    assert.equal(await page.locator('.hf-indicateur.choix.actif').innerText().then(x => /CSBM/.test(x)), true);
+    await page.waitForSelector('[data-noeud="tar.ex_dg"]');
+    assert.equal(await page.locator('.hf-indicateur.choix.actif').innerText().then(x => /ÉTABLISSEMENTS/i.test(x)), true);
     // axe : vue d'ensemble et fiche d'une famille
     await page.addScriptTag({ path: path.join(RACINE, 'tests/outils/axe/axe.min.js') });
     for (const q of ['', '?entite=fam_ville', '?perimetre=ondam&detail=off']) {

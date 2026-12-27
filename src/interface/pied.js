@@ -11,6 +11,7 @@ import { ecrireEtat } from '../etat.js';
 import { ligneSources } from '../sources-methodes.js';
 import { TITRE as TITRE_SITE, citer } from '../documentation/citation.js';
 import { ligneSourcesPathologies } from '../pathologies-vue.js';
+import { ligneSourcesActivite } from '../activite-vue.js';
 
 export function Pied({ app }) {
   const S = app.state, M = app.props.modele, D = app.props.donnees;
@@ -19,7 +20,7 @@ export function Pied({ app }) {
   const adresseComplete = S.integre ? adresseVue(app, false) : null;
   return html`
     <div class="hf-impression-pied" aria-hidden="true">
-      <p>${S.perimetre === 'pathologies' ? ligneSourcesPathologies(D, app.anneeVue()) + ' (voir «\u00a0Sources et méthodes\u00a0»).' : `${app.vue && app.vue.opts && app.vue.opts.secteurs ? ligneSources(D, 4, { secteurs: true }).texte : ligneSources(D, 4).texte} (voir «\u00a0Sources et méthodes\u00a0»)\u00a0; découpage de travail estimé (nœuds hachurés).`}</p>
+      <p>${S.perimetre === 'etablissements' ? ligneSourcesActivite(D) + ' (voir «\u00a0Sources et méthodes\u00a0»).' : S.perimetre === 'pathologies' ? ligneSourcesPathologies(D, app.anneeVue()) + ' (voir «\u00a0Sources et méthodes\u00a0»).' : `${app.vue && app.vue.opts && app.vue.opts.secteurs ? ligneSources(D, 4, { secteurs: true }).texte : ligneSources(D, 4).texte} (voir «\u00a0Sources et méthodes\u00a0»)\u00a0; découpage de travail estimé (nœuds hachurés).`}</p>
       <p>${citer(site)} · adresse de la vue : ${location.href}</p>
     </div>
     ${S.integre ? html`<footer class="hf-integre-pied">

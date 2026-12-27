@@ -24,7 +24,7 @@ export function BarreOutils({ app, filtres, dePerim }) {
   return html`<div class=${'hf-outils' + (chargee ? ' hf-outils-chargee' : '')} id="hf-barre-outils" hidden=${app.commandesMasquees()}>
     <span class="hf-titre-presentation">${perim.libelle} ${S.year} · Les flux financiers du système de santé français</span>
     <div class="hf-outils-telephone">
-      ${bascule('filtresOuverts', 'hf-filtres', `Filtres${n ? ` (${n})` : ''}`, n ? ` : ${n} filtre${n > 1 ? 's' : ''} actif${n > 1 ? 's' : ''}` : '')}
+      ${bascule('filtresOuverts', 'hf-filtres', S.perimetre === 'etablissements' ? 'Unité' : `Filtres${n ? ` (${n})` : ''}`, n ? ` : ${n} filtre${n > 1 ? 's' : ''} actif${n > 1 ? 's' : ''}` : '')}
       ${app.apparenceDansBarre() ? html`<${SectionCouleurs} app=${app} />` : null}
     </div>
     <${SectionFiltrer} app=${app} filtres=${filtres} />

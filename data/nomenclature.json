@@ -48,21 +48,60 @@
   },
   "modes_communs": [
     {"entite": "fam_etablissements", "offreurs": ["chu_chr", "ch", "espic", "cliniques"], "libelle": "par mode de paiement (liste commune aux secteurs ex-DG et ex-OQN)", "a_valider": true,
-      "methode": "Somme des modes de chaque type d’établissement rangés sous ce mode commun, financeur par financeur. Secteur ex-DG (hôpitaux publics et privé non lucratif aux tarifs publics) : structure des financements 2024 de l’Assurance maladie, appliquée à toutes les années et à tous ses établissements. Secteur ex-OQN (cliniques) : montants publiés par la DREES.",
+      "methode": "Somme des modes de chaque type d’établissement rangés sous ce mode commun, financeur par financeur. Secteur ex-DG (hôpitaux publics et privé non lucratif aux tarifs publics) : structure des financements 2024 de l’Assurance maladie, appliquée à toutes les années et à tous ses établissements. Secteur ex-OQN (cliniques) : montants publiés par la DREES.",
       "modes": [
       {"id": "sejours", "libelle": "Séjours et séances (MCO, HAD, dialyse)", "court": "Séjours et séances", "groupe": "activite", "de": ["sejours", "mco", "had", "dialyse"], "description": "Tarifs des séjours et des séances de médecine, chirurgie, obstétrique, de l’hospitalisation à domicile et de la dialyse. Pour les cliniques, ce montant comprend aussi les dotations et forfaits annuels de médecine, chirurgie, obstétrique, que la source ne sépare pas."},
       {"id": "dotations", "libelle": "Dotations et forfaits", "court": "Dotations et forfaits", "groupe": "forfaits", "de": ["migac", "urgences", "forfaits", "ifaq"], "description": "Missions d’intérêt général et aide à la contractualisation, dotations des urgences, forfaits annuels et incitation financière à la qualité des hôpitaux publics et du privé non lucratif aux tarifs publics. Ceux des cliniques sont comptés avec leurs séjours."},
-      {"id": "psy", "libelle": "Psychiatrie (dotations)", "court": "Psychiatrie", "groupe": "forfaits", "de": ["psy"], "description": "Financement de la psychiatrie : dotations du modèle de 2022, communes aux deux secteurs."},
-      {"id": "smr", "libelle": "Soins médicaux et de réadaptation (séjours et dotations)", "court": "SMR", "groupe": "forfaits", "de": ["smr"], "description": "Financement mixte des soins médicaux et de réadaptation depuis juillet 2023 : séjours, dotation populationnelle, plateaux techniques spécialisés et missions d’intérêt général."},
+      {"id": "psy", "libelle": "Psychiatrie (dotations)", "court": "Psychiatrie", "groupe": "forfaits", "de": ["psy"], "description": "Financement de la psychiatrie : dotations du modèle de 2022, communes aux deux secteurs."},
+      {"id": "smr", "libelle": "Soins médicaux et de réadaptation (séjours et dotations)", "court": "SMR", "groupe": "forfaits", "de": ["smr"], "description": "Financement mixte des soins médicaux et de réadaptation depuis juillet 2023 : séjours, dotation populationnelle, plateaux techniques spécialisés et missions d’intérêt général."},
       {"id": "en_sus", "libelle": "Médicaments et dispositifs en sus", "court": "Produits en sus", "groupe": "activite", "de": ["en_sus", "medicaments_sus", "dm_sus"], "description": "Médicaments et dispositifs médicaux des listes en sus, remboursés en plus du tarif du séjour."},
       {"id": "ace", "libelle": "Actes et consultations externes", "court": "Consultations externes", "groupe": "activite", "de": ["ace"], "description": "Consultations et actes réalisés à l’hôpital sans hospitalisation. En clinique, ils sont payés aux praticiens, sous forme d’honoraires."},
-      {"id": "honoraires", "libelle": "Honoraires des praticiens libéraux", "court": "Honoraires", "groupe": "activite", "de": ["honoraires", "contrats", "cotisations"], "description": "Honoraires des praticiens libéraux exerçant en clinique, rémunérations contractuelles et prise en charge de leurs cotisations. Les tarifs ex-OQN ne les comprennent pas ; les tarifs ex-DG couvrent les médecins, salariés de l’établissement."},
+      {"id": "honoraires", "libelle": "Honoraires des praticiens libéraux", "court": "Honoraires", "groupe": "activite", "de": ["honoraires", "contrats", "cotisations"], "description": "Honoraires des praticiens libéraux exerçant en clinique, rémunérations contractuelles et prise en charge de leurs cotisations. Les tarifs ex-OQN ne les comprennent pas ; les tarifs ex-DG couvrent les médecins, salariés de l’établissement."},
       {"id": "cures", "libelle": "Cures thermales (forfaits)", "court": "Cures thermales", "groupe": "activite", "de": ["cures"], "description": "Forfaits de surveillance médicale et de soins thermaux."},
-      {"id": "non_ventile", "libelle": "Patients, complémentaires et État (non ventilé)", "court": "Non ventilé", "groupe": "cotisations", "de": ["etat", "patients"], "description": "Part des soins des hôpitaux publics et du privé non lucratif aux tarifs publics payée par les patients, les complémentaires, l’État et les collectivités : la source ne la répartit pas entre les modes de paiement."}
+      {"id": "non_ventile", "libelle": "Patients, complémentaires et État (non ventilé)", "court": "Non ventilé", "groupe": "cotisations", "de": ["etat", "patients"], "description": "Part des soins des hôpitaux publics et du privé non lucratif aux tarifs publics payée par les patients, les complémentaires, l’État et les collectivités : la source ne la répartit pas entre les modes de paiement."}
       ]},
     {"entite": "agg_es_pub", "offreurs": ["chu_chr", "ch"], "libelle": "par mode de paiement (structure du secteur ex-DG et dotation socle des MERRI, estimées)", "a_valider": true,
-      "methode": "Somme des modes des CHU et CHR et des centres hospitaliers, financeur par financeur : structure des financements 2024 de l’Assurance maladie au secteur ex-DG, appliquée à toutes les années."}
+      "methode": "Somme des modes des CHU et CHR et des centres hospitaliers, financeur par financeur : structure des financements 2024 de l’Assurance maladie au secteur ex-DG, appliquée à toutes les années."}
   ],
+  "activite_etablissements": {
+    "note": "Périmètre « Établissements » (version 0.90) : l’activité et les capacités des établissements de santé, en volumes, par activité, secteur tarifaire et catégorie (src/activite.js). Chiffres : data/reperes.json, « activite_hospitaliere ».",
+    "a_valider": true,
+    "unite_par_defaut": "journees",
+    "unites": [
+      {"id": "journees", "libelle": "Journées", "nom": "journées", "de": "des journées", "titre": "Journées à temps complet et à domicile",
+        "description": "Journées d’hospitalisation à temps complet en médecine, chirurgie, obstétrique, en soins médicaux et de réadaptation et en psychiatrie, et journées d’hospitalisation à domicile. L’hospitalisation à domicile n’est publiée dans cette source qu’à partir de 2023.",
+        "sources": {"mco": ["journees_hc"], "smr": ["journees_hc"], "psy": ["journees_htp"], "had": ["journees"]}},
+      {"id": "sejours", "libelle": "Séjours", "nom": "séjours", "de": "des séjours", "titre": "Séjours à temps complet et à domicile",
+        "description": "Séjours d’hospitalisation à temps complet, y compris ceux de moins d’une nuit déclarés comme tels en médecine, chirurgie, obstétrique, et séjours d’hospitalisation à domicile. Un séjour de réadaptation ou de psychiatrie dure bien plus longtemps qu’un séjour de médecine ou de chirurgie : comparer aussi avec les journées.",
+        "sources": {"mco": ["sejours_hc"], "smr": ["sejours_hc"], "psy": ["sejours_htp"], "had": ["sejours"]}},
+      {"id": "venues", "libelle": "Venues d’un jour", "nom": "venues", "de": "des venues d’un jour", "titre": "Venues d’un jour : ambulatoire, séances, hôpital de jour",
+        "description": "Prises en charge sans nuit : hospitalisation partielle et chirurgie ambulatoire en médecine, chirurgie, obstétrique, séances (dialyse, chimiothérapie, radiothérapie…), journées partielles de réadaptation, venues en hôpital de jour ou de nuit en psychiatrie. Les consultations externes n’y sont pas.",
+        "sources": {"mco": ["sejours_hp"], "seances": ["seances"], "smr": ["journees_hp"], "psy": ["venues_hp"]}},
+      {"id": "lits", "libelle": "Lits et places", "nom": "lits et places", "de": "des lits et places", "titre": "Lits et places au 31 décembre",
+        "description": "Capacités installées au 31 décembre : lits d’hospitalisation à temps complet et places d’hospitalisation partielle, lits de soins de longue durée. Les capacités d’hospitalisation à domicile ne sont pas reprises.",
+        "sources": {"mco": ["lits", "places"], "smr": ["lits", "places"], "psy": ["lits", "places"], "usld": ["lits"]}}
+    ],
+    "activites": [
+      {"id": "mco", "libelle": "Médecine, chirurgie, obstétrique", "court": "MCO", "couleur": "#3f5163", "libelles": {"venues": "MCO en ambulatoire"}, "definition": "Soins de courte durée : séjours de médecine, de chirurgie, d’obstétrique et d’odontologie."},
+      {"id": "seances", "libelle": "Séances", "court": "Séances", "couleur": "#5b6f82", "table": "mco", "definition": "Traitements répétés, sans nuit, comptés chacun pour une séance : dialyse, chimiothérapie, radiothérapie, transfusion."},
+      {"id": "smr", "libelle": "Soins médicaux et de réadaptation", "court": "SMR", "couleur": "#76899b", "definition": "Rééducation, réadaptation et suites de soins après une maladie ou une intervention ; anciennement soins de suite et de réadaptation (SSR)."},
+      {"id": "psy", "libelle": "Psychiatrie", "court": "Psychiatrie", "couleur": "#93a4b3", "definition": "Prise en charge hospitalière des troubles psychiques, à temps complet ou partiel. Les soins ambulatoires des centres médico-psychologiques n’y sont pas."},
+      {"id": "had", "libelle": "Hospitalisation à domicile", "court": "HAD", "couleur": "#afbdc9", "definition": "Soins hospitaliers donnés au domicile du patient ou dans son établissement d’hébergement."},
+      {"id": "usld", "libelle": "Soins de longue durée", "court": "USLD", "couleur": "#afbdc9", "definition": "Unités de soins de longue durée, pour des personnes âgées très dépendantes dont l’état demande une surveillance médicale constante. Leurs dépenses sont hors de la CSBM."}
+    ],
+    "tarifs": [
+      {"id": "ex_dg", "libelle": "Tarifs publics (ex-DG)", "court": "Ex-DG", "couleur": "#15807c"},
+      {"id": "ex_oqn", "libelle": "Tarifs privés (ex-OQN)", "court": "Ex-OQN", "couleur": "#c2822b"}
+    ],
+    "categories": [
+      {"id": "ch", "libelle": "Centres hospitaliers", "court": "Centres hospitaliers", "tarif": "ex_dg", "couleur": "#0f5a57", "texte": "Établissements publics de santé autres que les CHU et CHR : centres hospitaliers, y compris spécialisés en psychiatrie, et anciens hôpitaux locaux."},
+      {"id": "chu_chr", "libelle": "CHU et CHR", "court": "CHU et CHR", "tarif": "ex_dg", "couleur": "#15807c", "texte": "Centres hospitaliers régionaux et universitaires : hôpitaux publics de recours, d’enseignement et de recherche."},
+      {"id": "pnl_tarifs_publics_autres", "libelle": "Non lucratif aux tarifs publics", "court": "Non lucratif, ex-DG", "tarif": "ex_dg", "couleur": "#3f9a95", "texte": "Privés non lucratifs financés comme les hôpitaux publics, surtout des ESPIC, hors centres de lutte contre le cancer."},
+      {"id": "clcc", "libelle": "Centres de lutte contre le cancer", "court": "CLCC", "tarif": "ex_dg", "couleur": "#74b8b3", "definition": "clcc"},
+      {"id": "pnl_tarifs_prives", "libelle": "Non lucratif aux tarifs privés", "court": "Non lucratif, ex-OQN", "tarif": "ex_oqn", "couleur": "#d9a45c", "texte": "Privés non lucratifs financés comme les cliniques : surtout des centres de dialyse et des structures d’hospitalisation à domicile."},
+      {"id": "lucratif", "libelle": "Cliniques à but lucratif", "court": "Cliniques", "tarif": "ex_oqn", "couleur": "#c2822b", "texte": "Établissements privés à but lucratif : c’est le sens courant du mot « cliniques ». Le site les range tous aux tarifs privés, comme les comptes de la santé, y compris les quelques établissements financés par dotation."}
+    ]
+  },
   "perimetres": [
     {
       "id": "csbm",
@@ -103,6 +142,15 @@
       "note": "Salaires bruts et revenus libéraux avant cotisations des professionnels de la CSBM ({montant} en {annee}, soit {part} de la CSBM), par métier : mêmes montants que les destinations « Salaires » et « Revenus libéraux », quels que soient le statut, le lieu et le mode d’exercice, en partie par estimation. Le diagramme ne montre que cette rémunération : à gauche, la part de chaque financeur et de chaque offreur qui y va, au prorata.",
       "sous_titre": "Salaires bruts et revenus libéraux avant cotisations, par métier.",
       "indicateur": "Rémunération par métier"
+    },
+    {
+      "id": "etablissements",
+      "libelle": "Établissements",
+      "nom_complet": "Activité et capacités des établissements de santé",
+      "note": "Activité des établissements de santé en {annee} ({montant}), par activité, par secteur tarifaire et par catégorie d’établissement, d’après la statistique annuelle des établissements de santé (DREES). Ce périmètre compte des volumes, pas des euros : les dépenses des établissements se lisent dans la CSBM.",
+      "sous_titre": "Qui soigne quoi : l’activité, en volumes, par secteur tarifaire et par catégorie d’établissement.",
+      "indicateur": "Activité et capacités",
+      "a_valider": true
     }
   ],
   "professions": [

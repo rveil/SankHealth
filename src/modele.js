@@ -33,6 +33,7 @@ import { creerModes } from './remunerations.js';
 import { creerSecteurs } from './secteurs.js';
 import { creerNiveauxFinanceurs } from './financeurs.js';
 import { creerPathologies, PERIMETRE as PERIMETRE_PATHOLOGIES } from './pathologies.js';
+import { creerActivite, PERIMETRE as PERIMETRE_ACTIVITE } from './activite.js';
 import { creerMetiers, PERIMETRE as PERIMETRE_PROFESSIONS } from './professions.js';
 
 export const ID_NON_REPARTI = 'ecart_non_reparti';
@@ -701,6 +702,11 @@ export function creerModele(donnees) {
       if (!PATHOLOGIES) throw new Error('Données des pathologies absentes');
       return PATHOLOGIES.graphe(year, { zoom: opts.zoom || null, detail: !!opts.detailGroupes });
     }
+    // activité des établissements (version 0.90) : graphe propre, en volumes
+    if (perimetre === PERIMETRE_ACTIVITE) {
+      if (!ACTIVITE) throw new Error('Données de l’activité hospitalière absentes');
+      return ACTIVITE.graphe(year, { zoom: opts.zoom || null, unite: opts.unite || null });
+    }
     // professions (version 0.75.0) : graphe de la CSBM dont la colonne des
     // destinations cède la place aux professions (src/professions.js), avant
     // le contournement des intermédiaires et le regroupement des offreurs
@@ -806,6 +812,8 @@ export function creerModele(donnees) {
 
   // Dépenses par pathologie (lot 5) : vue à part, si les données sont chargées.
   const PATHOLOGIES = donnees.pathologies ? creerPathologies(donnees.pathologies) : null;
+  // Activité des établissements (version 0.90) : vue à part, en volumes.
+  const ACTIVITE = creerActivite(donnees);
   const METIERS = donnees.professions ? creerMetiers(donnees, combiner) : null;
   // calcul à la demande : un jeu de données sans règle pour un flux ne bloque que cette vue
   if (METIERS) for (const y of Object.keys(YEARS)) {
@@ -814,7 +822,7 @@ export function creerModele(donnees) {
   }
 
   return {
-    YEARS, DEFAULT_YEAR, PATHOLOGIES, METIERS, NIVEAUX, MODES, SECTEURS, FINANCEURS_NIV, FINANCEURS, FIN_IDS, FIN_DETAIL, SECU_SET, CATS, GROUPS, DESTINATIONS, ACTEURS, PERIMETRES, PROFESSIONS, FAMILLES_OFFREURS,
+    YEARS, DEFAULT_YEAR, PATHOLOGIES, ACTIVITE, METIERS, NIVEAUX, MODES, SECTEURS, FINANCEURS_NIV, FINANCEURS, FIN_IDS, FIN_DETAIL, SECU_SET, CATS, GROUPS, DESTINATIONS, ACTEURS, PERIMETRES, PROFESSIONS, FAMILLES_OFFREURS,
     AGG_ACTEURS, AGG_DEST, AGG_ACTEUR_MAP, ANCIENNES_DEST, SO, ID_NON_REPARTI, ID_EXCEDENT, ID_ECART_ONDAM, estEcartOndam,
     IMPORTS, IMPORTS_F, PROFILS, ONDAM_FINANCEUR, TOTAL_REGROUPEMENT,
     buildGraph, buildBase, buildOndam, importations, importationsFourchette, ecartsProfils, sourcesEmploi,

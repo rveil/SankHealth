@@ -24,6 +24,7 @@ import { OPACITE as OPACITE_ECART, libellesEcart, typeReference, ORDRE_LEGENDE, 
 import { couleurDuStyle } from './styles-dessin.js';
 import { ligneSources } from '../sources-methodes.js';
 import { ligneSourcesPathologies } from '../pathologies-vue.js';
+import { ligneSourcesActivite, noteActivite, uniteAffichee, volumeNomme } from '../activite-vue.js';
 import { avecSigles } from './sigles.js';
 import { MenuTelecharger, MenuPartager } from './partager.js';
 import { SectionCouleurs } from './reglages-dessin.js';
@@ -53,7 +54,7 @@ export function SousTitrePerimetre({ app, bandeau }) {
   // version 0.83 (demande de l'auteur) : plus de « i » dans la bande, chaque titre du bandeau a le sien
   const ouvrir = () => app.setState({ panneau: 'info-' + S.perimetre, rubrique: 'definition' });
   return html`<div class="hf-sous-titre" data-sous-titre=${S.perimetre}>
-    <p class="hf-sous-titre-texte"><strong><span class="hf-sous-titre-lib">${perim.libelle}</span><span class="hf-sous-titre-nom"> — ${perim.nom_complet}</span></strong> · ${perim.sous_titre}${bandeau && bandeau.decalee ? html` <span class="hf-sous-titre-annee">· données ${bandeau.annee}</span>` : null}</p>
+    <p class="hf-sous-titre-texte"><strong><span class="hf-sous-titre-lib">${perim.libelle}</span><span class="hf-sous-titre-nom"> — ${perim.nom_complet}</span></strong> · ${perim.sous_titre}${bandeau && bandeau.lacune ? html` <span class="hf-sous-titre-annee" data-lacune="">· ${bandeau.lacune}</span>` : null}${bandeau && bandeau.decalee ? html` <span class="hf-sous-titre-annee">· données ${bandeau.annee}</span>` : null}</p>
     <button type="button" class="hf-lien hf-sous-titre-fenetre" aria-haspopup="dialog" onClick=${ouvrir}><span class="hf-sous-titre-fenetre-texte">Tout savoir<span class="hf-sous-titre-fenetre-suite"> sur ce périmètre</span></span><span class="hf-invisible"> : ${perim.libelle}</span> <span aria-hidden="true">›</span></button>
   </div>`;
 }
@@ -172,7 +173,7 @@ function FilAriane({ app, filtres, fiche }) {
   const isole = !!(filtres && filtres.entite);
   const chemin = cheminAffiche(M, S.entite, g, S.perimetre);
   const interieure = isole && S.selection && fiche ? { id: S.selection, libelle: fiche.titre } : null;
-  const montantAriane = fiche ? fiche.montant : fmt(nEntite.value);
+  const montantAriane = fiche ? fiche.montantNomme || fiche.montant : app.fmt(nEntite.value);
   const statutAriane = fiche ? fiche.statut : nEntite.prov ? nEntite.prov.statut : 'estime';
   // case « Par secteur conventionnel » (versions 0.53.0 et 0.54.0) : cochée
   // dans le chemin par secteur ; « par secteur » suit le bloc zoomé quand ses
@@ -211,7 +212,7 @@ export function Scene({ app, diagramme, fiche, filtreFiche, ficheRepliee, dePeri
   const nSel = selId && g ? g.nodes[selId] || null : null;
   const zoomSel = !!selId && zoomUtile(M, S, g, selId);
   // annonce aux lecteurs d'écran : le focus reste sur le bloc sélectionné
-  const annonce = nSel ? `« ${nSel.label} »${nSel.value != null ? ` (${fmt(nSel.value)})` : ''} sélectionné${zoomSel ? ' ; Entrée à nouveau pour zoomer' : ''}.${fiche ? ' Fiche ouverte.' : ''}` : '';
+  const annonce = nSel ? `« ${nSel.label} »${nSel.value != null ? ` (${app.fmt(nSel.value)})` : ''} sélectionné${zoomSel ? ' ; Entrée à nouveau pour zoomer' : ''}.${fiche ? ' Fiche ouverte.' : ''}` : '';
   const tableau = S.panneau === 'tableau' && !S.integre;
   // version 0.80.0 (revue d'ergonomie, B1 et M7) : dès 1 024 px, la colonne de la fiche est réservée, avec
   // un mode d'emploi tant que rien n'est sélectionné : le dessin ne se redessine pas à la sélection
@@ -273,8 +274,9 @@ function PanneauAccueil({ app }) {
   if (!gestes.length) return null;
   const perim = M.PERIMETRES[S.perimetre];
   const total = g ? (g.totalPerimetre != null ? g.totalPerimetre : g.total) : null;
+  const enToutes = v => (S.perimetre === 'etablissements' ? volumeNomme(v, uniteAffichee(M, S)) : fmt(v));
   return html`<section class="hf-accueil" aria-labelledby="hf-accueil-titre">
-    <p class="hf-accueil-vue">${perim.libelle} ${app.anneeVue()}${total != null ? html` : <strong class="hf-num">${fmt(total)}</strong>` : null}</p>
+    <p class="hf-accueil-vue">${perim.libelle} ${app.anneeVue()}${total != null ? html` : <strong class="hf-num">${enToutes(total)}</strong>` : null}</p>
     <h2 id="hf-accueil-titre">${T.aide.titre_essentiel}</h2>
     <${ListeGestes} gestes=${gestes} classe="hf-accueil-gestes" />
     <button type="button" class="hf-lien hf-accueil-aide" onClick=${() => app.setState({ panneau: 'aide' })}>${T.aide.lien_complet}</button>
@@ -284,6 +286,7 @@ function PanneauAccueil({ app }) {
 // Note méthodologique de l'année et de l'édition affichées.
 function noteMethodologique(app) {
   const D = app.props.donnees, Y = app.props.modele.YEARS[app.state.year];
+  if (app.state.perimetre === 'etablissements') return noteActivite(app.props.modele, app.state.year, app.state.unite);
   if (app.state.perimetre === 'pathologies' && D.pathologies) return `${D.pathologies.champ} ${D.pathologies.lecture} ${D.pathologies.methode_affectation}`;
   const anneesProfils = [...new Set(D.emploi.profils.map(p => p.annee))].sort();
   const ap = anneesProfils.join(', ');
@@ -301,6 +304,7 @@ const CONSIGNES = {
   dcsi: 'qui paie → quels postes de dépense',
   ondam: 'qui paie → quels sous-objectifs et postes',
   pathologies: 'pathologies → grands postes → postes de soins',
+  etablissements: 'quelle activité → quel secteur tarifaire → quels établissements',
   professions: 'qui paie → où et comment ils exercent → quel métier',
 };
 const NB = '\u00a0';
@@ -308,6 +312,7 @@ const NB = '\u00a0';
 // Texte des sources de la vue affichée.
 function texteSources(app) {
   const S = app.state, D = app.props.donnees;
+  if (S.perimetre === 'etablissements') return ligneSourcesActivite(D);
   if (S.perimetre === 'pathologies') return ligneSourcesPathologies(D, app.anneeVue());
   if (app.vue && app.vue.opts && app.vue.opts.secteurs) return app.ligneSourcesSecteurs || (app.ligneSourcesSecteurs = ligneSources(D, 6, { secteurs: true }).texte);
   return app.ligneDesSources || (app.ligneDesSources = ligneSources(D).texte);

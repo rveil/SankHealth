@@ -65,7 +65,7 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       assert.equal(await page.locator('html').getAttribute('lang'), 'fr');
       assert.ok(await liens.count() > 20);
       // trois périmètres et la vue « Pathologies » (version 0.46.0), deux indicateurs
-      // sept depuis la version 0.75.0 : case « Professions » (groupe « Par métier »)
+      // sept depuis la version 0.75.0 : case « Professions » (groupe « Par offreurs de soins »)
       // huit depuis la version 0.78.0 : case « Établissements »
       assert.equal(await page.locator('.hf-indicateur').count(), 8);
       assert.match(await indicateur('CSBM').textContent(), md(AG[DEF].csbm.valeur));

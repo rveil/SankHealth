@@ -21,8 +21,8 @@ export const ONGLETS_EXPLORER = [{ id: 'rechercher', libelle: 'Rechercher' }, { 
 // rubriques des fenêtres « i » : déclaration commune (version 0.81, src/rubriques-info.js)
 export const RUBRIQUES = Object.fromEntries(Object.entries(RUBRIQUES_DECLAREES).map(([k, l]) => [k, l.map(r => ({ id: r.id, libelle: r.libelle }))]));
 const COLONNES = { financeurs: 'Financeurs', modes: 'Modes de paiement', offreurs: 'Offreurs de soins', intermediaires: 'Intermédiaires', destinations: 'Destinations' };
-// Libellés des tuiles d'indicateur clé (fenêtres « i » qui ne sont pas un périmètre ; depuis la version 0.80, Établissements en fait partie).
-const LIBELLES_TUILES = { etablissements: 'Établissements', reste_a_charge: 'Reste à charge', importations: 'Importations' };
+// Libellés des tuiles d'indicateur clé (fenêtres « i » qui ne sont pas un périmètre ; Établissements, périmètre depuis la version 0.90, n’en fait plus partie).
+const LIBELLES_TUILES = { reste_a_charge: 'Reste à charge', importations: 'Importations' };
 // Exemples de fiches : un financeur, un établissement, un libéral, un organisme.
 const FICHES_EXEMPLES = [['secu', 'Sécurité sociale, État et collectivités'], ['agg_es_pub', 'Hôpitaux publics'], ['agg_med', 'Médecins libéraux'], ['org.cliniques', 'Cliniques et autres privés aux tarifs privés (organisme)']];
 

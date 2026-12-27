@@ -5,7 +5,8 @@
 // diagramme » pour sortir ; adresse inchangée : « panneau=tableau »).
 
 import { html } from './html.js';
-import { fmt, fmtPrecis, fmtEcart, pctEcart } from '../format.js';
+import { fmt, fmtPrecis, fmtEcart, fmtEntier, pctEcart } from '../format.js';
+import { uniteAffichee } from '../activite-vue.js';
 import { LIBELLES_STATUT } from '../statut.js';
 import { elementsAffiches } from '../export-csv.js';
 import { dePerimetre } from './fiche.js';
@@ -18,11 +19,13 @@ export function TableauFlux({ app }) {
   const perim = M.PERIMETRES[S.perimetre];
   // vue « Pathologies » (version 0.46.0) : année des données affichées, part du total de la cartographie
   const pathos = S.perimetre === 'pathologies';
+  // périmètre « Établissements » (version 0.90) : volumes entiers, dans l'unité affichée
+  const unite = S.perimetre === 'etablissements' ? uniteAffichee(M, S) : null;
   const annee = pathos ? g.year : S.year;
-  const titreVue = pathos ? `${perim.nom_complet} ${annee}` : `${perim.libelle} ${S.year}${M.YEARS[S.year] && M.YEARS[S.year].provisoire ? ' (données provisoires)' : ''}`;
+  const titreVue = unite ? `${perim.libelle} ${S.year} · ${unite.titre.toLowerCase()}` : pathos ? `${perim.nom_complet} ${annee}` : `${perim.libelle} ${S.year}${M.YEARS[S.year] && M.YEARS[S.year].provisoire ? ' (données provisoires)' : ''}`;
   const { flux } = elementsAffiches(g, S.perimetre);
   const lignes = flux.slice().sort((p, q) => g.nodes[p.a].col - g.nodes[q.a].col || q.value - p.value);
-  const montant = v => (Math.abs(v) < 0.1 ? fmtPrecis(v) : fmt(v));
+  const montant = v => unite ? fmtEntier(v) : (Math.abs(v) < 0.1 ? fmtPrecis(v) : fmt(v));
   const c = app.comparaison;
   const ecart = l => { const e = c && c.liens[l.a + '>' + l.b]; return e ? fmtEcart(e.ecart) + (e.pct != null ? ' (' + pctEcart(e.pct) + ')' : '') : '—'; };
   return html`<section class="hf-tableau-vue" id="hf-tableau-vue" aria-labelledby="hf-tableau-titre" tabindex="-1">
@@ -36,11 +39,11 @@ export function TableauFlux({ app }) {
       </div>
     </div>
     <div class="corps">
-      <p class="texte">${lignes.length} flux de la vue affichée, ${pathos ? 'des groupes de pathologies vers les postes' : 'du financement vers les destinations'}, par montant décroissant au sein de chaque colonne. Total ${g.filtre ? (pathos ? 'de la vue zoomée' : 'de la vue filtrée') : pathos ? 'de la cartographie' : dePerimetre(perim.libelle)} : ${fmt(g.total)}.${c ? ` Comparaison avec ${c.annee} : écarts en euros courants.` : ''}</p>
+      <p class="texte">${lignes.length} flux de la vue affichée, ${unite ? 'des activités vers les catégories d’établissements' : pathos ? 'des groupes de pathologies vers les postes' : 'du financement vers les destinations'}, par montant décroissant au sein de chaque colonne. Total ${g.filtre ? (pathos ? 'de la vue zoomée' : 'de la vue filtrée') : unite ? unite.de : pathos ? 'de la cartographie' : dePerimetre(perim.libelle)} : ${unite ? `${fmtEntier(g.total)} ${unite.nom}` : fmt(g.total)}.${c ? ` Comparaison avec ${c.annee} : écarts en euros courants.` : ''}</p>
       <div class="hf-tableau-defile" tabindex="0" role="region" aria-labelledby="hf-tableau-titre">
         <table class="hf-tableau">
-          <caption class="hf-invisible">${pathos ? 'Dépenses par pathologie' : 'Flux financiers'}, ${pathos ? annee : perim.libelle + ' ' + S.year}, en milliards d'euros</caption>
-          <thead><tr><th scope="col">Origine</th><th scope="col">Destination</th><th scope="col" class="nombre">Montant</th>${c ? html`<th scope="col" class="nombre">${c.annee}</th><th scope="col" class="nombre">Écart</th><th scope="col">Sens</th>` : null}<th scope="col">Statut</th></tr></thead>
+          <caption class="hf-invisible">${pathos ? 'Dépenses par pathologie' : 'Flux financiers'}, ${pathos ? annee : perim.libelle + ' ' + S.year}, en ${unite ? unite.nom : 'milliards d\'euros'}</caption>
+          <thead><tr><th scope="col">Origine</th><th scope="col">Destination</th><th scope="col" class="nombre">${unite ? unite.libelle : 'Montant'}</th>${c ? html`<th scope="col" class="nombre">${c.annee}</th><th scope="col" class="nombre">Écart</th><th scope="col">Sens</th>` : null}<th scope="col">Statut</th></tr></thead>
           <tbody>
             ${lignes.map(l => html`<tr key=${l.a + '>' + l.b}>
               <td>${g.nodes[l.a].label}</td>

@@ -2,7 +2,7 @@
 // vue (financeurs → offreurs → professions, total de la CSBM), zoom
 // (profession › salariés ou libéraux › sous-professions), adresse, chemin du
 // fil d'Ariane, export ; dans un navigateur, à 1440 et 390 px : case « Professions »
-// du groupe « Par métier », colonne « PROFESSIONS », zoom au clic, aucun
+// du groupe « Par offreurs de soins », colonne « PROFESSIONS », zoom au clic, aucun
 // débordement, aucune erreur, accessibilité (axe).
 
 import test from 'node:test';
@@ -139,8 +139,8 @@ test('navigateur : case « Professions », colonne, zoom au clic, à 1440 et 390
         const { page, journal, contexte } = await ouvrir(env, { viewport: { width: w, height: h }, volet: 'replie', reducedMotion: 'reduce' });
         await page.goto(env.adresse);
         await page.waitForSelector('[data-noeud]');
-        // la case « Professions » du groupe « Par métier » ouvre la vue
-        await page.locator('.hf-famille.metiers .hf-choix', { hasText: 'Professionnels' }).click();
+        // la case « Professions » du groupe « Par offreurs de soins » ouvre la vue
+        await page.locator('.hf-famille.offreurs .hf-choix', { hasText: 'Professionnels' }).click();
         await page.waitForSelector('[data-noeud="met_medecins"]');
         await dessinAJour(page);
         assert.match(page.url(), /perimetre=professions/);

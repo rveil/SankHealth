@@ -31,7 +31,7 @@
 
 import { estFamilleOffreurs, familleOffreurs, familleDuBloc, perimetreAvecFamilles } from './familles-offreurs.js';
 import { filtreDe } from './niveaux-colonnes.js';
-import { estMembre, estMode, estIntermediaire, estSousFinanceur, detaillable, modesPossibles, estBandeSecteur, secteursPossibles, secteursActifs, amontCsbm } from './etat.js';
+import { estMembre, estMode, estIntermediaire, estSousFinanceur, detaillable, modesPossibles, estBandeSecteur, secteursPossibles, secteursActifs, amontCsbm, estVueAPart } from './etat.js';
 import { intermediairesPossibles } from './vue.js';
 
 // Retour à la vue d'ensemble : ni zoom ni sélection (filtres, année et
@@ -45,7 +45,7 @@ export const aDesComposantes = (modele, id, perimetre) => !!id && (estFamilleOff
 // Les modes de paiement sont-ils proposés pour ce bloc ? Offreur (ou
 // famille d'un seul offreur) qui a des modes, hors ONDAM ; pas un membre de
 // niveau 2.
-export const modesProposes = (modele, id, perimetre) => !!id && perimetre !== 'pathologies' && !estMembre(modele, id) && !estMode(modele, id) && modesPossibles(modele, id, perimetre);
+export const modesProposes = (modele, id, perimetre) => !!id && !estVueAPart(perimetre) && !estMembre(modele, id) && !estMode(modele, id) && modesPossibles(modele, id, perimetre);
 
 // Modes affichés ou retour : zoom sur le bloc avec la colonne de ses modes ;
 // à nouveau, retour à ses composantes. Pour un mode zoomé, retour à son
@@ -147,8 +147,8 @@ export const idFiche = etat => (etat.isoler && etat.selection ? etat.selection :
 // Blocs que les filtres sélectionnent (version 0.70.0) : le nœud choisi dans
 // chaque colonne (financeur, offreur ou poste, destination).
 export function blocsDesFiltres(modele, etat) {
-  // vue « Pathologies » : pas de filtre
-  if (etat.perimetre === 'pathologies') return { fin: null, off: null, dest: null };
+  // vues à part : pas de filtre
+  if (estVueAPart(etat.perimetre)) return { fin: null, off: null, dest: null };
   return { fin: filtreDe(modele, etat, 'fin'), off: filtreDe(modele, etat, 'off'), dest: filtreDe(modele, etat, 'dest') };
 }
 
@@ -224,6 +224,8 @@ function cheminSansFamille(modele, id) {
   }
   // vue « Pathologies » (version 0.46.0) : groupe › sous-groupe ; grand poste › poste
   if (modele.PATHOLOGIES && modele.PATHOLOGIES.estNoeud(id)) return modele.PATHOLOGIES.chemin(id);
+  // activité des établissements (version 0.90) : secteur tarifaire › catégorie
+  if (modele.ACTIVITE && modele.ACTIVITE.estNoeud(id)) return modele.ACTIVITE.chemin(id);
   // vue « Professions » (version 0.75.0) : profession › exercice › sous-profession
   if (modele.METIERS && modele.METIERS.estNoeud(id)) return modele.METIERS.chemin(id);
   if (modele.MODES) return modele.MODES.chemin(id);

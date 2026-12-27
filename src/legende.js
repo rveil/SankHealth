@@ -15,6 +15,12 @@ export function legendeDeLaVue(graphe, modele, perimetre) {
     ];
     return { sections: sections.filter(s => s.elements.length), estimation: false, ecart: false };
   }
+  // activité des établissements (version 0.90) : secteurs tarifaires et catégories
+  if (perimetre === 'etablissements') {
+    const de = genre => noeuds.filter(n => n.genre === genre).map(n => ({ libelle: n.label, couleur: n.color }));
+    const sections = [{ id: 'tarifs', titre: 'Secteurs tarifaires', elements: de('tarif') }, { id: 'categories', titre: 'Établissements', elements: de('categorie') }];
+    return { sections: sections.filter(s => s.elements.length), estimation: false, ecart: false };
+  }
   const sections = [
     { id: 'financeurs', titre: 'Financeurs', elements: [] },
     { id: 'modes', titre: 'Modes de paiement', elements: [] },

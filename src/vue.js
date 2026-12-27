@@ -48,7 +48,7 @@
 
 import { filtrerGraphe, contraintesDeLaVue } from './filtres.js';
 import { combiner } from './statut.js';
-import { estIntermediaire, secteursActifs, secteursDuMembre, PERIMETRE_PROFESSIONS, estBlocMetier } from './etat.js';
+import { estIntermediaire, secteursActifs, secteursDuMembre, PERIMETRE_PROFESSIONS, PERIMETRE_ACTIVITE, estBlocMetier } from './etat.js';
 import { niveauAffiche, filtreDe, noeudsDuFiltre, parentDansColonne, COLONNES_NIVEAUX } from './niveaux-colonnes.js';
 import { estFamilleOffreurs, familleOffreurs, familleDuBloc, perimetreAvecFamilles, regrouperEnFamilles } from './familles-offreurs.js';
 
@@ -201,6 +201,8 @@ export function bascules(modele, e) {
     const d = !!(e.detail && e.detail.fin);
     return { fin: { possible, detaille: possible && d, suivant: !d }, off: { possible: false, detaille: false, suivant: false }, dest: { possible: false, detaille: false, suivant: false } };
   }
+  // activité des établissements (version 0.90) : aucun niveau plus fin
+  if (e.perimetre === PERIMETRE_ACTIVITE) return Object.fromEntries(COLONNES_NIVEAUX.map(({ cle }) => [cle, { possible: false, detaille: false, suivant: false }]));
   const r = {};
   for (const { cle } of COLONNES_NIVEAUX) {
     const avec = JSON.stringify(optionsDeLaVue(modele, { ...e, detail: { ...e.detail, [cle]: true } }).opts);
@@ -334,6 +336,7 @@ export function intermediairesPossibles(modele, e, annee = e.year) {
 // l'entité détaillée cède la place à ses descendants) ; entite : son nœud.
 export function grapheDeLaVue(modele, e, annee = e.year) {
   if (e.perimetre === 'pathologies') return grapheDesPathologies(modele, e, annee);
+  if (e.perimetre === PERIMETRE_ACTIVITE) return grapheDeLActivite(modele, e, annee);
   const { opts, forces, detail, niveaux } = optionsDeLaVue(modele, e);
   const base = modele.buildGraph(annee, opts);
   const f = filtresActifs(modele, e);
@@ -404,6 +407,15 @@ function grapheDesPathologies(modele, e, annee) {
   return { base, baseEntite: base, graphe, entite, filtres: filtresActifs(modele, e), filtre: !!zoom, forces: [], opts, detail: { fin: detailGroupes, off: false, dest: false }, annee: graphe.year };
 }
 
+// Vue « Établissements » (version 0.90, src/activite.js) : le graphe de l'activité, dans l'unité de l'état.
+function grapheDeLActivite(modele, e, annee) {
+  const V = modele.ACTIVITE, zoom = e.isoler && V.estNoeud(e.entite) ? e.entite : null;
+  const opts = { perimetre: PERIMETRE_ACTIVITE, unite: V.unite(e.unite).id, ...(zoom ? { zoom } : {}) };
+  const graphe = modele.buildGraph(annee, opts);
+  const entite = V.estNoeud(e.entite) ? graphe.nodes[e.entite] || V.noeudDe(e.entite, annee, e.unite) : null;
+  return { base: graphe, baseEntite: graphe, graphe, entite, filtres: filtresActifs(modele, e), filtre: !!zoom, forces: [], opts, detail: { fin: false, off: false, dest: false }, annee: graphe.year };
+}
+
 // Libellé des filtres actifs (« financeur : Ménages · destination : Salaires »).
 export function libelleFiltres(modele, f, libelleEntite) {
   const parts = [];
@@ -450,6 +462,8 @@ export const ARTICLES_PERIMETRES = {
   dcsi: { le: 'la DCSi', de: 'de la DCSi', a: 'à la DCSi', court: 'DCSi', accord: 'e', filtre: { le: 'la DCSi filtrée', de: 'de la DCSi filtrée', a: 'à la DCSi filtrée', court: 'DCSi filtrée' } },
   pathologies: { le: 'les dépenses remboursées par pathologie', de: 'des dépenses remboursées par pathologie', a: 'aux dépenses remboursées par pathologie', court: 'Dépenses remboursées par pathologie', accord: 'es',
     filtre: { le: 'les dépenses remboursées par pathologie filtrées', de: 'des dépenses remboursées par pathologie filtrées', a: 'aux dépenses remboursées par pathologie filtrées', court: 'Dépenses remboursées par pathologie filtrées' } },
+  etablissements: { le: 'l’activité des établissements', de: 'de l’activité des établissements', a: 'à l’activité des établissements', court: 'Activité des établissements', accord: 'e',
+    filtre: { le: 'l’activité filtrée', de: 'de l’activité filtrée', a: 'à l’activité filtrée', court: 'Activité filtrée' } },
   // vue « Professions » (version 0.75.0) : le total du diagramme est celui de la CSBM
   professions: { le: 'la CSBM', de: 'de la CSBM', a: 'à la CSBM', court: 'CSBM', accord: 'e', filtre: { le: 'la CSBM filtrée', de: 'de la CSBM filtrée', a: 'à la CSBM filtrée', court: 'CSBM filtrée' } },
 };

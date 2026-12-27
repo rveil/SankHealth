@@ -13,6 +13,7 @@
 import { PREFIXE_PERIMETRE } from './perspective.js';
 import { idEntiteOrganisme, mesuresAnnee } from './organismes.js';
 import { offreurDeLaProfession } from './etat.js';
+import { volumeNomme } from './activite-vue.js';
 import { familleOffreurs } from './familles-offreurs.js';
 
 export const TYPES = [
@@ -22,6 +23,7 @@ export const TYPES = [
   { id: 'offreurs', libelle: 'Offreurs de soins et postes de dépenses' },
   { id: 'modes', libelle: 'Modes de paiement (forfaits, contrats, exercice coordonné…)' },
   { id: 'professions', libelle: 'Métiers' },
+  { id: 'activite', libelle: 'Établissements de santé (activité et capacités, en volumes)' },
   { id: 'intermediaires', libelle: 'Intermédiaires' },
   { id: 'destinations', libelle: 'Destinations (emploi des ressources)' },
   { id: 'organismes', libelle: 'Organismes (régimes, caisses, complémentaires, établissements)' },
@@ -84,6 +86,22 @@ export function indexDesEntites(modele, donnees, annee) {
       // un sous-groupe s'ouvre sélectionné dans le zoom de son groupe
       entrees.push({ type: 'pathologies', id: g.id, libelle: g.court || g.libelle, montant: n.value, part: n.value / tot, perimetre: 'pathologies', niveau,
         etat: niveau ? { ...etat(g.parent), isoler: true, detailler: true, selection: g.id } : etat(g.id), termes: [g.libelle, g.court || '', ...(synonymes[g.id] || [])].filter(Boolean).map(normaliser), partLibelle });
+    }
+  }
+
+  // Activité des établissements (version 0.90) : le périmètre, puis ses blocs, dans l'unité par défaut
+  const AC = modele.ACTIVITE;
+  if (AC) {
+    const P = modele.PERIMETRES.etablissements, u = AC.unite(null), tot = AC.total(annee, u.id), partLibelle = u.de;
+    const etat = entite => ({ year: annee, perimetre: 'etablissements', unite: null, entite, panneau: null, isoler: false, detailler: false, modes: false, secteurs: false, intermediaires: false, selection: null });
+    const id0 = PREFIXE_PERIMETRE + 'etablissements';
+    entrees.push({ type: 'perimetres', id: id0, libelle: `${P.libelle} — ${P.nom_complet}`, montant: tot, montantTexte: volumeNomme(tot, u), part: null, perimetre: 'etablissements', niveau: 0, etat: etat(id0),
+      termes: [`${P.libelle} ${P.nom_complet}`, 'activité hospitalière', ...AC.UNITES.map(x => x.titre), ...(synonymes[id0] || [])].map(normaliser), partLibelle });
+    for (const id of AC.ids()) {
+      const n = AC.noeud(id), v = AC.valeurDe(id, annee, u.id);
+      if (!(v > 0)) continue;
+      entrees.push({ type: 'activite', id, libelle: n.libelle, montant: v, montantTexte: volumeNomme(v, u), part: v / tot, perimetre: 'etablissements', niveau: n.type === 'categorie' ? 1 : 0, etat: etat(id),
+        termes: [n.libelle, `${n.court} activité`, ...(synonymes[id] || [])].map(normaliser), partLibelle });
     }
   }
 
