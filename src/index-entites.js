@@ -76,7 +76,8 @@ export function indexDesEntites(modele, donnees, annee) {
     const gp = PA.graphe(annee), tot = gp.totalPerimetre;
     const P = modele.PERIMETRES.pathologies;
     const etat = entite => ({ year: annee, perimetre: 'pathologies', entite, panneau: null, isoler: false, detailler: false, modes: false, secteurs: false, intermediaires: false, selection: null });
-    const partLibelle = 'du total de la cartographie';
+    // année de la cartographie, quand elle ne publie pas celle de la vue (version 0.95)
+    const publiee = PA.annee(annee), partLibelle = 'du total de la cartographie' + (+publiee === +annee ? '' : ` en ${publiee}`);
     entrees.push({ type: 'perimetres', id: PREFIXE_PERIMETRE + 'pathologies', libelle: `${P.libelle} — ${P.nom_complet}`, montant: tot, part: null, perimetre: 'pathologies', niveau: 0,
       etat: { ...etat(PREFIXE_PERIMETRE + 'pathologies') }, termes: [`${P.libelle} ${P.nom_complet}`, ...(synonymes[PREFIXE_PERIMETRE + 'pathologies'] || [])].map(normaliser), partLibelle });
     const G = PA.donnees.groupes, valeur = g => PA.noeudDe(g.id, annee).value;

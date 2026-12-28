@@ -178,7 +178,10 @@ export function creerMetiers(donnees, combiner) {
       const parts = affecter(l.a, l.b, base.year);
       if (!parts) throw new Error(`Flux de rémunération sans règle : ${l.a} → ${l.b}`);
       const r = donnees.professions.regles.find(x => x.destination === l.b && (!x.offreurs || x.offreurs.includes(l.a)));
-      const prov = r.cle ? combiner(l.prov, { statut: donnees.professions.cles[r.cle].statut, controle: donnees.professions.cles[r.cle].date_controle }) : l.prov;
+      let prov = r.cle ? combiner(l.prov, { statut: donnees.professions.cles[r.cle].statut, controle: donnees.professions.cles[r.cle].date_controle }) : l.prov;
+      // un offreur est supposé dépenser l'argent des soins comme l'ensemble de ses recettes : estimé, même quand les comptes
+      // de son secteur sont publiés (transports, optique ; version 0.95)
+      prov = combiner(prov, { statut: 'estime', controle: prov.controle });
       for (const { sous, part } of parts) ajouter(l, cible(sous, z || (detail ? PREFIXE + sousParId[sous].profession : null)), part, prov);
     }
     base.links = [...autres, ...liens.values()];

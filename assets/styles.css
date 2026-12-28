@@ -450,6 +450,13 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-table-secteurs th[scope=row], .hf-table-secteurs thead th:first-child { text-align: left; font-weight: 600; }
 .hf-table-secteurs .hf-secteur-effectif { display: block; font-size: 11px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--muted); }
 /* à l'impression, la largeur suffit : effectif sur la ligne du secteur */
+/* comparaison imprimée (version 0.95) : une seule échelle de couleurs, celle du bandeau ; les limites en toutes lettres */
+@media print {
+  .hf-legende .section:has(.hf-element-echelle) { display: none !important; }
+  .hf-root:has(.hf-comparaison) .hf-legende .methodo { display: none !important; }
+  .hf-root .hf-limites-bouton { display: none !important; }
+  .hf-root .hf-comparaison .hf-comparaison-limites { display: inline !important; }
+}
 @media print { .hf-table-secteurs .hf-secteur-effectif { display: inline; margin-left: 8px; } }
 .hf-table-secteurs td[colspan] { text-align: left; font-style: italic; }
 .hf-table-secteurs tr.courante { background: var(--accentSoft); }
@@ -838,6 +845,11 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 /* indice de glissement (téléphone) : le dessin garde une largeur utile de 700 px */
 .hf-vue-vide { position: absolute; inset: 40% 16px auto; margin: 0; text-align: center; color: var(--muted); pointer-events: none; }
 .hf-indice-glisser { position: absolute; left: 8px; right: 8px; bottom: 6px; margin: 0; padding: 4px 10px; border-radius: 6px; background: var(--panel); border: 1px solid var(--line); color: var(--ink); font-size: 12px; text-align: center; pointer-events: none; }
+/* au-delà du téléphone (version 0.95) : une pastille au coin, effacée au bout de quelques secondes, pour ne pas couvrir le dessin */
+@media (min-width: 768px) {
+  .hf-indice-glisser { left: auto; width: max-content; max-width: 60%; pointer-events: none; animation: hf-indice-fin .6s ease 6s forwards; }
+}
+@keyframes hf-indice-fin { to { opacity: 0; visibility: hidden; } }
 .hf-tuile-info:hover { background: var(--accentSoft); border-color: var(--accent); }
 .hf-tuile-info:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 /* tablette : les quatre périmètres et leur bouton « i » (24 px) tiennent dans leur tuile */
@@ -1448,9 +1460,10 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 .hf-prix-volume .hf-prix-volume-periode th, .hf-prix-volume .hf-prix-volume-periode td { border-top: 1px solid var(--line); font-weight: 700; }
 .hf-prix-volume .hf-prix-volume-periode + .hf-prix-volume-periode th, .hf-prix-volume .hf-prix-volume-periode + .hf-prix-volume-periode td { border-top: 0; }
 /* bascule de la référence de la comparaison (version 0.71.0) : inflation | vue */
-/* limites de la comparaison : repliées au téléphone derrière « Limites ▸ » (version 0.71.0) */
+/* limites de la comparaison : repliées derrière « Limites ▸ » au téléphone (version 0.71.0) et sur les petits écrans
+   d'ordinateur (0.95), où la phrase prenait la place du diagramme */
 .hf-limites-bouton { display: none; font-size: 12px; }
-@media (max-width: 767px) {
+@media (max-width: 767px), (max-width: 1100px), (max-height: 780px) {
   .hf-limites-bouton { display: inline; min-height: 32px; margin-left: 6px; }
   .hf-comparaison-limites:not(.ouvert) { display: none; }
   .hf-comparaison-limites.ouvert { display: block; margin-top: 4px; }

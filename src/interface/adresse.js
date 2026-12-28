@@ -29,6 +29,13 @@ export function etatDeLAdresse(app) {
 // Précédent ou Suivant du navigateur : la vue de l'adresse est rétablie, sans
 // écrire de nouvelle entrée d'historique.
 export function restaurerLAdresse(app) {
+  // fenêtre fermée par sa croix ou par Échap : l'historique recule sur la vue déjà affichée, rien à rétablir
+  if (app.fenetreRefermee) {
+    app.fenetreRefermee = false;
+    const q = ecrireEtat(app.state, app.props.modele);
+    if (q !== location.search.replace(/^\?/, '')) history.replaceState(null, '', q ? '?' + q : location.pathname);
+    return;
+  }
   app.restauration = true;
   const e = etatDeLAdresse(app);
   // réglages des cartes et de la pyramide que cette adresse n'affiche pas : gardés pour le retour sur leur page (0.89)
@@ -52,12 +59,23 @@ export function suivreLAdresse(app, prevState) {
   if (!changes.length) return;
   const q = ecrireEtat(app.state, app.props.modele);
   if (q === location.search.replace(/^\?/, '')) return;
-  // ouvrir ou fermer un panneau, choisir une rubrique de la fenêtre « i », ou régler la période d'une évolution, ne
+  const adresse = q ? '?' + q : location.pathname, marque = !!(history.state && history.state.fenetre);
+  // fenêtre (version 0.95) : l'ouvrir ajoute une entrée d'historique marquée, pour que le bouton Retour du navigateur la
+  // ferme ; la refermer autrement retire cette entrée ; aller de la fenêtre à une autre vue la remplace
+  if (changes.includes('panneau') && !app.state.parcours && !prevState.parcours) {
+    const seul = changes.every(k => k === 'panneau' || k === 'rubrique');
+    if (!prevState.panneau && app.state.panneau && seul) { history.pushState({ fenetre: true }, '', adresse); return; }
+    if (prevState.panneau && !app.state.panneau && marque) {
+      if (seul) { app.fenetreRefermee = true; history.back(); } else history.replaceState(null, '', adresse);
+      return;
+    }
+  }
+  // changer de fenêtre, choisir une rubrique de la fenêtre « i », ou régler la période d'une évolution, ne
   // crée pas d'entrée d'historique : précédent et suivant parcourent les
   // vues (sélection, niveaux de zoom)
   // les réglages des cartes non plus (0.83)
-  if (changes.every(k => k === 'panneau' || k === 'periode' || k === 'rubrique' || k === 'carteProfessions' || k === 'carteEtablissements' || k === 'pyramide')) history.replaceState(null, '', q ? '?' + q : location.pathname);
-  else history.pushState(null, '', q ? '?' + q : location.pathname);
+  if (changes.every(k => k === 'panneau' || k === 'periode' || k === 'rubrique' || k === 'carteProfessions' || k === 'carteEtablissements' || k === 'pyramide')) history.replaceState(history.state, '', adresse);
+  else history.pushState(null, '', adresse);
 }
 
 // Intégration (version 0.41.0) : adresse de la vue en mode intégrable, et sans (site complet).

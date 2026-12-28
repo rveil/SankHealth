@@ -48,7 +48,14 @@ export function ouverturesDeLEtat(donnees, etat) {
 }
 
 export function allerEtape(app, parcours, i) {
-  const e = etatEtape(app.props.modele, parcours, i, app.state);
+  const e = etatEtape(app.props.modele, parcours, i, app.state), etape = parcours.etapes[i];
+  // la vue « Pathologies » impose une année publiée : l'année d'avant revient à l'étape suivante (version 0.95), comme
+  // au changement de périmètre (choisirPerimetre)
+  if (e.perimetre === 'pathologies') { if (e.year !== app.state.year) app.anneeAvantPathologies = { avant: app.state.year, forcee: e.year }; }
+  else if (app.anneeAvantPathologies) {
+    if (!etape.etat.year && app.state.year === app.anneeAvantPathologies.forcee) e.year = app.anneeAvantPathologies.avant;
+    app.anneeAvantPathologies = null;
+  }
   app.setState({ ...e, ...(avecReperes(parcours) ? ouverturesDeLEtat(app.props.donnees, e) : { menuPartager: false }), repereSuite: false, hoverNode: null, yOver: {}, z: 1, px: 0, py: 0 });
 }
 // Lance une lecture de plusieurs étapes (démo générale ou parcours) depuis la

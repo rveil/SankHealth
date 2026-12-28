@@ -2,6 +2,21 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.95.0 — 28 décembre 2026
+
+Fin des corrections de la revue générale (accord de l’auteur).
+
+- **Bouton Retour du navigateur** : une fenêtre ouverte (Explorer, « i », aide) se ferme d’abord, et la vue reste en place.
+- **Démo** : après l’étape « Pathologies », qui montre 2024, les étapes suivantes retrouvent l’année choisie.
+- **Statuts** : dans « Professionnels », tout est « Estimé », y compris les transports et l’optique, car la part des recettes qui rémunère les professionnels est toujours une hypothèse ; le partage d’un bloc au prorata des financeurs passe de « Calculé » à « Estimé ». Pour 2025, les deux étapes de cette vue sont notées comme reprenant les données d’une autre année.
+- **Infirmiers** : la fiche explique pourquoi leur montant est plus élevé dans « Pathologies » et dans les honoraires de l’Assurance Maladie : les soins de longue durée ne sont pas dans la CSBM.
+- **Fourchettes** : une décimale de plus quand les deux bornes s’écrivaient pareil.
+- **Explorer** : l’année d’une pathologie est indiquée quand elle diffère de celle de la vue ; trois questions nouvelles, sur la rémunération des infirmiers, les déserts médicaux et le financement des établissements ; nouveau thème « Métiers et territoires ».
+- **Petits écrans d’ordinateur** : en comparaison d’années, les limites se replient derrière « Limites » ; l’indication « Faites glisser… » devient une pastille qui s’efface.
+- **Impression d’une comparaison** : une seule échelle de couleurs, légende entière.
+- **Tests** : 1 042.
+- **À valider par l’auteur** : rien pour cette version. Voix des plans 9 et 10 de la vidéo à enregistrer.
+
 ## 0.94.0 — 28 décembre 2026
 
 Corrections issues de la revue générale du site, avant le tournage de la vidéo (accord de l’auteur).

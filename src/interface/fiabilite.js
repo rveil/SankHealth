@@ -24,7 +24,7 @@ export function BarresFiabilite({ app, perimetre, niveau = 3 }) {
   const { modele, donnees } = app.props, l = fiabiliteParAnnee(modele, donnees, perimetre);
   if (!l.length) return null;
   const T = donnees.textes.fiabilite, t = l.map(f => textesFiabilite(donnees, f));
-  const presentes = PARTS_FIABILITE.filter((k, i) => i === 0 || l.some(f => f.etapes.some(e => e.parts[i].valeur > 0)));
+  const presentes = PARTS_FIABILITE.filter((k, i) => l.some(f => f.etapes.some(e => e.parts[i].valeur > 0)));
   return html`<section class="hf-fiabilite" data-fiabilite=${perimetre} aria-label=${T.rubrique}>
     <${'h' + niveau} class="rubrique">${T.rubrique}<//>
     <div class="hf-fiabilite-etapes">${t[0].map((e, i) => html`<div class="etape" key=${e.id} data-etape=${e.id}>
