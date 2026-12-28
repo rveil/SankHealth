@@ -16,7 +16,7 @@ import { Component } from 'preact';
 import { html } from './html.js';
 import { amontCsbm } from '../etat.js';
 import { fmt, fmtPrecis, fmtFourchette, pct, pctFourchette, fmtEuros, fmtEcart, pctEcart } from '../format.js';
-import { estPerimetre, PREFIXE_PERIMETRE, evolution, evolutionMontree, rang, parFinanceur, financementAgregat, ratios, montantEntite } from '../perspective.js';
+import { estPerimetre, PREFIXE_PERIMETRE, evolution, evolutionMontree, enAval, rang, parFinanceur, financementAgregat, ratios, montantEntite } from '../perspective.js';
 import { LIBELLES_STATUT } from '../statut.js';
 import { texteDuNoeud } from '../fiches.js';
 import { ficheMetier } from '../professions-vue.js';
@@ -383,7 +383,7 @@ function perspectiveDuNoeud(app, id, base) {
   const fin = parFinanceur(modele, base, id);
   const ev = evolutionMontree(nb) ? evolution(modele, S, id) : null;
   // croissance annuelle moyenne et prix-volume : seulement là où l'évolution est observée
-  const bloc = ev ? evolutionDeLaFiche(modele, donnees, S, id, nb.value) : null;
+  const bloc = ev ? evolutionDeLaFiche(modele, donnees, S, id, nb.value, enAval(nb)) : null;
   const montant = { valeur: nb.value, prov: nb.prov };
   const ra = ratios(donnees, id, montant, S.year);
   const structure = structureFinancement(donnees, id, S.perimetre);

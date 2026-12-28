@@ -311,9 +311,9 @@
           "financement": {
             "par_annee": {
               "2021": {
-                "chu_chr": 0.53069,
-                "ch": 0.732972,
-                "espic": 0.213967,
+                "chu_chr": 0.544016,
+                "ch": 0.751377,
+                "espic": 0.182236,
                 "cliniques": 0.625598,
                 "mg": 0.686002,
                 "ms": 1.051954,
@@ -335,9 +335,9 @@
                 "distrib_dm": 0.681598
               },
               "2022": {
-                "chu_chr": 0.504971,
-                "ch": 0.69745,
-                "espic": 0.203597,
+                "chu_chr": 0.517146,
+                "ch": 0.714266,
+                "espic": 0.174606,
                 "cliniques": 0.604052,
                 "mg": 0.698931,
                 "ms": 1.128631,
@@ -359,9 +359,9 @@
                 "distrib_dm": 0.666203
               },
               "2023": {
-                "chu_chr": 0.565805,
-                "ch": 0.78147,
-                "espic": 0.228124,
+                "chu_chr": 0.573514,
+                "ch": 0.79212,
+                "espic": 0.209765,
                 "cliniques": 0.676588,
                 "mg": 0.669435,
                 "ms": 1.143302,
@@ -383,9 +383,9 @@
                 "distrib_dm": 0.689386
               },
               "2024": {
-                "chu_chr": 0.561895,
-                "ch": 0.776071,
-                "espic": 0.226548,
+                "chu_chr": 0.569968,
+                "ch": 0.787221,
+                "espic": 0.207325,
                 "cliniques": 0.61405,
                 "mg": 0.67346,
                 "ms": 1.207955,
@@ -407,9 +407,9 @@
                 "distrib_dm": 0.687286
               },
               "2025": {
-                "chu_chr": 0.553451,
-                "ch": 0.764409,
-                "espic": 0.223144,
+                "chu_chr": 0.560557,
+                "ch": 0.774223,
+                "espic": 0.206223,
                 "cliniques": 0.724335,
                 "mg": 0.711062,
                 "ms": 1.286048,
@@ -450,9 +450,9 @@
           "financement": {
             "par_annee": {
               "2021": {
-                "chu_chr": 0.08783,
-                "ch": 0.121309,
-                "espic": 0.035412,
+                "chu_chr": 0.090036,
+                "ch": 0.124355,
+                "espic": 0.03016,
                 "cliniques": 0.278138,
                 "mg": 0.302732,
                 "ms": 0.547913,
@@ -474,9 +474,9 @@
                 "distrib_dm": 0.223146
               },
               "2022": {
-                "chu_chr": 0.116102,
-                "ch": 0.160357,
-                "espic": 0.046811,
+                "chu_chr": 0.118902,
+                "ch": 0.164223,
+                "espic": 0.040145,
                 "cliniques": 0.289448,
                 "mg": 0.278236,
                 "ms": 0.496846,
@@ -498,9 +498,9 @@
                 "distrib_dm": 0.240429
               },
               "2023": {
-                "chu_chr": 0.134207,
-                "ch": 0.185362,
-                "espic": 0.05411,
+                "chu_chr": 0.136036,
+                "ch": 0.187888,
+                "espic": 0.049756,
                 "cliniques": 0.270526,
                 "mg": 0.284688,
                 "ms": 0.548577,
@@ -522,9 +522,9 @@
                 "distrib_dm": 0.251561
               },
               "2024": {
-                "chu_chr": 0.13203,
-                "ch": 0.182355,
-                "espic": 0.053232,
+                "chu_chr": 0.133927,
+                "ch": 0.184975,
+                "espic": 0.048716,
                 "cliniques": 0.325116,
                 "mg": 0.292351,
                 "ms": 0.559765,
@@ -546,9 +546,9 @@
                 "distrib_dm": 0.264671
               },
               "2025": {
-                "chu_chr": 0.143177,
-                "ch": 0.197751,
-                "espic": 0.057727,
+                "chu_chr": 0.145015,
+                "ch": 0.20029,
+                "espic": 0.05335,
                 "cliniques": 0.367677,
                 "mg": 0.301612,
                 "ms": 0.595688,
@@ -589,9 +589,9 @@
           "financement": {
             "par_annee": {
               "2021": {
-                "chu_chr": 0.285701,
-                "ch": 0.394599,
-                "espic": 0.11519,
+                "chu_chr": 0.292874,
+                "ch": 0.404508,
+                "espic": 0.098108,
                 "cliniques": 0.540903,
                 "mg": 0.559754,
                 "ms": 0.896994,
@@ -613,9 +613,9 @@
                 "distrib_dm": 0.571014
               },
               "2022": {
-                "chu_chr": 0.338846,
-                "ch": 0.468001,
-                "espic": 0.136617,
+                "chu_chr": 0.347014,
+                "ch": 0.479285,
+                "espic": 0.117165,
                 "cliniques": 0.509795,
                 "mg": 0.520027,
                 "ms": 0.881643,
@@ -637,9 +637,9 @@
                 "distrib_dm": 0.48997
               },
               "2023": {
-                "chu_chr": 0.40233,
-                "ch": 0.555686,
-                "espic": 0.162214,
+                "chu_chr": 0.407813,
+                "ch": 0.563258,
+                "espic": 0.149158,
                 "cliniques": 0.472072,
                 "mg": 0.562821,
                 "ms": 0.959746,
@@ -661,9 +661,9 @@
                 "distrib_dm": 0.510529
               },
               "2024": {
-                "chu_chr": 0.434343,
-                "ch": 0.599901,
-                "espic": 0.175121,
+                "chu_chr": 0.440583,
+                "ch": 0.60852,
+                "espic": 0.160261,
                 "cliniques": 0.637031,
                 "mg": 0.639498,
                 "ms": 1.214311,
@@ -685,9 +685,9 @@
                 "distrib_dm": 0.57299
               },
               "2025": {
-                "chu_chr": 0.454329,
-                "ch": 0.627504,
-                "espic": 0.183178,
+                "chu_chr": 0.460162,
+                "ch": 0.635561,
+                "espic": 0.169289,
                 "cliniques": 0.650138,
                 "mg": 0.681502,
                 "ms": 1.179494,
@@ -1348,7 +1348,8 @@
           "source": "atih_cf_2022",
           "reference": "ATIH, notes d’analyse des comptes financiers 2022 (p. 27 du PDF) et 2021 (p. 21), tableau « Champ complet » de l’annexe 1, colonne « Produits Assurance Maladie » ; voir data/organismes.json, catégories d’établissements.",
           "date_controle": "2026-12-08",
-          "methode": "Poids des CHU et CHR (AP-HP comprise) : part du groupe CHU (ATIH 2022). Les parts sont celles des produits versés par l’assurance maladie (titre 1 des comptes financiers, y compris forfaits et dotations, établissements répondants) ; elles sont appliquées au poste « Soins hospitaliers publics » de la CSBM, qui couvre tous les financeurs et la consommation de soins : les deux champs diffèrent. Fourchette : étendue 2021-2022 de la part du groupe.",
+          "methode": "Poids des CHU et CHR (AP-HP comprise) : part du groupe CHU (ATIH 2022). Les parts sont celles des produits versés par l’assurance maladie (titre 1 des comptes financiers, y compris forfaits et dotations, établissements répondants) ; elles sont appliquées au poste « Soins hospitaliers publics » de la CSBM, qui couvre tous les financeurs et la consommation de soins : les deux champs diffèrent. Fourchette : étendue 2021-2022 de la part du groupe. Chaque année, ce que ne reçoivent pas les établissements privés à but non lucratif, dont la part est publiée, se partage entre CHU et centres hospitaliers selon ces poids (DREES, Les dépenses de santé en 2025 (édition 2026), fiche 08 « Les soins hospitaliers publics », tableau 1 ; extrait sources/drees-fiches/cns-2026-ouvrage-remunerations-extrait.txt).",
+          "parts_annuelles": {"2021": 0.368168, "2022": 0.367809, "2023": 0.364044, "2024": 0.36431, "2025": 0.363761},
           "fourchette": [0.35915, 0.370137],
           "composantes": [
             {
@@ -1366,11 +1367,11 @@
       },
       "financement": {
         "par_annee": {
-          "2021": {"amo": 27.465634, "etat": 0.467158, "amc": 0.904221, "menages": 0.517518},
-          "2022": {"amo": 28.960166, "etat": 0.313214, "amc": 0.959919, "menages": 0.488181},
-          "2023": {"amo": 30.890121, "etat": 0.333655, "amc": 1.102342, "menages": 0.354261},
-          "2024": {"amo": 31.780122, "etat": 0.303957, "amc": 1.128268, "menages": 0.364732},
-          "2025": {"amo": 32.693102, "etat": 0.339341, "amc": 1.150957, "menages": 0.365629}
+          "2021": {"amo": 28.155276, "etat": 0.478888, "amc": 0.926926, "menages": 0.530512},
+          "2022": {"amo": 29.658387, "etat": 0.320766, "amc": 0.983062, "menages": 0.499951},
+          "2023": {"amo": 31.311049, "etat": 0.338201, "amc": 1.117363, "menages": 0.359089},
+          "2024": {"amo": 32.236715, "etat": 0.308324, "amc": 1.144478, "menages": 0.369972},
+          "2025": {"amo": 33.112838, "etat": 0.343698, "amc": 1.165734, "menages": 0.370323}
         },
         "unite": "Md€",
         "annee": null,
@@ -1378,7 +1379,7 @@
         "source": "drees_cns",
         "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p11000 « Soins hospitaliers publics » ; financeurs f110, f120, f200, f300 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
         "date_controle": "2026-12-06",
-        "methode": "Part estimée du poste : 35,9 %, appliquée à chaque financeur et à chaque année (poids relatif, voir « drees.poids ») ; le dernier offreur du groupe reçoit le reste d'arrondi. La somme des offreurs qui se partagent le poste égale exactement le montant publié."
+        "methode": "Part du poste propre à chaque année (de 36,4 % à 36,8 %), appliquée à chaque financeur (voir « drees.poids ») ; le dernier offreur du groupe reçoit le reste d'arrondi. La somme des offreurs qui se partagent le poste égale exactement le montant publié."
       }
     },
     {
@@ -1396,7 +1397,8 @@
           "source": "atih_cf_2022",
           "reference": "ATIH, notes d’analyse des comptes financiers 2022 (p. 27 du PDF) et 2021 (p. 21), tableau « Champ complet » de l’annexe 1, colonne « Produits Assurance Maladie » ; voir data/organismes.json, catégories d’établissements.",
           "date_controle": "2026-12-08",
-          "methode": "Poids des centres hospitaliers : part des centres hospitaliers, toutes tranches de produits (ATIH 2022), qui comprennent les établissements publics que le prototype distinguait sous « autres établissements publics ». Les parts sont celles des produits versés par l’assurance maladie (titre 1 des comptes financiers, y compris forfaits et dotations, établissements répondants) ; elles sont appliquées au poste « Soins hospitaliers publics » de la CSBM, qui couvre tous les financeurs et la consommation de soins : les deux champs diffèrent. Fourchette : étendue 2021-2022 de la part du groupe.",
+          "methode": "Poids des centres hospitaliers : part des centres hospitaliers, toutes tranches de produits (ATIH 2022), qui comprennent les établissements publics que le prototype distinguait sous « autres établissements publics ». Les parts sont celles des produits versés par l’assurance maladie (titre 1 des comptes financiers, y compris forfaits et dotations, établissements répondants) ; elles sont appliquées au poste « Soins hospitaliers publics » de la CSBM, qui couvre tous les financeurs et la consommation de soins : les deux champs diffèrent. Fourchette : étendue 2021-2022 de la part du groupe. Chaque année, ce que ne reçoivent pas les établissements privés à but non lucratif, dont la part est publiée, se partage entre CHU et centres hospitaliers selon ces poids (DREES, Les dépenses de santé en 2025 (édition 2026), fiche 08 « Les soins hospitaliers publics », tableau 1 ; extrait sources/drees-fiches/cns-2026-ouvrage-remunerations-extrait.txt).",
+          "parts_annuelles": {"2021": 0.508502, "2022": 0.508006, "2023": 0.502806, "2024": 0.503173, "2025": 0.502415},
           "fourchette": [0.4952, 0.496046],
           "composantes": [
             {
@@ -1414,11 +1416,11 @@
       },
       "financement": {
         "par_annee": {
-          "2021": {"amo": 37.934617, "etat": 0.645223, "amc": 1.24888, "menages": 0.714778},
-          "2022": {"amo": 39.998815, "etat": 0.432601, "amc": 1.325808, "menages": 0.674259},
-          "2023": {"amo": 42.664405, "etat": 0.460833, "amc": 1.522518, "menages": 0.489294},
-          "2024": {"amo": 43.893645, "etat": 0.419816, "amc": 1.558327, "menages": 0.503755},
-          "2025": {"amo": 45.154622, "etat": 0.468687, "amc": 1.589664, "menages": 0.504994}
+          "2021": {"amo": 38.887177, "etat": 0.661425, "amc": 1.28024, "menages": 0.732727},
+          "2022": {"amo": 40.963213, "etat": 0.443032, "amc": 1.357774, "menages": 0.690516},
+          "2023": {"amo": 43.245825, "etat": 0.467113, "amc": 1.543266, "menages": 0.495962},
+          "2024": {"amo": 44.524292, "etat": 0.425847, "amc": 1.580716, "menages": 0.510993},
+          "2025": {"amo": 45.734387, "etat": 0.474704, "amc": 1.610074, "menages": 0.511478}
         },
         "unite": "Md€",
         "annee": null,
@@ -1426,7 +1428,7 @@
         "source": "drees_cns",
         "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p11000 « Soins hospitaliers publics » ; financeurs f110, f120, f200, f300 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
         "date_controle": "2026-12-06",
-        "methode": "Part estimée du poste : 49,6 %, appliquée à chaque financeur et à chaque année (poids relatif, voir « drees.poids ») ; le dernier offreur du groupe reçoit le reste d'arrondi. La somme des offreurs qui se partagent le poste égale exactement le montant publié."
+        "methode": "Part du poste propre à chaque année (de 50,2 % à 50,9 %), appliquée à chaque financeur (voir « drees.poids ») ; le dernier offreur du groupe reçoit le reste d'arrondi. La somme des offreurs qui se partagent le poste égale exactement le montant publié."
       }
     },
     {
@@ -1445,7 +1447,8 @@
           "source": "atih_cf_2022",
           "reference": "ATIH, notes d’analyse des comptes financiers 2022 (p. 27 du PDF) et 2021 (p. 21), tableau « Champ complet » de l’annexe 1, colonne « Produits Assurance Maladie » ; voir data/organismes.json, catégories d’établissements.",
           "date_controle": "2026-12-08",
-          "methode": "Poids des ESPIC : part des établissements privés à but non lucratif, CLCC compris (ATIH 2022). Les parts sont celles des produits versés par l’assurance maladie (titre 1 des comptes financiers, y compris forfaits et dotations, établissements répondants) ; elles sont appliquées au poste « Soins hospitaliers publics » de la CSBM, qui couvre tous les financeurs et la consommation de soins : les deux champs diffèrent. Fourchette : étendue 2021-2022 de la part du groupe.",
+          "methode": "Poids des ESPIC : part des établissements privés à but non lucratif, CLCC compris (ATIH 2022). Les parts sont celles des produits versés par l’assurance maladie (titre 1 des comptes financiers, y compris forfaits et dotations, établissements répondants) ; elles sont appliquées au poste « Soins hospitaliers publics » de la CSBM, qui couvre tous les financeurs et la consommation de soins : les deux champs diffèrent. Fourchette : étendue 2021-2022 de la part du groupe. Chaque année, le poids est la part publiée des soins en établissements privés à but non lucratif, avant remises (DREES, Les dépenses de santé en 2025 (édition 2026), fiche 08 « Les soins hospitaliers publics », tableau 1 ; extrait sources/drees-fiches/cns-2026-ouvrage-remunerations-extrait.txt).",
+          "parts_annuelles": {"2021": 0.12333, "2022": 0.124186, "2023": 0.13315, "2024": 0.132517, "2025": 0.133824},
           "fourchette": [0.134663, 0.144804],
           "composantes": [
             {
@@ -1463,11 +1466,11 @@
       },
       "financement": {
         "par_annee": {
-          "2021": {"amo": 11.073739, "etat": 0.188351, "amc": 0.364569, "menages": 0.208656},
-          "2022": {"amo": 11.676313, "etat": 0.126284, "amc": 0.387025, "menages": 0.196828},
-          "2023": {"amo": 12.454442, "etat": 0.134524, "amc": 0.444448, "menages": 0.142833},
-          "2024": {"amo": 12.813278, "etat": 0.122551, "amc": 0.454901, "menages": 0.147054},
-          "2025": {"amo": 13.181379, "etat": 0.136817, "amc": 0.464049, "menages": 0.147416}
+          "2021": {"amo": 9.431537, "etat": 0.160419, "amc": 0.310504, "menages": 0.177713},
+          "2022": {"amo": 10.013694, "etat": 0.108301, "amc": 0.331916, "menages": 0.168801},
+          "2023": {"amo": 11.452094, "etat": 0.123698, "amc": 0.408679, "menages": 0.131337},
+          "2024": {"amo": 11.726038, "etat": 0.112153, "amc": 0.416302, "menages": 0.134576},
+          "2025": {"amo": 12.181878, "etat": 0.126443, "amc": 0.428862, "menages": 0.136238}
         },
         "unite": "Md€",
         "annee": null,
@@ -1475,7 +1478,7 @@
         "source": "drees_cns",
         "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p11000 « Soins hospitaliers publics » ; financeurs f110, f120, f200, f300 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
         "date_controle": "2026-12-06",
-        "methode": "Part estimée du poste : 14,5 %, appliquée à chaque financeur et à chaque année (poids relatif, voir « drees.poids ») ; le dernier offreur du groupe reçoit le reste d'arrondi. La somme des offreurs qui se partagent le poste égale exactement le montant publié."
+        "methode": "Part du poste propre à chaque année (de 12,3 % à 13,4 %), appliquée à chaque financeur (voir « drees.poids ») ; le dernier offreur du groupe reçoit le reste d'arrondi. La somme des offreurs qui se partagent le poste égale exactement le montant publié."
       }
     },
     {
@@ -2501,6 +2504,102 @@
     "description": "Vue ONDAM : ONDAM réalisé de l’année et ses sous-objectifs (agregats.json, ondam et ondam_sous_objectifs) ; un seul financeur, les régimes obligatoires d’assurance maladie. Chaque poste d’un sous-objectif est mesuré par son assiette, déduite de la CSBM et non des données de l’assurance maladie : « regroupement » = financement par la Sécurité sociale (financeur amo, poste f110 de la DREES) des offreurs du regroupement, l’année affichée ; « poste_hors_csbm » = montant publié du poste hors CSBM (indemnités journalières : agregats.json, ij), repris tel quel ; « sous_objectif » = le poste reçoit tout le sous-objectif. Depuis la version 0.36.0, le reste du sous-objectif n’est pas réparti : positif, il forme un poste « non rapproché » ; négatif, les postes « regroupement » reçoivent le sous-objectif au prorata de leur assiette et le dépassement est un nœud d’écart de la colonne des financeurs (src/modele.js, buildOndam). Les sous-objectifs « personnes âgées » et « personnes handicapées » sont regroupés, comme dans la ligne « Établissements et services médico-sociaux » des rapports de la Commission des comptes.",
     "financeur": {"libelle": "Régimes obligatoires d’assurance maladie", "court": "Régimes obligatoires"},
     "assiette_financeurs": ["amo"],
+    "postes_publies": {
+      "libelle": "Soins de ville de l’ONDAM, ligne à ligne",
+      "description": "Lignes du tableau de détail des soins de ville de la Commission des comptes de la sécurité sociale (outils/importer-ondam-ville.mjs) et postes du diagramme qui les reçoivent. Une ligne partagée entre plusieurs postes l’est selon leur financement par la Sécurité sociale dans les comptes de la santé (estimé) ; les autres sont reprises telles quelles.",
+      "repartition": {
+        "biologie": "agg_biologie",
+        "transports": "agg_transport",
+        "medicaments": "agg_pharma",
+        "dispositifs": "agg_biens",
+        "honoraires_medicaux": {
+          "agg_med": ["mg", "ms"],
+          "agg_paramed": ["dentistes", "sage_femmes"]
+        },
+        "honoraires_paramedicaux": "agg_paramed"
+      },
+      "calcules": ["medicaments"],
+      "methodes": {
+        "agg_biologie": "Dans la vue ONDAM, montant publié par la Commission des comptes de la sécurité sociale, hors dépenses de crise sanitaire.",
+        "agg_transport": "Dans la vue ONDAM, montant publié par la Commission des comptes de la sécurité sociale, hors dépenses de crise sanitaire.",
+        "agg_pharma": "Dans la vue ONDAM, montant publié par la Commission des comptes de la sécurité sociale : médicaments d’officine et rétrocession hospitalière, nets des remises des laboratoires et de la clause de sauvegarde. Les comptes de la santé comptent les médicaments avant ces remises.",
+        "agg_biens": "Dans la vue ONDAM, montant publié par la Commission des comptes de la sécurité sociale pour les dispositifs médicaux.",
+        "agg_med": "Le total des honoraires médicaux et dentaires, rémunérations forfaitaires comprises, est publié par la Commission des comptes de la sécurité sociale ; il est partagé entre médecins, chirurgiens-dentistes et sages-femmes selon leur financement par la Sécurité sociale dans les comptes de la santé, après déduction des structures d’exercice coordonné. Estimation.",
+        "agg_paramed": "Dans la vue ONDAM, le poste réunit les honoraires paramédicaux et les autres soins de ville, publiés par la Commission des comptes de la sécurité sociale, et la part des chirurgiens-dentistes et des sages-femmes dans les honoraires médicaux et dentaires, estimée d’après les comptes de la santé."
+      },
+      "par_annee": {
+        "2021": {
+          "total": 96.291,
+          "honoraires_medicaux": 26.061,
+          "honoraires_paramedicaux": 14.682,
+          "biologie": 3.668,
+          "transports": 5.186,
+          "medicaments": 22.753,
+          "dispositifs": 8.013,
+          "indemnites": 13.873,
+          "hors_prestations": 2.102
+        },
+        "2022": {
+          "total": 101.009,
+          "honoraires_medicaux": 27.156,
+          "honoraires_paramedicaux": 15.075,
+          "biologie": 3.591,
+          "transports": 5.549,
+          "medicaments": 23.551,
+          "dispositifs": 8.261,
+          "indemnites": 14.969,
+          "hors_prestations": 2.857
+        },
+        "2023": {
+          "total": 104.697,
+          "honoraires_medicaux": 28.374,
+          "honoraires_paramedicaux": 15.767,
+          "biologie": 3.644,
+          "transports": 6.033,
+          "medicaments": 23.836,
+          "dispositifs": 8.63,
+          "indemnites": 15.811,
+          "hors_prestations": 2.602
+        },
+        "2024": {
+          "total": 109.638,
+          "honoraires_medicaux": 29.305,
+          "honoraires_paramedicaux": 16.64,
+          "biologie": 3.456,
+          "transports": 6.28,
+          "medicaments": 25.199,
+          "dispositifs": 8.983,
+          "indemnites": 17.083,
+          "hors_prestations": 2.694
+        },
+        "2025": {
+          "total": 113.681,
+          "honoraires_medicaux": 31.028,
+          "honoraires_paramedicaux": 17.274,
+          "biologie": 3.352,
+          "transports": 6.338,
+          "medicaments": 25.72,
+          "dispositifs": 9.303,
+          "indemnites": 17.913,
+          "hors_prestations": 2.753
+        }
+      },
+      "unite": "Md€",
+      "annee": null,
+      "statut": "officiel",
+      "statut_par_annee": {"2021": "calcule"},
+      "source": "ccss_2026_05",
+      "sources_par_annee": {
+        "2021": "ccss_2023_05",
+        "2022": "ccss_2023_05",
+        "2023": "ccss_2024_05",
+        "2024": "ccss_2025_06",
+        "2025": "ccss_2026_05"
+      },
+      "reference": "Détail des dépenses de soins de ville : rapports de mai 2023 (tableau 3, p. 73 du PDF), mai 2024 (tableau 3, p. 79), juin 2025 (tableau 4, p. 76) et mai 2026 (tableau 3, p. 83) ; constats hors crise sanitaire jusqu’en 2024.",
+      "methode": "Montants publiés. Médicaments (jusqu’en 2024) : produits de santé nets, moins les dispositifs médicaux. 2021 : constat de 2022 ramené à 2021 avec le taux d’évolution publié de chaque ligne ; la somme des lignes retrouve le total calculé de la même façon.",
+      "date_controle": "2026-12-28"
+    },
     "sous_objectifs": [
       {
         "id": "so_ville",
@@ -2597,7 +2696,7 @@
             "methode": "Somme des paiements rattachés à l’exercice (année de soins) et traités de 2021 à 2025 ; dernier exercice : montant traité dans l’année, multiplié par le rapport observé, pour l’exercice précédent, entre le montant connu après un an et le montant traité dans l’année (estimation).",
             "date_controle": "2026-12-08"
           },
-          "methode": "Dans la vue ONDAM, l’assiette du poste prend, pour les maisons de santé et les CPTS, les montants dus par l’Assurance Maladie au titre de l’exercice de leurs accords (181 M€ et 182,4 M€ en 2024 ; dernier exercice estimé pour les deux), au lieu de la part comptée dans la consommation de soins ; les centres de santé gardent leur financement par la Sécurité sociale dans la CSBM. La différence est prise sur le poste « Soins de ville hors CSBM », sans toucher aux autres postes."
+          "methode": "Dans la vue ONDAM, l’assiette du poste prend, pour les maisons de santé et les CPTS, les montants dus par l’Assurance Maladie au titre de l’exercice de leurs accords (181 M€ et 182,4 M€ en 2024 ; dernier exercice estimé pour les deux), au lieu de la part comptée dans la consommation de soins ; les centres de santé gardent leur financement par la Sécurité sociale dans la CSBM. La différence est prise sur les honoraires des autres praticiens, dont le total est publié."
         }
       },
       {
@@ -4495,11 +4594,11 @@
             "description": "Séjours de médecine, chirurgie, obstétrique, payés par groupe homogène de séjours (tarification à l’activité), hospitalisation à domicile (groupes homogènes de tarifs) et séances de dialyse, suppléments et sécurisation modulée à l’activité compris.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 12.572942, "etat": 0, "amc": 0, "menages": 0},
-                "2022": {"amo": 13.199217, "etat": 0, "amc": 0, "menages": 0},
-                "2023": {"amo": 14.021533, "etat": 0, "amc": 0, "menages": 0},
-                "2024": {"amo": 15.060566, "etat": 0, "amc": 0, "menages": 0},
-                "2025": {"amo": 15.357607, "etat": 0, "amc": 0, "menages": 0}
+                "2021": {"amo": 12.906652, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 13.535603, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 14.2235, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 15.28929, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 15.566029, "etat": 0, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
@@ -4521,11 +4620,11 @@
             "description": "Consultations et actes réalisés à l’hôpital sans hospitalisation, facturés à l’acte, y compris les passages aux urgences non suivis d’hospitalisation.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 1.61615, "etat": 0, "amc": 0, "menages": 0},
-                "2022": {"amo": 1.67983, "etat": 0, "amc": 0, "menages": 0},
-                "2023": {"amo": 1.767754, "etat": 0, "amc": 0, "menages": 0},
-                "2024": {"amo": 1.917429, "etat": 0, "amc": 0, "menages": 0},
-                "2025": {"amo": 1.94972, "etat": 0, "amc": 0, "menages": 0}
+                "2021": {"amo": 1.659046, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 1.722641, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 1.793217, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 1.946549, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 1.97618, "etat": 0, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
@@ -4547,11 +4646,11 @@
             "description": "Médicaments et dispositifs médicaux de la liste en sus, remboursés en plus du GHS, nets des remises conventionnelles et d’accès dérogatoire versées par les laboratoires.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 1.64726, "etat": 0, "amc": 0, "menages": 0},
-                "2022": {"amo": 1.797355, "etat": 0, "amc": 0, "menages": 0},
-                "2023": {"amo": 1.976996, "etat": 0, "amc": 0, "menages": 0},
-                "2024": {"amo": 2.061869, "etat": 0, "amc": 0, "menages": 0},
-                "2025": {"amo": 2.054235, "etat": 0, "amc": 0, "menages": 0}
+                "2021": {"amo": 1.690981, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 1.843162, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 2.005473, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 2.093183, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 2.082113, "etat": 0, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
@@ -4573,11 +4672,11 @@
             "description": "Dotations finançant les missions d’intérêt général (dont l’enseignement, la recherche, le rôle de recours et l’innovation : MERRI) et les aides à la contractualisation, en médecine, chirurgie, obstétrique.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 4.468498, "etat": 0, "amc": 0, "menages": 0},
-                "2022": {"amo": 4.53747, "etat": 0, "amc": 0, "menages": 0},
-                "2023": {"amo": 4.667402, "etat": 0, "amc": 0, "menages": 0},
-                "2024": {"amo": 4.002934, "etat": 0, "amc": 0, "menages": 0},
-                "2025": {"amo": 4.348244, "etat": 0, "amc": 0, "menages": 0}
+                "2021": {"amo": 4.547752, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 4.613271, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 4.710615, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 4.037675, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 4.383306, "etat": 0, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
@@ -4586,7 +4685,7 @@
               "reports": {"2022": "moyenne de 2021 et de 2023"},
               "reference": "PLACSS 2025, annexe 3, tableau 7, p. 14 du PDF (2024 et 2025) ; PLFSS 2027, annexe 6, p. 19 et 20 du PDF (2025) ; PLFSS 2026, annexe 6, p. 20 à 22 du PDF (2024) ; PLFSS 2025, annexe 6, p. 16, 19 et 21 du PDF (2023) ; rapport IGAS-IGF de septembre 2025, annexe I, tableau 8, p. 116 du PDF (2021) ; comptes de la santé 2026, cliniques privées (fiche 9, jeu cns_financement) ; PLFSS 2027, annexe 6, classeur de données, feuille « Détail des MIG », dotation socle 2024 ; Académie nationale de médecine, Bull Acad Natl Med 2024, tableau 1, p. 3 du PDF.",
               "date_controle": "2026-12-28",
-              "methode": "Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG, dotation socle des MERRI exclue, chaque année : 11,5 % en 2021, 10,9 % en 2022, 10,3 % en 2023, 7,6 % en 2024, 8,4 % en 2025. Elle est appliquée au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèse : même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant dans le secteur ex-DG en 2024 : 8,34 Md€, sur un total de 85,1 Md€. Ce que le montant comprend : missions d’intérêt général et aides à la contractualisation MCO (en 2025, dotations « objectifs de santé publique » et « missions spécifiques »), moins la part estimée des cliniques ; 2021 : évolution du compte 73118. 2022 : moyenne de 2021 et de 2023, faute de source publiée (la part de la psychiatrie qui en résulte est celle de la dotation publiée pour 2022). Les sources changent d’une année à l’autre : une évolution de quelques points d’un mode entre 2023 et 2024 peut en venir. S’y ajoute la dotation socle des MERRI de l’offreur (CHR/U) : 81,8 % de la dotation socle en 2023 (Académie nationale de médecine, 2024, tableau 1, d’après la première circulaire budgétaire ; service de santé des armées exclu), appliqués à la dotation socle de 2024 (2 016,7 M€, classeur de l’annexe 6 du PLFSS 2027) rapportée au total ex-DG, puis au financement Sécurité sociale des trois offreurs, chaque année : 1,72 Md€ en 2024. Part du mode dans le financement Sécurité sociale de l’offreur en 2024 : 12,6 %. Pour mémoire, 73 % des MERRI allaient aux CHU en 2016 selon la Cour des comptes.",
+              "methode": "Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG, dotation socle des MERRI exclue, chaque année : 11,5 % en 2021, 10,9 % en 2022, 10,3 % en 2023, 7,6 % en 2024, 8,4 % en 2025. Elle est appliquée au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèse : même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant dans le secteur ex-DG en 2024 : 8,34 Md€, sur un total de 85,1 Md€. Ce que le montant comprend : missions d’intérêt général et aides à la contractualisation MCO (en 2025, dotations « objectifs de santé publique » et « missions spécifiques »), moins la part estimée des cliniques ; 2021 : évolution du compte 73118. 2022 : moyenne de 2021 et de 2023, faute de source publiée (la part de la psychiatrie qui en résulte est celle de la dotation publiée pour 2022). Les sources changent d’une année à l’autre : une évolution de quelques points d’un mode entre 2023 et 2024 peut en venir. S’y ajoute la dotation socle des MERRI de l’offreur (CHR/U) : 81,8 % de la dotation socle en 2023 (Académie nationale de médecine, 2024, tableau 1, d’après la première circulaire budgétaire ; service de santé des armées exclu), appliqués à la dotation socle de 2024 (2 016,7 M€, classeur de l’annexe 6 du PLFSS 2027) rapportée au total ex-DG, puis au financement Sécurité sociale des trois offreurs, chaque année : 1,72 Md€ en 2024. Part du mode dans le financement Sécurité sociale de l’offreur en 2024 : 12,5 %. Pour mémoire, 73 % des MERRI allaient aux CHU en 2016 selon la Cour des comptes.",
               "sources_complementaires": [
                 "plfss_2027_annexe6",
                 "plfss_2026_annexe6",
@@ -4606,11 +4705,11 @@
             "description": "Dotation populationnelle et compartiment qualité du financement des structures de médecine d’urgence (réforme de 2021).",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 0.821907, "etat": 0, "amc": 0, "menages": 0},
-                "2022": {"amo": 0.932904, "etat": 0, "amc": 0, "menages": 0},
-                "2023": {"amo": 1.06069, "etat": 0, "amc": 0, "menages": 0},
-                "2024": {"amo": 1.135334, "etat": 0, "amc": 0, "menages": 0},
-                "2025": {"amo": 1.166143, "etat": 0, "amc": 0, "menages": 0}
+                "2021": {"amo": 0.843722, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 0.956679, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 1.075968, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 1.152576, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 1.181969, "etat": 0, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
@@ -4632,11 +4731,11 @@
             "description": "Forfaits annuels (coordination des prélèvements et greffes, activités isolées, maladie rénale chronique) et dotation annuelle de financement des établissements MCO des outre-mer.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 0.134546, "etat": 0, "amc": 0, "menages": 0},
-                "2022": {"amo": 0.152716, "etat": 0, "amc": 0, "menages": 0},
-                "2023": {"amo": 0.173635, "etat": 0, "amc": 0, "menages": 0},
-                "2024": {"amo": 0.208, "etat": 0, "amc": 0, "menages": 0},
-                "2025": {"amo": 0.214583, "etat": 0, "amc": 0, "menages": 0}
+                "2021": {"amo": 0.138117, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 0.156608, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 0.176136, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 0.211158, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 0.217495, "etat": 0, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
@@ -4658,11 +4757,11 @@
             "description": "Dotation versée selon les résultats des établissements en matière de qualité et de sécurité des soins, en MCO, SMR et psychiatrie.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 0.176715, "etat": 0, "amc": 0, "menages": 0},
-                "2022": {"amo": 0.20058, "etat": 0, "amc": 0, "menages": 0},
-                "2023": {"amo": 0.228055, "etat": 0, "amc": 0, "menages": 0},
-                "2024": {"amo": 0.229248, "etat": 0, "amc": 0, "menages": 0},
-                "2025": {"amo": 0.229501, "etat": 0, "amc": 0, "menages": 0}
+                "2021": {"amo": 0.181406, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 0.205692, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 0.23134, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 0.232729, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 0.232615, "etat": 0, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
@@ -4684,11 +4783,11 @@
             "description": "Financement mixte des soins médicaux et de réadaptation depuis juillet 2023 : séjours (environ la moitié), dotation populationnelle, plateaux techniques spécialisés et MIGAC.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 2.576358, "etat": 0, "amc": 0, "menages": 0},
-                "2022": {"amo": 2.761211, "etat": 0, "amc": 0, "menages": 0},
-                "2023": {"amo": 2.98944, "etat": 0, "amc": 0, "menages": 0},
-                "2024": {"amo": 2.981789, "etat": 0, "amc": 0, "menages": 0},
-                "2025": {"amo": 3.093189, "etat": 0, "amc": 0, "menages": 0}
+                "2021": {"amo": 2.64474, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 2.831581, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 3.032501, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 3.027074, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 3.135168, "etat": 0, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
@@ -4710,11 +4809,11 @@
             "description": "Dotations de psychiatrie du modèle de financement de 2022 : dotation populationnelle, dotation à la file active, nouvelles activités, activités spécifiques, recherche, transformation.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 3.451258, "etat": 0, "amc": 0, "menages": 0},
-                "2022": {"amo": 3.698883, "etat": 0, "amc": 0, "menages": 0},
-                "2023": {"amo": 4.004616, "etat": 0, "amc": 0, "menages": 0},
-                "2024": {"amo": 4.182953, "etat": 0, "amc": 0, "menages": 0},
-                "2025": {"amo": 4.27988, "etat": 0, "amc": 0, "menages": 0}
+                "2021": {"amo": 3.54286, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 3.79315, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 4.062299, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 4.246481, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 4.337963, "etat": 0, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
@@ -4736,11 +4835,11 @@
             "description": "Part des soins hospitaliers publics financée par l’État et les collectivités locales dans les comptes de la santé (financeur « administrations publiques centrales et locales »), sans ventilation par mode.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 0, "etat": 0.467158, "amc": 0, "menages": 0},
-                "2022": {"amo": 0, "etat": 0.313214, "amc": 0, "menages": 0},
-                "2023": {"amo": 0, "etat": 0.333655, "amc": 0, "menages": 0},
-                "2024": {"amo": 0, "etat": 0.303957, "amc": 0, "menages": 0},
-                "2025": {"amo": 0, "etat": 0.339341, "amc": 0, "menages": 0}
+                "2021": {"amo": 0, "etat": 0.478888, "amc": 0, "menages": 0},
+                "2022": {"amo": 0, "etat": 0.320766, "amc": 0, "menages": 0},
+                "2023": {"amo": 0, "etat": 0.338201, "amc": 0, "menages": 0},
+                "2024": {"amo": 0, "etat": 0.308324, "amc": 0, "menages": 0},
+                "2025": {"amo": 0, "etat": 0.343698, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
@@ -4760,11 +4859,11 @@
             "description": "Part des soins hospitaliers publics payée par les organismes complémentaires et les ménages : ticket modérateur, forfait journalier hospitalier, participations forfaitaires, prestations pour exigence particulière.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 0, "etat": 0, "amc": 0.904221, "menages": 0.517518},
-                "2022": {"amo": 0, "etat": 0, "amc": 0.959919, "menages": 0.488181},
-                "2023": {"amo": 0, "etat": 0, "amc": 1.102342, "menages": 0.354261},
-                "2024": {"amo": 0, "etat": 0, "amc": 1.128268, "menages": 0.364732},
-                "2025": {"amo": 0, "etat": 0, "amc": 1.150957, "menages": 0.365629}
+                "2021": {"amo": 0, "etat": 0, "amc": 0.926926, "menages": 0.530512},
+                "2022": {"amo": 0, "etat": 0, "amc": 0.983062, "menages": 0.499951},
+                "2023": {"amo": 0, "etat": 0, "amc": 1.117363, "menages": 0.359089},
+                "2024": {"amo": 0, "etat": 0, "amc": 1.144478, "menages": 0.369972},
+                "2025": {"amo": 0, "etat": 0, "amc": 1.165734, "menages": 0.370323}
               },
               "unite": "Md€",
               "annee": null,
@@ -4817,11 +4916,11 @@
             "description": "Séjours de médecine, chirurgie, obstétrique, payés par groupe homogène de séjours (tarification à l’activité), hospitalisation à domicile (groupes homogènes de tarifs) et séances de dialyse, suppléments et sécurisation modulée à l’activité compris.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 18.297749, "etat": 0, "amc": 0, "menages": 0},
-                "2022": {"amo": 19.209184, "etat": 0, "amc": 0, "menages": 0},
-                "2023": {"amo": 20.405922, "etat": 0, "amc": 0, "menages": 0},
-                "2024": {"amo": 21.918056, "etat": 0, "amc": 0, "menages": 0},
-                "2025": {"amo": 22.350349, "etat": 0, "amc": 0, "menages": 0}
+                "2021": {"amo": 18.758682, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 19.673808, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 20.684897, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 22.233971, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 22.638233, "etat": 0, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
@@ -4843,11 +4942,11 @@
             "description": "Consultations et actes réalisés à l’hôpital sans hospitalisation, facturés à l’acte, y compris les passages aux urgences non suivis d’hospitalisation.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 2.352028, "etat": 0, "amc": 0, "menages": 0},
-                "2022": {"amo": 2.444703, "etat": 0, "amc": 0, "menages": 0},
-                "2023": {"amo": 2.572661, "etat": 0, "amc": 0, "menages": 0},
-                "2024": {"amo": 2.790487, "etat": 0, "amc": 0, "menages": 0},
-                "2025": {"amo": 2.837482, "etat": 0, "amc": 0, "menages": 0}
+                "2021": {"amo": 2.411277, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 2.503834, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 2.607833, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 2.830707, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 2.87403, "etat": 0, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
@@ -4869,11 +4968,11 @@
             "description": "Médicaments et dispositifs médicaux de la liste en sus, remboursés en plus du GHS, nets des remises conventionnelles et d’accès dérogatoire versées par les laboratoires.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 2.397303, "etat": 0, "amc": 0, "menages": 0},
-                "2022": {"amo": 2.615741, "etat": 0, "amc": 0, "menages": 0},
-                "2023": {"amo": 2.877176, "etat": 0, "amc": 0, "menages": 0},
-                "2024": {"amo": 3.000695, "etat": 0, "amc": 0, "menages": 0},
-                "2025": {"amo": 2.989584, "etat": 0, "amc": 0, "menages": 0}
+                "2021": {"amo": 2.457692, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 2.679009, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 2.916511, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 3.043945, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 3.028092, "etat": 0, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
@@ -4895,11 +4994,11 @@
             "description": "Dotations finançant les missions d’intérêt général (dont l’enseignement, la recherche, le rôle de recours et l’innovation : MERRI) et les aides à la contractualisation, en médecine, chirurgie, obstétrique.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 4.466252, "etat": 0, "amc": 0, "menages": 0},
-                "2022": {"amo": 4.455793, "etat": 0, "amc": 0, "menages": 0},
-                "2023": {"amo": 4.50176, "etat": 0, "amc": 0, "menages": 0},
-                "2024": {"amo": 3.468738, "etat": 0, "amc": 0, "menages": 0},
-                "2025": {"amo": 3.903569, "etat": 0, "amc": 0, "menages": 0}
+                "2021": {"amo": 4.57572, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 4.560491, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 4.561449, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 3.516722, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 3.951999, "etat": 0, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
@@ -4928,11 +5027,11 @@
             "description": "Dotation populationnelle et compartiment qualité du financement des structures de médecine d’urgence (réforme de 2021).",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 1.196144, "etat": 0, "amc": 0, "menages": 0},
-                "2022": {"amo": 1.35768, "etat": 0, "amc": 0, "menages": 0},
-                "2023": {"amo": 1.543651, "etat": 0, "amc": 0, "menages": 0},
-                "2024": {"amo": 1.652282, "etat": 0, "amc": 0, "menages": 0},
-                "2025": {"amo": 1.69712, "etat": 0, "amc": 0, "menages": 0}
+                "2021": {"amo": 1.226276, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 1.390519, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 1.564755, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 1.676097, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 1.718979, "etat": 0, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
@@ -4954,11 +5053,11 @@
             "description": "Forfaits annuels (coordination des prélèvements et greffes, activités isolées, maladie rénale chronique) et dotation annuelle de financement des établissements MCO des outre-mer.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 0.195808, "etat": 0, "amc": 0, "menages": 0},
-                "2022": {"amo": 0.222252, "etat": 0, "amc": 0, "menages": 0},
-                "2023": {"amo": 0.252695, "etat": 0, "amc": 0, "menages": 0},
-                "2024": {"amo": 0.302707, "etat": 0, "amc": 0, "menages": 0},
-                "2025": {"amo": 0.312288, "etat": 0, "amc": 0, "menages": 0}
+                "2021": {"amo": 0.200741, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 0.227628, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 0.25615, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 0.307071, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 0.31631, "etat": 0, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
@@ -4980,11 +5079,11 @@
             "description": "Dotation versée selon les résultats des établissements en matière de qualité et de sécurité des soins, en MCO, SMR et psychiatrie.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 0.257179, "etat": 0, "amc": 0, "menages": 0},
-                "2022": {"amo": 0.29191, "etat": 0, "amc": 0, "menages": 0},
-                "2023": {"amo": 0.331895, "etat": 0, "amc": 0, "menages": 0},
-                "2024": {"amo": 0.33363, "etat": 0, "amc": 0, "menages": 0},
-                "2025": {"amo": 0.333999, "etat": 0, "amc": 0, "menages": 0}
+                "2021": {"amo": 0.263657, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 0.29897, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 0.336432, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 0.338439, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 0.338301, "etat": 0, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
@@ -5006,11 +5105,11 @@
             "description": "Financement mixte des soins médicaux et de réadaptation depuis juillet 2023 : séjours (environ la moitié), dotation populationnelle, plateaux techniques spécialisés et MIGAC.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 3.749445, "etat": 0, "amc": 0, "menages": 0},
-                "2022": {"amo": 4.018466, "etat": 0, "amc": 0, "menages": 0},
-                "2023": {"amo": 4.350615, "etat": 0, "amc": 0, "menages": 0},
-                "2024": {"amo": 4.33948, "etat": 0, "amc": 0, "menages": 0},
-                "2025": {"amo": 4.501604, "etat": 0, "amc": 0, "menages": 0}
+                "2021": {"amo": 3.843896, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 4.115663, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 4.410093, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 4.402027, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 4.559587, "etat": 0, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
@@ -5032,11 +5131,11 @@
             "description": "Dotations de psychiatrie du modèle de financement de 2022 : dotation populationnelle, dotation à la file active, nouvelles activités, activités spécifiques, recherche, transformation.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 5.022709, "etat": 0, "amc": 0, "menages": 0},
-                "2022": {"amo": 5.383086, "etat": 0, "amc": 0, "menages": 0},
-                "2023": {"amo": 5.82803, "etat": 0, "amc": 0, "menages": 0},
-                "2024": {"amo": 6.08757, "etat": 0, "amc": 0, "menages": 0},
-                "2025": {"amo": 6.228627, "etat": 0, "amc": 0, "menages": 0}
+                "2021": {"amo": 5.149236, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 5.513291, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 5.907705, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 6.175313, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 6.308856, "etat": 0, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
@@ -5058,11 +5157,11 @@
             "description": "Part des soins hospitaliers publics financée par l’État et les collectivités locales dans les comptes de la santé (financeur « administrations publiques centrales et locales »), sans ventilation par mode.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 0, "etat": 0.645223, "amc": 0, "menages": 0},
-                "2022": {"amo": 0, "etat": 0.432601, "amc": 0, "menages": 0},
-                "2023": {"amo": 0, "etat": 0.460833, "amc": 0, "menages": 0},
-                "2024": {"amo": 0, "etat": 0.419816, "amc": 0, "menages": 0},
-                "2025": {"amo": 0, "etat": 0.468687, "amc": 0, "menages": 0}
+                "2021": {"amo": 0, "etat": 0.661425, "amc": 0, "menages": 0},
+                "2022": {"amo": 0, "etat": 0.443032, "amc": 0, "menages": 0},
+                "2023": {"amo": 0, "etat": 0.467113, "amc": 0, "menages": 0},
+                "2024": {"amo": 0, "etat": 0.425847, "amc": 0, "menages": 0},
+                "2025": {"amo": 0, "etat": 0.474704, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
@@ -5082,11 +5181,11 @@
             "description": "Part des soins hospitaliers publics payée par les organismes complémentaires et les ménages : ticket modérateur, forfait journalier hospitalier, participations forfaitaires, prestations pour exigence particulière.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 0, "etat": 0, "amc": 1.24888, "menages": 0.714778},
-                "2022": {"amo": 0, "etat": 0, "amc": 1.325808, "menages": 0.674259},
-                "2023": {"amo": 0, "etat": 0, "amc": 1.522518, "menages": 0.489294},
-                "2024": {"amo": 0, "etat": 0, "amc": 1.558327, "menages": 0.503755},
-                "2025": {"amo": 0, "etat": 0, "amc": 1.589664, "menages": 0.504994}
+                "2021": {"amo": 0, "etat": 0, "amc": 1.28024, "menages": 0.732727},
+                "2022": {"amo": 0, "etat": 0, "amc": 1.357774, "menages": 0.690516},
+                "2023": {"amo": 0, "etat": 0, "amc": 1.543266, "menages": 0.495962},
+                "2024": {"amo": 0, "etat": 0, "amc": 1.580716, "menages": 0.510993},
+                "2025": {"amo": 0, "etat": 0, "amc": 1.610074, "menages": 0.511478}
               },
               "unite": "Md€",
               "annee": null,
@@ -5139,11 +5238,11 @@
             "description": "Séjours de médecine, chirurgie, obstétrique, payés par groupe homogène de séjours (tarification à l’activité), hospitalisation à domicile (groupes homogènes de tarifs) et séances de dialyse, suppléments et sécurisation modulée à l’activité compris.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 5.257618, "etat": 0, "amc": 0, "menages": 0},
-                "2022": {"amo": 5.519508, "etat": 0, "amc": 0, "menages": 0},
-                "2023": {"amo": 5.863374, "etat": 0, "amc": 0, "menages": 0},
-                "2024": {"amo": 6.297866, "etat": 0, "amc": 0, "menages": 0},
-                "2025": {"amo": 6.422081, "etat": 0, "amc": 0, "menages": 0}
+                "2021": {"amo": 4.462975, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 4.718498, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 5.382432, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 5.753227, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 5.925776, "etat": 0, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
@@ -5165,11 +5264,11 @@
             "description": "Consultations et actes réalisés à l’hôpital sans hospitalisation, facturés à l’acte, y compris les passages aux urgences non suivis d’hospitalisation.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 0.675824, "etat": 0, "amc": 0, "menages": 0},
-                "2022": {"amo": 0.702453, "etat": 0, "amc": 0, "menages": 0},
-                "2023": {"amo": 0.73922, "etat": 0, "amc": 0, "menages": 0},
-                "2024": {"amo": 0.80181, "etat": 0, "amc": 0, "menages": 0},
-                "2025": {"amo": 0.815313, "etat": 0, "amc": 0, "menages": 0}
+                "2021": {"amo": 0.57368, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 0.600511, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 0.678586, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 0.732469, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 0.752305, "etat": 0, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
@@ -5191,11 +5290,11 @@
             "description": "Médicaments et dispositifs médicaux de la liste en sus, remboursés en plus du GHS, nets des remises conventionnelles et d’accès dérogatoire versées par les laboratoires.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 0.688833, "etat": 0, "amc": 0, "menages": 0},
-                "2022": {"amo": 0.751599, "etat": 0, "amc": 0, "menages": 0},
-                "2023": {"amo": 0.826719, "etat": 0, "amc": 0, "menages": 0},
-                "2024": {"amo": 0.86221, "etat": 0, "amc": 0, "menages": 0},
-                "2025": {"amo": 0.859018, "etat": 0, "amc": 0, "menages": 0}
+                "2021": {"amo": 0.584722, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 0.642524, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 0.758907, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 0.787646, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 0.792632, "etat": 0, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
@@ -5217,11 +5316,11 @@
             "description": "Dotations finançant les missions d’intérêt général (dont l’enseignement, la recherche, le rôle de recours et l’innovation : MERRI) et les aides à la contractualisation, en médecine, chirurgie, obstétrique.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 1.457043, "etat": 0, "amc": 0, "menages": 0},
-                "2022": {"amo": 1.463491, "etat": 0, "amc": 0, "menages": 0},
-                "2023": {"amo": 1.488907, "etat": 0, "amc": 0, "menages": 0},
-                "2024": {"amo": 1.19771, "etat": 0, "amc": 0, "menages": 0},
-                "2025": {"amo": 1.328428, "etat": 0, "amc": 0, "menages": 0}
+                "2021": {"amo": 1.268321, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 1.282992, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 1.386004, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 1.114985, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 1.244936, "etat": 0, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
@@ -5230,7 +5329,7 @@
               "reports": {"2022": "moyenne de 2021 et de 2023"},
               "reference": "PLACSS 2025, annexe 3, tableau 7, p. 14 du PDF (2024 et 2025) ; PLFSS 2027, annexe 6, p. 19 et 20 du PDF (2025) ; PLFSS 2026, annexe 6, p. 20 à 22 du PDF (2024) ; PLFSS 2025, annexe 6, p. 16, 19 et 21 du PDF (2023) ; rapport IGAS-IGF de septembre 2025, annexe I, tableau 8, p. 116 du PDF (2021) ; comptes de la santé 2026, cliniques privées (fiche 9, jeu cns_financement) ; PLFSS 2027, annexe 6, classeur de données, feuille « Détail des MIG », dotation socle 2024 ; Académie nationale de médecine, Bull Acad Natl Med 2024, tableau 1, p. 3 du PDF.",
               "date_controle": "2026-12-28",
-              "methode": "Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG, dotation socle des MERRI exclue, chaque année : 11,5 % en 2021, 10,9 % en 2022, 10,3 % en 2023, 7,6 % en 2024, 8,4 % en 2025. Elle est appliquée au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèse : même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant dans le secteur ex-DG en 2024 : 8,34 Md€, sur un total de 85,1 Md€. Ce que le montant comprend : missions d’intérêt général et aides à la contractualisation MCO (en 2025, dotations « objectifs de santé publique » et « missions spécifiques »), moins la part estimée des cliniques ; 2021 : évolution du compte 73118. 2022 : moyenne de 2021 et de 2023, faute de source publiée (la part de la psychiatrie qui en résulte est celle de la dotation publiée pour 2022). Les sources changent d’une année à l’autre : une évolution de quelques points d’un mode entre 2023 et 2024 peut en venir. S’y ajoute la dotation socle des MERRI de l’offreur (CLCC, EBNL) : 11,5 % de la dotation socle en 2023 (Académie nationale de médecine, 2024, tableau 1, d’après la première circulaire budgétaire ; service de santé des armées exclu), appliqués à la dotation socle de 2024 (2 016,7 M€, classeur de l’annexe 6 du PLFSS 2027) rapportée au total ex-DG, puis au financement Sécurité sociale des trois offreurs, chaque année : 0,24 Md€ en 2024. Part du mode dans le financement Sécurité sociale de l’offreur en 2024 : 9,3 %. Pour mémoire, 73 % des MERRI allaient aux CHU en 2016 selon la Cour des comptes.",
+              "methode": "Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG, dotation socle des MERRI exclue, chaque année : 11,5 % en 2021, 10,9 % en 2022, 10,3 % en 2023, 7,6 % en 2024, 8,4 % en 2025. Elle est appliquée au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèse : même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant dans le secteur ex-DG en 2024 : 8,34 Md€, sur un total de 85,1 Md€. Ce que le montant comprend : missions d’intérêt général et aides à la contractualisation MCO (en 2025, dotations « objectifs de santé publique » et « missions spécifiques »), moins la part estimée des cliniques ; 2021 : évolution du compte 73118. 2022 : moyenne de 2021 et de 2023, faute de source publiée (la part de la psychiatrie qui en résulte est celle de la dotation publiée pour 2022). Les sources changent d’une année à l’autre : une évolution de quelques points d’un mode entre 2023 et 2024 peut en venir. S’y ajoute la dotation socle des MERRI de l’offreur (CLCC, EBNL) : 11,5 % de la dotation socle en 2023 (Académie nationale de médecine, 2024, tableau 1, d’après la première circulaire budgétaire ; service de santé des armées exclu), appliqués à la dotation socle de 2024 (2 016,7 M€, classeur de l’annexe 6 du PLFSS 2027) rapportée au total ex-DG, puis au financement Sécurité sociale des trois offreurs, chaque année : 0,24 Md€ en 2024. Part du mode dans le financement Sécurité sociale de l’offreur en 2024 : 9,5 %. Pour mémoire, 73 % des MERRI allaient aux CHU en 2016 selon la Cour des comptes.",
               "sources_complementaires": [
                 "plfss_2027_annexe6",
                 "plfss_2026_annexe6",
@@ -5250,11 +5349,11 @@
             "description": "Dotation populationnelle et compartiment qualité du financement des structures de médecine d’urgence (réforme de 2021).",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 0.343696, "etat": 0, "amc": 0, "menages": 0},
-                "2022": {"amo": 0.390112, "etat": 0, "amc": 0, "menages": 0},
-                "2023": {"amo": 0.443548, "etat": 0, "amc": 0, "menages": 0},
-                "2024": {"amo": 0.474762, "etat": 0, "amc": 0, "menages": 0},
-                "2025": {"amo": 0.487645, "etat": 0, "amc": 0, "menages": 0}
+                "2021": {"amo": 0.29175, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 0.333497, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 0.407166, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 0.433704, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 0.449959, "etat": 0, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
@@ -5276,11 +5375,11 @@
             "description": "Forfaits annuels (coordination des prélèvements et greffes, activités isolées, maladie rénale chronique) et dotation annuelle de financement des établissements MCO des outre-mer.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 0.056263, "etat": 0, "amc": 0, "menages": 0},
-                "2022": {"amo": 0.063861, "etat": 0, "amc": 0, "menages": 0},
-                "2023": {"amo": 0.072609, "etat": 0, "amc": 0, "menages": 0},
-                "2024": {"amo": 0.086979, "etat": 0, "amc": 0, "menages": 0},
-                "2025": {"amo": 0.089732, "etat": 0, "amc": 0, "menages": 0}
+                "2021": {"amo": 0.047759, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 0.054593, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 0.066653, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 0.079457, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 0.082797, "etat": 0, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
@@ -5302,11 +5401,11 @@
             "description": "Dotation versée selon les résultats des établissements en matière de qualité et de sécurité des soins, en MCO, SMR et psychiatrie.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 0.073897, "etat": 0, "amc": 0, "menages": 0},
-                "2022": {"amo": 0.083876, "etat": 0, "amc": 0, "menages": 0},
-                "2023": {"amo": 0.095366, "etat": 0, "amc": 0, "menages": 0},
-                "2024": {"amo": 0.095864, "etat": 0, "amc": 0, "menages": 0},
-                "2025": {"amo": 0.09597, "etat": 0, "amc": 0, "menages": 0}
+                "2021": {"amo": 0.062728, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 0.071704, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 0.087543, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 0.087574, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 0.088553, "etat": 0, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
@@ -5328,11 +5427,11 @@
             "description": "Financement mixte des soins médicaux et de réadaptation depuis juillet 2023 : séjours (environ la moitié), dotation populationnelle, plateaux techniques spécialisés et MIGAC.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 1.077354, "etat": 0, "amc": 0, "menages": 0},
-                "2022": {"amo": 1.154654, "etat": 0, "amc": 0, "menages": 0},
-                "2023": {"amo": 1.250092, "etat": 0, "amc": 0, "menages": 0},
-                "2024": {"amo": 1.246893, "etat": 0, "amc": 0, "menages": 0},
-                "2025": {"amo": 1.293477, "etat": 0, "amc": 0, "menages": 0}
+                "2021": {"amo": 0.914521, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 0.987086, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 1.147554, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 1.139062, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 1.193516, "etat": 0, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
@@ -5354,11 +5453,11 @@
             "description": "Dotations de psychiatrie du modèle de financement de 2022 : dotation populationnelle, dotation à la file active, nouvelles activités, activités spécifiques, recherche, transformation.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 1.443211, "etat": 0, "amc": 0, "menages": 0},
-                "2022": {"amo": 1.546759, "etat": 0, "amc": 0, "menages": 0},
-                "2023": {"amo": 1.674607, "etat": 0, "amc": 0, "menages": 0},
-                "2024": {"amo": 1.749184, "etat": 0, "amc": 0, "menages": 0},
-                "2025": {"amo": 1.789715, "etat": 0, "amc": 0, "menages": 0}
+                "2021": {"amo": 1.225081, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 1.322289, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 1.537249, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 1.597914, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 1.651404, "etat": 0, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
@@ -5380,11 +5479,11 @@
             "description": "Part des soins hospitaliers publics financée par l’État et les collectivités locales dans les comptes de la santé (financeur « administrations publiques centrales et locales »), sans ventilation par mode.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 0, "etat": 0.188351, "amc": 0, "menages": 0},
-                "2022": {"amo": 0, "etat": 0.126284, "amc": 0, "menages": 0},
-                "2023": {"amo": 0, "etat": 0.134524, "amc": 0, "menages": 0},
-                "2024": {"amo": 0, "etat": 0.122551, "amc": 0, "menages": 0},
-                "2025": {"amo": 0, "etat": 0.136817, "amc": 0, "menages": 0}
+                "2021": {"amo": 0, "etat": 0.160419, "amc": 0, "menages": 0},
+                "2022": {"amo": 0, "etat": 0.108301, "amc": 0, "menages": 0},
+                "2023": {"amo": 0, "etat": 0.123698, "amc": 0, "menages": 0},
+                "2024": {"amo": 0, "etat": 0.112153, "amc": 0, "menages": 0},
+                "2025": {"amo": 0, "etat": 0.126443, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
@@ -5404,11 +5503,11 @@
             "description": "Part des soins hospitaliers publics payée par les organismes complémentaires et les ménages : ticket modérateur, forfait journalier hospitalier, participations forfaitaires, prestations pour exigence particulière.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 0, "etat": 0, "amc": 0.364569, "menages": 0.208656},
-                "2022": {"amo": 0, "etat": 0, "amc": 0.387025, "menages": 0.196828},
-                "2023": {"amo": 0, "etat": 0, "amc": 0.444448, "menages": 0.142833},
-                "2024": {"amo": 0, "etat": 0, "amc": 0.454901, "menages": 0.147054},
-                "2025": {"amo": 0, "etat": 0, "amc": 0.464049, "menages": 0.147416}
+                "2021": {"amo": 0, "etat": 0, "amc": 0.310504, "menages": 0.177713},
+                "2022": {"amo": 0, "etat": 0, "amc": 0.331916, "menages": 0.168801},
+                "2023": {"amo": 0, "etat": 0, "amc": 0.408679, "menages": 0.131337},
+                "2024": {"amo": 0, "etat": 0, "amc": 0.416302, "menages": 0.134576},
+                "2025": {"amo": 0, "etat": 0, "amc": 0.428862, "menages": 0.136238}
               },
               "unite": "Md€",
               "annee": null,

@@ -5,8 +5,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import { chargerTout, lireTexte, ANNEES } from './aides.mjs';
-import { calculerProfils, lireEsane, ANNEES_PROFILS, ANNEES_STRUCTURE, CNS_PUBLIC_2024, CNS_PRIVE, CLINIQUES, ACHATS_EPS, TAXES_EPS, partsPubliques } from '../outils/profils-emploi.mjs';
-import { detaillerProfil, profilAnnee } from '../src/modele.js';
+import { calculerProfils, lireEsane, ANNEES_PROFILS, ANNEES_STRUCTURE, CNS_PUBLIC_2024, CNS_PRIVE, CLINIQUES, ACHATS_EPS, TAXES_EPS, CHARGES_EPS, cotisationsPubliques, clesAutresAchats, effectifsPublics, partsPubliques } from '../outils/profils-emploi.mjs';
+import { SOINS_HOSPITALIERS_PUBLICS, partsParAnnee } from '../outils/importer-organismes.mjs';
+import { detaillerProfil, profilAnnee, blocsAnnee } from '../src/modele.js';
 
 const { donnees, modele } = await chargerTout();
 const E = donnees.emploi, LISEZMOI = lireTexte('sources/insee/LISEZMOI.md');
@@ -76,4 +77,44 @@ test('diagramme : 2025 a la structure de 2024, 2021 montre la crise (laboratoire
   }
   // sources de la fiche : celles de l'année affichée
   assert.ok(modele.sourcesEmploi('mg', 2021).includes('insee_esane_2021') && modele.sourcesEmploi('mg', 2025).includes('insee_esane_2024'));
+});
+
+test('hôpitaux publics (version 0.93) : charges réelles du rapport IGAS-IGF, taux de cotisations et partage des autres achats', () => {
+  const T = lireTexte('sources/igas/igas-igf-2025-hopitaux-extrait.txt').split('\n'), n = s => +s.replace(/\s/g, '');
+  // deux premières colonnes de montants après 2019 : 2021 et 2023
+  const compte = (motif, decalage = 0) => { const i = T.findIndex(l => motif.test(l)); assert.ok(i >= 0, String(motif)); const v = T[i + decalage].split(/\s{2,}/).filter(x => /^-?\d{1,3}(?: \d{3})*$/.test(x)).map(n); assert.ok(v.length >= 3, `${motif} : ${T[i + decalage]}`); return { 2021: v[1], 2023: v[2] }; };
+  const c = { x641: compte(/^641 /), x6411: compte(/^6411 /), x6413: compte(/^6413 /), x6415: compte(/^6415 /), x642: compte(/^642 /), x6421: compte(/^6421 /), x6422: compte(/^6422 /), x6423: compte(/^6423 /, 1), x6425: compte(/^6425 /),
+    x6451: compte(/^6451 /, 1), x6452: compte(/^6452 /), x6471: compte(/^6471 /), x6472: compte(/^6472 /), x6131: compte(/^6131 /), x6151: compte(/^6151 /), x602: compte(/^602 /), x606: compte(/^606 /), x61: compte(/^61 /), x62: compte(/^62 /) };
+  for (const a of [2021, 2023]) {
+    const C = CHARGES_EPS[a], s = (...k) => k.reduce((t, x) => t + c['x' + x][a], 0);
+    assert.deepEqual(C, { sal_nm: s(641, 6411, 6413, 6415), sal_m: s(642, 6421, 6422, 6423, 6425), secu_nm: s(6451), secu_m: s(6452), autres_nm: s(6471), autres_m: s(6472), c6131: s(6131), c6151: s(6151), c602: s(602), c606: s(606), c61: s(61), c62: s(62) }, String(a));
+  }
+  for (const a of ANNEES_PROFILS) {
+    const t = cotisationsPubliques(a);
+    for (const [v, bas, haut] of [t.medical, t.nonMedical]) assert.ok(bas <= v && v <= haut && v > 0.2 && haut < 0.3, `${a} : ${v}`);
+    const k = clesAutresAchats(a); assert.ok(Math.abs(somme(k) - 1) < 1e-9 && Object.values(k).every(x => x > 0.05), String(a));
+  }
+});
+
+test('métiers et ESPIC (version 0.93) : une clé par année, dans le diagramme ; part publiée du privé non lucratif', () => {
+  // effectifs hospitaliers : séries longues identiques à la fiche 07 en 2023
+  const serie = lireTexte('sources/drees-professions/effectifs-salaries-hospitaliers-2019-2024.csv').split(/\r?\n/).find(l => l.startsWith('Secteur Public;Infirmiers;')).split(';');
+  assert.equal(effectifsPublics(2023).infirmiers, Math.round(+serie[6])); assert.equal(effectifsPublics(2024).infirmiers, Math.round(+serie[7]));
+  for (const [k, b] of [...Object.entries(E.blocs), ...Object.entries(donnees.professions.cles)]) {
+    assert.deepEqual(Object.keys(b.autres_annees), ['2021', '2022', '2024'], k);
+    for (const x of Object.values(b.autres_annees)) { assert.ok(Math.abs(somme(x.valeurs) - 1) < 2e-6, k); assert.deepEqual(Object.keys(x.valeurs), Object.keys(b.valeurs), k); assert.notDeepEqual(x.valeurs, b.valeurs, k); }
+  }
+  assert.deepEqual(blocsAnnee(E.blocs, 2021).salaires_hospitaliers_medicaux.valeurs, E.blocs.salaires_hospitaliers_medicaux.autres_annees[2021].valeurs);
+  const officines = a => { const g = modele.buildGraph(a, { perimetre: 'professions', detailMetiers: true, detailOff: true }); return g; };
+  assert.ok(officines(2021).nodes, 'graphe des métiers en 2021');
+  // comptes de la santé 2026, fiche 08, tableau 1 ; montant du bloc = part publiée × soins hospitaliers publics
+  const S = SOINS_HOSPITALIERS_PUBLICS, X = lireTexte('sources/drees-fiches/cns-2026-ouvrage-remunerations-extrait.txt');
+  const suite = l => new RegExp(l.map(v => v.toLocaleString('fr-FR').replace(/\s/g, ' ').replace('−', '-')).join('\\s+'));
+  for (const k of ['publics', 'non_lucratif', 'armees', 'remises', 'ensemble']) assert.match(X, suite(S[k]), k);
+  S.annees.forEach((a, i) => {
+    assert.ok(Math.abs(S.publics[i] + S.non_lucratif[i] + S.armees[i] + S.remises[i] - S.ensemble[i]) <= 2, String(a));
+    const o = id => somme(donnees.consommation.offreurs.find(x => x.id === id).financement.par_annee[a]), total = o('chu_chr') + o('ch') + o('espic');
+    assert.ok(Math.abs(total - S.ensemble[i] / 1000) < 2e-3, `${a} : ${total}`);
+    assert.ok(Math.abs(o('espic') / total - partsParAnnee('espic')[a]) < 1e-5, `${a} : ESPIC`);
+  });
 });

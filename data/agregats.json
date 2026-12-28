@@ -102,14 +102,15 @@
         "note": "ONDAM rectifié : objectif fixé par la LFSS pour 2022, qui le rectifie, au champ de l’année tel que la Commission des comptes le présente en regard du constat. Les sous-objectifs, arrondis à 0,1 Md€, peuvent ne pas totaliser exactement l’ONDAM."
       },
       "ij": {
-        "valeur": 13.845,
+        "valeur": 13.873,
         "unite": "Md€",
         "annee": 2021,
-        "statut": "estime",
-        "source": "ccss_2022_07",
-        "reference": "Tableau 1 « Évolution des prestations de soins de ville », ligne « Indemnités journalières », colonne 2021, p. 81 du PDF. Extrait conservé dans sources/ccss/ccss-2022-07-ij-extrait.txt.",
-        "date_controle": "2026-12-11",
-        "methode": "Aucun détail des soins de ville sur le champ de l'ONDAM n'a été trouvé pour 2021. Valeur du régime général (y compris anciens affiliés RSI), France métropolitaine, en M€ convertis en Md€ : champ plus étroit que l'ONDAM, donc borne basse. Sert seulement d'assiette pour répartir le sous-objectif « soins de ville » entre ses postes."
+        "statut": "calcule",
+        "source": "ccss_2023_05",
+        "sources_complementaires": ["ccss_2022_07"],
+        "reference": "Tableau 3 « Détail sur les soins de ville en 2022 », ligne « IJ », colonnes « Constat 2022 (hors crise) » et « Taux d’évolution 2022 (hors crise) », p. 73 du PDF. Extrait conservé dans sources/ccss/ccss-2023-05-ij-extrait.txt.",
+        "date_controle": "2026-12-28",
+        "methode": "Constat de 2022 (tous régimes, hors dépenses de crise) ramené à 2021 avec le taux d’évolution publié de la ligne. Le détail de 2021 n’est publié que pour le régime général, en France métropolitaine (rapport de juillet 2022, p. 81 du PDF), à un montant voisin."
       }
     },
     "2022": {
@@ -218,7 +219,7 @@
         "source": "ccss_2023_05",
         "reference": "Tableau 3 « Détail sur les soins de ville en 2022 », ligne « IJ », colonne « Constat 2022 (hors crise) », p. 73 du PDF (M€). Extrait conservé dans sources/ccss/ccss-2023-05-ij-extrait.txt.",
         "date_controle": "2026-12-11",
-        "note": "Indemnités journalières comprises dans le sous-objectif « soins de ville », hors dépenses de crise, tous régimes ; constat le plus récent publié avec ce détail. Sert seulement d’assiette pour répartir ce sous-objectif entre ses postes."
+        "note": "Indemnités journalières comprises dans le sous-objectif « soins de ville », hors dépenses de crise, tous régimes ; constat le plus récent publié avec ce détail. Repris tel quel dans le diagramme de l’ONDAM."
       }
     },
     "2023": {
@@ -321,7 +322,7 @@
         "source": "ccss_2024_05",
         "reference": "Tableau 3 « Détail sur les soins de ville en 2023 », ligne « IJ », colonne « Constat 2023 (hors crise) », p. 79 du PDF (M€ ; tableau en image, lu à l’écran). Extrait conservé dans sources/ccss/ccss-2024-05-p79.png (image de la page) et sa transcription sources/ccss/ccss-2024-05-p79-transcription.csv.",
         "date_controle": "2026-12-11",
-        "note": "Indemnités journalières comprises dans le sous-objectif « soins de ville », hors dépenses de crise, tous régimes ; constat le plus récent publié avec ce détail. Sert seulement d’assiette pour répartir ce sous-objectif entre ses postes."
+        "note": "Indemnités journalières comprises dans le sous-objectif « soins de ville », hors dépenses de crise, tous régimes ; constat le plus récent publié avec ce détail. Repris tel quel dans le diagramme de l’ONDAM."
       }
     },
     "2024": {
@@ -418,7 +419,7 @@
         "source": "ccss_2025_06",
         "reference": "Tableau 4 « Détail sur les dépenses de soins de ville en 2024 », ligne « Indemnités journalières », colonne constat 2024 hors crise (mars 2025), p. 76 du PDF (M€). Extrait conservé dans sources/ccss/ccss-2025-06-ij-extrait.txt.",
         "date_controle": "2026-12-11",
-        "note": "Indemnités journalières comprises dans le sous-objectif « soins de ville », hors dépenses de crise, tous régimes ; constat le plus récent publié avec ce détail. Sert seulement d’assiette pour répartir ce sous-objectif entre ses postes."
+        "note": "Indemnités journalières comprises dans le sous-objectif « soins de ville », hors dépenses de crise, tous régimes ; constat le plus récent publié avec ce détail. Repris tel quel dans le diagramme de l’ONDAM."
       }
     },
     "2025": {
@@ -522,7 +523,7 @@
         "source": "ccss_2026_05",
         "reference": "Tableau 3 « Détail sur les dépenses de soins de ville en 2025 », ligne « Indemnités journalières », colonne « Constat comptable 2025 (mars 2026) », p. 83 du PDF (M€). Extrait conservé dans sources/ccss/ccss-2026-05-remunerations-forfaitaires-extrait.txt.",
         "date_controle": "2026-12-11",
-        "note": "Indemnités journalières comprises dans le sous-objectif « soins de ville », hors dépenses de crise, tous régimes ; constat le plus récent publié avec ce détail. Sert seulement d’assiette pour répartir ce sous-objectif entre ses postes. Le rapport d’octobre 2026 (p. 79 du PDF) signale une révision de −38 M€ des indemnités journalières 2025, sans redonner le détail des soins de ville.",
+        "note": "Indemnités journalières comprises dans le sous-objectif « soins de ville », hors dépenses de crise, tous régimes ; constat le plus récent publié avec ce détail. Repris tel quel dans le diagramme de l’ONDAM. Le rapport d’octobre 2026 (p. 79 du PDF) signale une révision de −38 M€ des indemnités journalières 2025, sans redonner le détail des soins de ville.",
         "verifications": [
           {
             "source": "ccss_2026_10",

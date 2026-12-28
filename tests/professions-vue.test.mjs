@@ -106,7 +106,7 @@ test('fiche des professions (lot 3) : nature, texte, repères publiés, sources'
   assert.equal(T.a_valider, undefined, 'validé par l’auteur (relecture de la 0.82)');
   // aucun montant ni pourcentage écrit à la main
   assert.doesNotMatch(JSON.stringify([T.roles, T.exercice, T.evolution]), /\d/);
-  assert.match(ficheMetier(modele, donnees, 'met_medecins').evolution, /celles de 20\d\d,/);
+  assert.match(ficheMetier(modele, donnees, 'met_medecins').evolution, /Chaque année a ses effectifs.*ceux de 20\d\d\./);
   for (const p of M.PROFESSIONS) assert.ok(T.roles[p.id], `rôle de ${p.id}`);
   const ids = M.ids();
   for (const id of ids) {

@@ -225,7 +225,7 @@
             "perimetre": "ondam",
             "entite": "ecart_ondam_so_ville_reste"
           },
-          "texte": "Le sous-objectif des soins de ville représente {so_ville} ({so_ville_part} de l’ONDAM). Les postes mesurés par la CSBM y prennent leur assiette ; les honoraires des praticiens libéraux en clinique y sont rangés avec les médecins, comme l’ONDAM le fait vraisemblablement. Le reste ({ecart_ville}), qui n’a pas pu être rapproché de ces postes, est affiché comme tel plutôt que réparti."
+          "texte": "Le sous-objectif des soins de ville représente {so_ville} ({so_ville_part} de l’ONDAM). Ses postes viennent du détail publié par la Commission des comptes de la sécurité sociale : honoraires, biologie, transports, produits de santé nets des remises, indemnités journalières. Le reste ({ecart_ville}) réunit les cotisations des praticiens prises en charge par l’Assurance Maladie et les dépenses de crise sanitaire."
         },
         {
           "titre": "Les indemnités journalières",

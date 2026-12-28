@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { lireJson, RACINE } from './aides.mjs';
+import { chargerTout, lireJson, RACINE } from './aides.mjs';
 
 const A = lireJson('data/agregats.json');
 const P = lireJson('data/perspective.json');
@@ -21,7 +21,7 @@ const meur = v => Math.round(v * 1000).toLocaleString('fr-FR').replace(/\s/g, ' 
 const pct = v => (v * 100).toFixed(1).replace('.', ',') + '%';
 
 const EXTRAITS = {
-  2021: { ondam: 'sources/ccss/ccss-2022-09-ondam-extrait.txt', ij: 'sources/ccss/ccss-2022-07-ij-extrait.txt' },
+  2021: { ondam: 'sources/ccss/ccss-2022-09-ondam-extrait.txt', ij: 'sources/ccss/ccss-2023-05-ij-extrait.txt' },
   2022: { ondam: 'sources/ccss/ccss-2023-09-ondam-extrait.txt', ij: 'sources/ccss/ccss-2023-05-ij-extrait.txt' },
   2023: { ondam: 'sources/ccss/ccss-2024-10-ondam-extrait.txt', ij: 'sources/ccss/ccss-2024-05-p79-transcription.csv' },
   2024: { ondam: 'sources/ccss/ccss-2025-10-ondam-extrait.txt', ij: 'sources/ccss/ccss-2025-06-ij-extrait.txt' },
@@ -110,6 +110,8 @@ test('indemnités journalières : lues dans l’extrait cité (M€)', () => {
     const f = EXTRAITS[a].ij;
     assert.ok(y.ij.reference.includes(f), `${a} : référence sans l’extrait ${f}`);
     const ligne = bloc(lire(f).split('\n'), /Indemnités journalières|^IJ;|\sIJ\s/);
+    // 2021 (version 0.93) : constat de 2022 ramené d'un an avec le taux d'évolution publié de la ligne
+    if (a === '2021') { assert.match(ligne, /7,9%/); assert.equal(y.ij.valeur, Math.round(A.annees[2022].ij.valeur * 1000 / 1.079) / 1000); continue; }
     assert.ok(ligne.includes(meur(y.ij.valeur)), `${a} : IJ ${meur(y.ij.valeur)} M€ absentes de « ${ligne.trim().slice(0, 120)} »`);
   }
 });
@@ -125,4 +127,22 @@ test('PIB et population : égaux aux extraits de l’Insee', () => {
   assert.ok(P.population.reference.includes('sources/insee/population-pop1-fr-2019-2026.csv'));
   // population au 1er janvier : provisoire à partir de 2024 (note du tableau POP1)
   assert.deepEqual(P.population.provisoires, ['2024', '2025']);
+});
+
+test('soins de ville de l’ONDAM (version 0.93) : données égales aux extraits, sommes égales aux totaux publiés, partage des honoraires contrôlé par le détail de 2025', async () => {
+  const { parAnnee } = await import('../outils/importer-ondam-ville.mjs');
+  const { donnees: D, modele } = await chargerTout();
+  const PP = D.consommation.ondam.postes_publies;
+  assert.deepEqual(PP.par_annee, parAnnee());
+  for (const [a, { total, ...l }] of Object.entries(PP.par_annee)) {
+    const somme = Object.values(l).reduce((s, v) => s + v, 0);
+    // 2021 est reconstituée ligne à ligne avec des taux arrondis au dixième de point
+    assert.ok(Math.abs(somme - total) < (a === '2021' ? 0.06 : 0.0025), `${a} : ${somme} ≠ ${total}`);
+    assert.equal(l.indemnites, D.agregats.annees[a].ij.valeur, `${a} : indemnités journalières`);
+    // constat hors crise, sous le sous-objectif réalisé ; en 2025, seul l'arrondi les sépare
+    assert.ok(D.agregats.annees[a].ondam_sous_objectifs.valeurs.so_ville - total > -0.05, a);
+  }
+  // détail publié en 2025 : dentistes, sages-femmes (reste des honoraires), paramédicaux et autres soins
+  const g = modele.buildOndam(2025).nodes, publie = 4.715 + (28.279 - 6.905 - 16.088 - 4.715) + PP.par_annee[2025].honoraires_paramedicaux;
+  assert.ok(Math.abs(g.agg_paramed.value / publie - 1) < 0.01, `${g.agg_paramed.value} ≠ ${publie}`);
 });

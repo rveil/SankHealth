@@ -26,9 +26,9 @@ test('évolution : une valeur par année, variation en Md€ et en %, statut au 
   for (const p of c.serie) assert.equal(p.valeur, modele.YEARS[p.annee].csbm);
 });
 
-test('évolution : montrée pour les financeurs et les offreurs, pas pour l’aval (profils d’une seule année)', () => {
+test('évolution : montrée pour les financeurs et les offreurs, et pour l’aval depuis la version 0.93 ; jamais pour un écart', () => {
   const g = modele.buildGraph(Y, { perimetre: 'csbm', detailOff: true, detailDest: true, intermediaires: true });
-  for (const n of Object.values(g.nodes)) assert.equal(evolutionMontree(n), n.kind !== 'dest' && n.kind !== 'interm', n.id);
+  for (const n of Object.values(g.nodes)) assert.equal(evolutionMontree(n), n.kind !== 'ecart', n.id);
   const o = modele.buildGraph(Y, { perimetre: 'ondam' });
   const ecarts = Object.values(o.nodes).filter(n => n.kind === 'ecart');
   assert.ok(ecarts.length && ecarts.every(n => !evolutionMontree(n)), 'nœuds d’écart de la vue ONDAM');

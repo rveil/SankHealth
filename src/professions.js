@@ -9,6 +9,8 @@
 // CSBM : la somme des professions égale, année par année, celle des
 // destinations « Salaires » et « Revenus libéraux ».
 
+import { anneeStructure } from './annee-structure.js';
+
 export const PERIMETRE = 'professions';
 export const FAMILLES_REMUNERATION = ['salaires', 'revenus'];
 
@@ -23,11 +25,13 @@ export function creerProfessions(donnees) {
   const estRemuneration = dest => FAMILLES_REMUNERATION.includes(familleDe[dest]);
 
   // Parts d'un flux (de → destination) par sous-profession : [{ sous, part }].
-  function affecter(de, dest) {
+  // Clé de répartition : celle de l'année dont la structure est utilisée (version 0.93).
+  const valeursCle = (cle, annee) => { const c = P.cles[cle], x = annee != null && c.autres_annees && c.autres_annees[anneeStructure(donnees, annee)]; return (x || c).valeurs; };
+  function affecter(de, dest, annee = null) {
     const r = P.regles.find(x => x.destination === dest && (!x.offreurs || x.offreurs.includes(de)));
     if (!r) return null;
     if (r.sous) return [{ sous: r.sous, part: 1 }];
-    return Object.entries(P.cles[r.cle].valeurs).map(([sous, part]) => ({ sous, part }));
+    return Object.entries(valeursCle(r.cle, annee)).map(([sous, part]) => ({ sous, part }));
   }
 
   // Flux d'un graphe du modèle (destinations détaillées) vers les
@@ -37,7 +41,7 @@ export function creerProfessions(donnees) {
     const res = [], sansRegle = [];
     for (const l of graphe.links) {
       if (!estRemuneration(l.b)) continue;
-      const parts = affecter(l.a, l.b);
+      const parts = affecter(l.a, l.b, graphe.year);
       if (!parts) { sansRegle.push(l); continue; }
       for (const { sous, part } of parts) {
         const s = sousParId[sous];
@@ -171,7 +175,7 @@ export function creerMetiers(donnees, combiner) {
       if (!d || d.kind !== 'dest') { autres.push(l); continue; }
       // vue restreinte (décision de l'auteur, version 0.75.0) : seules les rémunérations restent
       if (!estRemuneration(l.b)) continue;
-      const parts = affecter(l.a, l.b);
+      const parts = affecter(l.a, l.b, base.year);
       if (!parts) throw new Error(`Flux de rémunération sans règle : ${l.a} → ${l.b}`);
       const r = donnees.professions.regles.find(x => x.destination === l.b && (!x.offreurs || x.offreurs.includes(l.a)));
       const prov = r.cle ? combiner(l.prov, { statut: donnees.professions.cles[r.cle].statut, controle: donnees.professions.cles[r.cle].date_controle }) : l.prov;

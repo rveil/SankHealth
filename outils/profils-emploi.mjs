@@ -130,8 +130,6 @@ const SALAIRES_PUBLIC_2023 = {
 const H = {
   // Salaire mensuel net moyen d'un interne, gardes comprises (non publié dans les fiches lues).
   salaire_interne: [2400, 2000, 2900],
-  // Part des cotisations patronales dans les rémunérations du secteur public hospitalier.
-  cotisations_publiques: [0.29, 0.26, 0.32],
   // Coût annuel moyen d'un salarié de cabinet (k€ par ETP), référence : Ésane 8690A (FP / ETP), ± 20 %.
   cout_salarie_cabinet: null,
   // Coût annuel moyen d'un salarié d'officine (k€ par ETP), référence : Ésane 8610Z (FP / ETP), ± 20 %.
@@ -296,8 +294,16 @@ export function partsPubliques(a) {
   return Object.fromEntries(Object.entries(brut).map(([k, v]) => [k, v / t]));
 }
 
-function blocsHospitaliers() {
-  const E = EFFECTIFS_PUBLIC_2023, W = SALAIRES_PUBLIC_2023;
+// Effectifs du secteur public au 31 décembre de l'année (DREES, séries longues) ; 2023 : fiche 07 (mêmes chiffres).
+const GROUPES_SERIE = { medecins: 'Médecins et assimilés', internes: 'Internes', sages_femmes: 'Sages-femmes', infirmiers: 'Infirmiers', aides_soignants: 'Aides-soignants', autres_soignants: 'dont Autres soignants', administratifs: 'Filière administrative', autres_non_soignants: 'dont Autres non soignants' };
+export function effectifsPublics(a) {
+  if (a === ANNEE) return EFFECTIFS_PUBLIC_2023;
+  const l = fs.readFileSync(path.join(RACINE, 'sources/drees-professions/effectifs-salaries-hospitaliers-2019-2024.csv'), 'utf8').trim().split(/\r?\n/).map(x => x.split(';'));
+  return Object.fromEntries(Object.entries(GROUPES_SERIE).map(([k, g]) => { const x = l.find(y => y[0] === 'Secteur Public' && y[1] === g); if (!x) throw new Error(`effectifs hospitaliers : ${g}`); return [k, Math.round(+x[l[0].indexOf(String(a))])]; }));
+}
+
+function blocsHospitaliers(a = ANNEE) {
+  const E = effectifsPublics(a), W = SALAIRES_PUBLIC_2023;
   const medecins = E.medecins * W.medecins + E.sages_femmes * W.sages_femmes;
   const interne = s => E.internes * s;
   const [i0, iBas, iHaut] = H.salaire_interne;
@@ -331,33 +337,53 @@ function blocsHospitaliers() {
   };
 }
 
+// Part des cotisations patronales dans les rémunérations (salaires et cotisations), hôpitaux publics : valeur,
+// sans les autres charges sociales (6471, 6472), et taux des cliniques en borne haute (les ESPIC du même secteur
+// cotisent au régime général).
+export function cotisationsPubliques(a = annee) {
+  const C = CHARGES_EPS[a], K = CLINIQUES[a], prive = K.cotisations_sociales / (K.salaires_bruts + K.cotisations_sociales);
+  const f = (sal, secu, autres) => { const v = (secu + autres) / (sal + secu + autres); return [v, secu / (sal + secu), Math.max(v, prive)]; };
+  return { medical: f(C.sal_m, C.secu_m, C.autres_m), nonMedical: f(C.sal_nm, C.secu_nm, C.autres_nm) };
+}
+// Partage des « autres achats de biens et services » : l'entretien et les locations se partagent les autres services
+// extérieurs (compte 61) comme leurs lignes médicales, seules isolées par le tableau ; la restauration et l'hôtellerie
+// prennent les approvisionnements et les fournitures, moins l'énergie, que les comptes de la santé comptent à part.
+// Calculé pour 2021 et 2023, années du tableau ; 2022 : moyenne ; 2024 : 2023 (l'énergie de 2024 a trop baissé pour être
+// retranchée des fournitures de 2023).
+export function clesAutresAchats(a = annee) {
+  if (a === 2022) return moyenne(clesAutresAchats(2021), clesAutresAchats(2023));
+  if (a > 2023) return clesAutresAchats(2023);
+  const p = partsPubliques(a), C = CHARGES_EPS[a], A = ACHATS_EPS[a], medicaux = A.c6021 + A.c6071 + A.c6022 + A.c6066;
+  const energie = medicaux * p.energie / p.biens_medicaux, loc = C.c6131 / (C.c6131 + C.c6151);
+  const brut = { chg_loyers: C.c6131 + C.c61 * loc, chg_maintenance: C.c6151 + C.c61 * (1 - loc), chg_services: C.c62, chg_restauration: C.c602 + C.c606 - energie };
+  const t = Object.values(brut).reduce((x, y) => x + y, 0);
+  return Object.fromEntries(Object.entries(brut).map(([k, v]) => [k, v / t]));
+}
+
 function profilPublic() {
-  const p = partsPubliques(annee);
-  const [c0, cBas, cHaut] = H.cotisations_publiques;
-  const remu = p.remu_medical + p.remu_non_medical;
-  const autres = p.autres_achats;
-  // clé de partage des « autres achats de biens et services » : celle du prototype (loyers 2, maintenance 3, services 2,5, restauration 2)
-  const cle = { chg_loyers: 2, chg_maintenance: 3, chg_services: 2.5, chg_restauration: 2 };
-  const tc = Object.values(cle).reduce((a, b) => a + b, 0);
+  const p = partsPubliques(annee), T = cotisationsPubliques(), C = CHARGES_EPS[annee], m = n => Math.round(n).toLocaleString('fr-FR');
+  const autres = p.autres_achats, cle = clesAutresAchats(annee);
   const refCns = 'Fiche 24, tableau 2 (structure des coûts du secteur public hospitalier en 2024 et évolutions 2023-2024), p. 3 du PDF';
   const methodeCns = 'Part 2023 = part 2024 / (1 + évolution 2023-2024), puis normalisation à 100 % des huit postes du tableau.';
+  const REF_CHARGES = 'Annexe I, tableau 9 « Détail des charges des établissements publics de santé sur la période 2019-2023 », p. 121 et 122 du PDF ; extrait sources/igas/igas-igf-2025-hopitaux-extrait.txt';
+  const LIMITES = 'Le tableau donne 2021 et 2023 : 2022 est leur moyenne, 2024 reprend 2023. Hypothèse : le taux des hôpitaux publics vaut pour les ESPIC du même secteur des comptes de la santé.';
+  const salaires = (bloc, remu, t, lib, comptes, sal, secu, autresC) => ({ bloc, valeur: remu * (1 - t[0]), unite: 'part', annee: ANNEE,
+    ...estime('igas_igf_2025_hopitaux', `${REF_CHARGES} ; DREES, ${refCns}`, `Rémunérations du personnel ${lib} = ${pct(remu)} des coûts des comptes de la santé (calculé : ${methodeCns}). Salaires bruts = rémunérations × (1 − part des cotisations patronales), lue dans les charges des hôpitaux publics en 2023 : ${m(secu + autresC)} M€ de cotisations (${comptes}) pour ${m(sal)} M€ de salaires, soit ${pct(t[0])}. Fourchette : ${pct(t[1])} sans les autres charges sociales, ${pct(t[2])} au taux le plus haut, hôpitaux publics ou cliniques. ${LIMITES}`,
+      { fourchette: [remu * (1 - t[2]), remu * (1 - t[1])] }) });
+  const cot = i => p.remu_medical * T.medical[i] + p.remu_non_medical * T.nonMedical[i];
   return [
-    { bloc: 'salaires_hospitaliers_medicaux', valeur: p.remu_medical * (1 - c0), unite: 'part', annee: ANNEE,
-      ...estime('drees_es2026_conso', refCns, `Rémunérations du personnel médical = ${pct(p.remu_medical)} des coûts (calculé : ${methodeCns}). Salaires bruts = rémunérations × (1 − part des cotisations patronales, supposée égale à ${pct(c0)}, fourchette ${pct(cBas)} à ${pct(cHaut)}).`,
-        { fourchette: [p.remu_medical * (1 - cHaut), p.remu_medical * (1 - cBas)] }) },
-    { bloc: 'salaires_hospitaliers_non_medicaux', valeur: p.remu_non_medical * (1 - c0), unite: 'part', annee: ANNEE,
-      ...estime('drees_es2026_conso', refCns, `Rémunérations du personnel non médical = ${pct(p.remu_non_medical)} des coûts (calculé : ${methodeCns}). Salaires bruts = rémunérations × (1 − part des cotisations patronales, supposée égale à ${pct(c0)}, fourchette ${pct(cBas)} à ${pct(cHaut)}).`,
-        { fourchette: [p.remu_non_medical * (1 - cHaut), p.remu_non_medical * (1 - cBas)] }) },
-    enr({ cot_employeurs: remu * c0 }, estime('drees_es2026_conso', refCns,
-      `Cotisations patronales = rémunérations (${pct(remu)} des coûts) × ${pct(c0)}. Hypothèse fondée sur les taux employeurs de la fonction publique hospitalière (CNRACL et régime général) appliqués à une masse salariale comprenant primes et praticiens contractuels ; taux non contrôlés sur leur source pendant cette session.`,
-      { fourchette: { cot_employeurs: [remu * cBas, remu * cHaut] } })),
+    salaires('salaires_hospitaliers_medicaux', p.remu_medical, T.medical, 'médical', 'comptes 6452 et 6472', C.sal_m, C.secu_m, C.autres_m),
+    salaires('salaires_hospitaliers_non_medicaux', p.remu_non_medical, T.nonMedical, 'non médical', 'comptes 6451 et 6471', C.sal_nm, C.secu_nm, C.autres_nm),
+    enr({ cot_employeurs: cot(0) }, estime('igas_igf_2025_hopitaux', `${REF_CHARGES} ; DREES, ${refCns}`,
+      `Cotisations patronales = rémunérations du personnel médical × ${pct(T.medical[0])} + rémunérations du personnel non médical × ${pct(T.nonMedical[0])}, taux lus dans les charges des hôpitaux publics (voir les salaires). ${LIMITES}`,
+      { fourchette: { cot_employeurs: [cot(1), cot(2)] } })),
     enr({ centrales: p.biens_medicaux, chg_autres: p.services_sante, chg_energie: p.energie, amortissements: p.ccf },
       officielOuCalcule('calcule', 'drees_es2026_conso', refCns,
         `${methodeCns} Achats de biens médicaux → achats de biens médicaux des établissements ; services de santé (sous-traitance médicale, personnels extérieurs) → autres charges externes ; énergie, chauffage, eau → énergie ; consommation de capital fixe → amortissements. Le poste « impôts nets de subventions et autres charges » fait l'objet de la composante suivante.`)),
     ...impotsPublics(p.impots_autres, refCns, methodeCns),
-    enr(Object.fromEntries(Object.entries(cle).map(([k, v]) => [k, autres * v / tc])),
-      estime('drees_es2026_conso', refCns,
-        `Autres achats de biens et de services = ${pct(autres)} des coûts (calculé). Leur partage entre loyers, maintenance, services et restauration reprend, faute de source, les proportions du prototype d'origine (2 / 3 / 2,5 / 2).`)),
+    enr(Object.fromEntries(Object.entries(cle).map(([k, v]) => [k, autres * v])),
+      estime('igas_igf_2025_hopitaux', `${REF_CHARGES} ; DREES, ${refCns}`,
+        `Autres achats de biens et de services = ${pct(autres)} des coûts des comptes de la santé (calculé). Partage d'après les charges des hôpitaux publics en 2023 : locations (compte 6131, ${m(C.c6131)} M€) et entretien (compte 6151, ${m(C.c6151)} M€), qui se partagent dans la même proportion les autres services extérieurs (compte 61, ${m(C.c61)} M€), dont le tableau ne donne pas le détail ; services (compte 62, ${m(C.c62)} M€) ; restauration et hôtellerie : approvisionnements et fournitures non médicaux (comptes 602 et 606, ${m(C.c602 + C.c606)} M€), moins l'énergie, comptée à part. ${LIMITES}`)),
   ];
 }
 
@@ -402,6 +428,13 @@ export const ACHATS_EPS = parAnneeEps({ c6021: 8185, c6071: 76, c6022: 4473, c60
 // organismes (633, sauf 6339), autres impôts et taxes (63, sauf 631, 6319, 633
 // et 6339), total des charges, en 2023 (M€).
 export const TAXES_EPS = parAnneeEps({ c631: 3366, c633: 1540, c63_autres: 30, total: 86338 }, { c631: 3729, c633: 1706, c63_autres: 48, total: 96425 });
+// Même tableau, charges de personnel et charges à caractère hôtelier et général (version 0.93, M€) : salaires (641 et
+// 642), cotisations (6451, 6452, 6471, 6472), locations et entretien médicaux (6131, 6151), approvisionnements
+// hôteliers et généraux (602 sauf médicaux), fournitures non stockées, énergie et eau comprises (606 sauf 6066),
+// autres services extérieurs (61 et 62, sauf sous-traitance, personnel extérieur et lignes médicales).
+export const CHARGES_EPS = parAnneeEps(
+  { sal_nm: 31 + 22214 + 2103 + 2835, sal_m: 1852 + 4075 + 295 + 1767 + 879, secu_nm: 9802, secu_m: 2798, autres_nm: 590, autres_m: 26, c6131: 243, c6151: 619, c602: 1186, c606: 1387, c61: 1746, c62: 2586 },
+  { sal_nm: 38 + 24464 + 2633 + 2697, sal_m: 2203 + 4492 + 236 + 1838 + 1146, secu_nm: 10661, secu_m: 3107, autres_nm: 662, autres_m: 32, c6131: 280, c6151: 691, c602: 1397, c606: 2510, c61: 1986, c62: 2852 });
 const REF_TAXES_EPS = 'Annexe I, tableau 9 « Détail des charges des établissements publics de santé sur la période 2019-2023 », colonne 2023, comptes 631, 633 et 63 et total des charges, p. 121 du PDF ; extrait sources/igas/igas-igf-2025-hopitaux-extrait.txt';
 
 // Poste « impôts nets de subventions et autres charges » des comptes de la
@@ -597,7 +630,11 @@ export function calculerProfils() {
     }
   }
   chargerAnnee(ANNEE);
-  return { blocs: blocsHospitaliers(), profils };
+  // clés de répartition des salaires hospitaliers : effectifs de chaque année, écarts de salaire de 2023
+  const blocs = blocsHospitaliers();
+  for (const a of ANNEES_PROFILS.filter(x => x !== ANNEE)) for (const [k, b] of Object.entries(blocsHospitaliers(a))) (blocs[k].autres_annees ||= {})[a] = { valeurs: b.valeurs, ...(b.fourchette ? { fourchette: b.fourchette } : {}) };
+  for (const b of Object.values(blocs)) b.methode += ` Valeurs de ${ANNEE} ; même calcul pour 2021, 2022 et 2024, avec les effectifs de chaque année (DREES, séries longues) et les salaires de ${ANNEE} ; 2025 reprend 2024.`;
+  return { blocs, profils };
 }
 
 const { blocs, profils: PROFILS } = calculerProfils();

@@ -113,8 +113,22 @@
       "source": "drees_es2026_effectifs",
       "reference": "Fiche 07, tableau 1 (effectifs au 31 décembre 2023, secteur public), p. 3 du PDF ; fiche 08, tableau 1 (salaires nets 2023, secteur public), p. 2 du PDF",
       "date_controle": "2026-12-08",
-      "methode": "Répartition de la masse salariale du personnel médical du secteur public : effectifs × salaire mensuel net moyen en EQTP. Médecins, chirurgiens-dentistes et pharmaciens : 92 854 × 6811 € ; sages-femmes : 13 450 × 3569 € (rangées avec les médecins) ; internes, docteurs juniors et FFI : 40 264 × 2400 €. Le salaire des internes n'est pas publié dans les fiches lues : c'est une hypothèse (fourchette 2000 à 2900 €). Les effectifs sont des personnes physiques et non des ETP.",
-      "fourchette": {"sal_med_hosp": [0.85353, 0.894176], "sal_internes": [0.105824, 0.14647]}
+      "methode": "Répartition de la masse salariale du personnel médical du secteur public : effectifs × salaire mensuel net moyen en EQTP. Médecins, chirurgiens-dentistes et pharmaciens : 92 854 × 6811 € ; sages-femmes : 13 450 × 3569 € (rangées avec les médecins) ; internes, docteurs juniors et FFI : 40 264 × 2400 €. Le salaire des internes n'est pas publié dans les fiches lues : c'est une hypothèse (fourchette 2000 à 2900 €). Les effectifs sont des personnes physiques et non des ETP. Valeurs de 2023 ; même calcul pour 2021, 2022 et 2024, avec les effectifs de chaque année (DREES, séries longues) et les salaires de 2023 ; 2025 reprend 2024.",
+      "fourchette": {"sal_med_hosp": [0.85353, 0.894176], "sal_internes": [0.105824, 0.14647]},
+      "autres_annees": {
+        "2021": {
+          "valeurs": {"sal_med_hosp": 0.8849, "sal_internes": 0.1151},
+          "fourchette": {"sal_med_hosp": [0.864177, 0.902207], "sal_internes": [0.097793, 0.135823]}
+        },
+        "2022": {
+          "valeurs": {"sal_med_hosp": 0.880081, "sal_internes": 0.119919},
+          "fourchette": {"sal_med_hosp": [0.85863, 0.898029], "sal_internes": [0.101971, 0.14137]}
+        },
+        "2024": {
+          "valeurs": {"sal_med_hosp": 0.873613, "sal_internes": 0.126387},
+          "fourchette": {"sal_med_hosp": [0.851201, 0.892411], "sal_internes": [0.107589, 0.148799]}
+        }
+      }
     },
     "salaires_hospitaliers_non_medicaux": {
       "valeurs": {"sal_ide": 0.318276, "sal_as": 0.229894, "sal_paramed": 0.166546, "sal_admin": 0.285284},
@@ -124,8 +138,13 @@
       "source": "drees_es2026_effectifs",
       "reference": "Fiche 07, tableau 1 (effectifs au 31 décembre 2023, secteur public), p. 3 du PDF ; fiche 08, tableau 1 (salaires nets 2023, secteur public), p. 2 du PDF",
       "date_controle": "2026-12-08",
-      "methode": "Répartition de la masse salariale du personnel non médical du secteur public : effectifs × salaire mensuel net moyen en EQTP. Infirmiers : 2872 € ; aides-soignants (catégorie « aides-soignants et agents de service hospitalier ») : 2397 € ; autres personnels soignants : salaire moyen du personnel soignant, 2585 € ; filière administrative : 2381 € ; autres personnels non soignants : salaire du personnel technique et ouvrier, 2341 €.",
-      "note": "Approximation : les effectifs sont des personnes physiques et non des ETP, et la catégorie de salaire la plus proche est appliquée aux « autres personnels » ; les cadres de direction ne sont pas isolés (ils sont compris dans la filière administrative)."
+      "methode": "Répartition de la masse salariale du personnel non médical du secteur public : effectifs × salaire mensuel net moyen en EQTP. Infirmiers : 2872 € ; aides-soignants (catégorie « aides-soignants et agents de service hospitalier ») : 2397 € ; autres personnels soignants : salaire moyen du personnel soignant, 2585 € ; filière administrative : 2381 € ; autres personnels non soignants : salaire du personnel technique et ouvrier, 2341 €. Valeurs de 2023 ; même calcul pour 2021, 2022 et 2024, avec les effectifs de chaque année (DREES, séries longues) et les salaires de 2023 ; 2025 reprend 2024.",
+      "note": "Approximation : les effectifs sont des personnes physiques et non des ETP, et la catégorie de salaire la plus proche est appliquée aux « autres personnels » ; les cadres de direction ne sont pas isolés (ils sont compris dans la filière administrative).",
+      "autres_annees": {
+        "2021": {"valeurs": {"sal_ide": 0.321073, "sal_as": 0.231585, "sal_paramed": 0.163982, "sal_admin": 0.28336}},
+        "2022": {"valeurs": {"sal_ide": 0.319203, "sal_as": 0.231094, "sal_paramed": 0.163104, "sal_admin": 0.286599}},
+        "2024": {"valeurs": {"sal_ide": 0.321388, "sal_as": 0.228202, "sal_paramed": 0.164528, "sal_admin": 0.285882}}
+      }
     }
   },
   "profils": [
@@ -137,52 +156,52 @@
       "composantes": [
         {
           "bloc": "salaires_hospitaliers_medicaux",
-          "valeur": 0.104196,
+          "valeur": 0.111466,
           "unite": "part",
           "annee": 2023,
           "statut": "estime",
-          "source": "drees_es2026_conso",
-          "reference": "Fiche 24, tableau 2 (structure des coûts du secteur public hospitalier en 2024 et évolutions 2023-2024), p. 3 du PDF",
-          "date_controle": "2026-12-08",
-          "methode": "Rémunérations du personnel médical = 14,7 % des coûts (calculé : Part 2023 = part 2024 / (1 + évolution 2023-2024), puis normalisation à 100 % des huit postes du tableau.). Salaires bruts = rémunérations × (1 − part des cotisations patronales, supposée égale à 29,0 %, fourchette 26,0 % à 32,0 %). Valeurs de 2023 ; même calcul pour 2021, 2022, 2024, avec les données de chaque année ; 2025 reprend 2024.",
-          "fourchette": [0.099794, 0.108599],
+          "source": "igas_igf_2025_hopitaux",
+          "reference": "Annexe I, tableau 9 « Détail des charges des établissements publics de santé sur la période 2019-2023 », p. 121 et 122 du PDF ; extrait sources/igas/igas-igf-2025-hopitaux-extrait.txt ; DREES, Fiche 24, tableau 2 (structure des coûts du secteur public hospitalier en 2024 et évolutions 2023-2024), p. 3 du PDF",
+          "date_controle": "2026-12-12",
+          "methode": "Rémunérations du personnel médical = 14,7 % des coûts des comptes de la santé (calculé : Part 2023 = part 2024 / (1 + évolution 2023-2024), puis normalisation à 100 % des huit postes du tableau.). Salaires bruts = rémunérations × (1 − part des cotisations patronales), lue dans les charges des hôpitaux publics en 2023 : 3 139 M€ de cotisations (comptes 6452 et 6472) pour 9 915 M€ de salaires, soit 24,0 %. Fourchette : 23,9 % sans les autres charges sociales, 28,1 % au taux le plus haut, hôpitaux publics ou cliniques. Le tableau donne 2021 et 2023 : 2022 est leur moyenne, 2024 reprend 2023. Hypothèse : le taux des hôpitaux publics vaut pour les ESPIC du même secteur des comptes de la santé. Valeurs de 2023 ; même calcul pour 2021, 2022, 2024, avec les données de chaque année ; 2025 reprend 2024.",
+          "fourchette": [0.105469, 0.11174],
           "autres_annees": {
-            "2021": {"valeur": 0.103532, "fourchette": [0.099158, 0.107907]},
-            "2022": {"valeur": 0.10498, "fourchette": [0.100545, 0.109416]},
-            "2024": {"valeur": 0.10437, "fourchette": [0.09996, 0.10878]}
+            "2021": {"valeur": 0.1106, "fourchette": [0.104739, 0.110846]},
+            "2022": {"valeur": 0.11223, "fourchette": [0.106098, 0.112494]},
+            "2024": {"valeur": 0.111652, "fourchette": [0.105597, 0.111926]}
           }
         },
         {
           "bloc": "salaires_hospitaliers_non_medicaux",
-          "valeur": 0.334416,
+          "valeur": 0.341419,
           "unite": "part",
           "annee": 2023,
           "statut": "estime",
-          "source": "drees_es2026_conso",
-          "reference": "Fiche 24, tableau 2 (structure des coûts du secteur public hospitalier en 2024 et évolutions 2023-2024), p. 3 du PDF",
-          "date_controle": "2026-12-08",
-          "methode": "Rémunérations du personnel non médical = 47,1 % des coûts (calculé : Part 2023 = part 2024 / (1 + évolution 2023-2024), puis normalisation à 100 % des huit postes du tableau.). Salaires bruts = rémunérations × (1 − part des cotisations patronales, supposée égale à 29,0 %, fourchette 26,0 % à 32,0 %). Valeurs de 2023 ; même calcul pour 2021, 2022, 2024, avec les données de chaque année ; 2025 reprend 2024.",
-          "fourchette": [0.320285, 0.348546],
+          "source": "igas_igf_2025_hopitaux",
+          "reference": "Annexe I, tableau 9 « Détail des charges des établissements publics de santé sur la période 2019-2023 », p. 121 et 122 du PDF ; extrait sources/igas/igas-igf-2025-hopitaux-extrait.txt ; DREES, Fiche 24, tableau 2 (structure des coûts du secteur public hospitalier en 2024 et évolutions 2023-2024), p. 3 du PDF",
+          "date_controle": "2026-12-12",
+          "methode": "Rémunérations du personnel non médical = 47,1 % des coûts des comptes de la santé (calculé : Part 2023 = part 2024 / (1 + évolution 2023-2024), puis normalisation à 100 % des huit postes du tableau.). Salaires bruts = rémunérations × (1 − part des cotisations patronales), lue dans les charges des hôpitaux publics en 2023 : 11 323 M€ de cotisations (comptes 6451 et 6471) pour 29 832 M€ de salaires, soit 27,5 %. Fourchette : 26,3 % sans les autres charges sociales, 28,1 % au taux le plus haut, hôpitaux publics ou cliniques. Le tableau donne 2021 et 2023 : 2022 est leur moyenne, 2024 reprend 2023. Hypothèse : le taux des hôpitaux publics vaut pour les ESPIC du même secteur des comptes de la santé. Valeurs de 2023 ; même calcul pour 2021, 2022, 2024, avec les données de chaque année ; 2025 reprend 2024.",
+          "fourchette": [0.338499, 0.347001],
           "autres_annees": {
-            "2021": {"valeur": 0.339612, "fourchette": [0.325262, 0.353962]},
-            "2022": {"valeur": 0.339831, "fourchette": [0.325472, 0.354191]},
-            "2024": {"valeur": 0.33725, "fourchette": [0.323, 0.3515]}
+            "2021": {"valeur": 0.346037, "fourchette": [0.34357, 0.351558]},
+            "2022": {"valeur": 0.34662, "fourchette": [0.343449, 0.352222]},
+            "2024": {"valeur": 0.344313, "fourchette": [0.341214, 0.349942]}
           }
         },
         {
-          "valeurs": {"cot_employeurs": 0.17915},
+          "valeurs": {"cot_employeurs": 0.164876},
           "unite": "part",
           "annee": 2023,
           "statut": "estime",
-          "source": "drees_es2026_conso",
-          "reference": "Fiche 24, tableau 2 (structure des coûts du secteur public hospitalier en 2024 et évolutions 2023-2024), p. 3 du PDF",
-          "date_controle": "2026-12-08",
-          "methode": "Cotisations patronales = rémunérations (61,8 % des coûts) × 29,0 %. Hypothèse fondée sur les taux employeurs de la fonction publique hospitalière (CNRACL et régime général) appliqués à une masse salariale comprenant primes et praticiens contractuels ; taux non contrôlés sur leur source pendant cette session. Valeurs de 2023 ; même calcul pour 2021, 2022, 2024, avec les données de chaque année ; 2025 reprend 2024.",
-          "fourchette": {"cot_employeurs": [0.160618, 0.197684]},
+          "source": "igas_igf_2025_hopitaux",
+          "reference": "Annexe I, tableau 9 « Détail des charges des établissements publics de santé sur la période 2019-2023 », p. 121 et 122 du PDF ; extrait sources/igas/igas-igf-2025-hopitaux-extrait.txt ; DREES, Fiche 24, tableau 2 (structure des coûts du secteur public hospitalier en 2024 et évolutions 2023-2024), p. 3 du PDF",
+          "date_controle": "2026-12-12",
+          "methode": "Cotisations patronales = rémunérations du personnel médical × 24,0 % + rémunérations du personnel non médical × 27,5 %, taux lus dans les charges des hôpitaux publics (voir les salaires). Le tableau donne 2021 et 2023 : 2022 est leur moyenne, 2024 reprend 2023. Hypothèse : le taux des hôpitaux publics vaut pour les ESPIC du même secteur des comptes de la santé. Valeurs de 2023 ; même calcul pour 2021, 2022, 2024, avec les données de chaque année ; 2025 reprend 2024.",
+          "fourchette": {"cot_employeurs": [0.159022, 0.173795]},
           "autres_annees": {
-            "2021": {"valeurs": {"cot_employeurs": 0.181001}, "fourchette": {"cot_employeurs": [0.162278, 0.199727]}},
-            "2022": {"valeurs": {"cot_employeurs": 0.181684}, "fourchette": {"cot_employeurs": [0.162889, 0.200479]}},
-            "2024": {"valeurs": {"cot_employeurs": 0.180379}, "fourchette": {"cot_employeurs": [0.16172, 0.19904]}}
+            "2021": {"valeurs": {"cot_employeurs": 0.167509}, "fourchette": {"cot_employeurs": [0.161743, 0.175838]}},
+            "2022": {"valeurs": {"cot_employeurs": 0.167645}, "fourchette": {"cot_employeurs": [0.16178, 0.176949]}},
+            "2024": {"valeurs": {"cot_employeurs": 0.166035}, "fourchette": {"cot_employeurs": [0.160132, 0.175189]}}
           }
         },
         {
@@ -248,41 +267,41 @@
         },
         {
           "valeurs": {
-            "chg_loyers": 0.017641,
-            "chg_maintenance": 0.026461,
-            "chg_services": 0.022051,
-            "chg_restauration": 0.017641
+            "chg_loyers": 0.010631,
+            "chg_maintenance": 0.026236,
+            "chg_services": 0.035558,
+            "chg_restauration": 0.01137
           },
           "unite": "part",
           "annee": 2023,
           "statut": "estime",
-          "source": "drees_es2026_conso",
-          "reference": "Fiche 24, tableau 2 (structure des coûts du secteur public hospitalier en 2024 et évolutions 2023-2024), p. 3 du PDF",
-          "date_controle": "2026-12-08",
-          "methode": "Autres achats de biens et de services = 8,4 % des coûts (calculé). Leur partage entre loyers, maintenance, services et restauration reprend, faute de source, les proportions du prototype d'origine (2 / 3 / 2,5 / 2). Valeurs de 2023 ; même calcul pour 2021, 2022, 2024, avec les données de chaque année ; 2025 reprend 2024.",
+          "source": "igas_igf_2025_hopitaux",
+          "reference": "Annexe I, tableau 9 « Détail des charges des établissements publics de santé sur la période 2019-2023 », p. 121 et 122 du PDF ; extrait sources/igas/igas-igf-2025-hopitaux-extrait.txt ; DREES, Fiche 24, tableau 2 (structure des coûts du secteur public hospitalier en 2024 et évolutions 2023-2024), p. 3 du PDF",
+          "date_controle": "2026-12-12",
+          "methode": "Autres achats de biens et de services = 8,4 % des coûts des comptes de la santé (calculé). Partage d'après les charges des hôpitaux publics en 2023 : locations (compte 6131, 280 M€) et entretien (compte 6151, 691 M€), qui se partagent dans la même proportion les autres services extérieurs (compte 61, 1 986 M€), dont le tableau ne donne pas le détail ; services (compte 62, 2 852 M€) ; restauration et hôtellerie : approvisionnements et fournitures non médicaux (comptes 602 et 606, 3 907 M€), moins l'énergie, comptée à part. Le tableau donne 2021 et 2023 : 2022 est leur moyenne, 2024 reprend 2023. Hypothèse : le taux des hôpitaux publics vaut pour les ESPIC du même secteur des comptes de la santé. Valeurs de 2023 ; même calcul pour 2021, 2022, 2024, avec les données de chaque année ; 2025 reprend 2024.",
           "autres_annees": {
             "2021": {
               "valeurs": {
-                "chg_loyers": 0.01778,
-                "chg_maintenance": 0.02667,
-                "chg_services": 0.022225,
-                "chg_restauration": 0.01778
+                "chg_loyers": 0.009788,
+                "chg_maintenance": 0.024934,
+                "chg_services": 0.03443,
+                "chg_restauration": 0.015302
               }
             },
             "2022": {
               "valeurs": {
-                "chg_loyers": 0.01769,
-                "chg_maintenance": 0.026535,
-                "chg_services": 0.022112,
-                "chg_restauration": 0.01769
+                "chg_loyers": 0.0102,
+                "chg_maintenance": 0.025558,
+                "chg_services": 0.034956,
+                "chg_restauration": 0.013313
               }
             },
             "2024": {
               "valeurs": {
-                "chg_loyers": 0.017053,
-                "chg_maintenance": 0.025579,
-                "chg_services": 0.021316,
-                "chg_restauration": 0.017053
+                "chg_loyers": 0.010277,
+                "chg_maintenance": 0.025361,
+                "chg_services": 0.034372,
+                "chg_restauration": 0.01099
               }
             }
           }

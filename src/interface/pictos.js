@@ -31,7 +31,7 @@ export function Pictos({ visuels }) {
 const REGLES = {
   carte: '.hf-carte-dessin',
   courbe: 'svg.hf-courbe, .hf-carte-courbe svg, .hf-g-courbes svg',
-  graphique: 'svg.hf-svg:not([data-schema] svg), .hf-barres-professions, .hf-parts-barre',
+  graphique: 'svg.hf-svg:not([data-schema] svg), .hf-barres-professions, .hf-parts-barre, .hf-fiabilite-barre',
   schema: '[data-schema] svg, [data-schema-statuts]',
   tableau: 'table:not(details:not([open]) table):not(.hf-impression-seulement):not(.hf-invisible)',
 };

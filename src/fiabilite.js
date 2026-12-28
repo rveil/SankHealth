@@ -26,12 +26,6 @@ function autreAnnee(donnees, perimetre, annee) {
     return l => reportees.has(String(annee)) && l.tarif === 'tar.ex_dg';
   }
   const reprise = anneeStructure(donnees, annee) !== +annee;
-  if (perimetre === 'professions') {
-    // partage des salaires entre métiers dans les établissements et les pharmacies : effectifs et salaires d'une
-    // seule année (data/professions.json, « cles » ; data/emploi.json, « blocs »)
-    const cles = Object.values(donnees.emploi.blocs).some(b => +b.annee === +annee);
-    return l => reprise || (!cles && (l.a === 'fam_etablissements' || (l.a === 'fam_biens' && l.b !== 'met_distribution')) && l.kind !== 'fin');
-  }
   return l => reprise && l.kind !== 'fin' && l.kind !== 'ecart';
 }
 
@@ -51,7 +45,7 @@ const enParts = v => {
   const total = v.publie + v.annee + v.autre, pc = pourcentagesEntiers(PARTS_FIABILITE.map(k => v[k]));
   return { total, parts: PARTS_FIABILITE.map((id, i) => ({ id, valeur: v[id], part: total ? v[id] / total : 0, pourcent: pc[i] })) };
 };
-// { annee, perimetre, etapes: [{ id, total (Md€), parts: [{ id, valeur, part, pourcent }] }], provisoire } ;
+// { annee, perimetre, etapes: [{ id, passages, total (Md€), parts: [{ id, valeur, part, pourcent }] }], provisoire } ;
 // null si l'année n'est pas publiée dans ce périmètre.
 export function fiabilite(modele, donnees, perimetre, annee) {
   if (!memo.has(modele)) memo.set(modele, new Map());
@@ -60,9 +54,9 @@ export function fiabilite(modele, donnees, perimetre, annee) {
   const g = grapheDeLaVue(modele, { ...etatParDefaut(modele), perimetre, year: +annee }).graphe;
   let r = null;
   if (g.year == null || +g.year === +annee) {
-    const autre = autreAnnee(donnees, perimetre, annee), ids = ETAPES[perimetre] || ['ensemble'], v = ids.map(vide);
-    for (const l of g.links) v[ids.length > 1 && g.nodes[l.a].col > 0 ? 1 : 0][l.prov && l.prov.statut !== 'estime' ? 'publie' : autre(l) ? 'autre' : 'annee'] += l.value;
-    r = { annee: +annee, perimetre, provisoire: !!(perimetre !== 'pathologies' && modele.YEARS[annee] && modele.YEARS[annee].provisoire), etapes: ids.map((id, i) => ({ id, ...enParts(v[i]) })) };
+    const autre = autreAnnee(donnees, perimetre, annee), ids = ETAPES[perimetre] || ['ensemble'], v = ids.map(vide), colonnes = ids.map(() => new Set());
+    for (const l of g.links) { const col = g.nodes[l.a].col, i = ids.length > 1 && col > 0 ? 1 : 0; colonnes[i].add(col); v[i][l.prov && l.prov.statut !== 'estime' ? 'publie' : autre(l) ? 'autre' : 'annee'] += l.value; }
+    r = { annee: +annee, perimetre, provisoire: !!(perimetre !== 'pathologies' && modele.YEARS[annee] && modele.YEARS[annee].provisoire), etapes: ids.map((id, i) => ({ id, passages: colonnes[i].size, ...enParts(v[i]) })) };
   }
   m.set(cle, r);
   return r;
@@ -71,14 +65,26 @@ export function fiabilite(modele, donnees, perimetre, annee) {
 // Années du périmètre, dans l'ordre ; celles que la source ne publie pas sont absentes.
 export const fiabiliteParAnnee = (modele, donnees, perimetre) => Object.keys(modele.YEARS).map(a => fiabilite(modele, donnees, perimetre, a)).filter(Boolean);
 
-// Textes d'une année (data/textes.json, « fiabilite »).
+const NB = '\u00a0', milliards = v => `${Math.round(v)}${NB}Md€`;
+const pourcentage = p => (p.valeur > 0 && p.pourcent === 0 ? `<${NB}1${NB}%` : p.pourcent + NB + '%');
+
+// Textes d'une année (data/textes.json, « fiabilite ») : parts de chaque étape, en toutes lettres.
 export function textesFiabilite(donnees, f) {
-  const T = donnees.textes.fiabilite, structure = anneeStructure(donnees, f.annee), val = { annee: f.annee, structure };
-  const reprise = structure !== f.annee && T.reprises[f.perimetre];
-  return {
-    titre: gabarit(T.titre, val), lecture: gabarit(T.lecture, val),
-    etapes: f.etapes.map(e => ({ ...e, titre: (T.etapes[f.perimetre] || {})[e.id] || null,
-      parts: e.parts.map(p => ({ ...p, libelle: gabarit(T.parts[p.id], val), pourcentage: p.valeur > 0 && p.pourcent === 0 ? '<\u00a01\u00a0%' : p.pourcent + '\u00a0%' })) })),
-    explication: gabarit(T.explications[f.perimetre] || '', val), reprise: reprise ? gabarit(reprise, val) : null, provisoire: f.provisoire ? gabarit(T.provisoire, val) : null, note: T.note,
-  };
+  const T = donnees.textes.fiabilite;
+  return f.etapes.map(e => ({ ...e, titre: (T.etapes[f.perimetre] || {})[e.id] || null,
+    parts: e.parts.map(p => ({ ...p, libelle: T.parts[p.id], pourcentage: pourcentage(p) })) }));
+}
+
+// Hypothèse principale d'un périmètre (version 0.93, demande de l'auteur) : l'hypothèse qui porte le plus
+// d'euros estimés, le montant concerné l'année affichée, et les années dont les données viennent d'une autre.
+// Rien d'estimé : le texte le dit, sans portée.
+export function hypothesePrincipale(modele, donnees, perimetre, annee) {
+  const H = donnees.textes.fiabilite.hypotheses[perimetre];
+  if (!H) return null;
+  const f = fiabilite(modele, donnees, perimetre, annee) || fiabiliteParAnnee(modele, donnees, perimetre).at(-1);
+  // une étape de plusieurs colonnes (secteurs → activités → modes) voit passer chaque euro plusieurs fois
+  const e = f.etapes.at(-1), estime = (e.total - e.parts[0].valeur) / e.passages;
+  const reprises = Object.keys(modele.YEARS).filter(a => anneeStructure(donnees, a) !== +a);
+  const val = { montant: milliards(estime), total: milliards(e.total / e.passages), annee: f.annee, annee_reprise: reprises.at(-1), structure: reprises.length ? anneeStructure(donnees, reprises.at(-1)) : '' };
+  return { texte: H.texte, portee: estime > 0 && H.portee ? gabarit(H.portee, val) : null, reprise: H.reprise && (H.reprise_fixe || reprises.length) ? gabarit(H.reprise, val) : null };
 }

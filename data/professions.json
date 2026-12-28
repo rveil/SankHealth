@@ -308,7 +308,33 @@
       "date_controle": "2026-12-19",
       "source": "drees_demographie_ps",
       "reference": "DREES, Les établissements de santé, édition 2026 : fiche 07, tableau 1 (effectifs 2023 du secteur public), p. 3 du PDF ; fiche 08, tableau 1 (salaires nets 2023), p. 2 du PDF ; DREES, démographie des professionnels de santé, RPPS au 1er janvier 2023 (exercice « salarié hospitalier »)",
-      "methode": "Masse salariale du personnel médical hospitalier public (bloc des médecins hospitaliers) répartie par effectifs × salaire mensuel net moyen en EQTP : médecins, chirurgiens-dentistes et pharmaciens 92 854 × 6 811 € ; sages-femmes 13 450 × 3 569 €. La première part est partagée selon les effectifs salariés hospitaliers du RPPS (médecins 69 122, pharmaciens 9 452, chirurgiens-dentistes 481), à salaire égal."
+      "methode": "Masse salariale du personnel médical hospitalier public (bloc des médecins hospitaliers) répartie par effectifs × salaire mensuel net moyen en EQTP : médecins, chirurgiens-dentistes et pharmaciens 92 854 × 6 811 € ; sages-femmes 13 450 × 3 569 €. La première part est partagée selon les effectifs salariés hospitaliers du RPPS (médecins 69 122, pharmaciens 9 452, chirurgiens-dentistes 481), à salaire égal. Valeurs de 2023 ; même calcul pour 2021, 2022 et 2024, avec les effectifs de chaque année et les salaires de 2023 ; 2025 reprend 2024.",
+      "autres_annees": {
+        "2021": {
+          "valeurs": {
+            "med_hospitaliers": 0.815198,
+            "ph_hospitaliers": 0.109351,
+            "cd_hospitaliers": 0.004944,
+            "sf_hospitalieres": 0.070507
+          }
+        },
+        "2022": {
+          "valeurs": {
+            "med_hospitaliers": 0.814139,
+            "ph_hospitaliers": 0.11065,
+            "cd_hospitaliers": 0.00501,
+            "sf_hospitalieres": 0.070201
+          }
+        },
+        "2024": {
+          "valeurs": {
+            "med_hospitaliers": 0.81356,
+            "ph_hospitaliers": 0.110454,
+            "cd_hospitaliers": 0.005889,
+            "sf_hospitalieres": 0.070097
+          }
+        }
+      }
     },
     "cliniques": {
       "valeurs": {
@@ -326,7 +352,42 @@
       "date_controle": "2026-12-20",
       "source": "drees_sae_bases",
       "reference": "DREES, SAE, bases statistiques 2023, établissements privés aux tarifs privés (lucratifs, non lucratifs ex-OQN et autres), ETP moyens annuels rémunérés des salariés par catégorie (extrait sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv) ; DREES, Les établissements de santé, édition 2026, fiche 08, tableau 1 (salaires nets 2023, colonne « secteur privé à but lucratif »), p. 2 du PDF",
-      "methode": "Salaires des cliniques et autres privés aux tarifs privés répartis par ETP salariés de la SAE (établissements classés par mode de fixation des tarifs, comme le montant) × salaire mensuel net moyen du privé lucratif : médecins 5 952 × 6 274 € ; internes 468 × 2 400 € (hypothèse, comme pour le secteur public) ; sages-femmes 2 034 × 3 345 € ; infirmiers 60 098 × 2 602 € ; aides-soignants 33 193 × 1 911 € ; autres soignants 35 986 × 2 292 € ; personnel administratif 24 627 × 2 282 € ; personnel technique et ouvrier 8 567 × 2 303 €. Effectifs en ETP de la SAE ; les non lucratifs ex-OQN et à tarif d’autorité ou « autres » sont comptés avec les lucratifs (classement à valider)."
+      "methode": "Salaires des cliniques et autres privés aux tarifs privés répartis par ETP salariés de la SAE (établissements classés par mode de fixation des tarifs, comme le montant) × salaire mensuel net moyen du privé lucratif : médecins 5 952 × 6 274 € ; internes 468 × 2 400 € (hypothèse, comme pour le secteur public) ; sages-femmes 2 034 × 3 345 € ; infirmiers 60 098 × 2 602 € ; aides-soignants 33 193 × 1 911 € ; autres soignants 35 986 × 2 292 € ; personnel administratif 24 627 × 2 282 € ; personnel technique et ouvrier 8 567 × 2 303 €. Effectifs en ETP de la SAE ; les non lucratifs ex-OQN et à tarif d’autorité ou « autres » sont comptés avec les lucratifs (classement à valider). Valeurs de 2023 ; même calcul pour 2021, 2022 et 2024, avec les effectifs de chaque année et les salaires de 2023 ; 2025 reprend 2024.",
+      "autres_annees": {
+        "2021": {
+          "valeurs": {
+            "med_cliniques": 0.083715,
+            "med_internes": 0.001745,
+            "sf_cliniques": 0.018184,
+            "ide_cliniques": 0.378604,
+            "as_cliniques": 0.15182,
+            "aps_cliniques": 0.188707,
+            "adm_cliniques": 0.177225
+          }
+        },
+        "2022": {
+          "valeurs": {
+            "med_cliniques": 0.083457,
+            "med_internes": 0.001805,
+            "sf_cliniques": 0.017098,
+            "ide_cliniques": 0.372193,
+            "as_cliniques": 0.150943,
+            "aps_cliniques": 0.194725,
+            "adm_cliniques": 0.179779
+          }
+        },
+        "2024": {
+          "valeurs": {
+            "med_cliniques": 0.08859,
+            "med_internes": 0.002025,
+            "sf_cliniques": 0.016166,
+            "ide_cliniques": 0.374041,
+            "as_cliniques": 0.148543,
+            "aps_cliniques": 0.193882,
+            "adm_cliniques": 0.176753
+          }
+        }
+      }
     },
     "officines": {
       "valeurs": {"ph_officines": 0.33098, "aps_officines": 0.66902},
@@ -336,7 +397,18 @@
       "date_controle": "2026-12-19",
       "source": "insee_bts_series",
       "reference": "DREES, démographie des professionnels de santé, RPPS au 1er janvier 2023 (pharmaciens, secteur « Pharmacie », exercice « autre salarié ») ; Insee, Ésane 2023, sous-classe 4773Z (ligne 1010) ; Insee, Base Tous salariés, séries longues, tableau EQTP02 (2023)",
-      "methode": "Salaires des officines répartis entre 24 713 pharmaciens salariés, au salaire net moyen des cadres du privé (54 875 € par an en EQTP), et 85 993 autres salariés (ETP Ésane moins les pharmaciens), au salaire des professions intermédiaires (31 877 €). Approximation : les pharmaciens sont comptés en personnes et non en ETP."
+      "methode": "Salaires des officines répartis entre 24 713 pharmaciens salariés, au salaire net moyen des cadres du privé (54 875 € par an en EQTP), et 85 993 autres salariés (ETP Ésane moins les pharmaciens), au salaire des professions intermédiaires (31 877 €). Approximation : les pharmaciens sont comptés en personnes et non en ETP. Valeurs de 2023 ; même calcul pour 2021, 2022 et 2024, avec les effectifs et les salaires de chaque année (salaires de 2023 pour 2024) ; 2025 reprend 2024.",
+      "autres_annees": {
+        "2021": {
+          "valeurs": {"ph_officines": 0.351153, "aps_officines": 0.648847}
+        },
+        "2022": {
+          "valeurs": {"ph_officines": 0.339362, "aps_officines": 0.660638}
+        },
+        "2024": {
+          "valeurs": {"ph_officines": 0.334592, "aps_officines": 0.665408}
+        }
+      }
     },
     "laboratoires": {
       "valeurs": {"ph_laboratoires": 0.025238, "aps_laboratoires": 0.974762},
@@ -346,7 +418,18 @@
       "date_controle": "2026-12-19",
       "source": "insee_bts_series",
       "reference": "DREES, démographie des professionnels de santé, RPPS au 1er janvier 2023 (pharmaciens, secteur « Laboratoire », exercice « autre salarié ») ; Insee, Ésane 2023, sous-classe 8690B (ligne 1471) ; Insee, Base Tous salariés, séries longues, tableau EQTP02 (2023)",
-      "methode": "Salaires des laboratoires répartis entre 614 pharmaciens biologistes salariés, au salaire net moyen des cadres du privé (54 875 €), et 40 824 autres salariés (ETP Ésane moins les pharmaciens), au salaire des professions intermédiaires (31 877 €). Les médecins biologistes salariés ne sont pas isolés par le RPPS publié : ils sont comptés avec les autres salariés."
+      "methode": "Salaires des laboratoires répartis entre 614 pharmaciens biologistes salariés, au salaire net moyen des cadres du privé (54 875 €), et 40 824 autres salariés (ETP Ésane moins les pharmaciens), au salaire des professions intermédiaires (31 877 €). Les médecins biologistes salariés ne sont pas isolés par le RPPS publié : ils sont comptés avec les autres salariés. Valeurs de 2023 ; même calcul pour 2021, 2022 et 2024, avec les effectifs et les salaires de chaque année (salaires de 2023 pour 2024) ; 2025 reprend 2024.",
+      "autres_annees": {
+        "2021": {
+          "valeurs": {"ph_laboratoires": 0.022779, "aps_laboratoires": 0.977221}
+        },
+        "2022": {
+          "valeurs": {"ph_laboratoires": 0.025636, "aps_laboratoires": 0.974364}
+        },
+        "2024": {
+          "valeurs": {"ph_laboratoires": 0.025044, "aps_laboratoires": 0.974956}
+        }
+      }
     }
   },
   "reperes": {

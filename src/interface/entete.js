@@ -3,7 +3,6 @@
 // périmètres avec leur montant (le sélecteur), indicateurs clés, années.
 
 import { html } from './html.js';
-import { SurvolAnnees } from './fiabilite.js';
 import { Puce } from './volets.js';
 import { ligneContexte } from '../contexte.js';
 import { fmt, fmtFourchette, fmtEntier as entier } from '../format.js';
@@ -142,12 +141,10 @@ export function Annees({ app }) {
   void Y;
   return html`<div class="hf-annees" role="group" aria-labelledby="hf-titre-annee">
       <div class="libelle" id="hf-titre-annee">Année</div>
-      <${SurvolAnnees} app=${app}><div class="hf-puces">${annees}</div><//>
+      <div class="hf-puces">${annees}</div>
       ${S.integre ? null : html`<select class="hf-select hf-annee-liste" id="hf-annee" aria-labelledby="hf-titre-annee" value=${String(S.year)} onChange=${e => choisirAnnee(e.target.value)}>
         ${Object.keys(M.YEARS).map(y => html`<option value=${y} disabled=${nonPubliee(y)} aria-label=${nonPubliee(y) ? raison(y) : prov(y) ? `${y}, données provisoires` : null}>${y}${nonPubliee(y) ? ' (non publiée)' : M.YEARS[y].provisoire ? ' (prov.)' : ''}</option>`)}
       </select>`}
-      ${S.integre ? null : html`<button type="button" class="hf-tuile-info hf-fiabilite-bouton" aria-haspopup="dialog" aria-label=${app.props.donnees.textes.fiabilite.bouton} title=${app.props.donnees.textes.fiabilite.bouton}
-        onClick=${() => app.setState({ panneau: 'info-' + S.perimetre, rubrique: 'sources' })}>i</button>`}
       <div class=${'reglage-note' + (decalee ? ' decalee' : '') + (note ? '' : ' vide')}>${note || ESPACE}</div>
       <${Comparer} app=${app} />
     </div>`;

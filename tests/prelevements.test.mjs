@@ -13,12 +13,16 @@
 // (profil « etab_public »), estimée d'après la taxe sur les salaires des
 // hôpitaux publics (IGAS-IGF 2025) et prise sur « Résultat et autres
 // charges » : le poste des comptes de la santé est partagé, son total inchangé.
+//
+// Version 0.93 : cotisations patronales du secteur public hospitalier lues dans les charges des hôpitaux publics
+// (IGAS-IGF) au lieu d'une hypothèse ; ce qu'elles perdent va aux salaires, les rémunérations restant les mêmes.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { chargerTout, lireJson, ANNEES } from './aides.mjs';
 import { lireEtat } from '../src/etat.js';
 import { texteDuNoeud } from '../src/fiches.js';
+import { partsPubliques } from '../outils/profils-emploi.mjs';
 
 const { donnees, modele } = await chargerTout();
 const E = donnees.emploi;
@@ -33,7 +37,7 @@ const TOL = 1e-6;
 // la santé) dans le profil « etab_public », toute en « autres » jusqu'à la 0.51.0
 const POSTE_IMPOTS_AUTRES = 0.06284;
 const PUBLIC = E.profils.find(p => p.id === 'etab_public');
-const TRANSFERT = PUBLIC.composantes.find(c => c.source === 'igas_igf_2025_hopitaux');
+const TRANSFERT = PUBLIC.composantes.find(c => c.source === 'igas_igf_2025_hopitaux' && c.valeurs && 'impots_production' in c.valeurs);
 // part transférée vers les prélèvements, par profil
 const transfert = p => (p === PUBLIC ? TRANSFERT.valeurs.impots_production : 0);
 
@@ -52,6 +56,14 @@ test('la famille « prelevements » compte deux destinations ; la destination un
 test('part des prélèvements de chaque profil d’emploi : inchangée, cotisations des libéraux réaffectées aux revenus', () => {
   assert.deepEqual(E.profils.map(p => p.id).sort(), Object.keys(REF.profils).sort());
   for (const p of E.profils) {
+    if (p === PUBLIC) {
+      // rémunérations des comptes de la santé = salaires (clés de répartition) + cotisations ; cotisations revues à la baisse
+      const remu = partsPubliques(2023), cotisations = p.composantes.find(c => c.valeurs && 'cot_employeurs' in c.valeurs).valeurs.cot_employeurs;
+      const salaires = p.composantes.filter(c => c.bloc).reduce((s, c) => s + c.valeur, 0);
+      assert.ok(Math.abs(salaires + cotisations - remu.remu_medical - remu.remu_non_medical) < 5e-6, `${salaires} + ${cotisations}`);
+      assert.ok(cotisations < REF.profils[p.id], 'cotisations sous l’ancienne hypothèse');
+      continue;
+    }
     const total = p.composantes.reduce((s, c) => s + PO.reduce((t, k) => t + ((c.valeurs || {})[k] || 0), 0), 0);
     assert.ok(Math.abs(total + cot(p.id) - transfert(p) - REF.profils[p.id]) < 2e-6, `${p.id} : ${total} + ${cot(p.id)} au lieu de ${REF.profils[p.id]}`);
     // revenus libéraux = revenus et cotisations de la version 0.80 (aucune nouvelle estimation)
@@ -92,6 +104,10 @@ test('montants des prélèvements de l’année de référence inchangés, hors 
     const g = modele.buildGraph(y, { perimetre: 'csbm', detailFin: false, detailOff: true, detailDest: true, intermediaires: true });
     // flux d'impôts et taxes des offreurs du secteur public hospitalier : seul ajout
     let ajout = 0;
+    // cotisations du secteur public hospitalier (version 0.93), avant et après : la différence va aux salaires
+    const cotPublic = g.links.filter(l => l.b === 'cot_employeurs' && PUBLIC.applique_a.includes(l.a)).reduce((s, l) => s + l.value, 0);
+    const baisse = PUBLIC.applique_a.reduce((s, id) => s + r.par_bloc[id], 0) - cotPublic;
+    assert.ok(baisse > 1 && baisse < 2, `${y} : ${baisse} Md€ de cotisations en moins`);
     const par = {};
     // cotisations des libéraux de la 0.80, désormais dans les revenus libéraux
     const C = COT.annees[y];
@@ -101,14 +117,15 @@ test('montants des prélèvements de l’année de référence inchangés, hors 
       par[l.a] = (par[l.a] || 0) + l.value;
     }
     assert.ok(ajout > 0, `${y} : impôts et taxes du secteur public`);
-    assert.ok(Math.abs(ga.nodes.agg_prelev.value + C.cot_liberaux - ajout - r.agg_prelev) < TOL, `${y} : regroupement`);
+    assert.ok(Math.abs(ga.nodes.agg_prelev.value + C.cot_liberaux - ajout + baisse - r.agg_prelev) < TOL, `${y} : regroupement`);
+    // (parts arrondies au millionième : 0,1 M€ sur les hôpitaux publics)
     // revenus libéraux et total « Professionnels » augmentés exactement des cotisations réaffectées
     assert.ok(Math.abs(ga.nodes.agg_revenus.value - C.agg_revenus - C.cot_liberaux) < TOL, `${y} : revenus libéraux`);
-    assert.ok(Math.abs(modele.YEARS[y].professions - C.professions - C.cot_liberaux) < TOL, `${y} : professionnels`);
+    assert.ok(Math.abs(modele.YEARS[y].professions - C.professions - C.cot_liberaux - baisse) < 2e-4, `${y} : professionnels`);
     assert.deepEqual(Object.keys(par).sort(), Object.keys(r.par_bloc).sort(), `${y} : blocs`);
-    for (const [id, v] of Object.entries(r.par_bloc)) assert.ok(Math.abs(par[id] - v) < TOL, `${y} ${id} : ${par[id]} au lieu de ${v}`);
+    for (const [id, v] of Object.entries(r.par_bloc)) if (!PUBLIC.applique_a.includes(id)) assert.ok(Math.abs(par[id] - v) < TOL, `${y} ${id} : ${par[id]} au lieu de ${v}`);
     const somme = PO.reduce((s, k) => s + (g.nodes[k] ? g.nodes[k].value : 0), 0);
-    assert.ok(Math.abs(somme + C.cot_liberaux - ajout - r.agg_prelev) < TOL, `${y} : somme des deux destinations et des cotisations réaffectées`);
+    assert.ok(Math.abs(somme + C.cot_liberaux - ajout + baisse - r.agg_prelev) < TOL, `${y} : somme des deux destinations et des cotisations réaffectées`);
   }
 });
 

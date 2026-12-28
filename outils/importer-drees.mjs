@@ -101,6 +101,7 @@ export function deriverElements(table, elements, financeurs) {
   const cle = e => e.drees.postes.join('+');
   const poidsTotal = {};
   for (const e of elements) if (e.drees.poids) poidsTotal[cle(e)] = (poidsTotal[cle(e)] || 0) + e.drees.poids.valeur;
+  // poids propres à chaque année (« parts_annuelles », version 0.93) : parts de somme 1
 
   for (const e of elements) {
     const { postes, poids } = e.drees;
@@ -108,7 +109,7 @@ export function deriverElements(table, elements, financeurs) {
     const par_annee = {};
     for (const a of ans) {
       const f = financementPostes(table, a, postes, financeurs);
-      par_annee[a] = Object.fromEntries(Object.entries(f).map(([k, v]) => [k, arrondi(v * part)]));
+      par_annee[a] = Object.fromEntries(Object.entries(f).map(([k, v]) => [k, arrondi(v * (poids && poids.parts_annuelles ? poids.parts_annuelles[a] : part))]));
     }
     // dernier élément d'un groupe réparti par poids : il reçoit le reste, pour
     // que la somme du groupe égale le poste publié au millier d'euros près
@@ -126,7 +127,7 @@ export function deriverElements(table, elements, financeurs) {
     res[e.id] = {
       par_annee,
       statut: poids ? 'estime' : (postes.length > 1 || derives.length ? 'calcule' : 'officiel'),
-      postes, part, derives,
+      postes, part, derives, ...(poids && poids.parts_annuelles ? { parts: ans.map(a => poids.parts_annuelles[a]) } : {}),
     };
   }
 
@@ -172,7 +173,9 @@ export function methode(d, nomVers) {
     const r = POSTES_PAR_DIFFERENCE[p];
     phrases.push(`Pour le poste ${p}, la DREES ne publie que le total « organismes complémentaires et ménages » : la part de chacun est obtenue par différence entre le poste ${r.parent} et les postes ${r.autres.join(' et ')}.`);
   }
-  if (d.part !== 1) phrases.push(`Part estimée du poste : ${(100 * d.part).toFixed(1).replace('.', ',')} %, appliquée à chaque financeur et à chaque année (poids relatif, voir « drees.poids ») ; le dernier offreur du groupe reçoit le reste d'arrondi. La somme des offreurs qui se partagent le poste égale exactement le montant publié.`);
+  const pc = x => `${(100 * x).toFixed(1).replace('.', ',')} %`;
+  if (d.parts) phrases.push(`Part du poste propre à chaque année (de ${pc(Math.min(...d.parts))} à ${pc(Math.max(...d.parts))}), appliquée à chaque financeur (voir « drees.poids ») ; le dernier offreur du groupe reçoit le reste d'arrondi. La somme des offreurs qui se partagent le poste égale exactement le montant publié.`);
+  else if (d.part !== 1) phrases.push(`Part estimée du poste : ${(100 * d.part).toFixed(1).replace('.', ',')} %, appliquée à chaque financeur et à chaque année (poids relatif, voir « drees.poids ») ; le dernier offreur du groupe reçoit le reste d'arrondi. La somme des offreurs qui se partagent le poste égale exactement le montant publié.`);
   if (d.reports) phrases.push(`Montant négatif publié pour le reste à charge (${d.reports.join(' ; ')}) : porté à zéro et compensé sur les organismes complémentaires ; l'opération inverse est faite sur « ${nomVers} », pour que les totaux par financeur restent ceux de la DREES. La DREES ne détaille pas le partage entre complémentaires et ménages pour ce poste.`);
   if (d.recoit) phrases.push(`Reçoit la compensation du montant négatif de reste à charge publié pour les sages-femmes (${d.recoit.join(' ; ')}) : reste à charge diminué et complémentaires augmentées d'autant ; totaux par financeur inchangés.`);
   return phrases.join(' ');
@@ -457,7 +460,7 @@ export function appliquer(table, agregats, consommation) {
         methode: 'Somme des paiements rattachés à l’exercice (année de soins) et traités de 2021 à 2025 ; dernier exercice : montant traité dans l’année, multiplié par le rapport observé, pour l’exercice précédent, entre le montant connu après un an et le montant traité dans l’année (estimation).',
         date_controle: EC.DATE_CONTROLE_MEMBRES,
       },
-      methode: `Dans la vue ONDAM, l’assiette du poste prend, pour les maisons de santé et les CPTS, les montants dus par l’Assurance Maladie au titre de l’exercice de leurs accords (${fm(d24.verses.msp)} et ${fm(d24.verses.cpts)} en 2024 ; dernier exercice estimé pour les deux), au lieu de la part comptée dans la consommation de soins ; les centres de santé gardent leur financement par la Sécurité sociale dans la CSBM. La différence est prise sur le poste « Soins de ville hors CSBM », sans toucher aux autres postes.`,
+      methode: `Dans la vue ONDAM, l’assiette du poste prend, pour les maisons de santé et les CPTS, les montants dus par l’Assurance Maladie au titre de l’exercice de leurs accords (${fm(d24.verses.msp)} et ${fm(d24.verses.cpts)} en 2024 ; dernier exercice estimé pour les deux), au lieu de la part comptée dans la consommation de soins ; les centres de santé gardent leur financement par la Sécurité sociale dans la CSBM. La différence est prise sur les honoraires des autres praticiens, dont le total est publié.`,
     };
   }
   const membres = deriverMembres(table, consommation, detail, calc.retraitsSous);

@@ -159,13 +159,13 @@ const rppsMed = (exercice, annee, spec = '00-Ensemble') => cellule(DEMO('medecin
 const prive = groupe => cellule(SERIE, { secteur: 'Secteur Privé', groupe }, '2023');
 // ETP salariés 2023 des établissements privés aux tarifs privés (SAE, classement par mode de fixation des tarifs).
 const SAE_MFT = 'sources/drees-sae/sae-personnel-etp-mft-2021-2025.csv';
-const mft = categorie => {
-  const l = fs.readFileSync(path.join(RACINE, SAE_MFT), 'utf8').trim().split('\n').map(x => x.split(';')).find(x => x[0] === '2023' && x[1] === 'tpr' && x[2] === categorie);
-  if (!l) throw new Error(`SAE par MFT : tpr ${categorie} 2023 absent`);
+const mft = (categorie, annee = 2023) => {
+  const l = fs.readFileSync(path.join(RACINE, SAE_MFT), 'utf8').trim().split('\n').map(x => x.split(';')).find(x => x[0] === String(annee) && x[1] === 'tpr' && x[2] === categorie);
+  if (!l) throw new Error(`SAE par MFT : tpr ${categorie} absent en ${annee}`);
   return +l[3];
 };
-const esaneEtp = ligne => cellule(ESANE, { ligne }, 'Effectifs salariés en équivalent temps plein');
-const bts = pcs => cellule(BTS, { ANNEE1: '2023', SEXE: 'E', PCS: pcs }, 'SALAIRE');
+const esaneEtp = (ligne, annee = 2023) => cellule(ESANE.replace('2023', annee), { ligne }, 'Effectifs salariés en équivalent temps plein');
+const bts = (pcs, annee = 2023) => cellule(BTS, { ANNEE1: String(annee), SEXE: 'E', PCS: pcs }, 'SALAIRE');
 
 const arrondi = x => Math.round(x * 1e6) / 1e6;
 function parts(poids) {
@@ -177,37 +177,52 @@ function parts(poids) {
   return v;
 }
 
-// ---- Clés de répartition (2023, comme les profils d'emploi) ----
+// ---- Clés de répartition (2023, année de référence ; une par année depuis la version 0.93) ----
+// Années couvertes par les sources : les effectifs sont ceux de l'année ; les salaires hospitaliers, publiés dans les
+// fiches lues pour 2023 seulement, gardent leurs écarts entre métiers de 2023 ; ceux du privé suivent la Base Tous
+// salariés (2024, pas encore publiée : 2023).
+export const ANNEES_CLES = [2021, 2022, 2023, 2024];
 export function cles() {
+  const parAnnee = Object.fromEntries(ANNEES_CLES.map(a => [a, clesAnnee(a)])), r = parAnnee[2023];
+  for (const [k, c] of Object.entries(r)) {
+    c.methode += k === 'officines' || k === 'laboratoires'
+      ? ' Valeurs de 2023 ; même calcul pour 2021, 2022 et 2024, avec les effectifs et les salaires de chaque année (salaires de 2023 pour 2024) ; 2025 reprend 2024.'
+      : ' Valeurs de 2023 ; même calcul pour 2021, 2022 et 2024, avec les effectifs de chaque année et les salaires de 2023 ; 2025 reprend 2024.';
+    c.autres_annees = Object.fromEntries(ANNEES_CLES.filter(a => a !== 2023).map(a => [a, { valeurs: parAnnee[a][k].valeurs }]));
+  }
+  return r;
+}
+function clesAnnee(an) {
   // Personnel médical hospitalier du secteur public (bloc sal_med_hosp).
-  const nMed = lu(92854, F07, 'Médecins et assimilés 74 024 85 198 88 586 91 883 92 854'), sMed = lu(6811, F08, 'Médecins, chirurgiens-dentistes, 6 811');
-  const nSf = lu(13450, F07, 'Sages-femmes 9 091 12 320 12 917 13 239 13 450'), sSf = lu(3569, F08, 'pharmaciens Sages-femmes 3 569');
-  const hm = rppsMed('3-Salarié hospitalier', 2023), hp = rpps('pharmaciens', '00-Ensemble', '3-Salarié hospitalier', 2023), hd = rpps('dentistes', '00-Ensemble', '3-Salarié hospitalier', 2023);
+  const publics = groupe => Math.round(cellule(SERIE, { secteur: 'Secteur Public', groupe }, String(an)));
+  const nMed = an !== 2023 ? publics('Médecins et assimilés') : lu(92854, F07, 'Médecins et assimilés 74 024 85 198 88 586 91 883 92 854'), sMed = lu(6811, F08, 'Médecins, chirurgiens-dentistes, 6 811');
+  const nSf = an !== 2023 ? publics('Sages-femmes') : lu(13450, F07, 'Sages-femmes 9 091 12 320 12 917 13 239 13 450'), sSf = lu(3569, F08, 'pharmaciens Sages-femmes 3 569');
+  const hm = rppsMed('3-Salarié hospitalier', an), hp = rpps('pharmaciens', '00-Ensemble', '3-Salarié hospitalier', an), hd = rpps('dentistes', '00-Ensemble', '3-Salarié hospitalier', an);
   const mMed = nMed * sMed, tot = hm + hp + hd;
   const hosp = parts({ med_hospitaliers: mMed * hm / tot, ph_hospitaliers: mMed * hp / tot, cd_hospitaliers: mMed * hd / tot, sf_hospitalieres: nSf * sSf });
 
   // Cliniques (version 0.78.0, option C de docs/etude-statut-juridique.md) : ETP salariés de la SAE 2023 des
   // établissements privés aux tarifs privés (lucratifs, non lucratifs ex-OQN et autres : classement par mode de
-  // fixation des tarifs, comme le montant des soins hospitaliers privés) × salaires du privé lucratif (2023).
+  // fixation des tarifs, comme le montant des soins hospitaliers privés) × salaires du privé lucratif (an).
   const cl = {
-    med: [mft('personnel_medical'), lu(6274, F08, 'Médecins, chirurgiens-dentistes, 6 811 \\+4,8 6 915 \\+4,0 6 274')],
-    int: [mft('internes'), 2400],
-    sf: [mft('sages_femmes'), lu(3345, F08, 'Sages-femmes 3 569 \\+2,7 3 552 \\+4,7 3 345')],
-    ide: [mft('infirmiers'), lu(2602, F08, 'Infirmiers 2 872 \\+2,2 2 625 \\+4,5 2 602')],
-    as: [mft('aides_soignants'), lu(1911, F08, 'Aides soignants et agents 2 397 \\+4,4 1 988 \\+5,3 1 911')],
-    aps: [mft('autres_soignants'), lu(2292, F08, 'Personnel soignant 2 585 \\+3,2 2 372 \\+4,9 2 292')],
-    adm: [mft('administratifs'), lu(2282, F08, 'Personnel administratif 2 381 \\+5,2 2 551 \\+3,7 2 282')],
-    tech: [mft('techniques'), lu(2303, F08, 'Personnel technique et ouvrier 2 341 \\+4,8 2 507 \\+5,3 2 303')],
+    med: [mft('personnel_medical', an), lu(6274, F08, 'Médecins, chirurgiens-dentistes, 6 811 \\+4,8 6 915 \\+4,0 6 274')],
+    int: [mft('internes', an), 2400],
+    sf: [mft('sages_femmes', an), lu(3345, F08, 'Sages-femmes 3 569 \\+2,7 3 552 \\+4,7 3 345')],
+    ide: [mft('infirmiers', an), lu(2602, F08, 'Infirmiers 2 872 \\+2,2 2 625 \\+4,5 2 602')],
+    as: [mft('aides_soignants', an), lu(1911, F08, 'Aides soignants et agents 2 397 \\+4,4 1 988 \\+5,3 1 911')],
+    aps: [mft('autres_soignants', an), lu(2292, F08, 'Personnel soignant 2 585 \\+3,2 2 372 \\+4,9 2 292')],
+    adm: [mft('administratifs', an), lu(2282, F08, 'Personnel administratif 2 381 \\+5,2 2 551 \\+3,7 2 282')],
+    tech: [mft('techniques', an), lu(2303, F08, 'Personnel technique et ouvrier 2 341 \\+4,8 2 507 \\+5,3 2 303')],
   };
   const m = k => cl[k][0] * cl[k][1];
   const cliniques = parts({ med_cliniques: m('med'), med_internes: m('int'), sf_cliniques: m('sf'), ide_cliniques: m('ide'), as_cliniques: m('as'), aps_cliniques: m('aps'), adm_cliniques: m('adm') + m('tech') });
 
-  // Officines et laboratoires : pharmaciens salariés (RPPS, 1er janvier 2023) au salaire des cadres,
+  // Officines et laboratoires : pharmaciens salariés (RPPS, 1er janvier an) au salaire des cadres,
   // autres salariés (ETP Ésane 2023 moins les pharmaciens) au salaire des professions intermédiaires.
-  const s1 = bts('PCS1'), s2 = bts('PCS2');
-  const offPh = rpps('pharmaciens', '05-Pharmacie', '4-Autre Salarié', 2023), offEtp = esaneEtp('1010');
+  const s1 = bts('PCS1', Math.min(an, 2023)), s2 = bts('PCS2', Math.min(an, 2023));
+  const offPh = rpps('pharmaciens', '05-Pharmacie', '4-Autre Salarié', an), offEtp = esaneEtp('1010', an);
   const officines = parts({ ph_officines: offPh * s1, aps_officines: (offEtp - offPh) * s2 });
-  const labPh = rpps('pharmaciens', '06-Laboratoire', '4-Autre Salarié', 2023), labEtp = esaneEtp('1471');
+  const labPh = rpps('pharmaciens', '06-Laboratoire', '4-Autre Salarié', an), labEtp = esaneEtp('1471', an);
   const laboratoires = parts({ ph_laboratoires: labPh * s1, aps_laboratoires: (labEtp - labPh) * s2 });
 
   const commun = { unite: 'part', annee: 2023, statut: 'estime', date_controle: DATE_CONTROLE };

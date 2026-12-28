@@ -147,11 +147,12 @@ function ligne(donnees, organisme, noeud, annee, detail, nm, bloc) {
     const mf = famille && montantPrincipal(famille, mesuresAnnee(famille, annee));
     if (mf) { base = mf.valeur; provBase = { statut: mf.statut, controle: mf.controle }; }
     if ((organisme.type === 'categorie_etablissements' || organisme.type === 'etablissement') && bloc && organisme.noeuds.every(n => bloc.ids.includes(n))) {
-      // la part se lit sur l'ensemble du poste hospitalier public ; elle est répartie entre
-      // les offreurs qui partagent la catégorie, selon leurs poids
-      base = bloc.valeur; provBase = bloc.provenance;
-      const poids = organisme.noeuds.map(n => poidsOffreur(C, n));
-      fraction = noeud === BLOC_HOSPITALIER ? 1 : poids.every(w => w !== null) ? poidsOffreur(C, noeud) / somme(poids) : 1 / organisme.noeuds.length;
+      // la part se lit sur l'ensemble du poste hospitalier public. Version 0.93 : la part de chaque offreur dans ce
+      // poste change chaque année (ESPIC : part publiée) ; la part de l'organisme est donc rapportée au poids de ses
+      // offreurs dans la même source (ATIH 2022), puis appliquée à leur montant de l'année
+      const poids = organisme.noeuds.map(n => poidsOffreur(C, n)), montants = organisme.noeuds.map(n => montantNoeud(donnees, n, annee).valeur);
+      base = poids.every(w => w !== null) ? somme(montants) / somme(poids) : bloc.valeur; provBase = bloc.provenance;
+      fraction = noeud === BLOC_HOSPITALIER ? 1 : montantNoeud(donnees, noeud, annee).valeur / somme(montants);
     }
     const provs = [provBase, provenance(part)];
     if (!memeChamp || part.reportee) provs.push(HYPOTHESE);
