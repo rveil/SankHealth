@@ -65,9 +65,9 @@ test('fiche en onglets : clavier, onglets vides absents, onglet gardé d’une f
       assert.deepEqual(journal.erreurs, []);
       await contexte.close();
     }
-    // grossistes-répartiteurs : sans évolution, ses onglets se réduisent
+    // nœud d'écart : sans évolution (ce n'est pas une dépense), ses onglets se réduisent
     const { page, contexte } = await ouvrir(env, { viewport: { width: 1440, height: 900 } });
-    await page.goto(env.adresse + '?entite=grossistes');
+    await page.goto(env.adresse + '?perimetre=ondam&entite=ecart_ondam_so_etab_depasse');
     await page.locator('.hf-panneau').waitFor();
     const ids = await page.$$eval('.hf-panneau [data-onglet-panneau]', ps => ps.map(p => p.dataset.ongletPanneau));
     assert.ok(!ids.includes('evolution'), ids.join());

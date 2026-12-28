@@ -55,9 +55,9 @@ test('trois parts, étape par étape : somme des flux du diagramme, pourcentages
     const reprise = anneeStructure(donnees, a) !== +a;
     assert.equal(reprise, String(a) === '2025');
     assert.equal(part('csbm', a, reprise ? 'autre' : 'annee', 1).pourcent, 100, `CSBM ${a}, emploi`);
-    // professionnels : rémunérations estimées dès la première étape ; clés de partage entre métiers de 2023
+    // professionnels : rémunérations estimées dès la première étape ; clés de partage entre métiers propres à chaque année (version 0.93)
     assert.equal(part('professions', a, 'publie').valeur, 0, `professionnels ${a}`);
-    assert.equal(part('professions', a, 'autre', 1).valeur > 0, String(a) !== '2023', `professionnels ${a}, métiers`);
+    assert.equal(part('professions', a, 'autre', 1).valeur > 0, reprise, `professionnels ${a}, métiers`);
     // établissements : 2022 seule est reportée
     assert.equal(part('etablissements', a, 'publie').pourcent, 100);
     assert.equal(part('etablissements', a, 'autre', 1).valeur > 0, String(a) === '2022', `établissements ${a}`);

@@ -107,6 +107,7 @@
         "annee": 2021,
         "statut": "calcule",
         "source": "ccss_2023_05",
+        "sources_complementaires": ["ccss_2022_07"],
         "reference": "Tableau 3 « Détail sur les soins de ville en 2022 », ligne « IJ », colonnes « Constat 2022 (hors crise) » et « Taux d’évolution 2022 (hors crise) », p. 73 du PDF. Extrait conservé dans sources/ccss/ccss-2023-05-ij-extrait.txt.",
         "date_controle": "2026-12-28",
         "methode": "Constat de 2022 (tous régimes, hors dépenses de crise) ramené à 2021 avec le taux d’évolution publié de la ligne. Le détail de 2021 n’est publié que pour le régime général, en France métropolitaine (rapport de juillet 2022, p. 81 du PDF), à un montant voisin."
