@@ -13,9 +13,9 @@ import { fmt, pct, fmtEcart, pctEcart } from '../format.js';
 import { gabarit } from '../donnees.js';
 import { LIBELLES_STATUT } from '../statut.js';
 import { legendeDeLaVue } from '../legende.js';
-import { blocSelectionne, cheminAffiche, zoomUtile, secteursProposes, retraitFiltre } from '../navigation.js';
+import { blocSelectionne, cheminAffiche, zoomUtile, secteursProposes, retraitFiltre, SANS_FILTRES } from '../navigation.js';
 import { secteursActifs } from '../etat.js';
-import { libelleFiltres, libelleNoeudFiltre, libelleCourtFiltre, ARTICLES_PERIMETRES } from '../vue.js';
+import { libelleFiltres, libelleNoeudFiltre, libelleCourtFiltre, statutVueFiltree, ARTICLES_PERIMETRES } from '../vue.js';
 import { titreFiltre } from './filtres-barre.js';
 import { PRORATA } from '../filtres.js';
 import { limitesComparaison, ondamConstantCompare } from '../comparaison.js';
@@ -66,13 +66,14 @@ export function FiltresActifs({ app, filtres, dePerim, puces = true }) {
   const S = app.state, M = app.props.modele, vue = app.vue, g = app.graph;
   const ids = filtres ? [['fin', filtres.financeur], ['off', filtres.offreur], ['dest', filtres.destination], ...filtres.vue.map(f => [f.cle, f.id, f.titre])].filter(([, id]) => id) : [];
   if (!(vue && vue.filtre && ids.length)) return null;
-  const aval = vue.graphe.links.some(l => l.part < 1 - 1e-9);
+  const statut = statutVueFiltree(vue);
   const libLong = libelleFiltres(M, { ...filtres, entite: null });
   // forme longue « Vue filtrée : 33 Md€, soit 13,0 % de la CSBM » ; forme courte
   // « 33 Md€ · 13,0 % de la CSBM » sous 1 280 px (dénominateur toujours explicite)
   const total = fmt(g ? g.total : 0), part = pct(g ? g.total : 0, g ? g.totalPerimetre : 1);
   return html`<div class="hf-filtre hf-filtres-actifs" role="status" data-nb-filtres=${ids.length}>
-    <span class="hf-filtre-resume" title=${`Vue filtrée : ${total}, soit ${part} ${dePerim} ${app.anneeVue()}`}><strong class="hf-filtre-long">Vue filtrée</strong><span class="hf-invisible"> (${libLong})</span><span class="hf-filtre-long"> : </span><span class="hf-num">${total}</span><span class="hf-filtre-long">, soit </span><span class="hf-filtre-court" aria-hidden="true"> · </span><span class="hf-filtre-part"><span class="hf-num">${part}</span> ${dePerim}<span class="hf-invisible"> ${app.anneeVue()}</span></span>${aval ? html` <span class="hf-statut calcule hf-filtre-statut" title=${PRORATA}>Calculé</span>` : null}</span>
+    <span class="hf-filtre-resume" title=${`Vue filtrée : ${total}, soit ${part} ${dePerim} ${app.anneeVue()}`}><strong class="hf-filtre-long">Vue filtrée</strong><span class="hf-invisible"> (${libLong})</span><span class="hf-filtre-long"> : </span><span class="hf-num">${total}</span><span class="hf-filtre-long">, soit </span><span class="hf-filtre-court" aria-hidden="true"> · </span><span class="hf-filtre-part"><span class="hf-num">${part}</span> ${dePerim}<span class="hf-invisible"> ${app.anneeVue()}</span></span>${statut ? html` <span class=${'hf-statut hf-filtre-statut ' + statut} title=${statut === 'calcule' && S.perimetre === 'csbm' ? PRORATA : null}>${LIBELLES_STATUT[statut]}</span>` : null}</span>
+    ${ids.length > 1 ? html`<button type="button" class="hf-lien hf-filtres-effacer" onClick=${() => app.setState({ ...SANS_FILTRES, hoverNode: null })}>Tout retirer</button>` : null}
     ${puces ? html`<ul class="hf-puces-filtres" aria-label="Filtres actifs">
       ${ids.map(([cle, id, titreVue]) => {
         // libellé court dans la puce ; le libellé complet au survol et pour les lecteurs d'écran

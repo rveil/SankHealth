@@ -77,7 +77,10 @@ function vueDesSecteurs(modele, e) {
 function optionsDesProfessions(modele, e) {
   const metier = e.entite && estBlocMetier(modele, e.entite);
   const r = optionsDeLaVue(modele, { ...e, perimetre: 'csbm', activeGroup: null, ...(metier ? { entite: null, isoler: false, detailler: false, selection: null } : {}) });
-  const zoomMetier = metier && e.isoler ? (e.detailler ? e.entite : modele.METIERS.parentDe(e.entite)) : null;
+  // filtre des métiers (version 0.91) : la colonne descend au niveau du métier choisi, ou de ses enfants (titre de la colonne)
+  const M = modele.METIERS, fm = filtreDe(modele, e, 'dest');
+  const niveauFiltre = !fm ? null : e.detail && e.detail.dest && M.enfantsDe(fm).length ? fm : M.parentDe(fm);
+  const zoomMetier = metier && e.isoler ? (e.detailler ? e.entite : M.parentDe(e.entite)) : niveauFiltre;
   const { detailDest, ...opts } = r.opts;
   // titre de la colonne des métiers (version 0.80.0) : hors zoom sur un métier, chaque métier cède la place à ses enfants
   const detailMetiers = !!(e.detail && e.detail.dest) && !zoomMetier && !(metier && e.isoler);
@@ -165,6 +168,8 @@ export function optionsDeLaVue(modele, e) {
       if (enfants.length) detailFinanceur = [ent, ...enfants];
     }
   }
+  // en DCSi, filtre sur une catégorie de la vue détaillée (ESPIC, CLCC, modes de transport) : elle doit figurer dans le graphe
+  if (e.perimetre === 'dcsi' && N && !detailMembres && !zoomOffreurs && N.dansVueDetaillee(filtreDe(modele, e, 'off'))) detailMembres = N.offreursEnMembres();
   // vue détaillée des offreurs (version 0.31.2) : le type unique d'une famille
   // cède la place à ses catégories (ESPIC et CLCC, modes de transport), sauf
   // dans le zoom d'une entité de la colonne, qui en fixe le niveau
@@ -230,6 +235,7 @@ export function filtresActifs(modele, e) {
     entite: e.isoler && e.entite ? e.entite : null,
     // vues à part (version 0.91, src/filtres-vues.js) : [{ cle, id, titre, nom }]
     vue: listeFiltresVue(modele, e),
+    noms: { offreur: e.perimetre === 'csbm' ? 'offreur' : e.perimetre === PERIMETRE_PROFESSIONS ? 'lieu d’exercice' : 'poste', destination: e.perimetre === PERIMETRE_PROFESSIONS ? 'métier' : 'destination' },
   };
 }
 
@@ -422,13 +428,27 @@ function grapheDesEtablissements(modele, e, annee) {
   return { base: graphe, baseEntite: graphe, graphe, entite, filtres: filtresActifs(modele, e), filtre: !!zoom || filtree, forces: [], opts, detail: { fin: false, off: false, dest: false }, annee: graphe.year };
 }
 
+// Statut du montant de la vue filtrée (version 0.91, même repère dans tous les périmètres) : celui du bloc, s'il
+// est seul à filtrer ; sinon le plus faible des flux d'entrée de la vue.
+export function statutVueFiltree(vue) {
+  const f = vue.filtres, g = vue.graphe, ids = [f.financeur, f.offreur, f.destination, ...f.vue.map(x => x.id)].filter(Boolean);
+  const n = ids.length === 1 && !f.entite ? g.nodes[ids[0]] : null;
+  if (n && n.prov && Math.abs(n.value - g.total) < 1e-6) return n.prov.statut;
+  const col0 = Math.min(...Object.values(g.nodes).map(x => x.col));
+  const p = g.links.filter(l => g.nodes[l.a] && g.nodes[l.a].col === col0 && l.prov).map(l => l.prov);
+  if (!p.length) return null;
+  const s = combiner(...p).statut;
+  return s === 'officiel' && ids.length + (f.entite ? 1 : 0) > 1 ? 'calcule' : s;
+}
+
 // Libellé des filtres actifs (« financeur : Ménages · destination : Salaires »).
 export function libelleFiltres(modele, f, libelleEntite) {
   const parts = [];
   const lib = id => libelleNoeudFiltre(modele, id);
   if (f.financeur) parts.push('financeur : ' + lib(f.financeur));
-  if (f.offreur) parts.push((modele.SO.some(so => so.postes.includes(f.offreur)) ? 'poste : ' : 'offreur : ') + lib(f.offreur));
-  if (f.destination) parts.push('destination : ' + lib(f.destination));
+  const noms = f.noms || { offreur: 'offreur', destination: 'destination' };
+  if (f.offreur) parts.push(noms.offreur + ' : ' + lib(f.offreur));
+  if (f.destination) parts.push(noms.destination + ' : ' + lib(f.destination));
   for (const x of f.vue || []) parts.push(x.nom + ' : ' + lib(x.id));
   if (f.entite) parts.push('flux de « ' + libelleEntite + ' »');
   return parts.join(' · ');

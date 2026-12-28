@@ -284,7 +284,8 @@ export function rendreDiagramme(app) {
   if (isOndam) {
     const col1 = Object.values(g.nodes).filter(n => n.col === 1);
     const xB = xAccoladesOndam;
-    const votes = Object.fromEntries(reperesOndam(app.props.donnees, S.year).map(v => [v.cle, v]));
+    // montant voté : celui du sous-objectif entier, sans objet dans une vue filtrée ou zoomée (version 0.91)
+    const votes = g.filtre ? {} : Object.fromEntries(reperesOndam(app.props.donnees, S.year).map(v => [v.cle, v]));
     const nomRepere = (app.props.donnees.textes.ondam_vote || {}).repere || 'ONDAM voté';
     modele.SO.forEach(so => {
       const arr = col1.filter(n => n.so === so.id);

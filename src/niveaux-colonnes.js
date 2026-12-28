@@ -36,6 +36,8 @@ export const COLONNES_NIVEAUX = [
 const MAX = {
   csbm: { fin: 3, off: 3, dest: 2 },
   dcsi: { fin: 1, off: 3, dest: 1 },
+  // vue « Professionnels » (version 0.91 : ses filtres n'allaient pas au-delà du premier niveau, sans le dire)
+  professions: { fin: 3, off: 3, dest: 3 },
   ondam: { fin: 1, off: 1, dest: 1 },
   pathologies: { fin: 1, off: 1, dest: 1 },
   etablissements: { fin: 1, off: 1, dest: 1 },
@@ -54,6 +56,8 @@ export function parentDansColonne(modele, cle, id) {
     return null;
   }
   if (cle === 'dest') {
+    // vue « Professionnels » : métier › exercice › sous-profession
+    if (modele.METIERS && modele.METIERS.estNoeud(id)) return modele.METIERS.parentDe(id);
     const d = modele.DESTINATIONS.find(x => x.id === id);
     const a = d && modele.AGG_DEST.find(x => x.group === d.group);
     return a ? a.id : null;
@@ -99,7 +103,7 @@ export function noeudDuPerimetre(modele, e, cle, id) {
 export function filtrePossible(perimetre, cle) {
   if (perimetre === 'pathologies' || perimetre === 'etablissements') return false;
   if (cle === 'fin') return perimetre !== 'ondam';
-  if (cle === 'dest') return perimetre === 'csbm';
+  if (cle === 'dest') return perimetre === 'csbm' || perimetre === 'professions';
   return true;
 }
 

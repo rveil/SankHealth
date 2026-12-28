@@ -20,7 +20,7 @@ import { estPerimetre, PREFIXE_PERIMETRE, evolution, evolutionMontree, rang, par
 import { LIBELLES_STATUT } from '../statut.js';
 import { texteDuNoeud } from '../fiches.js';
 import { ficheMetier } from '../professions-vue.js';
-import { optionsDeLaVue } from '../vue.js';
+import { optionsDeLaVue, noeudsDeLEntite } from '../vue.js';
 import { estFamilleOffreurs, familleOffreurs, regrouperEnFamilles } from '../familles-offreurs.js';
 import { effectifsNoeud, remunerationsClinique } from '../effectifs.js';
 import { EncartChamp } from './encart-champ.js';
@@ -67,7 +67,7 @@ export function dePerimetre(libelle) {
   // total du diagramme, celui des rémunérations ; la part de la CSBM vient en seconde ligne
   if (libelle === 'Professions' || libelle === 'Professionnels') return 'des rémunérations';
   if (libelle === 'Établissements') return 'des établissements';
-  return /^[AEIOUYÉ]/i.test(libelle) ? `de l'${libelle}` : `de la ${libelle}`;
+  return /^[AEIOUYÉ]/i.test(libelle) ? `de l’${libelle}` : `de la ${libelle}`;
 }
 
 // Contenu de la fiche du nœud id dans le graphe affiché.
@@ -173,6 +173,7 @@ export function contenuFiche(app, id) {
     montant: fmt(n.value), montantLibelle,
     // Fourchette d'une estimation, quand les profils d'emploi en donnent une.
     fourchette: n.fourchette ? 'Estimation : ' + fmtFourchette(n.fourchette) : null,
+    vueFiltree: filtree ? null : partDansLaVue(app, id, n.value),
     part: pct(n.value, g.totalPerimetre != null ? g.totalPerimetre : g.total), partLibelle,
     // onglet « Effectifs » (version 0.75.0, lot 5 ; étendu en 0.78.0) : offreurs de soins en CSBM, DCSi et ONDAM,
     // offreurs et métiers de la vue « Professions », là où une source publique proche existe
@@ -433,6 +434,13 @@ function fichePathologie(app, id) {
   return { ...f, vueFiltree: montantFiltre(app, id, n0.value), flux: f.flux.map(l => ({ ...l, couleur: couleurDe(l.id) })) };
 }
 // Fiches des vues à part (version 0.91) : elles décrivent le bloc entier ; avec un filtre, son montant dans la vue, s'il diffère.
+// Bloc entier dont la vue filtrée ne montre que les composantes (famille, financeur composé…) : leur somme.
+function partDansLaVue(app, id, entier) {
+  const v = app.vue, f = v && v.filtres;
+  if (!f || !(f.financeur || f.offreur || f.destination) || !app.graph) return null;
+  const m = noeudsDeLEntite(app.props.modele, app.graph, id).reduce((t, x) => t + ((app.graph.nodes[x] || {}).value || 0), 0);
+  return m > 1e-9 && Math.abs(m - entier) > 1e-6 ? `Dans la vue filtrée\u00a0: ${fmt(m)}` : null;
+}
 function montantFiltre(app, id, entier) {
   const n = app.vue && app.vue.filtres.vue.length && app.graph && app.graph.nodes[id];
   return n && Math.abs(n.value - entier) > 1e-6 ? `Dans la vue filtrée\u00a0: ${fmt(n.value)}` : null;

@@ -130,7 +130,7 @@ function filtreValide(modele, cle, id) {
   if (!id) return false;
   const F = modele.FINANCEURS_NIV, N = modele.NIVEAUX;
   if (cle === 'fin') return modele.FINANCEURS.some(f => f.id === id) || modele.FIN_DETAIL.some(f => f.id === id) || !!(F && F.estNoeud(id) && !F.transparent(id));
-  if (cle === 'dest') return modele.AGG_DEST.some(d => d.id === id) || modele.DESTINATIONS.some(d => d.id === id);
+  if (cle === 'dest') return modele.AGG_DEST.some(d => d.id === id) || modele.DESTINATIONS.some(d => d.id === id) || estBlocMetier(modele, id);
   // famille d'offreurs (version 0.80.0) : niveau de choix du filtre des offreurs
   return modele.AGG_ACTEURS.some(a => a.id === id) || modele.ACTEURS.some(a => a.id === id && !a.interm) || !!(N && N.estMembre(id)) || modele.SO.some(so => so.postes.includes(id)) || !!(modele.FAMILLES_OFFREURS && modele.FAMILLES_OFFREURS.familles.some(f => f.id === id));
 }
@@ -338,8 +338,8 @@ export function lireEtat(chaine, modele, parcours = [], organismes = []) {
   if (filtreValide(modele, 'fin', fin)) e.activeFin = fin;
   let dest = p.get('destination');
   if (FILTRES_DESTINATION.includes(dest)) dest = (modele.AGG_DEST.find(x => x.group === dest) || {}).id;
-  // vue « Professions » : pas de filtre de destination (la colonne est celle des professions)
-  if (filtreValide(modele, 'dest', dest) && e.perimetre !== PERIMETRE_PROFESSIONS) e.activeGroup = dest;
+  // vue « Professions » : la colonne est celle des métiers (version 0.91 : filtre « destination=met_medecins »)
+  if (filtreValide(modele, 'dest', dest) && estBlocMetier(modele, dest) === (e.perimetre === PERIMETRE_PROFESSIONS)) e.activeGroup = dest;
   const off = p.get('offreur') || offreurDeLaProfession(modele, p.get('profession'));
   if (filtreValide(modele, 'off', off)) e.activeOff = off;
   // vues à part (version 0.91) : « filtres=CAN_CAT_CAT,poste.medicaments », un bloc par colonne
@@ -459,7 +459,7 @@ export function ecrireEtat(e, modele) {
   if (e.theme !== d.theme) p.set('style', e.theme);
   if (e.activeFin) p.set('financeur', e.activeFin);
   if (e.activeOff) p.set('offreur', e.activeOff);
-  if (e.activeGroup) p.set('destination', e.activeGroup);
+  if (e.activeGroup && estBlocMetier(modele, e.activeGroup) === (e.perimetre === PERIMETRE_PROFESSIONS)) p.set('destination', e.activeGroup);
   const fv = ecrireFiltresVue(modele, e);
   if (fv) p.set('filtres', fv);
   if (e.entite) p.set('entite', e.entite);

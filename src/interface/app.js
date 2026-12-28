@@ -533,7 +533,7 @@ export class App extends Component {
     else if (avant.year !== S.year) msgs.push(`Année ${S.year}.`);
     const zoom = s => (s.isoler && s.entite ? s.entite : null);
     if (zoom(avant) !== zoom(S)) msgs.push(zoom(S) ? `Zoom sur « ${nom(zoom(S))} ».` : 'Vue d’ensemble, sans zoom.');
-    for (const [champ, titre] of [['activeFin', 'financeur'], ['activeOff', 'offreur'], ['activeGroup', 'destination']]) {
+    for (const [champ, titre] of [['activeFin', 'financeur'], ['activeOff', 'offreur'], ['activeGroup', S.perimetre === 'professions' ? 'métier' : 'destination']]) {
       if (avant[champ] !== S[champ]) msgs.push(S[champ] ? `Filtre ${titre} : ${libelleNoeudFiltre(M, S[champ])}.` : `Filtre ${titre} retiré.`);
     }
     // filtres des vues à part (version 0.91)

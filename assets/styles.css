@@ -1158,6 +1158,11 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
   .hf-outils > .hf-filtres-actifs:not([data-nb-filtres="1"]) :is(.hf-filtre-long, .hf-filtre-statut) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .hf-outils > .hf-filtres-actifs:not([data-nb-filtres="1"]) .hf-filtre-court { display: inline; }
 }
+/* trois filtres ou plus : forme courte, avec le statut, pour garder l'année sur la même ligne (version 0.91) */
+@media (min-width: 1440px) and (max-width: 1759px) {
+  .hf-outils > .hf-filtres-actifs:not([data-nb-filtres="1"], [data-nb-filtres="2"]) .hf-filtre-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .hf-outils > .hf-filtres-actifs:not([data-nb-filtres="1"], [data-nb-filtres="2"]) .hf-filtre-court { display: inline; }
+}
 /* plusieurs filtres sur une barre étroite : la part ne tient plus, le montant reste
    (forme complète au survol et pour les lecteurs d'écran) */
 @media (max-width: 1099px) {
@@ -1171,9 +1176,13 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 /* téléphone : le résumé dans le panneau « Filtres », quand il est ouvert */
 @media (max-width: 767px) {
   .hf-outils > .hf-filtres-actifs { display: none; }
-  .hf-outils:has(.hf-section-filtrer.ouverte) > .hf-filtres-actifs { display: flex; margin: 0; }
+  .hf-outils:has(.hf-section-filtrer.ouverte) > .hf-filtres-actifs { display: flex; flex: 1 1 100%; margin: 0; white-space: normal; }
+  /* une ligne entière : la part et le statut y tiennent, quel que soit le nombre de filtres (version 0.91) */
+  .hf-outils > .hf-filtres-actifs[data-nb-filtres] :is(.hf-filtre-part, .hf-filtre-statut) { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; }
+  .hf-outils > .hf-filtres-actifs[data-nb-filtres] .hf-filtre-court { display: inline; }
 }
 .hf-filtre-resume .hf-statut { margin-left: 2px; }
+.hf-filtres-effacer { font-size: 12.5px; white-space: nowrap; }
 .hf-puces-filtres { display: flex; flex-wrap: wrap; gap: 4px 6px; list-style: none; margin: 0; padding: 0; }
 .hf-puce-filtre { display: inline-flex; align-items: center; gap: 2px; padding: 1px 2px 1px 9px; border: 1px solid var(--accent); border-radius: 12px; background: var(--accentSoft); font-weight: 600; color: var(--ink); }
 .hf-puce-retirer { font: 700 13px/1 'Public Sans', sans-serif; color: var(--accent); background: none; border: 0; border-radius: 50%; width: 20px; height: 20px; cursor: pointer; }

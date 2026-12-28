@@ -22,7 +22,7 @@
 import { estIntermediaire, PANNEAUX_COLONNES } from './etat.js';
 import { etatZoom, aDesComposantes, modesProposes } from './navigation.js';
 import { amontCsbm, avalCsbm } from './etat.js';
-import { intermediairesPossibles } from './vue.js';
+import { intermediairesPossibles, grapheDeLaVue } from './vue.js';
 import { perimetreAvecFamilles, familleDuBloc, familleOffreurs } from './familles-offreurs.js';
 
 // Colonnes qui ont un bouton « i » : identifiant de la fenêtre (panneau,
@@ -93,7 +93,9 @@ function financeurs(modele, b) {
     if (!d) return { enfants: [], decoupage: null };
     const enfants = d.tous.map(m => {
       const s = sousNiveaux(m.id);
-      return noeud(m.id, m.libelle, F.montantAnnee(m.id, b.year), etatBloc(modele, b, m.id, F.parentDe(m.id)), s.enfants, { decoupage: s.decoupage });
+      // vue « Professionnels » : part de ce financeur dans les rémunérations, et non dans la CSBM (version 0.91)
+      const montant = b.perimetre === 'professions' ? grapheDeLaVue(modele, { ...b, activeFin: m.id }).graphe.total : F.montantAnnee(m.id, b.year);
+      return noeud(m.id, m.libelle, montant, etatBloc(modele, b, m.id, F.parentDe(m.id)), s.enfants, { decoupage: s.decoupage });
     }).filter(n => n.montant > 1e-9);
     return { enfants, decoupage: d.groupe.libelle };
   };
@@ -167,7 +169,9 @@ function enFamilles(modele, b, racines) {
     if (r.some(y => y.id === f.id)) continue;
     const enfants = racines.filter(y => f.blocs.includes(y.id)).map(y => ({ ...y, etat: y.etat ? etatBloc(modele, b, y.id, f.id) : null }));
     const so = enfants.every(y => y.so && y.so === enfants[0].so) ? enfants[0].so : null;
-    r.push(noeud(f.id, f.libelle, enfants.reduce((t, y) => t + y.montant, 0), etatBloc(modele, b, f.id, null), enfants, { decoupage: 'par bloc', so }));
+    // en ONDAM, le bloc du diagramme comprend le reste du sous-objectif que la CSBM ne mesure pas
+    const n = b.perimetre === 'ondam' ? grapheDeLaVue(modele, b).graphe.nodes[f.id] : null;
+    r.push(noeud(f.id, f.libelle, n ? n.value : enfants.reduce((t, y) => t + y.montant, 0), etatBloc(modele, b, f.id, null), enfants, { decoupage: 'par bloc', so }));
   }
   return r;
 }

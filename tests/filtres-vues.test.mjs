@@ -8,10 +8,12 @@ import path from 'node:path';
 import { chargerTout, RACINE } from './aides.mjs';
 import { SAUT, demarrer } from './navigateur.mjs';
 import { lireEtat, ecrireEtat } from '../src/etat.js';
-import { grapheDeLaVue, bascules, filtresActifs, libelleFiltres, nomsReferences } from '../src/vue.js';
+import { grapheDeLaVue, bascules, filtresActifs, libelleFiltres, nomsReferences, statutVueFiltree } from '../src/vue.js';
 import { COLONNES_FILTRES_VUES, optionsFiltreVue, changerFiltreVue, listeFiltresVue } from '../src/filtres-vues.js';
 import { blocDesFiltres, retraitFiltre, etatFermeture } from '../src/navigation.js';
 import { comparer } from '../src/comparaison.js';
+import { contenuColonne } from '../src/arborescences.js';
+import { filtrePossible, CHAMP_FILTRE, COLONNES_NIVEAUX } from '../src/niveaux-colonnes.js';
 import { montantsParPoste } from '../src/pathologies.js';
 
 const { modele } = await chargerTout();
@@ -88,6 +90,38 @@ test('adresse, fiche, retrait, comparaison', () => {
   assert.match(nomsReferences(modele, e).filtre.filtres, /Cancers · Médicaments/);
 });
 
+test('CSBM, ONDAM, DCSi, Professionnels : chaque bloc des arborescences filtre la vue, au montant annoncé', () => {
+  // version 0.91 : 82 choix de « Professionnels » étaient sans effet, 4 de la DCSi vidaient le diagramme
+  for (const perimetre of ['csbm', 'ondam', 'dcsi', 'professions']) for (const { cle, colonne } of COLONNES_NIVEAUX) {
+    if (!filtrePossible(perimetre, cle)) continue;
+    const e = etat('perimetre=' + perimetre);
+    const verifier = x => {
+      const g = grapheDeLaVue(modele, { ...e, [CHAMP_FILTRE[cle]]: x.id }).graphe;
+      assert.ok(g.filtre && g.total > 0 && Math.abs(g.total - x.montant) < 1e-3 * Math.max(1, x.montant), `${perimetre} ${cle} ${x.id} : arbre ${x.montant}, vue ${g.total}`);
+      x.enfants.forEach(verifier);
+    };
+    contenuColonne(modele, { year: e.year, perimetre }, colonne).groupes.forEach(g => g.noeuds.filter(x => x.etat).forEach(verifier));
+  }
+});
+
+test('filtre des métiers : adresse, niveaux, libellé ; statut du montant filtré', () => {
+  const q = 'perimetre=professions&destination=met_medecins', e = etat(q);
+  assert.equal(e.activeGroup, 'met_medecins');
+  assert.equal(ecrireEtat(e, modele), q);
+  assert.equal(etat('destination=met_medecins').activeGroup, null, 'un métier n’est pas une destination de la CSBM');
+  assert.equal(etat('perimetre=professions&destination=agg_salaires').activeGroup, null);
+  const col = x => Object.values(vue(x).graphe.nodes).filter(n => n.col === 3).map(n => n.id).sort();
+  assert.deepEqual(col(q), ['met_medecins']);
+  assert.deepEqual(col(q + '&detail=dest'), ['met_medecins@liberal', 'met_medecins@salarie']);
+  assert.deepEqual(col('perimetre=professions&destination=met_medecins@liberal'), ['met_medecins@liberal']);
+  assert.equal(libelleFiltres(modele, filtresActifs(modele, e)), 'métier : Médecins');
+  assert.equal(libelleFiltres(modele, filtresActifs(modele, etat('perimetre=ondam&offreur=fam_ville'))), 'poste : Soins de ville');
+  const statut = x => statutVueFiltree(vue(x));
+  assert.equal(statut('financeur=menages'), 'officiel');
+  assert.equal(statut('financeur=menages&destination=agg_salaires'), 'estime');
+  assert.equal(statut('perimetre=pathologies&filtres=CAN_CAT_CAT,poste.medicaments'), 'calcule');
+});
+
 test('navigateur : menus, cumul, montant dans la fiche, retrait, combinaison sans montant ; axe', { skip: SAUT, timeout: 120000 }, async t => {
   const env = await demarrer(t);
   if (!env) return;
@@ -112,6 +146,24 @@ test('navigateur : menus, cumul, montant dans la fiche, retrait, combinaison san
     await page.locator('[data-filtre="patho"] .hf-filtre-retirer').click();
     await attendre('poste.medicaments');
     assert.ok(await page.locator('.hf-diagramme [data-noeud]').count() > 10, filtres());
+    // périmètres principaux : seulement les menus utiles ; choix sans montant absents ; retrait d'un coup ; montant voté masqué
+    const menus = () => page.$$eval('#hf-filtres .hf-filtre-menu', l => l.map(m => m.dataset.filtre));
+    await page.goto(env.adresse + '?perimetre=ondam&offreur=fam_ville');
+    await page.locator('.hf-filtre-resume .hf-statut').waitFor();
+    assert.deepEqual(await menus(), ['off']);
+    assert.equal(await page.locator('[data-repere-vote]').count(), 0);
+    await page.goto(env.adresse + '?perimetre=professions&offreur=fam_ville');
+    await page.locator('.hf-filtre-resume').waitFor();
+    assert.deepEqual(await menus(), ['fin', 'off', 'dest']);
+    await page.locator('#hf-filtre-dest-bouton').click();
+    assert.equal(await page.locator('#hf-filtre-dest-liste [data-option="met_medecins@liberal"]').count(), 1);
+    assert.equal(await page.locator('#hf-filtre-dest-liste [data-option="met_as_hospitaliers"]').count(), 0, 'pas d’aides-soignants hospitaliers en ville');
+    await page.locator('#hf-filtre-dest-liste [data-option="met_medecins"]').click();
+    await page.locator('.hf-filtres-effacer').click();
+    await page.waitForFunction(() => location.search === '?perimetre=professions');
+    // famille filtrée en DCSi : la fiche du bloc entier rappelle son montant dans la vue
+    await page.goto(env.adresse + '?perimetre=dcsi&financeur=secu&offreur=fam_etablissements');
+    assert.match(await page.locator('[data-vue-filtree]').textContent(), /Dans la vue filtrée/);
     await page.goto(env.adresse + '?perimetre=etablissements&filtres=tar.ex_dg,act.cures');
     assert.match(await page.locator('.hf-vue-vide').textContent(), /Aucun montant/);
     await page.goto(env.adresse + '?perimetre=etablissements&filtres=tar.ex_oqn');
