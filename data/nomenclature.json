@@ -48,7 +48,7 @@
   },
   "modes_communs": [
     {"entite": "fam_etablissements", "offreurs": ["chu_chr", "ch", "espic", "cliniques"], "libelle": "par mode de financement",
-      "methode": "Somme des modes de financement de chaque type d’établissement réunis dans ce bloc, financeur par financeur. Hôpitaux publics et privé non lucratif aux tarifs publics : structure des financements 2024 de l’Assurance maladie, appliquée à toutes les années et à tous ces établissements. Cliniques : montants publiés par la DREES.",
+      "methode": "Somme des modes de financement de chaque type d’établissement réunis dans ce bloc, financeur par financeur. Hôpitaux publics et privé non lucratif aux tarifs publics : estimation d’après la structure des financements de l’Assurance maladie, chaque année, appliquée à tous ces établissements ; pour 2022, non publiée, moyenne de 2021 et de 2023. Cliniques : montants publiés par la DREES.",
       "modes": [
       {"id": "sejours", "regle": "sejours", "groupe": "activite", "de": ["sejours", "mco", "had", "dialyse"]},
       {"id": "honoraires", "regle": "honoraires", "groupe": "activite", "de": ["honoraires", "contrats", "cotisations"]},
@@ -60,7 +60,7 @@
       {"id": "non_connue", "regle": "non_connue", "groupe": "cotisations", "de": ["etat", "patients"]}
       ]},
     {"entite": "agg_es_pub", "offreurs": ["chu_chr", "ch"], "libelle": "par mode de financement (structure du secteur ex-DG et dotation socle des MERRI, estimées)",
-      "methode": "Somme des modes des CHU et CHR et des centres hospitaliers, financeur par financeur : structure des financements 2024 de l’Assurance maladie au secteur ex-DG, appliquée à toutes les années."}
+      "methode": "Somme des modes des CHU et CHR et des centres hospitaliers, financeur par financeur : estimation d’après la structure des financements de l’Assurance maladie au secteur ex-DG, chaque année ; pour 2022, non publiée, moyenne de 2021 et de 2023."}
   ],
   "activite_etablissements": {
     "note": "Onglet « Activité » de la fenêtre des établissements : unités, activités et catégories des graphiques (src/activite.js). Chiffres : data/reperes.json, « activite_hospitaliere ».",
