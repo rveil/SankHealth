@@ -47,14 +47,18 @@ export function creerEtablissements(donnees, { FINANCEURS, FIN_DETAIL }) {
       if (!range) throw new Error(`Établissements : mode ${o}.${m.id} sans activité ni règle`);
       const [activite, regle] = range;
       for (const [f, valeur] of Object.entries(m.financement.par_annee[a] || {})) {
-        if (valeur > SEUIL) r.push({ financeur: PREFIXES.financeur + f, tarif: PREFIXES.tarif + s.id, activite: PREFIXES.activite + activite, regle: PREFIXES.regle + regle, valeur, prov: provenance(m.financement), source: m.financement.source, offreur: o, mode: m.id });
+        if (valeur > SEUIL) r.push({ financeur: PREFIXES.financeur + f, tarif: PREFIXES.tarif + s.id, activite: PREFIXES.activite + activite, regle: PREFIXES.regle + regle, valeur, prov: provenance(m.financement), poste: m.regle === 'poste', source: m.financement.source, offreur: o, mode: m.id });
       }
     }
     return (memo[a] = r);
   }
   const touche = (l, id) => !id || GENRES.some(g => l[g] === id);
   const somme = L => L.reduce((t, l) => t + l.valeur, 0);
-  const prov = L => combiner(...L.map(l => l.prov));
+  // modes des cliniques publiés par la DREES (« poste ») : seul leur partage entre complémentaires et ménages est estimé
+  // (version 0.96) ; tous financeurs confondus, ou pour un autre financeur, le montant est celui de la source
+  const PARTAGES = [PREFIXES.financeur + 'amc', PREFIXES.financeur + 'menages'];
+  const provLigne = (l, financeur) => (l.poste && l.prov.statut === 'estime' && !PARTAGES.includes(financeur) ? { ...l.prov, statut: 'calcule' } : l.prov);
+  const prov = (L, financeur = null) => combiner(...L.map(l => provLigne(l, financeur)));
   // un financeur, un secteur, ou les deux ensemble : montants publiés par la DREES (soins hospitaliers publics et
   // privés, par financeur), sommes « calculées » ; seul le partage entre activités et règles est estimé
   const publie = (...choisis) => choisis.every(id => !id || ['financeur', 'tarif'].includes(NOEUDS[id].genre));
@@ -70,20 +74,20 @@ export function creerEtablissements(donnees, { FINANCEURS, FIN_DETAIL }) {
   // passent par tous les blocs choisis.
   function graphe(anneeDemandee, { zoom = null, filtres = {} } = {}) {
     const choisis = [zoom, ...Object.values(filtres)].filter(Boolean);
-    const a = annee(anneeDemandee), L = lignes(a).filter(l => choisis.every(id => touche(l, id))), publies = publie(...choisis);
+    const a = annee(anneeDemandee), L = lignes(a).filter(l => choisis.every(id => touche(l, id))), publies = publie(...choisis), fin = choisis.find(id => NOEUDS[id].genre === 'financeur') || null;
     const nodes = {}, flux = new Map();
     for (const g of GENRES) {
       [...new Set(L.map(l => l[g]))].sort((x, y) => NOEUDS[x].rang - NOEUDS[y].rang).forEach((id, i) => {
         const ls = L.filter(l => l[g] === id);
-        nodes[id] = noeud(id, somme(ls), i, publies && (g === 'financeur' || g === 'tarif') ? provTotal(ls) : prov(ls));
+        nodes[id] = noeud(id, somme(ls), i, publies && (g === 'financeur' || g === 'tarif') ? provTotal(ls) : prov(ls, g === 'financeur' ? id : fin));
       });
     }
     // un flux par secteur : la couleur du secteur se suit jusqu'au mode de financement
     for (const l of L) for (let i = 0; i < GENRES.length - 1; i++) {
       const x = l[GENRES[i]], y = l[GENRES[i + 1]], cle = [x, y, l.tarif].join('>');
-      const f = flux.get(cle) || { a: x, b: y, value: 0, financeur: null, group: null, kind: 'etablissement', tarif: l.tarif, prov: i === 0 && publies ? provTotal([l]) : l.prov };
+      const f = flux.get(cle) || { a: x, b: y, value: 0, financeur: null, group: null, kind: 'etablissement', tarif: l.tarif, prov: i === 0 && publies ? provTotal([l]) : provLigne(l, i === 0 ? l.financeur : fin) };
       f.value += l.valeur;
-      f.prov = i === 0 && publies ? provTotal([l]) : combiner(f.prov, l.prov);
+      f.prov = i === 0 && publies ? provTotal([l]) : combiner(f.prov, provLigne(l, i === 0 ? l.financeur : fin));
       flux.set(cle, f);
     }
     return { nodes, links: [...flux.values()], year: a, total: somme(L), totalPerimetre: total(a), filtre: choisis.length > 0, etablissements: true };
@@ -92,7 +96,7 @@ export function creerEtablissements(donnees, { FINANCEURS, FIN_DETAIL }) {
   function noeudDe(id, anneeDemandee) {
     if (!estNoeud(id)) return null;
     const ls = lignes(anneeDemandee).filter(l => touche(l, id));
-    return ls.length ? noeud(id, somme(ls), 0, publie(id) ? provTotal(ls) : prov(ls)) : null;
+    return ls.length ? noeud(id, somme(ls), 0, publie(id) ? provTotal(ls) : prov(ls, NOEUDS[id].genre === 'financeur' ? id : null)) : null;
   }
   // Répartition d'un bloc entre les blocs d'une autre colonne : [{ id, label, valeur, part }].
   function repartition(id, a, genre) {

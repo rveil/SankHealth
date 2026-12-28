@@ -126,7 +126,11 @@ try {
       remplir('derivees', rendreSyntheseOnglets(r, 'derivees'));
       remplir('non-controlees', rendreSyntheseOnglets(r, 'non-controlees'));
       remplir('verifications-liste', rendreSyntheseOnglets(r, 'verifications'));
-      for (const id of ONGLETS_CHIFFRES) remplir('contenu-' + id, rendreOngletChiffres(id, r));
+      // hypothèses et années de chaque périmètre (version 0.96) : calculées comme dans le diagramme
+      const [{ creerModele }, { hypothesesDuPerimetre }] = await Promise.all([import('../modele.js'), import('../fiabilite.js')]);
+      const modele = creerModele(donnees), annee = modele.DEFAULT_YEAR;
+      const methode = id => { const p = id === 'professionnels' ? 'professions' : id; return modele.PERIMETRES[p] ? { hypotheses: hypothesesDuPerimetre(modele, donnees, p, annee), textes: donnees.textes.fiabilite } : null; };
+      for (const id of ONGLETS_CHIFFRES) remplir('contenu-' + id, rendreOngletChiffres(id, r, methode(id)));
     } else {
       remplir('derivees', rendreDerivees(r.derivees));
       remplir('non-controlees', rendreNonControlees(r.nonControlees));

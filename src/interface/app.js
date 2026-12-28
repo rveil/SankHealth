@@ -42,7 +42,7 @@ import { NEUTRE } from './couleurs.js';
 import { palette as paletteDuStyle, couleurDuStyle, neutreDuStyle, opaciteDuStyle, habillageDuStyle } from './styles-dessin.js';
 import { fmt, pctEcart } from '../format.js';
 import { gabarit } from '../donnees.js';
-import { estVueAPart, perimetreDuBloc, anneeDesDonnees, estMembre, detaillable, estMode, modesPossibles, estIntermediaire, secteursPossibles, estBandeSecteur } from '../etat.js';
+import { comparaisonPossible, estVueAPart, perimetreDuBloc, anneeDesDonnees, estMembre, detaillable, estMode, modesPossibles, estIntermediaire, secteursPossibles, estBandeSecteur } from '../etat.js';
 import {
   VUE_ENSEMBLE, blocSelectionne, dejaZoome, idFiche, etatSelection, etatModes, cibleModes, modesAffiches, intermediairesAffiches, etatIntermediaires,
   cibleIntermediaires, etatIntermediairesDe, etatZoom, cheminDe, etatRemonter, etatClicVide, etatOuverture, etatFermeture, blocDesFiltres, zoomUtile, etatSecteurs,
@@ -707,6 +707,11 @@ export class App extends Component {
   anneeVue() {
     const S = this.state, M = this.props.modele;
     return anneeDesDonnees(M, S.perimetre, S.year);
+  }
+  // Année choisie dans la barre d'outils ou dans « Sources et méthodes » ; la comparaison tombe si elle n'a plus de sens.
+  choisirAnnee(y) {
+    const S = this.state, M = this.props.modele;
+    this.setState({ year: +y, yOver: {}, comparer: comparaisonPossible(M, S.perimetre, +y, S.comparer) ? S.comparer : null });
   }
   // ---- Impression (version 0.41.0) ----
   // « Enregistrer en PDF » passe par l'impression du navigateur. Pendant

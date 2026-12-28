@@ -2349,33 +2349,47 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 @media (max-width: 767px) { .hf-unites .hf-puce { min-height: 44px; padding-left: 14px; padding-right: 14px; } }
 .hf-svg .g-axe { stroke: var(--line); stroke-width: 1; }
 
-/* Fiabilité des chiffres (version 0.93) : une barre par année et par étape, puis l'hypothèse principale ; panneau
-   « Sources » de la bande de consigne et rubrique « Sources » des fenêtres « i ». Estimé avec les données d'une
-   autre année : hachuré, comme les blocs estimés. */
-.hf-fiabilite, .hf-hypothese { margin-bottom: 16px; }
-.hf-fiabilite-etapes { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px 28px; }
-.hf-fiabilite .etape-titre { margin: 0 0 4px; font-weight: 600; }
-.hf-fiabilite ul { list-style: none; margin: 0; padding: 0; }
-.hf-fiabilite li { position: relative; display: grid; grid-template-columns: 38px minmax(0, 1fr) 92px; gap: 8px; align-items: center; padding: 3px 4px; border-radius: 5px; }
-.hf-fiabilite li.annee-vue { background: var(--accent-soft, rgba(42, 103, 150, .1)); font-weight: 700; }
-.hf-fiabilite .principale { text-align: right; font-weight: 600; white-space: nowrap; color: var(--officiel); }
-.hf-fiabilite .principale:not(.publie) { color: var(--estime); }
-.hf-fiabilite-barre { display: flex; gap: 2px; height: 14px; }
-.hf-fiabilite-barre .part { flex: 0 1 0; min-width: 3px; border-radius: 2px; }
-.hf-fiabilite-carre { display: inline-block; width: 11px; height: 11px; margin-right: 6px; border-radius: 2px; vertical-align: -1px; }
-:is(.hf-fiabilite-barre, .hf-fiabilite-legende) .publie { background: var(--officiel); }
-:is(.hf-fiabilite-barre, .hf-fiabilite-legende) .annee { background: var(--estime); }
-:is(.hf-fiabilite-barre, .hf-fiabilite-legende) .autre { background: repeating-linear-gradient(135deg, var(--estime) 0 2px, transparent 2px 4.5px); box-shadow: inset 0 0 0 1px var(--estime); }
-.hf-fiabilite-legende { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 10px 0 0; font-size: 12px; color: var(--muted); }
-.hf-fiabilite-lecture { margin: 4px 0 0; font-size: 12px; color: var(--muted); }
-.hf-hypothese .texte { margin: 0; font-size: 14px; line-height: 1.45; }
-.hf-hypothese .portee { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
-.hf-hypothese .portee a { color: inherit; text-decoration: underline; }
-.hf-bande-panneau.hf-sources-panneau { width: min(1080px, calc(100% - 48px)); padding: 14px 18px; }
-.hf-sources-panneau:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 0 34px; }
-.hf-sources-panneau .rubrique { margin: 0 0 8px; font-family: inherit; font-size: 12px; font-weight: 600; line-height: 1.3; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.hf-sources-panneau .hf-fiabilite { margin-bottom: 0; }
-@media (max-width: 1023px) {
-  .hf-bande-panneau.hf-sources-panneau { width: auto; }
-  .hf-sources-panneau:not([hidden]) { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+/* Fiabilité et méthode (version 0.96) : une colonne par étape du diagramme ; années (parts des trois statuts, dans leurs
+   couleurs, estimé hachuré comme les blocs), note de l'année lue, hypothèses et montants. Panneau « Sources et
+   méthodes » de la bande de consigne et rubrique « Sources » des fenêtres « i ». */
+.hf-fiabilite { display: grid; gap: 20px 32px; margin-bottom: 14px; font-size: 13px; line-height: 1.45; color: var(--ink); }
+.hf-fiabilite .etape { min-width: 0; }
+.hf-fiabilite :is(ul, p), .hf-fiabilite .hf-hypotheses p { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+.hf-fiabilite .etape-titre { margin: 0 0 8px; font-family: inherit; font-size: 15px; font-weight: 600; line-height: 1.3; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.hf-fiabilite .hf-fiabilite-annees { display: flex; gap: 4px; max-width: 460px; }
+.hf-fiabilite-annees li { flex: 1 1 0; min-width: 0; }
+.hf-fiabilite-annees button { display: block; width: 100%; min-height: 34px; padding: 3px 0 2px; border: 0; border-radius: 5px; background: none; color: inherit; font: inherit; font-weight: 600; text-align: center; cursor: pointer; }
+.hf-fiabilite-annees button:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.hf-fiabilite-annees .libelle { display: inline-block; margin-top: 3px; padding: 0 7px; border-radius: 4px; }
+.hf-fiabilite-annees .lue .libelle { box-shadow: inset 0 0 0 1px var(--muted); }
+.hf-fiabilite-annees .affichee .libelle { background: var(--ink); color: var(--panel); }
+.hf-fiabilite-annees .reserve { margin-left: 1px; }
+.hf-fiabilite-barre { display: flex; gap: 1px; height: 12px; border-radius: 3px; overflow: hidden; }
+.hf-fiabilite-barre .part { flex: 0 1 0; min-width: 3px; }
+.hf-fiabilite-barre .officiel { background: var(--officiel); }
+.hf-fiabilite-barre .calcule { background: var(--calcule); }
+.hf-fiabilite-barre .estime { background: repeating-linear-gradient(135deg, var(--estime) 0 2px, transparent 2px 4.5px); box-shadow: inset 0 0 0 1px var(--estime); }
+.hf-fiabilite-lue { min-height: 56px; padding-top: 6px; }
+.hf-sources-panneau .hf-fiabilite.deux .hf-fiabilite-lue { min-height: 74px; }
+.hf-fiabilite .parts { display: flex; flex-wrap: wrap; gap: 6px; }
+.hf-fiabilite .hf-statut { font-size: 12px; text-transform: none; cursor: help; }
+.hf-fiabilite .note { margin-top: 6px; color: var(--muted); }
+.hf-fiabilite .note strong { color: var(--ink); }
+.hf-fiabilite .hf-hypotheses-titre { margin-top: 8px; color: var(--muted); }
+.hf-fiabilite .hf-hypotheses { margin-top: 5px; }
+.hf-hypotheses li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 16px; padding: 7px 0; border-top: 1px solid var(--line); }
+.hf-hypotheses .montant { font-weight: 700; white-space: nowrap; text-align: right; }
+.hf-fiabilite .hf-hypotheses .effet { grid-column: 1; font-size: 12px; color: var(--muted); }
+.hf-fiabilite .hf-hypotheses-autres { padding-top: 6px; border-top: 1px solid var(--line); font-size: 12px; }
+.hf-hypotheses-autres a, .hf-sources-panneau .hf-sources a { color: inherit; text-decoration: underline; }
+.hf-bande-panneau.hf-sources-panneau { width: min(1120px, calc(100% - 48px)); max-height: 72vh; padding: 14px 18px 10px; }
+.hf-sources-panneau .hf-sources { margin: 0; padding-top: 9px; border-top: 1px solid var(--line); }
+/* panneau ouvert : devant les boutons flottants du diagramme */
+:is(.hf-consigne, .hf-bandes):has(.hf-bande-panneau:not([hidden])) { z-index: 9; }
+@media (min-width: 900px) {
+  .hf-sources-panneau .hf-fiabilite.deux { grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); }
+  .hf-sources-panneau .hf-fiabilite.deux .etape + .etape { padding-left: 32px; border-left: 1px solid var(--line); }
 }
+@media (max-width: 1023px) { .hf-bande-panneau.hf-sources-panneau { width: auto; } }
+@media (max-width: 767px) { .hf-fiabilite-annees button { min-height: 44px; } }
+@media print { .hf-fiabilite-lue { min-height: 0; } }

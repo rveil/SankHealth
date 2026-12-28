@@ -42,7 +42,7 @@ export const ECRANS = [
     c('O6', 'Couleur des flux', '[data-filtre="flux"]', I + 'reglages-dessin.js'),
     c('O7', 'Style', '[data-filtre="style"]', I + 'reglages-dessin.js'),
     c('O8', 'Légende', '[data-bande="legende"]', [I + 'zone-diagramme.js', 'src/legende.js']),
-    c('O9', 'Sources', '[data-bande="sources"]', I + 'zone-diagramme.js'),
+    c('O9', 'Sources et méthodes', '[data-bande="sources"]', I + 'zone-diagramme.js'),
     c('O10', 'Fil d’Ariane', '.hf-bandeau-ariane', I + 'zone-diagramme.js', FICHE + '&isoler=1'),
   ] },
   { titre: 'Diagramme', composants: [
