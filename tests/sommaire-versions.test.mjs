@@ -165,9 +165,10 @@ test('sommaire des pages de documentation (ordinateur) : colonne collante, secti
     // chapitres et sections : la branche de la section en cours se déplie, les autres non (« Sources et méthodes », onglet CSBM)
     await page.goto(`${env.adresse}sources-et-methodes.html#onglet-csbm`);
     await page.waitForSelector('html[data-charge="oui"]');
-    const branche = page.locator('.doc-sommaire-niveau1 > li.a-enfants').first();
+    const branche = page.locator('.doc-sommaire-niveau1 > li.a-enfants', { has: page.locator('a[href="#csbm-derivees"]') });
     const sections = await branche.locator('.doc-sommaire-niveau2 a').evaluateAll(as => as.map(a => ({ href: a.getAttribute('href'), texte: a.textContent })));
     assert.ok(sections.length >= 5, `${sections.length} sections`);
+    await branche.locator(':scope > .doc-sommaire-bascule').click();
     await page.locator(`.doc-sommaire a[href="${sections[1].href}"]`).click();
     await page.waitForFunction(t => document.querySelector('.doc-sommaire a[aria-current]')?.textContent === t, sections[1].texte);
     assert.equal(await branche.locator(':scope > .doc-sommaire-bascule').getAttribute('aria-expanded'), 'true');

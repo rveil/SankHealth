@@ -845,21 +845,23 @@
       "dcsi": "Aucune hypothèse : montants des comptes de la santé (DREES), ou sommes de ces montants.",
       "ondam": "Aucune hypothèse : montants de la Commission des comptes de la sécurité sociale, ou calculés à partir d’eux.",
       "pathologies": "Aucune hypothèse de notre part : l’Assurance Maladie rattache elle-même les dépenses aux pathologies, selon sa propre méthode.",
-      "professions": "",
+      "professions": "Aucune hypothèse : rémunérations lues dans les comptes du secteur.",
       "etablissements": "Aucune hypothèse : montants des comptes de la santé (DREES), par financeur et par secteur."
     },
     "hypotheses": {
       "csbm": [
-        {"id": "structure-secteur", "etape": "emploi", "texte": "Faute de comptes propres aux soins de la CSBM, on applique la structure des charges de l’ensemble du secteur de chaque offreur."},
-        {"id": "detail-achats", "etape": "emploi", "offreurs": ["mg", "ms", "ide", "mk", "sage_femmes", "autres_ps", "dentistes", "labos", "transports", "pharmacies", "opticiens", "audio", "distrib_dm"], "destinations": ["bien_medicaments", "bien_dm", "bien_consommables", "chg_loyers", "chg_autres", "chg_energie"], "texte": "Faute de détail des achats par profession, on applique celui de sa branche d’activité dans les comptes de l’Insee."},
-        {"id": "cout-salaries", "etape": "emploi", "offreurs": ["mg", "ms", "ide", "mk", "sage_femmes", "autres_ps", "dentistes", "pharmacies"], "destinations": ["sal_prive", "cot_employeurs"], "texte": "Faute de coût publié pour les salariés des cabinets et des pharmacies, on applique celui des ambulances et celui des hôpitaux.", "effet": {"destinations": "rev_", "texte": "Fourchette testée : revenus libéraux entre {bas} et {haut}."}},
-        {"id": "cotisations-espic", "etape": "emploi", "offreurs": ["espic"], "destinations": ["sal_med_hosp", "sal_internes", "sal_ide", "sal_as", "sal_paramed", "sal_admin", "cot_employeurs"], "texte": "Faute de taux propre aux ESPIC, on applique le taux de cotisations patronales des hôpitaux publics."},
+        {"id": "ventes-biens", "etape": "emploi", "tout": true, "offreurs": ["pharmacies", "opticiens", "audio", "distrib_dm"], "texte": "Faute de comptes séparés pour les produits de la CSBM, on applique aux pharmacies, à l’optique et au matériel médical la structure de l’ensemble de leurs ventes."},
+        {"id": "detail-achats", "etape": "emploi", "offreurs": ["mg", "ms", "ide", "mk", "sage_femmes", "autres_ps", "dentistes", "labos", "transports", "cliniques", "pharmacies", "opticiens", "audio", "distrib_dm"], "destinations": ["bien_medicaments", "bien_dm", "bien_consommables", "chg_loyers", "chg_autres", "chg_energie"], "texte": "Faute de détail des achats de chaque type d’offreur, on applique celui de sa branche d’activité dans les comptes de l’Insee."},
+        {"id": "cotisations-hopitaux", "etape": "emploi", "offreurs": ["chu_chr", "ch", "espic"], "destinations": ["sal_med_hosp", "sal_internes", "sal_ide", "sal_as", "sal_paramed", "sal_admin", "cot_employeurs"], "texte": "Faute de partage publié entre salaires et cotisations patronales, on applique aux hôpitaux publics et aux ESPIC le taux des comptes des hôpitaux publics."},
+        {"id": "cout-salaries", "etape": "emploi", "offreurs": ["mg", "ms", "ide", "mk", "sage_femmes", "autres_ps", "dentistes", "pharmacies", "cliniques"], "destinations": ["sal_prive", "cot_employeurs", "rev_mg", "rev_ms", "rev_ide", "rev_mk", "rev_autres_ps", "rev_dentistes", "rev_pharma"], "texte": "Faute de coût publié pour les salariés des cabinets et des pharmacies, on applique celui des ambulances et celui des hôpitaux ; le revenu libéral est ce qui reste.", "effet": {"destinations": "rev_", "texte": "Fourchette testée : revenus libéraux entre {bas} et {haut}."}},
+        {"id": "impots-hopitaux", "etape": "emploi", "offreurs": ["chu_chr", "ch", "espic"], "destinations": ["impots_production", "autres"], "texte": "Faute de partage publié entre impôts et autres charges, on applique aux hôpitaux publics et aux ESPIC celui des comptes des hôpitaux publics."},
         {"id": "centres-sante", "etape": "emploi", "offreurs": ["cds_infirmiers", "cds_dentaires", "cds_medicaux"], "texte": "Faute de comptes publiés des centres de santé, on applique la part médiane des salaires relevée par l’IGAS, et le reste comme dans les cabinets libéraux."},
         {"id": "salaires-metiers", "etape": "emploi", "detail": true, "offreurs": ["chu_chr", "ch", "espic"], "destinations": ["sal_med_hosp", "sal_internes", "sal_ide", "sal_as", "sal_paramed", "sal_admin"], "texte": "Faute de masse salariale publiée par métier, on multiplie les effectifs de chaque métier par son salaire net moyen."},
-        {"id": "biens-cliniques", "etape": "emploi", "detail": true, "offreurs": ["cliniques"], "destinations": ["bien_medicaments", "bien_dm", "bien_consommables"], "texte": "Faute de détail des achats de biens médicaux des cliniques, on applique celui des hôpitaux publics."},
+        {"id": "achats-hopitaux", "etape": "emploi", "detail": true, "offreurs": ["chu_chr", "ch", "espic"], "destinations": ["chg_loyers", "chg_maintenance", "chg_services", "chg_restauration"], "texte": "Faute de détail publié des autres achats, on applique aux hôpitaux publics et aux ESPIC celui des comptes des hôpitaux publics."},
+        {"id": "biens-etablissements", "etape": "emploi", "detail": true, "offreurs": ["chu_chr", "ch", "espic", "cliniques"], "destinations": ["bien_medicaments", "bien_dm", "bien_consommables"], "texte": "Faute de détail publié des achats de biens médicaux, on applique à tous les établissements celui des hôpitaux publics."},
+        {"id": "composantes", "etape": "emploi", "profilParent": true, "texte": "Faute de comptes propres à chaque composante d’un bloc, on applique à chacune la structure des dépenses de l’ensemble."},
         {"id": "modes-hopitaux", "etape": "financement", "modes": true, "offreurs": ["chu_chr", "ch", "espic"], "texte": "Faute de financement publié par mode pour chaque catégorie d’hôpital, on applique la structure des versements de l’Assurance Maladie au secteur des tarifs publics."},
         {"id": "types-hopitaux", "etape": "financement", "hors_famille": true, "offreurs": ["chu_chr", "ch", "espic"], "texte": "Faute de financement publié par type d’hôpital, on applique à chaque financeur le même partage entre ESPIC (part publiée), CHU et centres hospitaliers (versements de l’Assurance Maladie en 2022)."},
-        {"id": "prorata", "prorata": true, "texte": "Faute de comptes par financeur, on suppose qu’un euro est employé de la même façon quel que soit son financeur."},
         {"id": "cle", "etape": "financement", "defaut": true, "texte": "Faute de montant publié à ce niveau de détail, on partage le montant de l’ensemble selon une clé de répartition, donnée dans la fiche de chaque bloc."}
       ],
       "dcsi": [
@@ -871,11 +873,11 @@
       ],
       "pathologies": [],
       "professions": [
-        {"id": "part-remunerations", "etape": "financement", "texte": "Faute de comptes propres aux soins de la CSBM, on applique la part des salaires et des revenus dans l’ensemble du secteur de chaque offreur."},
-        {"id": "cout-salaries", "etape": "financement", "offreurs": ["mg", "ms", "ide", "mk", "sage_femmes", "autres_ps", "dentistes", "pharmacies"], "exercice": "salarie", "texte": "Faute de coût publié pour les salariés des cabinets et des pharmacies, on applique celui des ambulances et celui des hôpitaux."},
-        {"id": "cotisations-espic", "etape": "financement", "offreurs": ["espic"], "texte": "Faute de taux propre aux ESPIC, on applique le taux de cotisations patronales des hôpitaux publics."},
-        {"id": "salaires-metiers", "etape": "emploi", "offreurs": ["chu_chr", "ch", "espic", "cliniques", "pharmacies", "labos"], "exercice": "salarie", "texte": "Faute de masse salariale publiée par métier, on multiplie les effectifs de chaque métier par son salaire net moyen."},
-        {"id": "prorata", "prorata": true, "texte": "Faute de comptes par financeur, on suppose qu’un euro est employé de la même façon quel que soit son financeur."}
+        {"id": "cotisations-hopitaux", "etape": "financement", "offreurs": ["chu_chr", "ch", "espic"], "texte": "Faute de partage publié entre salaires et cotisations patronales, on applique aux hôpitaux publics et aux ESPIC le taux des comptes des hôpitaux publics."},
+        {"id": "cout-salaries", "etape": "financement", "offreurs": ["mg", "ms", "ide", "mk", "sage_femmes", "autres_ps", "dentistes", "pharmacies", "cliniques"], "texte": "Faute de coût publié pour les salariés des cabinets et des pharmacies, on applique celui des ambulances et celui des hôpitaux ; le revenu libéral est ce qui reste."},
+        {"id": "ventes-biens", "etape": "financement", "tout": true, "offreurs": ["pharmacies", "opticiens", "audio", "distrib_dm"], "texte": "Faute de comptes séparés pour les produits de la CSBM, on applique aux pharmacies, à l’optique et au matériel médical la part des rémunérations dans l’ensemble de leurs ventes."},
+        {"id": "centres-sante", "etape": "financement", "offreurs": ["cds_infirmiers", "cds_dentaires", "cds_medicaux"], "texte": "Faute de comptes publiés des centres de santé, on applique la part médiane des salaires relevée par l’IGAS, et le reste comme dans les cabinets libéraux."},
+        {"id": "salaires-metiers", "etape": "emploi", "offreurs": ["chu_chr", "ch", "espic", "cliniques", "pharmacies", "labos"], "exercice": "salarie", "texte": "Faute de masse salariale publiée par métier, on multiplie les effectifs de chaque métier par son salaire net moyen."}
       ],
       "etablissements": [
         {"id": "structure-ex-dg", "tarif": "tar.ex_dg", "texte": "Faute de détail par activité et par mode pour les hôpitaux publics et les ESPIC, on applique la structure des versements de l’Assurance Maladie à leur secteur tarifaire.", "precision": "Même structure pour les CHU, les centres hospitaliers et les ESPIC."},
@@ -899,7 +901,14 @@
       "ondam": [
         {"etape": "financement", "annees": {"2021": "montants des soins de ville reconstitués à partir des évolutions publiées."}}
       ]
-    }
+    },
+    "conventions": {
+      "csbm": {"etape": "emploi"},
+      "professions": {"etape": "financement"},
+      "texte": "Convention : l’argent d’un offreur est fongible ; quel que soit le financeur, chaque euro est réparti comme l’ensemble de ses dépenses."
+    },
+    "seule_reprise": "Pas d’autre hypothèse que la reprise de {structure}.",
+    "prorata": "Part, au prorata des financeurs, des flux de l’étape suivante : mêmes hypothèses."
   },
   "ruptures": {
     "description": "Ruptures de série tracées sur les courbes des fiches (version 0.91, src/ruptures.js) : trait vertical entre deux années.",

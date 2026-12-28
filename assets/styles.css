@@ -2375,6 +2375,7 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 .hf-fiabilite .hf-statut { font-size: 12px; text-transform: none; cursor: help; }
 .hf-fiabilite .note { margin-top: 6px; color: var(--muted); }
 .hf-fiabilite .note strong { color: var(--ink); }
+.hf-fiabilite .hf-convention { margin-top: 8px; }
 .hf-fiabilite .hf-hypotheses-titre { margin-top: 8px; color: var(--muted); }
 .hf-fiabilite .hf-hypotheses { margin-top: 5px; }
 .hf-hypotheses li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 16px; padding: 7px 0; border-top: 1px solid var(--line); }
@@ -2391,5 +2392,5 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
   .hf-sources-panneau .hf-fiabilite.deux .etape + .etape { padding-left: 32px; border-left: 1px solid var(--line); }
 }
 @media (max-width: 1023px) { .hf-bande-panneau.hf-sources-panneau { width: auto; } }
-@media (max-width: 767px) { .hf-fiabilite-annees button { min-height: 44px; } }
+@media (max-width: 767px) { .hf-fiabilite-annees button { min-height: 44px; } .hf-libelle-long { display: none; } }
 @media print { .hf-fiabilite-lue { min-height: 0; } }

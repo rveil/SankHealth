@@ -56,8 +56,10 @@ test('parts des trois statuts, étape par étape : somme des flux du diagramme, 
   for (const a of ANNEES) {
     // CSBM : ce que paient les financeurs est officiel ou calculé ; ce à quoi sert l'argent, estimé
     assert.equal(part('csbm', a, 'estime').valeur, 0, `CSBM ${a}`);
-    assert.equal(part('csbm', a, 'estime', 1).pourcent, 100, `CSBM ${a}, emploi`);
-    for (const i of [0, 1]) assert.equal(part('professions', a, 'estime', i).pourcent, 100, `professionnels ${a}`);
+    // emploi, au niveau le plus fin : une partie calculée ; tout est estimé quand la structure vient d'une autre année
+    const reprise = +a === 2025, e1 = part('csbm', a, 'estime', 1).pourcent;
+    assert.ok(reprise ? e1 === 100 : e1 > 70 && e1 < 95, `CSBM ${a}, emploi : ${e1} %`);
+    for (const i of [0, 1]) { const x = part('professions', a, 'estime', i).pourcent; assert.ok(reprise ? x === 100 : x > 30 && x < 95, `professionnels ${a} : ${x} %`); }
     // établissements : les cliniques sont publiées par activité ; les hôpitaux publics et les ESPIC, estimés
     assert.equal(part('etablissements', a, 'estime').valeur, 0);
     const e = part('etablissements', a, 'estime', 1).pourcent; assert.ok(e > 60 && e < 85, `établissements ${a} : ${e} %`);
@@ -79,19 +81,26 @@ test('hypothèses : elles suivent la vue, le bloc choisi et l’étape ; montant
     assert.deepEqual(montants, [...montants].sort((x, y) => y - x), q);
     assert.ok(montants.every(m => m > 0 && m <= e.total + 1e-6), q);
     // une étape estimée a toujours au moins une hypothèse ; une étape publiée n'en a aucune et le dit
-    assert.equal(e.hypotheses.length > 0, estime.valeur > 1e-6, `${q} ${e.id}`);
-    if (!e.hypotheses.length) assert.match(e.sans, /^Aucune hypothèse/, q);
+    if (estime.valeur <= 1e-6) assert.equal(e.hypotheses.length, 0, `${q} ${e.id}`);
+    if (!e.hypotheses.length) assert.match(e.sans, estime.valeur > 1e-6 ? /^(Pas d’autre hypothèse|Part, au prorata)/ : /^Aucune hypothèse/, q);
     assert.doesNotMatch(JSON.stringify(e), /undefined|NaN|\{[a-z_]+\}/, q);
   }
   const E = q => etape(vue('perimetre=csbm' + q), 'emploi');
-  assert.deepEqual(ids(E('')), ['structure-secteur', 'detail-achats', 'cout-salaries', 'cotisations-espic', 'centres-sante']);
+  assert.deepEqual(ids(E('')), ['detail-achats', 'cotisations-hopitaux', 'ventes-biens', 'cout-salaries', 'impots-hopitaux', 'centres-sante']);
   assert.match(E('').hypotheses.find(h => h.id === 'cout-salaries').effet, /revenus libéraux entre \d+ et \d+\u00a0Md€/);
-  // établissements choisis : rien sur les cabinets ni les pharmacies ; soins de ville : rien sur les ESPIC
-  assert.deepEqual(ids(E('&entite=fam_etablissements')), ['structure-secteur', 'cotisations-espic']);
-  assert.ok(!ids(E('&entite=fam_ville')).includes('cotisations-espic'));
-  // salaires par métier : seulement quand la vue les montre ; au prorata des financeurs : seulement au zoom
+  // établissements choisis : rien sur les pharmacies ; soins de ville : rien sur les hôpitaux
+  assert.ok(!ids(E('&entite=fam_etablissements')).includes('ventes-biens') && ids(E('&entite=fam_etablissements')).includes('cotisations-hopitaux'));
+  assert.ok(!ids(E('&entite=fam_ville')).some(i => /hopitaux|ventes/.test(i)));
+  // fongibilité : une convention, citée à part, sauf pour ceux qui vendent des biens (décision de l'auteur)
+  assert.match(E('').convention, /^Convention.*fongible/);
+  assert.equal(E('&entite=fam_biens').convention, null);
+  assert.ok(ids(E('&entite=fam_biens')).includes('ventes-biens'));
+  const transports = a => etape(vue('perimetre=professions&entite=met_transports&isoler=1&annee=' + a), 'financement').annees.find(x => x.annee === a).parts;
+  assert.equal(transports(2024).find(p => p.id === 'calcule').pourcent, 100);
+  assert.equal(transports(2025).find(p => p.id === 'estime').pourcent, 100);
+  // salaires par métier : seulement quand la vue les montre ; financement d'une destination : au prorata
   assert.ok(!ids(E('&entite=agg_salaires')).includes('salaires-metiers') && ids(E('&entite=agg_salaires&isoler=1')).includes('salaires-metiers'));
-  assert.ok(ids(E('&entite=secu&isoler=1')).includes('prorata') && !ids(E('')).includes('prorata'));
+  assert.match(etape(vue('perimetre=csbm&entite=agg_salaires&isoler=1'), 'financement').sans, /au prorata/);
   assert.equal(E('&entite=fam_etablissements').titre, 'Établissements → Destinations');
   // types d'hôpitaux : partage estimé quand ils sont montrés un à un
   assert.deepEqual(ids(etape(vue('perimetre=csbm&entite=fam_etablissements&isoler=1'), 'financement')), ['types-hopitaux']);

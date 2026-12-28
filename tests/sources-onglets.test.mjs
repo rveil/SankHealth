@@ -93,7 +93,7 @@ test('navigateur : onglets au clavier, sommaire de l’onglet, ancre d’un ongl
     assert.equal(await page.evaluate(() => document.activeElement.id), 'tab-csbm');
     assert.match(page.url(), /#onglet-csbm$/);
     // le sommaire reprend les chapitres et les familles de l'onglet
-    assert.deepEqual(await page.locator('.doc-sommaire-niveau1 > li > a').allTextContents(), ['Valeurs calculées et estimées', 'Chiffres vérifiés avec une autre source', 'Valeurs non contrôlées']);
+    assert.deepEqual(await page.locator('.doc-sommaire-niveau1 > li > a').allTextContents(), ['Hypothèses et années', 'Valeurs calculées et estimées', 'Chiffres vérifiés avec une autre source', 'Valeurs non contrôlées']);
     assert.ok(await page.locator('.doc-sommaire-niveau2 a').count() >= 10);
     assert.equal(await page.locator('.doc-sommaire-lettres').count(), 0, 'pas de rangée de lettres');
     await page.keyboard.press('End');

@@ -23,7 +23,7 @@
 
 import { combiner } from './statut.js';
 
-export const PRORATA = 'Au prorata : hypothèse qu’un euro est employé de la même façon quel que soit son financeur.';
+export const PRORATA = 'Au prorata : par convention, un euro est employé de la même façon quel que soit son financeur.';
 
 // contraintes : [Set d'identifiants de nœuds], chacune dans une seule colonne.
 // Renvoie un nouveau graphe { nodes, links, year, total, filtre } ou le graphe

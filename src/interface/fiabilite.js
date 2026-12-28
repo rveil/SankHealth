@@ -36,6 +36,7 @@ class Etape extends Component {
         <p class="parts">${lue.parts.filter(p => p.valeur > 0).map(p => html`<span class=${'hf-statut ' + p.id} key=${p.id} title=${`${LIBELLES_STATUT[p.id]}${NB}: ${T.statuts[p.id]}`}>${LIBELLES_STATUT[p.id]} <span class="hf-num">${p.pourcentage}</span></span>`)}</p>
         <p class="note"><strong>${lue.reserve ? '* ' : ''}${lue.annee}${NB}:</strong> ${avecSigles(lue.reserve || T.annee_pleine)}</p>
       </div>
+      ${etape.convention ? html`<p class="hf-convention">${avecSigles(etape.convention)}</p>` : null}
       ${h.length ? html`<p class="hf-hypotheses-titre">${etape.hypotheses.length > 1 ? T.hypotheses_titre.plusieurs : T.hypotheses_titre.une}</p>
         <ul class="hf-hypotheses">${h.map(x => html`<li key=${x.id} data-hypothese=${x.id}><p class="texte">${avecSigles(x.texte)}</p><span class="montant hf-num">${x.libelleMontant}</span>
           ${x.precision || x.effet ? html`<p class="effet">${[x.precision, x.effet].filter(Boolean).join(' ')}</p>` : null}</li>`)}</ul>

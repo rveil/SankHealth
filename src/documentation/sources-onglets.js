@@ -65,11 +65,12 @@ export function rendreHypotheses(id, h, T) {
   const ligne = x => el('li', {}, el('p', {}, x.texte), x.libelleMontant ? el('strong', {}, x.libelleMontant) : null, x.precision || x.effet ? el('p', { class: 'sm-precision' }, [x.precision, x.effet].filter(Boolean).join(' ')) : null);
   return [
     el('h2', { id: `${id}-hypotheses` }, 'Hypothèses et années'),
-    el('p', {}, `Ce qu’il a fallu supposer pour estimer un flux que personne ne publie, et le montant qui en dépend en ${h.annee}. Mêmes textes dans le diagramme, bouton «\u00a0Sources et méthodes\u00a0», où ils suivent la vue et le bloc choisis. `,
+    el('p', {}, `Ce qu’il a fallu supposer pour estimer un flux que personne ne publie, et le montant qui en dépend en ${h.annee}\u00a0; un même euro peut dépendre de plusieurs hypothèses. Mêmes textes dans le diagramme, bouton «\u00a0Sources et méthodes\u00a0», où ils suivent la vue et le bloc choisis. `,
       el('a', { href: `./?perimetre=${h.perimetre}` }, 'Voir le diagramme'), '.'),
     h.etapes.map(e => {
       const reserves = e.annees.filter(a => a.reserve);
       return el('section', { class: 'sm-etape' }, el('h3', { id: `${id}-hypotheses-${e.id}` }, e.titre),
+        e.convention ? el('p', {}, e.convention) : null,
         e.hypotheses.length ? el('ul', { class: 'sm-hypotheses' }, e.hypotheses.map(ligne)) : e.sans ? el('p', {}, e.sans) : null,
         reserves.length ? [el('p', {}, `Années à lire avec prudence\u00a0:`), el('ul', {}, reserves.map(a => el('li', {}, el('strong', {}, `${a.annee}\u00a0: `), a.reserve)))] : null);
     }),
