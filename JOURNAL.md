@@ -13,7 +13,7 @@ Chiffres plus fiables, et leur fiabilité dans le bouton « Sources » (demandes
 - **Professionnels** : le partage des salaires entre métiers suit les effectifs de chaque année, et non plus ceux de 2023.
 - **Évolution** : les destinations, les intermédiaires et les métiers ont leur courbe et leur croissance, avec le statut « Estimé » ; la comparaison d’années colore leurs flux, sauf entre 2024 et 2025, qui ont la même structure.
 - **Tests** : 1 039.
-- **À valider par l’auteur** : quatre paragraphes de la page « Limites » (docs/relecture-a-valider.md) ; les textes du panneau « Sources », de l’évolution et de l’ONDAM sont validés. Voix des plans 9 et 10 de la vidéo à enregistrer.
+- **À valider par l’auteur** : rien pour cette version ; les textes nouveaux sont validés. Voix des plans 9 et 10 de la vidéo à enregistrer.
 
 ## 0.92.0 — 28 décembre 2026
 
