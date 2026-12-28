@@ -96,6 +96,10 @@ function Evolutions({ v, textes }) {
             ${P.length > 1 ? html`<text x=${x(f.annee).toFixed(1)} y=${(y(f.valeur) + dy).toFixed(1)} text-anchor="end" class="g-petit g-halo g-gras">${fmtVolume(f.valeur)}${a.rupture && a.rupture.tarif === s.id ? '' : ` (${pctEcart(f.valeur / d0.valeur - 1)})`}</text>` : null}
           </g>`;
         })}
+        ${a.rupture && a.rupture.annee > v.annees[0] && a.rupture.annee <= v.annees[v.annees.length - 1] ? html`<g data-rupture-serie=${a.rupture.annee}>
+          <line x1=${x(a.rupture.annee - 0.5).toFixed(1)} x2=${x(a.rupture.annee - 0.5).toFixed(1)} y1=${Y + 22} y2=${Y + B} stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="1.5 2.5"><title>${a.rupture.texte}</title></line>
+          <text x=${(x(a.rupture.annee - 0.5) - 5).toFixed(1)} y=${Y + 32} text-anchor="end" class="g-petit g-halo">rupture</text>
+        </g>` : null}
         ${[v.annees[0], v.annees[v.annees.length - 1]].map((an, k) => html`<text key=${an} x=${x(an).toFixed(1)} y=${Y + H - 4} text-anchor=${k ? 'end' : 'start'} class="g-petit">${an}</text>`)}
       </g>`;
     });

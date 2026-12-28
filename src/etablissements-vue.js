@@ -6,10 +6,11 @@ import { fmt, fmtEcart, pct, pctEcart, fmtEntier, ESPACE_INSECABLE as NB } from 
 import { indicesPrix } from './inflation.js';
 import { caseEtablissements } from './etablissements.js';
 import { PERIMETRE, GENRES } from './etablissements-flux.js';
+import { rupturesDe } from './ruptures.js';
 
 export { PERIMETRE };
 export const PART_DE = 'du financement des établissements';
-export const SOURCES = ['drees_cns', 'plfss_2026_annexe6'];
+export const SOURCES = ['drees_cns', 'placss_2025_annexe3', 'plfss_2025_annexe6', 'plfss_2026_annexe6', 'plfss_2027_annexe6', 'igas_igf_2025_hopitaux'];
 const V = modele => modele.ETABLISSEMENTS;
 const sources = donnees => SOURCES.map(s => ({ id: s, ...(donnees.sources.sources[s] || {}) })).filter(s => s.libelle);
 
@@ -48,9 +49,9 @@ export function contenuFicheEtablissements(modele, donnees, id, annee, couleurDe
     montant: fmt(x.value), montantLibelle: `Montant · ${a}${provisoire ? ' (données provisoires)' : ''}`, part: pct(x.value, total), partLibelle: 'Part ' + PART_DE,
     repartitions,
     perspective: { lignes: [ligne('evolution', `Évolution ${d.annee}-${f.annee}`, `${fmtEcart(f.valeur - d.valeur)} (${pctEcart(f.valeur / d.valeur - 1)}), en euros courants${f.provisoire ? ` ; ${f.annee} provisoire` : ''}`, estime ? 'estime' : 'calcule',
-      { serie, statutSerie: x.prov.statut, indices: indicesPrix(donnees) })], financeurs: null, manques: null, tableau: null, bloc: null },
+      { serie, statutSerie: x.prov.statut, indices: indicesPrix(donnees), ruptures: rupturesDe(modele, donnees, id), legendeRupture: donnees.textes.ruptures.legende })], financeurs: null, manques: null, tableau: null, bloc: null },
     methodeEntete: 'Méthode :',
-    methode: `${L.some(l => l.tarif === 'tar.ex_dg') ? 'Secteur ex-DG : structure estimée chaque année d’après les financements de l’Assurance maladie (annexes des projets de loi de financement et d’approbation des comptes de la sécurité sociale) ; pour 2021, d’après l’évolution des comptes des hôpitaux publics ; pour 2022, moyenne de 2021 et de 2023. Les sources changent d’une année à l’autre : une petite variation peut en venir. ' : ''}${L.some(l => l.tarif === 'tar.ex_oqn') ? 'Secteur ex-OQN : montants publiés par la DREES dans les comptes de la santé, partagés entre financeurs. ' : ''}Ce bloc réunit : ${[...new Set(methodes.map(m => m.libelle.charAt(0).toLowerCase() + m.libelle.slice(1)))].join(' ; ')}.`,
+    methode: `${L.some(l => l.tarif === 'tar.ex_dg') ? 'Secteur ex-DG : structure estimée chaque année d’après les financements de l’Assurance maladie (annexes des projets de loi de financement et d’approbation des comptes de la sécurité sociale) ; pour 2021, d’après l’évolution des comptes des hôpitaux publics ; pour 2022, moyenne de 2021 et de 2023. ' : ''}${L.some(l => l.tarif === 'tar.ex_oqn') ? 'Secteur ex-OQN : montants publiés par la DREES dans les comptes de la santé, partagés entre financeurs. ' : ''}Ce bloc réunit : ${[...new Set(methodes.map(m => m.libelle.charAt(0).toLowerCase() + m.libelle.slice(1)))].join(' ; ')}.`,
     precautions: [], flux: [], fluxTitre: '', sources: sources(donnees), verifications: [], ecartsSignales: [], questions: [], ecarts: null,
   };
 }
@@ -68,6 +69,7 @@ export function fichePerimetreEtablissements(modele, donnees, annee) {
 
 export function ligneSourcesEtablissements(donnees) {
   const R = donnees.sources.sources, O = donnees.sources.organismes || {};
-  return `Sources${NB}: ${SOURCES.map(s => R[s]).filter(Boolean).map(s => `${(O[s.organisme] || {}).court || s.organisme}, ${s.titre}`).join(' ; ')}`;
+  // la première en entier (organisme, titre), les autres par leur nom court : « PLFSS 2026, annexe 6 »
+  return `Sources${NB}: ${SOURCES.map(s => R[s]).filter(Boolean).map((s, i) => (i ? s.libelle.split(' — ')[0] : `${(O[s.organisme] || {}).court || s.organisme}, ${s.titre}`)).join(' ; ')}`;
 }
 export const noteEtablissements = (modele, annee) => bandeauEtablissements(modele, annee).note;

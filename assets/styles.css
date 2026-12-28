@@ -1665,6 +1665,7 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 .hf-carte-courbe svg { display: block; width: 100%; height: auto; overflow: visible; }
 .hf-carte-courbe text { font-size: 12px; fill: var(--muted); font-variant-numeric: tabular-nums; }
 .hf-carte-courbe .grille { stroke: var(--line); stroke-width: 1; }
+.hf-carte-courbe svg .rupture-libelle { font-size: 11px; fill: var(--muted); }
 .hf-carte-courbe .rupture { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 2 3; }
 .hf-carte-legende .hf-trait { display: inline-block; width: 18px; height: 0; }
 .hf-carte-legende .hf-carte-unite { color: var(--muted); }
@@ -2332,3 +2333,40 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 .hf-activite-tableaux { border-top: 1px solid var(--line); padding-top: 10px; }
 @media (max-width: 767px) { .hf-unites .hf-puce { min-height: 44px; padding-left: 14px; padding-right: 14px; } }
 .hf-svg .g-axe { stroke: var(--line); stroke-width: 1; }
+
+/* Fiabilité des chiffres d'une année (version 0.91) : carte au survol ou au focus de l'année ; tableau dans la
+   rubrique « Sources » des fenêtres « i ». Estimé avec une autre année : hachuré, comme les blocs estimés. */
+.hf-annees-survol { position: relative; display: flex; align-items: center; }
+.hf-fiabilite-carte {
+  position: absolute; top: calc(100% + 6px); right: 0; z-index: 70; box-sizing: border-box; width: 330px; max-width: calc(100vw - 24px);
+  display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--panel); color: var(--ink); box-shadow: 0 8px 24px rgba(0, 0, 0, .16); font-size: 13px; line-height: 1.4; text-align: left; white-space: normal;
+}
+.hf-fiabilite-carte::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 8px; }
+.hf-fiabilite-carte .titre { font-size: 14px; }
+.hf-fiabilite-carte .lecture { color: var(--muted); }
+.hf-fiabilite-barre { display: flex; gap: 2px; height: 10px; }
+.hf-fiabilite-barre .part { flex: 0 1 0; min-width: 2px; border-radius: 2px; }
+.hf-fiabilite-carte .parts { display: flex; flex-direction: column; gap: 3px; }
+.hf-fiabilite-carte .ligne { display: grid; grid-template-columns: 12px 40px 1fr; gap: 6px; align-items: baseline; }
+.hf-fiabilite-carte .ligne b { text-align: right; }
+.hf-fiabilite-carte .explication { border-top: 1px solid var(--line); padding-top: 6px; font-size: 12.5px; }
+.hf-fiabilite-carre { display: inline-block; width: 11px; height: 11px; border-radius: 2px; vertical-align: -1px; }
+.hf-fiabilite-table .hf-fiabilite-carre { margin-right: 6px; }
+:is(.hf-fiabilite-barre, .hf-fiabilite-carte, .hf-fiabilite-table) .publie { background: var(--officiel); }
+:is(.hf-fiabilite-barre, .hf-fiabilite-carte, .hf-fiabilite-table) .annee:not(tr) { background: var(--estime); }
+:is(.hf-fiabilite-barre, .hf-fiabilite-carte, .hf-fiabilite-table) .autre { background: repeating-linear-gradient(135deg, var(--estime) 0 2px, transparent 2px 4.5px); box-shadow: inset 0 0 0 1px var(--estime); }
+.hf-fiabilite { margin-bottom: 16px; }
+.hf-reperes-table.hf-fiabilite-table :is(th, td) { text-align: left; font-weight: 500; color: var(--ink); vertical-align: top; }
+.hf-reperes-table.hf-fiabilite-table thead th { text-transform: none; letter-spacing: 0; font-size: 12px; line-height: 1.35; padding-right: 12px; }
+.hf-reperes-table.hf-fiabilite-table { table-layout: fixed; }
+.hf-reperes-table.hf-fiabilite-table thead th:first-child { width: 76px; }
+.hf-fiabilite-table caption { text-align: left; font-size: 12px; color: var(--muted); padding: 2px 0 4px; }
+.hf-root .hf-annees .hf-fiabilite-bouton { flex: none; }
+/* téléphone : « Année » se lit dans la liste ; l'intitulé laisse la place au « i » sur la même ligne */
+@media (max-width: 767px) {
+  .hf-root .hf-outils .hf-annees .libelle { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .hf-root .hf-annees .hf-annees-survol { display: none; }
+  .hf-root .hf-annees .hf-fiabilite-bouton { margin: 0; }
+}
+@media print { .hf-fiabilite-carte, .hf-fiabilite-bouton { display: none !important; } }

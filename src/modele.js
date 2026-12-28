@@ -713,6 +713,8 @@ export function creerModele(donnees) {
     const metiers = perimetre === PERIMETRE_PROFESSIONS;
     if (metiers && !METIERS) throw new Error('Données des professions absentes');
     const base = buildDetailed(year, metiers ? 'csbm' : perimetre, opts);
+    // montants des familles d'offreurs : sommes de postes publiés (src/familles-offreurs.js)
+    if (!metiers) base.totauxPublies = true;
     if (metiers) METIERS.transformerGraphe(base, { zoom: opts.zoomMetier || null, detail: !!opts.detailMetiers });
     if (opts.intermediaires === false) contournerIntermediaires(base);
     if (!opts.detailOff && !opts.detailMembres) collapseActors(base);

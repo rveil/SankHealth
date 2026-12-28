@@ -41,6 +41,7 @@ import { ParOrganisme, BlocOrganisme, contenuFicheOrganisme } from './organismes
 import { verificationsDuBloc, regrouperVerifications } from '../sources-methodes.js';
 import { ecartsDuBloc } from '../ecarts.js';
 import { Courbe } from './courbe.js';
+import { rupturesDe } from '../ruptures.js';
 import { indicesPrix } from '../inflation.js';
 import { Croissance, PrixVolume, StructureFinancement } from './evolution.js';
 import { evolutionDeLaFiche, statutDeLaSerie } from '../evolution.js';
@@ -484,6 +485,8 @@ function mettreEnForme(app, x) {
       statut: v.prov.statut, serie: ev.serie, statutSerie: statutDeLaSerie(ev.serie),
       // repère d'inflation (version 0.64.0) : la série est en euros courants
       indices: indicesPrix(app.props.donnees),
+      // ruptures de série connues (version 0.91)
+      ruptures: rupturesDe(modele, app.props.donnees, x.idEntite), legendeRupture: app.props.donnees.textes.ruptures.legende,
       // revalorisations tarifaires datées (version 0.67.0)
       reperes: amontCsbm(S.perimetre) || S.perimetre === 'dcsi' ? parAnnee(revalorisationsDe(app.props.donnees, modele, x.idEntite)) : null,
     });
@@ -822,9 +825,10 @@ function LignesPerspective({ lignes }) {
       <dt>${l.libelle}</dt>
       <dd>
         ${l.encart ? html`<${EncartChamp} encarts=${[l.encart]} />` : null}
-        ${l.serie ? html`<${Courbe} serie=${l.serie} statut=${l.statutSerie} indices=${l.indices} reperes=${l.reperes} />` : null}
+        ${l.serie ? html`<${Courbe} serie=${l.serie} statut=${l.statutSerie} indices=${l.indices} reperes=${l.reperes} ruptures=${l.ruptures} />` : null}
         <span class="hf-num">${l.texte}</span> ${pastille(l.statut)}
         ${l.note ? html`<div class="hf-perspective-note">${l.note}</div>` : null}
+        ${l.ruptures && l.ruptures.length ? html`<div class="hf-perspective-note" data-rupture-note>${l.legendeRupture} ${l.ruptures.map(r => r.texte).join(' ')}</div>` : null}
       </dd>
     </div>`)}
   </dl>`;
