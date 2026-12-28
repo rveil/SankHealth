@@ -104,7 +104,11 @@ export const SOURCES_DU_CODE = {
   drees_effectifs_hosp_series: ['vue:professions', 'Vue Professionnels (ligne des sources)', 'index.html?perimetre=professions', 'professionnels'],
   drees_demographie_ps: ['vue:professions', 'Vue Professionnels (ligne des sources)', 'index.html?perimetre=professions', 'professionnels'],
   insee_bts_series: ['vue:professions', 'Vue Professionnels (ligne des sources)', 'index.html?perimetre=professions', 'professionnels'],
+  insee_esane_2021: ['vue:professions', 'Vue Professionnels (ligne des sources)', 'index.html?perimetre=professions', 'professionnels'],
+  insee_esane_2022: ['vue:professions', 'Vue Professionnels (ligne des sources)', 'index.html?perimetre=professions', 'professionnels'],
   insee_esane_2023: ['vue:professions', 'Vue Professionnels (ligne des sources)', 'index.html?perimetre=professions', 'professionnels'],
+  insee_esane_2024: ['vue:professions', 'Vue Professionnels (ligne des sources)', 'index.html?perimetre=professions', 'professionnels'],
+  drees_es2026_conso: ['vue:professions', 'Vue Professionnels (ligne des sources)', 'index.html?perimetre=professions', 'professionnels'],
   drees_es2026_effectifs: ['vue:professions', 'Vue Professionnels (ligne des sources)', 'index.html?perimetre=professions', 'professionnels'],
 };
 function sourcesNommees(v, ids, vues = new Set()) {
