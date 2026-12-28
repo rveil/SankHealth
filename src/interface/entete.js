@@ -11,7 +11,7 @@ import { tuilePathologies } from '../pathologies-vue.js';
 import { tuileProfessions } from '../professions-vue.js';
 import { ondamVote } from '../ondam-vote.js';
 import { lancerDemo, quitterLecture, finDeLecture, lectureCourante } from './parcours.js';
-import { caseEtablissements } from '../etablissements.js';
+import { tuileEtablissements } from '../etablissements-vue.js';
 import { videoDisponible } from '../video.js';
 
 const ESPACE = '\u00a0';
@@ -65,10 +65,11 @@ export function Bandeau({ app }) {
     { id: 'reste_a_charge', label: 'Reste à charge', value: (Y.fin.menages * 100).toFixed(1).replace('.', ',') + ESPACE + '%', sub: fmt(Y.csbm * Y.fin.menages) + ' · ménages' },
     { id: 'importations', label: 'Importations', value: '≈ ' + fmt(imports.valeur), sub: imports.fourchette ? 'Estimation : ' + fmtFourchette(imports.fourchette) : 'Sorties du territoire (estim.)' },
   ];
-  // Établissements (version 0.80.0, ancien périmètre) : nombre d'établissements de santé et lits et places (SAE) ;
-  // en premier depuis la version 0.83 (demande de l'auteur)
-  const etab = caseEtablissements(D, S.year);
-  if (etab) kpis.unshift({ id: 'etablissements', label: 'Établissements', value: entier(etab.nombre), sub: `${entier(etab.litsPlaces)} lits et places${etab.decalee ? ' (' + etab.annee + ')' : ''}` });
+  // Établissements (version 0.90) : de nouveau un périmètre, leur financement ; montant, puis nombre d'établissements (SAE)
+  if (M.ETABLISSEMENTS) {
+    const t = tuileEtablissements(M, D, S.year);
+    choixPerimetre.push({ id: 'etablissements', libelle: M.PERIMETRES.etablissements.libelle, value: fmt(t.valeur), sub: t.sous });
+  }
 
   // Bouton « i » d'une tuile : fenêtre explicative (src/interface/indicateur.js). Version 0.83 (demande
   // de l'auteur) : de nouveau après chaque titre du bandeau, et plus dans la bande du sous-titre
@@ -86,9 +87,9 @@ export function Bandeau({ app }) {
         </div>
       </div>`;
   const pathologies = choixPerimetre.find(k => k.id === 'pathologies');
-  // famille « Par métier » (version 0.80.0 : Professionnels seul, l'ancien périmètre Établissements
-  // devenant un indicateur clé)
-  const metiers = choixPerimetre.filter(k => k.id === 'professions');
+  // famille « Par offreurs de soins » (version 0.90, demande de l'auteur ; « Par métier » jusque-là) :
+  // Professionnels et Établissements
+  const offreurs = choixPerimetre.filter(k => k.id === 'professions' || k.id === 'etablissements');
 
   // trois groupes (version 0.72.0, maquette A retenue par l'auteur) : agrégats
   // de dépense, finalités (pathologies), autres indicateurs ; au téléphone, un
@@ -98,15 +99,15 @@ export function Bandeau({ app }) {
     <div class="hf-famille agregats" role="group" aria-labelledby="hf-famille-agregats">
       <div class="hf-famille-intitule"><span id="hf-famille-agregats">Par agrégats de dépenses</span>${S.integre ? null : html` · <button type="button" class="hf-pourquoi" data-tuile="agregats" aria-haspopup="dialog"
         title="CSBM, ONDAM et DCSi : ce qu’ils ont en commun et ce qui les distingue" onClick=${() => app.setState({ panneau: 'info-agregats' })}>Pourquoi 3 agrégats\u00a0?</button>`}</div>
-      <div class="hf-perimetres">${choixPerimetre.filter(k => !['pathologies', 'professions'].includes(k.id)).map(tuile)}</div>
+      <div class="hf-perimetres">${choixPerimetre.filter(k => !['pathologies', 'professions', 'etablissements'].includes(k.id)).map(tuile)}</div>
     </div>
     ${pathologies ? html`<div class="hf-famille finalites" role="group" aria-labelledby="hf-famille-finalites">
       <div class="hf-famille-intitule" id="hf-famille-finalites"><span class="hf-par">Par </span>finalités</div>
       <div class="hf-perimetres">${tuile(pathologies)}</div>
     </div>` : null}
-    ${metiers.length ? html`<div class="hf-famille metiers" role="group" aria-labelledby="hf-famille-metiers">
-      <div class="hf-famille-intitule" id="hf-famille-metiers"><span class="hf-par">Par </span>métier</div>
-      <div class="hf-perimetres">${metiers.map(tuile)}</div>
+    ${offreurs.length ? html`<div class="hf-famille offreurs" role="group" aria-labelledby="hf-famille-offreurs">
+      <div class="hf-famille-intitule" id="hf-famille-offreurs"><span class="hf-par">Par </span>offreurs de soins</div>
+      <div class="hf-perimetres">${offreurs.map(tuile)}</div>
     </div>` : null}
     <div class="hf-famille indicateurs" role="group" aria-labelledby="hf-famille-indicateurs">
       <div class="hf-famille-intitule" id="hf-famille-indicateurs">Autres indicateurs clés</div>

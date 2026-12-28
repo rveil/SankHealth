@@ -17,16 +17,16 @@ import { LIBELLES_STATUT, STATUTS } from '../statut.js';
 
 // Vues du site (colonne de droite du diagramme de flux) : les onglets de
 // « Sources et méthodes », plus les pages et textes qui citent une source sans en lire de chiffre.
-// Depuis la version 0.80, « Établissements » n'est plus une vue mais un indicateur
-// clé : ses chiffres servent à sa fenêtre « i » et aux fiches hospitalières.
-const LIBELLES_VUES = { etablissements: 'Établissements (fenêtre « i » et fiches hospitalières)' };
+// Les chiffres des établissements servent à leur périmètre (activité, version 0.90), à sa fenêtre « i » et
+// aux fiches hospitalières.
+const LIBELLES_VUES = { etablissements: 'Établissements (périmètre, fenêtre « i » et fiches hospitalières)' };
 export const VUES = [
   ...ONGLETS_SOURCES.filter(o => !['principes', 'sources'].includes(o.id)).map(o => ({ id: o.id, libelle: LIBELLES_VUES[o.id] || o.libelle, ...(LIBELLES_VUES[o.id] ? { court: o.id === 'etablissements' ? 'Établissements' : o.libelle } : {}) })),
   { id: 'textes', libelle: 'Textes des fiches et fenêtres' },
   { id: 'ecarts', libelle: 'Écarts et incohérences' },
 ];
-const PERIMETRE_VUE = { csbm: null, ondam: 'ondam', dcsi: 'dcsi', pathologies: 'pathologies', professionnels: 'professions', etablissements: null, indicateurs: null };
-const adresseVue = v => (v === 'etablissements' ? 'index.html?panneau=info-etablissements' : PERIMETRE_VUE[v] ? `index.html?perimetre=${PERIMETRE_VUE[v]}` : 'index.html');
+const PERIMETRE_VUE = { csbm: null, ondam: 'ondam', dcsi: 'dcsi', pathologies: 'pathologies', professionnels: 'professions', etablissements: 'etablissements', indicateurs: null };
+const adresseVue = v => (PERIMETRE_VUE[v] ? `index.html?perimetre=${PERIMETRE_VUE[v]}` : 'index.html');
 
 // Emplacement du site où sert un chiffre : { cle, libelle, adresse }.
 const CONTEXTE_FENETRE = { cofog: ['info-ondam', 'donnees', 'Fenêtre « i » de l’ONDAM'], international: ['info-dcsi', 'international', 'Fenêtre « i » de la DCSi, International'],
@@ -48,7 +48,7 @@ export function emplacementDe(chemin, donnees) {
       if (p[1] === 'postes_hors_csbm' && e) return fiche(e.id, e.libelle, '&perimetre=dcsi');
       if (p[1] === 'modes_remuneration') {
         const g = (C.modes_remuneration.groupes || [])[+p[3]], o = g && (C.offreurs || []).find(x => x.id === g.offreur);
-        return o ? fiche(o.id, `${o.libelle}, modes de rémunération`, '&isoler=1&modes=1') : { cle: 'vue:csbm', libelle: 'Vue CSBM', adresse: 'index.html' };
+        return o ? fiche(o.id, `${o.libelle}, modes de paiement`, '&isoler=1&modes=1') : { cle: 'vue:csbm', libelle: 'Vue CSBM', adresse: 'index.html' };
       }
       if (e && e.id && e.libelle) return fiche(e.id, e.libelle);
       return { cle: 'vue:csbm', libelle: 'Vue CSBM', adresse: 'index.html' };

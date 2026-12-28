@@ -35,7 +35,7 @@ import { SituationFinanciere } from './situation-financiere.js';
 import { Panneau } from './panneau.js';
 import { PRORATA } from '../filtres.js';
 import { encreSur } from './contraste.js';
-import { zoomUtile } from '../navigation.js';
+import { titreDesModes, zoomUtile } from '../navigation.js';
 import { estOrganisme, decomposerEntite, idEntiteOrganisme } from '../organismes.js';
 import { ParOrganisme, BlocOrganisme, contenuFicheOrganisme } from './organismes.js';
 import { verificationsDuBloc, regrouperVerifications } from '../sources-methodes.js';
@@ -47,6 +47,7 @@ import { evolutionDeLaFiche, statutDeLaSerie } from '../evolution.js';
 import { structureFinancement } from '../structure-financement.js';
 import { reperesDuNoeud, sourcesDesReperes } from '../exercice-coordonne.js';
 import { questionsDuNoeud } from '../questions-noeud.js';
+import { contenuFicheEtablissements, fichePerimetreEtablissements } from '../etablissements-vue.js';
 import { contenuFichePathologie, fichePerimetrePathologies, PERIMETRE as PATHOLOGIES } from '../pathologies-vue.js';
 import { montantPerimetre } from '../professions-vue.js';
 import { OndamVote, voteDuNoeud } from './ondam-vote.js';
@@ -75,6 +76,8 @@ export function contenuFiche(app, id) {
   if (estPerimetre(id)) return ficheDuPerimetre(app, id.slice(PREFIXE_PERIMETRE.length));
   // vue « Pathologies » (version 0.46.0) : fiche d'un groupe, d'un grand poste ou d'un poste
   if (modele.PATHOLOGIES && modele.PATHOLOGIES.estNoeud(id)) return fichePathologie(app, id);
+  // périmètre « Établissements » (version 0.90)
+  if (modele.ETABLISSEMENTS && modele.ETABLISSEMENTS.estNoeud(id)) return ficheEtablissements(app, id);
   if (estOrganisme(id)) return contenuFicheOrganisme(app, id);
   // graphe où l'entité figure comme un nœud (avant son détail, s'il est affiché)
   let base = app.vue ? (app.vue.base.nodes[id] ? app.vue.base : app.vue.baseEntite || app.vue.base) : app.graph;
@@ -138,10 +141,10 @@ export function contenuFiche(app, id) {
   // composante d'un financeur (régime, AME, famille de complémentaires…)
   const finInfo = financeurDuNoeud(app, n);
   if (finInfo) { nature = finInfo.nature; role = finInfo.role; }
-  // mode de rémunération (colonne des modes de la vue isolée d'un offreur)
+  // mode de paiement (colonne des modes de la vue isolée d'un offreur)
   const modeInfo = modeDuNoeud(app, n);
   if (modeInfo) nature = modeInfo.nature;
-  // offreur : ses modes de rémunération de l'année, ou la lacune qui en tient lieu
+  // offreur : ses modes de paiement de l'année, ou la lacune qui en tient lieu
   const modes = modeInfo ? null : modesDeLOffreur(app, n.id);
   // médecins libéraux par secteur conventionnel (version 0.53.0) : bande, ou bloc ventilable
   const secteurs = secteursDuNoeud(app, n);
@@ -322,18 +325,18 @@ function financeurDuNoeud(app, n) {
   };
 }
 
-// Mode de rémunération (src/remunerations.js) : nature et méthode ; null pour un autre nœud.
+// Mode de paiement (src/remunerations.js) : nature et méthode ; null pour un autre nœud.
 function modeDuNoeud(app, n) {
   const { modele } = app.props, MO = modele.MODES;
   if (!MO || !MO.estMode(n.id)) return null;
   const m = MO.mode(n.id), parent = modele.NIVEAUX ? modele.NIVEAUX.libelleDe(m.parent) : m.parent;
   return {
-    nature: `Mode de rémunération · ${parent}`,
+    nature: `${titreDesModes(modele, m.parent).singulier} · ${parent}`,
     methode: m.financement.methode + ` Référence : ${m.financement.reference}`,
   };
 }
 
-// Modes de rémunération d'un offreur (ou d'une famille d'un seul offreur) pour
+// Modes de paiement d'un offreur (ou d'une famille d'un seul offreur) pour
 // l'année : { lignes, total, source } ; ou { lacune } ; null si sans objet.
 function modesDeLOffreur(app, id) {
   const { modele } = app.props, S = app.state, MO = modele.MODES;
@@ -348,7 +351,7 @@ function modesDeLOffreur(app, id) {
   const g = MO.groupe(o), e = g && g.ecart_champ;
   const ecart = e ? `Écart de champ (${e.annee}) : ${fmt(e.valeurs.source)} de financements de l’Assurance maladie au secteur ex-DG dans le champ de l’ONDAM (annexe 6 du PLFSS 2026, cliniques déduites), contre ${fmt(e.valeurs.noeud)} de financement par la Sécurité sociale des hôpitaux publics et des ESPIC dans les comptes de la santé, soit ${fmtEcart(e.valeurs.ecart)} ; l’écart est affiché, non réparti : seules les parts des modes sont appliquées.${e.explication ? ' ' + e.explication.methode : ''}` : null;
   return {
-    offreur: o, total, source: liste[0].source, ecart, libelleGroupe: g.libelle,
+    offreur: o, titre: titreDesModes(modele, o).titre, total, source: liste[0].source, ecart, libelleGroupe: g.libelle,
     lignes: liste.filter(m => m.valeur > 1e-9).map(m => ({ id: m.id, libelle: m.libelle, valeur: m.valeur < 0.1 ? fmtPrecis(m.valeur) : fmt(m.valeur), part: pct(m.valeur, total), statut: m.prov.statut, coordonne: !!m.exercice_coordonne })),
   };
 }
@@ -390,6 +393,7 @@ function ficheDuPerimetre(app, p) {
   const { modele, donnees } = app.props, S = app.state;
   const perim = modele.PERIMETRES[p];
   if (!perim) return null;
+  if (p === 'etablissements') return modele.ETABLISSEMENTS ? fichePerimetreEtablissements(modele, donnees, S.year) : null;
   if (p === PATHOLOGIES) return modele.PATHOLOGIES ? fichePerimetrePathologies(modele, donnees, S.year) : null;
   const Y = modele.YEARS[S.year];
   const m = montantEntite(modele, S, PREFIXE_PERIMETRE + p, S.year);
@@ -427,6 +431,13 @@ function fichePathologie(app, id) {
   if (!f) return null;
   const couleurDe = x => (x ? app.nodeColor((app.graph && app.graph.nodes[x]) || V.noeudDe(x, S.year)) : '#999');
   return { ...f, flux: f.flux.map(l => ({ ...l, couleur: couleurDe(l.id) })) };
+}
+
+// Fiche d'un bloc du périmètre « Établissements » : contenu de src/etablissements-vue.js, couleurs du dessin.
+function ficheEtablissements(app, id) {
+  const { modele, donnees } = app.props, S = app.state, E = modele.ETABLISSEMENTS;
+  const couleurDe = x => { const n = (app.graph && app.graph.nodes[x]) || E.noeudDe(x, S.year); return n ? app.nodeColor(n) : '#999'; };
+  return contenuFicheEtablissements(modele, donnees, id, S.year, couleurDe);
 }
 
 function gabaritPerimetre(perim, Y, annee, modele) {
@@ -623,6 +634,9 @@ export function contenusOnglets(fiche, app) {
     fiche.aValider ? html`<p class="a-valider">Texte provisoire, en attente de validation.</p>` : null,
     p && p.financeurs ? html`<${Financeurs} f=${p.financeurs} />` : null,
     fiche.ceQueFinance ? html`<${CeQueFinance} c=${fiche.ceQueFinance} id=${fiche.id} app=${app} />` : null,
+    // répartitions d'un bloc du périmètre « Établissements » (version 0.90)
+    ...(fiche.repartitions || []).map(r => html`<${BarreParts} key=${r.id} cle=${'repartition-' + r.id} titre=${r.titre} lignes=${r.lignes}
+      ouvrir=${app && !app.state.integre ? id => app.ouvrirEntite(id) : null} />`),
     fluxFinance ? flux : null,
     fiche.secteurs ? html`<${ParSecteur} s=${fiche.secteurs} app=${app} />` : null,
     fiche.metier && fiche.metier.lignes.length ? html`<${ReperesMetier} m=${fiche.metier} />` : null,
@@ -966,14 +980,14 @@ export function Effectifs({ e, sources }) {
   </div>`;
 }
 
-// Rubrique « Modes de rémunération » de la fiche d'un offreur.
+// Rubrique « Modes de paiement » de la fiche d'un offreur.
 function ModesRemuneration({ m, app }) {
   if (m.lacune) return html`<div class="hf-modes">
-    <div class="rubrique">Modes de rémunération</div>
+    <div class="rubrique">Modes de paiement</div>
     <p class="hf-perspective-note">Non ventilés dans les sources consultées. ${m.lacune}</p>
   </div>`;
   return html`<div class="hf-modes">
-    <div class="rubrique">Modes de rémunération · ${app.state.year}</div>
+    <div class="rubrique">${m.titre} · ${app.state.year}</div>
     ${m.ecart ? html`<p class="hf-perspective-note">${m.ecart}</p>` : null}
     <div class="flux">
       ${m.lignes.map((l, i) => html`<div class=${'flux-ligne' + (i >= 3 ? ' hf-impression-masque' : '')} data-mode=${l.id}>

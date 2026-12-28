@@ -173,6 +173,27 @@ export const ACTIVITES_HOSPITALIERES = [
     { id: 'journees', libelle: 'Journées', variables: 'JOU_HAD' },
   ] },
 ];
+// Capacités par activité et catégorie, France entière (version 0.90, périmètre « Établissements ») : lits et places
+// au 31 décembre ; mêmes totaux que data/effectifs.json, « etablissements_france ».
+const SAE_LITS = 'sources/drees-sae/sae-lits-places-departements-2021-2025.csv';
+const TABLES_LITS = { mco: ['MCO', 'LIT_MCO', 'PLA_MCO'], smr: ['SSR (SMR en 2025), ligne SSR_TOT', 'LIT', 'PLA'], psy: ['PSY, ligne TOT', 'CAP_HTP', 'CAP_HDJ + CAP_HDN'], usld: ['USLD', 'LIT', null] };
+function capacitesHospitalieres(annees) {
+  const lignes = csv(SAE_LITS), r = {};
+  for (const [act, [table, lits, places]] of Object.entries(TABLES_LITS)) for (const [cap, variable] of [['lits', lits], ['places', places]]) {
+    if (!variable) continue;
+    for (const cat of FEUILLES_SAE) {
+      const fr = Object.fromEntries(annees.map(a => [a, { FR: 0 }]));
+      for (const l of lignes) if (l.activite === act && l.capacite === cap && l.categorie === cat) fr[l.annee].FR += Number(l.valeur);
+      (((r[act] ||= {})[cap] ||= {})[cat] = { france: {
+        par_annee: fr, unite: cap, annee: null, statut: 'calcule', source: 'drees_sae_bases',
+        reference: `DREES, Statistique annuelle des établissements de santé, bases statistiques, table ${table}, variable ${variable} (extrait ${SAE_LITS})`,
+        date_controle: DATE_CONTROLE,
+        methode: 'Somme des capacités au 31 décembre des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-lits.py).',
+      } });
+    }
+  }
+  return r;
+}
 function activiteHospitaliere() {
   const lignes = csv(SAE_ACTIVITE);
   const annees = [...new Set(lignes.map(l => l.annee))].sort();
@@ -189,7 +210,7 @@ function activiteHospitaliere() {
       methode: 'Somme des déclarations annuelles des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-activite.py).',
     } });
   }
-  return { annees, activites: ACTIVITES_HOSPITALIERES.map(({ indicateurs: i, ...a }) => ({ ...a, indicateurs: i })), indicateurs };
+  return { annees, capacites: capacitesHospitalieres(annees), activites: ACTIVITES_HOSPITALIERES.map(({ indicateurs: i, ...a }) => ({ ...a, indicateurs: i })), indicateurs };
 }
 
 // ---- Situation financière des hôpitaux publics et des cliniques (DREES, Les établissements de santé 2026, fiches 25 et 26) ----

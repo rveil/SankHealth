@@ -18,6 +18,7 @@ import { legendeTexte, typeReference } from '../differentiel.js';
 import { ligneSources } from '../sources-methodes.js';
 import { TITRE as TITRE_SITE } from '../documentation/citation.js';
 import { ligneSourcesPathologies } from '../pathologies-vue.js';
+import { ligneSourcesEtablissements } from '../etablissements-vue.js';
 
 export async function copierLien(app) {
   let ok = false;
@@ -35,7 +36,7 @@ function nomFichier(app, ext) {
 // Filtres actifs de la vue, en clair (vide hors vue filtrée).
 function libelleFiltreVue(app) {
   const S = app.state, M = app.props.modele, vue = app.vue;
-  if (S.perimetre === 'pathologies') return vue && vue.filtre && vue.entite ? 'zoom sur « ' + vue.entite.label + ' »' : '';
+  if (S.perimetre === 'pathologies' || S.perimetre === 'etablissements') return vue && vue.filtre && vue.entite ? 'zoom sur « ' + vue.entite.label + ' »' : '';
   return vue && vue.filtre ? 'vue filtrée : ' + libelleFiltres(M, filtresActifs(M, S), vue.entite ? vue.entite.label : '') + (S.isoler && S.detailler ? ' (détaillé)' : '') + (S.perimetre === 'csbm' ? ' ; aval au prorata' : '') : '';
 }
 // Périmètre, année, comparaison et filtres : sous-titre des images et en-tête de l'impression.
@@ -46,6 +47,7 @@ export function descriptionVue(app) {
   const comp = app.comparaison ? ` · comparé à ${app.comparaison.annee} (${legendeTexte(app.habillageEcart(), app.comparaison.reference || typeReference(app.comparaison))})` : '';
   // médecins par secteur conventionnel (version 0.53.0)
   const sec = vue && vue.opts && vue.opts.secteurs ? ' · médecins par secteur conventionnel (estimation)' : '';
+  if (S.perimetre === 'etablissements') return `${M.PERIMETRES.etablissements.nom_complet} ${S.year}${M.YEARS[S.year] && M.YEARS[S.year].provisoire ? ' (données provisoires)' : ''}${comp}${f}${ent}`;
   if (S.perimetre === 'pathologies') return `${M.PERIMETRES.pathologies.nom_complet} ${app.anneeVue()}${comp}${f}${ent}`;
   return `${M.PERIMETRES[S.perimetre].libelle} ${S.year}${M.YEARS[S.year] && M.YEARS[S.year].provisoire ? ' (données provisoires)' : ''}${comp}${f}${sec}${ent}`;
 }
@@ -103,7 +105,7 @@ export async function exporterImage(app, format) {
   app.setState({ exportEnCours: true });
   try {
     const S = app.state, P = app.palette(), site = app.props.donnees.site, D = app.props.donnees;
-    const legende = S.perimetre === 'pathologies'
+    const legende = S.perimetre === 'etablissements' ? `${ligneSourcesEtablissements(D)} ; structure du secteur ex-DG estimée (nœuds hachurés) · ${location.href}` : S.perimetre === 'pathologies'
       ? `${ligneSourcesPathologies(D, app.anneeVue())} · ${location.href}`
       : `${app.vue && app.vue.opts && app.vue.opts.secteurs ? ligneSources(D, 4, { secteurs: true }).texte : ligneSources(D, 4).texte} (voir «\u00a0Sources et méthodes\u00a0»)\u00a0; découpage de travail estimé (nœuds hachurés)${app.vue && app.vue.opts && app.vue.opts.secteurs ? '\u00a0; médecins par secteur conventionnel\u00a0: ventilation estimée' : ''} · ${location.href}`;
     const signature = `© ${D.textes.pied_de_page.signature} · version ${site.version} · mise à jour le ${dateLongue(site.mise_a_jour)} · licence CC BY-SA 4.0`;

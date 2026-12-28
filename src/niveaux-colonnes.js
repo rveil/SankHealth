@@ -38,6 +38,7 @@ const MAX = {
   dcsi: { fin: 1, off: 3, dest: 1 },
   ondam: { fin: 1, off: 1, dest: 1 },
   pathologies: { fin: 1, off: 1, dest: 1 },
+  etablissements: { fin: 1, off: 1, dest: 1 },
 };
 export const niveauMax = (perimetre, cle) => (MAX[perimetre] || MAX.ondam)[cle];
 
@@ -96,7 +97,7 @@ export function noeudDuPerimetre(modele, e, cle, id) {
 
 // Filtres possibles par colonne dans ce périmètre.
 export function filtrePossible(perimetre, cle) {
-  if (perimetre === 'pathologies') return false;
+  if (perimetre === 'pathologies' || perimetre === 'etablissements') return false;
   if (cle === 'fin') return perimetre !== 'ondam';
   if (cle === 'dest') return perimetre === 'csbm';
   return true;

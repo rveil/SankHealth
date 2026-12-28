@@ -21,6 +21,7 @@ import {
   resteAChargeDeciles, balanceSante, points, evolutionOndam, messageCsbm, messageEmboitement, messageCofog,
   messageInternational, messagesDeciles, messageBalance, groupesPathologies, bullesPathologies,
 } from '../contexte.js';
+import { bandeauEtablissements } from '../etablissements-vue.js';
 import { tuilePathologies, rapprochement, bandeauPathologies, SOURCES as SOURCES_PATHOLOGIES } from '../pathologies-vue.js';
 import { remunerations, bandeauProfessions, SOURCES as SOURCES_PROFESSIONS } from '../professions-vue.js';
 import { CarteProfessions, CarteEtablissements } from './carte.js';
@@ -44,6 +45,7 @@ import { RacParPoste } from './reperes-financeurs.js';
 import { comparaisonsInternationales } from '../international.js';
 import { ComparaisonsInternationales } from './comparaisons-internationales.js';
 import { activiteHospitaliere } from '../activite-hospitaliere.js';
+import { GraphiquesActivite } from './graphiques-activite.js';
 import { ActiviteHospitaliere } from './activite-hospitaliere.js';
 import { LienSignaler } from './signaler.js';
 import { caseEtablissements, FAMILLES as BLOCS_HOSPITALIERS } from '../etablissements.js';
@@ -136,8 +138,8 @@ export function contenuIndicateur(app, tuile) {
 export const GROUPES_ONGLETS = [
   { titre: 'Par agrégats de dépenses', ids: ['agregats', 'csbm', 'ondam', 'dcsi'] },
   { titre: 'Par finalités', ids: ['pathologies'] },
-  { titre: 'Par métier', ids: ['professions'] },
-  { titre: 'Autres indicateurs clés', ids: ['etablissements', 'reste_a_charge', 'importations'] },
+  { titre: 'Par offreurs de soins', ids: ['professions', 'etablissements'] },
+  { titre: 'Autres indicateurs clés', ids: ['reste_a_charge', 'importations'] },
 ];
 export const ONGLETS_INFO = [
   { id: 'agregats', libelle: 'Pourquoi 3 agrégats\u00a0?' }, { id: 'csbm', libelle: 'CSBM' }, { id: 'ondam', libelle: 'ONDAM' }, { id: 'dcsi', libelle: 'DCSi' },
@@ -352,8 +354,11 @@ export const RENDUS = {
   },
   etablissements: {
     capacites: ({ app, c, tuile }) => avecBandeau(tuile, 'capacites', c, html`<${CarteCapacites} app=${app} c=${c} />`),
-    activite: ({ app }) => html`<div class="rubrique">Activité hospitalière par catégorie d’établissements</div>
-      <${ActiviteHospitaliere} a=${activiteHospitaliere(D_(app), app.state.year)} sources=${D_(app).sources} />`,
+    // graphiques (version 0.90, demande de l'auteur), puis les tableaux de la source, repliés
+    activite: ({ app, c }) => html`<${GraphiquesActivite} donnees=${D_(app)} annee=${app.state.year} textes=${c.textes.activite} />
+      <details class="hf-graphique-donnees hf-activite-tableaux"><summary>${c.textes.activite.tableaux}</summary>
+        <${ActiviteHospitaliere} a=${activiteHospitaliere(D_(app), app.state.year)} sources=${D_(app).sources} />
+      </details>`,
   },
 };
 const rendu = (tuile, id) => (id === 'definition' ? RubriqueDefinition : id === 'sources' ? RubriqueSources : (RENDUS[tuile] || {})[id]);
@@ -382,6 +387,7 @@ export function bandeauDuPerimetre(M, D, perimetre, annee) {
   if (!perim) return null;
   if (perimetre === 'pathologies') return bandeauPathologies(M, D, annee);
   if (perimetre === 'professions') return bandeauProfessions(M, annee);
+  if (perimetre === 'etablissements') return bandeauEtablissements(M, annee);
   if (perimetre === 'csbm') return { perimetre, titre: perim.libelle + ' — ' + perim.nom_complet, note: perim.note };
   return { perimetre, titre: perim.libelle + ' — ' + perim.nom_complet, note: gabarit(perim.note, { montant: fmt(Y[perimetre]), annee }) };
 }

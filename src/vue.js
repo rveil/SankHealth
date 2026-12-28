@@ -31,7 +31,7 @@
 //   - niveaux des financeurs (src/financeurs.js, CSBM) : une composante
 //     (régime, AME, famille de complémentaires…) s'affiche parmi celles de son
 //     parent ; zoomée et décomposée, elle cède la place aux siennes ;
-//   - modes de rémunération (src/remunerations.js) : dans la vue isolée d'un
+//   - modes de paiement (src/remunerations.js) : dans la vue isolée d'un
 //     offreur qui en a (« modes »), ou d'un de ses modes, une colonne des
 //     modes s'insère entre les financeurs et l'offreur ; pas en ONDAM ;
 //   - secteurs conventionnels (src/secteurs.js, version 0.54.0) : le zoom sur
@@ -48,7 +48,7 @@
 
 import { filtrerGraphe, contraintesDeLaVue } from './filtres.js';
 import { combiner } from './statut.js';
-import { estIntermediaire, secteursActifs, secteursDuMembre, PERIMETRE_PROFESSIONS, estBlocMetier } from './etat.js';
+import { estIntermediaire, secteursActifs, secteursDuMembre, PERIMETRE_PROFESSIONS, PERIMETRE_ETABLISSEMENTS, estBlocMetier } from './etat.js';
 import { niveauAffiche, filtreDe, noeudsDuFiltre, parentDansColonne, COLONNES_NIVEAUX } from './niveaux-colonnes.js';
 import { estFamilleOffreurs, familleOffreurs, familleDuBloc, perimetreAvecFamilles, regrouperEnFamilles } from './familles-offreurs.js';
 
@@ -124,15 +124,16 @@ export function optionsDeLaVue(modele, e) {
   if (modes) e = { ...e, detailler: false };
   const zoomOffreurs = !!(N && e.isoler && ent && e.perimetre !== 'ondam' && ((MO && MO.estMode(ent)) || N.niveauDe(ent) != null));
   if (N && e.isoler && ent && e.perimetre !== 'ondam' && MO && MO.estMode(ent)) {
-    // un mode s'affiche avec son offreur, au niveau 1
-    det.off = true;
+    // un mode s'affiche avec son offreur, au niveau 1 (groupe commun de toute une famille : au niveau des blocs)
+    det.off = !(MO.COMMUNS[modes] && estFamilleOffreurs(modele, modes));
   } else if (N && e.isoler && ent && e.perimetre !== 'ondam') {
     const niveau = N.niveauDe(ent);
     if (niveau === 2) { detailMembres = N.membre(ent).parent; det.off = true; }
     else if (niveau === 0 || niveau === 1) {
       const d = e.detailler ? N.detailDe(ent, e.perimetre) : null;
       if (d && d.parentMembres) detailMembres = d.parentMembres;
-      det.off = niveau === 1 || !!d;
+      // hôpitaux publics par mode : les CHU et les centres hospitaliers, chacun avec ses modes
+      det.off = niveau === 1 || !!d || !!(modes && MO.COMMUNS[modes]);
       // zoom sur une famille décomposée en types, colonne détaillée (version
       // 0.70.0) : chaque type cède la place à son détail
       if (!detailMembres && niveau === 0 && d && e.detail && e.detail.off) {
@@ -200,6 +201,8 @@ export function bascules(modele, e) {
     const d = !!(e.detail && e.detail.fin);
     return { fin: { possible, detaille: possible && d, suivant: !d }, off: { possible: false, detaille: false, suivant: false }, dest: { possible: false, detaille: false, suivant: false } };
   }
+  // établissements (version 0.90) : aucun niveau plus fin
+  if (e.perimetre === PERIMETRE_ETABLISSEMENTS) return Object.fromEntries(COLONNES_NIVEAUX.map(({ cle }) => [cle, { possible: false, detaille: false, suivant: false }]));
   const r = {};
   for (const { cle } of COLONNES_NIVEAUX) {
     const avec = JSON.stringify(optionsDeLaVue(modele, { ...e, detail: { ...e.detail, [cle]: true } }).opts);
@@ -333,6 +336,7 @@ export function intermediairesPossibles(modele, e, annee = e.year) {
 // l'entité détaillée cède la place à ses descendants) ; entite : son nœud.
 export function grapheDeLaVue(modele, e, annee = e.year) {
   if (e.perimetre === 'pathologies') return grapheDesPathologies(modele, e, annee);
+  if (e.perimetre === PERIMETRE_ETABLISSEMENTS) return grapheDesEtablissements(modele, e, annee);
   const { opts, forces, detail, niveaux } = optionsDeLaVue(modele, e);
   const base = modele.buildGraph(annee, opts);
   const f = filtresActifs(modele, e);
@@ -403,6 +407,15 @@ function grapheDesPathologies(modele, e, annee) {
   return { base, baseEntite: base, graphe, entite, filtres: filtresActifs(modele, e), filtre: !!zoom, forces: [], opts, detail: { fin: detailGroupes, off: false, dest: false }, annee: graphe.year };
 }
 
+// Vue « Établissements » (version 0.90, src/etablissements-flux.js).
+function grapheDesEtablissements(modele, e, annee) {
+  const V = modele.ETABLISSEMENTS, zoom = e.isoler && V.estNoeud(e.entite) ? e.entite : null;
+  const opts = { perimetre: PERIMETRE_ETABLISSEMENTS, ...(zoom ? { zoom } : {}) };
+  const graphe = modele.buildGraph(annee, opts);
+  const entite = V.estNoeud(e.entite) ? graphe.nodes[e.entite] || V.noeudDe(e.entite, annee) : null;
+  return { base: graphe, baseEntite: graphe, graphe, entite, filtres: filtresActifs(modele, e), filtre: !!zoom, forces: [], opts, detail: { fin: false, off: false, dest: false }, annee: graphe.year };
+}
+
 // Libellé des filtres actifs (« financeur : Ménages · destination : Salaires »).
 export function libelleFiltres(modele, f, libelleEntite) {
   const parts = [];
@@ -449,6 +462,8 @@ export const ARTICLES_PERIMETRES = {
   dcsi: { le: 'la DCSi', de: 'de la DCSi', a: 'à la DCSi', court: 'DCSi', accord: 'e', filtre: { le: 'la DCSi filtrée', de: 'de la DCSi filtrée', a: 'à la DCSi filtrée', court: 'DCSi filtrée' } },
   pathologies: { le: 'les dépenses remboursées par pathologie', de: 'des dépenses remboursées par pathologie', a: 'aux dépenses remboursées par pathologie', court: 'Dépenses remboursées par pathologie', accord: 'es',
     filtre: { le: 'les dépenses remboursées par pathologie filtrées', de: 'des dépenses remboursées par pathologie filtrées', a: 'aux dépenses remboursées par pathologie filtrées', court: 'Dépenses remboursées par pathologie filtrées' } },
+  etablissements: { le: 'le financement des établissements', de: 'du financement des établissements', a: 'au financement des établissements', court: 'Financement des établissements', accord: 's',
+    filtre: { le: 'le financement filtré', de: 'du financement filtré', a: 'au financement filtré', court: 'Financement filtré' } },
   // vue « Professions » (version 0.75.0) : le total du diagramme est celui de la CSBM
   professions: { le: 'la CSBM', de: 'de la CSBM', a: 'à la CSBM', court: 'CSBM', accord: 'e', filtre: { le: 'la CSBM filtrée', de: 'de la CSBM filtrée', a: 'à la CSBM filtrée', court: 'CSBM filtrée' } },
 };

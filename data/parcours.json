@@ -252,12 +252,12 @@
       "id": "parcours-negociation-medecins",
       "type": "parcours",
       "titre": "Les médecins libéraux en négociation",
-      "resume": "La dépense de soins de médecins, ses financeurs, les secteurs conventionnels et les dépassements, les honoraires par spécialité, les modes de rémunération et l’exercice coordonné. Pour préparer une réunion avec une vue commune.",
+      "resume": "La dépense de soins de médecins, ses financeurs, les secteurs conventionnels et les dépassements, les honoraires par spécialité, les modes de paiement et l’exercice coordonné. Pour préparer une réunion avec une vue commune.",
       "formulations": [
         "négociation conventionnelle des médecins",
         "médecins libéraux en négociation",
         "rémunération des médecins libéraux",
-        "modes de rémunération des généralistes",
+        "modes de paiement des généralistes",
         "secteurs conventionnels et Optam",
         "dépassements d’honoraires en négociation"
       ],
@@ -307,13 +307,13 @@
           "texte": "La dépense de soins de médecins spécialistes atteint {ms}. Leurs honoraires perçus, dépassements compris, recensés par l’Assurance Maladie (data.ameli), représentent en moyenne {ms_hono_par_pro} par spécialiste libéral, de {spec_min_par_pro} pour les {spec_min} à {spec_max_par_pro} pour les {spec_max}, hors spécialités à plateau technique : la fiche en donne le tableau. Ce sont des honoraires, pas des revenus."
         },
         {
-          "titre": "Les généralistes, par mode de rémunération",
+          "titre": "Les généralistes, par mode de paiement",
           "etat": {
             "entite": "mg",
             "isoler": true,
             "modes": true
           },
-          "texte": "La dépense de soins de médecins généralistes ({mg}) se décompose par mode de rémunération : honoraires (consultations, visites, actes), forfaits dont le forfait médecin traitant, rémunérations sur objectifs et autres contrats, prise en charge des cotisations. Rapportée aux {mg_effectif} généralistes ayant une activité libérale, elle représente environ {mg_par_pro} par professionnel."
+          "texte": "La dépense de soins de médecins généralistes ({mg}) se décompose par mode de paiement : honoraires (consultations, visites, actes), forfaits dont le forfait médecin traitant, rémunérations sur objectifs et autres contrats, prise en charge des cotisations. Rapportée aux {mg_effectif} généralistes ayant une activité libérale, elle représente environ {mg_par_pro} par professionnel."
         },
         {
           "titre": "L’exercice coordonné",
@@ -556,7 +556,7 @@
           },
           "cible": "croissance",
           "commande": "Dans la fiche d’un bloc, rubrique « Croissance annuelle moyenne » : les deux listes « De » et « à » règlent la période.",
-          "texte": "La fiche d’un financeur, d’un offreur ou d’un mode de rémunération montre sa courbe depuis {annee_debut} et sa croissance annuelle moyenne sur une période réglable : les médecins libéraux évoluent de {evol_med_pct} depuis {annee_debut}, en euros courants. Pour certains postes, la fiche partage aussi l’évolution entre prix et volume.",
+          "texte": "La fiche d’un financeur, d’un offreur ou d’un mode de paiement montre sa courbe depuis {annee_debut} et sa croissance annuelle moyenne sur une période réglable : les médecins libéraux évoluent de {evol_med_pct} depuis {annee_debut}, en euros courants. Pour certains postes, la fiche partage aussi l’évolution entre prix et volume.",
           "texte_si_debut": "La fiche d’un bloc montre sa courbe et sa croissance annuelle moyenne sur une période réglable ; les médecins libéraux atteignent {med} en {annee}."
         },
         {

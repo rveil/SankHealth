@@ -14,7 +14,7 @@ import { RUBRIQUES as DECLAREES, GABARIT, rubriqueNormalisee } from '../src/rubr
 const AXE = path.join(RACINE, 'tests/outils/axe/axe.min.js');
 // version 0.81 : rubriques déclarées une fois (src/rubriques-info.js), gabarit commun et noms parlants
 const RUBRIQUES = Object.fromEntries(Object.entries(DECLAREES).map(([k, l]) => [k, l.map(r => r.id)]));
-const FAMILLES = { agregats: 'Par agrégats de dépenses', csbm: 'Par agrégats de dépenses', ondam: 'Par agrégats de dépenses', dcsi: 'Par agrégats de dépenses', pathologies: 'Par finalités', professions: 'Par métier', reste_a_charge: 'Autres indicateurs clés', importations: 'Autres indicateurs clés', etablissements: 'Autres indicateurs clés' };
+const FAMILLES = { agregats: 'Par agrégats de dépenses', csbm: 'Par agrégats de dépenses', ondam: 'Par agrégats de dépenses', dcsi: 'Par agrégats de dépenses', pathologies: 'Par finalités', professions: 'Par offreurs de soins', reste_a_charge: 'Autres indicateurs clés', importations: 'Autres indicateurs clés', etablissements: 'Par offreurs de soins' };
 
 test('gabarit : ordre commun, première rubrique « Définition » (« Explication » pour les trois agrégats), dernière « Sources », redirections', () => {
   for (const [tuile, l] of Object.entries(DECLAREES)) {

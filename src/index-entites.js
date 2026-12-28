@@ -13,14 +13,17 @@
 import { PREFIXE_PERIMETRE } from './perspective.js';
 import { idEntiteOrganisme, mesuresAnnee } from './organismes.js';
 import { offreurDeLaProfession } from './etat.js';
+import { PART_DE as PART_ETABLISSEMENTS } from './etablissements-vue.js';
+import { familleOffreurs } from './familles-offreurs.js';
 
 export const TYPES = [
   { id: 'perimetres', libelle: 'Périmètres' },
   { id: 'pathologies', libelle: 'Pathologies (dépenses remboursées par pathologie)' },
   { id: 'financeurs', libelle: 'Financeurs' },
   { id: 'offreurs', libelle: 'Offreurs de soins et postes de dépenses' },
-  { id: 'modes', libelle: 'Modes de rémunération (forfaits, contrats, exercice coordonné…)' },
+  { id: 'modes', libelle: 'Modes de paiement (forfaits, contrats, exercice coordonné…)' },
   { id: 'professions', libelle: 'Métiers' },
+  { id: 'etablissements', libelle: 'Établissements (secteurs, activités, règles de paiement)' },
   { id: 'intermediaires', libelle: 'Intermédiaires' },
   { id: 'destinations', libelle: 'Destinations (emploi des ressources)' },
   { id: 'organismes', libelle: 'Organismes (régimes, caisses, complémentaires, établissements)' },
@@ -83,6 +86,20 @@ export function indexDesEntites(modele, donnees, annee) {
       // un sous-groupe s'ouvre sélectionné dans le zoom de son groupe
       entrees.push({ type: 'pathologies', id: g.id, libelle: g.court || g.libelle, montant: n.value, part: n.value / tot, perimetre: 'pathologies', niveau,
         etat: niveau ? { ...etat(g.parent), isoler: true, detailler: true, selection: g.id } : etat(g.id), termes: [g.libelle, g.court || '', ...(synonymes[g.id] || [])].filter(Boolean).map(normaliser), partLibelle });
+    }
+  }
+
+  // Financement des établissements (version 0.90) : le périmètre, puis ses secteurs, activités et règles de paiement
+  const ET = modele.ETABLISSEMENTS;
+  if (ET) {
+    const P = modele.PERIMETRES.etablissements, tot = ET.total(annee), partLibelle = PART_ETABLISSEMENTS, id0 = PREFIXE_PERIMETRE + 'etablissements';
+    const etat = entite => ({ year: annee, perimetre: 'etablissements', entite, panneau: null, isoler: false, detailler: false, modes: false, secteurs: false, intermediaires: false, selection: null });
+    entrees.push({ type: 'perimetres', id: id0, libelle: `${P.libelle} — ${P.nom_complet}`, montant: tot, part: null, perimetre: 'etablissements', niveau: 0, etat: etat(id0),
+      termes: [`${P.libelle} ${P.nom_complet}`, ...(synonymes[id0] || [])].map(normaliser), partLibelle });
+    for (const id of ET.ids()) {
+      const n = ET.noeud(id), v = ET.valeurDe(id, annee);
+      if (n.genre === 'financeur' || !(v > 1e-9)) continue;
+      entrees.push({ type: 'etablissements', id, libelle: n.libelle, montant: v, part: v / tot, perimetre: 'etablissements', niveau: 0, etat: etat(id), termes: [n.libelle, n.court, ...(synonymes[id] || [])].map(normaliser), partLibelle });
     }
   }
 
@@ -172,12 +189,14 @@ export function indexDesEntites(modele, donnees, annee) {
     }
   }
 
-  // Modes de rémunération (version 0.15.0) : sous leur offreur, qui s'ouvre
-  // zoomé par mode de rémunération ; chaque mode y est sélectionné
+  // Modes de paiement (version 0.15.0) : sous leur offreur, qui s'ouvre
+  // zoomé par mode de paiement ; chaque mode y est sélectionné
   const MO = modele.MODES;
-  if (MO) for (const o of Object.keys(MO.GROUPES)) {
+  // groupes communs (établissements, hôpitaux publics ; version 0.90) en tête
+  const nomme = id => { const f = familleOffreurs(modele, id); return f ? { label: f.libelle, value: f.blocs.reduce((t, b) => t + (agr.nodes[b] ? agr.nodes[b].value : 0), 0) } : null; };
+  if (MO) for (const o of [...Object.keys(MO.COMMUNS), ...Object.keys(MO.GROUPES).filter(x => !MO.COMMUNS[x])]) {
     const liste = MO.modesAnnee(o, annee);
-    const n = det.nodes[o];
+    const n = det.nodes[o] || agr.nodes[o] || nomme(o);
     if (!liste || !n) continue;
     ajouter('modes', 'modes.' + o, n.label, n.value, 'csbm', { entite: o, isoler: true, modes: true });
     for (const m of liste) if (m.valeur > 1e-9) ajouter('modes', m.id, m.libelle, m.valeur, 'csbm', { entite: o, isoler: true, modes: true, selection: m.id }, 1, { offreur: o });
@@ -264,8 +283,8 @@ export function rechercher(index, requete, limite = 12) {
       let s = 1;
       if (t === q) s = i === 0 ? 5 : 4;
       else if (t.startsWith(q)) s = i === 0 ? 3 : 2;
-      // un organisme ne passe pas devant un nœud du diagramme à correspondance égale
-      if (e.type === 'organismes') s -= 1.5;
+      // un organisme, ou un bloc du périmètre « Établissements », ne passe pas devant un nœud du diagramme de la CSBM
+      if (e.type === 'organismes' || e.type === 'etablissements') s -= 1.5;
       score = Math.max(score, s);
     });
     if (score >= 0) res.push({ e, score });

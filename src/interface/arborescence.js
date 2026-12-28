@@ -1,7 +1,7 @@
 // Fenêtre d'un titre de colonne (bouton « i » du diagramme, version 0.24.0) :
 // arborescence de la colonne (financeurs, offreurs de soins ou postes,
 // destinations), ou blocs qui rendent actif le titre d'une colonne
-// optionnelle (modes de rémunération, intermédiaires). Contenu :
+// optionnelle (modes de paiement, intermédiaires). Contenu :
 // src/arborescences.js. Un clic sur un bloc ferme la fenêtre et ouvre le bloc
 // zoomé (ou sélectionné dans le zoom de son parent), sa fiche ouverte. Le rendu
 // de l'arbre (Arbre) sert aussi à l'onglet « Arborescences » d'« Explorer »

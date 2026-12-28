@@ -12,7 +12,7 @@
 //     financeur composé → financeurs détaillés → groupes de régimes, AME,
 //     familles de complémentaires → régimes, depuis la version 0.26.0, en CSBM) ;
 //   - colonnes optionnelles, par les en-têtes du diagramme, avec la même
-//     logique depuis la version 0.23.0 : « Modes de rémunération » (entre les
+//     logique depuis la version 0.23.0 : « Modes de paiement » (entre les
 //     financeurs et les offreurs) quand le bloc zoomé ou sélectionné a des
 //     modes ; « Intermédiaires » (entre les offreurs et les destinations)
 //     quand les flux du bloc zoomé ou sélectionné passent par eux. Pour le bloc
@@ -31,7 +31,7 @@
 
 import { estFamilleOffreurs, familleOffreurs, familleDuBloc, perimetreAvecFamilles } from './familles-offreurs.js';
 import { filtreDe } from './niveaux-colonnes.js';
-import { estMembre, estMode, estIntermediaire, estSousFinanceur, detaillable, modesPossibles, estBandeSecteur, secteursPossibles, secteursActifs, amontCsbm } from './etat.js';
+import { estMembre, estMode, estIntermediaire, estSousFinanceur, detaillable, modesPossibles, estBandeSecteur, secteursPossibles, secteursActifs, amontCsbm, estVueAPart } from './etat.js';
 import { intermediairesPossibles } from './vue.js';
 
 // Retour à la vue d'ensemble : ni zoom ni sélection (filtres, année et
@@ -42,10 +42,10 @@ export const VUE_ENSEMBLE = { entite: null, isoler: false, detailler: false, mod
 // niveau 2 et un mode n'en ont pas.
 export const aDesComposantes = (modele, id, perimetre) => !!id && (estFamilleOffreurs(modele, id) || (!estMembre(modele, id) && !estMode(modele, id) && detaillable(modele, id, perimetre)));
 
-// Les modes de rémunération sont-ils proposés pour ce bloc ? Offreur (ou
+// Les modes de paiement sont-ils proposés pour ce bloc ? Offreur (ou
 // famille d'un seul offreur) qui a des modes, hors ONDAM ; pas un membre de
 // niveau 2.
-export const modesProposes = (modele, id, perimetre) => !!id && perimetre !== 'pathologies' && !estMembre(modele, id) && !estMode(modele, id) && modesPossibles(modele, id, perimetre);
+export const modesProposes = (modele, id, perimetre) => !!id && !estVueAPart(perimetre) && !estMembre(modele, id) && !estMode(modele, id) && modesPossibles(modele, id, perimetre);
 
 // Modes affichés ou retour : zoom sur le bloc avec la colonne de ses modes ;
 // à nouveau, retour à ses composantes. Pour un mode zoomé, retour à son
@@ -91,14 +91,25 @@ const garderSecteurs = (modele, etat, id, enfant = null) => !!(secteursPossibles
 // Champ « secteurs » d'un changement d'état : écrit seulement s'il change.
 const champSecteurs = (etat, v) => ((etat && etat.secteurs) || v ? { secteurs: v } : {});
 
-// En-tête « Modes de rémunération » : bloc dont il affiche (ou retire) les
+// En-tête « Modes de paiement » : bloc dont il affiche (ou retire) les
 // modes, null s'il est grisé. Bloc zoomé qui a des modes (ou mode zoomé),
 // sinon bloc sélectionné qui en a.
 export function cibleModes(modele, etat) {
   if (etat.perimetre === 'ondam') return null;
+  // zoom sur un groupe qui a une liste commune (établissements, hôpitaux publics), modes masqués : le bloc
+  // sélectionné à l'intérieur, s'il a ses propres modes, l'emporte
+  const dedans = blocSelectionne(etat), communs = (modele.MODES || {}).COMMUNS || {};
+  if (etat.isoler && !etat.modes && communs[etat.entite] && dedans && modesProposes(modele, dedans, etat.perimetre)) return dedans;
   if (etat.isoler && etat.entite && (estMode(modele, etat.entite) || modesProposes(modele, etat.entite, etat.perimetre))) return etat.entite;
   const sel = blocSelectionne(etat);
   return sel && modesProposes(modele, sel, etat.perimetre) ? sel : null;
+}
+
+// Titre de la colonne pour un bloc : « Modes de paiement », ou celui de sa liste commune (« Activités »
+// pour l'ensemble des établissements, version 0.90).
+export function titreDesModes(modele, id) {
+  const MO = modele.MODES, g = MO && id ? MO.groupe(MO.offreurDe(id)) : null;
+  return { titre: (g && g.titre) || 'Modes de paiement', singulier: (g && g.singulier) || 'Mode de paiement' };
 }
 
 // Les modes sont-ils affichés ?
@@ -147,8 +158,8 @@ export const idFiche = etat => (etat.isoler && etat.selection ? etat.selection :
 // Blocs que les filtres sélectionnent (version 0.70.0) : le nœud choisi dans
 // chaque colonne (financeur, offreur ou poste, destination).
 export function blocsDesFiltres(modele, etat) {
-  // vue « Pathologies » : pas de filtre
-  if (etat.perimetre === 'pathologies') return { fin: null, off: null, dest: null };
+  // vues à part : pas de filtre
+  if (estVueAPart(etat.perimetre)) return { fin: null, off: null, dest: null };
   return { fin: filtreDe(modele, etat, 'fin'), off: filtreDe(modele, etat, 'off'), dest: filtreDe(modele, etat, 'dest') };
 }
 
@@ -224,6 +235,8 @@ function cheminSansFamille(modele, id) {
   }
   // vue « Pathologies » (version 0.46.0) : groupe › sous-groupe ; grand poste › poste
   if (modele.PATHOLOGIES && modele.PATHOLOGIES.estNoeud(id)) return modele.PATHOLOGIES.chemin(id);
+  // établissements (version 0.90) : un seul niveau
+  if (modele.ETABLISSEMENTS && modele.ETABLISSEMENTS.estNoeud(id)) return modele.ETABLISSEMENTS.chemin(id);
   // vue « Professions » (version 0.75.0) : profession › exercice › sous-profession
   if (modele.METIERS && modele.METIERS.estNoeud(id)) return modele.METIERS.chemin(id);
   if (modele.MODES) return modele.MODES.chemin(id);
@@ -274,7 +287,7 @@ export function etatClicVide(modele, etat) {
 // Ouvrir une entité (« Explorer », liens des fiches) : elle est sélectionnée
 // et sa fiche s'affiche (la fenêtre ouverte se ferme) ; un membre de niveau 2
 // est sélectionné dans le zoom de son offreur, décomposé ; un mode, dans le
-// zoom de son offreur par mode de rémunération.
+// zoom de son offreur par mode de paiement.
 export function etatOuverture(modele, id) {
   // financeur détaillé masqué (« amo », assiette des parts des régimes) : aucune
   // vue ne l'affiche depuis la version 0.31.2, son financeur du diagramme

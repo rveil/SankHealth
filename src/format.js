@@ -1,6 +1,7 @@
 // Mise en forme des nombres : virgule décimale, espace insécable avant l'unité.
 
 const ESPACE = ' ';
+export const ESPACE_INSECABLE = ESPACE;
 
 // Sous ce montant (Md€), un montant s'écrit en millions d'euros (version
 // 0.23.0) : « 810 M€ » plutôt que « 0,8 Md€ ». 0,995 et non 1 : 0,996 Md€

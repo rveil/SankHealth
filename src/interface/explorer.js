@@ -7,6 +7,7 @@
 // fiche dans le panneau. Pleinement utilisable au téléphone (liste, sans diagramme).
 
 import { Component } from 'preact';
+import { PART_DE as PART_ETABLISSEMENTS } from '../etablissements-vue.js';
 import { html } from './html.js';
 import { Fenetre } from './fenetre.js';
 import { Puce } from './volets.js';
@@ -35,6 +36,7 @@ export const ARBRES = [
   { id: 'destinations', libelle: 'Destinations', colonne: true },
   { id: 'pathologies', libelle: 'Pathologies' },
   { id: 'professions', libelle: 'Métiers' },
+  { id: 'etablissements', libelle: 'Établissements' },
 ];
 
 // Onglets d'« Explorer » (version 0.56.0).
@@ -159,7 +161,7 @@ export class Explorer extends Component {
           <span aria-hidden="true"> → </span><span class="hf-invisible"> vers </span>
           <button type="button" data-flux-bloc=${f.b} onClick=${() => app.ouvrirEtat(f.etatB)}>${f.libelleB}</button></span>
         <span class="hf-num montant">${fmt(f.valeur)}</span>
-        <span class="hf-num part">${f.part != null ? `${pct(f.part, 1)} ${S.perimetre === 'pathologies' ? 'du total de la cartographie' : dePerimetre(lib)}` : ''}</span>
+        <span class="hf-num part">${f.part != null ? `${pct(f.part, 1)} ${S.perimetre === 'pathologies' ? 'du total de la cartographie' : S.perimetre === 'etablissements' ? PART_ETABLISSEMENTS : dePerimetre(lib)}` : ''}</span>
       </li>`)}</ul>
     </section>`;
   }
@@ -208,7 +210,7 @@ export class Explorer extends Component {
   // version 0.62.0, se trouvent par la recherche). Le choix de l'arbre tient
   // tant qu'« Explorer » est ouvert (état du composant).
   arbreChoisi() {
-    return this.state.arbre || (this.props.app.state.perimetre === 'pathologies' ? 'pathologies' : 'financeurs');
+    return this.state.arbre || ({ pathologies: 'pathologies', etablissements: 'etablissements' }[this.props.app.state.perimetre] || 'financeurs');
   }
   onCleArbres = ev => {
     if (!['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp'].includes(ev.key)) return;
@@ -229,7 +231,7 @@ export class Explorer extends Component {
     let corps;
     if (a.colonne) {
       const c = COLONNES.find(x => x.id === a.id);
-      const contenu = S.perimetre === 'pathologies' ? { vide: 'La vue Pathologies n’a pas cette colonne : son arbre est sous la puce « Pathologies ».', groupes: [], niveaux: [] } : contenuColonne(M, S, c.id);
+      const contenu = S.perimetre === 'pathologies' || S.perimetre === 'etablissements' ? { vide: `La vue ${M.PERIMETRES[S.perimetre].libelle} n’a pas cette colonne : son arbre est sous la puce « ${M.PERIMETRES[S.perimetre].libelle} ».`, groupes: [], niveaux: [] } : contenuColonne(M, S, c.id);
       const arbre = estArbre(c), niveaux = arbre && !contenu.vide ? phraseNiveaux(contenu) : null;
       corps = [
         niveaux ? html`<p class="hf-colonne-niveaux">${niveaux}</p>` : null,

@@ -109,6 +109,13 @@ export function montantEntite(modele, e, id, annee) {
     if (PA.estNoeud(id)) { const n = PA.noeudDe(id, +annee); return { valeur: n.value, prov: n.prov }; }
     const t = PA.graphe(+annee); return { valeur: t.totalPerimetre, prov: { statut: 'officiel', controle: PA.donnees.total.total.date_controle } };
   }
+  // périmètre « Établissements » (version 0.90)
+  const ET = modele.ETABLISSEMENTS;
+  if (ET && (ET.estNoeud(id) || id === PREFIXE_PERIMETRE + 'etablissements')) {
+    if (!ET.annees().includes(+annee)) return null;
+    if (!ET.estNoeud(id)) return { valeur: ET.total(+annee), prov: { statut: 'estime', controle: null } };
+    const n = ET.noeudDe(id, +annee); return n ? { valeur: n.value, prov: n.prov } : null;
+  }
   if (estPerimetre(id)) {
     const p = id.slice(PREFIXE_PERIMETRE.length), Y = modele.YEARS[annee];
     if (!Y) return null;
@@ -175,8 +182,8 @@ export function parFinanceur(modele, g, id) {
   const financeurs = Object.values(g.nodes).filter(x => x.kind === 'financeur');
   const lignes = [];
   // financement direct : offreur ou poste (s'il reçoit directement des
-  // financeurs, ce qui n'est plus le cas quand les modes de rémunération
-  // s'intercalent), ou mode de rémunération
+  // financeurs, ce qui n'est plus le cas quand les modes de paiement
+  // s'intercalent), ou mode de paiement
   const direct = n.kind === 'mode' || (n.col === 1 && financeurs.some(f => g.links.some(x => x.a === f.id && x.b === id)));
   if (direct) {
     for (const f of financeurs) {

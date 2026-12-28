@@ -10,6 +10,9 @@ import { grapheDeLaVue, filtresActifs } from './vue.js';
 import { combiner } from './statut.js';
 import { ondamPerimetreConstant } from './evolution.js';
 
+// Clé d'un flux : ses deux blocs et, dans le périmètre « Établissements » (version 0.90), son secteur tarifaire.
+export const cleFlux = l => l.a + '>' + l.b + (l.tarif ? '>' + l.tarif : '');
+
 const ecart = (v, ref, prov) => ({
   ref, ecart: v - ref, pct: ref > 1e-9 ? v / ref - 1 : null,
   prov: prov ? { statut: prov.statut === 'officiel' ? 'calcule' : prov.statut, controle: prov.controle } : null,
@@ -24,10 +27,10 @@ export function comparer(modele, g, e, ref) {
     const r = gr.nodes[n.id];
     noeuds[n.id] = ecart(n.value, r ? r.value : 0, combiner(n.prov, r && r.prov));
   }
-  const parCle = Object.fromEntries(gr.links.map(l => [l.a + '>' + l.b, l]));
+  const parCle = Object.fromEntries(gr.links.map(l => [cleFlux(l), l]));
   for (const l of g.links) {
-    const r = parCle[l.a + '>' + l.b];
-    liens[l.a + '>' + l.b] = ecart(l.value, r ? r.value : 0, combiner(l.prov, r && r.prov));
+    const r = parCle[cleFlux(l)];
+    liens[cleFlux(l)] = ecart(l.value, r ? r.value : 0, combiner(l.prov, r && r.prov));
   }
   // références de couleur (version 0.72.0, règle de l'auteur) : l'agrégat
   // entier (sans filtre ni zoom) et, si un filtre est actif, l'agrégat filtré

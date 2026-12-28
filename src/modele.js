@@ -33,6 +33,7 @@ import { creerModes } from './remunerations.js';
 import { creerSecteurs } from './secteurs.js';
 import { creerNiveauxFinanceurs } from './financeurs.js';
 import { creerPathologies, PERIMETRE as PERIMETRE_PATHOLOGIES } from './pathologies.js';
+import { creerEtablissements, PERIMETRE as PERIMETRE_ETABLISSEMENTS } from './etablissements-flux.js';
 import { creerMetiers, PERIMETRE as PERIMETRE_PROFESSIONS } from './professions.js';
 
 export const ID_NON_REPARTI = 'ecart_non_reparti';
@@ -556,7 +557,7 @@ export function creerModele(donnees) {
     // Honoraires des praticiens libéraux en clinique (version 0.38.0) : comptés
     // dans la CSBM avec les cliniques, mais dans le sous-objectif « soins de
     // ville » de l'ONDAM. Dans la vue avec écarts, leur part Sécurité sociale
-    // (mode de rémunération de l'offreur, data : ondam.postes[].transferts)
+    // (mode de paiement de l'offreur, data : ondam.postes[].transferts)
     // passe de l'assiette du poste d'origine à celle du poste d'accueil
     // (statut estimé : classement déduit de deux indices concordants).
     if (avecEcarts) SO.forEach(so => so.postes.forEach(id => {
@@ -689,7 +690,7 @@ export function creerModele(donnees) {
   // niveau 2, voir niveaux.js),
   // detailFinanceur (financeur, ou liste de financeurs, remplacé par ses
   // composantes, CSBM, voir financeurs.js),
-  // modes (offreur dont les modes de rémunération forment la colonne 0,5),
+  // modes (offreur dont les modes de paiement forment la colonne 0,5),
   // intermediaires (false : intermédiaires masqués, flux directs au prorata),
   // secteurs (vrai : blocs de médecins subdivisés par secteur conventionnel,
   // voir secteurs.js ; CSBM et DCSi).
@@ -700,6 +701,11 @@ export function creerModele(donnees) {
     if (perimetre === PERIMETRE_PATHOLOGIES) {
       if (!PATHOLOGIES) throw new Error('Données des pathologies absentes');
       return PATHOLOGIES.graphe(year, { zoom: opts.zoom || null, detail: !!opts.detailGroupes });
+    }
+    // établissements (version 0.90) : graphe propre, leurs financements
+    if (perimetre === PERIMETRE_ETABLISSEMENTS) {
+      if (!ETABLISSEMENTS) throw new Error('Financement des établissements : données absentes');
+      return ETABLISSEMENTS.graphe(year, { zoom: opts.zoom || null });
     }
     // professions (version 0.75.0) : graphe de la CSBM dont la colonne des
     // destinations cède la place aux professions (src/professions.js), avant
@@ -714,7 +720,7 @@ export function creerModele(donnees) {
     // niveau 2 : l'offreur detailMembres cède la place à ses membres (avant la
     // ventilation des financeurs, qui lit le détail de chaque flux)
     if (opts.detailMembres) for (const o of [].concat(opts.detailMembres)) NIVEAUX.detaillerGraphe(base, o, year);
-    // modes de rémunération : colonne entre les financeurs et l'offreur
+    // modes de paiement : colonne entre les financeurs et l'offreur
     // (vue isolée d'un offreur, voir remunerations.js)
     if (opts.modes) MODES.insererModes(base, opts.modes, year);
     // secteurs conventionnels des médecins : chaque bloc ventilable cède la
@@ -791,7 +797,7 @@ export function creerModele(donnees) {
   const FINANCEURS_NIV = creerNiveauxFinanceurs(donnees, { FINANCEURS, FIN_DETAIL, AGG_ACTEUR_MAP, ANNEES: Object.keys(YEARS).map(Number) });
   // ---- Niveaux de détail des offreurs (familles, types, membres) ----------------
   const NIVEAUX = creerNiveaux(donnees, { FINANCEURS, FIN_DETAIL, AGG_ACTEURS, AGG_ACTEUR_MAP, ACTEURS, DESTINATIONS, AGG_DEST, AGG_DEST_MAP, FIN: FINANCEURS_NIV });
-  // ---- Modes de rémunération (vue isolée d'un offreur) ---------------------------
+  // ---- Modes de paiement (vue isolée d'un offreur) ---------------------------
   const MODES = creerModes(donnees, { FINANCEURS, AGG_ACTEUR_MAP, ACTEURS }, NIVEAUX);
   // ---- Secteurs conventionnels des médecins (version 0.53.0) --------------------
   const SECTEURS = creerSecteurs(donnees, { NIVEAUX, FINANCEURS, AGG_ACTEUR_MAP });
@@ -806,6 +812,8 @@ export function creerModele(donnees) {
 
   // Dépenses par pathologie (lot 5) : vue à part, si les données sont chargées.
   const PATHOLOGIES = donnees.pathologies ? creerPathologies(donnees.pathologies) : null;
+  // Financement des établissements (version 0.90) : vue à part.
+  const ETABLISSEMENTS = creerEtablissements(donnees, { FINANCEURS, FIN_DETAIL });
   const METIERS = donnees.professions ? creerMetiers(donnees, combiner) : null;
   // calcul à la demande : un jeu de données sans règle pour un flux ne bloque que cette vue
   if (METIERS) for (const y of Object.keys(YEARS)) {
@@ -814,7 +822,7 @@ export function creerModele(donnees) {
   }
 
   return {
-    YEARS, DEFAULT_YEAR, PATHOLOGIES, METIERS, NIVEAUX, MODES, SECTEURS, FINANCEURS_NIV, FINANCEURS, FIN_IDS, FIN_DETAIL, SECU_SET, CATS, GROUPS, DESTINATIONS, ACTEURS, PERIMETRES, PROFESSIONS, FAMILLES_OFFREURS,
+    YEARS, DEFAULT_YEAR, PATHOLOGIES, ETABLISSEMENTS, METIERS, NIVEAUX, MODES, SECTEURS, FINANCEURS_NIV, FINANCEURS, FIN_IDS, FIN_DETAIL, SECU_SET, CATS, GROUPS, DESTINATIONS, ACTEURS, PERIMETRES, PROFESSIONS, FAMILLES_OFFREURS,
     AGG_ACTEURS, AGG_DEST, AGG_ACTEUR_MAP, ANCIENNES_DEST, SO, ID_NON_REPARTI, ID_EXCEDENT, ID_ECART_ONDAM, estEcartOndam,
     IMPORTS, IMPORTS_F, PROFILS, ONDAM_FINANCEUR, TOTAL_REGROUPEMENT,
     buildGraph, buildBase, buildOndam, importations, importationsFourchette, ecartsProfils, sourcesEmploi,

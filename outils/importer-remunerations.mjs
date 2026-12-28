@@ -1,4 +1,4 @@
-// Modes de rémunération des offreurs de soins (version 0.15.0).
+// Modes de paiement des offreurs de soins (version 0.15.0).
 //
 // Source : DREES, Les dépenses de santé en 2025 — Résultats des comptes de la
 // santé, édition 2026 (ouvrage complet). Les fiches par offreur décomposent la
@@ -400,7 +400,7 @@ export const MODES_CENTRES = [
 export const LACUNES = [
   { offreurs: ['autres_ps'], motif: 'Les soins des autres auxiliaires médicaux sont payés à l’acte. La fiche 17 des comptes de la santé les décompose par profession (psychologues, orthophonistes, orthoptistes, pédicures-podologues, ergothérapeutes, psychomotriciens, diététiciens : tableau 1, p. 123 du PDF de l’ouvrage) et, pour 2025 seulement, par financeur (tableau 3, p. 126 : l’Assurance maladie finance 7 % des soins de psychologues, par le dispositif Mon Soutien Psy, et rien des soins d’ergothérapeutes, de psychomotriciens et de diététiciens) ; elle ne publie ni contrats et assimilés ni prise en charge des cotisations.' },
   { offreurs: ['msp', 'cpts'], motif: 'Maisons de santé et CPTS : un seul mode, leur accord conventionnel interprofessionnel. La part que la DREES rattache aux médecins figure dans les contrats et assimilés des généralistes et des spécialistes (fiche 11, tableau 2, p. 92 du PDF de l’ouvrage, et fiche 12, tableau 3, p. 99) , à laquelle s’ajoute au plus l’écart inexpliqué de leur ligne « ROSP et contrats » face à Open DAMIR ; le reste des montants dus au titre de l’exercice est un repère hors champ, vraisemblablement hors des soins de la CSBM. Les centres de santé ont, eux, leurs modes (actes, forfaits, rémunération spécifique, expérimentations, prise en charge des cotisations).' },
-  { offreurs: ['opticiens', 'audio', 'distrib_dm'], motif: 'Biens médicaux vendus à l’unité, avec la marge du distributeur, au tarif de la liste des produits et prestations ou à prix libre : la notion de mode de rémunération ne s’y applique pas. Les fiches 23 à 25 des comptes de la santé les décomposent par panier (100 % Santé ou tarif libre : optique, tableaux 1 et 3, p. 154 et 155 du PDF de l’ouvrage ; audioprothèses, tableaux 1 et 3, p. 158 et 159), par catégorie de dispositifs et par lieu de dispensation (fiche 25, tableaux 1 et 2, p. 161 et 164), remises déduites : une ventilation qui relèverait de « Détailler », non de « Par mode ».' },
+  { offreurs: ['opticiens', 'audio', 'distrib_dm'], motif: 'Biens médicaux vendus à l’unité, avec la marge du distributeur, au tarif de la liste des produits et prestations ou à prix libre : la notion de mode de paiement ne s’y applique pas. Les fiches 23 à 25 des comptes de la santé les décomposent par panier (100 % Santé ou tarif libre : optique, tableaux 1 et 3, p. 154 et 155 du PDF de l’ouvrage ; audioprothèses, tableaux 1 et 3, p. 158 et 159), par catégorie de dispositifs et par lieu de dispensation (fiche 25, tableaux 1 et 2, p. 161 et 164), remises déduites : une ventilation qui relèverait de « Détailler », non de « Par mode ».' },
 ];
 
 const fmtMd = v => (v / 1000).toFixed(1).replace('.', ',');
@@ -513,7 +513,7 @@ export function construire(table, consommation) {
     const restes = d.modes.filter(m => m.regle === 'reste');
     groupes.push({
       offreur: d.offreur,
-      libelle: 'par mode de rémunération',
+      libelle: 'par mode de paiement',
       reference: `DREES, Les dépenses de santé en 2025 (comptes de la santé, édition 2026), ${d.reference}.`,
       modes: d.modes.filter(m => !m.transfere).map(m => {
         const r = res[m.id];
@@ -573,7 +573,7 @@ export function construire(table, consommation) {
     const amo = OFFREURS_EXDG.reduce((x, j) => x + consommation.offreurs.find(o => o.id === j).financement.par_annee[ANNEE_STRUCTURE].amo, 0);
     groupes.push({
       offreur: id,
-      libelle: 'par mode de rémunération (structure du secteur ex-DG et dotation socle des MERRI, estimées)',
+      libelle: 'par mode de paiement (structure du secteur ex-DG et dotation socle des MERRI, estimées)',
       // écart de champ : financements ex-DG de l'ONDAM (annexe 6) et
       // financement Sécurité sociale des trois offreurs (comptes de la santé)
       ecart_champ: {
@@ -630,7 +630,7 @@ export function construire(table, consommation) {
       for (const k of FINANCEURS) actes[k] = arrondi(o.financement.par_annee[a][k] - presents.filter(m => m.id !== 'actes').reduce((t, m) => t + par[m.id][a][k], 0));
     }
     groupes.push({
-      offreur: id, libelle: 'par mode de rémunération',
+      offreur: id, libelle: 'par mode de paiement',
       reference: 'Open DAMIR 2021 à 2025 (natures de prestation des établissements exécutants de catégorie 2206 : actes, rémunération spécifique 4379 et 4380, forfait patientèle 1173, ROSP, aide à l’installation 1640, expérimentations 1195) et DREES, édition 2025, fiche 10, tableau 1 (prise en charge des cotisations des centres).',
       modes: presents.map(m => ({
         id: m.id, libelle: m.libelle, court: m.court, groupe: m.groupe, regle: 'centre', description: m.description,

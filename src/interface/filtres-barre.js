@@ -152,7 +152,7 @@ export function nombreDeFiltres(filtres) {
 }
 export function SectionFiltrer({ app, filtres }) {
   const S = app.state;
-  const pathos = S.perimetre === 'pathologies';
+  const pathos = S.perimetre === 'pathologies' || S.perimetre === 'etablissements';
   const valeurs = { fin: filtres && filtres.financeur, off: filtres && filtres.offreur, dest: filtres && filtres.destination };
   const raisons = {
     fin: S.perimetre === 'ondam' ? 'Sans objet en ONDAM : un seul financeur, l’assurance maladie obligatoire' : 'Sans objet dans ce périmètre',
@@ -160,7 +160,7 @@ export function SectionFiltrer({ app, filtres }) {
   };
   return html`<div class=${'hf-outils-section hf-section-filtrer' + (S.filtresOuverts ? ' ouverte' : '')} id="hf-filtres" role="group" aria-labelledby="hf-titre-filtrer">
     <span class="hf-section-titre" id="hf-titre-filtrer">Filtrer</span>
-    ${pathos ? html`<span class="hf-filtres-note">Pas de filtre dans la vue « Pathologies » : zoomez sur un bloc.</span>`
+    ${pathos ? html`<span class="hf-filtres-note">Pas de filtre dans la vue « ${app.props.modele.PERIMETRES[S.perimetre].libelle} » : zoomez sur un bloc.</span>`
       : html`${COLONNES_NIVEAUX.map(c => html`<${MenuFiltre} key=${c.cle} app=${app} cle=${c.cle} valeur=${valeurs[c.cle]} titre=${titreFiltre(c.cle, S.perimetre)}
           inactif=${!filtrePossible(S.perimetre, c.cle)} raison=${raisons[c.cle]} choisir=${id => app.filtrer(c.cle, { [CHAMP_FILTRE[c.cle]]: id })} />`)}
 `}

@@ -158,7 +158,7 @@ export const MEMBRES = {
   cds_medicaux: { libelle: 'Centres de santé médicaux et polyvalents', court: 'Centres médicaux' },
 };
 export const OFFREURS_SOURCES = ['mg', 'ms', 'sage_femmes', 'mk', 'autres_ps', 'dentistes', 'ide', 'labos'];
-// Mode de rémunération de l'offreur d'origine dont chaque forfait des centres
+// Mode de paiement de l'offreur d'origine dont chaque forfait des centres
 // est retiré (arbitrage de l'auteur, version 0.32.0) ; les actes sont retirés
 // des honoraires (modes « reste »), sauf leur part de prise en charge des
 // cotisations, retirée du mode « cotisations ».
@@ -331,7 +331,7 @@ export function calculer({ p21400 = lireP21400(), synthese = a => lireSynthese(a
         x.financement = { amo: arrondi(f.amo * k), etat: arrondi(e), amc: arrondi(f.amc * k), menages: arrondi(f.menages * k) };
       }
     }
-    // modes de rémunération chez l'offreur d'origine : forfait → son mode ;
+    // modes de paiement chez l'offreur d'origine : forfait → son mode ;
     // actes → prise en charge des cotisations (part des cotisations des centres
     // au prorata des actes, Sécurité sociale) et honoraires (« _reste »)
     const cotis = COTISATIONS[a] != null ? COTISATIONS[a] : COTISATIONS.part2025 * p21400[a];
@@ -461,5 +461,5 @@ export function methodeMembre(id, calc) {
     cds_dentaires: `actes dentaires des centres de santé, hors la part rattachée aux centres polyvalents (${pct(1 - x.k)} en ${a})`,
     cds_infirmiers: `actes infirmiers des centres de santé, hors la part rattachée aux centres polyvalents (${pct(1 - x.k)} en ${a}), et ${pct(ART51_INF)} des expérimentations « article 51 » des centres (part de 2024)`,
   }[id];
-  return `Total officiel des centres de santé : poste p21400 de la DREES (${fmt(x.p21400)} M€ en ${a}). Part du membre estimée sur Open DAMIR (remboursements traités dans l’année, établissements exécutants de catégorie 2206) : ${desc}, plus ${fmt(RFS_2023[membre])}/${t} de la rémunération spécifique des centres (parts de 2023 du rapport « Charges et produits » pour 2025, tableau 22). Montants portés au champ des comptes de la santé par le coefficient p21400 / (actes + forfaits d’Open DAMIR) : ${fmt(x.coef, 4)} en ${a} (prise en charge des cotisations, soins non remboursables, décalage entre soins et remboursements). Financement : Assurance maladie et complémentaire santé solidaire (comptée en Sécurité sociale par la DREES) d’après Open DAMIR, profession par profession ; reste partagé entre complémentaires et ménages comme pour l’ensemble des centres en 2024 (${fmt(PARTAGE_RESTE.amc, 1)} et ${fmt(PARTAGE_RESTE.menages, 1)} % du poste) ; État : ${pct(ETAT_CENTRES)} du montant (part publiée pour l’ensemble des centres en 2024, reconduite), prise sur les actes. Chez l’offreur d’origine, chaque forfait est retiré de son mode de rémunération, et la prise en charge des cotisations des centres (publiée par la DREES jusqu’en 2024 ; 2025 : même part qu’en 2024) du mode « cotisations », au prorata des actes. Fourchette : variante où la rémunération spécifique des centres médicaux et polyvalents suit les montants de la Cour des comptes (57 M€ en 2022, 74 M€ en 2024).`;
+  return `Total officiel des centres de santé : poste p21400 de la DREES (${fmt(x.p21400)} M€ en ${a}). Part du membre estimée sur Open DAMIR (remboursements traités dans l’année, établissements exécutants de catégorie 2206) : ${desc}, plus ${fmt(RFS_2023[membre])}/${t} de la rémunération spécifique des centres (parts de 2023 du rapport « Charges et produits » pour 2025, tableau 22). Montants portés au champ des comptes de la santé par le coefficient p21400 / (actes + forfaits d’Open DAMIR) : ${fmt(x.coef, 4)} en ${a} (prise en charge des cotisations, soins non remboursables, décalage entre soins et remboursements). Financement : Assurance maladie et complémentaire santé solidaire (comptée en Sécurité sociale par la DREES) d’après Open DAMIR, profession par profession ; reste partagé entre complémentaires et ménages comme pour l’ensemble des centres en 2024 (${fmt(PARTAGE_RESTE.amc, 1)} et ${fmt(PARTAGE_RESTE.menages, 1)} % du poste) ; État : ${pct(ETAT_CENTRES)} du montant (part publiée pour l’ensemble des centres en 2024, reconduite), prise sur les actes. Chez l’offreur d’origine, chaque forfait est retiré de son mode de paiement, et la prise en charge des cotisations des centres (publiée par la DREES jusqu’en 2024 ; 2025 : même part qu’en 2024) du mode « cotisations », au prorata des actes. Fourchette : variante où la rémunération spécifique des centres médicaux et polyvalents suit les montants de la Cour des comptes (57 M€ en 2022, 74 M€ en 2024).`;
 }

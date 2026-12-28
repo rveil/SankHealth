@@ -33,7 +33,7 @@ Version 0.85 : onze plans, environ deux minutes et quarante secondes. La voix de
 ## Plan 5 : Naviguer (fichier `plan-5`)
 
 - Durée de la voix : 16,3 s ; 55 mots.
-- À l’écran : Clic sur le fond du diagramme (retour d’un niveau : les médecins libéraux), zoom sur « Médecins généralistes », survol du fil d’Ariane, puis clic sur l’en-tête « Rémunération » : la colonne des modes de rémunération apparaît.
+- À l’écran : Clic sur le fond du diagramme (retour d’un niveau : les médecins libéraux), zoom sur « Médecins généralistes », survol du fil d’Ariane, puis clic sur l’en-tête « Paiement » : la colonne des modes de paiement apparaît.
 
 > Vous pouvez revenir en arrière en cliquant sur le fond du diagramme, puis zoomer au sein d’un autre bloc. Le fil d’Ariane en haut vous permet de vous repérer. Quand la vue s’y prête, une nouvelle colonne peut apparaître : ici, par exemple, le mode de rémunération des généralistes, entre les actes et les forfaits.
 

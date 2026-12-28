@@ -2,6 +2,18 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.90.0 — 28 décembre 2026
+
+Établissements de santé : comment ils sont payés (demandes de l’auteur).
+
+- **Périmètre « Établissements »** : la case ouvre un diagramme en euros, du financeur au secteur tarifaire (ex-DG, ex-OQN), à l’activité et à la règle de paiement. Mêmes montants que la famille « Établissements de santé » de la CSBM. La structure du secteur ex-DG est estimée : celle des financements de 2024, pour toutes les années.
+- **Bandeau** : « Par métier » devient « Par offreurs de soins », avec « Professionnels » et « Établissements » ; la case « Établissements » affiche leur financement et leur nombre.
+- **Colonne « Modes de paiement »** : nouveau nom de « Modes de rémunération ». Elle s’ouvre aussi sur les hôpitaux publics et, sous le nom « Activités », sur l’ensemble des établissements.
+- **Rubrique « Activité »** de la fenêtre des établissements : deux graphiques (qui fait quoi ; évolution par secteur tarifaire), en journées, séjours, venues d’un jour ou lits et places ; les tableaux restent dessous, repliés. Rupture de déclaration des séances du secteur ex-OQN signalée.
+- **Glossaire** : USLD.
+- **Tests** : 1 014.
+- **À valider par l’auteur** : rien pour cette version ; les textes nouveaux sont validés. Voix des plans 9 et 10 de la vidéo à enregistrer.
+
 ## 0.89.0 — 26 décembre 2026
 
 Vue ONDAM sur toute la largeur ; réglages des cartes (premières demandes préparées dans le mode éditeur).

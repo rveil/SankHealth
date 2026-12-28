@@ -42,18 +42,20 @@ test('composantes d’office au zoom ; modes par l’en-tête du diagramme seule
   assert.equal(modesProposes(M, 'chu_chr', 'csbm'), true);
   assert.equal(modesProposes(M, 'chu_chr', 'ondam'), false);
   assert.equal(modesProposes(M, 'chu_aphp', 'csbm'), false, 'membre de niveau 2');
-  assert.equal(modesProposes(M, 'agg_es_pub', 'csbm'), false, 'famille de plusieurs offreurs');
+  assert.equal(modesProposes(M, 'agg_med', 'csbm'), false, 'famille de plusieurs offreurs');
+  assert.equal(modesProposes(M, 'agg_es_pub', 'csbm'), true, 'hôpitaux publics : liste commune (version 0.90)');
   assert.deepEqual(etatModes(M, D, 'agg_pharma'), { entite: 'agg_pharma', isoler: true, selection: null, detailler: false, modes: true, intermediaires: false });
   const parMode = avec({ entite: 'chu_chr', isoler: true, modes: true });
   assert.deepEqual(etatModes(M, parMode, 'chu_chr'), { selection: null, detailler: true, modes: false }, 'à nouveau : retour aux composantes');
   assert.deepEqual(etatModes(M, avec({ entite: 'mode.mg.fmt', isoler: true, modes: true }), 'mode.mg.fmt'), { entite: 'mg', isoler: true, selection: null, detailler: true, modes: false });
 });
 
-test('en-tête « Modes de rémunération » : grisé sans offreur qui en a, actif sur la sélection ou le zoom, enfoncé quand ils sont affichés', () => {
+test('en-tête « Modes de paiement » : grisé sans offreur qui en a, actif sur la sélection ou le zoom, enfoncé quand ils sont affichés', () => {
   assert.equal(cibleModes(M, D), null, 'vue d’ensemble : grisé');
   assert.equal(cibleModes(M, avec({ entite: 'mg' })), 'mg', 'bloc sélectionné qui a des modes');
   assert.equal(cibleModes(M, avec({ entite: 'menages' })), null);
   assert.equal(cibleModes(M, avec({ entite: 'agg_es_pub', isoler: true, detailler: true, selection: 'chu_chr' })), 'chu_chr', 'sélection dans le zoom');
+  assert.equal(cibleModes(M, avec({ entite: 'agg_es_pub', isoler: true, detailler: true })), 'agg_es_pub', 'bloc zoomé qui a une liste commune');
   assert.equal(cibleModes(M, avec({ entite: 'chu_chr', isoler: true, detailler: true })), 'chu_chr', 'bloc zoomé');
   assert.equal(cibleModes(M, avec({ entite: 'chu_chr', perimetre: 'ondam' })), null, 'pas en ONDAM');
   assert.equal(modesAffiches(avec({ entite: 'mg', isoler: true, modes: true })), true);

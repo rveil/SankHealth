@@ -1925,6 +1925,786 @@
   },
   "activite_hospitaliere": {
     "annees": ["2021", "2022", "2023", "2024", "2025"],
+    "capacites": {
+      "mco": {
+        "lits": {
+          "chu_chr": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 51635},
+                "2022": {"FR": 50519},
+                "2023": {"FR": 50689},
+                "2024": {"FR": 50876},
+                "2025": {"FR": 51849}
+              },
+              "unite": "lits",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table MCO, variable LIT_MCO (extrait sources/drees-sae/sae-lits-places-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des capacités au 31 décembre des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-lits.py)."
+            }
+          },
+          "ch": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 83340},
+                "2022": {"FR": 82308},
+                "2023": {"FR": 81226},
+                "2024": {"FR": 81027},
+                "2025": {"FR": 80586}
+              },
+              "unite": "lits",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table MCO, variable LIT_MCO (extrait sources/drees-sae/sae-lits-places-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des capacités au 31 décembre des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-lits.py)."
+            }
+          },
+          "clcc": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 2498},
+                "2022": {"FR": 2392},
+                "2023": {"FR": 2357},
+                "2024": {"FR": 2534},
+                "2025": {"FR": 2584}
+              },
+              "unite": "lits",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table MCO, variable LIT_MCO (extrait sources/drees-sae/sae-lits-places-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des capacités au 31 décembre des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-lits.py)."
+            }
+          },
+          "pnl_tarifs_publics_autres": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 11863},
+                "2022": {"FR": 11827},
+                "2023": {"FR": 11735},
+                "2024": {"FR": 11994},
+                "2025": {"FR": 11653}
+              },
+              "unite": "lits",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table MCO, variable LIT_MCO (extrait sources/drees-sae/sae-lits-places-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des capacités au 31 décembre des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-lits.py)."
+            }
+          },
+          "pnl_tarifs_prives": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 2399},
+                "2022": {"FR": 2246},
+                "2023": {"FR": 2370},
+                "2024": {"FR": 2052},
+                "2025": {"FR": 2090}
+              },
+              "unite": "lits",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table MCO, variable LIT_MCO (extrait sources/drees-sae/sae-lits-places-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des capacités au 31 décembre des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-lits.py)."
+            }
+          },
+          "lucratif": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 42423},
+                "2022": {"FR": 40950},
+                "2023": {"FR": 39050},
+                "2024": {"FR": 37790},
+                "2025": {"FR": 36148}
+              },
+              "unite": "lits",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table MCO, variable LIT_MCO (extrait sources/drees-sae/sae-lits-places-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des capacités au 31 décembre des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-lits.py)."
+            }
+          }
+        },
+        "places": {
+          "chu_chr": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 8484},
+                "2022": {"FR": 8773},
+                "2023": {"FR": 8903},
+                "2024": {"FR": 9290},
+                "2025": {"FR": 9909}
+              },
+              "unite": "places",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table MCO, variable PLA_MCO (extrait sources/drees-sae/sae-lits-places-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des capacités au 31 décembre des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-lits.py)."
+            }
+          },
+          "ch": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 9758},
+                "2022": {"FR": 10127},
+                "2023": {"FR": 10618},
+                "2024": {"FR": 11298},
+                "2025": {"FR": 11744}
+              },
+              "unite": "places",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table MCO, variable PLA_MCO (extrait sources/drees-sae/sae-lits-places-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des capacités au 31 décembre des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-lits.py)."
+            }
+          },
+          "clcc": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 490},
+                "2022": {"FR": 524},
+                "2023": {"FR": 533},
+                "2024": {"FR": 651},
+                "2025": {"FR": 608}
+              },
+              "unite": "places",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table MCO, variable PLA_MCO (extrait sources/drees-sae/sae-lits-places-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des capacités au 31 décembre des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-lits.py)."
+            }
+          },
+          "pnl_tarifs_publics_autres": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 2238},
+                "2022": {"FR": 2433},
+                "2023": {"FR": 2561},
+                "2024": {"FR": 2693},
+                "2025": {"FR": 2752}
+              },
+              "unite": "places",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table MCO, variable PLA_MCO (extrait sources/drees-sae/sae-lits-places-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des capacités au 31 décembre des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-lits.py)."
+            }
+          },
+          "pnl_tarifs_prives": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 690},
+                "2022": {"FR": 681},
+                "2023": {"FR": 737},
+                "2024": {"FR": 732},
+                "2025": {"FR": 753}
+              },
+              "unite": "places",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table MCO, variable PLA_MCO (extrait sources/drees-sae/sae-lits-places-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des capacités au 31 décembre des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-lits.py)."
+            }
+          },
+          "lucratif": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 14100},
+                "2022": {"FR": 14792},
+                "2023": {"FR": 15515},
+                "2024": {"FR": 15842},
+                "2025": {"FR": 16503}
+              },
+              "unite": "places",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table MCO, variable PLA_MCO (extrait sources/drees-sae/sae-lits-places-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des capacités au 31 décembre des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-lits.py)."
+            }
+          }
+        }
+      },
+      "smr": {
+        "lits": {
+          "chu_chr": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 8231},
+                "2022": {"FR": 7846},
+                "2023": {"FR": 7917},
+                "2024": {"FR": 7937},
+                "2025": {"FR": 8234}
+              },
+              "unite": "lits",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table SSR (SMR en 2025), ligne SSR_TOT, variable LIT (extrait sources/drees-sae/sae-lits-places-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des capacités au 31 décembre des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-lits.py)."
+            }
+          },
+          "ch": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 31041},
+                "2022": {"FR": 30248},
+                "2023": {"FR": 29696},
+                "2024": {"FR": 29598},
+                "2025": {"FR": 29447}
+              },
+              "unite": "lits",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table SSR (SMR en 2025), ligne SSR_TOT, variable LIT (extrait sources/drees-sae/sae-lits-places-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des capacités au 31 décembre des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-lits.py)."
+            }
+          },
+          "clcc": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 33},
+                "2022": {"FR": 33},
+                "2023": {"FR": 33},
+                "2024": {"FR": 0},
+                "2025": {"FR": 0}
+              },
+              "unite": "lits",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table SSR (SMR en 2025), ligne SSR_TOT, variable LIT (extrait sources/drees-sae/sae-lits-places-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des capacités au 31 décembre des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-lits.py)."
+            }
+          },
+          "pnl_tarifs_publics_autres": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 26196},
+                "2022": {"FR": 25741},
+                "2023": {"FR": 25465},
+                "2024": {"FR": 25964},
+                "2025": {"FR": 25742}
+              },
+              "unite": "lits",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table SSR (SMR en 2025), ligne SSR_TOT, variable LIT (extrait sources/drees-sae/sae-lits-places-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des capacités au 31 décembre des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-lits.py)."
+            }
+          },
+          "pnl_tarifs_prives": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 2464},
+                "2022": {"FR": 2577},
+                "2023": {"FR": 2852},
+                "2024": {"FR": 2357},
+                "2025": {"FR": 2317}
+              },
+              "unite": "lits",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table SSR (SMR en 2025), ligne SSR_TOT, variable LIT (extrait sources/drees-sae/sae-lits-places-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des capacités au 31 décembre des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-lits.py)."
+            }
+          },
+          "lucratif": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 34845},
+                "2022": {"FR": 35076},
+                "2023": {"FR": 35404},
+                "2024": {"FR": 35415},
+                "2025": {"FR": 35376}
+              },
+              "unite": "lits",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table SSR (SMR en 2025), ligne SSR_TOT, variable LIT (extrait sources/drees-sae/sae-lits-places-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des capacités au 31 décembre des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-lits.py)."
+            }
+          }
+        },
+        "places": {
+          "chu_chr": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 1088},
+                "2022": {"FR": 1105},
+                "2023": {"FR": 1301},
+                "2024": {"FR": 1235},
+                "2025": {"FR": 1287}
+              },
+              "unite": "places",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table SSR (SMR en 2025), ligne SSR_TOT, variable PLA (extrait sources/drees-sae/sae-lits-places-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des capacités au 31 décembre des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-lits.py)."
+            }
+          },
+          "ch": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 2757},
+                "2022": {"FR": 2910},
+                "2023": {"FR": 3100},
+                "2024": {"FR": 3355},
+                "2025": {"FR": 3545}
+              },
+              "unite": "places",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table SSR (SMR en 2025), ligne SSR_TOT, variable PLA (extrait sources/drees-sae/sae-lits-places-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des capacités au 31 décembre des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-lits.py)."
+            }
+          },
+          "clcc": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 0},
+                "2022": {"FR": 0},
+                "2023": {"FR": 0},
+                "2024": {"FR": 0},
+                "2025": {"FR": 0}
+              },
+              "unite": "places",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table SSR (SMR en 2025), ligne SSR_TOT, variable PLA (extrait sources/drees-sae/sae-lits-places-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des capacités au 31 décembre des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-lits.py)."
+            }
+          },
+          "pnl_tarifs_publics_autres": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 5538},
+                "2022": {"FR": 5744},
+                "2023": {"FR": 5672},
+                "2024": {"FR": 6170},
+                "2025": {"FR": 6601}
+              },
+              "unite": "places",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table SSR (SMR en 2025), ligne SSR_TOT, variable PLA (extrait sources/drees-sae/sae-lits-places-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des capacités au 31 décembre des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-lits.py)."
+            }
+          },
+          "pnl_tarifs_prives": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 659},
+                "2022": {"FR": 693},
+                "2023": {"FR": 954},
+                "2024": {"FR": 637},
+                "2025": {"FR": 677}
+              },
+              "unite": "places",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table SSR (SMR en 2025), ligne SSR_TOT, variable PLA (extrait sources/drees-sae/sae-lits-places-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des capacités au 31 décembre des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-lits.py)."
+            }
+          },
+          "lucratif": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 6942},
+                "2022": {"FR": 7526},
+                "2023": {"FR": 8267},
+                "2024": {"FR": 8965},
+                "2025": {"FR": 9531}
+              },
+              "unite": "places",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table SSR (SMR en 2025), ligne SSR_TOT, variable PLA (extrait sources/drees-sae/sae-lits-places-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des capacités au 31 décembre des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-lits.py)."
+            }
+          }
+        }
+      },
+      "psy": {
+        "lits": {
+          "chu_chr": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 2967},
+                "2022": {"FR": 2885},
+                "2023": {"FR": 2772},
+                "2024": {"FR": 2807},
+                "2025": {"FR": 2881}
+              },
+              "unite": "lits",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table PSY, ligne TOT, variable CAP_HTP (extrait sources/drees-sae/sae-lits-places-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des capacités au 31 décembre des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-lits.py)."
+            }
+          },
+          "ch": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 29220},
+                "2022": {"FR": 28294},
+                "2023": {"FR": 27094},
+                "2024": {"FR": 26328},
+                "2025": {"FR": 26007}
+              },
+              "unite": "lits",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table PSY, ligne TOT, variable CAP_HTP (extrait sources/drees-sae/sae-lits-places-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des capacités au 31 décembre des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-lits.py)."
+            }
+          },
+          "clcc": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 0},
+                "2022": {"FR": 0},
+                "2023": {"FR": 0},
+                "2024": {"FR": 0},
+                "2025": {"FR": 0}
+              },
+              "unite": "lits",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table PSY, ligne TOT, variable CAP_HTP (extrait sources/drees-sae/sae-lits-places-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des capacités au 31 décembre des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-lits.py)."
+            }
+          },
+          "pnl_tarifs_publics_autres": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 6183},
+                "2022": {"FR": 6086},
+                "2023": {"FR": 5662},
+                "2024": {"FR": 5670},
+                "2025": {"FR": 5628}
+              },
+              "unite": "lits",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table PSY, ligne TOT, variable CAP_HTP (extrait sources/drees-sae/sae-lits-places-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des capacités au 31 décembre des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-lits.py)."
+            }
+          },
+          "pnl_tarifs_prives": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 476},
+                "2022": {"FR": 461},
+                "2023": {"FR": 766},
+                "2024": {"FR": 754},
+                "2025": {"FR": 752}
+              },
+              "unite": "lits",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table PSY, ligne TOT, variable CAP_HTP (extrait sources/drees-sae/sae-lits-places-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des capacités au 31 décembre des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-lits.py)."
+            }
+          },
+          "lucratif": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 14609},
+                "2022": {"FR": 14856},
+                "2023": {"FR": 14972},
+                "2024": {"FR": 15062},
+                "2025": {"FR": 14988}
+              },
+              "unite": "lits",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table PSY, ligne TOT, variable CAP_HTP (extrait sources/drees-sae/sae-lits-places-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des capacités au 31 décembre des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-lits.py)."
+            }
+          }
+        },
+        "places": {
+          "chu_chr": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 1865},
+                "2022": {"FR": 1809},
+                "2023": {"FR": 1863},
+                "2024": {"FR": 1838},
+                "2025": {"FR": 1884}
+              },
+              "unite": "places",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table PSY, ligne TOT, variable CAP_HDJ + CAP_HDN (extrait sources/drees-sae/sae-lits-places-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des capacités au 31 décembre des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-lits.py)."
+            }
+          },
+          "ch": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 20068},
+                "2022": {"FR": 20008},
+                "2023": {"FR": 19950},
+                "2024": {"FR": 19635},
+                "2025": {"FR": 19499}
+              },
+              "unite": "places",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table PSY, ligne TOT, variable CAP_HDJ + CAP_HDN (extrait sources/drees-sae/sae-lits-places-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des capacités au 31 décembre des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-lits.py)."
+            }
+          },
+          "clcc": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 0},
+                "2022": {"FR": 0},
+                "2023": {"FR": 0},
+                "2024": {"FR": 0},
+                "2025": {"FR": 0}
+              },
+              "unite": "places",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table PSY, ligne TOT, variable CAP_HDJ + CAP_HDN (extrait sources/drees-sae/sae-lits-places-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des capacités au 31 décembre des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-lits.py)."
+            }
+          },
+          "pnl_tarifs_publics_autres": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 4958},
+                "2022": {"FR": 4927},
+                "2023": {"FR": 4167},
+                "2024": {"FR": 4700},
+                "2025": {"FR": 4444}
+              },
+              "unite": "places",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table PSY, ligne TOT, variable CAP_HDJ + CAP_HDN (extrait sources/drees-sae/sae-lits-places-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des capacités au 31 décembre des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-lits.py)."
+            }
+          },
+          "pnl_tarifs_prives": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 401},
+                "2022": {"FR": 431},
+                "2023": {"FR": 1121},
+                "2024": {"FR": 684},
+                "2025": {"FR": 845}
+              },
+              "unite": "places",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table PSY, ligne TOT, variable CAP_HDJ + CAP_HDN (extrait sources/drees-sae/sae-lits-places-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des capacités au 31 décembre des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-lits.py)."
+            }
+          },
+          "lucratif": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 2520},
+                "2022": {"FR": 2716},
+                "2023": {"FR": 3104},
+                "2024": {"FR": 3261},
+                "2025": {"FR": 3392}
+              },
+              "unite": "places",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table PSY, ligne TOT, variable CAP_HDJ + CAP_HDN (extrait sources/drees-sae/sae-lits-places-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des capacités au 31 décembre des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-lits.py)."
+            }
+          }
+        }
+      },
+      "usld": {
+        "lits": {
+          "chu_chr": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 4625},
+                "2022": {"FR": 4201},
+                "2023": {"FR": 4269},
+                "2024": {"FR": 4052},
+                "2025": {"FR": 3894}
+              },
+              "unite": "lits",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table USLD, variable LIT (extrait sources/drees-sae/sae-lits-places-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des capacités au 31 décembre des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-lits.py)."
+            }
+          },
+          "ch": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 22191},
+                "2022": {"FR": 21969},
+                "2023": {"FR": 21637},
+                "2024": {"FR": 21432},
+                "2025": {"FR": 21422}
+              },
+              "unite": "lits",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table USLD, variable LIT (extrait sources/drees-sae/sae-lits-places-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des capacités au 31 décembre des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-lits.py)."
+            }
+          },
+          "clcc": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 0},
+                "2022": {"FR": 0},
+                "2023": {"FR": 0},
+                "2024": {"FR": 0},
+                "2025": {"FR": 0}
+              },
+              "unite": "lits",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table USLD, variable LIT (extrait sources/drees-sae/sae-lits-places-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des capacités au 31 décembre des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-lits.py)."
+            }
+          },
+          "pnl_tarifs_publics_autres": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 2453},
+                "2022": {"FR": 2443},
+                "2023": {"FR": 2395},
+                "2024": {"FR": 2435},
+                "2025": {"FR": 2431}
+              },
+              "unite": "lits",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table USLD, variable LIT (extrait sources/drees-sae/sae-lits-places-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des capacités au 31 décembre des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-lits.py)."
+            }
+          },
+          "pnl_tarifs_prives": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 151},
+                "2022": {"FR": 151},
+                "2023": {"FR": 184},
+                "2024": {"FR": 182},
+                "2025": {"FR": 157}
+              },
+              "unite": "lits",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table USLD, variable LIT (extrait sources/drees-sae/sae-lits-places-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des capacités au 31 décembre des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-lits.py)."
+            }
+          },
+          "lucratif": {
+            "france": {
+              "par_annee": {
+                "2021": {"FR": 764},
+                "2022": {"FR": 764},
+                "2023": {"FR": 764},
+                "2024": {"FR": 862},
+                "2025": {"FR": 869}
+              },
+              "unite": "lits",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_sae_bases",
+              "reference": "DREES, Statistique annuelle des établissements de santé, bases statistiques, table USLD, variable LIT (extrait sources/drees-sae/sae-lits-places-departements-2021-2025.csv)",
+              "date_controle": "2026-12-20",
+              "methode": "Somme des capacités au 31 décembre des établissements (entités géographiques) de la catégorie, classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-lits.py)."
+            }
+          }
+        }
+      }
+    },
     "activites": [
       {
         "id": "mco",

@@ -6,6 +6,7 @@
 
 import { LIBELLES_STATUT } from './statut.js';
 import { sourcesDuNoeud } from './fiches.js';
+import { cleFlux } from './comparaison.js';
 import { classeDuFlux, classeDesPoints, ecartEnPoints, ecartAnnuel, estNouveau, nAnnees, libelleClasse, tauxReference, typeReference, nomReference } from './differentiel.js';
 
 export const BOM = '﻿';
@@ -14,8 +15,10 @@ export const ENTETES = ['Type', 'Identifiant', 'Libellé', 'Colonne', 'Origine',
 const COLONNES = ['Financeurs', 'Offreurs de soins', 'Intermédiaires', 'Destinations'];
 // vue « Pathologies » : groupes, grands postes, postes
 export const COLONNES_PATHOLOGIES = ['Groupes de pathologies', 'Grands postes', 'Postes'];
-// colonne 0,5 : modes de rémunération (vue isolée d'un offreur)
-export const colonneDe = (c, perimetre) => (perimetre === 'pathologies' ? COLONNES_PATHOLOGIES[c] : c === 0.5 ? 'Modes de rémunération' : COLONNES[c]);
+// périmètre « Établissements » (version 0.90)
+export const COLONNES_ETABLISSEMENTS = ['Financeurs', 'Secteurs tarifaires', 'Activités', 'Règles de paiement'];
+// colonne 0,5 : modes de paiement (vue isolée d'un offreur)
+export const colonneDe = (c, perimetre) => (perimetre === 'pathologies' ? COLONNES_PATHOLOGIES[c] : perimetre === 'etablissements' ? COLONNES_ETABLISSEMENTS[c] : c === 0.5 ? 'Modes de paiement' : COLONNES[c]);
 
 // Montant en Md€ au million près, virgule décimale.
 export function nombreFr(v) {
@@ -31,7 +34,7 @@ function champ(v) {
 // colonnes et les flux de financement sont dessinés.
 export function elementsAffiches(graphe, perimetre) {
   // vue « Pathologies » (version 0.46.0) : tous les nœuds et flux sont dessinés
-  const avecAval = perimetre === 'csbm' || perimetre === 'pathologies' || perimetre === 'professions';
+  const avecAval = perimetre === 'csbm' || ['pathologies', 'professions', 'etablissements'].includes(perimetre);
   const noeuds = Object.values(graphe.nodes)
     .filter(n => avecAval || n.col < 2)
     .sort((a, b) => a.col - b.col || (a.y != null && b.y != null ? a.y - b.y : 0));
@@ -67,14 +70,14 @@ export function lignesCsv({ graphe, modele, donnees, annee, perimetre, filtre = 
   const lignes = [c ? [...ENTETES, `Montant ${c.annee}`, `Écart ${c.annee}-${annee} (Md€, euros courants)`, `Écart ${c.annee}-${annee} (%)`,
     `Écart à la référence (points, ${refTexte})`, 'Écart annuel moyen à la référence (points par an)', 'Classe de couleur'] : ENTETES];
   for (const n of noeuds) {
-    lignes.push(['Nœud', n.id, n.label, colonneDe(n.col, perimetre), '', '', nombreFr(n.value), 'Md€', annee, libPerimetre,
+    lignes.push(['Nœud', n.id, n.label, (n.kind === 'mode' && graphe.titreModes) || colonneDe(n.col, perimetre), '', '', nombreFr(n.value), 'Md€', annee, libPerimetre,
       statut(n.prov), controle(n.prov), sources(n).join(' ; '), donneesAnnee, ...enPlus(c && c.noeuds[n.id], n.kind === 'ecart' ? '' : null)]);
   }
   for (const l of flux) {
     const a = graphe.nodes[l.a], b = graphe.nodes[l.b];
     const src = [...new Set([...sources(a), ...sources(b)])];
-    lignes.push(['Flux', l.a + '>' + l.b, a.label + ' → ' + b.label, '', a.label, b.label, nombreFr(l.value), 'Md€', annee, libPerimetre,
-      statut(l.prov), controle(l.prov), src.join(' ; '), donneesAnnee, ...enPlus(c && c.liens[l.a + '>' + l.b], c ? classeDuFlux(c, graphe, l) : null)]);
+    lignes.push(['Flux', cleFlux(l), a.label + ' → ' + b.label, '', a.label, b.label, nombreFr(l.value), 'Md€', annee, libPerimetre,
+      statut(l.prov), controle(l.prov), src.join(' ; '), donneesAnnee, ...enPlus(c && c.liens[cleFlux(l)], c ? classeDuFlux(c, graphe, l) : null)]);
   }
   return lignes;
 }

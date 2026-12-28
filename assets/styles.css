@@ -106,9 +106,9 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 /* version 0.78.0 (décision de l'auteur) : toutes les cases du bandeau ont la même largeur ; chaque
    famille prend autant de parts que de cases (familles « Par finalités » et « Par offreur de soins ») */
 .hf-famille.finalites { flex: 1 1 0; }
-.hf-famille.metiers { flex: 1 1 0; }
-/* version 0.80.0 : reste à charge, importations et établissements */
-.hf-famille.indicateurs { flex: 3 1 0; }
+/* version 0.90 : « Par offreurs de soins », Professionnels et Établissements */
+.hf-famille.offreurs { flex: 2 1 0; }
+.hf-famille.indicateurs { flex: 2 1 0; }
 .hf-famille-intitule { padding: 3px 12px 0; font-size: 11px; line-height: 13px; min-height: 16px; box-sizing: border-box; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .hf-pourquoi { position: relative; z-index: 2; border: 0; background: none; padding: 0; font: inherit; font-size: 11px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
 .hf-pourquoi:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
@@ -122,7 +122,7 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 /* écrans moyens et tablettes : intitulés et libellés resserrés, sans « Par » */
 @media (max-width: 1439px) {
   .hf-famille-intitule { letter-spacing: .02em; }
-  .hf-famille.metiers .hf-par { display: none; }
+  .hf-famille.offreurs .hf-par { display: none; }
   .hf-famille .hf-indicateur { padding-left: 9px; padding-right: 7px; }
   .hf-famille-intitule { padding-left: 9px; padding-right: 6px; }
   .hf-famille.indicateurs .hf-indicateur .libelle { flex-wrap: wrap; }
@@ -403,6 +403,7 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-parts-legende { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 3px; font-size: 12.5px; }
 .hf-parts-legende li { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; align-items: baseline; column-gap: 7px; }
 .hf-parts-legende .pastille { width: 10px; height: 10px; border-radius: 2px; align-self: center; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 18%, transparent); }
+.hf-parts-legende .hf-lien { text-align: left; }
 .hf-parts-legende .valeur { color: var(--muted); text-align: right; }
 .hf-parts-zoom { margin-top: 8px; padding: 4px 0; font-size: 13px; }
 /* espacement des sections des fiches : un seul jeton, dans tous les onglets */
@@ -701,7 +702,7 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 }
 .hf-fenetre .flux-nom { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); min-width: 0; }
 .hf-fenetre .flux-nom > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-/* rubrique « Modes de rémunération » de la fiche d'un offreur (version 0.15.0) */
+/* rubrique « Modes de paiement » de la fiche d'un offreur (version 0.15.0) */
 .hf-fenetre .hf-modes .flux-nom { display: block; }
 .hf-fenetre .hf-modes .hf-lien { text-align: left; }
 .hf-fenetre .hf-modes .flux-valeur { white-space: nowrap; }
@@ -1209,7 +1210,7 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
   .hf-ruban::-webkit-scrollbar { display: none; }
   /* groupes dans le ruban : l'intitulé au-dessus de ses tuiles, serré */
   .hf-famille { flex: none; }
-  .hf-famille.agregats, .hf-famille.finalites, .hf-famille.metiers, .hf-famille.indicateurs { flex: none; }
+  .hf-famille.agregats, .hf-famille.finalites, .hf-famille.offreurs, .hf-famille.indicateurs { flex: none; }
   .hf-famille-intitule { padding: 3px 12px 0; height: 16px; letter-spacing: .06em; }
   .hf-perimetres, .hf-famille-tuiles { flex: 1 0 auto; }
   .hf-ruban .hf-indicateur { flex: none; min-width: 0; padding: 2px 12px 4px; border-bottom-width: 3px; scroll-snap-align: start; }
@@ -1771,7 +1772,7 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
   .hf-ruban > .hf-famille, .hf-famille > .hf-perimetres, .hf-famille > .hf-famille-tuiles { display: contents; }
   .hf-ruban .hf-famille-intitule { grid-row: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; border-right: 1px solid var(--line); }
   .hf-ruban .hf-famille.agregats .hf-famille-intitule { grid-column: span 3; }
-  .hf-ruban .hf-famille.indicateurs .hf-famille-intitule { grid-column: span 3; }
+  .hf-ruban .hf-famille.indicateurs .hf-famille-intitule, .hf-ruban .hf-famille.offreurs .hf-famille-intitule { grid-column: span 2; }
   .hf-ruban .hf-famille .hf-indicateur { grid-row: 2; min-width: 0; }
   .hf-ruban .hf-famille .hf-indicateur:last-child { border-right: 1px solid var(--line); }
   /* mêmes marges dans toutes les cases (la première garde l'alignement sur la marge de la page) */
@@ -2314,3 +2315,11 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 .edition-bouton:focus-visible { outline: 2px solid var(--focus, var(--accent)); outline-offset: 1px; }
 @media print { .edition-bouton { display: none; } }
 .hf-pied .edition-bouton { display: inline-flex; padding: 0; }
+
+/* Rubrique « Activité » des établissements (version 0.90) : unité de compte, puis les graphiques */
+.hf-unites-ligne { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 4px 0 6px; }
+.hf-unites { flex-wrap: wrap; }
+.hf-g-activite .hf-graphique-legende { margin: 0 0 8px; }
+.hf-activite-tableaux { border-top: 1px solid var(--line); padding-top: 10px; }
+@media (max-width: 767px) { .hf-unites .hf-puce { min-height: 44px; padding-left: 14px; padding-right: 14px; } }
+.hf-svg .g-axe { stroke: var(--line); stroke-width: 1; }

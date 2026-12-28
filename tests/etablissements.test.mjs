@@ -17,10 +17,10 @@ const { modele } = await chargerTout();
 const carte = JSON.parse(fs.readFileSync(path.join(RACINE, 'data/carte.json'), 'utf8'));
 const proche = (a, b, eps = 1e-6) => Math.abs(a - b) < eps;
 
-test('ancien périmètre supprimé (version 0.80.0) : la famille « Établissements de santé » réunit les trois blocs hospitaliers', () => {
-  assert.equal(modele.PERIMETRES.etablissements, undefined);
+test('le périmètre « Établissements » (version 0.90) dit comment ils sont payés ; la famille « Établissements de santé » réunit les trois blocs hospitaliers', () => {
+  assert.ok(modele.PERIMETRES.etablissements && modele.ETABLISSEMENTS);
   assert.deepEqual([...FAMILLES].sort(), [...modele.FAMILLES_OFFREURS.familles.find(f => f.id === 'fam_etablissements').blocs].sort());
-  for (const y of Object.keys(modele.YEARS)) assert.equal(modele.YEARS[y].etablissements, undefined, `${y} : plus de total de vue`);
+  for (const y of Object.keys(modele.YEARS)) assert.equal(modele.YEARS[y].etablissements, undefined, `${y} : pas de montant de vue`);
 });
 
 test('données de la fenêtre « i » : nombre d’établissements par catégorie, cohérent entre niveaux', () => {
@@ -90,11 +90,11 @@ test('navigateur : case « Établissements », vue, fenêtre « i » (carte, cou
     for (const [w, h] of [[1440, 900], [390, 844]]) {
       await t.test(`${w} px`, async () => {
         const { page, journal, contexte } = await ouvrir(env, { viewport: { width: w, height: h }, volet: 'replie', reducedMotion: 'reduce' });
-        // case « Établissements » (version 0.80.0, indicateur clé) : elle ouvre la fenêtre, la vue reste la CSBM
+        // « i » de la case « Établissements » : il ouvre la fenêtre, la vue reste la CSBM
         await page.goto(env.adresse + '?annee=2025');
         await page.waitForSelector('[data-noeud]');
         const avant = await page.locator('[data-noeud]').evaluateAll(l => l.map(n => n.dataset.noeud).join());
-        await page.locator('.hf-famille.indicateurs .hf-indicateur', { hasText: 'Établissements' }).click();
+        await page.locator('.hf-tuile-info[data-tuile="etablissements"]').click();
         await page.waitForFunction(() => new URLSearchParams(location.search).get('panneau') === 'info-etablissements');
         const m = await page.evaluate(() => ({
           debord: document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -103,7 +103,7 @@ test('navigateur : case « Établissements », vue, fenêtre « i » (carte, cou
         assert.equal(m.debord, 0);
         assert.equal(m.perimetre, null);
         assert.equal(await page.locator('[data-noeud]').evaluateAll(l => l.map(n => n.dataset.noeud).join()), avant, 'diagramme inchangé');
-        // ancien lien du périmètre : vue CSBM, fenêtre ouverte sur la rubrique demandée
+        // périmètre et fenêtre ouverte sur la rubrique demandée
         await page.goto(env.adresse + '?perimetre=etablissements&annee=2025&panneau=info-etablissements&rubrique=capacites');
         await page.waitForSelector('.hf-carte-etab svg path');
         const e = await page.evaluate(() => ({

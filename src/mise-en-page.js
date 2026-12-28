@@ -17,7 +17,7 @@ export function computeGraph(graphe, dims, yOver, familles) {
   const padL = dims.padL != null ? dims.padL : 120;
   const padR = dims.padR != null ? dims.padR : 240;
   const GGAP = dims.groupGap != null ? dims.groupGap : 16;
-  // Colonne des modes de rémunération (0,5, vue isolée d'un offreur) : par
+  // Colonne des modes de paiement (0,5, vue isolée d'un offreur) : par
   // défaut, elle prend une place entière entre les financeurs et les offreurs ;
   // sans elle, les quatre colonnes gardent leur position d'origine.
   // dims.positions (version 0.23.0) fixe la place de chaque colonne, en
@@ -140,7 +140,7 @@ export function computeGraph(graphe, dims, yOver, familles) {
 
   // ----- accolades des familles de destinations (colonne 3) -----
   const seen = {};
-  byCol[3].forEach(n => {
+  byCol[3].filter(n => n.kind !== 'etablissement').forEach(n => {
     const g = cleAccolade(n), f = parMetier && n.metier ? { label: n.metierCourt, color: null } : familles[g];
     if (!seen[g]) seen[g] = { group: g, label: f.label, color: f.color, x: n.x + n.w, y0: n.y, y1: n.y + n.h, total: 0, count: 0, ...(parMetier ? { metier: true } : {}) };
     seen[g].y1 = n.y + n.h; seen[g].total += n.value; seen[g].count += 1;

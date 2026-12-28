@@ -19,7 +19,12 @@ const MODES_COULEUR_PATHOLOGIES = [
   { id: 'neutre', label: 'Grand poste', desc: 'La couleur du flux = celle de son grand poste (soins de ville, hospitalisations, prestations en espèces)' },
   ...MODES_COULEUR.slice(1),
 ];
-export const modesCouleur = perimetre => (perimetre === 'pathologies' ? MODES_COULEUR_PATHOLOGIES : MODES_COULEUR);
+// Périmètre « Établissements » (version 0.90) : par défaut, la couleur du secteur tarifaire.
+const MODES_COULEUR_ETABLISSEMENTS = [
+  { id: 'neutre', label: 'Secteur', desc: 'La couleur du flux = celle de son secteur : tarifs publics (ex-DG) ou tarifs privés (ex-OQN)' },
+  ...MODES_COULEUR.slice(1),
+];
+export const modesCouleur = perimetre => (perimetre === 'pathologies' ? MODES_COULEUR_PATHOLOGIES : perimetre === 'etablissements' ? MODES_COULEUR_ETABLISSEMENTS : MODES_COULEUR);
 export function Puce({ label, actif, accent, desactive, titre, nom = null, onClick }) {
   // encre calculée pour les accents en couleur fixe ; sinon celle de l'habillage
   const encre = accent && accent[0] === '#' ? `; --puce-encre: ${encreSur(accent)}` : '';

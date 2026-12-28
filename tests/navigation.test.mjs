@@ -140,7 +140,7 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       assert.equal(await entete('intermediaires').getAttribute('aria-pressed'), 'true');
       await entete('intermediaires').click();
       await page.waitForFunction(() => !location.search.includes('intermediaires'));
-      // en-tête « Modes de rémunération » : la colonne des modes ; un second clic la retire
+      // en-tête « Modes de paiement » : la colonne des modes ; un second clic la retire
       await entete('modes').click();
       await page.waitForSelector('[data-col="0.5"]');
       assert.equal(parametres().get('modes'), '1');
@@ -343,13 +343,13 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       assert.equal(await onglet('Arborescences').getAttribute('aria-selected'), 'true');
       assert.equal(await page.evaluate(() => document.activeElement.id), 'hf-onglet-arborescences', 'le focus suit l’onglet');
       assert.equal(await page.getByRole('tabpanel').getAttribute('aria-labelledby'), 'hf-onglet-arborescences');
-      // une rangée de huit puces (boutons à bascule) et un seul arbre à la fois (version 0.59.0) ; Financeurs par défaut
+      // une rangée de neuf puces (boutons à bascule) et un seul arbre à la fois (version 0.59.0) ; Financeurs par défaut
       const puces = page.getByRole('group', { name: 'Arbre affiché' }).getByRole('button');
-      assert.deepEqual(await puces.allTextContents(), ['Périmètres', 'Financeurs', 'Modes', 'Offreurs', 'Intermédiaires', 'Destinations', 'Pathologies', 'Métiers']);
+      assert.deepEqual(await puces.allTextContents(), ['Périmètres', 'Financeurs', 'Modes', 'Offreurs', 'Intermédiaires', 'Destinations', 'Pathologies', 'Métiers', 'Établissements']);
       const puce = nom => page.getByRole('group', { name: 'Arbre affiché' }).getByRole('button', { name: nom, exact: true });
       assert.equal(await puce('Financeurs').getAttribute('aria-pressed'), 'true');
       assert.equal(await page.getByRole('heading', { level: 3 }).count(), 1, 'un seul arbre');
-      for (const [nom, titre] of [['Périmètres', 'Périmètres'], ['Modes', 'Modes de rémunération'], ['Offreurs', 'Offreurs de soins'], ['Intermédiaires', 'Intermédiaires'], ['Destinations', 'Destinations'], ['Métiers', 'Métiers'], ['Financeurs', 'Financeurs']]) {
+      for (const [nom, titre] of [['Périmètres', 'Périmètres'], ['Modes', 'Modes de paiement'], ['Offreurs', 'Offreurs de soins'], ['Intermédiaires', 'Intermédiaires'], ['Destinations', 'Destinations'], ['Métiers', 'Métiers'], ['Financeurs', 'Financeurs']]) {
         await puce(nom).click();
         assert.equal(await puce(nom).getAttribute('aria-pressed'), 'true', nom);
         assert.equal(await page.getByRole('heading', { level: 3 }).textContent(), titre);

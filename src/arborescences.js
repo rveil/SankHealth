@@ -6,7 +6,7 @@
 //     traverse (financeur › composante ; famille › type d'offreur › détail ;
 //     famille de destinations › destination). En ONDAM, les postes sont rangés
 //     par sous-objectif ;
-//   - Modes de rémunération, Intermédiaires : les blocs pour lesquels le titre
+//   - Modes de paiement, Intermédiaires : les blocs pour lesquels le titre
 //     de la colonne est actif (offreurs qui ont des modes ; blocs dont les flux
 //     passent par les intermédiaires), rangés par colonne et par famille.
 //
@@ -20,7 +20,7 @@
 // Module sans dépendance au navigateur (testé par node --test).
 
 import { estIntermediaire, PANNEAUX_COLONNES } from './etat.js';
-import { etatZoom, aDesComposantes, modesProposes } from './navigation.js';
+import { etatZoom, aDesComposantes, modesProposes, titreDesModes } from './navigation.js';
 import { amontCsbm, avalCsbm } from './etat.js';
 import { intermediairesPossibles } from './vue.js';
 import { perimetreAvecFamilles, familleDuBloc, familleOffreurs } from './familles-offreurs.js';
@@ -29,7 +29,7 @@ import { perimetreAvecFamilles, familleDuBloc, familleOffreurs } from './famille
 // dans l'adresse), titre, nature.
 export const COLONNES = [
   { id: 'financeurs', titre: 'Financeurs', nature: 'Arborescence de la colonne', libelle: 'Arborescence des financeurs' },
-  { id: 'modes', titre: 'Modes de rémunération', nature: 'Colonne optionnelle', libelle: 'Comment afficher les modes de rémunération' },
+  { id: 'modes', titre: 'Modes de paiement', nature: 'Colonne optionnelle', libelle: 'Comment afficher les modes de paiement' },
   { id: 'offreurs', titre: 'Offreurs de soins', nature: 'Arborescence de la colonne', libelle: 'Arborescence des offreurs de soins' },
   { id: 'intermediaires', titre: 'Intermédiaires', nature: 'Colonne optionnelle', libelle: 'Comment afficher les intermédiaires' },
   { id: 'destinations', titre: 'Destinations', nature: 'Arborescence de la colonne', libelle: 'Arborescence des destinations' },
@@ -242,33 +242,44 @@ function professions(modele, b) {
   };
 }
 
-// ----- Modes de rémunération : offreurs qui en ont, par famille -----
+// ----- Modes de paiement : offreurs qui en ont, par famille -----
 function modes(modele, b) {
   if (b.perimetre === 'ondam' || !modele.MODES) {
-    return { colonne: 'modes', niveaux: [], intro: null, groupes: [], vide: 'Les modes de rémunération ne sont pas proposés en ONDAM : choisissez la CSBM ou la DCSi.' };
+    return { colonne: 'modes', niveaux: [], intro: null, groupes: [], vide: 'Les modes de paiement ne sont pas proposés en ONDAM : choisissez la CSBM ou la DCSi.' };
   }
   const agr = grapheAgrege(modele, b), det = grapheDetaille(modele, b);
   const etatModes = id => ({ ...SANS_FILTRE, entite: id, isoler: true, selection: null, modes: true, secteurs: false, detailler: false, intermediaires: false });
-  const offreurDe = id => modele.ACTEURS.filter(a => modele.AGG_ACTEUR_MAP[a.id] === id).length === 1 ? modele.ACTEURS.find(a => modele.AGG_ACTEUR_MAP[a.id] === id).id : id;
+  const offreurDe = id => modele.MODES.offreurDe(id) || id;
   const info = id => {
     const l = modele.MODES.modesAnnee(offreurDe(id), b.year);
     const k = l ? l.filter(m => m.valeur > 1e-9).length : 0;
-    return k ? `${k} mode${k > 1 ? 's' : ''}` : null;
+    const nom = titreDesModes(modele, id).titre === 'Activités' ? 'activité' : 'mode';
+    return k ? `${k} ${nom}${k > 1 ? 's' : ''}` : null;
   };
   const noeuds = [];
   for (const r of modele.AGG_ACTEURS) {
     const n = agr.nodes[r.id];
     if (!n) continue;
-    if (modesProposes(modele, r.id, b.perimetre)) { noeuds.push(noeud(r.id, n.label, n.value, etatModes(r.id), [], { info: info(r.id) })); continue; }
+    const commun = !!modele.MODES.COMMUNS[r.id];
+    if (!commun && modesProposes(modele, r.id, b.perimetre)) { noeuds.push(noeud(r.id, n.label, n.value, etatModes(r.id), [], { info: info(r.id) })); continue; }
     const types = modele.ACTEURS.filter(a => modele.AGG_ACTEUR_MAP[a.id] === r.id && det.nodes[a.id] && modesProposes(modele, a.id, b.perimetre));
     if (!types.length) continue;
     const enfants = types.map(a => noeud(a.id, det.nodes[a.id].label, det.nodes[a.id].value, etatModes(a.id), [], { info: info(a.id) }));
-    noeuds.push(noeud(r.id, n.label, n.value, null, enfants));
+    // hôpitaux publics (version 0.90) : leurs modes communs, et ceux de chaque type
+    noeuds.push(noeud(r.id, n.label, n.value, commun ? etatModes(r.id) : null, enfants, commun ? { info: info(r.id) } : {}));
   }
-  const sans = modele.AGG_ACTEURS.filter(r => agr.nodes[r.id] && !noeuds.some(x => x.id === r.id)).map(r => agr.nodes[r.id].label);
+  // famille qui a une liste commune de modes (établissements, version 0.90) : en tête de ses blocs
+  for (const f of (modele.FAMILLES_OFFREURS || { familles: [] }).familles) {
+    if (!modele.MODES.COMMUNS[f.id]) continue;
+    const enfants = noeuds.filter(x => f.blocs.includes(x.id));
+    if (!enfants.length) continue;
+    noeuds.splice(noeuds.indexOf(enfants[0]), 0, noeud(f.id, f.libelle, enfants.reduce((t, x) => t + x.montant, 0), etatModes(f.id), enfants, { info: info(f.id) }));
+    for (const x of enfants) noeuds.splice(noeuds.lastIndexOf(x), 1);
+  }
+  const sans = modele.AGG_ACTEURS.filter(r => agr.nodes[r.id] && !noeuds.some(x => x.id === r.id || (x.enfants || []).some(y => y.id === r.id))).map(r => agr.nodes[r.id].label);
   return {
     colonne: 'modes', niveaux: [],
-    intro: 'Le titre « Modes de rémunération » devient actif quand l’un de ces offreurs est sélectionné ou zoomé. Cliquer sur un offreur ouvre son zoom par mode de rémunération.',
+    intro: 'Le titre « Modes de paiement » devient actif quand l’un de ces offreurs est sélectionné ou zoomé. Cliquer sur un offreur ouvre son zoom par mode de paiement.',
     groupes: [{ titre: null, note: sans.length ? `Sans modes détaillés : ${sans.join(', ')}.` : null, noeuds }], vide: null,
   };
 }

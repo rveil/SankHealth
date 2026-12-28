@@ -24,6 +24,7 @@ import { OPACITE as OPACITE_ECART, libellesEcart, typeReference, ORDRE_LEGENDE, 
 import { couleurDuStyle } from './styles-dessin.js';
 import { ligneSources } from '../sources-methodes.js';
 import { ligneSourcesPathologies } from '../pathologies-vue.js';
+import { ligneSourcesEtablissements, noteEtablissements } from '../etablissements-vue.js';
 import { avecSigles } from './sigles.js';
 import { MenuTelecharger, MenuPartager } from './partager.js';
 import { SectionCouleurs } from './reglages-dessin.js';
@@ -127,7 +128,7 @@ export function BandeauComparaison({ app }) {
     <button type="button" class="hf-lien hf-limites-bouton" aria-expanded=${S.limitesComparaison ? 'true' : 'false'} aria-controls="hf-comparaison-limites"
       onClick=${() => app.setState({ limitesComparaison: !S.limitesComparaison })}>Limites <span aria-hidden="true">${S.limitesComparaison ? '▾' : '▸'}</span></button>
     <span class=${'hf-comparaison-limites' + (S.limitesComparaison ? ' ouvert' : '')} id="hf-comparaison-limites">${k ? html` entre constats\u00a0; <span data-ondam-constant="">à périmètre constant (taux officiels de la Commission des comptes)\u00a0: <span class="hf-num">${pctEcart(k.pct)}</span> <span class=${'hf-statut ' + k.prov.statut}>${LIBELLES_STATUT[k.prov.statut]}</span></span>` : null} ; écart de chaque nœud entre parenthèses, dans le tableau des flux, la fiche et l’export CSV.
-    <span class="hf-statut calcule">Calculé</span> ${pathos ? `Écarts en euros courants (sans correction de l’inflation) entre ${app.comparaison.annee} et ${app.anneeVue()}, série d’une même version de la cartographie des pathologies.` : limitesComparaison(M, D, app.comparaison, S.year)}</span>
+    <span class="hf-statut calcule">Calculé</span> ${pathos ? `Écarts en euros courants (sans correction de l’inflation) entre ${app.comparaison.annee} et ${app.anneeVue()}, série d’une même version de la cartographie des pathologies.` : S.perimetre === 'etablissements' ? `Écarts en euros courants entre ${app.comparaison.annee} et ${app.anneeVue()}, série des comptes de la santé (DREES). La structure du secteur ex-DG est celle de 2024 pour toutes les années : ses activités et ses règles y évoluent presque comme son total.` : limitesComparaison(M, D, app.comparaison, S.year)}</span>
     <div class="hf-legende-ecart" role="group" aria-label=${`Couleur des flux : écart de croissance annuelle avec ${app.comparaison.reference.nom.le}, depuis ${app.comparaison.annee}`}>
       <${EchelleEcart} app=${app} />
       <span class="hf-legende-reperes">
@@ -284,6 +285,7 @@ function PanneauAccueil({ app }) {
 // Note méthodologique de l'année et de l'édition affichées.
 function noteMethodologique(app) {
   const D = app.props.donnees, Y = app.props.modele.YEARS[app.state.year];
+  if (app.state.perimetre === 'etablissements') return noteEtablissements(app.props.modele, app.state.year);
   if (app.state.perimetre === 'pathologies' && D.pathologies) return `${D.pathologies.champ} ${D.pathologies.lecture} ${D.pathologies.methode_affectation}`;
   const anneesProfils = [...new Set(D.emploi.profils.map(p => p.annee))].sort();
   const ap = anneesProfils.join(', ');
@@ -301,6 +303,7 @@ const CONSIGNES = {
   dcsi: 'qui paie → quels postes de dépense',
   ondam: 'qui paie → quels sous-objectifs et postes',
   pathologies: 'pathologies → grands postes → postes de soins',
+  etablissements: 'qui paie → quel secteur → quelle activité → quelle règle',
   professions: 'qui paie → où et comment ils exercent → quel métier',
 };
 const NB = '\u00a0';
@@ -308,6 +311,7 @@ const NB = '\u00a0';
 // Texte des sources de la vue affichée.
 function texteSources(app) {
   const S = app.state, D = app.props.donnees;
+  if (S.perimetre === 'etablissements') return ligneSourcesEtablissements(D);
   if (S.perimetre === 'pathologies') return ligneSourcesPathologies(D, app.anneeVue());
   if (app.vue && app.vue.opts && app.vue.opts.secteurs) return app.ligneSourcesSecteurs || (app.ligneSourcesSecteurs = ligneSources(D, 6, { secteurs: true }).texte);
   return app.ligneDesSources || (app.ligneDesSources = ligneSources(D).texte);

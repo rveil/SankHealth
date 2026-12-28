@@ -78,7 +78,7 @@ export function Figure({ id, titre, statut, lecture, legende, dessin, avant, apr
     </details>` : null}
   </figure>`;
 }
-const svgDe = (id, L, H, desc, contenu, decrit = true) => html`<svg class="hf-svg" width=${L} height=${H} viewBox=${`0 0 ${L} ${H}`} role="img"
+export const svgDe = (id, L, H, desc, contenu, decrit = true) => html`<svg class="hf-svg" width=${L} height=${H} viewBox=${`0 0 ${L} ${H}`} role="img"
   aria-labelledby=${id + '-titre' + (decrit ? ' ' + id + '-desc' : '')}>${decrit ? html`<desc id=${id + '-desc'}>${desc}</desc>` : null}${contenu}</svg>`;
 
 // Barre horizontale segmentée, à étiquettes directes : dans le segment si le
