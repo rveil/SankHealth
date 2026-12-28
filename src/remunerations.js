@@ -71,7 +71,11 @@ export function creerModes(donnees, M, N) {
     if (membres.length !== g.offreurs.length) continue;
     const gabarits = g.modes || GROUPES[membres[0]].modes.map(m => ({ id: m.id, libelle: m.libelle, court: m.court, groupe: m.groupe, description: m.description, de: [m.id] }));
     const parOffreur = {};
-    const modes = gabarits.map(({ de, ...m }) => {
+    // un mode qui est une activité (établissements) prend son nom et sa définition au périmètre « Établissements » :
+    // un seul texte pour les deux vues (décision de l'auteur, 0.90)
+    const activites = ((donnees.nomenclature.etablissements_flux || {}).activites) || [];
+    const modes = gabarits.map(({ de, activite, ...g0 }) => {
+      const x = activite ? activites.find(y => y.id === activite) : null, m = x ? { ...g0, libelle: x.libelle, court: x.court, description: x.definition } : g0;
       const sources = membres.flatMap(o => GROUPES[o].modes.filter(x => de.includes(x.id)).map(x => ({ o, x })));
       for (const { o, x } of sources) (parOffreur[o] = parOffreur[o] || {})[x.id] = m.id;
       const annees = Object.keys(sources[0].x.financement.par_annee);

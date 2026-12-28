@@ -50,19 +50,18 @@
     {"entite": "fam_etablissements", "offreurs": ["chu_chr", "ch", "espic", "cliniques"], "titre": "Activités", "singulier": "Activité", "libelle": "par activité", "a_valider": true,
       "methode": "Somme des modes de paiement de chaque type d’établissement rangés dans cette activité, financeur par financeur. Hôpitaux publics et privé non lucratif aux tarifs publics : structure des financements 2024 de l’Assurance maladie, appliquée à toutes les années et à tous ces établissements. Cliniques : montants publiés par la DREES.",
       "modes": [
-      {"id": "mco", "libelle": "Médecine, chirurgie, obstétrique, HAD et dialyse", "court": "MCO, HAD, dialyse", "groupe": "activite", "de": ["sejours", "ace", "en_sus", "migac", "urgences", "forfaits", "ifaq", "mco", "had", "dialyse", "medicaments_sus", "dm_sus"], "description": "Séjours, séances, consultations externes, produits en sus, dotations et forfaits de médecine, chirurgie, obstétrique, avec l’hospitalisation à domicile et la dialyse : la source ne les sépare pas pour les hôpitaux publics. L’incitation à la qualité, commune à toutes les activités, y est comptée."},
-      {"id": "smr", "libelle": "Soins médicaux et de réadaptation", "court": "SMR", "groupe": "activite", "de": ["smr"], "description": "Rééducation, réadaptation et suites de soins (anciennement SSR) : séjours, dotation populationnelle, plateaux techniques spécialisés et missions d’intérêt général."},
-      {"id": "psy", "libelle": "Psychiatrie", "court": "Psychiatrie", "groupe": "activite", "de": ["psy"], "description": "Prise en charge hospitalière des troubles psychiques, financée par les dotations du modèle de 2022, communes aux deux secteurs tarifaires."},
-      {"id": "honoraires", "libelle": "Praticiens libéraux en clinique", "court": "Praticiens en clinique", "groupe": "forfaits", "de": ["honoraires", "contrats", "cotisations"], "description": "Honoraires des praticiens libéraux exerçant en clinique, rémunérations contractuelles et prise en charge de leurs cotisations, toutes activités confondues : la source ne les répartit pas. À l’hôpital public, les médecins sont salariés : leur rémunération est comprise dans les autres activités."},
-      {"id": "cures", "libelle": "Cures thermales", "court": "Cures thermales", "groupe": "forfaits", "de": ["cures"], "description": "Forfaits de surveillance médicale et de soins thermaux."},
-      {"id": "non_ventile", "libelle": "Patients, complémentaires et État (activité non connue)", "court": "Activité non connue", "groupe": "cotisations", "de": ["etat", "patients"], "description": "Part des soins des hôpitaux publics et du privé non lucratif aux tarifs publics payée par les patients, les complémentaires, l’État et les collectivités : la source ne la répartit pas entre les activités."}
+      {"id": "mco", "activite": "mco", "groupe": "activite", "de": ["sejours", "ace", "en_sus", "migac", "urgences", "forfaits", "ifaq", "mco", "had", "dialyse", "medicaments_sus", "dm_sus"]},
+      {"id": "smr", "activite": "smr", "groupe": "activite", "de": ["smr"]},
+      {"id": "psy", "activite": "psy", "groupe": "activite", "de": ["psy"]},
+      {"id": "honoraires", "activite": "praticiens", "groupe": "forfaits", "de": ["honoraires", "contrats", "cotisations"]},
+      {"id": "cures", "activite": "cures", "groupe": "forfaits", "de": ["cures"]},
+      {"id": "non_ventile", "activite": "non_connue", "groupe": "cotisations", "de": ["etat", "patients"]}
       ]},
     {"entite": "agg_es_pub", "offreurs": ["chu_chr", "ch"], "libelle": "par mode de paiement (structure du secteur ex-DG et dotation socle des MERRI, estimées)", "a_valider": true,
       "methode": "Somme des modes des CHU et CHR et des centres hospitaliers, financeur par financeur : structure des financements 2024 de l’Assurance maladie au secteur ex-DG, appliquée à toutes les années."}
   ],
   "activite_etablissements": {
     "note": "Onglet « Activité » de la fenêtre des établissements : unités, activités et catégories des graphiques (src/activite.js). Chiffres : data/reperes.json, « activite_hospitaliere ».",
-    "a_valider": true,
     "unites": [
       {"id": "journees", "libelle": "Journées", "nom": "journées", "titre": "Journées à temps complet et à domicile",
         "description": "Journées d’hospitalisation à temps complet, et journées d’hospitalisation à domicile.",
@@ -98,7 +97,6 @@
   },
   "etablissements_flux": {
     "note": "Périmètre « Établissements » (version 0.90, src/etablissements-flux.js) : chaque mode de paiement (data/consommation.json, modes_remuneration) est rangé dans une activité et une règle de paiement, par secteur tarifaire.",
-    "a_valider": true,
     "financeurs": [{"id": "amo"}, {"id": "amc"}, {"id": "menages"}, {"id": "etat"}],
     "secteurs": [
       {"id": "ex_dg", "libelle": "Tarifs publics (ex-DG)", "court": "Ex-DG", "couleur": "#15807c", "offreurs": ["chu_chr", "ch", "espic"],
@@ -109,10 +107,10 @@
         "modes": {"mco": ["mco", "sejours"], "had": ["mco", "sejours"], "dialyse": ["mco", "sejours"], "medicaments_sus": ["mco", "en_sus"], "dm_sus": ["mco", "en_sus"], "smr": ["smr", "mixte"], "psy": ["psy", "dotations"], "honoraires": ["praticiens", "honoraires"], "contrats": ["praticiens", "honoraires"], "cotisations": ["praticiens", "honoraires"], "cures": ["cures", "cures"]}}
     ],
     "activites": [
-      {"id": "mco", "libelle": "MCO, HAD et dialyse", "court": "MCO, HAD, dialyse", "couleur": "#3f5163", "definition": "Médecine, chirurgie, obstétrique, avec l’hospitalisation à domicile et la dialyse : la source ne les sépare pas pour le secteur ex-DG."},
+      {"id": "mco", "libelle": "MCO, HAD et dialyse", "court": "MCO, HAD, dialyse", "couleur": "#3f5163", "definition": "Médecine, chirurgie, obstétrique, avec l’hospitalisation à domicile et la dialyse : la source ne les sépare pas pour le secteur ex-DG. Le montant réunit les séjours et les séances, les consultations externes, les produits en sus, les dotations et les forfaits."},
       {"id": "smr", "libelle": "Réadaptation (SMR)", "court": "SMR", "couleur": "#6b7f92", "definition": "Soins médicaux et de réadaptation : rééducation, réadaptation et suites de soins, anciennement soins de suite et de réadaptation (SSR)."},
       {"id": "psy", "libelle": "Psychiatrie", "court": "Psychiatrie", "couleur": "#8b9dad", "definition": "Prise en charge hospitalière des troubles psychiques, à temps complet ou partiel."},
-      {"id": "praticiens", "libelle": "Praticiens libéraux", "court": "Praticiens libéraux", "couleur": "#a5b3c0", "definition": "Praticiens libéraux exerçant en clinique, toutes activités confondues : la source ne répartit pas leurs honoraires entre les activités. Dans le secteur ex-DG, les médecins sont salariés et leur rémunération est comprise dans les autres activités."},
+      {"id": "praticiens", "libelle": "Praticiens libéraux en clinique", "court": "Praticiens libéraux", "couleur": "#a5b3c0", "definition": "Praticiens libéraux exerçant en clinique, toutes activités confondues : la source ne répartit pas leurs honoraires entre les activités. Dans le secteur ex-DG, les médecins sont salariés et leur rémunération est comprise dans les autres activités."},
       {"id": "cures", "libelle": "Cures thermales", "court": "Cures", "couleur": "#a5b3c0", "definition": "Soins thermaux et leur surveillance médicale."},
       {"id": "non_connue", "libelle": "Activité non connue", "court": "Non connue", "couleur": "#b9c2ca", "definition": "Part des soins du secteur ex-DG payée par les patients, les complémentaires, l’État et les collectivités : la source ne la répartit ni par activité ni par règle de paiement."}
     ],
@@ -174,8 +172,7 @@
       "nom_complet": "Financement des établissements de santé",
       "note": "Comment les établissements de santé sont payés ({montant} en {annee}, soit {part} de la CSBM) : qui paie, dans quel secteur tarifaire, pour quelle activité et selon quelle règle. Mêmes montants que la famille « Établissements de santé » de la CSBM. La structure du secteur ex-DG est une estimation : celle des financements 2024 de l’Assurance maladie, appliquée à toutes les années.",
       "sous_titre": "Comment ils sont payés : secteur tarifaire, activité et règle de paiement.",
-      "indicateur": "Financement",
-      "a_valider": true
+      "indicateur": "Financement"
     }
   ],
   "professions": [

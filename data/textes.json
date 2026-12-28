@@ -606,7 +606,6 @@
           "le médico-social (EHPAD, établissements pour personnes handicapées)"
         ],
         "activite": {
-          "a_valider": true,
           "compter": "Compter en",
           "titre": "Part du secteur ex-OQN : {part} pour « {activite} », {part_min} pour « {activite_min} »",
           "lecture": "En {annee}, répartition de chaque activité entre les catégories d’établissements ; à droite, le volume total.",

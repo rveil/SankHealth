@@ -58,6 +58,11 @@ test('zoom sur la famille et sur les hôpitaux publics : conservation, blocs inc
   assert.deepEqual(vers('honoraires'), ['agg_es_priv']);
   assert.deepEqual(vers('non_ventile'), ['agg_es_pub', 'agg_espic']);
   for (const m of ['mco', 'smr', 'psy']) assert.deepEqual(vers(m), ['agg_es_priv', 'agg_es_pub', 'agg_espic'], m);
+  // un seul nom et une seule définition par activité, dans la CSBM et dans le périmètre « Établissements »
+  for (const [m, a] of [['mco', 'mco'], ['smr', 'smr'], ['psy', 'psy'], ['honoraires', 'praticiens'], ['cures', 'cures'], ['non_ventile', 'non_connue']]) {
+    const x = MO.mode(`mode.fam_etablissements.${m}`), y = modele.ETABLISSEMENTS.noeud(`act.${a}`);
+    assert.deepEqual([x.libelle, x.court, x.description], [y.libelle, y.court, y.definition], m);
+  }
   assert.equal(titreDesModes(modele, 'fam_etablissements').titre, 'Activités');
   assert.equal(titreDesModes(modele, 'agg_es_pub').titre, 'Modes de paiement');
 });
