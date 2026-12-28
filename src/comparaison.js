@@ -47,7 +47,8 @@ export function comparer(modele, g, e, ref) {
   return {
     // n : nombre d'années entre les deux (écart annuel moyen, src/differentiel.js)
     // aval : les deux années ont chacune leur structure d'emploi (version 0.93) ; sinon l'écart de l'aval est mécanique
-    avalAffiche: Object.values(g.nodes).some(n => n.kind === 'dest' || n.kind === 'interm'),
+    // (en ONDAM et en DCSi, l'aval n'est pas dessiné)
+    perimetre: e.perimetre, avalAffiche: !['ondam', 'dcsi'].includes(e.perimetre) && Object.values(g.nodes).some(n => n.kind === 'dest' || n.kind === 'interm'),
     aval: modele.anneeStructure(g.year) !== modele.anneeStructure(+ref),
     annee: +ref, n: Math.max(1, Math.abs(g.year - ref)), noeuds, liens, total: ecart(g.total, gr.total, null), agregat, agregatFiltre,
     provisoire: [g.year, +ref].filter(y => modele.YEARS[y] && modele.YEARS[y].provisoire),
@@ -60,7 +61,7 @@ export function limitesComparaison(modele, donnees, c, annee) {
   const structure = a => anneeStructure(donnees, a), reprise = [c.annee, annee].map(Number).filter(a => structure(a) !== a), T = donnees.textes.evolution_aval;
   const val = { annee: reprise[0], structure: reprise.length ? structure(reprise[0]) : '' };
   const aval = c.avalAffiche === false ? [] : c.aval ? [T.comparaison, reprise.length ? gabarit(T.reprise, val) : null] : [gabarit(T.comparaison_mecanique, val)];
-  return `Écarts en euros courants (sans correction de l’inflation) entre ${c.annee} et ${annee}, série de l’édition ${donnees.agregats.edition_drees} des comptes de la santé (DREES).${prov}${aval.filter(Boolean).map(t => ' ' + t).join('')}`;
+  return `Écarts en euros courants (sans correction de l’inflation) entre ${c.annee} et ${annee}, ${c.perimetre === 'ondam' ? 'montants constatés par la Commission des comptes de la sécurité sociale' : `série de l’édition ${donnees.agregats.edition_drees} des comptes de la santé (DREES)`}.${prov}${aval.filter(Boolean).map(t => ' ' + t).join('')}`;
 }
 
 // Vue ONDAM non filtrée : évolution du total entre l'année de référence et

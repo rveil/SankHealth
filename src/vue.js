@@ -51,7 +51,7 @@ import { listeFiltresVue, filtresDeLaVue } from './filtres-vues.js';
 import { combiner } from './statut.js';
 import { estIntermediaire, secteursActifs, secteursDuMembre, PERIMETRE_PROFESSIONS, PERIMETRE_ETABLISSEMENTS, estBlocMetier } from './etat.js';
 import { niveauAffiche, filtreDe, noeudsDuFiltre, parentDansColonne, COLONNES_NIVEAUX } from './niveaux-colonnes.js';
-import { estFamilleOffreurs, familleOffreurs, familleDuBloc, perimetreAvecFamilles, regrouperEnFamilles } from './familles-offreurs.js';
+import { estFamilleOffreurs, familleOffreurs, familleDuBloc, perimetreAvecFamilles, regrouperEnFamilles, nomFamille } from './familles-offreurs.js';
 
 // Secteurs conventionnels : graphe à construire pour la vue (version 0.54.0).
 // Renvoie { e (état équivalent pour le reste des options), secteurs }.
@@ -291,7 +291,7 @@ function noeudEntite(modele, base, baseEntite, id) {
   if (estFamilleOffreurs(modele, id)) {
     const f = familleOffreurs(modele, id), ns = noeudsDeLEntite(modele, base, id).map(x => base.nodes[x]).filter(Boolean);
     if (!ns.length) return null;
-    return { id, label: f.libelle, court: f.court, kind: 'acteur', col: 1, cat: ns[0].cat, color: f.couleur, famille: true, blocs: ns.map(x => x.id), value: ns.reduce((t, x) => t + x.value, 0), prov: combiner(...ns.map(x => x.prov)), synthese: true };
+    return { id, ...nomFamille(f, ns), kind: 'acteur', col: 1, cat: ns[0].cat, color: f.couleur, famille: true, blocs: ns.map(x => x.id), value: ns.reduce((t, x) => t + x.value, 0), prov: combiner(...ns.map(x => x.prov)), synthese: true };
   }
   // bloc ventilé par secteur : somme de ses bandes ; bande du chemin par
   // secteur : somme de ses composantes du même secteur
@@ -494,8 +494,9 @@ export const ARTICLES_PERIMETRES = {
     filtre: { le: 'les dépenses remboursées par pathologie filtrées', de: 'des dépenses remboursées par pathologie filtrées', a: 'aux dépenses remboursées par pathologie filtrées', court: 'Dépenses remboursées par pathologie filtrées' } },
   etablissements: { le: 'le financement des établissements', de: 'du financement des établissements', a: 'au financement des établissements', court: 'Financement des établissements', accord: 's',
     filtre: { le: 'le financement filtré', de: 'du financement filtré', a: 'au financement filtré', court: 'Financement filtré' } },
-  // vue « Professions » (version 0.75.0) : le total du diagramme est celui de la CSBM
-  professions: { le: 'la CSBM', de: 'de la CSBM', a: 'à la CSBM', court: 'CSBM', accord: 'e', filtre: { le: 'la CSBM filtrée', de: 'de la CSBM filtrée', a: 'à la CSBM filtrée', court: 'CSBM filtrée' } },
+  // vue « Professionnels » : le total du diagramme est celui des rémunérations, non celui de la CSBM (corrigé en 0.94)
+  professions: { le: 'les rémunérations', de: 'des rémunérations', a: 'aux rémunérations', court: 'Rémunérations', accord: 's',
+    filtre: { le: 'les rémunérations filtrées', de: 'des rémunérations filtrées', a: 'aux rémunérations filtrées', court: 'Rémunérations filtrées' } },
 };
 export function nomsReferences(modele, e) {
   const t = ARTICLES_PERIMETRES[e.perimetre] || ARTICLES_PERIMETRES.csbm;

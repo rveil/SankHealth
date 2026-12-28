@@ -1025,13 +1025,13 @@ function ParSecteur({ s, app }) {
     <div class="rubrique">Par secteur conventionnel · ${s.annee}</div>
     <table class="hf-table-secteurs">
       <caption class="hf-invisible">${s.libelleBloc} par secteur conventionnel, ${s.annee}</caption>
-      <thead><tr><th scope="col">Secteur</th><th scope="col">Montant</th><th scope="col">Part</th><th scope="col">dont dépassements</th><th scope="col">Médecins au 31 décembre</th></tr></thead>
+      <thead><tr><th scope="col">Secteur<span class="hf-secteur-effectif">médecins au 31 décembre</span></th><th scope="col">Montant</th><th scope="col">Part</th><th scope="col">dont dépas­sements</th></tr></thead>
       <tbody>
         ${s.lignes.map(l => html`<tr key=${l.id} class=${l.courante ? 'courante' : null} data-secteur=${l.id}>
-          <th scope="row">${app && !l.courante ? html`<button type="button" class="hf-lien" onClick=${() => app.ouvrirEntite(l.bande)}>${l.libelle}</button>` : l.libelle}</th>
-          <td class="hf-num">${l.montant}</td><td class="hf-num">${l.part}</td><td class="hf-num">${l.depassements}</td><td class="hf-num">${nb(l.effectif)}</td>
+          <th scope="row">${app && !l.courante ? html`<button type="button" class="hf-lien" onClick=${() => app.ouvrirEntite(l.bande)}>${l.libelle}</button>` : l.libelle}<span class="hf-secteur-effectif hf-num">${nb(l.effectif)}</span></th>
+          <td class="hf-num">${l.montant}</td><td class="hf-num">${l.part}</td><td class="hf-num">${l.depassements}</td>
         </tr>`)}
-        ${s.secteur3 ? html`<tr data-secteur="s3"><th scope="row">${s.secteur3.libelle}</th><td colspan="3" class="hf-perspective-note">non isolé dans les montants</td><td class="hf-num">${nb(s.secteur3.effectif)}</td></tr>` : null}
+        ${s.secteur3 ? html`<tr data-secteur="s3"><th scope="row">${s.secteur3.libelle}<span class="hf-secteur-effectif hf-num">${nb(s.secteur3.effectif)}</span></th><td colspan="3" class="hf-perspective-note">non isolé dans les montants</td></tr>` : null}
       </tbody>
     </table>
     <p class="hf-perspective-note">Parts ${pastille(s.statutParts)} ; financeurs et dépassements ${pastille('estime')}. Cabinets libéraux ; effectifs : médecins libéraux ayant perçu des honoraires (data.ameli).${s.noteEffectifs ? ' ' + s.noteEffectifs : ''}${s.secteur3 ? ' ' + s.secteur3.description : ''}</p>

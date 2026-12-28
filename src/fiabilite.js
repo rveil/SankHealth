@@ -72,7 +72,7 @@ const pourcentage = p => (p.valeur > 0 && p.pourcent === 0 ? `<${NB}1${NB}%` : p
 export function textesFiabilite(donnees, f) {
   const T = donnees.textes.fiabilite;
   return f.etapes.map(e => ({ ...e, titre: (T.etapes[f.perimetre] || {})[e.id] || null,
-    parts: e.parts.map(p => ({ ...p, libelle: T.parts[p.id], pourcentage: pourcentage(p) })) }));
+    parts: e.parts.map(p => ({ ...p, libelle: T.parts[p.id], court: T.courts[p.id === 'publie' ? 'publie' : 'estime'], pourcentage: pourcentage(p) })) }));
 }
 
 // Hypothèse principale d'un périmètre (version 0.93, demande de l'auteur) : l'hypothèse qui porte le plus

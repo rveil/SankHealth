@@ -31,6 +31,10 @@ export const familleDuBloc = (modele, id) => (modele.FAMILLES_OFFREURS ? modele.
 export const perimetreAvecFamilles = (modele, perimetre) => !!(modele.FAMILLES_OFFREURS && modele.FAMILLES_OFFREURS.perimetres.includes(perimetre));
 export const estIdFamille = id => typeof id === 'string' && id.startsWith(PREFIXE);
 
+// Nom d'une famille dans la vue : en ONDAM, « libelle_ondam » s'il existe (version 0.94). La famille des soins de ville
+// n'y est qu'une partie du sous-objectif du même nom ; ses blocs portent alors un sous-objectif (« so »).
+export const nomFamille = (f, blocs) => (f.libelle_ondam && blocs.length && blocs.every(n => n.so) ? { label: f.libelle_ondam, court: f.court_ondam || f.libelle_ondam } : { label: f.libelle, court: f.court });
+
 // Graphe où les blocs des familles cèdent la place aux familles (sommes exactes).
 export function regrouperEnFamilles(modele, g) {
   const F = modele.FAMILLES_OFFREURS;
@@ -54,7 +58,7 @@ export function regrouperEnFamilles(modele, g) {
     if (!ns.length) continue;
     const ordre = Math.min(...ns.map(n => n.order ?? 0)), bloc = Math.min(...ns.map(n => n.blockOrder ?? n.order ?? 0));
     nodes[f.id] = {
-      id: f.id, label: f.libelle, court: f.court, kind: 'acteur', col: 1, cat: ns[0].cat, color: f.couleur, famille: true,
+      id: f.id, ...nomFamille(f, ns), kind: 'acteur', col: 1, cat: ns[0].cat, color: f.couleur, famille: true,
       blocs: ns.map(n => n.id), value: ns.reduce((s, n) => s + n.value, 0), order: ordre, blockOrder: bloc, prov: somme(combiner(...ns.map(n => n.prov))),
       // sous-objectif de l'ONDAM (accolades) : celui des blocs, s'il est commun
       ...(ns.every(n => n.so && n.so === ns[0].so) ? { so: ns[0].so } : {}),

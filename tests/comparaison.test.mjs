@@ -2,6 +2,7 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { nomsReferences } from '../src/vue.js';
 import { chargerTout } from './aides.mjs';
 import { etatParDefaut } from '../src/etat.js';
 import { grapheDeLaVue, ARTICLES_PERIMETRES } from '../src/vue.js';
@@ -72,4 +73,15 @@ test('CSV : six colonnes de plus avec la comparaison (écart en points, écart a
   const infl = lignesCsv({ graphe: g, modele, donnees, annee: Y, perimetre: 'csbm', comparaison: c });
   assert.equal(infl[0].at(-3), `Écart à la référence (points, inflation 2021-${Y})`);
   assert.ok(infl.some(r => /des prix$/.test(r.at(-1))));
+});
+
+test('comparaison (version 0.94) : dans chaque périmètre, des flux colorés, et une référence qui porte la croissance de son propre total', () => {
+  for (const [perimetre, nom] of [['csbm', 'la CSBM'], ['ondam', 'l’ONDAM'], ['dcsi', 'la DCSi'], ['pathologies', 'les dépenses remboursées par pathologie'], ['professions', 'les rémunérations'], ['etablissements', 'le financement des établissements']]) {
+    const e = { ...E, perimetre, year: 2024 }, g = grapheDeLaVue(modele, e).graphe, c = comparer(modele, g, e, 2021), noms = nomsReferences(modele, e);
+    c.reference = referenceComparaison(c, 'total', null, noms);
+    assert.equal(c.reference.nom.le, nom);
+    assert.ok(Math.abs(c.reference.pct - (g.total / grapheDeLaVue(modele, e, 2021).graphe.total - 1)) < 1e-9, perimetre);
+    const classes = g.links.map(l => classeDuFlux(c, g, l));
+    assert.ok(classes.filter(k => k !== 'aval').length >= 0.8 * classes.length, `${perimetre} : ${classes}`);
+  }
 });

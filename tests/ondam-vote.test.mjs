@@ -115,7 +115,11 @@ test('navigateur : tuile, fenêtre « i », fiche et repères du diagramme (1440
         assert.ok(nomVille.includes(md1(ondamVote(donnees, '2024', 'so_ville').initial.valeur)), nomVille);
         // pas de trait sur le diagramme (décision de l'auteur) : la ligne de l'accolade porte « voté … »
         assert.equal(await page.locator('[data-repere-vote] line, [data-repere-vote] path').count(), 0, 'aucun trait');
-        assert.ok(await page.locator('.hf-diagramme svg text', { hasText: /≈ .* · voté / }).count() >= 3, 'ligne « voté » des accolades');
+        assert.ok(await page.locator('.hf-diagramme svg text', { hasText: /Md€ · voté / }).count() >= 3, 'ligne « voté » des accolades');
+        // montants publiés : sans « ≈ » ; chaque bloc accolé avec d'autres porte le sien (version 0.94)
+        assert.equal(await page.locator('.hf-diagramme svg text', { hasText: '≈' }).count(), 0);
+        for (const id of ['secu', 'fam_ville', 'fam_biens', 'ij']) assert.equal(await page.locator(`[data-montant-de="${id}"]`).count(), 1, id);
+        assert.equal(await page.locator('[data-libelle-de="fam_etablissements"]').count(), 0, 'nom porté par la seule accolade');
         // les zones de survol ne recouvrent aucun nœud
         const chevauchent = await page.evaluate(() => {
           const r = [...document.querySelectorAll('[data-repere-vote] rect')].map(e => e.getBoundingClientRect());

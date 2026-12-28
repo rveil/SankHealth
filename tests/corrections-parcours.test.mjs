@@ -50,11 +50,10 @@ test('démo : « Qui est payé » ne rattache pas aux trois blocs cités les tot
   }
 });
 
-test('démo : « quatre périmètres », Pathologies comprise', () => {
+test('démo : les six cases qui changent de périmètre sont citées', () => {
   const e = lecture('demo').etapes.find(x => x.cible === 'perimetre-ondam');
-  assert.match(e.commande, /quatre cases/);
-  assert.match(e.commande, /Pathologies/);
-  assert.doesNotMatch(e.commande, /trois cases/);
+  assert.match(e.commande, /six cases/);
+  for (const p of ['CSBM', 'ONDAM', 'DCSi', 'Pathologies', 'Professionnels', 'Établissements']) assert.ok(e.commande.includes(p), p);
   // la vue Pathologies a son étape (démo générale, version 0.56.0)
   assert.ok(lecture('demo').etapes.some(x => x.etat.perimetre === 'pathologies' && /Pathologies/.test(x.commande)));
 });

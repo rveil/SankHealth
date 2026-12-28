@@ -199,7 +199,10 @@ export function rendreDiagramme(app) {
   // tiennent pas garde son libellé seul s'il tient sur une ligne ; un montant
   // n'est jamais dessiné sans son libellé.
   const masque = {};
-  const sansLibelle = n => isOndam && n.so && (modele.SO.find(so => so.id === n.so) || { postes: [] }).postes.length === 1;
+  // (bloc seul dans son sous-objectif, famille comprise depuis la version 0.94 : l'accolade porte déjà son nom et son montant)
+  const parSO = {};
+  if (isOndam) Object.values(g.nodes).forEach(n => { if (n.so) parSO[n.so] = (parSO[n.so] || 0) + 1; });
+  const sansLibelle = n => isOndam && n.so && parSO[n.so] === 1 && n.kind !== 'ecart';
   Object.values(parColonne).forEach(arr => {
     const places = [];
     arr.filter(n => !sansLibelle(n)).sort((a, b) => (b.kind === 'ecart') - (a.kind === 'ecart') || b.value - a.value).forEach(n => {
@@ -265,7 +268,7 @@ export function rendreDiagramme(app) {
     // les financeurs (composantes d'un financeur zoomé, version 0.26.0), et
     // pour les destinations (famille de destinations zoomée)
     const colDetailed = (n.kind === 'financeur' && det.fin && !vue.filtres.entite) || (n.kind === 'acteur' && det.off && !vue.filtres.entite) || (n.kind === 'dest' && det.dest && !vue.filtres.entite);
-    const showVal = isOndam || ecart || seul ? false : (!colDetailed || hov === n.id);
+    const showVal = ecart || seul ? false : (!colDetailed || hov === n.id);
     // dernière colonne : le montant ne déborde pas sur l'accolade de sa famille
     const tientAvantAccolade = n.col !== 3 || xTexte + largeurTexte(fmt(n.value) + ecartNoeud(n), 10.5 * F, 600) <= limiteDroite(n);
     if (showVal && !soSeul && (big || hov === n.id) && (tientAvantAccolade || hov === n.id)) {
@@ -307,7 +310,7 @@ export function rendreDiagramme(app) {
       const ym = (y0 + y1) / 2;
       accolades.push(html`<path key=${'ob' + so.id} d=${bracePath(xB, y0 + 1, y1 - 1, 11)} fill="none" stroke=${col} stroke-width="1.8" opacity="0.85" />`);
       accolades.push(html`<text key=${'obt' + so.id} x=${xB + 20} y=${ym - 2 * F} text-anchor="start" font-size=${14 * F} font-weight="700" fill=${lisible(col)} font-family=${POLICE}>${so.libelle}</text>`);
-      accolades.push(html`<text key=${'obv' + so.id} x=${xB + 20} y=${ym + 14 * F} text-anchor="start" font-size=${12 * F} font-weight="600" fill=${P.muted} font-family=${POLICE}>${'≈ ' + fmt(total)}${votes[so.id] ? html`<tspan font-weight="500"> · ${nomRepere.replace(/^ONDAM /, '')} ${fmt(votes[so.id].initial.valeur)}</tspan>` : null}</text>`);
+      accolades.push(html`<text key=${'obv' + so.id} x=${xB + 20} y=${ym + 14 * F} text-anchor="start" font-size=${12 * F} font-weight="600" fill=${P.muted} font-family=${POLICE}>${(arr.some(n => n.prov && n.prov.statut === 'estime') ? '≈ ' : '') + fmt(total)}${votes[so.id] ? html`<tspan font-weight="500"> · ${nomRepere.replace(/^ONDAM /, '')} ${fmt(votes[so.id].initial.valeur)}</tspan>` : null}</text>`);
     });
   } else {
     const xB = xAccolades;

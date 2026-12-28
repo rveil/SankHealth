@@ -22,6 +22,7 @@ export const TYPES = [
   { id: 'financeurs', libelle: 'Financeurs' },
   { id: 'offreurs', libelle: 'Offreurs de soins et postes de dépenses' },
   { id: 'modes', libelle: 'Modes de financement (forfaits, contrats, exercice coordonné…)' },
+  { id: 'metiers', libelle: 'Rémunération par métier, salariés et libéraux' },
   { id: 'professions', libelle: 'Métiers' },
   { id: 'etablissements', libelle: 'Établissements (secteurs, activités, modes de financement)' },
   { id: 'intermediaires', libelle: 'Intermédiaires' },
@@ -217,6 +218,13 @@ export function indexDesEntites(modele, donnees, annee) {
     ajouter('professions', 'profession.' + p.id, p.label, montant, 'csbm', etat, 0, { note: p.id === 'exercice_coordonne' ? 'Centres de santé, maisons de santé et CPTS (estimation, totaux de la DREES).' : 'Exercice libéral (comptes de la santé), hors structures d’exercice coordonné.' });
   }
 
+  // Métiers du périmètre « Professionnels » (version 0.94) : rémunération, salariés et libéraux ; un mot de rémunération
+  // ajouté au métier les trouve aussi (« salaire infirmier »)
+  if (modele.METIERS) for (const n of Object.values(modele.buildGraph(annee, { perimetre: 'professions' }).nodes).filter(x => x.kind === 'dest')) {
+    const noms = [n.label, ...(synonymes[n.id] || [])];
+    ajouter('metiers', n.id, n.label, n.value, 'professions', {}, 0, { partLibelle: 'des rémunérations', termes: [...noms, ...noms.map(t => t + ' salaire salaires revenu revenus rémunération gagne gagnent')].map(normaliser) });
+  }
+
   // Intermédiaires
   for (const n of Object.values(det.nodes).filter(x => x.kind === 'interm')) ajouter('intermediaires', n.id, n.label, n.value, 'csbm', {});
 
@@ -290,5 +298,15 @@ export function rechercher(index, requete, limite = 12) {
     if (score >= 0) res.push({ e, score });
   }
   res.sort((a, b) => b.score - a.score || (a.e.niveau - b.e.niveau) || (b.e.montant || 0) - (a.e.montant || 0));
-  return res.slice(0, limite).map(r => r.e);
+  // un même bloc, au même montant, n'est proposé qu'une fois (version 0.94) : l'offreur l'emporte sur sa profession
+  // libérale et sur l'entrée de ses modes de financement ; il garde la meilleure place des trois
+  const cle = e => (e.etat && e.etat.entite && e.montant != null ? e.etat.entite + '|' + e.montant.toFixed(6) : null);
+  const offreurs = new Map(res.filter(r => r.e.type === 'offreurs' && !r.e.etat.selection).map(r => [cle(r.e), r]));
+  const vus = new Set(), sortie = [];
+  for (const r of res) {
+    const k = cle(r.e), o = ['offreurs', 'professions', 'modes'].includes(r.e.type) && !r.e.etat.selection ? offreurs.get(k) : null, x = o || r;
+    if (vus.has(x)) continue;
+    vus.add(x); sortie.push(x.e);
+  }
+  return sortie.slice(0, limite);
 }

@@ -448,6 +448,7 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-table-secteurs th, .hf-table-secteurs td { padding: 4px 5px; border-bottom: 1px solid var(--line); text-align: right; vertical-align: top; }
 .hf-table-secteurs thead th { font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
 .hf-table-secteurs th[scope=row], .hf-table-secteurs thead th:first-child { text-align: left; font-weight: 600; }
+.hf-table-secteurs .hf-secteur-effectif { display: block; font-size: 11px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--muted); }
 .hf-table-secteurs td[colspan] { text-align: left; font-style: italic; }
 .hf-table-secteurs tr.courante { background: var(--accentSoft); }
 .hf-table-secteurs .hf-lien { text-align: left; font-size: inherit; }
@@ -2340,9 +2341,10 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 .hf-fiabilite-etapes { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px 28px; }
 .hf-fiabilite .etape-titre { margin: 0 0 4px; font-weight: 600; }
 .hf-fiabilite ul { list-style: none; margin: 0; padding: 0; }
-.hf-fiabilite li { position: relative; display: grid; grid-template-columns: 38px minmax(0, 1fr) 48px; gap: 8px; align-items: center; padding: 3px 4px; border-radius: 5px; }
+.hf-fiabilite li { position: relative; display: grid; grid-template-columns: 38px minmax(0, 1fr) 92px; gap: 8px; align-items: center; padding: 3px 4px; border-radius: 5px; }
 .hf-fiabilite li.annee-vue { background: var(--accent-soft, rgba(42, 103, 150, .1)); font-weight: 700; }
-.hf-fiabilite .publiee { text-align: right; font-weight: 600; color: var(--officiel); }
+.hf-fiabilite .principale { text-align: right; font-weight: 600; white-space: nowrap; color: var(--officiel); }
+.hf-fiabilite .principale:not(.publie) { color: var(--estime); }
 .hf-fiabilite-barre { display: flex; gap: 2px; height: 14px; }
 .hf-fiabilite-barre .part { flex: 0 1 0; min-width: 3px; border-radius: 2px; }
 .hf-fiabilite-carre { display: inline-block; width: 11px; height: 11px; margin-right: 6px; border-radius: 2px; vertical-align: -1px; }

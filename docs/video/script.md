@@ -47,7 +47,7 @@ Version 0.85 : onze plans, environ deux minutes et quarante secondes. La voix de
 ## Plan 7 : Statuts (fichier `plan-7`)
 
 - Durée de la voix : 16,7 s ; 46 mots.
-- À l’écran : Ouverture du panneau « Légende » ; survol des statuts « Officiel », « Calculé » puis « Estimé » quand la voix les nomme ; survol d’un bloc hachuré (établissements de santé).
+- À l’écran : Ouverture du panneau « Légende » ; survol des statuts « Officiel », « Calculé » puis « Estimé » quand la voix les nomme ; survol d’un bloc hachuré (charges externes).
 
 > Chaque chiffre est qualifié par un statut : officiel quand une source le publie explicitement, calculé quand il a nécessité de recroiser plusieurs chiffres officiels entre eux, et enfin estimé quand il repose sur au moins une hypothèse. Dans ce cas, le bloc est alors hachuré.
 
