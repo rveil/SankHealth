@@ -2,6 +2,21 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.94.0 — 28 décembre 2026
+
+Corrections issues de la revue générale du site, avant le tournage de la vidéo (accord de l’auteur).
+
+- **Comparaison d’années** : dans « Professionnels », la référence porte le nom des rémunérations, et non plus celui de la CSBM, dont elle n’avait pas la croissance ; dans « Établissements », les flux sont colorés comme dans les autres périmètres. La phrase d’accompagnement suit la source de la vue (ONDAM) et ne parle plus de destinations là où il n’y en a pas (ONDAM, DCSi).
+- **ONDAM** : les montants publiés ne sont plus précédés de « ≈ » ; chaque bloc et le financeur affichent leur montant ; le bloc « Soins de ville », partie du sous-objectif du même nom, devient « Honoraires, biologie, transports ».
+- **Bouton « Sources »** : à droite de chaque barre, la part la plus grande, publiée ou estimée, dans sa couleur.
+- **Couleurs et légende** : « Biens et importations » passe au cyan, pour ne plus se confondre avec « Biens médicaux » ; la légende reprend les noms du diagramme.
+- **Explorer** : chercher un métier propose sa rémunération, salariés et libéraux ; un même bloc n’est proposé qu’une fois.
+- **Fiche des médecins** : le tableau par secteur conventionnel tient dans la fiche.
+- **Textes** : fenêtres « i » de la CSBM, de l’ONDAM et des établissements, et deux consignes de la démo, accordés aux dernières versions.
+- **Vidéo** : au plan des statuts, le bloc survolé est de nouveau un bloc hachuré.
+- **Tests** : 1 041.
+- **À valider par l’auteur** : rien pour cette version. Voix des plans 9 et 10 de la vidéo à enregistrer.
+
 ## 0.93.0 — 28 décembre 2026
 
 Chiffres plus fiables, et leur fiabilité dans le bouton « Sources » (demandes de l’auteur).

@@ -62,7 +62,7 @@ export const sensDe = classe => (classe ? classe.replace(/-\d$/, '') : null);
 
 // Flux comparable : aucune de ses extrémités n'est un nœud d'écart de répartition, ni, si les deux années ont la même
 // structure d'emploi (« aval » faux), un intermédiaire ou une destination.
-const OBSERVES = ['financeur', 'acteur', 'mode', 'pathologie', 'grand_poste', 'poste'];
+const OBSERVES = ['financeur', 'acteur', 'mode', 'pathologie', 'grand_poste', 'poste', 'etablissement'];
 const AVAL = ['interm', 'dest'];
 export function fluxObserve(graphe, lien, aval = false) {
   const a = graphe.nodes[lien.a], b = graphe.nodes[lien.b], ok = k => OBSERVES.includes(k) || (aval && AVAL.includes(k));
@@ -119,8 +119,10 @@ export const tauxReference = comparaison => (comparaison ? (comparaison.referenc
 
 // Écarts d'un flux à la référence : sur la période (points) et annuel moyen
 // (points par an).
+// (même clé que src/comparaison.js, cleFlux : en « Établissements », le flux porte son secteur tarifaire)
+const ecartDuFlux = (comparaison, l) => comparaison && comparaison.liens[l.a + '>' + l.b + (l.tarif ? '>' + l.tarif : '')];
 export function pointsDuFlux(comparaison, lien) {
-  const e = comparaison && comparaison.liens[lien.a + '>' + lien.b], t = tauxReference(comparaison);
+  const e = ecartDuFlux(comparaison, lien), t = tauxReference(comparaison);
   return { total: ecartEnPoints(e, t), annuel: ecartAnnuel(e, t, nAnnees(comparaison)), nouveau: estNouveau(e) };
 }
 // Précision entre parenthèses : écart annuel, puis écart sur la période (ou « nouveau »).
@@ -146,7 +148,7 @@ export function descriptionEcartNoeud(comparaison, noeud) {
   return { classe, points: x.total, annuel: x.annuel, nouveau: x.nouveau, pct: e.pct, texte: libelleClasse(classe, comparaison.reference || typeReference(comparaison)) + precision(comparaison, x) };
 }
 export const classeDuFlux = (comparaison, graphe, lien) =>
-  classeEcart(graphe, lien, comparaison && comparaison.liens[lien.a + '>' + lien.b], tauxReference(comparaison), nAnnees(comparaison), !!(comparaison && comparaison.aval));
+  classeEcart(graphe, lien, ecartDuFlux(comparaison, lien), tauxReference(comparaison), nAnnees(comparaison), !!(comparaison && comparaison.aval));
 
 // Libellés des classes selon la référence (type, ou référence de la
 // comparaison avec son nom) : légende, tableau des flux, nom accessible.

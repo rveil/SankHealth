@@ -48,7 +48,7 @@ const O = OKABE_ITO;
 const DALTONISME = {
   '#235e84': O.bleu, '#5a7d96': O.pourpre, '#d2a24c': O.orange, '#4f9e7a': O.vermillon, '#8c7a5b': O.ciel,
   '#15807c': O.vert, '#2f9d96': O.ciel, '#7d5aa0': O.pourpre, '#5d5aa8': '#a85c8a', '#8763a8': O.pourpre, '#9a78bb': '#dba2c3',
-  '#d98a3c': O.orange, '#e0a657': O.jaune, '#e8924a': O.orange, '#c77633': O.vermillon, '#c97a9a': O.pourpre, '#6db3d9': O.ciel,
+  '#d98a3c': O.orange, '#2bb0c9': O.ciel, '#e0a657': O.jaune, '#e8924a': O.orange, '#c77633': O.vermillon, '#c97a9a': O.pourpre, '#6db3d9': O.ciel,
   '#c0533f': O.vermillon, '#2f8f86': O.vert, '#9aa0a6': '#999999',
   '#2b6e9e': O.bleu, '#3a9b5c': O.vert, '#c44a3f': O.vermillon, '#6b7480': '#7a7a7a', '#b8bdc4': '#bbbbbb', '#8d8f93': '#8d8d8d',
 };

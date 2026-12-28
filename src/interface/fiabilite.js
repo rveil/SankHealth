@@ -11,7 +11,14 @@ const ongletMethode = p => ['onglet', p === 'professions' ? 'professionnels' : p
 const Carre = ({ id }) => html`<span class=${'hf-fiabilite-carre ' + id} aria-hidden="true"></span>`;
 const Barre = ({ parts }) => html`<span class="hf-fiabilite-barre" aria-hidden="true">${parts.filter(p => p.valeur > 0).map(p => html`<span key=${p.id} class=${'part ' + p.id} title=${`${p.pourcentage} ${p.libelle}`} style=${{ flexGrow: p.part }}></span>`)}</span>`;
 
-// Barres : une colonne par étape, une ligne par année, part publiée ou calculée à droite. Le contenu de chaque
+// Part écrite à droite d'une barre (version 0.94, demande de l'auteur) : la plus grande des deux, publiée (ou calculée) ou
+// estimée, dans la couleur de la barre.
+function principale(parts) {
+  const [publie, ...estimees] = parts, estime = estimees.reduce((s, p) => s + p.valeur, 0);
+  return publie.valeur >= estime ? { id: 'publie', court: publie.court, pourcentage: publie.pourcentage } : { id: 'annee', court: estimees[0].court, pourcentage: 100 - publie.pourcent + '\u00a0%' };
+}
+
+// Barres : une colonne par étape, une ligne par année. Le contenu de chaque
 // barre est lu en toutes lettres par les lecteurs d'écran.
 export function BarresFiabilite({ app, perimetre, niveau = 3 }) {
   const { modele, donnees } = app.props, l = fiabiliteParAnnee(modele, donnees, perimetre);
@@ -23,7 +30,7 @@ export function BarresFiabilite({ app, perimetre, niveau = 3 }) {
     <div class="hf-fiabilite-etapes">${t[0].map((e, i) => html`<div class="etape" key=${e.id} data-etape=${e.id}>
       ${e.titre ? html`<p class="etape-titre">${e.titre}</p>` : null}
       <ul>${l.map((f, n) => html`<li key=${f.annee} class=${String(f.annee) === String(app.anneeVue()) ? 'annee-vue' : null}>
-        <span class="annee hf-num">${f.annee}</span><${Barre} parts=${t[n][i].parts} /><span class="publiee hf-num" aria-hidden="true">${t[n][i].parts[0].pourcentage}</span>
+        <span class="annee hf-num">${f.annee}</span><${Barre} parts=${t[n][i].parts} />${(({ id, pourcentage, court }) => html`<span class=${'principale hf-num ' + id} aria-hidden="true">${pourcentage} ${court}</span>`)(principale(t[n][i].parts))}
         <span class="hf-invisible">${t[n][i].parts.filter((p, k) => k === 0 || p.valeur > 0).map(p => `${p.pourcentage} ${p.libelle}`).join(', ')}</span>
       </li>`)}</ul>
     </div>`)}</div>

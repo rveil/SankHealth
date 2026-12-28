@@ -63,7 +63,9 @@ test('légende : reflète la vue affichée', () => {
   assert.equal(agregee.estimation, Object.values(grapheAgrege.nodes).some(n => n.prov && n.prov.statut === 'estime'));
   assert.ok(!agregee.sections[1].elements.some(e => e.libelle === 'Optique médicale'), 'optique regroupée en vue agrégée');
   const detaillee = legendeDeLaVue(modele.buildGraph(2023, { perimetre: 'csbm', detailFin: true, detailOff: true, detailDest: true }), modele, 'csbm');
-  assert.ok(detaillee.sections[0].elements.some(e => e.libelle === 'Sécurité sociale'), 'financeurs détaillés');
+  assert.ok(detaillee.sections[0].elements.length > agregee.sections[0].elements.length, 'financeurs détaillés');
+  // mêmes noms que les blocs du diagramme (version 0.94)
+  for (const kind of ['financeur', 'dest']) for (const n of Object.values(grapheAgrege.nodes).filter(x => x.kind === kind)) assert.ok(agregee.sections[kind === 'dest' ? 3 : 0].elements.some(e => e.libelle === n.label), `légende : ${n.label}`);
   assert.ok(detaillee.sections[1].elements.some(e => e.libelle === 'Optique médicale'));
   const ondam = legendeDeLaVue(modele.buildGraph(2023, { perimetre: 'ondam' }), modele, 'ondam');
   assert.deepEqual(ondam.sections.map(s => s.titre), ['Financeurs', 'Postes de dépenses']);
@@ -71,7 +73,7 @@ test('légende : reflète la vue affichée', () => {
   assert.equal(ondam.ecart, Object.values(modele.buildGraph(2023, { perimetre: 'ondam' }).nodes).some(n => n.kind === 'ecart'), 'écart non réparti en vue ONDAM, s’il est présent');
   assert.ok(ondam.ecart, 'écart non rapproché affiché en 2023');
   assert.ok(ondam.sections[1].elements.some(e => e.libelle === 'FIR'));
-  assert.ok(ondam.sections[0].elements.some(e => e.libelle === modele.ONDAM_FINANCEUR.court), 'financeur de la vue ONDAM');
+  assert.ok(ondam.sections[0].elements.some(e => e.libelle === modele.ONDAM_FINANCEUR.libelle), 'financeur de la vue ONDAM');
   const dcsi = legendeDeLaVue(modele.buildGraph(2023, { perimetre: 'dcsi' }), modele, 'dcsi');
   assert.ok(!dcsi.sections.some(s => s.titre === 'Destinations'), 'aval masqué en DCSi');
 });

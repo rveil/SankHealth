@@ -354,7 +354,7 @@
      "jusqua": 14.3
     },
     {
-     "survoler": "[data-noeud=\"fam_etablissements\"]"
+     "survoler": "[data-noeud=\"agg_charges\"]"
     }
    ],
    "texte": "Chaque chiffre est qualifié par un statut : officiel quand une source le publie explicitement, calculé quand il a nécessité de recroiser plusieurs chiffres officiels entre eux, et enfin estimé quand il repose sur au moins une hypothèse. Dans ce cas, le bloc est alors hachuré."

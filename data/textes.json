@@ -452,8 +452,8 @@
         "definition": "Valeur des soins et des biens médicaux consommés en France au cours de l’année pour traiter une perturbation de l’état de santé, quel que soit celui qui les paie : Sécurité sociale, État, organismes complémentaires ou ménages.",
         "usages": "Suivre la dépense de soins et sa croissance, en valeur et en volume ; analyser qui la finance (part de la Sécurité sociale, des complémentaires, reste à charge des ménages) ; comparer les grands postes de soins entre eux (hôpital, ville, médicaments, autres biens médicaux).",
         "comprend": [
-          "les soins hospitaliers, publics et privés",
-          "les soins de ville : médecins, sages-femmes, auxiliaires médicaux, dentistes, laboratoires, cures thermales",
+          "les soins hospitaliers, publics et privés, et les cures thermales",
+          "les soins de ville : médecins, sages-femmes, auxiliaires médicaux, dentistes, laboratoires",
           "les transports de malades",
           "les médicaments et les autres biens médicaux (optique, prothèses, dispositifs)",
           "les dépenses non remboursables par la Sécurité sociale"
@@ -591,10 +591,10 @@
         }
       },
       "etablissements": {
-        "titre": "Établissements — établissements de santé, lits et places",
-        "nature": "Établissements de santé · nombre, capacités et activité (statistique annuelle des établissements de santé)",
+        "titre": "Établissements — financement, capacités et activité des établissements de santé",
+        "nature": "Dépense de soins des établissements de santé (comptes de la santé) · nombre, capacités et activité (statistique annuelle des établissements de santé)",
         "dans_le_diagramme": "De gauche à droite : les financeurs, le secteur tarifaire (ex-DG ou ex-OQN), l’activité et le mode de financement. Les montants sont ceux de la famille « Établissements de santé » de la CSBM. L’activité en volumes (journées, séjours, venues, lits et places) est dans la rubrique « Activité » de cette fenêtre.",
-        "definition": "Établissements de santé de France entière, au sens de la statistique annuelle des établissements de santé (SAE) de la DREES : chaque site géographique compte pour un. La case donne leur nombre et leurs lits et places au 31 décembre de l’année : lits d’hospitalisation complète et places d’hospitalisation partielle en médecine, chirurgie et obstétrique, en soins médicaux et de réadaptation et en psychiatrie, lits de soins de longue durée. Les catégories suivent les trois blocs hospitaliers du diagramme : hôpitaux publics (CHU et CHR, centres hospitaliers) ; privé non lucratif aux tarifs publics, surtout des ESPIC, dont les centres de lutte contre le cancer ; cliniques et autres privés aux tarifs privés. Leurs dépenses se lisent dans le diagramme, en zoomant sur « Établissements de santé ».",
+        "definition": "Le montant est ce que financent la Sécurité sociale, l’État, les organismes complémentaires et les ménages pour les soins des établissements de santé, cures thermales comprises : c’est la famille « Établissements de santé » de la CSBM. Le nombre d’établissements, les lits (hospitalisation complète, soins de longue durée) et les places (hospitalisation partielle), au 31 décembre de l’année, viennent de la statistique annuelle des établissements de santé (SAE) de la DREES : France entière, chaque site géographique compte pour un. Les catégories suivent les trois blocs hospitaliers du diagramme : hôpitaux publics (CHU et CHR, centres hospitaliers) ; privé non lucratif aux tarifs publics, surtout des ESPIC, dont les centres de lutte contre le cancer ; cliniques et autres privés aux tarifs privés.",
         "usages": "Situer les établissements sur le territoire ; comparer leurs capacités et leur activité par catégorie ; rapprocher ces volumes des montants de la famille « Établissements de santé » du diagramme.",
         "comprend": [
           "les établissements publics, privés non lucratifs et privés lucratifs qui répondent à la SAE, y compris les centres de dialyse, d’hospitalisation à domicile ou de santé mentale",
@@ -811,7 +811,7 @@
   "fiabilite": {
     "description": "Fiabilité des chiffres (version 0.93) : barres par année et par étape, et hypothèse principale des estimations de chaque périmètre ; panneau « Sources » de la bande de consigne et rubrique « Sources » des fenêtres « i ». Aucun pourcentage ni montant : ils sont calculés par src/fiabilite.js.",
     "rubrique": "Fiabilité des chiffres, par année",
-    "lecture": "Part des montants du diagramme complet, en euros. À droite : part publiée ou calculée.",
+    "lecture": "Part des montants du diagramme complet, en euros. À droite : la part la plus grande, publiée (ou calculée) ou estimée.",
     "etapes": {
       "csbm": {
         "financement": "Financeurs → Offreurs de soins",
@@ -831,6 +831,7 @@
       "annee": "estimés, données de l’année",
       "autre": "estimés, données d’une autre année"
     },
+    "courts": {"publie": "publiés", "estime": "estimés"},
     "hypothese": "Hypothèse principale",
     "methode": "Voir la méthode",
     "hypotheses": {

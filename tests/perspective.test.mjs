@@ -275,3 +275,14 @@ test('honoraires par professionnel : fiche des spécialistes, à quatre largeurs
     }
   } finally { await env.fermer(); }
 });
+
+test('recherche d’un métier (version 0.94) : sa rémunération est proposée, le même bloc une seule fois', () => {
+  const ix = indexDesEntites(modele, donnees, Y);
+  for (const [q, met, offreur] of [['infirmier', 'met_infirmiers', 'ide'], ['kiné', 'met_kines', 'mk'], ['médecin', 'met_medecins', 'agg_med']]) {
+    const r = rechercher(ix, q);
+    assert.ok(r.slice(0, 3).some(e => e.id === met && e.etat.perimetre === 'professions'), `${q} : ${r.map(e => e.id)}`);
+    assert.equal(r.filter(e => e.etat.entite === offreur && !e.etat.selection).length, 1, `${q} : ${r.map(e => e.id)}`);
+  }
+  assert.equal(rechercher(ix, 'salaire infirmier')[0].id, 'met_infirmiers');
+  assert.equal(ix.find(e => e.id === 'met_infirmiers').montant, modele.buildGraph(Y, { perimetre: 'professions' }).nodes.met_infirmiers.value);
+});

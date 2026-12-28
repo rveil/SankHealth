@@ -61,7 +61,7 @@
             "detailler": true
           },
           "cible": "couleur-amont",
-          "commande": "Le menu « Couleur des flux » ; sur « Amont », chaque flux prend la couleur de celui qui paie.",
+          "commande": "Le menu « Couleur des flux » ; sur « Amont », chaque flux prend la couleur du bloc d’où il part.",
           "texte": "La Sécurité sociale, l’État et les collectivités financent {secu} de la CSBM ({secu_part}), les organismes complémentaires {amc} ({amc_part}) et les ménages {menages} ({menages_part}), c’est-à-dire le reste à charge. La Sécurité sociale est ici décomposée en régimes ; le régime général finance l’essentiel ({amo_rg})."
         },
         {
@@ -99,7 +99,7 @@
             "perimetre": "ondam"
           },
           "cible": "perimetre-ondam",
-          "commande": "Les quatre cases « CSBM », « ONDAM », « DCSi » et « Pathologies » changent de périmètre, comme celle des professionnels.",
+          "commande": "Les six cases « CSBM », « ONDAM », « DCSi », « Pathologies », « Professionnels » et « Établissements » changent de périmètre.",
           "liens": [
             {
               "texte": "Écarts et incohérences",

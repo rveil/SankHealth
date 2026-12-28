@@ -22,9 +22,9 @@
     {"id": "salaires", "libelle": "Salaires", "couleur": "#2b6e9e", "ordre": 0},
     {"id": "revenus", "libelle": "Revenus libéraux", "couleur": "#3a9b5c", "ordre": 1},
     {"id": "charges", "libelle": "Charges externes", "couleur": "#c44a3f", "ordre": 2},
-    {"id": "biens", "libelle": "Biens et importations", "couleur": "#d98a3c", "ordre": 3},
-    {"id": "prelevements", "libelle": "Prélèvements", "couleur": "#6b7480", "ordre": 4},
-    {"id": "autres", "libelle": "Autres", "couleur": "#b8bdc4", "ordre": 5},
+    {"id": "biens", "libelle": "Biens et importations", "couleur": "#2bb0c9", "ordre": 3},
+    {"id": "prelevements", "libelle": "Prélèvements obligatoires", "couleur": "#6b7480", "ordre": 4},
+    {"id": "autres", "libelle": "Amortissements, résultat", "couleur": "#b8bdc4", "ordre": 5},
     {"id": "ecart", "libelle": "Écarts de répartition", "couleur": "#8d8f93", "ordre": 6},
     {"id": "metiers", "libelle": "Métiers", "couleur": "#5a5fa8", "ordre": 7}
   ],
@@ -42,7 +42,7 @@
     "perimetres": ["csbm", "dcsi", "ondam", "professions"],
     "familles": [
       {"id": "fam_etablissements", "libelle": "Établissements de santé", "court": "Établissements", "couleur": "#15807c", "blocs": ["agg_es_pub", "agg_espic", "agg_es_priv"]},
-      {"id": "fam_ville", "libelle": "Soins de ville", "court": "Ville", "couleur": "#7d5aa0", "blocs": ["agg_med", "agg_paramed", "agg_exercice_coordonne", "agg_biologie", "agg_transport", "ecart_ondam_so_ville_reste"]},
+      {"id": "fam_ville", "libelle": "Soins de ville", "court": "Ville", "libelle_ondam": "Honoraires, biologie, transports", "court_ondam": "Honoraires et autres", "couleur": "#7d5aa0", "blocs": ["agg_med", "agg_paramed", "agg_exercice_coordonne", "agg_biologie", "agg_transport", "ecart_ondam_so_ville_reste"]},
       {"id": "fam_biens", "libelle": "Biens médicaux", "court": "Biens médicaux", "couleur": "#d98a3c", "blocs": ["agg_pharma", "agg_biens"]}
     ]
   },
@@ -140,7 +140,7 @@
       "id": "ondam",
       "libelle": "ONDAM",
       "nom_complet": "Objectif national de dépenses d’assurance maladie",
-      "note": "ONDAM réalisé ({montant} en {annee}, constat de la Commission des comptes de la sécurité sociale), par sous-objectif : soins de ville, établissements de santé, médico-social, FIR, autres prises en charge. Financé par les régimes obligatoires d’assurance maladie ; à l’intérieur d’un sous-objectif, les postes sont mesurés par la CSBM (indemnités journalières : montant publié ; accords des maisons de santé et des CPTS : montant dû au titre de l’exercice) et l’écart avec le sous-objectif est affiché à part, sans être réparti ; aval masqué.",
+      "note": "ONDAM réalisé ({montant} en {annee}, constat de la Commission des comptes de la sécurité sociale), par sous-objectif : soins de ville, établissements de santé, médico-social, FIR, autres prises en charge. Financé par les régimes obligatoires d’assurance maladie ; à l’intérieur d’un sous-objectif, les soins de ville sont repris du détail publié par la Commission des comptes, le partage entre établissements publics et privés est estimé d’après les comptes de la santé, et l’écart avec le sous-objectif est affiché à part, sans être réparti ; aval masqué.",
       "sous_titre": "Dépenses réalisées des régimes obligatoires d’assurance maladie, par sous-objectif.",
       "indicateur": "Réalisé (constat CCSS)"
     },
