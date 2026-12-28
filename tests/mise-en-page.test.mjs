@@ -79,7 +79,7 @@ test('vues « Pathologies » et « Établissements » : aucune colonne hors du d
   for (const [perimetre, V, positions, pasNoeuds] of vues) for (const q of ['', '&detail=fin', ...V.ids().map(id => '&isoler=1&entite=' + id)]) {
     const { graphe } = grapheDeLaVue(M, lireEtat('perimetre=' + perimetre + q, M));
     for (const h of [440, 520, 590, 770]) {
-      const blocs = Object.values(computeGraph(graphe, { w: 1028, h, padY: 26, nodeW: 13, gap: 4, padL: 24, padR: 300, positions, pasNoeuds }, {}, M.GROUPS).nodes);
+      const blocs = Object.values(computeGraph(graphe, { w: 1028, h, padY: 26, nodeW: 13, gap: 4, padL: 24, padR: 300, positions, pasNoeuds, dansLeCadre: true }, {}, M.GROUPS).nodes);
       const haut = Math.min(...blocs.map(n => n.y)), bas = Math.max(...blocs.map(n => n.y + n.h));
       assert.ok(haut >= 26 - 0.01 && bas <= h - 26 + 0.01, `${perimetre}${q}, ${h} : de ${haut.toFixed(0)} à ${bas.toFixed(0)}`);
     }

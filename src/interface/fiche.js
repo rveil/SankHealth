@@ -35,7 +35,7 @@ import { SituationFinanciere } from './situation-financiere.js';
 import { Panneau } from './panneau.js';
 import { PRORATA } from '../filtres.js';
 import { encreSur } from './contraste.js';
-import { titreDesModes, zoomUtile } from '../navigation.js';
+import { zoomUtile } from '../navigation.js';
 import { estOrganisme, decomposerEntite, idEntiteOrganisme } from '../organismes.js';
 import { ParOrganisme, BlocOrganisme, contenuFicheOrganisme } from './organismes.js';
 import { verificationsDuBloc, regrouperVerifications } from '../sources-methodes.js';
@@ -141,10 +141,10 @@ export function contenuFiche(app, id) {
   // composante d'un financeur (régime, AME, famille de complémentaires…)
   const finInfo = financeurDuNoeud(app, n);
   if (finInfo) { nature = finInfo.nature; role = finInfo.role; }
-  // mode de paiement (colonne des modes de la vue isolée d'un offreur)
+  // mode de financement (colonne des modes de la vue isolée d'un offreur)
   const modeInfo = modeDuNoeud(app, n);
   if (modeInfo) nature = modeInfo.nature;
-  // offreur : ses modes de paiement de l'année, ou la lacune qui en tient lieu
+  // offreur : ses modes de financement de l'année, ou la lacune qui en tient lieu
   const modes = modeInfo ? null : modesDeLOffreur(app, n.id);
   // médecins libéraux par secteur conventionnel (version 0.53.0) : bande, ou bloc ventilable
   const secteurs = secteursDuNoeud(app, n);
@@ -325,18 +325,18 @@ function financeurDuNoeud(app, n) {
   };
 }
 
-// Mode de paiement (src/remunerations.js) : nature et méthode ; null pour un autre nœud.
+// Mode de financement (src/remunerations.js) : nature et méthode ; null pour un autre nœud.
 function modeDuNoeud(app, n) {
   const { modele } = app.props, MO = modele.MODES;
   if (!MO || !MO.estMode(n.id)) return null;
   const m = MO.mode(n.id), parent = modele.NIVEAUX ? modele.NIVEAUX.libelleDe(m.parent) : m.parent;
   return {
-    nature: `${titreDesModes(modele, m.parent).singulier} · ${parent}`,
+    nature: `Mode de financement · ${parent}`,
     methode: m.financement.methode + ` Référence : ${m.financement.reference}`,
   };
 }
 
-// Modes de paiement d'un offreur (ou d'une famille d'un seul offreur) pour
+// Modes de financement d'un offreur (ou d'une famille d'un seul offreur) pour
 // l'année : { lignes, total, source } ; ou { lacune } ; null si sans objet.
 function modesDeLOffreur(app, id) {
   const { modele } = app.props, S = app.state, MO = modele.MODES;
@@ -351,7 +351,7 @@ function modesDeLOffreur(app, id) {
   const g = MO.groupe(o), e = g && g.ecart_champ;
   const ecart = e ? `Écart de champ (${e.annee}) : ${fmt(e.valeurs.source)} de financements de l’Assurance maladie au secteur ex-DG dans le champ de l’ONDAM (annexe 6 du PLFSS 2026, cliniques déduites), contre ${fmt(e.valeurs.noeud)} de financement par la Sécurité sociale des hôpitaux publics et des ESPIC dans les comptes de la santé, soit ${fmtEcart(e.valeurs.ecart)} ; l’écart est affiché, non réparti : seules les parts des modes sont appliquées.${e.explication ? ' ' + e.explication.methode : ''}` : null;
   return {
-    offreur: o, titre: titreDesModes(modele, o).titre, total, source: liste[0].source, ecart, libelleGroupe: g.libelle,
+    offreur: o, total, source: liste[0].source, ecart, libelleGroupe: g.libelle,
     lignes: liste.filter(m => m.valeur > 1e-9).map(m => ({ id: m.id, libelle: m.libelle, valeur: m.valeur < 0.1 ? fmtPrecis(m.valeur) : fmt(m.valeur), part: pct(m.valeur, total), statut: m.prov.statut, coordonne: !!m.exercice_coordonne })),
   };
 }
@@ -426,18 +426,24 @@ function ficheDuPerimetre(app, p) {
 // src/pathologies-vue.js, couleurs des lignes prises aux nœuds.
 function fichePathologie(app, id) {
   const { modele, donnees } = app.props, S = app.state, V = modele.PATHOLOGIES;
-  const n = (app.graph && app.graph.nodes[id]) || V.noeudDe(id, S.year);
+  const n0 = V.noeudDe(id, S.year), n = (app.graph && app.graph.nodes[id]) || n0;
   const f = contenuFichePathologie(modele, donnees, id, S.year, app.nodeColor(n));
   if (!f) return null;
   const couleurDe = x => (x ? app.nodeColor((app.graph && app.graph.nodes[x]) || V.noeudDe(x, S.year)) : '#999');
-  return { ...f, flux: f.flux.map(l => ({ ...l, couleur: couleurDe(l.id) })) };
+  return { ...f, vueFiltree: montantFiltre(app, id, n0.value), flux: f.flux.map(l => ({ ...l, couleur: couleurDe(l.id) })) };
+}
+// Fiches des vues à part (version 0.91) : elles décrivent le bloc entier ; avec un filtre, son montant dans la vue, s'il diffère.
+function montantFiltre(app, id, entier) {
+  const n = app.vue && app.vue.filtres.vue.length && app.graph && app.graph.nodes[id];
+  return n && Math.abs(n.value - entier) > 1e-6 ? `Dans la vue filtrée\u00a0: ${fmt(n.value)}` : null;
 }
 
 // Fiche d'un bloc du périmètre « Établissements » : contenu de src/etablissements-vue.js, couleurs du dessin.
 function ficheEtablissements(app, id) {
   const { modele, donnees } = app.props, S = app.state, E = modele.ETABLISSEMENTS;
   const couleurDe = x => { const n = (app.graph && app.graph.nodes[x]) || E.noeudDe(x, S.year); return n ? app.nodeColor(n) : '#999'; };
-  return contenuFicheEtablissements(modele, donnees, id, S.year, couleurDe);
+  const f = contenuFicheEtablissements(modele, donnees, id, S.year, couleurDe), n0 = E.noeudDe(id, S.year);
+  return f && { ...f, vueFiltree: montantFiltre(app, id, n0.value) };
 }
 
 function gabaritPerimetre(perim, Y, annee, modele) {
@@ -774,7 +780,8 @@ export function Fiche({ fiche, fermer, app, filtre = null, repliee = false, depl
         </div>
         <div class="chiffres">
           <div><div class="chiffre-libelle">${fiche.montantLibelle}</div><div class="chiffre montant hf-num">${fiche.montant}</div>
-            ${fiche.fourchette ? html`<div class="chiffre-fourchette hf-num">${fiche.fourchette}</div>` : null}</div>
+            ${fiche.fourchette ? html`<div class="chiffre-fourchette hf-num">${fiche.fourchette}</div>` : null}
+            ${fiche.vueFiltree ? html`<div class="chiffre-fourchette hf-num" data-vue-filtree="">${fiche.vueFiltree}</div>` : null}</div>
           <div><div class="chiffre-libelle">${fiche.partLibelle}</div><div class="chiffre hf-num">${fiche.part}</div>
             ${fiche.partCsbm ? html`<div class="chiffre-fourchette hf-num" data-part-csbm="">${fiche.partCsbm}</div>` : null}</div>
         </div>
@@ -980,14 +987,14 @@ export function Effectifs({ e, sources }) {
   </div>`;
 }
 
-// Rubrique « Modes de paiement » de la fiche d'un offreur.
+// Rubrique « Modes de financement » de la fiche d'un offreur.
 function ModesRemuneration({ m, app }) {
   if (m.lacune) return html`<div class="hf-modes">
-    <div class="rubrique">Modes de paiement</div>
+    <div class="rubrique">Modes de financement</div>
     <p class="hf-perspective-note">Non ventilés dans les sources consultées. ${m.lacune}</p>
   </div>`;
   return html`<div class="hf-modes">
-    <div class="rubrique">${m.titre} · ${app.state.year}</div>
+    <div class="rubrique">Modes de financement · ${app.state.year}</div>
     ${m.ecart ? html`<p class="hf-perspective-note">${m.ecart}</p>` : null}
     <div class="flux">
       ${m.lignes.map((l, i) => html`<div class=${'flux-ligne' + (i >= 3 ? ' hf-impression-masque' : '')} data-mode=${l.id}>

@@ -240,7 +240,8 @@ export function creerPathologies(p) {
   // Graphe de la vue. zoom : bloc zoomé (null : vue d'ensemble) ; detail (version 0.80.0, titre
   // de la colonne des groupes) : hors zoom, chaque groupe de premier niveau cède la place à ses
   // enfants (sommes exactes : un groupe est la somme de ses enfants).
-  function graphe(anneeDemandee, { zoom = null, detail = false } = {}) {
+  // filtres (version 0.91, src/filtres-vues.js) : { patho, poste }, un groupe et un grand poste ou un poste.
+  function graphe(anneeDemandee, { zoom = null, detail = false, filtres = {} } = {}) {
     const a = annee(anneeDemandee);
     const totalCarto = montantGroupe(p, total, a);
     const nodes = {}, links = [];
@@ -251,9 +252,16 @@ export function creerPathologies(p) {
     // groupes de la première colonne
     let lignes;
     if (estGroupe(zoom)) lignes = (aEnfants(zoom) ? enfants(p, zoom) : [groupes[zoom]]).map(g => g.id);
+    else if (filtres.patho) lignes = (detail && aEnfants(filtres.patho) ? enfants(p, filtres.patho) : [groupes[filtres.patho]]).map(g => g.id);
     else lignes = groupesAffiches(p).flatMap(g => (detail && aEnfants(g.id) ? enfants(p, g.id) : [g])).map(g => g.id);
-    // postes retenus (zoom sur un grand poste ou un poste)
-    const garder = x => (estGrandPoste(zoom) ? PREFIXE_GRAND_POSTE + x.grand_poste === zoom : estPoste(zoom) ? PREFIXE_POSTE + x.id === zoom : true);
+    // zoom sur un groupe et filtre sur un autre niveau du même : le plus fin des deux
+    if (estGroupe(zoom) && filtres.patho) {
+      const dans = lignes.filter(id => lignee(p, id).includes(filtres.patho));
+      lignes = dans.length ? dans : lignee(p, filtres.patho).includes(zoom) ? [filtres.patho] : [];
+    }
+    // postes retenus (zoom ou filtre sur un grand poste ou un poste)
+    const passe = (x, id) => (estGrandPoste(id) ? PREFIXE_GRAND_POSTE + x.grand_poste === id : estPoste(id) ? PREFIXE_POSTE + x.id === id : true);
+    const garder = x => passe(x, zoom) && passe(x, filtres.poste);
     const retenus = p.postes.filter(garder);
     const parPoste = Object.fromEntries(lignes.map(id => [id, montantsParPoste(p, id, a)]));
     const valeurGroupe = id => retenus.reduce((t, x) => t + parPoste[id][x.id], 0);
@@ -281,8 +289,9 @@ export function creerPathologies(p) {
       noeud(id, 2, 'poste', v, i, { grand_poste: x.grand_poste, color: couleurPoste(x) });
       links.push({ a: PREFIXE_GRAND_POSTE + x.grand_poste, b: id, value: v, financeur: null, group: null, kind: 'pathologie', grand_poste: x.grand_poste, prov });
     });
+    const restreint = !!(zoom || filtres.patho || filtres.poste);
     const totalVue = presents.reduce((t, id) => t + nodes[id].value, 0);
-    return { nodes, links, year: a, total: zoom ? totalVue : totalCarto, totalPerimetre: totalCarto, filtre: !!zoom, pathologies: true };
+    return { nodes, links, year: a, total: restreint ? totalVue : totalCarto, totalPerimetre: totalCarto, filtre: restreint, pathologies: true };
   }
 
   // Nœud d'un bloc pour la fiche et le fil d'Ariane, même s'il n'est pas dessiné
@@ -300,6 +309,10 @@ export function creerPathologies(p) {
 
   return {
     donnees: p, estNoeud, estGroupe, estGrandPoste, estPoste, libelleDe, courtDe, chemin, aEnfants, grandPosteDe, ids, annee,
+    // filtres (src/filtres-vues.js) : groupes › sous-groupes ; grands postes › postes
+    colonneDeFiltre: id => (estGroupe(id) ? 'patho' : estGrandPoste(id) || estPoste(id) ? 'poste' : null),
+    racinesDeFiltre: cle => (cle === 'patho' ? groupesAffiches(p).map(g => g.id) : Object.keys(grands)),
+    enfantsDeFiltre: id => (estGroupe(id) ? enfants(p, id).map(g => g.id) : estGrandPoste(id) ? p.postes.filter(x => x.grand_poste === grands[id].id).map(x => PREFIXE_POSTE + x.id) : []),
     annees: () => anneesPathologies(p), graphe, noeudDe, poste: id => postes[id] || null, grandPoste: id => grands[id] || null, groupe: id => groupes[id] || null,
   };
 }

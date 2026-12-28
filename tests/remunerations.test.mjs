@@ -1,4 +1,4 @@
-// Modes de paiement (versions 0.15.0, 0.16.0 et 0.19.0) : transcription des
+// Modes de financement (versions 0.15.0, 0.16.0 et 0.19.0) : transcription des
 // valeurs dans l'extrait de l'ouvrage des comptes de la santé et dans celui de
 // l'annexe 6 du PLFSS 2026, structure du secteur ex-DG, données servies identiques à
 // l'import, conservation des sommes (toutes années, CSBM et DCSi, financeurs
@@ -131,7 +131,7 @@ test('données servies identiques à l’import ; source au registre', () => {
   const { groupes, lacunes } = construire(lireExtrait(), donnees.consommation);
   assert.deepEqual(donnees.consommation.modes_remuneration, { groupes, lacunes });
   const s = donnees.sources.sources.drees_cns_2026_ouvrage;
-  // modes de paiement contrôlés le 7 décembre 2026 ; l'ouvrage a pu être consulté de nouveau depuis
+  // modes de financement contrôlés le 7 décembre 2026 ; l'ouvrage a pu être consulté de nouveau depuis
   assert.ok(s && s.url && datesConsultation(s).includes('2026-12-07'));
 });
 
@@ -238,7 +238,7 @@ test('insertion des modes : sommes conservées, toutes années, CSBM et DCSi, fi
   }
 });
 
-test('vues isolées : offreur, famille d’un seul offreur et mode, par mode de paiement ; pas de modes pour un membre', () => {
+test('vues isolées : offreur, famille d’un seul offreur et mode, par mode de financement ; pas de modes pour un membre', () => {
   const total = g => somme(Object.values(g.nodes).filter(n => n.col === 0).map(n => n.value));
   for (const a of [2021, 2025]) {
     for (const [entite, offreur] of [['mg', 'mg'], ['agg_pharma', 'pharmacies'], ['cliniques', 'cliniques'], ['chu_chr', 'chu_chr'], ['agg_espic', 'espic'], ['mode.ch.migac', 'ch'], ['mode.mg.fmt', 'mg'], ['mode.transports.garde', 'transports']]) {
@@ -292,7 +292,7 @@ test('recherche : Asalée, ROSP, GHS mènent aux modes, ACI, MSP, CPTS aux struc
   }
   for (const s of donnees.recherche.synonymes) for (const id of [].concat(s.entites)) if (id.startsWith('mode.')) assert.ok(MO.estMode(id), id);
   const e = index.find(x => x.id === 'mode.mg.fmt');
-  // un mode est sélectionné dans le zoom de son offreur, par mode de paiement
+  // un mode est sélectionné dans le zoom de son offreur, par mode de financement
   assert.equal(ecrireEtat({ ...lireEtat('', modele), ...e.etat }, modele), 'entite=mg&isoler=1&modes=1&selection=mode.mg.fmt');
   // les lignes « Structures territoriales » ne sont plus des modes des médecins
   for (const o of ['mg', 'ms']) assert.ok(!MO.estMode(`mode.${o}.structures`), o);
@@ -312,7 +312,7 @@ test('navigateur : commande, colonne des modes, fiche, téléphone, accessibilit
     await t.test('page d’arrivée sans colonne des modes', async () => {
       assert.equal(await page.locator('[data-col="0.5"]').count(), 0);
     });
-    await t.test('en-tête « Modes de paiement » : grisé, puis actif sur un offreur qui en a ; il insère la colonne, l’adresse la porte ; jamais d’office', async () => {
+    await t.test('en-tête « Modes de financement » : grisé, puis actif sur un offreur qui en a ; il insère la colonne, l’adresse la porte ; jamais d’office', async () => {
       const entete = page.locator('[data-entete="modes"]');
       assert.equal(await entete.count(), 0, 'vue d’ensemble : masqué (version 0.71.0)');
       await page.goto(env.adresse + '?entite=mg');
@@ -335,7 +335,7 @@ test('navigateur : commande, colonne des modes, fiche, téléphone, accessibilit
       assert.equal(await entete.getAttribute('aria-pressed'), 'true');
       // libellé complet ou réduit selon la place (« PAIEMENT ») ; nom accessible complet
       assert.match(await entete.locator('text').textContent(), /PAIEMENT/);
-      assert.equal(await entete.getAttribute('aria-label'), 'Modes de paiement');
+      assert.equal(await entete.getAttribute('aria-label'), 'Modes de financement');
       // au clavier : Entrée retire la colonne, à nouveau l'insère
       await entete.focus();
       await page.keyboard.press('Enter');
@@ -349,7 +349,7 @@ test('navigateur : commande, colonne des modes, fiche, téléphone, accessibilit
       await fiche.waitFor();
       assert.match(page.url(), /entite=mg&isoler=1&modes=1&selection=mode\.mg\.protocoles/, 'le mode est sélectionné dans le zoom');
       assert.match(await fiche.textContent(), /Asalée|protocoles de coopération/i);
-      assert.match(await fiche.textContent(), /Mode de paiement/i);
+      assert.match(await fiche.textContent(), /Mode de financement/i);
       // pointeur hors du diagramme, fin des transitions d'opacité
       await page.mouse.move(2, 2);
       await page.waitForTimeout(400);

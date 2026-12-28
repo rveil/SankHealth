@@ -1,6 +1,6 @@
-// Captures d'écran des modes de paiement (version 0.15.0), pour la revue :
-// vue isolée par mode de paiement (ordinateur et téléphone), fiche d'un
-// mode, fiche d'un offreur avec la rubrique « Modes de paiement » ;
+// Captures d'écran des modes de financement (version 0.15.0), pour la revue :
+// vue isolée par mode de financement (ordinateur et téléphone), fiche d'un
+// mode, fiche d'un offreur avec la rubrique « Modes de financement » ;
 // hôpitaux publics (version 0.16.0).
 // Nécessite Playwright et Chromium (non fournis par le dépôt).
 //

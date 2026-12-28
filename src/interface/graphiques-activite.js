@@ -65,7 +65,7 @@ function Parts({ v, textes }) {
   const message = { annee: v.annee, activite: v.max.libelle, part: pc(v.max.partOqn), activite_min: v.min.libelle, part_min: pc(v.min.partOqn), unite: u.nom };
   const absentes = v.absentes.length ? ' ' + gabarit(textes.absentes, { activites: v.absentes.map(a => a.libelle).join(', '), annee: v.annee }) : '';
   return html`<${Figure} id=${id} classe="hf-g-activite" titre=${gabarit(textes.titre, message)} statut=${v.statut} lecture=${gabarit(textes.lecture, message)}
-    avant=${legende(v)} dessin=${dessin} note=${`${u.titre}${NB}: ${u.description.charAt(0).toLowerCase() + u.description.slice(1)}${absentes}${ruptures(v)}`}
+    avant=${legende(v)} dessin=${dessin} note=${`${u.titre}. ${u.description}${absentes}${ruptures(v)}`}
     tableau=${{ entetes: [u.libelle, ...v.categories.map(c => c.libelle), 'Total'], lignes: v.activites.map(a => [a.libelle, ...a.parts.map(p => `${fmtEntier(p.valeur)} (${pc(p.part)})`), fmtEntier(a.total)]) }} />`;
 }
 

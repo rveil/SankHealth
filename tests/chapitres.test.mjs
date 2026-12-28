@@ -69,7 +69,7 @@ test('limites : regroupement par chapitre lu dans textes.json, chaque point une 
   assert.deepEqual(c.map(x => x.points.map(p => p.titre)), [
     ['Chiffres officiels et estimations', 'Sources', 'Années et révisions', 'Usage'],
     ['ONDAM et DCSi', 'Vue Pathologies et bandeau', 'Niveaux des financeurs'],
-    ['Emploi des ressources', 'Filtres', 'Modes de paiement', 'Médecins par secteur conventionnel', 'Structures d’exercice coordonné', 'Lecture par organisme'],
+    ['Emploi des ressources', 'Filtres', 'Modes de financement', 'Médecins par secteur conventionnel', 'Structures d’exercice coordonné', 'Lecture par organisme'],
     ['Comparaison d’années', 'Évolution des montants', 'Mise en perspective', 'Revalorisations tarifaires'],
   ]);
   assert.equal(c.reduce((n, x) => n + x.points.length, 0), L.points.length);

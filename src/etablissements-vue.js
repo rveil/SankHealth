@@ -24,8 +24,8 @@ export function bandeauEtablissements(modele, annee) {
   return { perimetre: PERIMETRE, titre: perim.libelle + ' — ' + perim.nom_complet, note: perim.note.replace('{montant}', fmt(total)).replace('{annee}', annee).replace('{part}', part), part };
 }
 
-const NATURES = { financeur: 'Financeur', tarif: 'Secteur tarifaire', activite: 'Activité', regle: 'Règle de paiement' };
-const TITRES = { financeur: 'Qui paie', tarif: 'Par secteur tarifaire', activite: 'Par activité', regle: 'Par règle de paiement' };
+const NATURES = { financeur: 'Financeur', tarif: 'Secteur tarifaire', activite: 'Activité', regle: 'Mode de financement' };
+const TITRES = { financeur: 'Qui paie', tarif: 'Par secteur tarifaire', activite: 'Par activité', regle: 'Par mode de financement' };
 const ligne = (id, libelle, texte, statut, extra = {}) => ({ id, libelle, texte, statut, ...extra });
 
 // Contenu de la fiche d'un bloc, au format du composant Fiche (src/interface/fiche.js).
@@ -50,7 +50,7 @@ export function contenuFicheEtablissements(modele, donnees, id, annee, couleurDe
     perspective: { lignes: [ligne('evolution', `Évolution ${d.annee}-${f.annee}`, `${fmtEcart(f.valeur - d.valeur)} (${pctEcart(f.valeur / d.valeur - 1)}), en euros courants${f.provisoire ? ` ; ${f.annee} provisoire` : ''}`, estime ? 'estime' : 'calcule',
       { serie, statutSerie: x.prov.statut, indices: indicesPrix(donnees) })], financeurs: null, manques: null, tableau: null, bloc: null },
     methodeEntete: 'Méthode :',
-    methode: `${L.some(l => l.tarif === 'tar.ex_dg') ? 'Secteur ex-DG : structure des financements 2024 de l’Assurance maladie (annexe 6 du projet de loi de financement de la sécurité sociale), appliquée à toutes les années ; l’évolution d’une activité ou d’une règle y suit donc celle du total du secteur. ' : ''}${L.some(l => l.tarif === 'tar.ex_oqn') ? 'Secteur ex-OQN : montants publiés par la DREES dans les comptes de la santé, partagés entre financeurs. ' : ''}Modes de paiement réunis dans ce bloc : ${[...new Set(methodes.map(m => m.libelle.charAt(0).toLowerCase() + m.libelle.slice(1)))].join(' ; ')}.`,
+    methode: `${L.some(l => l.tarif === 'tar.ex_dg') ? 'Secteur ex-DG : structure des financements 2024 de l’Assurance maladie (annexe 6 du projet de loi de financement de la sécurité sociale), appliquée à toutes les années ; l’évolution d’une activité ou d’un mode y suit donc celle du total du secteur. ' : ''}${L.some(l => l.tarif === 'tar.ex_oqn') ? 'Secteur ex-OQN : montants publiés par la DREES dans les comptes de la santé, partagés entre financeurs. ' : ''}Ce bloc réunit : ${[...new Set(methodes.map(m => m.libelle.charAt(0).toLowerCase() + m.libelle.slice(1)))].join(' ; ')}.`,
     precautions: [], flux: [], fluxTitre: '', sources: sources(donnees), verifications: [], ecartsSignales: [], questions: [], ecarts: null,
   };
 }

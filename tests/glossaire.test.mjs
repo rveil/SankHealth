@@ -174,7 +174,7 @@ test('glossaire : tout sigle employé dans les textes affichés a son entrée (l
     assert.ok(formes.has(s), `${s} sans entrée`);
   }
   for (const t of ['reste à charge', 'dépassement d’honoraires', 'secteur 1', 'secteur 2', 'ticket modérateur', 'forfait', 'tarif conventionnel', 'euros courants', 'millésime', 'objectif voté', 'sous-objectif', 'soins de longue durée', 'prestations en espèces', 'importations',
-    'officiel (statut)', 'calculé (statut)', 'estimé (statut)', 'non contrôlé', 'périmètre', 'vue', 'bloc', 'flux', 'colonne', 'aval', 'intermédiaires', 'modes de paiement', 'prorata', 'écart non réparti', 'référence de comparaison', 'classes de couleur', 'zoom', 'filtre', 'fil d’Ariane', 'fiche']) {
+    'officiel (statut)', 'calculé (statut)', 'estimé (statut)', 'non contrôlé', 'périmètre', 'vue', 'bloc', 'flux', 'colonne', 'aval', 'intermédiaires', 'modes de financement', 'prorata', 'écart non réparti', 'référence de comparaison', 'classes de couleur', 'zoom', 'filtre', 'fil d’Ariane', 'fiche']) {
     assert.ok(G.entrees.some(e => e.terme === t), `« ${t} » sans entrée`);
   }
   // les exclusions servent encore

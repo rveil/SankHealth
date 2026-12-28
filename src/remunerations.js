@@ -1,4 +1,4 @@
-// Modes de paiement des offreurs de soins (version 0.15.0).
+// Modes de financement des offreurs de soins (version 0.15.0).
 //
 // Dans la vue isolée d'un offreur (type d'offreur de niveau 1, ou famille qui
 // n'en compte qu'un), la commande « Par mode de
@@ -71,11 +71,11 @@ export function creerModes(donnees, M, N) {
     if (membres.length !== g.offreurs.length) continue;
     const gabarits = g.modes || GROUPES[membres[0]].modes.map(m => ({ id: m.id, libelle: m.libelle, court: m.court, groupe: m.groupe, description: m.description, de: [m.id] }));
     const parOffreur = {};
-    // un mode qui est une activité (établissements) prend son nom et sa définition au périmètre « Établissements » :
+    // un mode de l'ensemble des établissements prend son nom et sa définition au périmètre « Établissements » :
     // un seul texte pour les deux vues (décision de l'auteur, 0.90)
-    const activites = ((donnees.nomenclature.etablissements_flux || {}).activites) || [];
-    const modes = gabarits.map(({ de, activite, ...g0 }) => {
-      const x = activite ? activites.find(y => y.id === activite) : null, m = x ? { ...g0, libelle: x.libelle, court: x.court, description: x.definition } : g0;
+    const regles = ((donnees.nomenclature.etablissements_flux || {}).regles) || [];
+    const modes = gabarits.map(({ de, regle, ...g0 }) => {
+      const x = regle ? regles.find(y => y.id === regle) : null, m = x ? { ...g0, libelle: x.libelle, court: x.court, description: x.definition } : g0;
       const sources = membres.flatMap(o => GROUPES[o].modes.filter(x => de.includes(x.id)).map(x => ({ o, x })));
       for (const { o, x } of sources) (parOffreur[o] = parOffreur[o] || {})[x.id] = m.id;
       const annees = Object.keys(sources[0].x.financement.par_annee);
@@ -88,7 +88,7 @@ export function creerModes(donnees, M, N) {
         methode: g.methode,
       } };
     });
-    GROUPES[g.entite] = { offreur: g.entite, libelle: g.libelle, titre: g.titre || null, singulier: g.singulier || null, reference: modes[0].financement.reference, modes, commun: true, ecart_champ: (GROUPES[membres[0]] || {}).ecart_champ };
+    GROUPES[g.entite] = { offreur: g.entite, libelle: g.libelle, reference: modes[0].financement.reference, modes, commun: true, ecart_champ: (GROUPES[membres[0]] || {}).ecart_champ };
     COMMUNS[g.entite] = { offreurs: membres, parOffreur };
     modes.forEach((m, i) => { const id = PREFIXE_MODE + g.entite + '.' + m.id; MODES[id] = { ...m, id, cle: m.id, parent: g.entite, rang: i }; });
   }
@@ -228,7 +228,6 @@ export function creerModes(donnees, M, N) {
       };
     });
     graphe.modes = offreurId;
-    if (GROUPES[offreurId].titre) graphe.titreModes = GROUPES[offreurId].titre;
     return graphe;
   }
 

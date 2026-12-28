@@ -35,11 +35,11 @@ export function comparer(modele, g, e, ref) {
   // références de couleur (version 0.72.0, règle de l'auteur) : l'agrégat
   // entier (sans filtre ni zoom) et, si un filtre est actif, l'agrégat filtré
   // (filtres de colonnes, sans le zoom). Un zoom ne change pas la référence.
-  const f = filtresActifs(modele, e), filtre = !!(f.financeur || f.offreur || f.destination);
+  const f = filtresActifs(modele, e), filtre = !!(f.financeur || f.offreur || f.destination || f.vue.length);
   const zoom = !!(e.isoler && e.entite);
   const totalDe = (etat, annee) => grapheDeLaVue(modele, etat, annee).graphe.total;
   const sansZoom = { ...e, entite: null, isoler: false, selection: null };
-  const entier = { ...sansZoom, activeFin: null, activeOff: null, activeGroup: null };
+  const entier = { ...sansZoom, activeFin: null, activeOff: null, activeGroup: null, filtresVue: {} };
   const agregat = !filtre && !zoom ? ecart(g.total, gr.total, null) : ecart(totalDe(entier), totalDe(entier, +ref), null);
   const agregatFiltre = filtre ? (zoom ? ecart(totalDe(sansZoom), totalDe(sansZoom, +ref), null) : ecart(g.total, gr.total, null)) : null;
   return {

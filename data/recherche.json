@@ -131,7 +131,7 @@
     {"termes": ["liste en sus", "médicaments en sus", "molécules onéreuses"], "entites": ["mode.cliniques.medicaments_sus"]},
     {"termes": ["honoraires de dispensation", "dispensation", "honoraire pharmacien"], "entites": ["mode.pharmacies.dispensation"]},
     {"termes": ["garde ambulancière", "TUPH", "transports urgents"], "entites": ["mode.transports.garde"]},
-    {"termes": ["modes de paiement", "mode de paiement", "modes de rémunération", "mode de rémunération", "modes de financement", "paiement à l’acte", "contrats et assimilés"], "entites": ["mode.mg.honoraires"]}
+    {"termes": ["modes de financement", "mode de financement", "modes de rémunération", "mode de rémunération", "modes de paiement", "mode de paiement", "paiement à l’acte", "contrats et assimilés"], "entites": ["mode.mg.honoraires"]}
   ],
   "noms_questions": {
     "secu": {"de": "de la Sécurité sociale, de l’État et des collectivités", "le": "la Sécurité sociale, l’État et les collectivités"},

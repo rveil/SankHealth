@@ -2,7 +2,7 @@
 // la revue : sélection avec la fiche dans le panneau latéral, zoom sur une
 // famille, zoom sur un type avec ses organismes, « Explorer » puis panneau,
 // démo avec la fiche sous la carte, téléphone (fiche repliée, puis dépliée),
-// en-têtes « Modes de paiement » et « Intermédiaires », fiche du bloc
+// en-têtes « Modes de financement » et « Intermédiaires », fiche du bloc
 // d'un filtre, tableaux empilés de la fiche. Échelle 2.
 // Nécessite Playwright et Chromium (non fournis par le dépôt).
 //

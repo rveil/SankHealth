@@ -182,8 +182,8 @@ export function parFinanceur(modele, g, id) {
   const financeurs = Object.values(g.nodes).filter(x => x.kind === 'financeur');
   const lignes = [];
   // financement direct : offreur ou poste (s'il reçoit directement des
-  // financeurs, ce qui n'est plus le cas quand les modes de paiement
-  // s'intercalent), ou mode de paiement
+  // financeurs, ce qui n'est plus le cas quand les modes de financement
+  // s'intercalent), ou mode de financement
   const direct = n.kind === 'mode' || (n.col === 1 && financeurs.some(f => g.links.some(x => x.a === f.id && x.b === id)));
   if (direct) {
     for (const f of financeurs) {

@@ -16,11 +16,12 @@ import { fmt } from '../format.js';
 import { filtrePossible, CHAMP_FILTRE, COLONNES_NIVEAUX } from '../niveaux-colonnes.js';
 import { contenuColonne } from '../arborescences.js';
 import { libelleNoeudFiltre, libelleCourtFiltre } from '../vue.js';
+import { COLONNES_FILTRES_VUES, optionsFiltreVue, changerFiltreVue } from '../filtres-vues.js';
 
 // Intitulés courts des menus, affichés sur les écrans moyens pour garder la
 // barre d'outils sur une ligne (version 0.72.0) ; le nom accessible garde l'intitulé complet.
 // « Style » : intitulé masqué sur ces écrans, la valeur (« Éditorial », « Daltonisme ») suffit.
-const TITRES_COURTS = { 'Offreurs de soins': 'Offreurs', 'Lieu et mode d’exercice': 'Exercice', 'Couleur des flux': 'Couleurs', Style: '' };
+const TITRES_COURTS = { 'Offreurs de soins': 'Offreurs', 'Lieu et mode d’exercice': 'Exercice', 'Couleur des flux': 'Couleurs', Style: '', 'Secteurs tarifaires': 'Secteurs', 'Modes de financement': 'Modes' };
 
 // Libellé du menu d'une colonne dans le périmètre.
 export const titreFiltre = (cle, perimetre) => {
@@ -32,6 +33,7 @@ export const titreFiltre = (cle, perimetre) => {
 
 // Options d'un menu : [{ id, libelle, montant, profondeur, parent, groupe }], « Tous » en tête.
 export function optionsDuFiltre(modele, etat, cle) {
+  if (COLONNES_FILTRES_VUES[etat.perimetre]) return optionsFiltreVue(modele, etat, etat.year, cle);
   const c = COLONNES_NIVEAUX.find(x => x.cle === cle);
   const a = contenuColonne(modele, { year: etat.year, perimetre: etat.perimetre }, c.colonne) || { groupes: [] };
   const opts = [{ id: '', libelle: 'Tous', profondeur: 0 }];
@@ -145,14 +147,14 @@ export class MenuFiltre extends Component {
 }
 
 // Section « Filtrer » de la barre d'outils (version 0.70.0) : trois menus,
-// chacun avec la croix de son filtre. Au téléphone, repliée
+// chacun avec la croix de son filtre (vues à part, version 0.91 : un par colonne utile). Au téléphone, repliée
 // derrière « Filtres (n) » (bouton de la barre d'outils, src/interface/outils.js).
 export function nombreDeFiltres(filtres) {
-  return filtres ? [filtres.financeur, filtres.offreur, filtres.destination].filter(Boolean).length : 0;
+  return filtres ? [filtres.financeur, filtres.offreur, filtres.destination, ...filtres.vue].filter(Boolean).length : 0;
 }
 export function SectionFiltrer({ app, filtres }) {
   const S = app.state;
-  const pathos = S.perimetre === 'pathologies' || S.perimetre === 'etablissements';
+  const aPart = COLONNES_FILTRES_VUES[S.perimetre];
   const valeurs = { fin: filtres && filtres.financeur, off: filtres && filtres.offreur, dest: filtres && filtres.destination };
   const raisons = {
     fin: S.perimetre === 'ondam' ? 'Sans objet en ONDAM : un seul financeur, l’assurance maladie obligatoire' : 'Sans objet dans ce périmètre',
@@ -160,7 +162,8 @@ export function SectionFiltrer({ app, filtres }) {
   };
   return html`<div class=${'hf-outils-section hf-section-filtrer' + (S.filtresOuverts ? ' ouverte' : '')} id="hf-filtres" role="group" aria-labelledby="hf-titre-filtrer">
     <span class="hf-section-titre" id="hf-titre-filtrer">Filtrer</span>
-    ${pathos ? html`<span class="hf-filtres-note">Pas de filtre dans la vue « ${app.props.modele.PERIMETRES[S.perimetre].libelle} » : zoomez sur un bloc.</span>`
+    ${aPart ? aPart.map(c => html`<${MenuFiltre} key=${c.cle} app=${app} cle=${c.cle} titre=${c.titre} valeur=${((filtres && filtres.vue.find(f => f.cle === c.cle)) || {}).id || null}
+        choisir=${id => app.filtrer(c.cle, changerFiltreVue(S, c.cle, id))} />`)
       : html`${COLONNES_NIVEAUX.map(c => html`<${MenuFiltre} key=${c.cle} app=${app} cle=${c.cle} valeur=${valeurs[c.cle]} titre=${titreFiltre(c.cle, S.perimetre)}
           inactif=${!filtrePossible(S.perimetre, c.cle)} raison=${raisons[c.cle]} choisir=${id => app.filtrer(c.cle, { [CHAMP_FILTRE[c.cle]]: id })} />`)}
 `}

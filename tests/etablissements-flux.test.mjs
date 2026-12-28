@@ -66,7 +66,7 @@ test('conservation : colonnes, entrées et sorties, zoom sur chaque bloc ; dessi
 
 test('mise en page : la place d’un libellé et de son montant entre deux blocs voisins, sans sortir du dessin', () => {
   for (const a of ANNEES) for (const [w, h] of [[1440, 580], [1440, 460], [1200, 420]]) {
-    const dims = { w, h, padY: 26, nodeW: 13, gap: 4, padL: 24, padR: 300, positions: { 0: 0, 1: 0.32, 2: 0.66, 3: 1 }, pasNoeuds: 30 };
+    const dims = { w, h, padY: 26, nodeW: 13, gap: 4, padL: 24, padR: 300, positions: { 0: 0, 1: 0.32, 2: 0.66, 3: 1 }, pasNoeuds: 30, dansLeCadre: true };
     const g = computeGraph(vue('annee=' + a).graphe, dims, {}, modele.GROUPS);
     for (const c of [0, 1, 2, 3]) {
       const col = Object.values(g.nodes).filter(n => n.col === c).sort((x, y) => x.y - y.y);
@@ -119,7 +119,7 @@ test('case, bandeau, fiches : montants du modèle, répartitions qui font le tou
 test('export et recherche', () => {
   const g = vue('').graphe, l = lireCsv(construireCsv({ graphe: g, modele, donnees, annee: 2025, perimetre: 'etablissements' }));
   const h = l[0], n = l.find(x => x[1] === 'reg.dotations');
-  assert.equal(n[h.indexOf('Colonne')], 'Règles de paiement');
+  assert.equal(n[h.indexOf('Colonne')], 'Modes de financement');
   assert.equal(n[h.indexOf('Unité')], 'Md€');
   assert.equal(l.filter(x => x[0] === 'Flux').length, g.links.length);
   assert.ok(rechercher(indexDesEntites(modele, donnees, 2025), 'ex-OQN', 20).some(e => e.id === 'tar.ex_oqn' && e.etat.perimetre === 'etablissements'));
@@ -164,7 +164,7 @@ test('interface : case, fiche, zoom, rubrique « Activité », accessibilité', 
   try {
     await page.goto(env.adresse);
     await noeud('fam_etablissements').waitFor();
-    await t.test('la case ouvre le périmètre, en euros ; pas de filtre, mais une comparaison d’années', async () => {
+    await t.test('la case ouvre le périmètre, en euros ; ses propres filtres, et une comparaison d’années', async () => {
       await page.locator('.hf-famille.offreurs .hf-choix', { hasText: 'Établissements' }).click();
       await noeud('tar.ex_dg').waitFor();
       assert.equal(new URL(page.url()).searchParams.get('perimetre'), 'etablissements');

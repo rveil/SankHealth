@@ -48,7 +48,7 @@ export function emplacementDe(chemin, donnees) {
       if (p[1] === 'postes_hors_csbm' && e) return fiche(e.id, e.libelle, '&perimetre=dcsi');
       if (p[1] === 'modes_remuneration') {
         const g = (C.modes_remuneration.groupes || [])[+p[3]], o = g && (C.offreurs || []).find(x => x.id === g.offreur);
-        return o ? fiche(o.id, `${o.libelle}, modes de paiement`, '&isoler=1&modes=1') : { cle: 'vue:csbm', libelle: 'Vue CSBM', adresse: 'index.html' };
+        return o ? fiche(o.id, `${o.libelle}, modes de financement`, '&isoler=1&modes=1') : { cle: 'vue:csbm', libelle: 'Vue CSBM', adresse: 'index.html' };
       }
       if (e && e.id && e.libelle) return fiche(e.id, e.libelle);
       return { cle: 'vue:csbm', libelle: 'Vue CSBM', adresse: 'index.html' };

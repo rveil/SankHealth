@@ -1748,7 +1748,7 @@
         "source": "open_damir",
         "reference": "Total : data.drees, jeu « Partage volume/prix » (édition 2026), poste p21400 « Centres de santé », extrait sources/drees/cns_partage_volume_prix-centres-sante-2021-2025.csv. Part du membre et financement : Open DAMIR 2021 à 2025, établissements exécutants de catégorie 2206 (sources/open-damir/synthese-AAAA.tsv, sources/open-damir/centres-AAAA.tsv pour les auxiliaires) ; rémunération spécifique : rapport « Charges et produits » pour 2025, tableau 22 ; clé de l’IGAS (annexes du rapport sur les centres pluriprofessionnels, tableau 8). Méthode : docs/recherche/exercice-coordonne.md, § 8.3 et 8.5.",
         "date_controle": "2026-12-08",
-        "methode": "Total officiel des centres de santé : poste p21400 de la DREES (4 060 M€ en 2025). Part du membre estimée sur Open DAMIR (remboursements traités dans l’année, établissements exécutants de catégorie 2206) : actes infirmiers des centres de santé, hors la part rattachée aux centres polyvalents (88,2 % en 2025), et 9,0 % des expérimentations « article 51 » des centres (part de 2024), plus 11/94 de la rémunération spécifique des centres (parts de 2023 du rapport « Charges et produits » pour 2025, tableau 22). Montants portés au champ des comptes de la santé par le coefficient p21400 / (actes + forfaits d’Open DAMIR) : 1,0916 en 2025 (prise en charge des cotisations, soins non remboursables, décalage entre soins et remboursements). Financement : Assurance maladie et complémentaire santé solidaire (comptée en Sécurité sociale par la DREES) d’après Open DAMIR, profession par profession ; reste partagé entre complémentaires et ménages comme pour l’ensemble des centres en 2024 (28,3 et 10,3 % du poste) ; État : 0,9 % du montant (part publiée pour l’ensemble des centres en 2024, reconduite), prise sur les actes. Chez l’offreur d’origine, chaque forfait est retiré de son mode de paiement, et la prise en charge des cotisations des centres (publiée par la DREES jusqu’en 2024 ; 2025 : même part qu’en 2024) du mode « cotisations », au prorata des actes. Fourchette : variante où la rémunération spécifique des centres médicaux et polyvalents suit les montants de la Cour des comptes (57 M€ en 2022, 74 M€ en 2024).",
+        "methode": "Total officiel des centres de santé : poste p21400 de la DREES (4 060 M€ en 2025). Part du membre estimée sur Open DAMIR (remboursements traités dans l’année, établissements exécutants de catégorie 2206) : actes infirmiers des centres de santé, hors la part rattachée aux centres polyvalents (88,2 % en 2025), et 9,0 % des expérimentations « article 51 » des centres (part de 2024), plus 11/94 de la rémunération spécifique des centres (parts de 2023 du rapport « Charges et produits » pour 2025, tableau 22). Montants portés au champ des comptes de la santé par le coefficient p21400 / (actes + forfaits d’Open DAMIR) : 1,0916 en 2025 (prise en charge des cotisations, soins non remboursables, décalage entre soins et remboursements). Financement : Assurance maladie et complémentaire santé solidaire (comptée en Sécurité sociale par la DREES) d’après Open DAMIR, profession par profession ; reste partagé entre complémentaires et ménages comme pour l’ensemble des centres en 2024 (28,3 et 10,3 % du poste) ; État : 0,9 % du montant (part publiée pour l’ensemble des centres en 2024, reconduite), prise sur les actes. Chez l’offreur d’origine, chaque forfait est retiré de son mode de financement, et la prise en charge des cotisations des centres (publiée par la DREES jusqu’en 2024 ; 2025 : même part qu’en 2024) du mode « cotisations », au prorata des actes. Fourchette : variante où la rémunération spécifique des centres médicaux et polyvalents suit les montants de la Cour des comptes (57 M€ en 2022, 74 M€ en 2024).",
         "fourchette_par_annee": {
           "2021": [0.193505, 0.200271],
           "2022": [0.189732, 0.192093],
@@ -1785,7 +1785,7 @@
         "source": "open_damir",
         "reference": "Total : data.drees, jeu « Partage volume/prix » (édition 2026), poste p21400 « Centres de santé », extrait sources/drees/cns_partage_volume_prix-centres-sante-2021-2025.csv. Part du membre et financement : Open DAMIR 2021 à 2025, établissements exécutants de catégorie 2206 (sources/open-damir/synthese-AAAA.tsv, sources/open-damir/centres-AAAA.tsv pour les auxiliaires) ; rémunération spécifique : rapport « Charges et produits » pour 2025, tableau 22 ; clé de l’IGAS (annexes du rapport sur les centres pluriprofessionnels, tableau 8). Méthode : docs/recherche/exercice-coordonne.md, § 8.3 et 8.5.",
         "date_controle": "2026-12-08",
-        "methode": "Total officiel des centres de santé : poste p21400 de la DREES (4 060 M€ en 2025). Part du membre estimée sur Open DAMIR (remboursements traités dans l’année, établissements exécutants de catégorie 2206) : actes dentaires des centres de santé, hors la part rattachée aux centres polyvalents (88,2 % en 2025), plus 25/94 de la rémunération spécifique des centres (parts de 2023 du rapport « Charges et produits » pour 2025, tableau 22). Montants portés au champ des comptes de la santé par le coefficient p21400 / (actes + forfaits d’Open DAMIR) : 1,0916 en 2025 (prise en charge des cotisations, soins non remboursables, décalage entre soins et remboursements). Financement : Assurance maladie et complémentaire santé solidaire (comptée en Sécurité sociale par la DREES) d’après Open DAMIR, profession par profession ; reste partagé entre complémentaires et ménages comme pour l’ensemble des centres en 2024 (28,3 et 10,3 % du poste) ; État : 0,9 % du montant (part publiée pour l’ensemble des centres en 2024, reconduite), prise sur les actes. Chez l’offreur d’origine, chaque forfait est retiré de son mode de paiement, et la prise en charge des cotisations des centres (publiée par la DREES jusqu’en 2024 ; 2025 : même part qu’en 2024) du mode « cotisations », au prorata des actes. Fourchette : variante où la rémunération spécifique des centres médicaux et polyvalents suit les montants de la Cour des comptes (57 M€ en 2022, 74 M€ en 2024).",
+        "methode": "Total officiel des centres de santé : poste p21400 de la DREES (4 060 M€ en 2025). Part du membre estimée sur Open DAMIR (remboursements traités dans l’année, établissements exécutants de catégorie 2206) : actes dentaires des centres de santé, hors la part rattachée aux centres polyvalents (88,2 % en 2025), plus 25/94 de la rémunération spécifique des centres (parts de 2023 du rapport « Charges et produits » pour 2025, tableau 22). Montants portés au champ des comptes de la santé par le coefficient p21400 / (actes + forfaits d’Open DAMIR) : 1,0916 en 2025 (prise en charge des cotisations, soins non remboursables, décalage entre soins et remboursements). Financement : Assurance maladie et complémentaire santé solidaire (comptée en Sécurité sociale par la DREES) d’après Open DAMIR, profession par profession ; reste partagé entre complémentaires et ménages comme pour l’ensemble des centres en 2024 (28,3 et 10,3 % du poste) ; État : 0,9 % du montant (part publiée pour l’ensemble des centres en 2024, reconduite), prise sur les actes. Chez l’offreur d’origine, chaque forfait est retiré de son mode de financement, et la prise en charge des cotisations des centres (publiée par la DREES jusqu’en 2024 ; 2025 : même part qu’en 2024) du mode « cotisations », au prorata des actes. Fourchette : variante où la rémunération spécifique des centres médicaux et polyvalents suit les montants de la Cour des comptes (57 M€ en 2022, 74 M€ en 2024).",
         "fourchette_par_annee": {
           "2021": [1.533083, 1.540066],
           "2022": [1.738258, 1.75049],
@@ -1822,7 +1822,7 @@
         "source": "open_damir",
         "reference": "Total : data.drees, jeu « Partage volume/prix » (édition 2026), poste p21400 « Centres de santé », extrait sources/drees/cns_partage_volume_prix-centres-sante-2021-2025.csv. Part du membre et financement : Open DAMIR 2021 à 2025, établissements exécutants de catégorie 2206 (sources/open-damir/synthese-AAAA.tsv, sources/open-damir/centres-AAAA.tsv pour les auxiliaires) ; rémunération spécifique : rapport « Charges et produits » pour 2025, tableau 22 ; clé de l’IGAS (annexes du rapport sur les centres pluriprofessionnels, tableau 8). Méthode : docs/recherche/exercice-coordonne.md, § 8.3 et 8.5.",
         "date_controle": "2026-12-08",
-        "methode": "Total officiel des centres de santé : poste p21400 de la DREES (4 060 M€ en 2025). Part du membre estimée sur Open DAMIR (remboursements traités dans l’année, établissements exécutants de catégorie 2206) : actes de médecins, sages-femmes, kinésithérapeutes, auxiliaires et autres actes (biologie, non renseigné : retirés des laboratoires) des centres de santé, plus la part des actes dentaires et infirmiers qui porte leur total à 39,0 % des actes (clé de l’IGAS : part des centres médicaux et polyvalents dans les honoraires des centres en 2021 et 2022 ; 11,8 % des actes dentaires et infirmiers en 2025), forfait patientèle médecin traitant, ROSP, aide à l’installation et expérimentations « article 51 » (hors part des centres infirmiers), plus 58/94 de la rémunération spécifique des centres (parts de 2023 du rapport « Charges et produits » pour 2025, tableau 22). Montants portés au champ des comptes de la santé par le coefficient p21400 / (actes + forfaits d’Open DAMIR) : 1,0916 en 2025 (prise en charge des cotisations, soins non remboursables, décalage entre soins et remboursements). Financement : Assurance maladie et complémentaire santé solidaire (comptée en Sécurité sociale par la DREES) d’après Open DAMIR, profession par profession ; reste partagé entre complémentaires et ménages comme pour l’ensemble des centres en 2024 (28,3 et 10,3 % du poste) ; État : 0,9 % du montant (part publiée pour l’ensemble des centres en 2024, reconduite), prise sur les actes. Chez l’offreur d’origine, chaque forfait est retiré de son mode de paiement, et la prise en charge des cotisations des centres (publiée par la DREES jusqu’en 2024 ; 2025 : même part qu’en 2024) du mode « cotisations », au prorata des actes. Fourchette : variante où la rémunération spécifique des centres médicaux et polyvalents suit les montants de la Cour des comptes (57 M€ en 2022, 74 M€ en 2024).",
+        "methode": "Total officiel des centres de santé : poste p21400 de la DREES (4 060 M€ en 2025). Part du membre estimée sur Open DAMIR (remboursements traités dans l’année, établissements exécutants de catégorie 2206) : actes de médecins, sages-femmes, kinésithérapeutes, auxiliaires et autres actes (biologie, non renseigné : retirés des laboratoires) des centres de santé, plus la part des actes dentaires et infirmiers qui porte leur total à 39,0 % des actes (clé de l’IGAS : part des centres médicaux et polyvalents dans les honoraires des centres en 2021 et 2022 ; 11,8 % des actes dentaires et infirmiers en 2025), forfait patientèle médecin traitant, ROSP, aide à l’installation et expérimentations « article 51 » (hors part des centres infirmiers), plus 58/94 de la rémunération spécifique des centres (parts de 2023 du rapport « Charges et produits » pour 2025, tableau 22). Montants portés au champ des comptes de la santé par le coefficient p21400 / (actes + forfaits d’Open DAMIR) : 1,0916 en 2025 (prise en charge des cotisations, soins non remboursables, décalage entre soins et remboursements). Financement : Assurance maladie et complémentaire santé solidaire (comptée en Sécurité sociale par la DREES) d’après Open DAMIR, profession par profession ; reste partagé entre complémentaires et ménages comme pour l’ensemble des centres en 2024 (28,3 et 10,3 % du poste) ; État : 0,9 % du montant (part publiée pour l’ensemble des centres en 2024, reconduite), prise sur les actes. Chez l’offreur d’origine, chaque forfait est retiré de son mode de financement, et la prise en charge des cotisations des centres (publiée par la DREES jusqu’en 2024 ; 2025 : même part qu’en 2024) du mode « cotisations », au prorata des actes. Fourchette : variante où la rémunération spécifique des centres médicaux et polyvalents suit les montants de la Cour des comptes (57 M€ en 2022, 74 M€ en 2024).",
         "fourchette_par_annee": {
           "2021": [1.170371, 1.170589],
           "2022": [1.317639, 1.327512],
@@ -2405,15 +2405,15 @@
     },
     {
       "id": "mode.mg.structures",
-      "libelle": "Structures territoriales de santé (CPTS et MSP), mode de paiement des médecins généralistes",
+      "libelle": "Structures territoriales de santé (CPTS et MSP), mode de financement des médecins généralistes",
       "vers": "agg_exercice_coordonne",
-      "note": "Mode de paiement jusqu’à la version 0.30.0. Depuis la version 0.31.0, ces rémunérations forment le total des maisons de santé et des CPTS, dans la catégorie « Structures d’exercice coordonné » : le lien mène à cette catégorie."
+      "note": "Mode de financement jusqu’à la version 0.30.0. Depuis la version 0.31.0, ces rémunérations forment le total des maisons de santé et des CPTS, dans la catégorie « Structures d’exercice coordonné » : le lien mène à cette catégorie."
     },
     {
       "id": "mode.ms.structures",
-      "libelle": "Structures territoriales de santé (CPTS et MSP), mode de paiement des médecins spécialistes",
+      "libelle": "Structures territoriales de santé (CPTS et MSP), mode de financement des médecins spécialistes",
       "vers": "agg_exercice_coordonne",
-      "note": "Mode de paiement jusqu’à la version 0.30.0. Depuis la version 0.31.0, ces rémunérations forment le total des maisons de santé et des CPTS, dans la catégorie « Structures d’exercice coordonné » : le lien mène à cette catégorie."
+      "note": "Mode de financement jusqu’à la version 0.30.0. Depuis la version 0.31.0, ces rémunérations forment le total des maisons de santé et des CPTS, dans la catégorie « Structures d’exercice coordonné » : le lien mène à cette catégorie."
     }
   ],
   "postes_hors_csbm": [
@@ -2644,7 +2644,7 @@
     "groupes": [
       {
         "offreur": "mg",
-        "libelle": "par mode de paiement",
+        "libelle": "par mode de financement",
         "reference": "DREES, Les dépenses de santé en 2025 (comptes de la santé, édition 2026), fiche 11, tableau 1 (p. 90 du PDF) et tableau 2 (p. 92 du PDF).",
         "modes": [
           {
@@ -2953,7 +2953,7 @@
       },
       {
         "offreur": "ms",
-        "libelle": "par mode de paiement",
+        "libelle": "par mode de financement",
         "reference": "DREES, Les dépenses de santé en 2025 (comptes de la santé, édition 2026), fiche 12, tableau 1 (p. 96 du PDF) et tableau 3 (p. 99 du PDF) ; fiche 19, tableau 1 (p. 134 du PDF).",
         "modes": [
           {
@@ -3291,7 +3291,7 @@
       },
       {
         "offreur": "sage_femmes",
-        "libelle": "par mode de paiement",
+        "libelle": "par mode de financement",
         "reference": "DREES, Les dépenses de santé en 2025 (comptes de la santé, édition 2026), fiche 13, tableau 1 (p. 104 du PDF).",
         "modes": [
           {
@@ -3418,7 +3418,7 @@
       },
       {
         "offreur": "dentistes",
-        "libelle": "par mode de paiement",
+        "libelle": "par mode de financement",
         "reference": "DREES, Les dépenses de santé en 2025 (comptes de la santé, édition 2026), fiche 14, tableau 1 (p. 108 du PDF).",
         "modes": [
           {
@@ -3515,7 +3515,7 @@
       },
       {
         "offreur": "ide",
-        "libelle": "par mode de paiement",
+        "libelle": "par mode de financement",
         "reference": "DREES, Les dépenses de santé en 2025 (comptes de la santé, édition 2026), fiche 15, tableau 1 (p. 117 du PDF).",
         "modes": [
           {
@@ -3642,7 +3642,7 @@
       },
       {
         "offreur": "mk",
-        "libelle": "par mode de paiement",
+        "libelle": "par mode de financement",
         "reference": "DREES, Les dépenses de santé en 2025 (comptes de la santé, édition 2026), fiche 16, tableau 1 (p. 120 du PDF).",
         "modes": [
           {
@@ -3739,7 +3739,7 @@
       },
       {
         "offreur": "labos",
-        "libelle": "par mode de paiement",
+        "libelle": "par mode de financement",
         "reference": "DREES, Les dépenses de santé en 2025 (comptes de la santé, édition 2026), fiche 18, tableau 1 (p. 130 du PDF).",
         "modes": [
           {
@@ -3836,7 +3836,7 @@
       },
       {
         "offreur": "transports",
-        "libelle": "par mode de paiement",
+        "libelle": "par mode de financement",
         "reference": "DREES, Les dépenses de santé en 2025 (comptes de la santé, édition 2026), fiche 20, tableau 1 (p. 137 du PDF) et tableau 2 (p. 139 du PDF).",
         "modes": [
           {
@@ -3993,7 +3993,7 @@
       },
       {
         "offreur": "pharmacies",
-        "libelle": "par mode de paiement",
+        "libelle": "par mode de financement",
         "reference": "DREES, Les dépenses de santé en 2025 (comptes de la santé, édition 2026), fiche 21, tableau 1 (p. 144 du PDF) ; jeu cns_financement, poste p31200.",
         "modes": [
           {
@@ -4120,7 +4120,7 @@
       },
       {
         "offreur": "cliniques",
-        "libelle": "par mode de paiement",
+        "libelle": "par mode de financement",
         "reference": "DREES, Les dépenses de santé en 2025 (comptes de la santé, édition 2026), fiche 9, tableau 3 (p. 77 du PDF) ; jeu cns_financement, postes p12100 à p12500.",
         "modes": [
           {
@@ -4457,7 +4457,7 @@
       },
       {
         "offreur": "chu_chr",
-        "libelle": "par mode de paiement (structure du secteur ex-DG et dotation socle des MERRI, estimées)",
+        "libelle": "par mode de financement (structure du secteur ex-DG et dotation socle des MERRI, estimées)",
         "ecart_champ": {
           "valeurs": {"source": 83.729645, "noeud": 88.487045, "ecart": -4.7574},
           "unite": "Md€",
@@ -4763,7 +4763,7 @@
       },
       {
         "offreur": "ch",
-        "libelle": "par mode de paiement (structure du secteur ex-DG et dotation socle des MERRI, estimées)",
+        "libelle": "par mode de financement (structure du secteur ex-DG et dotation socle des MERRI, estimées)",
         "ecart_champ": {
           "valeurs": {"source": 83.729645, "noeud": 88.487045, "ecart": -4.7574},
           "unite": "Md€",
@@ -5069,7 +5069,7 @@
       },
       {
         "offreur": "espic",
-        "libelle": "par mode de paiement (structure du secteur ex-DG et dotation socle des MERRI, estimées)",
+        "libelle": "par mode de financement (structure du secteur ex-DG et dotation socle des MERRI, estimées)",
         "ecart_champ": {
           "valeurs": {"source": 83.729645, "noeud": 88.487045, "ecart": -4.7574},
           "unite": "Md€",
@@ -5375,7 +5375,7 @@
       },
       {
         "offreur": "cds_infirmiers",
-        "libelle": "par mode de paiement",
+        "libelle": "par mode de financement",
         "reference": "Open DAMIR 2021 à 2025 (natures de prestation des établissements exécutants de catégorie 2206 : actes, rémunération spécifique 4379 et 4380, forfait patientèle 1173, ROSP, aide à l’installation 1640, expérimentations 1195) et DREES, édition 2025, fiche 10, tableau 1 (prise en charge des cotisations des centres).",
         "modes": [
           {
@@ -5478,7 +5478,7 @@
       },
       {
         "offreur": "cds_dentaires",
-        "libelle": "par mode de paiement",
+        "libelle": "par mode de financement",
         "reference": "Open DAMIR 2021 à 2025 (natures de prestation des établissements exécutants de catégorie 2206 : actes, rémunération spécifique 4379 et 4380, forfait patientèle 1173, ROSP, aide à l’installation 1640, expérimentations 1195) et DREES, édition 2025, fiche 10, tableau 1 (prise en charge des cotisations des centres).",
         "modes": [
           {
@@ -5557,7 +5557,7 @@
       },
       {
         "offreur": "cds_medicaux",
-        "libelle": "par mode de paiement",
+        "libelle": "par mode de financement",
         "reference": "Open DAMIR 2021 à 2025 (natures de prestation des établissements exécutants de catégorie 2206 : actes, rémunération spécifique 4379 et 4380, forfait patientèle 1173, ROSP, aide à l’installation 1640, expérimentations 1195) et DREES, édition 2025, fiche 10, tableau 1 (prise en charge des cotisations des centres).",
         "modes": [
           {
@@ -5694,7 +5694,7 @@
       },
       {
         "offreurs": ["opticiens", "audio", "distrib_dm"],
-        "motif": "Biens médicaux vendus à l’unité, avec la marge du distributeur, au tarif de la liste des produits et prestations ou à prix libre : la notion de mode de paiement ne s’y applique pas. Les fiches 23 à 25 des comptes de la santé les décomposent par panier (100 % Santé ou tarif libre : optique, tableaux 1 et 3, p. 154 et 155 du PDF de l’ouvrage ; audioprothèses, tableaux 1 et 3, p. 158 et 159), par catégorie de dispositifs et par lieu de dispensation (fiche 25, tableaux 1 et 2, p. 161 et 164), remises déduites : une ventilation qui relèverait de « Détailler », non de « Par mode »."
+        "motif": "Biens médicaux vendus à l’unité, avec la marge du distributeur, au tarif de la liste des produits et prestations ou à prix libre : la notion de mode de financement ne s’y applique pas. Les fiches 23 à 25 des comptes de la santé les décomposent par panier (100 % Santé ou tarif libre : optique, tableaux 1 et 3, p. 154 et 155 du PDF de l’ouvrage ; audioprothèses, tableaux 1 et 3, p. 158 et 159), par catégorie de dispositifs et par lieu de dispensation (fiche 25, tableaux 1 et 2, p. 161 et 164), remises déduites : une ventilation qui relèverait de « Détailler », non de « Par mode »."
       }
     ]
   },

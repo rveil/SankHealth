@@ -64,7 +64,7 @@ test('retraits : aucun montant négatif, financeur par financeur, chaque année 
     for (const id of OFFREURS_SOURCES) for (const f of FIN) assert.ok(calc.retraits[id][a][f] >= 0, `retrait ${id} ${a} ${f}`);
     for (const m of C.detail_offreurs.find(g => g.offreur === 'autres_ps').membres) for (const f of FIN) assert.ok(m.financement.par_annee[a][f] >= 0, `${m.id} ${a} ${f}`);
     for (const m of C.detail_financeurs.find(g => g.financeur === 'amc').membres) for (const [o, v] of Object.entries(m.financement.par_annee[a])) assert.ok(v >= -1e-9, `${m.id} ${o} ${a}`);
-    // modes de paiement des offreurs diminués : positifs, et totalisent l'offreur
+    // modes de financement des offreurs diminués : positifs, et totalisent l'offreur
     for (const g of C.modes_remuneration.groupes.filter(x => OFFREURS_SOURCES.includes(x.offreur))) {
       for (const f of FIN) {
         const s = g.modes.reduce((t, m) => { assert.ok(m.financement.par_annee[a][f] >= -1e-9, `${g.offreur}.${m.id} ${a} ${f}`); return t + m.financement.par_annee[a][f]; }, 0);

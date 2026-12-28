@@ -6,7 +6,7 @@
 //     traverse (financeur › composante ; famille › type d'offreur › détail ;
 //     famille de destinations › destination). En ONDAM, les postes sont rangés
 //     par sous-objectif ;
-//   - Modes de paiement, Intermédiaires : les blocs pour lesquels le titre
+//   - Modes de financement, Intermédiaires : les blocs pour lesquels le titre
 //     de la colonne est actif (offreurs qui ont des modes ; blocs dont les flux
 //     passent par les intermédiaires), rangés par colonne et par famille.
 //
@@ -20,7 +20,7 @@
 // Module sans dépendance au navigateur (testé par node --test).
 
 import { estIntermediaire, PANNEAUX_COLONNES } from './etat.js';
-import { etatZoom, aDesComposantes, modesProposes, titreDesModes } from './navigation.js';
+import { etatZoom, aDesComposantes, modesProposes } from './navigation.js';
 import { amontCsbm, avalCsbm } from './etat.js';
 import { intermediairesPossibles } from './vue.js';
 import { perimetreAvecFamilles, familleDuBloc, familleOffreurs } from './familles-offreurs.js';
@@ -29,7 +29,7 @@ import { perimetreAvecFamilles, familleDuBloc, familleOffreurs } from './famille
 // dans l'adresse), titre, nature.
 export const COLONNES = [
   { id: 'financeurs', titre: 'Financeurs', nature: 'Arborescence de la colonne', libelle: 'Arborescence des financeurs' },
-  { id: 'modes', titre: 'Modes de paiement', nature: 'Colonne optionnelle', libelle: 'Comment afficher les modes de paiement' },
+  { id: 'modes', titre: 'Modes de financement', nature: 'Colonne optionnelle', libelle: 'Comment afficher les modes de financement' },
   { id: 'offreurs', titre: 'Offreurs de soins', nature: 'Arborescence de la colonne', libelle: 'Arborescence des offreurs de soins' },
   { id: 'intermediaires', titre: 'Intermédiaires', nature: 'Colonne optionnelle', libelle: 'Comment afficher les intermédiaires' },
   { id: 'destinations', titre: 'Destinations', nature: 'Arborescence de la colonne', libelle: 'Arborescence des destinations' },
@@ -37,7 +37,7 @@ export const COLONNES = [
 export const colonneDuPanneau = panneau => COLONNES.find(c => c.panneau === panneau) || null;
 
 // Champs d'état remis à zéro à l'ouverture d'un bloc : filtres, sélection.
-const SANS_FILTRE = { activeFin: null, activeOff: null, activeGroup: null };
+const SANS_FILTRE = { activeFin: null, activeOff: null, activeGroup: null, filtresVue: {} };
 
 // Nœud de la fenêtre : { id, libelle, montant, etat (null : non cliquable),
 // enfants, decoupage (libellé du détail des enfants), info, niveaux, membre
@@ -242,10 +242,10 @@ function professions(modele, b) {
   };
 }
 
-// ----- Modes de paiement : offreurs qui en ont, par famille -----
+// ----- Modes de financement : offreurs qui en ont, par famille -----
 function modes(modele, b) {
   if (b.perimetre === 'ondam' || !modele.MODES) {
-    return { colonne: 'modes', niveaux: [], intro: null, groupes: [], vide: 'Les modes de paiement ne sont pas proposés en ONDAM : choisissez la CSBM ou la DCSi.' };
+    return { colonne: 'modes', niveaux: [], intro: null, groupes: [], vide: 'Les modes de financement ne sont pas proposés en ONDAM : choisissez la CSBM ou la DCSi.' };
   }
   const agr = grapheAgrege(modele, b), det = grapheDetaille(modele, b);
   const etatModes = id => ({ ...SANS_FILTRE, entite: id, isoler: true, selection: null, modes: true, secteurs: false, detailler: false, intermediaires: false });
@@ -253,8 +253,7 @@ function modes(modele, b) {
   const info = id => {
     const l = modele.MODES.modesAnnee(offreurDe(id), b.year);
     const k = l ? l.filter(m => m.valeur > 1e-9).length : 0;
-    const nom = titreDesModes(modele, id).titre === 'Activités' ? 'activité' : 'mode';
-    return k ? `${k} ${nom}${k > 1 ? 's' : ''}` : null;
+    return k ? `${k} mode${k > 1 ? 's' : ''}` : null;
   };
   const noeuds = [];
   for (const r of modele.AGG_ACTEURS) {
@@ -279,7 +278,7 @@ function modes(modele, b) {
   const sans = modele.AGG_ACTEURS.filter(r => agr.nodes[r.id] && !noeuds.some(x => x.id === r.id || (x.enfants || []).some(y => y.id === r.id))).map(r => agr.nodes[r.id].label);
   return {
     colonne: 'modes', niveaux: [],
-    intro: 'Le titre « Modes de paiement » devient actif quand l’un de ces offreurs est sélectionné ou zoomé. Cliquer sur un offreur ouvre son zoom par mode de paiement.',
+    intro: 'Le titre « Modes de financement » devient actif quand l’un de ces offreurs est sélectionné ou zoomé. Cliquer sur un offreur ouvre son zoom par mode de financement.',
     groupes: [{ titre: null, note: sans.length ? `Sans modes détaillés : ${sans.join(', ')}.` : null, noeuds }], vide: null,
   };
 }

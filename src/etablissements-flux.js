@@ -3,12 +3,12 @@
 // graphe, sans offreurs ni destinations.
 //
 //   financeur → secteur tarifaire (ex-DG, ex-OQN) → activité (MCO, SMR,
-//   psychiatrie…) → règle de paiement (tarifs des séjours, dotations…)
+//   psychiatrie…) → mode de financement (tarifs des séjours, dotations…)
 //
 // Mêmes montants que la famille « Établissements de santé » de la CSBM : chaque
-// mode de paiement de chaque type d'établissement (data/consommation.json,
+// mode de financement de chaque type d'établissement (data/consommation.json,
 // modes_remuneration), financeur par financeur, est rangé dans un secteur, une
-// activité et une règle (data/nomenclature.json, « etablissements_flux »).
+// activité et un mode plus large, « regle » (data/nomenclature.json, « etablissements_flux »).
 //
 // Module pur, sans dépendance au navigateur.
 
@@ -57,7 +57,7 @@ export function creerEtablissements(donnees, { FINANCEURS, FIN_DETAIL }) {
   const prov = L => combiner(...L.map(l => l.prov));
   // un financeur, un secteur, ou les deux ensemble : montants publiés par la DREES (soins hospitaliers publics et
   // privés, par financeur), sommes « calculées » ; seul le partage entre activités et règles est estimé
-  const publie = zoom => !zoom || ['financeur', 'tarif'].includes(NOEUDS[zoom].genre);
+  const publie = (...choisis) => choisis.every(id => !id || ['financeur', 'tarif'].includes(NOEUDS[id].genre));
   const provTotal = L => ({ ...prov(L), statut: 'calcule' });
   const total = a => somme(lignes(a));
   const valeurDe = (id, a) => somme(lignes(a).filter(l => touche(l, id)));
@@ -66,25 +66,27 @@ export function creerEtablissements(donnees, { FINANCEURS, FIN_DETAIL }) {
     const n = NOEUDS[id];
     return { id, label: n.libelle, court: n.court, kind: 'etablissement', genre: n.genre, col: GENRES.indexOf(n.genre), value, order, blockOrder: 0, prov: p, color: n.couleur };
   }
-  // Graphe de la vue ; zoom : seuls les flux qui passent par le bloc zoomé.
-  function graphe(anneeDemandee, { zoom = null } = {}) {
-    const a = annee(anneeDemandee), L = lignes(a).filter(l => touche(l, zoom));
+  // Graphe de la vue ; zoom, filtres ({ genre: bloc }, version 0.91, src/filtres-vues.js) : seuls les flux qui
+  // passent par tous les blocs choisis.
+  function graphe(anneeDemandee, { zoom = null, filtres = {} } = {}) {
+    const choisis = [zoom, ...Object.values(filtres)].filter(Boolean);
+    const a = annee(anneeDemandee), L = lignes(a).filter(l => choisis.every(id => touche(l, id))), publies = publie(...choisis);
     const nodes = {}, flux = new Map();
     for (const g of GENRES) {
       [...new Set(L.map(l => l[g]))].sort((x, y) => NOEUDS[x].rang - NOEUDS[y].rang).forEach((id, i) => {
         const ls = L.filter(l => l[g] === id);
-        nodes[id] = noeud(id, somme(ls), i, publie(zoom) && (g === 'financeur' || g === 'tarif') ? provTotal(ls) : prov(ls));
+        nodes[id] = noeud(id, somme(ls), i, publies && (g === 'financeur' || g === 'tarif') ? provTotal(ls) : prov(ls));
       });
     }
-    // un flux par secteur : la couleur du secteur se suit jusqu'à la règle de paiement
+    // un flux par secteur : la couleur du secteur se suit jusqu'au mode de financement
     for (const l of L) for (let i = 0; i < GENRES.length - 1; i++) {
       const x = l[GENRES[i]], y = l[GENRES[i + 1]], cle = [x, y, l.tarif].join('>');
-      const f = flux.get(cle) || { a: x, b: y, value: 0, financeur: null, group: null, kind: 'etablissement', tarif: l.tarif, prov: i === 0 && publie(zoom) ? provTotal([l]) : l.prov };
+      const f = flux.get(cle) || { a: x, b: y, value: 0, financeur: null, group: null, kind: 'etablissement', tarif: l.tarif, prov: i === 0 && publies ? provTotal([l]) : l.prov };
       f.value += l.valeur;
-      f.prov = i === 0 && publie(zoom) ? provTotal([l]) : combiner(f.prov, l.prov);
+      f.prov = i === 0 && publies ? provTotal([l]) : combiner(f.prov, l.prov);
       flux.set(cle, f);
     }
-    return { nodes, links: [...flux.values()], year: a, total: somme(L), totalPerimetre: total(a), filtre: !!zoom, etablissements: true };
+    return { nodes, links: [...flux.values()], year: a, total: somme(L), totalPerimetre: total(a), filtre: choisis.length > 0, etablissements: true };
   }
   // Nœud d'un bloc, même absent du dessin ; null sans montant cette année-là.
   function noeudDe(id, anneeDemandee) {
@@ -101,7 +103,9 @@ export function creerEtablissements(donnees, { FINANCEURS, FIN_DETAIL }) {
 
   return {
     donnees: T, estNoeud, noeud: id => NOEUDS[id] || null, ids: () => Object.keys(NOEUDS), aEnfants: () => false,
-    libelleDe: id => (NOEUDS[id] || {}).libelle || id, chemin: id => (NOEUDS[id] ? [{ id, libelle: NOEUDS[id].libelle }] : []),
+    libelleDe: id => (NOEUDS[id] || {}).libelle || id, courtDe: id => (NOEUDS[id] || {}).court || id, chemin: id => (NOEUDS[id] ? [{ id, libelle: NOEUDS[id].libelle }] : []),
+    // filtres (src/filtres-vues.js) : une colonne par genre, sans niveaux
+    colonneDeFiltre: id => (NOEUDS[id] || {}).genre || null, racinesDeFiltre: genre => Object.keys(NOEUDS).filter(id => NOEUDS[id].genre === genre), enfantsDeFiltre: () => [],
     annee, annees, lignes, graphe, noeudDe, repartition, total, valeurDe,
   };
 }

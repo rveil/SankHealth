@@ -54,7 +54,7 @@
           "annee": 2022,
           "statut": "calcule",
           "source": "drees_cns_2026_ouvrage",
-          "reference": "Fiche 11, tableau 2, ligne « Structures territoriales de santé (CPTS et MSP) » ; mode de paiement repris dans data/consommation.json.",
+          "reference": "Fiche 11, tableau 2, ligne « Structures territoriales de santé (CPTS et MSP) » ; mode de financement repris dans data/consommation.json.",
           "date_controle": "2026-12-07",
           "methode": "Ligne publiée par la DREES ; le site la reprend dans le total des maisons de santé et des CPTS (structures d’exercice coordonné)."
         },
@@ -65,7 +65,7 @@
           "annee": 2022,
           "statut": "calcule",
           "source": "drees_cns_2026_ouvrage",
-          "reference": "Fiche 12, tableau 3, ligne « Structures territoriales de santé (CPTS et MSP) » ; mode de paiement repris dans data/consommation.json.",
+          "reference": "Fiche 12, tableau 3, ligne « Structures territoriales de santé (CPTS et MSP) » ; mode de financement repris dans data/consommation.json.",
           "date_controle": "2026-12-07",
           "methode": "Ligne publiée par la DREES ; le site la reprend dans le total des maisons de santé et des CPTS (structures d’exercice coordonné)."
         },

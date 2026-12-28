@@ -834,6 +834,7 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
   .hf-case-secteurs { min-height: 44px; }
 }
 /* indice de glissement (téléphone) : le dessin garde une largeur utile de 700 px */
+.hf-vue-vide { position: absolute; inset: 40% 16px auto; margin: 0; text-align: center; color: var(--muted); pointer-events: none; }
 .hf-indice-glisser { position: absolute; left: 8px; right: 8px; bottom: 6px; margin: 0; padding: 4px 10px; border-radius: 6px; background: var(--panel); border: 1px solid var(--line); color: var(--ink); font-size: 12px; text-align: center; pointer-events: none; }
 .hf-tuile-info:hover { background: var(--accentSoft); border-color: var(--accent); }
 .hf-tuile-info:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
@@ -987,7 +988,6 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-outils-telephone { display: none; }
 .hf-outils-section { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
 .hf-section-titre { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-right: 2px; }
-.hf-filtres-note { font-size: 12px; color: var(--muted); }
 .hf-filtre-menu { position: relative; display: inline-flex; align-items: stretch; }
 /* version 0.70.1 : le libellé du menu ne passe jamais à la ligne ; la valeur choisie se tronque (nom complet au survol) */
 .hf-filtre-bouton { display: inline-flex; align-items: center; gap: 5px; max-width: 340px; white-space: nowrap; }

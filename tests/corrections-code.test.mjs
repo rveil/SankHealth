@@ -121,7 +121,7 @@ test('export : éléments affichés par périmètre, nom des colonnes', () => {
   assert.ok(ondam.noeuds.every(n => n.col < 2), 'ONDAM : deux premières colonnes');
   assert.ok(ondam.flux.every(l => l.kind === 'fin' || g('ondam').nodes[l.a].col === 0));
   assert.equal(colonneDe(0, 'csbm'), 'Financeurs');
-  assert.equal(colonneDe(0.5, 'csbm'), 'Modes de paiement');
+  assert.equal(colonneDe(0.5, 'csbm'), 'Modes de financement');
   assert.equal(typeof colonneDe(1, 'pathologies'), 'string');
 });
 

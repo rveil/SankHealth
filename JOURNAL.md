@@ -2,6 +2,17 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.91.0 — 28 décembre 2026
+
+« Modes de financement », filtres des vues « Pathologies » et « Établissements » (demandes de l’auteur).
+
+- **Un seul nom, « Modes de financement »**, à la place de « Modes de paiement », « Activités » (CSBM zoomée sur les établissements) et « Règles de paiement » (périmètre « Établissements »). Dans la CSBM zoomée sur les établissements, la colonne montre leurs modes regroupés : mêmes noms, mêmes définitions et mêmes montants que dans le périmètre « Établissements », qui garde les activités.
+- **Filtres** : « Pathologies » (pathologies, postes) et « Établissements » (financeurs, secteurs tarifaires, activités, modes de financement) ont leurs menus, pour croiser plusieurs blocs, « Cancers » et « Médicaments » par exemple. Les menus ne proposent que les blocs qui ont un montant avec les autres filtres et le zoom ; la fiche rappelle le montant du bloc dans la vue filtrée.
+- **Pathologies** : la colonne des groupes détaillée et le zoom sur un bloc ne dépassent plus le bas du cadre.
+- **Textes** : une seule définition d’ex-DG et d’ex-OQN, dans le diagramme et dans le schéma de la fenêtre « i » ; note des venues d’un jour réécrite.
+- **Tests** : 1 023.
+- **À valider par l’auteur** : textes de cette version. Voix des plans 9 et 10 de la vidéo à enregistrer.
+
 ## 0.90.2 — 28 décembre 2026
 
 Libellés de la CSBM zoomée sur les établissements de santé.

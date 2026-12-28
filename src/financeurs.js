@@ -292,7 +292,7 @@ export function creerNiveauxFinanceurs(donnees, M) {
 
   // ---- Graphe ------------------------------------------------------------------
   // Offreurs sous-jacents à une cible de flux de financement : offreur, famille,
-  // membre de niveau 2 (son offreur), mode de paiement (son offreur).
+  // membre de niveau 2 (son offreur), mode de financement (son offreur).
   let resoudre = () => null;
   const lier = fn => { resoudre = fn; };
   function offreursSous(b) {
