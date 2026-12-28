@@ -150,20 +150,20 @@
       "id": "hopitaux-ecart-ondam",
       "rubrique": "inexplique",
       "titre": "Hôpitaux publics et ESPIC : écart entre financements de l’ONDAM et comptes de la santé",
-      "date": "2026-12-07",
-      "constat": "En 2024, les financements de l’Assurance maladie au secteur ex-DG reconstitués à partir de l’annexe 6 du PLFSS (cliniques déduites) atteignent {source}, contre {noeud} de financement par la Sécurité sociale des CHU et CHR, des centres hospitaliers et des ESPIC dans les comptes de la santé, soit un écart de {ecart}. Le déficit des hôpitaux publics, compté dans la CSBM, en explique {deficit} ; le reste, {non_explique}, n’est pas expliqué.",
+      "date": "2026-12-28",
+      "constat": "En 2024, les financements de l’Assurance maladie au secteur ex-DG reconstitués d’après l’annexe 3 du PLACSS et l’annexe 6 du PLFSS (cliniques déduites) atteignent {source}, contre {noeud} de financement par la Sécurité sociale des CHU et CHR, des centres hospitaliers et des ESPIC dans les comptes de la santé, soit un écart de {ecart}. Le déficit des hôpitaux publics, compté dans la CSBM, en explique {deficit} ; le reste, {non_explique}, n’est pas expliqué.",
       "montants": {
         "source": {
           "libelle": "Financements de l’Assurance maladie au secteur ex-DG, 2024",
-          "valeur": 83.729645,
+          "valeur": 85.13489,
           "unite": "Md€",
           "annee": 2024,
           "statut": "calcule",
-          "source": "plfss_2026_annexe6",
-          "reference": "Annexe 6 du PLFSS 2026, financements 2024 (p. 20 à 22 du PDF), part des cliniques déduite.",
-          "date_controle": "2026-12-07",
+          "source": "placss_2025_annexe3",
+          "reference": "PLACSS 2025, annexe 3, tableau 7 (p. 14 du PDF) ; annexe 6 du PLFSS 2026, financements 2024 (p. 20 à 22 du PDF), part des cliniques déduite.",
+          "date_controle": "2026-12-28",
           "reprend": "consommation.modes_remuneration.groupes[offreur=chu_chr].ecart_champ.valeurs.source",
-          "methode": "Lignes « Total » des tableaux de l’annexe 6, moins la part des cliniques privées (comptes de la santé)."
+          "methode": "Tarifs, produits en sus et activité de réadaptation du secteur ex-DG (constat 2025 ramené à 2024 par le taux d’évolution publié), et dotations de l’annexe 6 moins la part des cliniques privées (comptes de la santé)."
         },
         "noeud": {
           "libelle": "Financement par la Sécurité sociale des hôpitaux publics et des ESPIC, 2024",
@@ -178,13 +178,13 @@
         },
         "ecart": {
           "libelle": "Écart, 2024",
-          "valeur": -4.7574,
+          "valeur": -3.352155,
           "unite": "Md€",
           "annee": 2024,
           "statut": "calcule",
-          "source": "plfss_2026_annexe6",
+          "source": "placss_2025_annexe3",
           "reference": "Différence des deux montants ci-dessus.",
-          "date_controle": "2026-12-07",
+          "date_controle": "2026-12-28",
           "reprend": "consommation.modes_remuneration.groupes[offreur=chu_chr].ecart_champ.valeurs.ecart",
           "methode": "Financements ex-DG moins financement Sécurité sociale des comptes de la santé."
         },
@@ -201,13 +201,13 @@
         },
         "non_explique": {
           "libelle": "Reste non expliqué, 2024",
-          "valeur": 1.8574,
+          "valeur": 0.452155,
           "unite": "Md€",
           "annee": 2024,
           "statut": "calcule",
           "source": "drees_cns_2026_ouvrage",
           "reference": "Écart moins déficit des hôpitaux publics.",
-          "date_controle": "2026-12-07",
+          "date_controle": "2026-12-28",
           "reprend": "consommation.modes_remuneration.groupes[offreur=chu_chr].ecart_champ.explication.valeurs.non_explique",
           "methode": "Valeur absolue de l’écart moins le déficit des hôpitaux publics."
         }
@@ -221,7 +221,7 @@
         "texte": "Obtenir le déficit des ESPIC et le passage entre recettes d’assurance maladie et coûts de production retenu pour le poste des soins hospitaliers publics.",
         "aupres_de": "DREES (bureau des comptes de la santé) ; ATIH pour les comptes financiers des ESPIC"
       },
-      "sources": ["plfss_2026_annexe6", "drees_cns", "drees_cns_2026_ouvrage"],
+      "sources": ["placss_2025_annexe3", "plfss_2026_annexe6", "drees_cns", "drees_cns_2026_ouvrage"],
       "blocs": ["chu_chr", "ch", "espic"]
     },
     {

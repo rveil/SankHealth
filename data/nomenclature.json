@@ -172,7 +172,7 @@
       "id": "etablissements",
       "libelle": "Établissements",
       "nom_complet": "Financement des établissements de santé",
-      "note": "Comment les établissements de santé sont payés ({montant} en {annee}, soit {part} de la CSBM) : qui paie, dans quel secteur tarifaire, pour quelle activité et par quel mode de financement. Mêmes montants que la famille « Établissements de santé » de la CSBM. La structure du secteur ex-DG est une estimation : celle des financements 2024 de l’Assurance maladie, appliquée à toutes les années.",
+      "note": "Comment les établissements de santé sont payés ({montant} en {annee}, soit {part} de la CSBM) : qui paie, dans quel secteur tarifaire, pour quelle activité et par quel mode de financement. Mêmes montants que la famille « Établissements de santé » de la CSBM. La structure du secteur ex-DG est estimée chaque année d’après les financements de l’Assurance maladie ; celle de 2022, non publiée, est la moyenne de 2021 et de 2023.",
       "sous_titre": "Comment ils sont payés : secteur tarifaire, activité et mode de financement.",
       "indicateur": "Financement"
     }

@@ -162,7 +162,7 @@ test('navigateur : menus, cumul, montant dans la fiche, retrait, combinaison san
     await page.locator('.hf-filtres-effacer').click();
     await page.waitForFunction(() => location.search === '?perimetre=professions');
     // famille filtrée en DCSi : la fiche du bloc entier rappelle son montant dans la vue
-    await page.goto(env.adresse + '?perimetre=dcsi&financeur=secu&offreur=fam_etablissements');
+    await page.goto(env.adresse + '?perimetre=dcsi&financeur=secu&offreur=fam_etablissements&entite=fam_etablissements');
     assert.match(await page.locator('[data-vue-filtree]').textContent(), /Dans la vue filtrée/);
     await page.goto(env.adresse + '?perimetre=etablissements&filtres=tar.ex_dg,act.cures');
     assert.match(await page.locator('.hf-vue-vide').textContent(), /Aucun montant/);

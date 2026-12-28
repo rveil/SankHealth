@@ -22,6 +22,14 @@ Réutilisation : pied de page du site de l'IGAS (consulté le 8 décembre 2026) 
 - pages extraites : 121 et 122 (annexe I, tableau 9 « Détail des charges des établissements publics de santé sur la période 2019-2023 », Diamant, cube DGFiP : comptes 6021 « Produits pharmaceutiques et produits à usage médical », 6022 « Fournitures, produits finis et petit matériel médical et médico-technique », 6066 « Fournitures médicales », 6071, total des charges de titre 2 ; aussi comptes 631 « Impôts, taxes et versements assimilés sur rémunération (administration des impôts) », 633 « … (autres organismes) », 63 « autres impôts et taxes » et total des charges, pour la part d'impôts et taxes du profil « etab_public ») ;
 - empreinte SHA-256 de l'extrait : `f26671a1feacf451c59b6fdec2a30df1d14195ebea989724703b6d57c27dd25e`.
 
+## `igas-igf-2025-produits-extrait.txt` (version 0.91)
+
+- document : même rapport que `igas-igf-2025-hopitaux-extrait.txt`, copie de vie-publique.fr (https://www.vie-publique.fr/files/rapport/pdf/302136.pdf, 578 pages), téléchargée le 28 décembre 2026 ; empreinte SHA-256 du PDF : `003d8c9a0166b84dafb6139d8867585727348cf7235c807acf05bcaf8ed76ae3` ;
+- page extraite : 116 (annexe I, tableau 8 : produits des établissements publics de santé en 2019, 2021 et 2023, par compte) ;
+- empreinte SHA-256 de l'extrait : `9d73e0f6103fa4ac004f8756976f64d3817b7c110a8f10ce59e29450e01a141c`.
+
+Usage : évolution des comptes 7311x et 7312 entre 2021 et 2023, qui ramène à 2021 la structure des financements du secteur ex-DG (`outils/importer-remunerations.mjs`, `COMPTES_EPS`). Le compte 73115 (réadaptation) ne reçoit la part principale de cette activité qu'à partir de la réforme de 2023, le compte 73117 la portait avant : les deux sont lus ensemble.
+
 ## `igas-igf-2024-dm-extrait.txt`
 
 - document : rapport conjoint IGAS (n° 2023-117R) et IGF (n° 2023-M-106-03), « Revue de dépenses : les dispositifs médicaux », mars 2024 ;
