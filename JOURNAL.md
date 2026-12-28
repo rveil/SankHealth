@@ -12,7 +12,7 @@ Reconstitué à partir de l'historique git. La version courante est dans `data/s
 - **Rubrique « Activité »** de la fenêtre des établissements : deux graphiques (qui fait quoi ; évolution par secteur tarifaire), en journées, séjours, venues d’un jour ou lits et places ; les tableaux restent dessous, repliés. Rupture de déclaration des séances du secteur ex-OQN signalée.
 - **Glossaire** : USLD.
 - **Tests** : 1 014.
-- **À valider par l’auteur** : trois textes de méthode (`docs/relecture-a-valider.md`). Voix des plans 9 et 10 de la vidéo à enregistrer.
+- **À valider par l’auteur** : rien pour cette version ; les textes nouveaux sont validés. Voix des plans 9 et 10 de la vidéo à enregistrer.
 
 ## 0.89.0 — 26 décembre 2026
 

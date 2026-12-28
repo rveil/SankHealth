@@ -47,7 +47,7 @@
     ]
   },
   "modes_communs": [
-    {"entite": "fam_etablissements", "offreurs": ["chu_chr", "ch", "espic", "cliniques"], "titre": "Activités", "singulier": "Activité", "libelle": "par activité", "a_valider": true,
+    {"entite": "fam_etablissements", "offreurs": ["chu_chr", "ch", "espic", "cliniques"], "titre": "Activités", "singulier": "Activité", "libelle": "par activité",
       "methode": "Somme des modes de paiement de chaque type d’établissement rangés dans cette activité, financeur par financeur. Hôpitaux publics et privé non lucratif aux tarifs publics : structure des financements 2024 de l’Assurance maladie, appliquée à toutes les années et à tous ces établissements. Cliniques : montants publiés par la DREES.",
       "modes": [
       {"id": "mco", "activite": "mco", "groupe": "activite", "de": ["sejours", "ace", "en_sus", "migac", "urgences", "forfaits", "ifaq", "mco", "had", "dialyse", "medicaments_sus", "dm_sus"]},
@@ -57,7 +57,7 @@
       {"id": "cures", "activite": "cures", "groupe": "forfaits", "de": ["cures"]},
       {"id": "non_ventile", "activite": "non_connue", "groupe": "cotisations", "de": ["etat", "patients"]}
       ]},
-    {"entite": "agg_es_pub", "offreurs": ["chu_chr", "ch"], "libelle": "par mode de paiement (structure du secteur ex-DG et dotation socle des MERRI, estimées)", "a_valider": true,
+    {"entite": "agg_es_pub", "offreurs": ["chu_chr", "ch"], "libelle": "par mode de paiement (structure du secteur ex-DG et dotation socle des MERRI, estimées)",
       "methode": "Somme des modes des CHU et CHR et des centres hospitaliers, financeur par financeur : structure des financements 2024 de l’Assurance maladie au secteur ex-DG, appliquée à toutes les années."}
   ],
   "activite_etablissements": {
