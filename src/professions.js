@@ -200,13 +200,18 @@ export function creerMetiers(donnees, combiner) {
       const sorties = base.links.filter(l => l.a === n.id).reduce((t, l) => t + l.value, 0);
       const origine = sortiesAvant.get(n.id) || 0;
       const k = origine > 0 ? sorties / origine : 0;
+      // le montant versé n'est plus celui publié, mais la part qui rémunère les professionnels : au mieux, le
+      // statut des flux de rémunération (version 0.92 ; il gardait jusque-là celui du financement entier)
+      const prov = combiner(...base.links.filter(l => l.a === n.id).map(l => l.prov));
       for (const l of base.links) if (l.b === n.id) {
         l.value *= k;
+        l.prov = combiner(l.prov, prov);
         if (l.bas != null) { l.bas *= k; l.haut *= k; }
         if (l.detail) l.detail = Object.fromEntries(Object.entries(l.detail).map(([c, x]) => [c, x * k]));
       }
       n.value = sorties;
       delete n.fourchette;
+      delete n.prov; // recalculée d'après les flux
     }
     base.links = base.links.filter(l => l.value > 1e-12);
     for (const id of Object.keys(base.nodes)) if (!(base.nodes[id].value > 1e-12)) delete base.nodes[id];

@@ -253,7 +253,7 @@
       }
     }
   },
-  "note_methodologique": "Données {annee}{provisoire}. CSBM, DCSi et financement : DREES, comptes de la santé, édition {edition}, série de l’édition {edition}, dont les niveaux diffèrent des éditions précédentes (révisions de méthode et de champ, voir l’annexe sur les révisions du panorama de la DREES ; leur ampleur : page « Écarts et incohérences »). ONDAM réalisé : Commission des comptes de la sécurité sociale. Estimés : répartition du secteur hospitalier public, répartition interne des sous-objectifs de l’ONDAM. Emploi des ressources par les offreurs : comptes publiés (Insee, Ésane 2023 ; DREES, comptes de la santé et comptes des établissements), complétés d’hypothèses bornées par des fourchettes ; {profils}. Nœuds hachurés = estimation.",
+  "note_methodologique": "Données {annee}{provisoire}. CSBM, DCSi et financement : DREES, comptes de la santé, édition {edition}, série de l’édition {edition}, dont les niveaux diffèrent des éditions précédentes (révisions de méthode et de champ, voir l’annexe sur les révisions du panorama de la DREES ; leur ampleur : page « Écarts et incohérences »). ONDAM réalisé : Commission des comptes de la sécurité sociale. Estimés : répartition du secteur hospitalier public, répartition interne des sous-objectifs de l’ONDAM. Emploi des ressources par les offreurs : comptes publiés chaque année (Insee, Ésane ; DREES, comptes de la santé et comptes des établissements), complétés d’hypothèses bornées par des fourchettes ; {profils}. Nœuds hachurés = estimation.",
   "aide": {
     "titre_essentiel": "Mode d’emploi",
     "lien_complet": "Tous les raccourcis",
@@ -322,7 +322,7 @@
       {
         "id": "emploi-des-ressources",
         "titre": "Emploi des ressources",
-        "texte": "Les profils d’emploi des offreurs reposent sur les comptes de l’année 2023, appliqués aux autres années. Les comptes Ésane couvrent les entreprises du secteur et non les seules dépenses de la CSBM ; certaines branches ne sont pas isolées (infirmiers et sages-femmes, kinésithérapeutes et autres auxiliaires, audioprothésistes et autres distributeurs de dispositifs). Restent des hypothèses, affichées avec leur fourchette : coût des salariés des cabinets, cotisations patronales hospitalières, impôts et taxes des hôpitaux publics et des ESPIC (taxe sur les salaires surtout ; poids estimé d’après les comptes de l’année 2023 des hôpitaux publics, appliqué aussi aux ESPIC), salaire des internes, application du barème de marge à toutes les ventes des grossistes, application à tous les établissements de la structure des achats de biens médicaux des hôpitaux publics, parts importées (médicaments : tableau des entrées-sorties de l’Insee ; dispositifs et consommables : avis du CESE de 2015, sur des données de la fin des années 2000). Les charges externes des officines sont probablement surestimées, faute de détail propre au secteur."
+        "texte": "Les profils d’emploi des offreurs reposent sur des comptes publiés pour chaque année ; pour la dernière, qui ne l’est pas encore, ceux de l’année précédente sont repris. Le partage des salaires hospitaliers entre métiers garde les effectifs et les salaires de 2023. Les comptes Ésane couvrent les entreprises du secteur et non les seules dépenses de la CSBM ; certaines branches ne sont pas isolées (infirmiers et sages-femmes, kinésithérapeutes et autres auxiliaires, audioprothésistes et autres distributeurs de dispositifs). Restent des hypothèses, affichées avec leur fourchette : coût des salariés des cabinets, cotisations patronales hospitalières, impôts et taxes des hôpitaux publics et des ESPIC (taxe sur les salaires surtout ; poids estimé d’après les comptes de l’année 2023 des hôpitaux publics, appliqué aussi aux ESPIC), salaire des internes, application du barème de marge à toutes les ventes des grossistes, application à tous les établissements de la structure des achats de biens médicaux des hôpitaux publics, parts importées (médicaments : tableau des entrées-sorties de l’Insee ; dispositifs et consommables : avis du CESE de 2015, sur des données de la fin des années 2000). Les charges externes des officines sont probablement surestimées, faute de détail propre au secteur."
       },
       {
         "id": "filtres",
@@ -391,12 +391,12 @@
       {
         "id": "comparaison-d-annees",
         "titre": "Comparaison d’années",
-        "texte": "Les écarts sont en euros courants, sans correction de l’inflation, entre deux années de l’édition 2026 des comptes de la santé ; la dernière année est provisoire. L’emploi des ressources reposant sur des profils d’une seule année, les écarts en aval ne reflètent que ceux des montants des offreurs : les flux de l’aval sont grisés, seuls ceux des financeurs, des modes de financement et des offreurs sont colorés, selon qu’ils croissent plus vite, moins vite ou comme le total de la vue entre les deux années."
+        "texte": "Les écarts sont en euros courants, sans correction de l’inflation, entre deux années de l’édition 2026 des comptes de la santé ; la dernière année est provisoire. L’emploi des ressources étant estimé, les flux de l’aval sont grisés, seuls ceux des financeurs, des modes de financement et des offreurs sont colorés, selon qu’ils croissent plus vite, moins vite ou comme le total de la vue entre les deux années."
       },
       {
         "id": "evolution-des-montants",
         "titre": "Évolution des montants",
-        "texte": "Les séries (fiche) et le taux de croissance annuel moyen ne portent que sur les financeurs, les modes de financement, les offreurs et les agrégats : en aval, le profil d’emploi d’une seule année est appliqué à toutes, toute évolution y serait mécanique. Euros courants, sans correction de l’inflation ; la période par défaut part de 2023, pour laisser de côté la crise de 2021 et 2022 ; la dernière année est provisoire et chaque édition des comptes de la santé révise les années antérieures. Le partage prix et volume est celui de la DREES, publié pour une partie seulement des postes : il vaut pour le poste de la DREES, qu’un nœud peut ne couvrir qu’en partie ; ailleurs, rien n’est estimé. Le repère « si la dépense avait suivi l’inflation », tracé en pointillés à côté des courbes, et l’inflation de la période affichée dans la comparaison d’années ne corrigent rien : la dépense reste en euros courants. L’indice retenu, celui des prix à la consommation de l’ensemble des ménages (Insee), mesure les prix de ce que consomment les ménages, pas ceux des soins ; un écart avec le repère n’est donc pas un écart de volume."
+        "texte": "Les séries (fiche) et le taux de croissance annuel moyen ne portent que sur les financeurs, les modes de financement, les offreurs et les agrégats : en aval, l’emploi de l’argent est une estimation, dont l’évolution n’est pas présentée. Euros courants, sans correction de l’inflation ; la période par défaut part de 2023, pour laisser de côté la crise de 2021 et 2022 ; la dernière année est provisoire et chaque édition des comptes de la santé révise les années antérieures. Le partage prix et volume est celui de la DREES, publié pour une partie seulement des postes : il vaut pour le poste de la DREES, qu’un nœud peut ne couvrir qu’en partie ; ailleurs, rien n’est estimé. Le repère « si la dépense avait suivi l’inflation », tracé en pointillés à côté des courbes, et l’inflation de la période affichée dans la comparaison d’années ne corrigent rien : la dépense reste en euros courants. L’indice retenu, celui des prix à la consommation de l’ensemble des ménages (Insee), mesure les prix de ce que consomment les ménages, pas ceux des soins ; un écart avec le repère n’est donc pas un écart de volume."
       },
       {
         "id": "revalorisations-tarifaires",
@@ -802,23 +802,41 @@
     "note_estime": "Ventilation entre financeurs en partie estimée (voir la méthode des sources) : à lire comme un ordre de grandeur."
   },
   "fiabilite": {
-    "description": "Fiabilité des chiffres d’une année (version 0.91) : carte au survol de l’année et tableau de la rubrique « Sources » des fenêtres « i ». Aucun pourcentage : les parts sont calculées par src/fiabilite.js.",
+    "description": "Fiabilité des chiffres d’une année (version 0.92, étape par étape) : carte au survol de l’année et tableau de la rubrique « Sources » des fenêtres « i ». Aucun pourcentage : les parts sont calculées par src/fiabilite.js.",
     "bouton": "Fiabilité des chiffres, année par année",
     "titre": "Fiabilité des chiffres de {annee}",
     "rubrique": "Fiabilité des chiffres, année par année",
-    "lecture": "Part des montants du diagramme, en euros :",
+    "lecture": "Part des montants du diagramme, en euros :",
+    "etapes": {
+      "csbm": {
+        "financement": "Financeurs → Offreurs de soins",
+        "emploi": "Offreurs de soins → Destinations"
+      },
+      "professions": {
+        "financement": "Financeurs → Lieu et mode d’exercice",
+        "emploi": "Lieu et mode d’exercice → Métiers"
+      },
+      "etablissements": {
+        "financement": "Financeurs → Secteurs tarifaires",
+        "emploi": "Secteurs → Activités → Modes de financement"
+      }
+    },
     "parts": {
       "publie": "publiés, ou calculés à partir de chiffres publiés",
       "annee": "estimés avec des données de l’année",
       "autre": "estimés avec les données d’une autre année"
     },
     "explications": {
-      "csbm": "Qui finance et qui reçoit l’argent : montants publiés par les comptes de la santé. À quoi il sert (salaires, achats, impôts…) : estimé d’après des comptes d’entreprises et d’hôpitaux de {profils}, appliqués à toutes les années.",
+      "csbm": "Qui finance et qui reçoit l’argent : montants publiés par les comptes de la santé. À quoi il sert (salaires, achats, impôts…) : estimé chaque année d’après des comptes d’entreprises et d’hôpitaux.",
       "ondam": "Les grands objectifs de dépenses sont publiés. Leur partage entre établissements, soins de ville et biens médicaux est estimé d’après les comptes de la santé de la même année.",
       "dcsi": "Tous les montants viennent des comptes de la santé de l’année.",
-      "professions": "La part de l’argent qui rémunère les professionnels, puis chaque métier, est estimée d’après des comptes d’entreprises et d’hôpitaux de {profils}, appliqués à toutes les années. Seules les dépenses de biens médicaux sont publiées telles quelles.",
+      "professions": "La part de l’argent qui rémunère les professionnels est estimée chaque année d’après des comptes d’entreprises et d’hôpitaux. Le partage des salaires entre métiers, dans les établissements et les pharmacies, repose sur des effectifs de 2023.",
       "pathologies": "Tous les montants viennent de la cartographie des pathologies de l’Assurance Maladie.",
       "etablissements": "Les financeurs et les secteurs tarifaires sont publiés. L’activité et le mode de financement du secteur ex-DG sont estimés chaque année. Pour 2022, ils ne sont pas publiés : la moyenne de 2021 et de 2023 est retenue."
+    },
+    "reprises": {
+      "csbm": "Les comptes d’entreprises et d’hôpitaux de {annee} ne sont pas encore publiés : ceux de {structure} sont repris.",
+      "professions": "Les comptes d’entreprises et d’hôpitaux de {annee} ne sont pas encore publiés : ceux de {structure} sont repris."
     },
     "provisoire": "{annee} est une année provisoire, qui sera révisée.",
     "note": "Une estimation repose sur une hypothèse, décrite dans l’onglet « Sources » de la fiche de chaque bloc."

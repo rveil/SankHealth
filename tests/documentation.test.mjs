@@ -294,7 +294,7 @@ test('sources et méthodes : jeu de données minimal construit à la main', () =
     site: { version: '1.0.0', mise_a_jour: '2026-01-02' },
     agregats: { annee_par_defaut: 2024, edition_drees: '2026', annees: { 2023: { csbm: enr({ annee: 2023, valeur: 10 }), dcsi: enr({ annee: 2023, valeur: 15 }), ondam: enr({ annee: 2023, valeur: 12 }) }, 2024: { donnees_provisoires: true, csbm: enr({ valeur: 20 }), dcsi: enr({ valeur: 30 }), ondam: enr({ valeur: 22 }) } } },
     consommation: { offreurs: [{ id: 'o', libelle: 'Offreur', financement: enr({ statut: 'estime', source: 'b', date_controle: null, methode: 'Part', fourchette: [1, 2] }) }], postes_hors_csbm: [], financeurs: [], financeurs_detail: [] },
-    emploi: { destinations: [{ id: 'd1', libelle: 'Salaires' }], profils: [{ id: 'p', libelle: 'Profil', annee: 2023, composantes: [enr({ unite: 'part', valeurs: { d1: 0.5 }, annee: 2023, statut: 'estime', source: 'b', date_controle: null, methode: 'M', fourchette: { d1: [0.4, 0.6] } })] }], blocs: {}, intermediaires: [] },
+    emploi: { annees_structure: { 2024: '2024', 2025: '2024' }, destinations: [{ id: 'd1', libelle: 'Salaires' }], profils: [{ id: 'p', libelle: 'Profil', annee: 2023, composantes: [enr({ unite: 'part', valeurs: { d1: 0.5 }, annee: 2023, statut: 'estime', source: 'b', date_controle: null, methode: 'M', fourchette: { d1: [0.4, 0.6] } })] }], blocs: {}, intermediaires: [] },
   };
   const r = assemblerSourcesMethodes(donnees);
   assert.deepEqual(r.decompte, { total: 8, parStatut: { officiel: 6, calcule: 0, estime: 2 }, controles: 6, nonControles: 2 });
@@ -311,7 +311,7 @@ test('sources et méthodes : jeu de données minimal construit à la main', () =
   assert.equal(v.dcsi, fmt(30));
   assert.equal(v['ecart-dcsi-csbm'], fmt(10));
   assert.equal(v['annees-provisoires'], '2024');
-  assert.equal(v['annee-profils'], '2023');
+  assert.equal(v['annee-structure'], '2024');
   assert.equal(v.version, '1.0.0');
   assert.deepEqual(fourchettesAffichables({ unite: 'Md€' }), []);
   assert.equal(decrireChemin('agregats.annees.2024.ij', donnees).libelle, 'Indemnités journalières des soins de ville');

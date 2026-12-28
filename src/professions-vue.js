@@ -10,7 +10,7 @@ import { PERIMETRE } from './professions.js';
 import { encartElement } from './encarts.js';
 
 export { PERIMETRE };
-export const SOURCES = ['drees_effectifs_hosp_series', 'drees_demographie_ps', 'insee_bts_series', 'insee_esane_2023', 'drees_es2026_effectifs'];
+export const SOURCES = ['drees_effectifs_hosp_series', 'drees_demographie_ps', 'insee_bts_series', 'insee_esane_2021', 'insee_esane_2022', 'insee_esane_2023', 'insee_esane_2024', 'drees_es2026_conso', 'drees_es2026_effectifs'];
 
 // Rémunération de l'année : salaires et revenus libéraux de la CSBM, par profession.
 export function remunerations(modele, annee) {

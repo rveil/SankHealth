@@ -1,0 +1,96 @@
+fichier;CR_NV_25_Sante_humaine_action_sociale_niveau_groupe_2021.xlsx
+7;secteur d'activité;861;862;869
+8;activité;Activités hospitalières;Activité des médecins et des dentistes;Autres activités pour la santé humaine
+9;Nombre d'entreprises;612;173168;359835
+10;Chiffre d'affaires Hors Taxes (a+d1+d2);14741.379;47231.985;37273.528
+11;dont exportations;31.853;55.307;246.722
+12;Ventes de marchandises (a);394.313;48.425;201.681
+13;- Achats de marchandises (y compris droits de douanes) (b);328.626;22.966;87.364
+14;- Variation de stock de marchandises (c);-0.783;-0.317;-1.401
+15;= Marge commerciale I=a-b-c;66.47;25.776;115.717
+16;Production vendue de biens (d1);55.979;6.456;11.834
+17;Production vendue de services (d2);14291.088;47177.103;37060.013
+18;+ Production stockée;38.255;2.877;16.786
+19;+ Production immobilisée;18.055;3.524;17.943
+20;= Production totale de biens et services (hors marge commerciale) (d');14403.377;47189.96;37106.576
+21;- Achats de matières premières et autres approvisionnements (e);2740.919;3249.128;2221.048
+22;- Variations de stock (matières premières et approvisionnements) (f);-7.689;-11.082;21.721
+23;- Autres achats et charges externes (g);3865.445;9573.703;9392.663
+24;dont : Sous-traitance;812.851;579.415;1202.855
+25;dont : Locations, charges locatives et de copropriété;1053.755;2275.493;1588.098
+26;dont : Crédit-bail;178.461;199.281;127.809
+27;dont : Coût du personnel extérieur à l'entreprise;210.529;106.202;103.422
+28;+ Autres produits d'exploitation (h);88.075;1238.141;850.14
+29;dont redevances pour concessions de brevets, de licences;1.948;14.269;0.862
+30;- Autres charges d'exploitation (i);113.996;380;120.674
+31;dont redevances pour concessions de brevets, de licences;19.471;204.271;19.227
+32;= Valeur ajoutée hors taxes II=I+(d'-e-f-g+h-i);7845.251;35262.128;26316.327
+33;- Impôts, taxes et versements assimilés (j);742.866;1851.654;1513.502
+34;+ subventions d'exploitation (k);787.052;112.834;85.865
+35;= Valeur Ajoutée aux coûts des facteurs III=II-j+k;7889.437;33523.308;24888.69
+36;- Salaires et traitements (m);4840.671;8742.707;4777.434
+37;- Charges patronales (n);1888.354;6513.739;4079.871
+38;= Excédent brut d'exploitation IV=III-m-n;1160.412;18266.862;16031.385
+39;+ Reprise sur amortissements et provisions, transferts de charges d'exploitation (o);545.139;229.966;387.479
+40;- Dotations d'exploitation aux amortissements (p);546.26;795.724;763.904
+41;- Dotations d'exploitation aux provisions (q);185.711;93.235;216.174
+42;= Résultat d'exploitation V=IV+o-p-q;973.58;17607.869;15438.785
+43;+ Bénéfice attribué ou perte transférée (r);12.326;202.541;19.943
+44;- Perte supportée ou bénéfice transféré (s);8.387;129.182;10.188
+45;+ Produits financiers (t);527.479;128.667;907.402
+46;- Charges financières (u);522.582;124.839;730.384
+47;= Résultat courant avant impôts VI=V+r-s+t-u;982.416;17685.056;15625.558
+48;+ produits exceptionnels (v);712.496;320.43;353.792
+49;- Charges exceptionnelles (w);557.173;290.17;351.407
+50;- Participation des salariés (x);78.439;18.728;208.123
+51;- Impôts sur les bénéfices (y);212.954;608.338;979.236
+52;= Résultat net comptable VII=VI+v-w-x-y;846.345;17088.249;14440.584
+53;Capacité d'autofinancement;780.85;17780.808;15056.593
+fichier;CR_NV_16_Commerce_reparation_d_automobiles_et_de_motocycles_niveau_groupe_2021.xlsx
+7;secteur d'activité;464;477
+8;activité;Commerce de gros de biens domestiques;Autres commerces de détail en magasin spécialisé
+9;Nombre d'entreprises;24755;134022
+10;Chiffre d'affaires Hors Taxes (a+d1+d2);150258.033;113377.962
+11;dont exportations;40070.666;5598.561
+12;Ventes de marchandises (a);133839.954;105792.121
+13;- Achats de marchandises (y compris droits de douanes) (b);90233.015;64516.158
+14;- Variation de stock de marchandises (c);-661.621;-546.339
+15;= Marge commerciale I=a-b-c;44268.56;41822.302
+16;Production vendue de biens (d1);7759.84;1169.927
+17;Production vendue de services (d2);8658.239;6415.914
+18;+ Production stockée;12.358;13.706
+19;+ Production immobilisée;141.986;66.386
+20;= Production totale de biens et services (hors marge commerciale) (d');16572.422;7665.933
+21;- Achats de matières premières et autres approvisionnements (e);4232.286;1400.991
+22;- Variations de stock (matières premières et approvisionnements) (f);-194.701;-54.195
+23;- Autres achats et charges externes (g);24484.037;18314.022
+24;dont : Sous-traitance;4442.575;1685.769
+25;dont : Locations, charges locatives et de copropriété;2414.507;5299.885
+26;dont : Crédit-bail;74.328;109.632
+27;dont : Coût du personnel extérieur à l'entreprise;1338.976;459.637
+28;+ Autres produits d'exploitation (h);2204.943;1102.579
+29;dont redevances pour concessions de brevets, de licences;869.32;294.526
+30;- Autres charges d'exploitation (i);1357.259;998.684
+31;dont redevances pour concessions de brevets, de licences;564.324;452.751
+32;= Valeur ajoutée hors taxes II=I+(d'-e-f-g+h-i);33167.046;29931.312
+33;- Impôts, taxes et versements assimilés (j);3909.269;1217.306
+34;+ subventions d'exploitation (k);366.936;1660.326
+35;= Valeur Ajoutée aux coûts des facteurs III=II-j+k;29624.713;30374.332
+36;- Salaires et traitements (m);10958.587;15286.148
+37;- Charges patronales (n);4810.614;4776.52
+38;= Excédent brut d'exploitation IV=III-m-n;13855.512;10311.664
+39;+ Reprise sur amortissements et provisions, transferts de charges d'exploitation (o);2943.433;1745.076
+40;- Dotations d'exploitation aux amortissements (p);1542.177;2178.113
+41;- Dotations d'exploitation aux provisions (q);2216.11;1366.39
+42;= Résultat d'exploitation V=IV+o-p-q;13040.658;8512.237
+43;+ Bénéfice attribué ou perte transférée (r);14.565;11.684
+44;- Perte supportée ou bénéfice transféré (s);9.712;3.052
+45;+ Produits financiers (t);14667.398;1502.72
+46;- Charges financières (u);3171.469;1958.936
+47;= Résultat courant avant impôts VI=V+r-s+t-u;24541.44;8064.653
+48;+ produits exceptionnels (v);4658.589;3429.676
+49;- Charges exceptionnelles (w);4389.036;3249.725
+50;- Participation des salariés (x);537.573;107.454
+51;- Impôts sur les bénéfices (y);3718.858;1624.728
+52;= Résultat net comptable VII=VI+v-w-x-y;20554.562;6512.422
+53;Capacité d'autofinancement;20984.511;8342.213

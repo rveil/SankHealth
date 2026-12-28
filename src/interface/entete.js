@@ -125,7 +125,7 @@ export function Bandeau({ app }) {
 
 // Année et comparaison (version 0.78.0, décision de l'auteur) : au centre de la barre
 // d'outils, entre les filtres et l'apparence ; puces au bureau, liste au téléphone.
-export function Annees({ app, dePerim }) {
+export function Annees({ app }) {
   const S = app.state, M = app.props.modele;
   const Y = M.YEARS[S.year];
   const pathos = S.perimetre === 'pathologies';
@@ -142,7 +142,7 @@ export function Annees({ app, dePerim }) {
   void Y;
   return html`<div class="hf-annees" role="group" aria-labelledby="hf-titre-annee">
       <div class="libelle" id="hf-titre-annee">Année</div>
-      <${SurvolAnnees} app=${app} dePerim=${dePerim}><div class="hf-puces">${annees}</div><//>
+      <${SurvolAnnees} app=${app}><div class="hf-puces">${annees}</div><//>
       ${S.integre ? null : html`<select class="hf-select hf-annee-liste" id="hf-annee" aria-labelledby="hf-titre-annee" value=${String(S.year)} onChange=${e => choisirAnnee(e.target.value)}>
         ${Object.keys(M.YEARS).map(y => html`<option value=${y} disabled=${nonPubliee(y)} aria-label=${nonPubliee(y) ? raison(y) : prov(y) ? `${y}, données provisoires` : null}>${y}${nonPubliee(y) ? ' (non publiée)' : M.YEARS[y].provisoire ? ' (prov.)' : ''}</option>`)}
       </select>`}

@@ -19,6 +19,24 @@ Extraits, sans modification des valeurs, de fichiers publiés par l'Insee sur `w
 
 Contrôle du 8 décembre 2026 : les 130 valeurs d'entrée recopiées dans `outils/profils-emploi.mjs` (`ESANE` : chiffre d'affaires, valeur ajoutée, frais de personnel, EBE, résultat courant avant impôts, ETP, numéro de ligne ; `GROUPES` : postes b, c, e, f, g, locations, crédit-bail, h, i, j, k, m, n, EBE) sont identiques aux cellules des fichiers. Seul écart, de libellé : la sous-classe 8622 s'intitule « Activité des médecins spécialistes » ; le script y ajoute « (8622A à C) ».
 
+## Ésane 2021, 2022 et 2024 (version 0.92)
+
+Une structure par année pour l'emploi de l'argent (`outils/profils-emploi.mjs`). Extraits produits par `python3 -I outils/extraire-esane.py`, au format de ceux de 2023 (le script reproduit ces derniers à l'identique) ; fichiers téléchargés le 28 décembre 2026 sous `https://www.insee.fr/fr/statistiques/fichier/<page>/`.
+
+| Année | Fichier (page) | Fichier : SHA-256 | Extrait : SHA-256 |
+|---|---|---|---|
+| 2021 | `DD_esane21ep_caracteristiques.xlsx` (8241021) | `02b9f6ac9f62d4d9456fc42ee455d4a6c32b029080cede44c302155f47f2e457` | `esane-2021-caracteristiques-extrait.csv` : `432f8bcb83f3c2918690c4a54c661485e13b7ad1465382eb5ad836b3f7f754f6` |
+| 2021 | `CR_NV_25_Sante_humaine_action_sociale_niveau_groupe_2021.xlsx` (8241420) | `2d02eaa7439c89a78c68a28bdbdd6a06f667e2352ef972ca9b74ca987b39c244` | `esane-2021-cr-groupes-extrait.csv` : `39b50cacd35a9b28de88e1c95dad62749efdea219d18735ece18a44ed713bd41` |
+| 2021 | `CR_NV_16_Commerce_reparation_d_automobiles_et_de_motocycles_niveau_groupe_2021.xlsx` (8241404) | `0da1beec5e98c2a751833178238c358b5284a4065c26f0b8201f5340d9559afa` | `esane-2021-cr-groupes-extrait.csv` : `39b50cacd35a9b28de88e1c95dad62749efdea219d18735ece18a44ed713bd41` |
+| 2022 | `DD_esane22m23ep_caracteristiques.xlsx` (8611562) | `1e4d739f419f18e315e51d84b15c1fadca84e22b1a9b9229a53948abccd2a3d7` | `esane-2022-caracteristiques-extrait.csv` : `c545b61b8ccaa25c9fee5d5ba084efd9bb057ef818ccda81f1d08eb6bef5d611` |
+| 2022 | `CR_NV_25_Sante_humaine_action_sociale_niveau_groupe_22m23.xlsx` (8611630) | `ae4d6b3166a84e4312b8c326fdac6e0bd0eac01a1aff80aa5a0d0a0ab4c150fe` | `esane-2022-cr-groupes-extrait.csv` : `9f506467b19f1de4ef12bf8e51b5b1b62e22263bd4f5edca71df651b66a4cc4a` |
+| 2022 | `CR_NV_16_Commerce_reparation_d_automobiles_et_de_motocycles_niveau_groupe_22m23.xlsx` (8611612) | `667aa3d634a85e7192cdfe4489d82dc44a4542763de08074de1c90d71c4e380d` | `esane-2022-cr-groupes-extrait.csv` : `9f506467b19f1de4ef12bf8e51b5b1b62e22263bd4f5edca71df651b66a4cc4a` |
+| 2024 | `DD_esane24m24ep_caracteristiques.xlsx` (9034734) | `bc3b3b9a740e3e26bb52e81d7990e8fc78d7a9c868a0ba9e2e26db75195f5df5` | `esane-2024-caracteristiques-extrait.csv` : `d3739ba628a25e13a8bad6f868878b883da931c5a8e1be90bccbb28c3f76f8a4` |
+| 2024 | `CR_NV_25_Sante_humaine_action_sociale_niveau_groupe_24m24.xlsx` (9034802) | `1bdfdff94c28e702e52551abb0c46d80466dabd8413b0fd60ee0048eeddd37a0` | `esane-2024-cr-groupes-extrait.csv` : `9434513e2be6cb1ea5094ee4a455bda4bc388530e3880f5ac2d0177fa991caf9` |
+| 2024 | `CR_NV_16_Commerce_reparation_d_automobiles_et_de_motocycles_niveau_groupe_24m24.xlsx` (9034784) | `3e8a9ef50f8be9b8b4ac307d0b520e838eb2d5c31ee5bed5254bed5fcb994d1e` | `esane-2024-cr-groupes-extrait.csv` : `9434513e2be6cb1ea5094ee4a455bda4bc388530e3880f5ac2d0177fa991caf9` |
+
+Données de 2021 : celles de l'édition 2022 (champ des entreprises) ; de 2022 : celles de l'édition 2023 ; de 2024 : l'édition 2024. L'édition 2024 révise aussi 2023 (`23m24`, chiffre d'affaires des laboratoires et des articles médicaux et orthopédiques relevé de 4 %, activités hospitalières abaissées de 1,4 %, autres sous-classes inchangées à 0,2 % près) : l'année 2023 garde les valeurs de l'édition 2023, déjà contrôlées. Le classeur du compte de résultat de 2021 contient des feuilles de brouillon : seule la feuille « resultat » est lue. Laboratoires : le résultat courant de 2021 et de 2022 dépasse l'excédent brut d'exploitation (produits financiers) ; il est borné à l'excédent brut.
+
 ## `tes-38-2023-produit-cf-extrait.txt`
 
 - publication : « Tableaux de synthèse : TES et TEE en 2025 » (comptes nationaux annuels, base 2020), parue le 5 août 2026 ;

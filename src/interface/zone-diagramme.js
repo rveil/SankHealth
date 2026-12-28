@@ -18,6 +18,7 @@ import { secteursActifs } from '../etat.js';
 import { libelleFiltres, libelleNoeudFiltre, libelleCourtFiltre, statutVueFiltree, ARTICLES_PERIMETRES } from '../vue.js';
 import { titreFiltre } from './filtres-barre.js';
 import { PRORATA } from '../filtres.js';
+import { anneeStructure } from '../annee-structure.js';
 import { limitesComparaison, ondamConstantCompare } from '../comparaison.js';
 import { OPACITE as OPACITE_ECART, libellesEcart, typeReference, ORDRE_LEGENDE, SEUILS_POINTS } from '../differentiel.js';
 import { couleurDuStyle } from './styles-dessin.js';
@@ -288,11 +289,8 @@ function noteMethodologique(app) {
   const D = app.props.donnees, Y = app.props.modele.YEARS[app.state.year];
   if (app.state.perimetre === 'etablissements') return noteEtablissements(app.props.modele, app.state.year);
   if (app.state.perimetre === 'pathologies' && D.pathologies) return `${D.pathologies.champ} ${D.pathologies.lecture} ${D.pathologies.methode_affectation}`;
-  const anneesProfils = [...new Set(D.emploi.profils.map(p => p.annee))].sort();
-  const ap = anneesProfils.join(', ');
-  const profils = anneesProfils.length === 1 && String(anneesProfils[0]) === String(app.state.year)
-    ? `profils d'emploi établis sur les comptes ${ap}`
-    : `profils d'emploi établis sur les comptes ${ap}, appliqués à ${app.state.year}`;
+  const structure = anneeStructure(D, app.state.year);
+  const profils = structure === +app.state.year ? `structure de ${structure}` : `structure de ${structure}, appliquée à ${app.state.year}`;
   return gabarit(D.textes.note_methodologique, {
     annee: app.state.year, edition: D.agregats.edition_drees, provisoire: Y && Y.provisoire ? ' (provisoires)' : '', profils,
   });

@@ -30,9 +30,7 @@ import { serieOndamVote } from '../ondam-vote.js';
 import { SerieOndamVote } from './ondam-vote.js';
 import { Courbe } from './courbe.js';
 import { TableauFiabilite } from './fiabilite.js';
-import { dePerimetre } from './fiche.js';
-import { PART_DE as PART_PATHOLOGIES } from '../pathologies-vue.js';
-import { PART_DE as PART_ETABLISSEMENTS, SOURCES as SOURCES_ETABLISSEMENTS } from '../etablissements-vue.js';
+import { SOURCES as SOURCES_ETABLISSEMENTS } from '../etablissements-vue.js';
 import { Pictos } from './pictos.js';
 import { Pyramide } from './pyramide.js';
 import { fenetreFlottante } from './parcours.js';
@@ -309,7 +307,7 @@ function couleursBlocs(app) {
 // périmètres dont la rubrique « Sources » commence par la fiabilité des chiffres, année par année (version 0.91)
 const PERIMETRES_FIABILITE = ['csbm', 'ondam', 'dcsi', 'pathologies', 'professions', 'etablissements'];
 const RubriqueSources = ({ app, c, tuile }) => html`${c.textes.licence ? html`<p class="hf-graphique-note hf-licence">${c.textes.licence}</p>` : null}
-  ${PERIMETRES_FIABILITE.includes(tuile) ? html`<${TableauFiabilite} app=${app} perimetre=${tuile} dePerim=${tuile === 'pathologies' ? PART_PATHOLOGIES : tuile === 'etablissements' ? PART_ETABLISSEMENTS : dePerimetre(app.props.modele.PERIMETRES[tuile].libelle)} />` : null}
+  ${PERIMETRES_FIABILITE.includes(tuile) ? html`<${TableauFiabilite} app=${app} perimetre=${tuile} />` : null}
   <div class="rubrique">Sources</div>
   ${sourcesListe(c.sources)}
   ${c.montant ? html`<${LienSignaler} app=${app} bloc=${c.titre} identifiant=${'indicateur ' + tuile} montant=${c.montant} statut=${c.statut ? LIBELLES_STATUT[c.statut] || '' : ''} cible="cet indicateur" />` : null}`;

@@ -62,7 +62,7 @@ test('CSV : six colonnes de plus avec la comparaison (écart en points, écart a
       assert.equal(classeDesPoints(x.annuel), classe, r[1]);
     }
   }
-  assert.ok(avec.some(r => r[0] === 'Flux' && r.at(-1) === 'Aval : écart mécanique'), 'aval présent');
+  assert.ok(avec.some(r => r[0] === 'Flux' && r.at(-1) === 'Aval : estimé'), 'aval présent');
   assert.ok(avec.some(r => r[0] === 'Flux' && /au-dessus/.test(r.at(-1))) && avec.some(r => r[0] === 'Flux' && /en dessous/.test(r.at(-1))));
   // référence inflation : en-tête explicite
   c.reference = { type: 'inflation', pct: 0.03 };

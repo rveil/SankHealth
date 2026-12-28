@@ -195,19 +195,25 @@ export const DESCRIPTEURS = {
 // page unique, en sous-onglets ; chaque chiffre est rangé dans l'onglet de son
 // périmètre d'après son fichier et son chemin (ongletDe). « principes » et
 // « sources » ne rangent aucun chiffre : méthode générale et registre.
+// Entre « Principes » et « Indicateurs clés », les onglets sont les périmètres du diagramme : mêmes noms, même
+// ordre (demande de l'auteur, version 0.92 ; tests/sources-onglets.test.mjs).
 export const ONGLETS_SOURCES = [
   { id: 'principes', libelle: 'Principes' },
   { id: 'csbm', libelle: 'CSBM', titre: 'Consommation de soins et de biens médicaux' },
   { id: 'ondam', libelle: 'ONDAM', titre: 'Objectif national de dépenses d’assurance maladie' },
   { id: 'dcsi', libelle: 'DCSi', titre: 'Dépense courante de santé au sens international' },
-  { id: 'pathologies', libelle: 'Pathologies', titre: 'Dépenses par pathologie' },
-  { id: 'professionnels', libelle: 'Professionnels', titre: 'Rémunération des professionnels, par métier' },
-  { id: 'etablissements', libelle: 'Établissements et effectifs', titre: 'Établissements de santé et effectifs' },
+  { id: 'pathologies', libelle: 'Pathologies', titre: 'Dépenses remboursées par pathologie' },
+  { id: 'professionnels', libelle: 'Professionnels', titre: 'Rémunération des professionnels de la CSBM, par métier' },
+  { id: 'etablissements', libelle: 'Établissements', titre: 'Financement des établissements de santé' },
   { id: 'indicateurs', libelle: 'Indicateurs clés', titre: 'Reste à charge, importations, PIB, population et comparaisons' },
   { id: 'sources', libelle: 'Registre des sources' },
 ];
 export const ONGLETS_CHIFFRES = ONGLETS_SOURCES.filter(o => !['principes', 'sources'].includes(o.id)).map(o => o.id);
 
+// Établissements : financement, nombre, capacités, activité et comptes des hôpitaux et des cliniques. Les effectifs,
+// les densités et la démographie, y compris des salariés hospitaliers, vont aux professionnels.
+const EFFECTIFS_ETABLISSEMENTS = new Set(['etablissements_france', 'etablissements_mft', 'non_lucratifs_ex_oqn', 'groupes', 'montants']);
+const OFFREURS_ETABLISSEMENTS = new Set(['chu_chr', 'ch', 'espic', 'cliniques']);
 const TYPES_ETABLISSEMENTS = new Set(['categorie_etablissements', 'etablissement', 'groupe_etablissements']);
 // Onglet d'un enregistrement, d'après son chemin (« fichier.segment… »).
 export function ongletDe(chemin, donnees = {}) {
@@ -222,6 +228,10 @@ export function ongletDe(chemin, donnees = {}) {
     case 'consommation':
       if (p[1] === 'ondam') return 'ondam';
       if (p[1] === 'postes_hors_csbm') return 'dcsi';
+      if (p[1] === 'modes_remuneration') {
+        const g = (((donnees.consommation || {}).modes_remuneration || {}).groupes || [])[+p[3]];
+        return g && OFFREURS_ETABLISSEMENTS.has(g.offreur) ? 'etablissements' : 'csbm';
+      }
       return 'csbm';
     case 'perspective':
       return ['population', 'pib', 'ipc'].includes(p[1]) ? 'indicateurs' : 'csbm';
@@ -233,11 +243,12 @@ export function ongletDe(chemin, donnees = {}) {
       if (e && /clinique|hôpita|etabl|établ/i.test(e.id + ' ' + (e.libelle || ''))) return 'etablissements';
       return 'csbm';
     }
-    case 'reperes': return p[1] === 'activite_hospitaliere' ? 'etablissements' : 'csbm';
+    case 'reperes': return ['activite_hospitaliere', 'situation_financiere'].includes(p[1]) ? 'etablissements' : 'csbm';
     case 'pathologies': return 'pathologies';
-    case 'professions': return p[1] === 'reperes_offreurs' ? 'etablissements' : 'professionnels';
+    case 'professions': return p[1] === 'reperes_offreurs' && p[2] === 'etablissements' ? 'etablissements' : 'professionnels';
     case 'demographie': return 'professionnels';
-    case 'carte': case 'effectifs': return 'etablissements';
+    case 'carte': return p[1] === 'etablissements' ? 'etablissements' : 'professionnels';
+    case 'effectifs': return EFFECTIFS_ETABLISSEMENTS.has(p[1]) || (p[1] === 'structures' && p[2] === 'usld') ? 'etablissements' : 'professionnels';
     case 'contexte': return 'indicateurs';
     default: return 'csbm';
   }
@@ -511,8 +522,9 @@ export function valeursDocumentation(donnees, formaterMontant) {
     version: donnees.site.version,
     'mise-a-jour': donnees.site.mise_a_jour,
   };
-  const anneesProfils = (donnees.emploi.profils || []).map(x => x.annee).filter(Boolean);
-  if (anneesProfils.length) v['annee-profils'] = String(Math.max(...anneesProfils));
+  // emploi de l'argent : dernière année couverte par les comptes des entreprises et des hôpitaux (version 0.92)
+  const structures = Object.values(donnees.emploi.annees_structure || {});
+  if (structures.length) v['annee-structure'] = String(Math.max(...structures.map(Number)));
   const provisoires = annees.filter(a => ag.annees[a].donnees_provisoires);
   v['annees-provisoires'] = provisoires.join(', ');
   // registre des sources (version 0.28.0) : nombres et noms lus dans data/sources.json
