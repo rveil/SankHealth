@@ -193,25 +193,33 @@ test('interface : case, fiche, zoom, rubrique « Activité », accessibilité', 
       assert.equal(await page.locator('.hf-activite-tableaux').getAttribute('open'), null);
       await axe('rubrique Activité');
     });
-    await t.test('chaque bloc a son libellé et son montant, sans recouvrement, à toutes les tailles d’écran', async () => {
-      for (const [l, h, q] of [[1920, 1080, ''], [1440, 900, ''], [1440, 900, '&comparer=2021'], [1280, 720, ''], [1024, 768, ''], [390, 844, '']]) {
+    // noms et montants : un par bloc, sans recouvrement dans une colonne (hauteur des lettres, de la ligne de base au haut des capitales)
+    const controlerLibelles = async cas => {
+      for (const [l, h, q, repere] of cas) {
         await page.setViewportSize({ width: l, height: h });
-        await page.goto(env.adresse + '?perimetre=etablissements' + q);
-        await noeud('hfin.etat').waitFor();
+        await page.goto(env.adresse + q);
+        await noeud(repere).waitFor();
         await page.evaluate(() => document.fonts.ready);
         await page.mouse.move(1, 1);
         const fautes = await page.evaluate(() => {
           const f = [], svg = document.querySelector('.hf-diagramme svg');
           for (const n of svg.querySelectorAll('[data-noeud]')) for (const x of ['libelle', 'montant']) if (!svg.querySelector(`[data-${x}-de="${n.dataset.noeud}"]`)) f.push(`${n.dataset.noeud} : pas de ${x}`);
-          // hauteur des lettres, de la ligne de base au haut des capitales
-          const T = [...svg.querySelectorAll('text[data-col]')].map(t => { const y = +t.getAttribute('y'), r = t.getBoundingClientRect(); return { texte: t.textContent, col: t.dataset.col, y0: y - 0.75 * +t.getAttribute('font-size'), y1: y, r }; });
+          const T = [...svg.querySelectorAll('text[data-col]')].map(t => { const y = +t.getAttribute('y'); return { texte: t.textContent, col: t.dataset.col, y0: y - 0.75 * +t.getAttribute('font-size'), y1: y }; });
           T.forEach((a, i) => T.slice(i + 1).forEach(b => { if (a.col === b.col && a.y0 < b.y1 && b.y0 < a.y1) f.push(`« ${a.texte} » sur « ${b.texte} »`); }));
           return f;
         });
         assert.deepEqual(fautes, [], `${l} × ${h} ${q}`);
       }
       await page.setViewportSize({ width: 1440, height: 900 });
-    });
+    };
+    await t.test('chaque bloc a son libellé et son montant, sans recouvrement, à toutes les tailles d’écran', () => controlerLibelles(
+      [[1920, 1080, ''], [1440, 900, ''], [1440, 900, '&comparer=2021'], [1280, 720, ''], [1024, 768, ''], [390, 844, '']].map(([l, h, q]) => [l, h, '?perimetre=etablissements' + q, 'hfin.etat'])));
+    await t.test('de même dans la CSBM zoomée sur les établissements ou l’une de leurs familles', () => controlerLibelles([
+      ...[[1440, 900], [1280, 720], [1024, 768], [390, 844]].map(([l, h]) => [l, h, '?entite=fam_etablissements&isoler=1&modes=1', 'mode.fam_etablissements.cures']),
+      [1440, 900, '?entite=agg_es_pub&isoler=1&modes=1', 'chu_chr'],
+      [1440, 900, '?entite=agg_espic&isoler=1', 'menages'],
+      [1440, 900, '?entite=agg_es_priv&isoler=1&modes=1', 'menages'],
+    ]));
     await t.test('accessibilité (axe-core) : vue, styles, téléphone', async () => {
       for (const [l, h, q] of [[1440, 900, '&entite=act.mco'], [1440, 900, '&style=contraste'], [1440, 900, '&comparer=2021'], [390, 800, '']]) {
         await page.setViewportSize({ width: l, height: h });
