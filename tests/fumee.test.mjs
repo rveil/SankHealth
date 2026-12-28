@@ -186,8 +186,8 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       assert.equal(await bandeau.count(), 0);
       await filtrer(page, 'fin', 'amc');
       assert.ok(await liens.count() < avant, 'flux des autres financeurs retirés');
-      assert.match(await bandeau.textContent(), /Vue filtrée.*Organismes complémentaires.*Md€.*% de la CSBM.*Calculé/s);
-      assert.match(await bandeau.locator('.hf-statut').getAttribute('title'), /prorata/, 'prorata expliqué au survol de « Calculé »');
+      assert.match(await bandeau.textContent(), /Vue filtrée.*Organismes complémentaires.*Md€.*% de la CSBM.*Officiel/s, 'montant du financeur publié (version 0.91)');
+      assert.match(await bandeau.locator('.hf-statut').getAttribute('title'), /prorata/, 'prorata expliqué au survol du statut');
       // le filtre sélectionne le bloc du financeur : sa fiche s'affiche
       await panneau.waitFor();
       assert.match(await panneau.locator('h2').textContent(), /Organismes complémentaires/);
@@ -255,7 +255,7 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       await puce('ONDAM').click();
       await basculer(page, 'off'); // changer de vue revient aux familles d'offreurs (version 0.80.0)
       await noeud('agg_es_pub').click();
-      assert.match(await panneau.textContent(), new RegExp('Montant · ONDAM ' + DEF + '.*Part de l\'ONDAM', 's'));
+      assert.match(await panneau.textContent(), new RegExp('Montant · ONDAM ' + DEF + '.*Part de l’ONDAM', 's'));
       await page.getByRole('button', { name: 'Fermer la fiche et revenir à la vue d’ensemble' }).click();
       await panneau.waitFor({ state: 'detached' });
       assert.equal(selection(), null, 'la croix quitte la sélection');
