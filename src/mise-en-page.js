@@ -68,7 +68,12 @@ export function computeGraph(graphe, dims, yOver, familles) {
   const pas = Object.fromEntries(COLS.map(c => [c, pasDe(c)]));
   let ky = Infinity, placeLibelles = false;
   const demi = n => Math.max(minH(n), hauteur(n) * ky) / 2;
-  const ecartEntre = (a, b) => (placeLibelles && pas[a.col] ? Math.max(ecartBrut(a, b), pas[a.col] - demi(a) - demi(b)) : ecartBrut(a, b) * (a.metier ? serre : 1));
+  // colonne très fournie (sous-groupes de pathologies) dans un dessin bas : écarts resserrés, un quart de la hauteur reste aux montants
+  const resserre = Object.fromEntries(COLS.map(c => {
+    const l = byCol[c], e = l.slice(1).reduce((t, n, i) => t + ecartBrut(l[i], n), 0);
+    return [c, e ? Math.min(1, Math.max(0.1, (0.75 * (h - 2 * padY) - l.reduce((t, n) => t + minH(n), 0)) / e)) : 1];
+  }));
+  const ecartEntre = (a, b) => (placeLibelles && pas[a.col] ? Math.max(ecartBrut(a, b), pas[a.col] - demi(a) - demi(b)) : ecartBrut(a, b) * (a.metier ? serre : a.col === 0 ? resserre[0] : 1));
   function colGaps(items) {
     let g = 0;
     for (let i = 1; i < items.length; i++) g += ecartEntre(items[i - 1], items[i]);
@@ -109,12 +114,14 @@ export function computeGraph(graphe, dims, yOver, familles) {
     }
   }
 
-  // place des libellés : la plus grande échelle qui fait tenir toutes les colonnes (la hauteur d'une colonne croît avec elle)
-  if (dims.pasNoeuds) {
-    placeLibelles = true;
-    const haute = () => Math.max(...COLS.filter(c => c !== 2 || pas[2]).map(c => byCol[c].reduce((s, n) => s + 2 * demi(n), 0) + colGaps(byCol[c])));
+  // hauteurs minimales et place des libellés comprises : la plus grande échelle qui fait tenir toutes les colonnes
+  // (la hauteur d'une colonne croît avec elle ; version 0.91 : dans toutes les vues). La colonne 2 compte, sauf en CSBM :
+  // ses intermédiaires y sont placés à part
+  {
+    placeLibelles = !!dims.pasNoeuds;
+    const haute = () => Math.max(...COLS.filter(c => c !== 2 || !dims.intermediairesHorsFlux).map(c => byCol[c].reduce((s, n) => s + 2 * demi(n), 0) + colGaps(byCol[c])));
     let bas = 0, haut = ky;
-    if (haute() > availH) {
+    if (haute() > availH + 1e-6) {
       for (let i = 0; i < 40; i++) { ky = (bas + haut) / 2; if (haute() > availH) haut = ky; else bas = ky; }
       ky = Math.max(1e-6, bas);
     }

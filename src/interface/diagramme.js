@@ -170,7 +170,7 @@ export function rendreDiagramme(app) {
       const n = arr[i], cy = n.y + n.h / 2;
       // établissements de santé : la mise en page réserve la place du montant, même sous un bloc très mince
       // métiers détaillés : le montant ne vient qu'au survol, le libellé reste centré sur son bloc
-      deuxLignes[n.id] = !(parMetier && n.metier) && n.h > (aere ? 0 : n.col === 0.5 ? 24 : 9) * F && n.kind !== 'ecart' && cy + 13 * F <= hautSuivant + 1;
+      deuxLignes[n.id] = !(parMetier && n.metier) && n.h > (aere ? 0 : n.col === 0.5 ? 24 : 9) * F && n.kind !== 'ecart' && cy + 13 * F <= hautSuivant;
       hautSuivant = (deuxLignes[n.id] ? cy - F : cy + 3 * F) - 10 * F;
     }
   });
