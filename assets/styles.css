@@ -449,6 +449,8 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-table-secteurs thead th { font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
 .hf-table-secteurs th[scope=row], .hf-table-secteurs thead th:first-child { text-align: left; font-weight: 600; }
 .hf-table-secteurs .hf-secteur-effectif { display: block; font-size: 11px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--muted); }
+/* à l'impression, la largeur suffit : effectif sur la ligne du secteur */
+@media print { .hf-table-secteurs .hf-secteur-effectif { display: inline; margin-left: 8px; } }
 .hf-table-secteurs td[colspan] { text-align: left; font-style: italic; }
 .hf-table-secteurs tr.courante { background: var(--accentSoft); }
 .hf-table-secteurs .hf-lien { text-align: left; font-size: inherit; }
