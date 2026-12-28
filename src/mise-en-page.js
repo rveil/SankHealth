@@ -57,12 +57,18 @@ export function computeGraph(graphe, dims, yOver, familles) {
   };
   // dessin bas (bandeau de comparaison, petit écran) : les écarts laissent au moins un tiers de la hauteur aux blocs
   const serre = !parMetier ? 1 : Math.min(1, 0.66 * (h - 2 * padY) / byCol[3].slice(1).reduce((t, n, i) => t + ecartBrut(byCol[3][i], n), 0));
-  // dims.pasNoeuds (version 0.90.1, périmètre « Établissements ») : distance minimale entre les centres de deux
-  // blocs voisins, la place d'un libellé et de son montant ; dessin bas : au plus 60 % de la hauteur en tout
-  const pas = dims.pasNoeuds ? Math.min(dims.pasNoeuds, 0.6 * (h - 2 * padY) / Math.max(1, ...COLS.map(c => byCol[c].length - 1))) : 0;
-  let ky = Infinity;
+  // dims.pasNoeuds (version 0.90.1, établissements de santé) : distance minimale entre les centres de deux blocs
+  // voisins, la place d'un libellé et de son montant. Dessin bas : un peu moins, pour laisser 40 % de la hauteur
+  // aux blocs ; colonne trop fournie (destinations détaillées) : l'écart ordinaire
+  const pasDe = c => {
+    if (!dims.pasNoeuds || (c === 2 && dims.intermediairesHorsFlux)) return 0;
+    const p = Math.min(dims.pasNoeuds, 0.6 * (h - 2 * padY) / Math.max(1, byCol[c].length - 1));
+    return p >= 0.8 * dims.pasNoeuds ? p : 0;
+  };
+  const pas = Object.fromEntries(COLS.map(c => [c, pasDe(c)]));
+  let ky = Infinity, placeLibelles = false;
   const demi = n => Math.max(minH(n), hauteur(n) * ky) / 2;
-  const ecartEntre = (a, b) => (pas && isFinite(ky) ? Math.max(ecartBrut(a, b), pas - demi(a) - demi(b)) : ecartBrut(a, b) * (a.metier ? serre : 1));
+  const ecartEntre = (a, b) => (placeLibelles && pas[a.col] ? Math.max(ecartBrut(a, b), pas[a.col] - demi(a) - demi(b)) : ecartBrut(a, b) * (a.metier ? serre : 1));
   function colGaps(items) {
     let g = 0;
     for (let i = 1; i < items.length; i++) g += ecartEntre(items[i - 1], items[i]);
@@ -104,8 +110,9 @@ export function computeGraph(graphe, dims, yOver, familles) {
   }
 
   // place des libellés : la plus grande échelle qui fait tenir toutes les colonnes (la hauteur d'une colonne croît avec elle)
-  if (pas) {
-    const haute = () => Math.max(...COLS.map(c => byCol[c].reduce((s, n) => s + 2 * demi(n), 0) + colGaps(byCol[c])));
+  if (dims.pasNoeuds) {
+    placeLibelles = true;
+    const haute = () => Math.max(...COLS.filter(c => c !== 2 || pas[2]).map(c => byCol[c].reduce((s, n) => s + 2 * demi(n), 0) + colGaps(byCol[c])));
     let bas = 0, haut = ky;
     if (haute() > availH) {
       for (let i = 0; i < 40; i++) { ky = (bas + haut) / 2; if (haute() > availH) haut = ky; else bas = ky; }
