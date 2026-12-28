@@ -173,7 +173,7 @@ export function contenuFiche(app, id) {
     statut: n.prov ? n.prov.statut : 'estime', controle: n.prov ? n.prov.controle : null,
     montant: fmt(n.value), montantLibelle,
     // Fourchette d'une estimation, quand les profils d'emploi en donnent une.
-    fourchette: n.fourchette ? 'Estimation : ' + fmtFourchette(n.fourchette) : null,
+    fourchette: n.fourchette && fmtFourchette(n.fourchette) ? 'Estimation : ' + fmtFourchette(n.fourchette) : null,
     vueFiltree: filtree ? null : partDansLaVue(app, id, n.value),
     part: pct(n.value, g.totalPerimetre != null ? g.totalPerimetre : g.total), partLibelle,
     // onglet « Effectifs » (version 0.75.0, lot 5 ; étendu en 0.78.0) : offreurs de soins en CSBM, DCSi et ONDAM,
@@ -891,7 +891,7 @@ function BarreParts({ cle, titre, lignes, note = null, lien = null, classe = '',
 // Financement du bloc, en parts : « qui finance » (onglet « Essentiel »).
 function Financeurs({ f }) {
   return html`<${BarreParts} cle="financement" classe="hf-financeurs" titre=${'Financement' + (f.prorata ? ' (au prorata)' : '')} lignes=${f.lignes}
-    note=${f.prorata ? html`<p class="hf-perspective-note"><span class="hf-statut calcule">Calculé</span> ${PRORATA}</p>` : null} />`;
+    note=${f.prorata ? html`<p class="hf-perspective-note"><span class="hf-statut estime">${LIBELLES_STATUT.estime}</span> ${PRORATA}</p>` : null} />`;
 }
 
 // Ce que finance un financeur, entre les offreurs du niveau affiché ; lien pour zoomer sur ses flux.

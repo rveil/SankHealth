@@ -129,6 +129,10 @@
           "igas_cpts_2026"
         ]
       },
+      "ide": {
+        "texte": "Infirmiers libéraux, qui soignent surtout à domicile. Le montant ne comprend que les soins courants : les soins aux personnes âgées en perte d’autonomie et aux personnes en situation de handicap, d’un montant comparable, sont comptés en soins de longue durée, hors CSBM. La vue « Pathologies » et les honoraires recensés par l’Assurance Maladie comprennent aussi ces soins : leurs montants sont donc plus élevés.",
+        "sources": ["drees_cns", "drees_cns_2026_ouvrage"]
+      },
       "mg": {
         "texte": "Médecins généralistes libéraux, en cabinet de ville. Le plus souvent médecins traitants, ils assurent le premier recours et orientent leurs patients dans le parcours de soins. La plupart exercent en secteur 1, aux tarifs conventionnels ; les autres, en secteur 2, peuvent pratiquer des dépassements d’honoraires, encadrés pour ceux qui adhèrent à l’option de pratique tarifaire maîtrisée (Optam). Rémunérés surtout à l’acte (consultations, visites), avec des forfaits : patientèle du médecin traitant, rémunération sur objectifs de santé publique, forfait structure, permanence des soins. Le revenu net se dégage après charges du cabinet, cotisations sociales (URSSAF) et cotisations retraite (CARMF).",
         "sources": [
@@ -848,7 +852,7 @@
       },
       "professions": {
         "texte": "Dans les établissements et les pharmacies, chaque métier reçoit une part des salaires égale à son poids dans la masse salariale du secteur.",
-        "portee": "Porte sur {montant} des {total} de la seconde étape.",
+        "portee": "Porte sur les {montant} de la seconde étape.",
         "reprise": "En {annee_reprise}, comptes de {structure}."
       },
       "pathologies": {

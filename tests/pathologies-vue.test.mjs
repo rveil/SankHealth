@@ -167,7 +167,7 @@ test('« Explorer » : périmètre et groupes (niveaux 1 et 2), état menant à 
   assert.equal(groupes.filter(e => e.niveau === 1).length, 38);
   const sein = groupes.find(e => e.id === 'CAN_SEI_CAT');
   assert.deepEqual([sein.etat.entite, sein.etat.isoler, sein.etat.selection], ['CAN_CAT_CAT', true, 'CAN_SEI_CAT']);
-  assert.ok(groupes.every(e => e.partLibelle === PART_DE && e.part > 0 && e.part < 1));
+  assert.ok(groupes.every(e => e.partLibelle === PART_DE + ' en 2024' && e.part > 0 && e.part < 1));
   const f = fluxAuDessus(modele, 2024, 'pathologies', 20);
   assert.ok(f.length >= 3 && f.every(x => x.part > 0 && x.part < 1 && x.etatA.perimetre === 'pathologies'));
 });

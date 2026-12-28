@@ -175,6 +175,15 @@ function variablesAjouts(modele, donnees, annee, { agr, det, debut }) {
   if (agr.nodes.agg_salaires) v.salaires_part = pct(agr.nodes.agg_salaires.value, Y.csbm);
   if (agr.nodes.agg_revenus) v.revenus_part = pct(agr.nodes.agg_revenus.value, Y.csbm);
   if (dd.nodes.impots_production) v.hop_impots = fmt(entre(dd, ['agg_es_pub', 'agg_espic'], 'impots_production'));
+  // métiers et établissements (version 0.95) : montants lus dans leurs vues
+  if (modele.METIERS) {
+    const g = modele.buildGraph(annee, { perimetre: 'professions' });
+    for (const id of ['met_infirmiers', 'met_medecins']) if (g.nodes[id]) { v[id] = fmt(g.nodes[id].value); v[id + '_part'] = pct(g.nodes[id].value, g.total); }
+  }
+  if (modele.ETABLISSEMENTS) {
+    const g = modele.buildGraph(annee, { perimetre: 'etablissements' });
+    for (const [id, nom] of [['reg.sejours', 'etab_sejours'], ['reg.dotations', 'etab_dotations']]) if (g.nodes[id]) v[nom] = fmt(g.nodes[id].value);
+  }
   // importations : estimation et fourchette
   if (modele.importationsFourchette) { const [bas, haut] = modele.importationsFourchette(annee); v.imports_bas = fmt(bas); v.imports_haut = fmt(haut); }
   // régimes en vue financière : zoom sur la Sécurité sociale (CSBM)

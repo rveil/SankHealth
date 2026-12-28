@@ -42,8 +42,13 @@ export function fmtPrecis(v) {
 
 // Fourchette de montants : « 12 à 15 Md€ », même précision que fmt ; en
 // millions quand les deux bornes sont sous 1 Md€ (« 120 à 340 M€ »).
+// Deux bornes qui s'écrivent pareil : une décimale de plus, sinon pas de fourchette (version 0.95).
 export function fmtFourchette([bas, haut]) {
-  if (Math.max(Math.abs(bas), Math.abs(haut)) < SEUIL_MILLIONS) return `${millions(bas)} à ${millions(haut)}` + ESPACE + 'M€';
+  if (Math.max(Math.abs(bas), Math.abs(haut)) < SEUIL_MILLIONS) return millions(bas) === millions(haut) ? null : `${millions(bas)} à ${millions(haut)}` + ESPACE + 'M€';
+  if (milliards(bas) === milliards(haut)) {
+    const [x, y] = [bas, haut].map(v => v.toLocaleString('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }));
+    return x === y ? null : `${x} à ${y}` + ESPACE + 'Md€';
+  }
   return `${milliards(bas)} à ${milliards(haut)}` + ESPACE + 'Md€';
 }
 

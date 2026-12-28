@@ -26,7 +26,8 @@ function autreAnnee(donnees, perimetre, annee) {
     return l => reportees.has(String(annee)) && l.tarif === 'tar.ex_dg';
   }
   const reprise = anneeStructure(donnees, annee) !== +annee;
-  return l => reprise && l.kind !== 'fin' && l.kind !== 'ecart';
+  // professionnels : la part de chaque financement qui les rémunère dépend elle aussi de la structure des dépenses
+  return l => reprise && (l.kind !== 'fin' || perimetre === 'professions') && l.kind !== 'ecart';
 }
 
 // Pourcentages entiers de somme 100 (plus forts restes).

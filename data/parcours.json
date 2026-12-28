@@ -18,6 +18,10 @@
       "libelle": "Médecins et exercice coordonné"
     },
     {
+      "id": "metiers",
+      "libelle": "Métiers et territoires"
+    },
+    {
       "id": "ville",
       "libelle": "Médicaments et soins de ville"
     },
@@ -1292,6 +1296,98 @@
         }
       ],
       "reponse_si_debut": "La dépense de soins de médecins atteint {med} en {annee}{provisoire} ; {annee} est l’année de départ de la série : choisissez une autre année pour voir son évolution."
+    },
+    {
+      "id": "gains-infirmiers",
+      "type": "question",
+      "theme": "metiers",
+      "titre": "Que gagnent les infirmiers, au total ?",
+      "resume": "Salaires et revenus libéraux des infirmiers, au titre des soins.",
+      "formulations": [
+        "salaire des infirmiers",
+        "rémunération des infirmiers",
+        "combien gagnent les infirmiers ?",
+        "revenus des infirmières libérales",
+        "rémunération par métier"
+      ],
+      "reponse": "Les infirmiers reçoivent {met_infirmiers} en {annee}{provisoire}, salariés et libéraux réunis, soit {met_infirmiers_part} des rémunérations des professionnels : c’est une estimation.",
+      "verifie": {
+        "noeud": "met_infirmiers",
+        "montant": "met_infirmiers",
+        "perimetre": "professions"
+      },
+      "etapes": [
+        {
+          "titre": "La rémunération des infirmiers",
+          "etat": {
+            "perimetre": "professions",
+            "entite": "met_infirmiers"
+          },
+          "texte": "Salaires bruts des hôpitaux et des cliniques, et revenus des libéraux après leurs charges : {met_infirmiers} au total. La fiche donne aussi les effectifs et le salaire moyen. Les soins infirmiers de longue durée, hors CSBM, n’y sont pas."
+        }
+      ]
+    },
+    {
+      "id": "deserts-medicaux",
+      "type": "question",
+      "theme": "metiers",
+      "titre": "Où manque-t-on de médecins ?",
+      "resume": "La densité des médecins, par département.",
+      "formulations": [
+        "déserts médicaux",
+        "désert médical",
+        "densité de médecins",
+        "manque de médecins",
+        "médecins par département",
+        "carte des médecins",
+        "accès aux soins"
+      ],
+      "reponse": "La carte montre le nombre de médecins pour cent mille habitants, par département : plus la couleur est claire, moins ils sont nombreux. Leur rémunération totale atteint {met_medecins} en {annee}{provisoire}.",
+      "verifie": {
+        "noeud": "met_medecins",
+        "montant": "met_medecins",
+        "perimetre": "professions"
+      },
+      "etapes": [
+        {
+          "titre": "La densité des médecins",
+          "etat": {
+            "perimetre": "professions",
+            "cartes": "professions",
+            "carteProfessions": {
+              "indicateur": "densite"
+            }
+          },
+          "texte": "Plus la couleur est claire, moins il y a de médecins pour cent mille habitants. Un clic sur un département donne son évolution ; les filtres changent de métier et de mode d’exercice."
+        }
+      ]
+    },
+    {
+      "id": "financement-etablissements",
+      "type": "question",
+      "theme": "hopital",
+      "titre": "Comment les établissements de santé sont-ils payés ?",
+      "resume": "Tarifs des séjours, dotations, forfaits et honoraires.",
+      "formulations": [
+        "dotations des hôpitaux",
+        "mode de financement des hôpitaux",
+        "comment sont financés les hôpitaux ?"
+      ],
+      "reponse": "Les établissements de santé reçoivent {hop_total} en {annee}{provisoire}, d’abord par les tarifs des séjours ({etab_sejours}), puis par des dotations et des forfaits ({etab_dotations}).",
+      "verifie": {
+        "noeud": "reg.sejours",
+        "montant": "etab_sejours",
+        "perimetre": "etablissements"
+      },
+      "etapes": [
+        {
+          "titre": "Le financement des établissements",
+          "etat": {
+            "perimetre": "etablissements"
+          },
+          "texte": "De gauche à droite : qui paie, dans quel secteur tarifaire, pour quelle activité et selon quel mode. Les tarifs des séjours apportent {etab_sejours}, les dotations et forfaits {etab_dotations}. Le partage des hôpitaux publics est estimé."
+        }
+      ]
     },
     {
       "id": "medicaments",
