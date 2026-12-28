@@ -80,7 +80,7 @@
     ],
     "activites": [
       {"id": "mco", "libelle": "Médecine, chirurgie, obstétrique", "court": "MCO", "libelles": {"venues": "MCO, ambulatoire"}},
-      {"id": "seances", "libelle": "Séances", "court": "Séances", "table": "mco", "rupture": {"tarif": "ex_oqn", "annee": 2024, "texte": "Séances du secteur ex-OQN : dans cette source, les établissements non lucratifs, surtout des centres de dialyse, ne déclarent presque plus de séances après 2023. C’est vraisemblablement une rupture de déclaration, et non une baisse d’activité ; la part de ce secteur est sous-estimée depuis."}},
+      {"id": "seances", "libelle": "Séances", "court": "Séances", "table": "mco", "rupture": {"tarif": "ex_oqn", "debut": "2022", "fin": "2024", "texte": "Séances du secteur ex-OQN : dans cette source, les établissements non lucratifs, surtout des centres de dialyse, déclarent deux fois moins de séances en 2023, et presque plus depuis 2024. C’est vraisemblablement une rupture de déclaration, et non une baisse d’activité ; la part de ce secteur est sous-estimée depuis."}},
       {"id": "smr", "libelle": "Réadaptation (SMR)", "court": "SMR"},
       {"id": "psy", "libelle": "Psychiatrie", "court": "Psychiatrie"},
       {"id": "had", "libelle": "Hospitalisation à domicile", "court": "HAD"},

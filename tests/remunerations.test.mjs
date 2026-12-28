@@ -74,6 +74,9 @@ test('écart de champ des hôpitaux publics : déficit 2024 et méthode des comp
   const i = p87.findIndex(l => l.includes(DEFICIT_HP.motif));
   assert.ok(i >= 0 && p87[i + 1].includes(DEFICIT_HP.suite), `déficit p. ${DEFICIT_HP.page}`);
   assert.equal(DEFICIT_HP.suite.split(' ')[0], String(DEFICIT_HP.v).replace('.', ','));
+  // déficits de 2023 et de 2025, même page (contrôle des totaux reconstitués)
+  for (const a of [2023, 2025]) assert.match(pages[DEFICIT_HP.page], new RegExp(`${String(DEFICITS[a]).replace('.', ',')} milliards`), `déficit ${a}`);
+  assert.equal(DEFICITS[2024], DEFICIT_HP.v);
   for (const c of CITATIONS_ECART) assert.ok(pages[c.page].includes(c.texte), `p. ${c.page} : « ${c.texte} »`);
   for (const id of OFFREURS_EXDG) {
     const e = MO.GROUPES[id].ecart_champ, x = e.explication;

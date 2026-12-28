@@ -84,6 +84,10 @@ function Evolutions({ v, textes }) {
       return html`<g key=${a.id} data-panneau=${a.id}>
         <text x=${X} y=${Y + 13} class="g-libelle g-gras">${a.libelle}</text>
         <line x1=${X} x2=${X + w} y1=${Y + B} y2=${Y + B} class="g-axe" />
+        ${a.rupture && +a.rupture.debut >= v.annees[0] && +a.rupture.fin <= v.annees[v.annees.length - 1] ? html`<g data-rupture-serie=${`${a.rupture.debut}-${a.rupture.fin}`}>
+          <rect x=${x(+a.rupture.debut).toFixed(1)} y=${Y + 22} width=${(x(+a.rupture.fin) - x(+a.rupture.debut)).toFixed(1)} height=${B - 22} fill="var(--muted)" opacity=".13"><title>${a.rupture.texte}</title></rect>
+          <text x=${((x(+a.rupture.debut) + x(+a.rupture.fin)) / 2).toFixed(1)} y=${Y + B - 6} text-anchor="middle" class="g-petit">rupture de déclaration</text>
+        </g>` : null}
         ${a.series.map((s, k) => {
           const P = s.points, t = v.tarifs.find(q => q.id === s.id), d0 = P[0], f = P[P.length - 1];
           if (!P.length) return null;
@@ -96,10 +100,6 @@ function Evolutions({ v, textes }) {
             ${P.length > 1 ? html`<text x=${x(f.annee).toFixed(1)} y=${(y(f.valeur) + dy).toFixed(1)} text-anchor="end" class="g-petit g-halo g-gras">${fmtVolume(f.valeur)}${a.rupture && a.rupture.tarif === s.id ? '' : ` (${pctEcart(f.valeur / d0.valeur - 1)})`}</text>` : null}
           </g>`;
         })}
-        ${a.rupture && a.rupture.annee > v.annees[0] && a.rupture.annee <= v.annees[v.annees.length - 1] ? html`<g data-rupture-serie=${a.rupture.annee}>
-          <line x1=${x(a.rupture.annee - 0.5).toFixed(1)} x2=${x(a.rupture.annee - 0.5).toFixed(1)} y1=${Y + 22} y2=${Y + B} stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="1.5 2.5"><title>${a.rupture.texte}</title></line>
-          <text x=${(x(a.rupture.annee - 0.5) - 5).toFixed(1)} y=${Y + 32} text-anchor="end" class="g-petit g-halo">rupture</text>
-        </g>` : null}
         ${[v.annees[0], v.annees[v.annees.length - 1]].map((an, k) => html`<text key=${an} x=${x(an).toFixed(1)} y=${Y + H - 4} text-anchor=${k ? 'end' : 'start'} class="g-petit">${an}</text>`)}
       </g>`;
     });
