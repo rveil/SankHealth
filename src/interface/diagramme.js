@@ -70,7 +70,7 @@ export function rendreDiagramme(app) {
   // dernière colonne, et des accolades quand les destinations sont détaillées
   const padL = Math.min(60, (S.marge || 24) / e);
   // Colonnes à place fixe (version 0.23.0), affichées ou non : en CSBM, cinq
-  // colonnes équidistantes (financeurs, modes de paiement, offreurs,
+  // colonnes équidistantes (financeurs, modes de financement, offreurs,
   // intermédiaires, destinations) ; en DCSi, trois (financeurs, modes,
   // postes) ; en ONDAM, les postes et leurs sous-objectifs occupent toute la largeur (demande de l'auteur,
   // version 0.89 ; les postes étaient au tiers) : à droite des postes, la place de leurs libellés, celle de
@@ -88,7 +88,7 @@ export function rendreDiagramme(app) {
   // place d'un nom et d'un montant par bloc : périmètre « Établissements », et zoom de la CSBM sur les établissements
   // de santé ou l'une de leurs familles (version 0.90.2)
   const aere = etab || (S.perimetre === 'csbm' && S.isoler && ['fam_etablissements', ...FAMILLES].includes(S.entite));
-  const dims = { w: W, h: H, padL, padR: pathos ? 300 : 322, padY, nodeW: 13, gap: pathos ? 4 : 5, groupGap: isOndam ? 44 : 16, positions, intermediairesHorsFlux: !pathos, pasLibelle: 12 * F, pasNoeuds: aere ? 30 * F : 0 };
+  const dims = { w: W, h: H, padL, padR: pathos ? 300 : 322, padY, nodeW: 13, gap: pathos ? 4 : 5, groupGap: isOndam ? 44 : 16, positions, intermediairesHorsFlux: !pathos, pasLibelle: 12 * F, pasNoeuds: aere ? 30 * F : 0, dansLeCadre: pathos || aere };
   const g = computeGraph(vue.graphe, dims, S.yOver, modele.GROUPS);
   app.vue = vue;
   app.graph = g;
@@ -102,6 +102,7 @@ export function rendreDiagramme(app) {
     comp.reference = referenceComparaison(comp, S.reference, inflationPeriode(indicesPrix(app.props.donnees), comp.annee, app.anneeVue()), comp.noms);
   }
   const ecartNoeud = n => (comp && comp.noeuds[n.id] && comp.noeuds[n.id].pct != null ? ' (' + pctEcart(comp.noeuds[n.id].pct) + ')' : '');
+  const restriction = !g.filtre ? '' : vue.filtres.vue.length ? ', vue filtrée' : ', vue zoomée';
   const { z, px, py } = S;
   // nœud mis en avant : survolé, sinon l'entité choisie
   const hov = app.enAvant();
@@ -170,7 +171,7 @@ export function rendreDiagramme(app) {
       const n = arr[i], cy = n.y + n.h / 2;
       // établissements de santé : la mise en page réserve la place du montant, même sous un bloc très mince
       // métiers détaillés : le montant ne vient qu'au survol, le libellé reste centré sur son bloc
-      deuxLignes[n.id] = !(parMetier && n.metier) && n.h > (aere ? 0 : n.col === 0.5 ? 24 : 9) * F && n.kind !== 'ecart' && cy + 13 * F <= hautSuivant + 1;
+      deuxLignes[n.id] = !(parMetier && n.metier) && n.h > (aere ? 0 : n.col === 0.5 ? 24 : 9) * F && n.kind !== 'ecart' && cy + 13 * F <= hautSuivant;
       hautSuivant = (deuxLignes[n.id] ? cy - F : cy + 3 * F) - 10 * F;
     }
   });
@@ -283,7 +284,8 @@ export function rendreDiagramme(app) {
   if (isOndam) {
     const col1 = Object.values(g.nodes).filter(n => n.col === 1);
     const xB = xAccoladesOndam;
-    const votes = Object.fromEntries(reperesOndam(app.props.donnees, S.year).map(v => [v.cle, v]));
+    // montant voté : celui du sous-objectif entier, sans objet dans une vue filtrée ou zoomée (version 0.91)
+    const votes = g.filtre ? {} : Object.fromEntries(reperesOndam(app.props.donnees, S.year).map(v => [v.cle, v]));
     const nomRepere = (app.props.donnees.textes.ondam_vote || {}).repere || 'ONDAM voté';
     modele.SO.forEach(so => {
       const arr = col1.filter(n => n.so === so.id);
@@ -336,7 +338,7 @@ export function rendreDiagramme(app) {
   const optionnelles = app.colonnesOptionnelles && !pathos ? app.colonnesOptionnelles() : null;
   const modesVisibles = !!optionnelles && !isOndam && optionnelles.modes.etat !== 'grise';
   const intermVisibles = !!optionnelles && !ondamMode && (optionnelles.intermediaires.etat !== 'grise' || Object.values(g.nodes).some(n => n.col === 2));
-  const capT = etab ? ['FINANCEURS', 'SECTEURS TARIFAIRES', 'ACTIVITÉS', 'RÈGLES DE PAIEMENT'] : pathos ? ['GROUPES DE PATHOLOGIES', 'GRANDS POSTES', 'POSTES', ''] : ondamMode ? ['FINANCEURS', col1Cap, '', ''] : ['FINANCEURS', col1Cap, null, metiers ? 'MÉTIERS (TOUS MODES D’EXERCICE)' : 'DESTINATIONS'];
+  const capT = etab ? ['FINANCEURS', 'SECTEURS TARIFAIRES', 'ACTIVITÉS', 'MODES DE FINANCEMENT'] : pathos ? ['GROUPES DE PATHOLOGIES', 'GRANDS POSTES', 'POSTES', ''] : ondamMode ? ['FINANCEURS', col1Cap, '', ''] : ['FINANCEURS', col1Cap, null, metiers ? 'MÉTIERS (TOUS MODES D’EXERCICE)' : 'DESTINATIONS'];
   const capCols = etab ? [0, 1, 2, 3] : pathos ? [0, 1, 2] : ondamMode ? [0, 1] : [0, 1, 3];
   const cap = (key, x, anchor, texte) => html`<text key=${key} x=${x} y=${13 * F} text-anchor=${anchor} font-size=${10.5 * F} font-weight="700" letter-spacing="0.1em" fill=${P.muted} font-family=${POLICE}>${texte}</text>`;
   // largeur d'un titre (lettres espacées de 0,1 em)
@@ -344,9 +346,9 @@ export function rendreDiagramme(app) {
   const INFO = 20 * F; // place du bouton « i » à droite d'un titre
   // chaque titre part du bord gauche de sa colonne de nœuds ; s'il manque de
   // place avant le titre suivant (petits écrans), sa forme courte
-  const xSuivant = c => pathos ? (c < (etab ? 3 : 2) ? g.colX(c + 1) : Infinity)
+  const xSuivant = c => pathos ? (c < (etab ? 3 : 2) ? g.colX(c + 1) : etab ? Math.min(W, Vw) : Infinity)
     : c === 0 ? g.colX(isOndam || !modesVisibles ? 1 : 0.5) : c === 1 ? (isOndam ? xAccoladesOndam + 20 : ondamMode ? Infinity : g.colX(intermVisibles ? 2 : 3)) : metiers && app.taille ? app.taille().W : Infinity;
-  const FORMES_TITRE = etab ? { 1: ['SECTEURS TARIFAIRES', 'SECTEURS'], 3: ['RÈGLES DE PAIEMENT', 'RÈGLES'] } : pathos ? { 0: ['GROUPES DE PATHOLOGIES', 'PATHOLOGIES'], 1: ['GRANDS POSTES', 'GRANDS P.'] }
+  const FORMES_TITRE = etab ? { 1: ['SECTEURS TARIFAIRES', 'SECTEURS'], 3: ['MODES DE FINANCEMENT', 'FINANCEMENT'] } : pathos ? { 0: ['GROUPES DE PATHOLOGIES', 'PATHOLOGIES'], 1: ['GRANDS POSTES', 'GRANDS P.'] }
     : metiers ? { 1: ['LIEU ET MODE D’EXERCICE', 'LIEU D’EXERCICE', 'EXERCICE'], 3: ['MÉTIERS (TOUS MODES D’EXERCICE)', 'MÉTIERS'] }
     : { 1: csbm ? ['OFFREURS DE SOINS', 'OFFREURS'] : ['POSTES DE DÉPENSES', 'POSTES'] };
   const texteTitre = c => (FORMES_TITRE[c] || [capT[c]]).find((f, i, l) => i === l.length - 1 || g.colX(c) + largeurTitre(f) + INFO + 8 <= xSuivant(c));
@@ -382,7 +384,7 @@ export function rendreDiagramme(app) {
     financeurs: 'Arborescence des financeurs',
     offreurs: metiers ? 'Arborescence des lieux et modes d’exercice' : csbm ? 'Arborescence des offreurs de soins' : 'Arborescence des postes de dépenses',
     destinations: metiers ? 'Arborescence des métiers' : 'Arborescence des destinations',
-    modes: 'Comment afficher les modes de paiement',
+    modes: 'Comment afficher les modes de financement',
     intermediaires: 'Comment afficher les intermédiaires',
   };
   const COLONNE_DU_TITRE = { 0: 'financeurs', 1: 'offreurs', 3: 'destinations' };
@@ -465,13 +467,13 @@ export function rendreDiagramme(app) {
     </g>` });
     return x - 6 + w;
   };
-  // « Modes de paiement », entre les financeurs et les offreurs (hors ONDAM)
+  // « Modes de financement », entre les financeurs et les offreurs (hors ONDAM)
   if (modesVisibles) {
     const o = optionnelles.modes;
     const x = Math.max(g.colX(0.5), (finTitre[0] || 0) + 10), place = g.colX(1) - x - 8;
     const fin = entete({
-      cle: 'modes', x, place, etat: o.etat, formes: o.colonne === 'Activités' ? ['ACTIVITÉS'] : ['MODES DE PAIEMENT', 'PAIEMENT', 'MODES'],
-      libelle: o.colonne || 'Modes de paiement', titre: o.titre, activer: o.activer,
+      cle: 'modes', x, place, etat: o.etat, formes: ['MODES DE FINANCEMENT', 'FINANCEMENT', 'MODES'],
+      libelle: 'Modes de financement', titre: o.titre, activer: o.activer,
     });
     info('modes', fin + 1, LIBELLES_INFO.modes, '?');
   }
@@ -510,7 +512,7 @@ export function rendreDiagramme(app) {
   }
 
   return html`<svg width="100%" height="100%" viewBox=${`0 0 ${Vw} ${Vh}`} role="group"
-      aria-label=${etab ? `Diagramme du financement des établissements de santé, ${g.year}${g.filtre ? ', vue zoomée' : ''}` : pathos ? `Diagramme des dépenses remboursées par pathologie, ${g.year}${g.filtre ? ', vue zoomée' : ''}` : `Diagramme des flux financiers, ${modele.PERIMETRES[S.perimetre].libelle} ${S.year}${g.filtre ? ', vue filtrée' : ''}`} aria-describedby="hf-diagramme-aide"
+      aria-label=${etab ? `Diagramme du financement des établissements de santé, ${g.year}${restriction}` : pathos ? `Diagramme des dépenses remboursées par pathologie, ${g.year}${restriction}` : `Diagramme des flux financiers, ${modele.PERIMETRES[S.perimetre].libelle} ${S.year}${g.filtre ? ', vue filtrée' : ''}`} aria-describedby="hf-diagramme-aide"
       style=${{ display: 'block', cursor: app.action && app.action.t === 'pan' ? 'grabbing' : 'grab' }}>
     <defs>
       <pattern id="hf-hatch" width="5" height="5" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">

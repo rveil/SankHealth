@@ -34,6 +34,8 @@ test('schéma des statuts : mêmes nombres que la carte, un texte par zone et pa
   }
   assert.deepEqual(Object.keys(T.ensembles).sort(), [...ZONES_STATUTS.map(z => z.id), ...Object.keys(ENSEMBLES_STATUTS)].sort());
   for (const [id, t] of Object.entries(T.ensembles)) assert.doesNotMatch(t.definition.replace(/L\. 6161-5/, ''), /\d/, id);
+  // une seule définition d'ex-DG et d'ex-OQN dans le site (version 0.91) : celle du périmètre « Établissements »
+  for (const x of donnees.nomenclature.etablissements_flux.secteurs) assert.equal(T.ensembles[x.id].definition, x.definition, x.id);
 });
 
 test('navigateur : survol, clavier et toucher donnent la définition ; axe', { skip: SAUT, timeout: 120000 }, async t => {

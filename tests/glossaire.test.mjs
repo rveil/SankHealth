@@ -91,14 +91,13 @@ const PASSAGES_ASSURANCE_MALADIE = [
   ["data/textes.json", "des financements de l’Assurance Maladie au secteur ex-DG", "des financements de l’assurance maladie au secteur ex-DG"],
   ["data/parcours.json", "Quelles pathologies coûtent le plus à l’Assurance Maladie ?", "Quelles pathologies coûtent le plus à l’assurance maladie, tous régimes ?"],
   ["data/parcours.json", "remboursées par l’Assurance Maladie, tous régimes", "remboursées par l’assurance maladie, tous régimes"],
-  ["src/interface/filtres-barre.js", "un seul financeur, l’Assurance Maladie", "un seul financeur, l’assurance maladie obligatoire"],
   ["data/glossaire.json", "reconnue par l’Assurance Maladie", "reconnue par l’assurance maladie"],
   ["data/glossaire.json", "Base ouverte des remboursements de l’Assurance Maladie, mois par mois", "Base ouverte des remboursements de l’assurance maladie, tous régimes, mois par mois"],
   ["data/glossaire.json", "réunit les remboursements de l’Assurance Maladie et les séjours hospitaliers", "réunit les remboursements de l’assurance maladie, tous régimes, et les séjours hospitaliers"],
 ];
-test('assurance maladie : les dix-neuf passages au sens de la branche, tous régimes, en minuscules', () => {
+test('assurance maladie : les dix-huit passages au sens de la branche, tous régimes, en minuscules', () => {
   const R = PASSAGES_ASSURANCE_MALADIE;
-  assert.equal(R.length, 19);
+  assert.equal(R.length, 18); // 19 jusqu'à la 0.90 : le menu des financeurs n'est plus affiché en ONDAM
   for (const [f, avant, apres] of R) {
     const t = lireTexte(f).replace(/ \?/g, '\u00a0?');
     assert.ok(t.includes(apres.replace(/ \?/g, '\u00a0?')), `${f} : « ${apres} » absent`);
@@ -174,7 +173,7 @@ test('glossaire : tout sigle employé dans les textes affichés a son entrée (l
     assert.ok(formes.has(s), `${s} sans entrée`);
   }
   for (const t of ['reste à charge', 'dépassement d’honoraires', 'secteur 1', 'secteur 2', 'ticket modérateur', 'forfait', 'tarif conventionnel', 'euros courants', 'millésime', 'objectif voté', 'sous-objectif', 'soins de longue durée', 'prestations en espèces', 'importations',
-    'officiel (statut)', 'calculé (statut)', 'estimé (statut)', 'non contrôlé', 'périmètre', 'vue', 'bloc', 'flux', 'colonne', 'aval', 'intermédiaires', 'modes de paiement', 'prorata', 'écart non réparti', 'référence de comparaison', 'classes de couleur', 'zoom', 'filtre', 'fil d’Ariane', 'fiche']) {
+    'officiel (statut)', 'calculé (statut)', 'estimé (statut)', 'non contrôlé', 'périmètre', 'vue', 'bloc', 'flux', 'colonne', 'aval', 'intermédiaires', 'modes de financement', 'prorata', 'écart non réparti', 'référence de comparaison', 'classes de couleur', 'zoom', 'filtre', 'fil d’Ariane', 'fiche']) {
     assert.ok(G.entrees.some(e => e.terme === t), `« ${t} » sans entrée`);
   }
   // les exclusions servent encore

@@ -17,7 +17,7 @@
 // identifiants retirés (anciens_offreurs de consommation.json, comme « aphp »)
 // renvoient au membre qui reprend l'organisme, sinon à l'offreur qui les absorbe.
 //
-// Modes de paiement (src/remunerations.js, version 0.15.0) : « modes=1 »
+// Modes de financement (src/remunerations.js, version 0.15.0) : « modes=1 »
 // insère, dans la vue isolée d'un offreur qui en a, la colonne de ses modes de
 // rémunération ; un mode (« mode.<offreur>.<mode> ») n'existe que dans cette
 // vue (« isoler » et « modes » sont alors implicites). « modes » et
@@ -34,7 +34,7 @@
 //     « ms@s1 ») montre ses composantes dans ce secteur ; un membre dans un
 //     secteur (« spec_orl@s1 ») est un niveau final. Une bande en entité
 //     implique « secteurs » ; sans « isoler », elle est sélectionnée dans le
-//     zoom de son parent. Exclusif des modes de paiement (les modes
+//     zoom de son parent. Exclusif des modes de financement (les modes
 //     l'emportent). Adresses de la version 0.53.0 : elles ouvrent la vue
 //     équivalente (une bande sélectionnée sous un type ouvre le zoom de son
 //     parent dans le chemin par secteur).
@@ -51,13 +51,15 @@
 // Dépenses par pathologie (lot 5, version 0.46.0, src/pathologies.js) :
 // « perimetre=pathologies » ; ses blocs (groupes de pathologies, grands postes,
 // postes) n'existent que dans ce périmètre, et les blocs des autres périmètres
-// n'y existent pas : une entité d'un autre périmètre est ignorée. Ni détail,
-// ni filtres, ni modes, ni intermédiaires.
+// n'y existent pas : une entité d'un autre périmètre est ignorée. Ni modes, ni
+// intermédiaires ; ses propres filtres (« filtres=… », version 0.91,
+// src/filtres-vues.js), comme le périmètre « Établissements ».
 //
 // Module sans dépendance au navigateur (testable par node --test).
 
 import { rubriqueNormalisee, rubriqueAffichee } from './rubriques-info.js';
 import { videoDisponible } from './video.js';
+import { lireFiltresVue, ecrireFiltresVue } from './filtres-vues.js';
 import { lireChoixPyramide, ecrireChoixPyramide } from './demographie.js';
 
 // Fenêtres de l'adresse. La fiche n'en est plus une (0.22.0) : elle suit la
@@ -82,7 +84,7 @@ export const COULEURS = ['neutre', 'amont', 'aval'];
 export const STYLES = ['sobre', 'editorial', 'contraste', 'daltonisme'];
 export const PERIMETRES = ['csbm', 'ondam', 'dcsi', 'pathologies', 'professions', 'etablissements'];
 // Périmètre « Établissements » (version 0.90, src/etablissements-flux.js) : comment ils sont payés
-// (secteur tarifaire, activité, règle de paiement). Un périmètre du même nom, la CSBM réduite aux blocs hospitaliers, a existé en versions 0.78.0
+// (secteur tarifaire, activité, mode de financement). Un périmètre du même nom, la CSBM réduite aux blocs hospitaliers, a existé en versions 0.78.0
 // et 0.79.0 : une adresse de ce périmètre qui désigne un bloc de la CSBM ouvre ce bloc dans la CSBM.
 export const PERIMETRE_ETABLISSEMENTS = 'etablissements';
 // Vues à part, avec leurs propres blocs, ni financeurs ni destinations : pathologies, établissements.
@@ -128,7 +130,7 @@ function filtreValide(modele, cle, id) {
   if (!id) return false;
   const F = modele.FINANCEURS_NIV, N = modele.NIVEAUX;
   if (cle === 'fin') return modele.FINANCEURS.some(f => f.id === id) || modele.FIN_DETAIL.some(f => f.id === id) || !!(F && F.estNoeud(id) && !F.transparent(id));
-  if (cle === 'dest') return modele.AGG_DEST.some(d => d.id === id) || modele.DESTINATIONS.some(d => d.id === id);
+  if (cle === 'dest') return modele.AGG_DEST.some(d => d.id === id) || modele.DESTINATIONS.some(d => d.id === id) || estBlocMetier(modele, id);
   // famille d'offreurs (version 0.80.0) : niveau de choix du filtre des offreurs
   return modele.AGG_ACTEURS.some(a => a.id === id) || modele.ACTEURS.some(a => a.id === id && !a.interm) || !!(N && N.estMembre(id)) || modele.SO.some(so => so.postes.includes(id)) || !!(modele.FAMILLES_OFFREURS && modele.FAMILLES_OFFREURS.familles.some(f => f.id === id));
 }
@@ -189,7 +191,7 @@ export const champCarte = onglet => (onglet === 'professions' ? 'carteProfession
 export function etatParDefaut(modele) {
   return {
     year: modele.DEFAULT_YEAR, perimetre: 'csbm', detail: { fin: false, off: false, dest: false },
-    colorMode: 'neutre', theme: 'sobre', activeFin: null, activeOff: null, activeGroup: null,
+    colorMode: 'neutre', theme: 'sobre', activeFin: null, activeOff: null, activeGroup: null, filtresVue: {},
     entite: null, panneau: null, isoler: false, detailler: false, modes: false, secteurs: false, intermediaires: false, selection: null, comparer: null, reference: 'inflation', periode: null, parcours: null, etape: 0, integre: false, barreMasquee: false, rubrique: null,
     cartes: null, carteProfessions: null, carteEtablissements: null, pyramide: null,
   };
@@ -205,12 +207,12 @@ export function estIntermediaire(modele, id) {
   return !!(id && modele.ACTEURS.some(a => a.id === id && a.interm));
 }
 
-// Mode de paiement (colonne des modes de la vue isolée d'un offreur).
+// Mode de financement (colonne des modes de la vue isolée d'un offreur).
 export function estMode(modele, id) {
   return !!(id && modele.MODES && modele.MODES.estMode(id));
 }
 
-// L'entité peut-elle être vue par mode de paiement dans ce périmètre ?
+// L'entité peut-elle être vue par mode de financement dans ce périmètre ?
 export function modesPossibles(modele, id, perimetre) {
   return !!(id && modele.MODES && modele.MODES.modesPossibles(id, perimetre));
 }
@@ -336,10 +338,12 @@ export function lireEtat(chaine, modele, parcours = [], organismes = []) {
   if (filtreValide(modele, 'fin', fin)) e.activeFin = fin;
   let dest = p.get('destination');
   if (FILTRES_DESTINATION.includes(dest)) dest = (modele.AGG_DEST.find(x => x.group === dest) || {}).id;
-  // vue « Professions » : pas de filtre de destination (la colonne est celle des professions)
-  if (filtreValide(modele, 'dest', dest) && e.perimetre !== PERIMETRE_PROFESSIONS) e.activeGroup = dest;
+  // vue « Professions » : la colonne est celle des métiers (version 0.91 : filtre « destination=met_medecins »)
+  if (filtreValide(modele, 'dest', dest) && estBlocMetier(modele, dest) === (e.perimetre === PERIMETRE_PROFESSIONS)) e.activeGroup = dest;
   const off = p.get('offreur') || offreurDeLaProfession(modele, p.get('profession'));
   if (filtreValide(modele, 'off', off)) e.activeOff = off;
+  // vues à part (version 0.91) : « filtres=CAN_CAT_CAT,poste.medicaments », un bloc par colonne
+  e.filtresVue = lireFiltresVue(modele, e.perimetre, p.get('filtres'));
   let entite = p.get('entite');
   // bande d'un secteur (chemin par secteur) : zoomée avec « isoler », sinon
   // sélectionnée dans le zoom de son parent
@@ -455,7 +459,9 @@ export function ecrireEtat(e, modele) {
   if (e.theme !== d.theme) p.set('style', e.theme);
   if (e.activeFin) p.set('financeur', e.activeFin);
   if (e.activeOff) p.set('offreur', e.activeOff);
-  if (e.activeGroup) p.set('destination', e.activeGroup);
+  if (e.activeGroup && estBlocMetier(modele, e.activeGroup) === (e.perimetre === PERIMETRE_PROFESSIONS)) p.set('destination', e.activeGroup);
+  const fv = ecrireFiltresVue(modele, e);
+  if (fv) p.set('filtres', fv);
   if (e.entite) p.set('entite', e.entite);
   if (e.isoler && e.entite) p.set('isoler', '1');
   if (e.detailler && e.isoler && e.entite && !e.modes) p.set('detailler', '1');
@@ -469,7 +475,7 @@ export function ecrireEtat(e, modele) {
   if (e.comparer != null && e.comparer !== e.year) {
     p.set('comparer', String(e.comparer));
     // agrégat filtré sans filtre actif : retour à l'agrégat entier
-    if (e.reference === 'total' || (e.reference === 'filtre' && !(e.activeFin || e.activeOff || e.activeGroup))) p.set('reference', 'total');
+    if (e.reference === 'total' || (e.reference === 'filtre' && !(e.activeFin || e.activeOff || e.activeGroup || fv))) p.set('reference', 'total');
     else if (e.reference === 'filtre') p.set('reference', 'filtre');
   }
   if (e.periode) p.set('periode', `${e.periode.de}-${e.periode.a}`);
@@ -486,7 +492,7 @@ export function ecrireEtat(e, modele) {
 
 // Champs de l'état portés par l'adresse.
 export const CHAMPS_ADRESSE = Object.keys({
-  year: 0, perimetre: 0, detail: 0, colorMode: 0, theme: 0, activeFin: 0, activeOff: 0, activeGroup: 0,
+  year: 0, perimetre: 0, detail: 0, colorMode: 0, theme: 0, activeFin: 0, activeOff: 0, activeGroup: 0, filtresVue: 0,
   entite: 0, panneau: 0, isoler: 0, detailler: 0, modes: 0, secteurs: 0, intermediaires: 0, selection: 0, comparer: 0, reference: 0, periode: 0, parcours: 0, etape: 0, integre: 0, barreMasquee: 0, rubrique: 0,
   cartes: 0, carteProfessions: 0, carteEtablissements: 0, pyramide: 0,
 });

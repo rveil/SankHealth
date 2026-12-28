@@ -4,7 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { chargerTout } from './aides.mjs';
-import { etatParDefaut } from '../src/etat.js';
+import { etatParDefaut, lireEtat } from '../src/etat.js';
 import { grapheDeLaVue } from '../src/vue.js';
 import { computeGraph, bandeA } from '../src/mise-en-page.js';
 import { fmt, fmtPrecis, fmtFourchette, fmtEcart } from '../src/format.js';
@@ -71,4 +71,17 @@ test('intermédiaires placés hors des flux directs des offreurs aux destination
     });
   }
   assert.ok(mieux >= 2, `recouvrement nettement réduit dans au moins deux vues (${mieux})`);
+});
+
+// Version 0.91 : la première colonne détaillée, ou le zoom sur un bloc, dépassait le bas du dessin (hauteurs minimales des petits blocs oubliées)
+test('vues « Pathologies » et « Établissements » : aucune colonne hors du dessin, détail et zoom sur chaque bloc compris', () => {
+  const vues = [['pathologies', M.PATHOLOGIES, { 0: 0, 1: 0.5, 2: 1 }, 0], ['etablissements', M.ETABLISSEMENTS, { 0: 0, 1: 0.32, 2: 0.66, 3: 1 }, 30]];
+  for (const [perimetre, V, positions, pasNoeuds] of vues) for (const q of ['', '&detail=fin', ...V.ids().map(id => '&isoler=1&entite=' + id)]) {
+    const { graphe } = grapheDeLaVue(M, lireEtat('perimetre=' + perimetre + q, M));
+    for (const h of [440, 520, 590, 770]) {
+      const blocs = Object.values(computeGraph(graphe, { w: 1028, h, padY: 26, nodeW: 13, gap: 4, padL: 24, padR: 300, positions, pasNoeuds, dansLeCadre: true }, {}, M.GROUPS).nodes);
+      const haut = Math.min(...blocs.map(n => n.y)), bas = Math.max(...blocs.map(n => n.y + n.h));
+      assert.ok(haut >= 26 - 0.01 && bas <= h - 26 + 0.01, `${perimetre}${q}, ${h} : de ${haut.toFixed(0)} à ${bas.toFixed(0)}`);
+    }
+  }
 });

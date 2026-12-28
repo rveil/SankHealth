@@ -3,6 +3,7 @@
 // périmètres avec leur montant (le sélecteur), indicateurs clés, années.
 
 import { html } from './html.js';
+import { SurvolAnnees } from './fiabilite.js';
 import { Puce } from './volets.js';
 import { ligneContexte } from '../contexte.js';
 import { fmt, fmtFourchette, fmtEntier as entier } from '../format.js';
@@ -124,7 +125,7 @@ export function Bandeau({ app }) {
 
 // Année et comparaison (version 0.78.0, décision de l'auteur) : au centre de la barre
 // d'outils, entre les filtres et l'apparence ; puces au bureau, liste au téléphone.
-export function Annees({ app }) {
+export function Annees({ app, dePerim }) {
   const S = app.state, M = app.props.modele;
   const Y = M.YEARS[S.year];
   const pathos = S.perimetre === 'pathologies';
@@ -135,16 +136,18 @@ export function Annees({ app }) {
   // « 2025, données provisoires » ; plus de note à côté, qui décalait les boutons quand on choisissait 2025
   const prov = y => !!(M.YEARS[y] && M.YEARS[y].provisoire);
   const annees = Object.keys(M.YEARS).map(y => html`<${Puce} label=${prov(y) ? html`${y}<span class="hf-annee-prov"> (prov.)</span>` : y} actif=${String(S.year) === y} desactive=${nonPubliee(y)}
-    titre=${nonPubliee(y) ? raison(y) : null} nom=${prov(y) ? `${y}, données provisoires` : null} onClick=${() => choisirAnnee(y)} />`);
+    titre=${nonPubliee(y) ? raison(y) : null} nom=${prov(y) ? `${y}, données provisoires` : null} annee=${y} onClick=${() => choisirAnnee(y)} />`);
   const decalee = pathos && M.PATHOLOGIES && !M.PATHOLOGIES.annees().includes(+S.year);
   const note = decalee ? `Pathologies : ${app.anneeVue()}` : '';
   void Y;
   return html`<div class="hf-annees" role="group" aria-labelledby="hf-titre-annee">
       <div class="libelle" id="hf-titre-annee">Année</div>
-      <div class="hf-puces">${annees}</div>
+      <${SurvolAnnees} app=${app} dePerim=${dePerim}><div class="hf-puces">${annees}</div><//>
       ${S.integre ? null : html`<select class="hf-select hf-annee-liste" id="hf-annee" aria-labelledby="hf-titre-annee" value=${String(S.year)} onChange=${e => choisirAnnee(e.target.value)}>
         ${Object.keys(M.YEARS).map(y => html`<option value=${y} disabled=${nonPubliee(y)} aria-label=${nonPubliee(y) ? raison(y) : prov(y) ? `${y}, données provisoires` : null}>${y}${nonPubliee(y) ? ' (non publiée)' : M.YEARS[y].provisoire ? ' (prov.)' : ''}</option>`)}
       </select>`}
+      ${S.integre ? null : html`<button type="button" class="hf-tuile-info hf-fiabilite-bouton" aria-haspopup="dialog" aria-label=${app.props.donnees.textes.fiabilite.bouton} title=${app.props.donnees.textes.fiabilite.bouton}
+        onClick=${() => app.setState({ panneau: 'info-' + S.perimetre, rubrique: 'sources' })}>i</button>`}
       <div class=${'reglage-note' + (decalee ? ' decalee' : '') + (note ? '' : ' vide')}>${note || ESPACE}</div>
       <${Comparer} app=${app} />
     </div>`;

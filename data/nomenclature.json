@@ -47,18 +47,20 @@
     ]
   },
   "modes_communs": [
-    {"entite": "fam_etablissements", "offreurs": ["chu_chr", "ch", "espic", "cliniques"], "titre": "Activités", "singulier": "Activité", "libelle": "par activité",
-      "methode": "Somme des modes de paiement de chaque type d’établissement rangés dans cette activité, financeur par financeur. Hôpitaux publics et privé non lucratif aux tarifs publics : structure des financements 2024 de l’Assurance maladie, appliquée à toutes les années et à tous ces établissements. Cliniques : montants publiés par la DREES.",
+    {"entite": "fam_etablissements", "offreurs": ["chu_chr", "ch", "espic", "cliniques"], "libelle": "par mode de financement",
+      "methode": "Somme des modes de financement de chaque type d’établissement réunis dans ce bloc, financeur par financeur. Hôpitaux publics et privé non lucratif aux tarifs publics : estimation d’après la structure des financements de l’Assurance maladie, chaque année, appliquée à tous ces établissements ; pour 2022, non publiée, moyenne de 2021 et de 2023. Cliniques : montants publiés par la DREES.",
       "modes": [
-      {"id": "mco", "activite": "mco", "groupe": "activite", "de": ["sejours", "ace", "en_sus", "migac", "urgences", "forfaits", "ifaq", "mco", "had", "dialyse", "medicaments_sus", "dm_sus"]},
-      {"id": "smr", "activite": "smr", "groupe": "activite", "de": ["smr"]},
-      {"id": "psy", "activite": "psy", "groupe": "activite", "de": ["psy"]},
-      {"id": "honoraires", "activite": "praticiens", "groupe": "forfaits", "de": ["honoraires", "contrats", "cotisations"]},
-      {"id": "cures", "activite": "cures", "groupe": "forfaits", "de": ["cures"]},
-      {"id": "non_ventile", "activite": "non_connue", "groupe": "cotisations", "de": ["etat", "patients"]}
+      {"id": "sejours", "regle": "sejours", "groupe": "activite", "de": ["sejours", "mco", "had", "dialyse"]},
+      {"id": "honoraires", "regle": "honoraires", "groupe": "activite", "de": ["honoraires", "contrats", "cotisations"]},
+      {"id": "en_sus", "regle": "en_sus", "groupe": "activite", "de": ["en_sus", "medicaments_sus", "dm_sus"]},
+      {"id": "externes", "regle": "externes", "groupe": "activite", "de": ["ace"]},
+      {"id": "mixte", "regle": "mixte", "groupe": "activite", "de": ["smr"]},
+      {"id": "dotations", "regle": "dotations", "groupe": "forfaits", "de": ["migac", "urgences", "forfaits", "ifaq", "psy"]},
+      {"id": "cures", "regle": "cures", "groupe": "forfaits", "de": ["cures"]},
+      {"id": "non_connue", "regle": "non_connue", "groupe": "cotisations", "de": ["etat", "patients"]}
       ]},
-    {"entite": "agg_es_pub", "offreurs": ["chu_chr", "ch"], "libelle": "par mode de paiement (structure du secteur ex-DG et dotation socle des MERRI, estimées)",
-      "methode": "Somme des modes des CHU et CHR et des centres hospitaliers, financeur par financeur : structure des financements 2024 de l’Assurance maladie au secteur ex-DG, appliquée à toutes les années."}
+    {"entite": "agg_es_pub", "offreurs": ["chu_chr", "ch"], "libelle": "par mode de financement (structure du secteur ex-DG et dotation socle des MERRI, estimées)",
+      "methode": "Somme des modes des CHU et CHR et des centres hospitaliers, financeur par financeur : estimation d’après la structure des financements de l’Assurance maladie au secteur ex-DG, chaque année ; pour 2022, non publiée, moyenne de 2021 et de 2023."}
   ],
   "activite_etablissements": {
     "note": "Onglet « Activité » de la fenêtre des établissements : unités, activités et catégories des graphiques (src/activite.js). Chiffres : data/reperes.json, « activite_hospitaliere ».",
@@ -69,7 +71,7 @@
       {"id": "sejours", "libelle": "Séjours", "nom": "séjours", "titre": "Séjours à temps complet et à domicile",
         "description": "Séjours d’hospitalisation à temps complet, et séjours d’hospitalisation à domicile. Un séjour de réadaptation ou de psychiatrie dure bien plus longtemps qu’un séjour de médecine ou de chirurgie.",
         "sources": {"mco": ["sejours_hc"], "smr": ["sejours_hc"], "psy": ["sejours_htp"], "had": ["sejours"]}},
-      {"id": "venues", "libelle": "Venues d’un jour", "nom": "venues", "titre": "Venues d’un jour : ambulatoire, séances, hôpital de jour",
+      {"id": "venues", "libelle": "Venues d’un jour", "nom": "venues", "titre": "Venues d’un jour",
         "description": "Prises en charge sans nuit : hospitalisation partielle et chirurgie ambulatoire, séances (dialyse, chimiothérapie, radiothérapie…), journées partielles de réadaptation, hôpital de jour ou de nuit en psychiatrie. Les consultations externes n’y sont pas.",
         "sources": {"mco": ["sejours_hp"], "seances": ["seances"], "smr": ["journees_hp"], "psy": ["venues_hp"]}},
       {"id": "lits", "libelle": "Lits et places", "nom": "lits et places", "titre": "Lits et places au 31 décembre",
@@ -78,7 +80,7 @@
     ],
     "activites": [
       {"id": "mco", "libelle": "Médecine, chirurgie, obstétrique", "court": "MCO", "libelles": {"venues": "MCO, ambulatoire"}},
-      {"id": "seances", "libelle": "Séances", "court": "Séances", "table": "mco", "rupture": {"tarif": "ex_oqn", "texte": "Séances du secteur ex-OQN : dans cette source, les établissements non lucratifs, surtout des centres de dialyse, ne déclarent presque plus de séances après 2023. C’est vraisemblablement une rupture de déclaration, et non une baisse d’activité ; la part de ce secteur est sous-estimée depuis."}},
+      {"id": "seances", "libelle": "Séances", "court": "Séances", "table": "mco", "rupture": {"tarif": "ex_oqn", "debut": "2022", "fin": "2024", "texte": "Séances du secteur ex-OQN : les établissements non lucratifs, surtout des centres de dialyse, déclarent deux fois moins de séances en 2023, et presque plus depuis 2024 : vraisemblablement une rupture de déclaration, non une baisse d’activité."}},
       {"id": "smr", "libelle": "Réadaptation (SMR)", "court": "SMR"},
       {"id": "psy", "libelle": "Psychiatrie", "court": "Psychiatrie"},
       {"id": "had", "libelle": "Hospitalisation à domicile", "court": "HAD"},
@@ -96,7 +98,7 @@
     ]
   },
   "etablissements_flux": {
-    "note": "Périmètre « Établissements » (version 0.90, src/etablissements-flux.js) : chaque mode de paiement (data/consommation.json, modes_remuneration) est rangé dans une activité et une règle de paiement, par secteur tarifaire.",
+    "note": "Périmètre « Établissements » (version 0.90, src/etablissements-flux.js) : chaque mode de financement (data/consommation.json, modes_remuneration) est rangé dans une activité et un mode de financement plus large (« regles »), par secteur tarifaire.",
     "financeurs": [{"id": "amo"}, {"id": "amc"}, {"id": "menages"}, {"id": "etat"}],
     "secteurs": [
       {"id": "ex_dg", "libelle": "Tarifs publics (ex-DG)", "court": "Ex-DG", "couleur": "#15807c", "offreurs": ["chu_chr", "ch", "espic"],
@@ -112,7 +114,7 @@
       {"id": "psy", "libelle": "Psychiatrie", "court": "Psychiatrie", "couleur": "#8b9dad", "definition": "Prise en charge hospitalière des troubles psychiques, à temps complet ou partiel."},
       {"id": "praticiens", "libelle": "Praticiens libéraux en clinique", "court": "Praticiens libéraux", "couleur": "#a5b3c0", "definition": "Praticiens libéraux exerçant en clinique, toutes activités confondues : la source ne répartit pas leurs honoraires entre les activités. Dans le secteur ex-DG, les médecins sont salariés et leur rémunération est comprise dans les autres activités."},
       {"id": "cures", "libelle": "Cures thermales", "court": "Cures", "couleur": "#a5b3c0", "definition": "Soins thermaux et leur surveillance médicale."},
-      {"id": "non_connue", "libelle": "Activité non connue", "court": "Non connue", "couleur": "#b9c2ca", "definition": "Part des soins du secteur ex-DG payée par les patients, les complémentaires, l’État et les collectivités : la source ne la répartit ni par activité ni par règle de paiement."}
+      {"id": "non_connue", "libelle": "Activité non connue", "court": "Non connue", "couleur": "#b9c2ca", "definition": "Part des soins du secteur ex-DG payée par les patients, les complémentaires, l’État et les collectivités : la source ne la répartit ni par activité ni par mode de financement."}
     ],
     "regles": [
       {"id": "sejours", "libelle": "Tarifs des séjours", "court": "Tarifs des séjours", "couleur": "#7a5c86", "definition": "Prix fixé par séjour ou par séance, selon le groupe homogène du patient : la tarification à l’activité. Dans le secteur ex-OQN, ce montant comprend aussi les dotations et forfaits annuels de médecine, chirurgie, obstétrique, que la source ne sépare pas."},
@@ -122,7 +124,7 @@
       {"id": "mixte", "libelle": "Séjours et dotations (SMR)", "court": "Mixte (SMR)", "couleur": "#8a7f63", "definition": "Financement propre aux soins médicaux et de réadaptation depuis juillet 2023 : une part au séjour, une part en dotations selon la population, les plateaux techniques et les missions d’intérêt général."},
       {"id": "dotations", "libelle": "Dotations et forfaits", "court": "Dotations", "couleur": "#a3946f", "definition": "Montants versés sans lien direct avec le nombre de séjours : missions d’intérêt général, urgences, forfaits annuels, incitation à la qualité, et l’essentiel du financement de la psychiatrie."},
       {"id": "cures", "libelle": "Forfaits de cure", "court": "Forfaits de cure", "couleur": "#a3946f", "definition": "Forfaits de surveillance médicale et de soins thermaux."},
-      {"id": "non_connue", "libelle": "Règle non connue", "court": "Non connue", "couleur": "#b9c2ca", "definition": "Ticket modérateur, forfait journalier, prestations aux patients non assurés et financements de l’État du secteur ex-DG : la source ne les rattache pas à une règle de paiement."}
+      {"id": "non_connue", "libelle": "Mode non connu", "court": "Non connu", "couleur": "#b9c2ca", "definition": "Ticket modérateur, forfait journalier, prestations aux patients non assurés et financements de l’État du secteur ex-DG : la source ne les rattache pas à un mode de financement."}
     ]
   },
   "perimetres": [
@@ -170,8 +172,8 @@
       "id": "etablissements",
       "libelle": "Établissements",
       "nom_complet": "Financement des établissements de santé",
-      "note": "Comment les établissements de santé sont payés ({montant} en {annee}, soit {part} de la CSBM) : qui paie, dans quel secteur tarifaire, pour quelle activité et selon quelle règle. Mêmes montants que la famille « Établissements de santé » de la CSBM. La structure du secteur ex-DG est une estimation : celle des financements 2024 de l’Assurance maladie, appliquée à toutes les années.",
-      "sous_titre": "Comment ils sont payés : secteur tarifaire, activité et règle de paiement.",
+      "note": "Comment les établissements de santé sont payés ({montant} en {annee}, soit {part} de la CSBM) : qui paie, dans quel secteur tarifaire, pour quelle activité et par quel mode de financement. Mêmes montants que la famille « Établissements de santé » de la CSBM. La structure du secteur ex-DG est estimée chaque année d’après les financements de l’Assurance maladie ; celle de 2022, non publiée, est la moyenne de 2021 et de 2023.",
+      "sous_titre": "Comment ils sont payés : secteur tarifaire, activité et mode de financement.",
       "indicateur": "Financement"
     }
   ],

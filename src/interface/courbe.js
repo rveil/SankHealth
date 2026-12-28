@@ -19,7 +19,9 @@ import { libelleMesure, dateCourte } from '../revalorisations.js';
 // reperes : revalorisations tarifaires regroupées par année d'effet
 // (src/revalorisations.js, version 0.67.0) : une petite marque sous le point
 // de l'année, détail au survol, et dans le nom accessible.
-export function Courbe({ serie, statut = null, etiquettes = true, large = 168, indices = null, reperes = null }) {
+// ruptures : ruptures de série connues (src/ruptures.js, version 0.91) : trait vertical entre l'année de la
+// rupture et la précédente, texte au survol et dans le nom accessible.
+export function Courbe({ serie, statut = null, etiquettes = true, large = 168, indices = null, reperes = null, ruptures = null }) {
   const repere = indices ? serieInflation(serie, indices) : null;
   // bande de 7 px sous le tracé pour les marques des revalorisations
   const mr = (reperes || []).some(g => serie.some(p => +p.annee === +g.annee)) ? 7 : 0;
@@ -39,8 +41,11 @@ export function Courbe({ serie, statut = null, etiquettes = true, large = 168, i
   const xr = p => x(serie.findIndex(q => q.annee === p.annee));
   const marques = (reperes || []).filter(g => serie.some(p => +p.annee === +g.annee));
   const texteMarque = g => `${g.annee}, revalorisation${g.mesures.length > 1 ? 's' : ''} : ${g.mesures.map(m => `${libelleMesure(m)} (${dateCourte(m.date_effet)})`).join(' ; ')}`;
-  const nomComplet = nom + (marques.length ? ' ; ' + marques.map(texteMarque).join(' ; ') : '');
+  const coupures = (ruptures || []).map(r => ({ ...r, i: serie.findIndex(p => +p.annee === +r.annee) })).filter(r => r.i > 0);
+  const nomComplet = nom + (coupures.length ? ' ; ' + coupures.map(r => `rupture de série entre ${serie[r.i - 1].annee} et ${r.annee} : ${r.texte}`).join(' ') : '') + (marques.length ? ' ; ' + marques.map(texteMarque).join(' ; ') : '');
   const svg = html`<svg class="hf-courbe" width=${W} height=${H} viewBox=${`0 0 ${W} ${H}`} role="img" aria-label=${nomComplet}>
+    ${coupures.map(r => html`<g class="hf-courbe-rupture" data-rupture-serie=${r.annee}><line x1=${x(r.i - 0.5)} x2=${x(r.i - 0.5)} y1="1" y2=${H - bas} stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="1.5 2.5" />
+      <rect x=${x(r.i - 0.5) - 6} y="0" width="12" height=${H - bas} fill="transparent"><title>${r.texte}</title></rect></g>`)}
     ${repere ? html`<g class="hf-courbe-repere" data-repere-inflation="">
       <polyline points=${repere.map(p => `${xr(p).toFixed(1)},${y(p.valeur).toFixed(1)}`).join(' ')} fill="none" stroke="var(--muted)" stroke-width="1.3" stroke-dasharray="2 2.5" />
       ${repere.map(p => html`<circle cx=${xr(p)} cy=${y(p.valeur)} r="3" fill="transparent" stroke="none"><title>${p.annee}, ${LIBELLE_REPERE} : ${fmt(p.valeur)}</title></circle>`)}

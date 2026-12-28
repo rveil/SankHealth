@@ -508,7 +508,8 @@ test('page d’arrivée : un seul écran, volet replié, étiquettes, menu, lég
         // bande du sous-titre ; bouton « Cartes »
         // 45 depuis la version 0.88 : icône du mode éditeur, au pied (demande de l'auteur)
         // 46 depuis la version 0.90 : la case « Établissements » ouvre un périmètre
-        assert.ok(m.commandes <= (videoDisponible() ? 46 : 45), `${m.commandes} commandes visibles à l’arrivée`);
+        // 47 depuis la version 0.91 : « i » de la fiabilité des chiffres, à côté des années (demande de l'auteur)
+        assert.ok(m.commandes <= (videoDisponible() ? 47 : 46), `${m.commandes} commandes visibles à l’arrivée`);
         await contexte.close();
       });
     }
@@ -675,7 +676,7 @@ test('page d’arrivée : un seul écran, volet replié, étiquettes, menu, lég
       const m = await page.evaluate(() => {
         const g = s => document.querySelector(s).getBoundingClientRect().left;
         const svg = document.querySelector('.hf-diagramme svg');
-        const titres = [...svg.querySelectorAll('text[letter-spacing]')].map(t => ({ texte: t.textContent.replace(/\s[\u203a\u2304]$/, '').replace(/^PAIEMENT$/, 'MODES DE PAIEMENT'), x: t.getBoundingClientRect().left }));
+        const titres = [...svg.querySelectorAll('text[letter-spacing]')].map(t => ({ texte: t.textContent.replace(/\s[\u203a\u2304]$/, '').replace(/^PAIEMENT$/, 'MODES DE FINANCEMENT'), x: t.getBoundingClientRect().left }));
         const colonnes = [0, 1, 2, 3].map(c => Math.min(...[...svg.querySelectorAll(`[data-noeud][data-col="${c}"] rect`)].map(r => r.getBoundingClientRect().left)));
         // début du texte de la bande (consigne, ou fil d'Ariane à sa place, version 0.80.0)
         const bande = [...document.querySelectorAll('.hf-consigne-texte, .hf-bandes > .hf-bandeau-vue')].find(e => e.offsetParent);

@@ -25,9 +25,9 @@ const MODES_COULEUR_ETABLISSEMENTS = [
   ...MODES_COULEUR.slice(1),
 ];
 export const modesCouleur = perimetre => (perimetre === 'pathologies' ? MODES_COULEUR_PATHOLOGIES : perimetre === 'etablissements' ? MODES_COULEUR_ETABLISSEMENTS : MODES_COULEUR);
-export function Puce({ label, actif, accent, desactive, titre, nom = null, onClick }) {
+export function Puce({ label, actif, accent, desactive, titre, nom = null, annee = null, onClick }) {
   // encre calculée pour les accents en couleur fixe ; sinon celle de l'habillage
   const encre = accent && accent[0] === '#' ? `; --puce-encre: ${encreSur(accent)}` : '';
-  return html`<button type="button" class="hf-puce" aria-pressed=${actif ? 'true' : 'false'} disabled=${!!desactive} title=${titre || null} aria-label=${titre || nom || null}
+  return html`<button type="button" class="hf-puce" aria-pressed=${actif ? 'true' : 'false'} disabled=${!!desactive} title=${titre || null} aria-label=${titre || nom || null} data-annee=${annee}
     style=${actif && accent ? `--puce-accent: ${accent}${encre}` : ''} onClick=${onClick}>${label}</button>`;
 }

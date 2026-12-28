@@ -1,6 +1,6 @@
 // Fenêtres des titres de colonnes (version 0.24.0, src/arborescences.js) :
 // arborescences des financeurs, des offreurs et des destinations ; blocs qui
-// rendent actifs les titres « Modes de paiement » et « Intermédiaires ».
+// rendent actifs les titres « Modes de financement » et « Intermédiaires ».
 // Chaque bloc cliquable ouvre une vue où il figure.
 
 import test from 'node:test';
@@ -106,7 +106,7 @@ test('colonnes optionnelles : blocs qui rendent actifs leurs titres', () => {
   for (const n of cliquables) {
     assert.ok(modesProposes(M, n.id, 'csbm'), n.id);
     assert.equal(n.etat.modes, true);
-    assert.match(n.info, n.id === 'fam_etablissements' ? /^\d+ activités$/ : /^\d+ modes?$/);
+    assert.match(n.info, n.id === 'fam_etablissements' ? /^\d+ modes$/ : /^\d+ modes?$/);
     const v = grapheDeLaVue(M, { ...b, ...n.etat });
     assert.ok(Object.values(v.graphe.nodes).some(x => x.col === 0.5), `${n.id} : colonne des modes`);
   }
@@ -153,10 +153,10 @@ test('navigateur : boutons « i » des titres de colonnes, fenêtre, bloc ouvert
     // « i » pour les colonnes à arborescence, « ? » pour les colonnes optionnelles (version 0.30.0), au nom
     // accessible distinct de celui du bouton « ? » de l'aide des gestes
     assert.deepEqual(await page.locator('[data-info] text').evaluateAll(l => l.map(t => t.textContent)), ['i', '?', 'i', '?', 'i']);
-    assert.equal(await page.locator('[data-info="modes"]').getAttribute('aria-label'), 'Comment afficher les modes de paiement');
+    assert.equal(await page.locator('[data-info="modes"]').getAttribute('aria-label'), 'Comment afficher les modes de financement');
     assert.equal(await page.locator('[data-info="intermediaires"]').getAttribute('aria-label'), 'Comment afficher les intermédiaires');
     const aide = await page.locator('.hf-aide-bouton').getAttribute('aria-label');
-    assert.ok(aide && !['Comment afficher les modes de paiement', 'Comment afficher les intermédiaires'].includes(aide), 'noms distincts');
+    assert.ok(aide && !['Comment afficher les modes de financement', 'Comment afficher les intermédiaires'].includes(aide), 'noms distincts');
     // au clavier : Entrée ouvre la fenêtre (dans l'adresse), Échap la ferme et rend le focus au bouton
     await page.locator('[data-info="offreurs"]').focus();
     await page.keyboard.press('Enter');
@@ -180,7 +180,7 @@ test('navigateur : boutons « i » des titres de colonnes, fenêtre, bloc ouvert
     await page.waitForFunction(() => document.activeElement && !!document.activeElement.closest('.hf-panneau'));
     // modes : l'offreur s'ouvre avec la colonne des modes ; un filtre est retiré
     await page.goto(env.adresse + '?financeur=menages&panneau=colonne-modes');
-    const modes = page.getByRole('dialog', { name: 'Modes de paiement' });
+    const modes = page.getByRole('dialog', { name: 'Modes de financement' });
     await modes.waitFor();
     await modes.locator('[data-bloc="mg"]').click();
     await modes.waitFor({ state: 'detached' });

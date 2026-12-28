@@ -14,6 +14,11 @@
 // colonne a un seul cran (version 0.81) : familles, dix blocs (« detail=off ») ;
 // le détail des blocs passe par le zoom sur un bloc. Le filtre des offreurs accepte une famille (ses blocs).
 //
+// Statut (version 0.91) : en CSBM et en DCSi, une famille entière réunit des postes entiers des comptes de la
+// santé ; son montant, par financeur, est une somme de montants publiés (« calculé »), même quand le partage
+// entre ses offreurs est estimé (CHU, centres hospitaliers et ESPIC ; centres de santé retirés des médecins…).
+// La règle du statut le plus faible reste celle des vues filtrées, de l'ONDAM et de l'aval (emploi de l'argent).
+//
 // Sans dépendance au navigateur.
 
 import { combiner } from './statut.js';
@@ -39,6 +44,8 @@ export function regrouperEnFamilles(modele, g) {
     if (f) vers[n.id] = f.id;
   }
   if (!Object.keys(vers).length) return g;
+  const financeurs = new Set([...modele.FINANCEURS, ...modele.FIN_DETAIL].map(f => f.id));
+  const somme = p => (g.totauxPublies ? { ...p, statut: p.statut === 'officiel' ? 'officiel' : 'calcule' } : p);
   const nodes = {};
   for (const [id, n] of Object.entries(g.nodes)) if (!vers[id]) nodes[id] = n;
   for (const f of F.familles) {
@@ -47,7 +54,7 @@ export function regrouperEnFamilles(modele, g) {
     const ordre = Math.min(...ns.map(n => n.order ?? 0)), bloc = Math.min(...ns.map(n => n.blockOrder ?? n.order ?? 0));
     nodes[f.id] = {
       id: f.id, label: f.libelle, court: f.court, kind: 'acteur', col: 1, cat: ns[0].cat, color: f.couleur, famille: true,
-      blocs: ns.map(n => n.id), value: ns.reduce((s, n) => s + n.value, 0), order: ordre, blockOrder: bloc, prov: combiner(...ns.map(n => n.prov)),
+      blocs: ns.map(n => n.id), value: ns.reduce((s, n) => s + n.value, 0), order: ordre, blockOrder: bloc, prov: somme(combiner(...ns.map(n => n.prov))),
       // sous-objectif de l'ONDAM (accolades) : celui des blocs, s'il est commun
       ...(ns.every(n => n.so && n.so === ns[0].so) ? { so: ns[0].so } : {}),
     };
@@ -67,5 +74,7 @@ export function regrouperEnFamilles(modele, g) {
       ...(p.bas != null || l.bas != null ? { bas: (p.bas ?? p.value) + (l.bas ?? l.value), haut: (p.haut ?? p.value) + (l.haut ?? l.value) } : {}),
     });
   }
-  return { ...g, nodes, links: [...parCle.values()] };
+  const familles = new Set(Object.values(vers));
+  const links = [...parCle.values()].map(l => (g.totauxPublies && l.prov && familles.has(l.b) && financeurs.has(l.a) ? { ...l, prov: somme(l.prov) } : l));
+  return { ...g, nodes, links };
 }

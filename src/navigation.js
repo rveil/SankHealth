@@ -12,7 +12,7 @@
 //     financeur composé → financeurs détaillés → groupes de régimes, AME,
 //     familles de complémentaires → régimes, depuis la version 0.26.0, en CSBM) ;
 //   - colonnes optionnelles, par les en-têtes du diagramme, avec la même
-//     logique depuis la version 0.23.0 : « Modes de paiement » (entre les
+//     logique depuis la version 0.23.0 : « Modes de financement » (entre les
 //     financeurs et les offreurs) quand le bloc zoomé ou sélectionné a des
 //     modes ; « Intermédiaires » (entre les offreurs et les destinations)
 //     quand les flux du bloc zoomé ou sélectionné passent par eux. Pour le bloc
@@ -29,6 +29,7 @@
 // Chaque fonction renvoie les champs de l'état à changer. Module sans
 // dépendance au navigateur (testé par node --test).
 
+import { filtresDeLaVue, changerFiltreVue } from './filtres-vues.js';
 import { estFamilleOffreurs, familleOffreurs, familleDuBloc, perimetreAvecFamilles } from './familles-offreurs.js';
 import { filtreDe } from './niveaux-colonnes.js';
 import { estMembre, estMode, estIntermediaire, estSousFinanceur, detaillable, modesPossibles, estBandeSecteur, secteursPossibles, secteursActifs, amontCsbm, estVueAPart } from './etat.js';
@@ -42,7 +43,7 @@ export const VUE_ENSEMBLE = { entite: null, isoler: false, detailler: false, mod
 // niveau 2 et un mode n'en ont pas.
 export const aDesComposantes = (modele, id, perimetre) => !!id && (estFamilleOffreurs(modele, id) || (!estMembre(modele, id) && !estMode(modele, id) && detaillable(modele, id, perimetre)));
 
-// Les modes de paiement sont-ils proposés pour ce bloc ? Offreur (ou
+// Les modes de financement sont-ils proposés pour ce bloc ? Offreur (ou
 // famille d'un seul offreur) qui a des modes, hors ONDAM ; pas un membre de
 // niveau 2.
 export const modesProposes = (modele, id, perimetre) => !!id && !estVueAPart(perimetre) && !estMembre(modele, id) && !estMode(modele, id) && modesPossibles(modele, id, perimetre);
@@ -91,7 +92,7 @@ const garderSecteurs = (modele, etat, id, enfant = null) => !!(secteursPossibles
 // Champ « secteurs » d'un changement d'état : écrit seulement s'il change.
 const champSecteurs = (etat, v) => ((etat && etat.secteurs) || v ? { secteurs: v } : {});
 
-// En-tête « Modes de paiement » : bloc dont il affiche (ou retire) les
+// En-tête « Modes de financement » : bloc dont il affiche (ou retire) les
 // modes, null s'il est grisé. Bloc zoomé qui a des modes (ou mode zoomé),
 // sinon bloc sélectionné qui en a.
 export function cibleModes(modele, etat) {
@@ -103,13 +104,6 @@ export function cibleModes(modele, etat) {
   if (etat.isoler && etat.entite && (estMode(modele, etat.entite) || modesProposes(modele, etat.entite, etat.perimetre))) return etat.entite;
   const sel = blocSelectionne(etat);
   return sel && modesProposes(modele, sel, etat.perimetre) ? sel : null;
-}
-
-// Titre de la colonne pour un bloc : « Modes de paiement », ou celui de sa liste commune (« Activités »
-// pour l'ensemble des établissements, version 0.90).
-export function titreDesModes(modele, id) {
-  const MO = modele.MODES, g = MO && id ? MO.groupe(MO.offreurDe(id)) : null;
-  return { titre: (g && g.titre) || 'Modes de paiement', singulier: (g && g.singulier) || 'Mode de paiement' };
 }
 
 // Les modes sont-ils affichés ?
@@ -156,26 +150,26 @@ export const blocSelectionne = etat => (etat.isoler ? etat.selection || null : e
 export const idFiche = etat => (etat.isoler && etat.selection ? etat.selection : etat.entite);
 
 // Blocs que les filtres sélectionnent (version 0.70.0) : le nœud choisi dans
-// chaque colonne (financeur, offreur ou poste, destination).
+// chaque colonne (financeur, offreur ou poste, destination ; vues à part : leurs propres colonnes).
 export function blocsDesFiltres(modele, etat) {
-  // vues à part : pas de filtre
-  if (estVueAPart(etat.perimetre)) return { fin: null, off: null, dest: null };
+  if (estVueAPart(etat.perimetre)) return filtresDeLaVue(modele, etat);
   return { fin: filtreDe(modele, etat, 'fin'), off: filtreDe(modele, etat, 'off'), dest: filtreDe(modele, etat, 'dest') };
 }
 
 // Bloc d'un filtre dont la fiche s'affiche, faute de bloc choisi : celui du
 // dernier filtre changé, sinon financeur, offreur, destination.
-// { cle: 'fin' | 'off' | 'dest', id } ou null.
+// { cle, id } ou null.
 export function blocDesFiltres(modele, etat, dernier) {
   const b = blocsDesFiltres(modele, etat);
   if (dernier && b[dernier]) return { cle: dernier, id: b[dernier] };
-  for (const cle of ['fin', 'off', 'dest']) if (b[cle]) return { cle, id: b[cle] };
+  for (const cle of Object.keys(b)) if (b[cle]) return { cle, id: b[cle] };
   return null;
 }
 
 // Retirer le filtre d'un bloc (croix de sa fiche, étiquette du filtre).
 export const RETRAIT_FILTRE = { fin: { activeFin: null }, off: { activeOff: null }, dest: { activeGroup: null } };
-export const SANS_FILTRES = { activeFin: null, activeOff: null, activeGroup: null };
+export const SANS_FILTRES = { activeFin: null, activeOff: null, activeGroup: null, filtresVue: {} };
+export const retraitFiltre = (etat, cle) => (RETRAIT_FILTRE[cle] ? { ...RETRAIT_FILTRE[cle] } : changerFiltreVue(etat, cle, null));
 
 // Le bloc est-il celui du zoom affiché ?
 export const dejaZoome = (etat, id) => !!(etat.isoler && etat.entite && etat.entite === id);
@@ -193,7 +187,7 @@ export function etatSelection(etat, id) {
 // choisi.
 export function etatFermeture(etat, filtre = null) {
   if (etat.entite) return { ...VUE_ENSEMBLE };
-  if (filtre) return { ...RETRAIT_FILTRE[filtre.cle] };
+  if (filtre) return retraitFiltre(etat, filtre.cle);
   return null;
 }
 
@@ -287,7 +281,7 @@ export function etatClicVide(modele, etat) {
 // Ouvrir une entité (« Explorer », liens des fiches) : elle est sélectionnée
 // et sa fiche s'affiche (la fenêtre ouverte se ferme) ; un membre de niveau 2
 // est sélectionné dans le zoom de son offreur, décomposé ; un mode, dans le
-// zoom de son offreur par mode de paiement.
+// zoom de son offreur par mode de financement.
 export function etatOuverture(modele, id) {
   // financeur détaillé masqué (« amo », assiette des parts des régimes) : aucune
   // vue ne l'affiche depuis la version 0.31.2, son financeur du diagramme

@@ -16,9 +16,9 @@ const COLONNES = ['Financeurs', 'Offreurs de soins', 'Intermédiaires', 'Destina
 // vue « Pathologies » : groupes, grands postes, postes
 export const COLONNES_PATHOLOGIES = ['Groupes de pathologies', 'Grands postes', 'Postes'];
 // périmètre « Établissements » (version 0.90)
-export const COLONNES_ETABLISSEMENTS = ['Financeurs', 'Secteurs tarifaires', 'Activités', 'Règles de paiement'];
-// colonne 0,5 : modes de paiement (vue isolée d'un offreur)
-export const colonneDe = (c, perimetre) => (perimetre === 'pathologies' ? COLONNES_PATHOLOGIES[c] : perimetre === 'etablissements' ? COLONNES_ETABLISSEMENTS[c] : c === 0.5 ? 'Modes de paiement' : COLONNES[c]);
+export const COLONNES_ETABLISSEMENTS = ['Financeurs', 'Secteurs tarifaires', 'Activités', 'Modes de financement'];
+// colonne 0,5 : modes de financement (vue isolée d'un offreur)
+export const colonneDe = (c, perimetre) => (perimetre === 'pathologies' ? COLONNES_PATHOLOGIES[c] : perimetre === 'etablissements' ? COLONNES_ETABLISSEMENTS[c] : c === 0.5 ? 'Modes de financement' : COLONNES[c]);
 
 // Montant en Md€ au million près, virgule décimale.
 export function nombreFr(v) {
@@ -70,7 +70,7 @@ export function lignesCsv({ graphe, modele, donnees, annee, perimetre, filtre = 
   const lignes = [c ? [...ENTETES, `Montant ${c.annee}`, `Écart ${c.annee}-${annee} (Md€, euros courants)`, `Écart ${c.annee}-${annee} (%)`,
     `Écart à la référence (points, ${refTexte})`, 'Écart annuel moyen à la référence (points par an)', 'Classe de couleur'] : ENTETES];
   for (const n of noeuds) {
-    lignes.push(['Nœud', n.id, n.label, (n.kind === 'mode' && graphe.titreModes) || colonneDe(n.col, perimetre), '', '', nombreFr(n.value), 'Md€', annee, libPerimetre,
+    lignes.push(['Nœud', n.id, n.label, colonneDe(n.col, perimetre), '', '', nombreFr(n.value), 'Md€', annee, libPerimetre,
       statut(n.prov), controle(n.prov), sources(n).join(' ; '), donneesAnnee, ...enPlus(c && c.noeuds[n.id], n.kind === 'ecart' ? '' : null)]);
   }
   for (const l of flux) {

@@ -30,13 +30,16 @@ export async function copierLien(app) {
 
 function nomFichier(app, ext) {
   const S = app.state, f = app.vue ? app.vue.filtres : {};
-  const suffixe = [f.financeur, f.offreur, f.destination, S.isoler && S.entite, S.isoler && S.detailler && 'detail'].filter(Boolean).join('-');
+  const suffixe = [f.financeur, f.offreur, f.destination, ...(f.vue || []).map(x => x.id), S.isoler && S.entite, S.isoler && S.detailler && 'detail'].filter(Boolean).join('-');
   return `sankhealth-${S.perimetre}-${app.anneeVue()}${suffixe ? '-' + suffixe : ''}.${ext}`;
 }
 // Filtres actifs de la vue, en clair (vide hors vue filtrée).
 function libelleFiltreVue(app) {
   const S = app.state, M = app.props.modele, vue = app.vue;
-  if (S.perimetre === 'pathologies' || S.perimetre === 'etablissements') return vue && vue.filtre && vue.entite ? 'zoom sur « ' + vue.entite.label + ' »' : '';
+  if (S.perimetre === 'pathologies' || S.perimetre === 'etablissements') {
+    const f = vue && vue.filtre ? filtresActifs(M, S) : null;
+    return f ? [f.vue.length ? 'vue filtrée : ' + libelleFiltres(M, { vue: f.vue }) : '', f.entite && vue.entite ? 'zoom sur « ' + vue.entite.label + ' »' : ''].filter(Boolean).join(' ; ') : '';
+  }
   return vue && vue.filtre ? 'vue filtrée : ' + libelleFiltres(M, filtresActifs(M, S), vue.entite ? vue.entite.label : '') + (S.isoler && S.detailler ? ' (détaillé)' : '') + (S.perimetre === 'csbm' ? ' ; aval au prorata' : '') : '';
 }
 // Périmètre, année, comparaison et filtres : sous-titre des images et en-tête de l'impression.

@@ -50,7 +50,7 @@ export const ECRANS = [
     c('D2', 'Titre de la colonne des financeurs', '[data-bascule="fin"]', I + 'diagramme.js'),
     c('D3', 'Titre de la colonne des offreurs', '[data-bascule="off"]', I + 'diagramme.js'),
     c('D4', 'Titre de la colonne des destinations', '[data-bascule="dest"]', I + 'diagramme.js'),
-    c('D5', 'Titre « Modes de paiement »', '[data-entete="modes"]', I + 'diagramme.js', 'index.html?entite=mg'),
+    c('D5', 'Titre « Modes de financement »', '[data-entete="modes"]', I + 'diagramme.js', 'index.html?entite=mg'),
     c('D6', 'Titre « Intermédiaires »', '[data-entete="intermediaires"]', I + 'diagramme.js', 'index.html?entite=agg_pharma'),
     c('D7', 'Boutons flottants', '.hf-zoom-flottant', I + 'zone-diagramme.js'),
     c('D8', 'Vue en tableau', '#hf-tableau-vue', I + 'tableau.js', 'index.html?panneau=tableau'),

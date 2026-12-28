@@ -1,4 +1,4 @@
-// Version 0.71.0 : les colonnes optionnelles (modes de paiement,
+// Version 0.71.0 : les colonnes optionnelles (modes de financement,
 // intermédiaires) et leur en-tête sont masqués quand la vue ne s'y prête pas ;
 // leur en-tête à chevron apparaît de lui-même dans les vues où elles sont
 // disponibles. La place libérée revient aux libellés ; le titre d'une colonne

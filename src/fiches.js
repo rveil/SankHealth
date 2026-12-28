@@ -1,6 +1,8 @@
 // Texte descriptif d'un nœud (fiche) et sources associées, d'après
 // data/textes.json. Partagé par la fiche et l'export des données.
 
+import { SOURCES as SOURCES_ETABLISSEMENTS } from './etablissements-vue.js';
+
 // Composition publiée d'un nœud (organismes.json, champ « composition » d'un
 // organisme qui s'y rattache ; version 0.31.2 : 31 des 32 CHR sont des CHU),
 // lue dans les données plutôt qu'écrite à la main.
@@ -36,7 +38,7 @@ function texteBrut(modele, textes, n) {
   if (n.kind === 'financeur') return T.financeurs[n.id] || T.financeurs.secu;
   if (n.kind === 'dest') return T.familles[n.group] || defaut;
   if (n.kind === 'ecart') return T.noeuds[n.id] || defaut;
-  // mode de paiement : description de consommation.json (modes_remuneration)
+  // mode de financement : description de consommation.json (modes_remuneration)
   if (n.kind === 'mode' && modele.MODES && modele.MODES.estMode(n.id)) {
     const m = modele.MODES.mode(n.id);
     return { texte: m.description, sources: [m.financement.source, 'drees_cns'] };
@@ -51,7 +53,7 @@ export function sourcesDuNoeud(modele, donnees, n) {
     return ['ameli_cartographie', 'ameli_cartographie_methode'].map(s => donnees.sources.sources[s]).filter(s => s && s.libelle).map(s => s.libelle);
   }
   // périmètre « Établissements » (version 0.90)
-  if (n && n.kind === 'etablissement') return ['drees_cns', 'plfss_2026_annexe6'].map(s => donnees.sources.sources[s]).filter(s => s && s.libelle).map(s => s.libelle);
+  if (n && n.kind === 'etablissement') return SOURCES_ETABLISSEMENTS.map(s => donnees.sources.sources[s]).filter(s => s && s.libelle).map(s => s.libelle);
   return texteDuNoeud(modele, donnees.textes, n, donnees.organismes).sources
     .map(s => donnees.sources.sources[s])
     .filter(s => s && s.libelle)

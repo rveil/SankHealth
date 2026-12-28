@@ -114,8 +114,9 @@ export function filtrerGraphe(g, contraintes) {
     if (!entier) nodes[id].prov = combiner(n.prov, { statut: 'calcule', controle: n.prov ? n.prov.controle : null });
   }
   // total de la vue filtrée : ce qui sort de la première colonne présente
-  const col0 = Math.min(...Object.values(nodes).map(n => n.col));
-  const total = Object.values(nodes).filter(n => n.col === col0).reduce((s, n) => s + n.value, 0);
+  // (sans les dépassements de l'ONDAM, nœuds d'écart de cette colonne : ils ne sont pas dans l'objectif ; version 0.91)
+  const col0 = Math.min(...Object.values(nodes).map(n => n.col)), premiers = Object.values(nodes).filter(n => n.col === col0);
+  const total = (premiers.some(n => n.kind !== 'ecart') ? premiers.filter(n => n.kind !== 'ecart') : premiers).reduce((s, n) => s + n.value, 0);
   return { nodes, links, year: g.year, total: isFinite(total) ? total : 0, totalPerimetre: g.total, filtre: true };
 }
 

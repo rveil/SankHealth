@@ -2,6 +2,22 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.91.0 — 28 décembre 2026
+
+« Modes de financement », filtres des vues « Pathologies » et « Établissements », ventilation des hôpitaux année par année, fiabilité des chiffres (demandes de l’auteur).
+
+- **Un seul nom, « Modes de financement »**, à la place de « Modes de paiement », « Activités » (CSBM zoomée sur les établissements) et « Règles de paiement » (périmètre « Établissements »). Dans la CSBM zoomée sur les établissements, la colonne montre leurs modes regroupés : mêmes noms, mêmes définitions et mêmes montants que dans le périmètre « Établissements », qui garde les activités.
+- **Filtres** : « Pathologies » (pathologies, postes) et « Établissements » (financeurs, secteurs tarifaires, activités, modes de financement) ont leurs menus, pour croiser plusieurs blocs, « Cancers » et « Médicaments » par exemple. Les menus ne proposent que les blocs qui ont un montant avec les autres filtres et le zoom ; la fiche rappelle le montant du bloc dans la vue filtrée.
+- **Pathologies** : la colonne des groupes détaillée et le zoom sur un bloc ne dépassent plus le bas du cadre.
+- **Textes** : une seule définition d’ex-DG et d’ex-OQN, dans le diagramme et dans le schéma de la fenêtre « i » ; note des venues d’un jour réécrite.
+- **Filtres, tous périmètres** : les menus n’offrent plus de choix sans résultat ; menu « Métiers » dans « Professionnels » ; bouton « Tout retirer » ; part, statut et rappel dans la fiche identiques partout ; montant voté de l’ONDAM masqué dans une vue filtrée.
+- **Hôpitaux publics et privé non lucratif** : l’activité et le mode de financement sont estimés avec les données de chaque année, et non plus avec la structure de 2024 pour toutes : annexes 6 des PLFSS 2025, 2026 et 2027, annexe 3 du PLACSS 2025, rapport IGAS-IGF de 2025 (pour 2021) ; 2022, sans source, est la moyenne de 2021 et de 2023. Correction en même temps : les dotations des cliniques, retirées jusque-là des séjours des hôpitaux, le sont de leurs dotations. En 2024, les tarifs des séjours gagnent 2,9 Md€, surtout aux dépens des produits en sus (−1,1) et des missions d’intérêt général et urgences (−1,3) ; l’écart inexpliqué avec les comptes de la santé passe de 1,9 à 0,5 Md€.
+- **Fiabilité des chiffres** : au survol d’une année, part des montants du diagramme publiés ou calculés, estimés avec des données de l’année, estimés avec celles d’une autre année ; toutes les années dans la rubrique « Sources » des fenêtres « i » (bouton « i » à côté des années).
+- **Statuts** : en CSBM et en DCSi, les familles « Établissements de santé » et « Soins de ville », sommes de montants publiés, passent d’« Estimé » à « Calculé ».
+- **Ruptures de série** : trait vertical sur les courbes des modes de financement et des activités des établissements, et des médecins à expertise particulière ; période grisée sur les séances du secteur ex-OQN ; mot « rupture » sur les courbes de la cartographie.
+- **Tests** : 1 030.
+- **À valider par l’auteur** : rien pour cette version ; les textes nouveaux sont validés. Voix des plans 9 et 10 de la vidéo à enregistrer.
+
 ## 0.90.2 — 28 décembre 2026
 
 Libellés de la CSBM zoomée sur les établissements de santé.

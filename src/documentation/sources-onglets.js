@@ -20,7 +20,7 @@ const PREFIXES = {
   consolidation: 'Consolidation', 'total source assurance maladie': 'Totaux publiés par l’Assurance Maladie',
   'total source': 'Totaux publiés par la source', 'raccord editions': 'Raccords entre éditions',
   'poids appliques': 'Poids appliqués', 'Écart de champ': 'Écarts de champ', 'rapprochement assurance maladie': 'Rapprochements avec l’Assurance Maladie',
-  'Écart de champ des modes de paiement': 'Mode de paiement', 'Explication de l’écart de champ des modes de paiement': 'Mode de paiement',
+  'Écart de champ des modes de financement': 'Mode de financement', 'Explication de l’écart de champ des modes de financement': 'Mode de financement',
   'Lits des établissements de santé': 'Lits et places', 'Places des établissements de santé': 'Lits et places',
   Effectif: 'Effectifs et densités', 'Densité pour 100 000 habitants': 'Effectifs et densités', Densité: 'Effectifs et densités',
 };

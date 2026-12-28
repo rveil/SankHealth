@@ -17,7 +17,7 @@ export function computeGraph(graphe, dims, yOver, familles) {
   const padL = dims.padL != null ? dims.padL : 120;
   const padR = dims.padR != null ? dims.padR : 240;
   const GGAP = dims.groupGap != null ? dims.groupGap : 16;
-  // Colonne des modes de paiement (0,5, vue isolée d'un offreur) : par
+  // Colonne des modes de financement (0,5, vue isolée d'un offreur) : par
   // défaut, elle prend une place entière entre les financeurs et les offreurs ;
   // sans elle, les quatre colonnes gardent leur position d'origine.
   // dims.positions (version 0.23.0) fixe la place de chaque colonne, en
@@ -68,7 +68,12 @@ export function computeGraph(graphe, dims, yOver, familles) {
   const pas = Object.fromEntries(COLS.map(c => [c, pasDe(c)]));
   let ky = Infinity, placeLibelles = false;
   const demi = n => Math.max(minH(n), hauteur(n) * ky) / 2;
-  const ecartEntre = (a, b) => (placeLibelles && pas[a.col] ? Math.max(ecartBrut(a, b), pas[a.col] - demi(a) - demi(b)) : ecartBrut(a, b) * (a.metier ? serre : 1));
+  // colonne très fournie (sous-groupes de pathologies) dans un dessin bas : écarts resserrés, un quart de la hauteur reste aux montants
+  const resserre = Object.fromEntries(COLS.map(c => {
+    const l = byCol[c], e = l.slice(1).reduce((t, n, i) => t + ecartBrut(l[i], n), 0);
+    return [c, e && dims.dansLeCadre ? Math.min(1, Math.max(0.1, (0.75 * (h - 2 * padY) - l.reduce((t, n) => t + minH(n), 0)) / e)) : 1];
+  }));
+  const ecartEntre = (a, b) => (placeLibelles && pas[a.col] ? Math.max(ecartBrut(a, b), pas[a.col] - demi(a) - demi(b)) : ecartBrut(a, b) * (a.metier ? serre : a.col === 0 ? resserre[0] : 1));
   function colGaps(items) {
     let g = 0;
     for (let i = 1; i < items.length; i++) g += ecartEntre(items[i - 1], items[i]);
@@ -84,7 +89,8 @@ export function computeGraph(graphe, dims, yOver, familles) {
     const tot = items.reduce((s, n) => s + hauteur(n), 0);
     if (tot > 0) ky = Math.min(ky, (availH - colGaps(items)) / tot);
   });
-  if (!isFinite(ky)) ky = 1;
+  // un seul bloc par colonne (filtres croisés, version 0.91) : un tiers de la hauteur, et non un trait
+  if (!isFinite(ky)) ky = availH / 3 / Math.max(1e-9, ...Object.values(nodes).map(hauteur));
   // colonne des modes : un nœud y mesure au moins la hauteur de son libellé,
   // pour que les petits modes (contrats, forfaits) restent lisibles ;
   // l'échelle est réduite au besoin pour que la colonne tienne
@@ -109,12 +115,14 @@ export function computeGraph(graphe, dims, yOver, familles) {
     }
   }
 
-  // place des libellés : la plus grande échelle qui fait tenir toutes les colonnes (la hauteur d'une colonne croît avec elle)
-  if (dims.pasNoeuds) {
-    placeLibelles = true;
-    const haute = () => Math.max(...COLS.filter(c => c !== 2 || pas[2]).map(c => byCol[c].reduce((s, n) => s + 2 * demi(n), 0) + colGaps(byCol[c])));
+  // hauteurs minimales et place des libellés comprises : la plus grande échelle qui fait tenir toutes les colonnes
+  // (la hauteur d'une colonne croît avec elle). dims.dansLeCadre (version 0.91) : vues à part, zoom sur les
+  // établissements ; ailleurs, la mise en page d'origine. La colonne 2 compte, sauf en CSBM (intermédiaires placés à part)
+  if (dims.dansLeCadre) {
+    placeLibelles = !!dims.pasNoeuds;
+    const haute = () => Math.max(...COLS.filter(c => c !== 2 || !dims.intermediairesHorsFlux).map(c => byCol[c].reduce((s, n) => s + 2 * demi(n), 0) + colGaps(byCol[c])));
     let bas = 0, haut = ky;
-    if (haute() > availH) {
+    if (haute() > availH + 1e-6) {
       for (let i = 0; i < 40; i++) { ky = (bas + haut) / 2; if (haute() > availH) haut = ky; else bas = ky; }
       ky = Math.max(1e-6, bas);
     }

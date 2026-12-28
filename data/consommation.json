@@ -1748,7 +1748,7 @@
         "source": "open_damir",
         "reference": "Total : data.drees, jeu « Partage volume/prix » (édition 2026), poste p21400 « Centres de santé », extrait sources/drees/cns_partage_volume_prix-centres-sante-2021-2025.csv. Part du membre et financement : Open DAMIR 2021 à 2025, établissements exécutants de catégorie 2206 (sources/open-damir/synthese-AAAA.tsv, sources/open-damir/centres-AAAA.tsv pour les auxiliaires) ; rémunération spécifique : rapport « Charges et produits » pour 2025, tableau 22 ; clé de l’IGAS (annexes du rapport sur les centres pluriprofessionnels, tableau 8). Méthode : docs/recherche/exercice-coordonne.md, § 8.3 et 8.5.",
         "date_controle": "2026-12-08",
-        "methode": "Total officiel des centres de santé : poste p21400 de la DREES (4 060 M€ en 2025). Part du membre estimée sur Open DAMIR (remboursements traités dans l’année, établissements exécutants de catégorie 2206) : actes infirmiers des centres de santé, hors la part rattachée aux centres polyvalents (88,2 % en 2025), et 9,0 % des expérimentations « article 51 » des centres (part de 2024), plus 11/94 de la rémunération spécifique des centres (parts de 2023 du rapport « Charges et produits » pour 2025, tableau 22). Montants portés au champ des comptes de la santé par le coefficient p21400 / (actes + forfaits d’Open DAMIR) : 1,0916 en 2025 (prise en charge des cotisations, soins non remboursables, décalage entre soins et remboursements). Financement : Assurance maladie et complémentaire santé solidaire (comptée en Sécurité sociale par la DREES) d’après Open DAMIR, profession par profession ; reste partagé entre complémentaires et ménages comme pour l’ensemble des centres en 2024 (28,3 et 10,3 % du poste) ; État : 0,9 % du montant (part publiée pour l’ensemble des centres en 2024, reconduite), prise sur les actes. Chez l’offreur d’origine, chaque forfait est retiré de son mode de paiement, et la prise en charge des cotisations des centres (publiée par la DREES jusqu’en 2024 ; 2025 : même part qu’en 2024) du mode « cotisations », au prorata des actes. Fourchette : variante où la rémunération spécifique des centres médicaux et polyvalents suit les montants de la Cour des comptes (57 M€ en 2022, 74 M€ en 2024).",
+        "methode": "Total officiel des centres de santé : poste p21400 de la DREES (4 060 M€ en 2025). Part du membre estimée sur Open DAMIR (remboursements traités dans l’année, établissements exécutants de catégorie 2206) : actes infirmiers des centres de santé, hors la part rattachée aux centres polyvalents (88,2 % en 2025), et 9,0 % des expérimentations « article 51 » des centres (part de 2024), plus 11/94 de la rémunération spécifique des centres (parts de 2023 du rapport « Charges et produits » pour 2025, tableau 22). Montants portés au champ des comptes de la santé par le coefficient p21400 / (actes + forfaits d’Open DAMIR) : 1,0916 en 2025 (prise en charge des cotisations, soins non remboursables, décalage entre soins et remboursements). Financement : Assurance maladie et complémentaire santé solidaire (comptée en Sécurité sociale par la DREES) d’après Open DAMIR, profession par profession ; reste partagé entre complémentaires et ménages comme pour l’ensemble des centres en 2024 (28,3 et 10,3 % du poste) ; État : 0,9 % du montant (part publiée pour l’ensemble des centres en 2024, reconduite), prise sur les actes. Chez l’offreur d’origine, chaque forfait est retiré de son mode de financement, et la prise en charge des cotisations des centres (publiée par la DREES jusqu’en 2024 ; 2025 : même part qu’en 2024) du mode « cotisations », au prorata des actes. Fourchette : variante où la rémunération spécifique des centres médicaux et polyvalents suit les montants de la Cour des comptes (57 M€ en 2022, 74 M€ en 2024).",
         "fourchette_par_annee": {
           "2021": [0.193505, 0.200271],
           "2022": [0.189732, 0.192093],
@@ -1785,7 +1785,7 @@
         "source": "open_damir",
         "reference": "Total : data.drees, jeu « Partage volume/prix » (édition 2026), poste p21400 « Centres de santé », extrait sources/drees/cns_partage_volume_prix-centres-sante-2021-2025.csv. Part du membre et financement : Open DAMIR 2021 à 2025, établissements exécutants de catégorie 2206 (sources/open-damir/synthese-AAAA.tsv, sources/open-damir/centres-AAAA.tsv pour les auxiliaires) ; rémunération spécifique : rapport « Charges et produits » pour 2025, tableau 22 ; clé de l’IGAS (annexes du rapport sur les centres pluriprofessionnels, tableau 8). Méthode : docs/recherche/exercice-coordonne.md, § 8.3 et 8.5.",
         "date_controle": "2026-12-08",
-        "methode": "Total officiel des centres de santé : poste p21400 de la DREES (4 060 M€ en 2025). Part du membre estimée sur Open DAMIR (remboursements traités dans l’année, établissements exécutants de catégorie 2206) : actes dentaires des centres de santé, hors la part rattachée aux centres polyvalents (88,2 % en 2025), plus 25/94 de la rémunération spécifique des centres (parts de 2023 du rapport « Charges et produits » pour 2025, tableau 22). Montants portés au champ des comptes de la santé par le coefficient p21400 / (actes + forfaits d’Open DAMIR) : 1,0916 en 2025 (prise en charge des cotisations, soins non remboursables, décalage entre soins et remboursements). Financement : Assurance maladie et complémentaire santé solidaire (comptée en Sécurité sociale par la DREES) d’après Open DAMIR, profession par profession ; reste partagé entre complémentaires et ménages comme pour l’ensemble des centres en 2024 (28,3 et 10,3 % du poste) ; État : 0,9 % du montant (part publiée pour l’ensemble des centres en 2024, reconduite), prise sur les actes. Chez l’offreur d’origine, chaque forfait est retiré de son mode de paiement, et la prise en charge des cotisations des centres (publiée par la DREES jusqu’en 2024 ; 2025 : même part qu’en 2024) du mode « cotisations », au prorata des actes. Fourchette : variante où la rémunération spécifique des centres médicaux et polyvalents suit les montants de la Cour des comptes (57 M€ en 2022, 74 M€ en 2024).",
+        "methode": "Total officiel des centres de santé : poste p21400 de la DREES (4 060 M€ en 2025). Part du membre estimée sur Open DAMIR (remboursements traités dans l’année, établissements exécutants de catégorie 2206) : actes dentaires des centres de santé, hors la part rattachée aux centres polyvalents (88,2 % en 2025), plus 25/94 de la rémunération spécifique des centres (parts de 2023 du rapport « Charges et produits » pour 2025, tableau 22). Montants portés au champ des comptes de la santé par le coefficient p21400 / (actes + forfaits d’Open DAMIR) : 1,0916 en 2025 (prise en charge des cotisations, soins non remboursables, décalage entre soins et remboursements). Financement : Assurance maladie et complémentaire santé solidaire (comptée en Sécurité sociale par la DREES) d’après Open DAMIR, profession par profession ; reste partagé entre complémentaires et ménages comme pour l’ensemble des centres en 2024 (28,3 et 10,3 % du poste) ; État : 0,9 % du montant (part publiée pour l’ensemble des centres en 2024, reconduite), prise sur les actes. Chez l’offreur d’origine, chaque forfait est retiré de son mode de financement, et la prise en charge des cotisations des centres (publiée par la DREES jusqu’en 2024 ; 2025 : même part qu’en 2024) du mode « cotisations », au prorata des actes. Fourchette : variante où la rémunération spécifique des centres médicaux et polyvalents suit les montants de la Cour des comptes (57 M€ en 2022, 74 M€ en 2024).",
         "fourchette_par_annee": {
           "2021": [1.533083, 1.540066],
           "2022": [1.738258, 1.75049],
@@ -1822,7 +1822,7 @@
         "source": "open_damir",
         "reference": "Total : data.drees, jeu « Partage volume/prix » (édition 2026), poste p21400 « Centres de santé », extrait sources/drees/cns_partage_volume_prix-centres-sante-2021-2025.csv. Part du membre et financement : Open DAMIR 2021 à 2025, établissements exécutants de catégorie 2206 (sources/open-damir/synthese-AAAA.tsv, sources/open-damir/centres-AAAA.tsv pour les auxiliaires) ; rémunération spécifique : rapport « Charges et produits » pour 2025, tableau 22 ; clé de l’IGAS (annexes du rapport sur les centres pluriprofessionnels, tableau 8). Méthode : docs/recherche/exercice-coordonne.md, § 8.3 et 8.5.",
         "date_controle": "2026-12-08",
-        "methode": "Total officiel des centres de santé : poste p21400 de la DREES (4 060 M€ en 2025). Part du membre estimée sur Open DAMIR (remboursements traités dans l’année, établissements exécutants de catégorie 2206) : actes de médecins, sages-femmes, kinésithérapeutes, auxiliaires et autres actes (biologie, non renseigné : retirés des laboratoires) des centres de santé, plus la part des actes dentaires et infirmiers qui porte leur total à 39,0 % des actes (clé de l’IGAS : part des centres médicaux et polyvalents dans les honoraires des centres en 2021 et 2022 ; 11,8 % des actes dentaires et infirmiers en 2025), forfait patientèle médecin traitant, ROSP, aide à l’installation et expérimentations « article 51 » (hors part des centres infirmiers), plus 58/94 de la rémunération spécifique des centres (parts de 2023 du rapport « Charges et produits » pour 2025, tableau 22). Montants portés au champ des comptes de la santé par le coefficient p21400 / (actes + forfaits d’Open DAMIR) : 1,0916 en 2025 (prise en charge des cotisations, soins non remboursables, décalage entre soins et remboursements). Financement : Assurance maladie et complémentaire santé solidaire (comptée en Sécurité sociale par la DREES) d’après Open DAMIR, profession par profession ; reste partagé entre complémentaires et ménages comme pour l’ensemble des centres en 2024 (28,3 et 10,3 % du poste) ; État : 0,9 % du montant (part publiée pour l’ensemble des centres en 2024, reconduite), prise sur les actes. Chez l’offreur d’origine, chaque forfait est retiré de son mode de paiement, et la prise en charge des cotisations des centres (publiée par la DREES jusqu’en 2024 ; 2025 : même part qu’en 2024) du mode « cotisations », au prorata des actes. Fourchette : variante où la rémunération spécifique des centres médicaux et polyvalents suit les montants de la Cour des comptes (57 M€ en 2022, 74 M€ en 2024).",
+        "methode": "Total officiel des centres de santé : poste p21400 de la DREES (4 060 M€ en 2025). Part du membre estimée sur Open DAMIR (remboursements traités dans l’année, établissements exécutants de catégorie 2206) : actes de médecins, sages-femmes, kinésithérapeutes, auxiliaires et autres actes (biologie, non renseigné : retirés des laboratoires) des centres de santé, plus la part des actes dentaires et infirmiers qui porte leur total à 39,0 % des actes (clé de l’IGAS : part des centres médicaux et polyvalents dans les honoraires des centres en 2021 et 2022 ; 11,8 % des actes dentaires et infirmiers en 2025), forfait patientèle médecin traitant, ROSP, aide à l’installation et expérimentations « article 51 » (hors part des centres infirmiers), plus 58/94 de la rémunération spécifique des centres (parts de 2023 du rapport « Charges et produits » pour 2025, tableau 22). Montants portés au champ des comptes de la santé par le coefficient p21400 / (actes + forfaits d’Open DAMIR) : 1,0916 en 2025 (prise en charge des cotisations, soins non remboursables, décalage entre soins et remboursements). Financement : Assurance maladie et complémentaire santé solidaire (comptée en Sécurité sociale par la DREES) d’après Open DAMIR, profession par profession ; reste partagé entre complémentaires et ménages comme pour l’ensemble des centres en 2024 (28,3 et 10,3 % du poste) ; État : 0,9 % du montant (part publiée pour l’ensemble des centres en 2024, reconduite), prise sur les actes. Chez l’offreur d’origine, chaque forfait est retiré de son mode de financement, et la prise en charge des cotisations des centres (publiée par la DREES jusqu’en 2024 ; 2025 : même part qu’en 2024) du mode « cotisations », au prorata des actes. Fourchette : variante où la rémunération spécifique des centres médicaux et polyvalents suit les montants de la Cour des comptes (57 M€ en 2022, 74 M€ en 2024).",
         "fourchette_par_annee": {
           "2021": [1.170371, 1.170589],
           "2022": [1.317639, 1.327512],
@@ -2405,15 +2405,15 @@
     },
     {
       "id": "mode.mg.structures",
-      "libelle": "Structures territoriales de santé (CPTS et MSP), mode de paiement des médecins généralistes",
+      "libelle": "Structures territoriales de santé (CPTS et MSP), mode de financement des médecins généralistes",
       "vers": "agg_exercice_coordonne",
-      "note": "Mode de paiement jusqu’à la version 0.30.0. Depuis la version 0.31.0, ces rémunérations forment le total des maisons de santé et des CPTS, dans la catégorie « Structures d’exercice coordonné » : le lien mène à cette catégorie."
+      "note": "Mode de financement jusqu’à la version 0.30.0. Depuis la version 0.31.0, ces rémunérations forment le total des maisons de santé et des CPTS, dans la catégorie « Structures d’exercice coordonné » : le lien mène à cette catégorie."
     },
     {
       "id": "mode.ms.structures",
-      "libelle": "Structures territoriales de santé (CPTS et MSP), mode de paiement des médecins spécialistes",
+      "libelle": "Structures territoriales de santé (CPTS et MSP), mode de financement des médecins spécialistes",
       "vers": "agg_exercice_coordonne",
-      "note": "Mode de paiement jusqu’à la version 0.30.0. Depuis la version 0.31.0, ces rémunérations forment le total des maisons de santé et des CPTS, dans la catégorie « Structures d’exercice coordonné » : le lien mène à cette catégorie."
+      "note": "Mode de financement jusqu’à la version 0.30.0. Depuis la version 0.31.0, ces rémunérations forment le total des maisons de santé et des CPTS, dans la catégorie « Structures d’exercice coordonné » : le lien mène à cette catégorie."
     }
   ],
   "postes_hors_csbm": [
@@ -2644,7 +2644,7 @@
     "groupes": [
       {
         "offreur": "mg",
-        "libelle": "par mode de paiement",
+        "libelle": "par mode de financement",
         "reference": "DREES, Les dépenses de santé en 2025 (comptes de la santé, édition 2026), fiche 11, tableau 1 (p. 90 du PDF) et tableau 2 (p. 92 du PDF).",
         "modes": [
           {
@@ -2953,7 +2953,7 @@
       },
       {
         "offreur": "ms",
-        "libelle": "par mode de paiement",
+        "libelle": "par mode de financement",
         "reference": "DREES, Les dépenses de santé en 2025 (comptes de la santé, édition 2026), fiche 12, tableau 1 (p. 96 du PDF) et tableau 3 (p. 99 du PDF) ; fiche 19, tableau 1 (p. 134 du PDF).",
         "modes": [
           {
@@ -3291,7 +3291,7 @@
       },
       {
         "offreur": "sage_femmes",
-        "libelle": "par mode de paiement",
+        "libelle": "par mode de financement",
         "reference": "DREES, Les dépenses de santé en 2025 (comptes de la santé, édition 2026), fiche 13, tableau 1 (p. 104 du PDF).",
         "modes": [
           {
@@ -3418,7 +3418,7 @@
       },
       {
         "offreur": "dentistes",
-        "libelle": "par mode de paiement",
+        "libelle": "par mode de financement",
         "reference": "DREES, Les dépenses de santé en 2025 (comptes de la santé, édition 2026), fiche 14, tableau 1 (p. 108 du PDF).",
         "modes": [
           {
@@ -3515,7 +3515,7 @@
       },
       {
         "offreur": "ide",
-        "libelle": "par mode de paiement",
+        "libelle": "par mode de financement",
         "reference": "DREES, Les dépenses de santé en 2025 (comptes de la santé, édition 2026), fiche 15, tableau 1 (p. 117 du PDF).",
         "modes": [
           {
@@ -3642,7 +3642,7 @@
       },
       {
         "offreur": "mk",
-        "libelle": "par mode de paiement",
+        "libelle": "par mode de financement",
         "reference": "DREES, Les dépenses de santé en 2025 (comptes de la santé, édition 2026), fiche 16, tableau 1 (p. 120 du PDF).",
         "modes": [
           {
@@ -3739,7 +3739,7 @@
       },
       {
         "offreur": "labos",
-        "libelle": "par mode de paiement",
+        "libelle": "par mode de financement",
         "reference": "DREES, Les dépenses de santé en 2025 (comptes de la santé, édition 2026), fiche 18, tableau 1 (p. 130 du PDF).",
         "modes": [
           {
@@ -3836,7 +3836,7 @@
       },
       {
         "offreur": "transports",
-        "libelle": "par mode de paiement",
+        "libelle": "par mode de financement",
         "reference": "DREES, Les dépenses de santé en 2025 (comptes de la santé, édition 2026), fiche 20, tableau 1 (p. 137 du PDF) et tableau 2 (p. 139 du PDF).",
         "modes": [
           {
@@ -3993,7 +3993,7 @@
       },
       {
         "offreur": "pharmacies",
-        "libelle": "par mode de paiement",
+        "libelle": "par mode de financement",
         "reference": "DREES, Les dépenses de santé en 2025 (comptes de la santé, édition 2026), fiche 21, tableau 1 (p. 144 du PDF) ; jeu cns_financement, poste p31200.",
         "modes": [
           {
@@ -4120,7 +4120,7 @@
       },
       {
         "offreur": "cliniques",
-        "libelle": "par mode de paiement",
+        "libelle": "par mode de financement",
         "reference": "DREES, Les dépenses de santé en 2025 (comptes de la santé, édition 2026), fiche 9, tableau 3 (p. 77 du PDF) ; jeu cns_financement, postes p12100 à p12500.",
         "modes": [
           {
@@ -4457,34 +4457,34 @@
       },
       {
         "offreur": "chu_chr",
-        "libelle": "par mode de paiement (structure du secteur ex-DG et dotation socle des MERRI, estimées)",
+        "libelle": "par mode de financement (structure du secteur ex-DG et dotation socle des MERRI, estimées)",
         "ecart_champ": {
-          "valeurs": {"source": 83.729645, "noeud": 88.487045, "ecart": -4.7574},
+          "valeurs": {"source": 85.13489, "noeud": 88.487045, "ecart": -3.352155},
           "unite": "Md€",
           "annee": 2024,
           "statut": "calcule",
-          "source": "plfss_2026_annexe6",
-          "reference": "PLFSS 2026, annexe 6, p. 20 à 22 du PDF (financements 2024, moins la part des cliniques) ; comptes de la santé 2026, poste p11000, financeur f110.",
-          "date_controle": "2026-12-07",
+          "source": "placss_2025_annexe3",
+          "reference": "PLACSS 2025, annexe 3, tableau 7, p. 14 du PDF ; PLFSS 2026, annexe 6, p. 20 à 22 du PDF (part des cliniques déduite) ; comptes de la santé 2026, poste p11000, financeur f110.",
+          "date_controle": "2026-12-28",
           "verifications": [
             {
               "source": "drees_cns",
               "controle": "Rapproché du financement par la Sécurité sociale des CHU et CHR, des centres hospitaliers et des ESPIC (poste p11000, f110) : écart affiché, non réparti ; voir « Écarts et incohérences »."
             }
           ],
-          "methode": "Total des financements de l’Assurance maladie au secteur ex-DG en 2024 reconstitué ci-dessus (champ de l’ONDAM, valorisation des recettes), comparé au financement par la Sécurité sociale des CHU et CHR, des centres hospitaliers et des ESPIC dans les comptes de la santé (champ de la CSBM, coût de production, unités de soins de longue durée exclues). L’écart est affiché, non réparti : seules les parts sont appliquées.",
+          "methode": "Total des financements de l’Assurance maladie au secteur ex-DG en 2024 reconstitué ci-dessus (champ de l’ONDAM, valorisation des recettes), comparé au financement par la Sécurité sociale des CHU et CHR, des centres hospitaliers et des ESPIC dans les comptes de la santé (champ de la CSBM, coût de production, unités de soins de longue durée exclues). L’écart est affiché, non réparti : seules les parts sont appliquées.",
           "explication": {
-            "valeurs": {"deficit_hopitaux_publics": 2.9, "non_explique": 1.8574},
+            "valeurs": {"deficit_hopitaux_publics": 2.9, "non_explique": 0.452155},
             "unite": "Md€",
             "annee": 2024,
             "statut": "calcule",
             "source": "drees_cns_2026_ouvrage",
-            "date_controle": "2026-12-07",
-            "reference": "DREES, Les dépenses de santé en 2025 (comptes de la santé, édition 2026) : p. 87 (déficit global des hôpitaux publics en 2024), p. 218 et 227 du PDF (méthode).",
-            "methode": "Les comptes de la santé estiment les soins hospitaliers publics par leurs coûts de production, et la part de la Sécurité sociale y intègre le déficit des hôpitaux (coûts non couverts par des recettes la même année) ; l’ONDAM retrace les versements de l’Assurance maladie. Le déficit global des hôpitaux publics (ESPIC non compris) atteint 2,9 Md€ en 2024, soit 61 % de l’écart. Le reste, 1,9 Md€, n’est pas expliqué par les sources consultées (déficit des ESPIC, non publié dans l’ouvrage ; écarts de valorisation entre coûts et recettes) : il n’est pas réparti."
+            "date_controle": "2026-12-28",
+            "reference": "DREES, Les dépenses de santé en 2025 (comptes de la santé, édition 2026) : p. 87 (déficit global des hôpitaux publics en 2024), p. 218 et 227 du PDF (méthode).",
+            "methode": "Les comptes de la santé estiment les soins hospitaliers publics par leurs coûts de production, et la part de la Sécurité sociale y intègre le déficit des hôpitaux (coûts non couverts par des recettes la même année) ; l’ONDAM retrace les versements de l’Assurance maladie. Le déficit global des hôpitaux publics (ESPIC non compris) atteint 2,9 Md€ en 2024, soit 87 % de l’écart. Le reste, 0,5 Md€, n’est pas expliqué par les sources consultées (déficit des ESPIC, non publié dans l’ouvrage ; écarts de valorisation entre coûts et recettes) : il n’est pas réparti."
           }
         },
-        "reference": "PLFSS 2026, annexe 6, financements 2024 par compartiment (p. 20 à 22 du PDF) ; DREES, Les dépenses de santé en 2025 (comptes de la santé, édition 2026), fiches 8 et 9.",
+        "reference": "PLACSS 2025, annexe 3, tableau 7, p. 14 du PDF (2024 et 2025) ; PLFSS 2027, annexe 6, p. 19 et 20 du PDF (2025) ; PLFSS 2026, annexe 6, p. 20 à 22 du PDF (2024) ; PLFSS 2025, annexe 6, p. 16, 19 et 21 du PDF (2023) ; rapport IGAS-IGF de septembre 2025, annexe I, tableau 8, p. 116 du PDF (2021) ; DREES, Les dépenses de santé en 2025 (comptes de la santé, édition 2026), fiches 8 et 9.",
         "modes": [
           {
             "id": "sejours",
@@ -4495,20 +4495,21 @@
             "description": "Séjours de médecine, chirurgie, obstétrique, payés par groupe homogène de séjours (tarification à l’activité), hospitalisation à domicile (groupes homogènes de tarifs) et séances de dialyse, suppléments et sécurisation modulée à l’activité compris.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 12.138605, "etat": 0, "amc": 0, "menages": 0},
-                "2022": {"amo": 12.799123, "etat": 0, "amc": 0, "menages": 0},
-                "2023": {"amo": 13.652078, "etat": 0, "amc": 0, "menages": 0},
-                "2024": {"amo": 14.045419, "etat": 0, "amc": 0, "menages": 0},
-                "2025": {"amo": 14.448916, "etat": 0, "amc": 0, "menages": 0}
+                "2021": {"amo": 12.572942, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 13.199217, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 14.021533, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 15.060566, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 15.357607, "etat": 0, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
               "statut": "estime",
-              "source": "plfss_2026_annexe6",
-              "reference": "PLFSS 2026, annexe 6 : p. 20 du PDF, ligne « Total » ; comptes de la santé 2026, cliniques privées (fiche 9, jeu cns_financement).",
-              "date_controle": "2026-12-07",
-              "methode": "Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG en 2024, dotation socle des MERRI exclue : 46,8 %, appliquée chaque année au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèses : structure 2024 pour toutes les années ; hors dotation socle des MERRI, même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant 2024 du mode dans le secteur ex-DG : 38,21 Md€ (séjours et suppléments MCO et HAD, dialyse comprise (colonne F, p. 20), moins le financement Sécurité sociale 2024 des séjours MCO, de l’HAD et de la dialyse des cliniques privées (comptes de la santé)), sur un total de 83,7 Md€ ; ce total, mesuré dans le champ de l’ONDAM, diffère du financement Sécurité sociale des hôpitaux publics et des ESPIC dans les comptes de la santé (écart de champ, affiché dans la fiche). L’annexe 6 du PLFSS 2027 (financements 2025) n’est pas reprise : ses tableaux changent de champ sans le dire (séjours MCO 42,9 Md€ contre 51,1 Md€ en 2024, produits en sus 9,7 contre 11,8, séjours SMR 4,3 contre 5,3, alors que les dotations progressent d’environ 3 %).",
-              "sources_complementaires": ["plfss_2027_annexe6"]
+              "source": "placss_2025_annexe3",
+              "reports": {"2022": "moyenne de 2021 et de 2023"},
+              "reference": "PLACSS 2025, annexe 3, tableau 7, p. 14 du PDF (2024 et 2025) ; PLFSS 2027, annexe 6, p. 19 et 20 du PDF (2025) ; PLFSS 2026, annexe 6, p. 20 à 22 du PDF (2024) ; PLFSS 2025, annexe 6, p. 16, 19 et 21 du PDF (2023) ; rapport IGAS-IGF de septembre 2025, annexe I, tableau 8, p. 116 du PDF (2021) ; comptes de la santé 2026, cliniques privées (fiche 9, jeu cns_financement).",
+              "date_controle": "2026-12-28",
+              "methode": "Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG, dotation socle des MERRI exclue, chaque année : 48,4 % en 2021, 48,2 % en 2022, 48,0 % en 2023, 50,1 % en 2024, 49,7 % en 2025. Elle est appliquée au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèse : même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant dans le secteur ex-DG en 2024 : 41,64 Md€, sur un total de 85,1 Md€. Ce que le montant comprend : séjours et suppléments MCO et HAD, dialyse comprise. 2024 et 2025 : part « tarifs » du secteur ex-DG (PLACSS 2025), moins les actes externes ; 2023 : tous secteurs (annexe 6), moins la part « tarifs » des cliniques ; 2021 : évolution du compte 73111. 2022 : moyenne de 2021 et de 2023, faute de source publiée (la part de la psychiatrie qui en résulte est celle de la dotation publiée pour 2022). Les sources changent d’une année à l’autre : une évolution de quelques points d’un mode entre 2023 et 2024 peut en venir.",
+              "sources_complementaires": ["plfss_2027_annexe6", "plfss_2026_annexe6", "plfss_2025_annexe6", "igas_igf_2025_hopitaux"]
             }
           },
           {
@@ -4520,20 +4521,21 @@
             "description": "Consultations et actes réalisés à l’hôpital sans hospitalisation, facturés à l’acte, y compris les passages aux urgences non suivis d’hospitalisation.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 1.684001, "etat": 0, "amc": 0, "menages": 0},
-                "2022": {"amo": 1.775636, "etat": 0, "amc": 0, "menages": 0},
-                "2023": {"amo": 1.893967, "etat": 0, "amc": 0, "menages": 0},
-                "2024": {"amo": 1.948536, "etat": 0, "amc": 0, "menages": 0},
-                "2025": {"amo": 2.004513, "etat": 0, "amc": 0, "menages": 0}
+                "2021": {"amo": 1.61615, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 1.67983, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 1.767754, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 1.917429, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 1.94972, "etat": 0, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
               "statut": "estime",
-              "source": "plfss_2026_annexe6",
-              "reference": "PLFSS 2026, annexe 6 : p. 20 du PDF, ligne « Total ».",
-              "date_controle": "2026-12-07",
-              "methode": "Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG en 2024, dotation socle des MERRI exclue : 6,5 %, appliquée chaque année au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèses : structure 2024 pour toutes les années ; hors dotation socle des MERRI, même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant 2024 du mode dans le secteur ex-DG : 5,30 Md€ (actes et consultations externes MCO (colonne G, p. 20), comptés entièrement dans le secteur ex-DG (hypothèse : en clinique, les consultations sont des honoraires de praticiens libéraux)), sur un total de 83,7 Md€ ; ce total, mesuré dans le champ de l’ONDAM, diffère du financement Sécurité sociale des hôpitaux publics et des ESPIC dans les comptes de la santé (écart de champ, affiché dans la fiche). L’annexe 6 du PLFSS 2027 (financements 2025) n’est pas reprise : ses tableaux changent de champ sans le dire (séjours MCO 42,9 Md€ contre 51,1 Md€ en 2024, produits en sus 9,7 contre 11,8, séjours SMR 4,3 contre 5,3, alors que les dotations progressent d’environ 3 %).",
-              "sources_complementaires": ["plfss_2027_annexe6"]
+              "source": "placss_2025_annexe3",
+              "reports": {"2022": "moyenne de 2021 et de 2023"},
+              "reference": "PLACSS 2025, annexe 3, tableau 7, p. 14 du PDF (2024 et 2025) ; PLFSS 2027, annexe 6, p. 19 et 20 du PDF (2025) ; PLFSS 2026, annexe 6, p. 20 à 22 du PDF (2024) ; PLFSS 2025, annexe 6, p. 16, 19 et 21 du PDF (2023) ; rapport IGAS-IGF de septembre 2025, annexe I, tableau 8, p. 116 du PDF (2021) ; comptes de la santé 2026, cliniques privées (fiche 9, jeu cns_financement).",
+              "date_controle": "2026-12-28",
+              "methode": "Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG, dotation socle des MERRI exclue, chaque année : 6,2 % en 2021, 6,1 % en 2022, 6,0 % en 2023, 6,4 % en 2024, 6,3 % en 2025. Elle est appliquée au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèse : même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant dans le secteur ex-DG en 2024 : 5,30 Md€, sur un total de 85,1 Md€. Ce que le montant comprend : actes et consultations externes MCO (annexes 6), comptés entièrement dans le secteur ex-DG (hypothèse : en clinique, les consultations sont des honoraires de praticiens libéraux) ; 2021 : évolution du compte 7312. 2022 : moyenne de 2021 et de 2023, faute de source publiée (la part de la psychiatrie qui en résulte est celle de la dotation publiée pour 2022). Les sources changent d’une année à l’autre : une évolution de quelques points d’un mode entre 2023 et 2024 peut en venir.",
+              "sources_complementaires": ["plfss_2027_annexe6", "plfss_2026_annexe6", "plfss_2025_annexe6", "igas_igf_2025_hopitaux"]
             }
           },
           {
@@ -4545,20 +4547,21 @@
             "description": "Médicaments et dispositifs médicaux de la liste en sus, remboursés en plus du GHS, nets des remises conventionnelles et d’accès dérogatoire versées par les laboratoires.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 2.09977, "etat": 0, "amc": 0, "menages": 0},
-                "2022": {"amo": 2.214028, "etat": 0, "amc": 0, "menages": 0},
-                "2023": {"amo": 2.361575, "etat": 0, "amc": 0, "menages": 0},
-                "2024": {"amo": 2.429616, "etat": 0, "amc": 0, "menages": 0},
-                "2025": {"amo": 2.499414, "etat": 0, "amc": 0, "menages": 0}
+                "2021": {"amo": 1.64726, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 1.797355, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 1.976996, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 2.061869, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 2.054235, "etat": 0, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
               "statut": "estime",
-              "source": "plfss_2026_annexe6",
-              "reference": "PLFSS 2026, annexe 6 : p. 20 du PDF, ligne « Total » ; comptes de la santé 2026, cliniques privées (fiche 9, jeu cns_financement) ; fiche 8, tableau 1, p. 70 du PDF de l’ouvrage.",
-              "date_controle": "2026-12-07",
-              "methode": "Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG en 2024, dotation socle des MERRI exclue : 8,1 %, appliquée chaque année au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèses : structure 2024 pour toutes les années ; hors dotation socle des MERRI, même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant 2024 du mode dans le secteur ex-DG : 6,61 Md€ (produits de santé financés en sus en MCO (colonne H, p. 20, hors remises) et molécules onéreuses en SMR (colonne G, p. 21), moins le financement Sécurité sociale 2024 des médicaments et dispositifs en sus des cliniques et les remises du secteur hospitalier public (fiche 8 des comptes de la santé, tableau 1, p. 70)), sur un total de 83,7 Md€ ; ce total, mesuré dans le champ de l’ONDAM, diffère du financement Sécurité sociale des hôpitaux publics et des ESPIC dans les comptes de la santé (écart de champ, affiché dans la fiche). L’annexe 6 du PLFSS 2027 (financements 2025) n’est pas reprise : ses tableaux changent de champ sans le dire (séjours MCO 42,9 Md€ contre 51,1 Md€ en 2024, produits en sus 9,7 contre 11,8, séjours SMR 4,3 contre 5,3, alors que les dotations progressent d’environ 3 %).",
-              "sources_complementaires": ["plfss_2027_annexe6"]
+              "source": "placss_2025_annexe3",
+              "reports": {"2022": "moyenne de 2021 et de 2023"},
+              "reference": "PLACSS 2025, annexe 3, tableau 7, p. 14 du PDF (2024 et 2025) ; PLFSS 2027, annexe 6, p. 19 et 20 du PDF (2025) ; PLFSS 2026, annexe 6, p. 20 à 22 du PDF (2024) ; PLFSS 2025, annexe 6, p. 16, 19 et 21 du PDF (2023) ; rapport IGAS-IGF de septembre 2025, annexe I, tableau 8, p. 116 du PDF (2021) ; comptes de la santé 2026, cliniques privées (fiche 9, jeu cns_financement) ; fiche 8, tableau 1, p. 70 du PDF de l’ouvrage.",
+              "date_controle": "2026-12-28",
+              "methode": "Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG, dotation socle des MERRI exclue, chaque année : 6,3 % en 2021, 6,6 % en 2022, 6,8 % en 2023, 6,9 % en 2024, 6,6 % en 2025. Elle est appliquée au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèse : même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant dans le secteur ex-DG en 2024 : 5,70 Md€, sur un total de 85,1 Md€. Ce que le montant comprend : produits de santé financés en sus, nets des remises. 2024 et 2025 : liste en sus du secteur ex-DG, SMR compris (PLACSS 2025) ; 2023 : tous secteurs (annexe 6), moins les cliniques et les remises du secteur hospitalier public (fiche 8 des comptes de la santé, tableau 1, p. 70) ; 2021 : évolution des comptes 73112 et 73113, remises de 2021 déduites. 2022 : moyenne de 2021 et de 2023, faute de source publiée (la part de la psychiatrie qui en résulte est celle de la dotation publiée pour 2022). Les sources changent d’une année à l’autre : une évolution de quelques points d’un mode entre 2023 et 2024 peut en venir.",
+              "sources_complementaires": ["plfss_2027_annexe6", "plfss_2026_annexe6", "plfss_2025_annexe6", "igas_igf_2025_hopitaux"]
             }
           },
           {
@@ -4570,20 +4573,28 @@
             "description": "Dotations finançant les missions d’intérêt général (dont l’enseignement, la recherche, le rôle de recours et l’innovation : MERRI) et les aides à la contractualisation, en médecine, chirurgie, obstétrique.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 3.776129, "etat": 0, "amc": 0, "menages": 0},
-                "2022": {"amo": 3.981605, "etat": 0, "amc": 0, "menages": 0},
-                "2023": {"amo": 4.246946, "etat": 0, "amc": 0, "menages": 0},
-                "2024": {"amo": 4.369309, "etat": 0, "amc": 0, "menages": 0},
-                "2025": {"amo": 4.49483, "etat": 0, "amc": 0, "menages": 0}
+                "2021": {"amo": 4.468498, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 4.53747, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 4.667402, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 4.002934, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 4.348244, "etat": 0, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
               "statut": "estime",
-              "source": "plfss_2026_annexe6",
-              "reference": "PLFSS 2026, annexe 6 : p. 20 du PDF, ligne « Total » ; PLFSS 2027, annexe 6, classeur de données, feuille « Détail des MIG », dotation socle 2024 ; Académie nationale de médecine, Bull Acad Natl Med 2024, tableau 1, p. 3 du PDF.",
-              "date_controle": "2026-12-07",
-              "methode": "Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG en 2024, dotation socle des MERRI exclue : 8,7 %, appliquée chaque année au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèses : structure 2024 pour toutes les années ; hors dotation socle des MERRI, même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant 2024 du mode dans le secteur ex-DG : 9,16 Md€ (missions d’intérêt général et aides à la contractualisation MCO (colonne A, p. 20), comptées entièrement dans le secteur ex-DG (hypothèse : la part des cliniques n’est pas publiée)), sur un total de 83,7 Md€ ; ce total, mesuré dans le champ de l’ONDAM, diffère du financement Sécurité sociale des hôpitaux publics et des ESPIC dans les comptes de la santé (écart de champ, affiché dans la fiche). L’annexe 6 du PLFSS 2027 (financements 2025) n’est pas reprise : ses tableaux changent de champ sans le dire (séjours MCO 42,9 Md€ contre 51,1 Md€ en 2024, produits en sus 9,7 contre 11,8, séjours SMR 4,3 contre 5,3, alors que les dotations progressent d’environ 3 %). S’y ajoute la dotation socle des MERRI de l’offreur (CHR/U) : 81,8 % de la dotation socle en 2023 (Académie nationale de médecine, 2024, tableau 1, d’après la première circulaire budgétaire ; service de santé des armées exclu), appliqués à la dotation socle de 2024 (2 016,7 M€, classeur de l’annexe 6 du PLFSS 2027) rapportée au total ex-DG, puis au financement Sécurité sociale des trois offreurs : 1,74 Md€ en 2024. Part du mode dans le financement Sécurité sociale de l’offreur en 2024 : 13,7 %. Pour mémoire, 73 % des MERRI allaient aux CHU en 2016 selon la Cour des comptes.",
-              "sources_complementaires": ["plfss_2027_annexe6", "anm_2024_merri", "ccomptes_2017_chu"]
+              "source": "placss_2025_annexe3",
+              "reports": {"2022": "moyenne de 2021 et de 2023"},
+              "reference": "PLACSS 2025, annexe 3, tableau 7, p. 14 du PDF (2024 et 2025) ; PLFSS 2027, annexe 6, p. 19 et 20 du PDF (2025) ; PLFSS 2026, annexe 6, p. 20 à 22 du PDF (2024) ; PLFSS 2025, annexe 6, p. 16, 19 et 21 du PDF (2023) ; rapport IGAS-IGF de septembre 2025, annexe I, tableau 8, p. 116 du PDF (2021) ; comptes de la santé 2026, cliniques privées (fiche 9, jeu cns_financement) ; PLFSS 2027, annexe 6, classeur de données, feuille « Détail des MIG », dotation socle 2024 ; Académie nationale de médecine, Bull Acad Natl Med 2024, tableau 1, p. 3 du PDF.",
+              "date_controle": "2026-12-28",
+              "methode": "Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG, dotation socle des MERRI exclue, chaque année : 11,5 % en 2021, 10,9 % en 2022, 10,3 % en 2023, 7,6 % en 2024, 8,4 % en 2025. Elle est appliquée au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèse : même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant dans le secteur ex-DG en 2024 : 8,34 Md€, sur un total de 85,1 Md€. Ce que le montant comprend : missions d’intérêt général et aides à la contractualisation MCO (en 2025, dotations « objectifs de santé publique » et « missions spécifiques »), moins la part estimée des cliniques ; 2021 : évolution du compte 73118. 2022 : moyenne de 2021 et de 2023, faute de source publiée (la part de la psychiatrie qui en résulte est celle de la dotation publiée pour 2022). Les sources changent d’une année à l’autre : une évolution de quelques points d’un mode entre 2023 et 2024 peut en venir. S’y ajoute la dotation socle des MERRI de l’offreur (CHR/U) : 81,8 % de la dotation socle en 2023 (Académie nationale de médecine, 2024, tableau 1, d’après la première circulaire budgétaire ; service de santé des armées exclu), appliqués à la dotation socle de 2024 (2 016,7 M€, classeur de l’annexe 6 du PLFSS 2027) rapportée au total ex-DG, puis au financement Sécurité sociale des trois offreurs, chaque année : 1,72 Md€ en 2024. Part du mode dans le financement Sécurité sociale de l’offreur en 2024 : 12,6 %. Pour mémoire, 73 % des MERRI allaient aux CHU en 2016 selon la Cour des comptes.",
+              "sources_complementaires": [
+                "plfss_2027_annexe6",
+                "plfss_2026_annexe6",
+                "plfss_2025_annexe6",
+                "igas_igf_2025_hopitaux",
+                "anm_2024_merri",
+                "ccomptes_2017_chu"
+              ]
             }
           },
           {
@@ -4595,20 +4606,21 @@
             "description": "Dotation populationnelle et compartiment qualité du financement des structures de médecine d’urgence (réforme de 2021).",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 1.094839, "etat": 0, "amc": 0, "menages": 0},
-                "2022": {"amo": 1.154414, "etat": 0, "amc": 0, "menages": 0},
-                "2023": {"amo": 1.231346, "etat": 0, "amc": 0, "menages": 0},
-                "2024": {"amo": 1.266824, "etat": 0, "amc": 0, "menages": 0},
-                "2025": {"amo": 1.303217, "etat": 0, "amc": 0, "menages": 0}
+                "2021": {"amo": 0.821907, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 0.932904, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 1.06069, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 1.135334, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 1.166143, "etat": 0, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
               "statut": "estime",
-              "source": "plfss_2026_annexe6",
-              "reference": "PLFSS 2026, annexe 6 : p. 20 du PDF, ligne « Total ».",
-              "date_controle": "2026-12-07",
-              "methode": "Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG en 2024, dotation socle des MERRI exclue : 4,2 %, appliquée chaque année au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèses : structure 2024 pour toutes les années ; hors dotation socle des MERRI, même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant 2024 du mode dans le secteur ex-DG : 3,45 Md€ (dotations des urgences (colonne B, p. 20), comptées entièrement dans le secteur ex-DG (hypothèse : la part des services d’urgences privés n’est pas publiée)), sur un total de 83,7 Md€ ; ce total, mesuré dans le champ de l’ONDAM, diffère du financement Sécurité sociale des hôpitaux publics et des ESPIC dans les comptes de la santé (écart de champ, affiché dans la fiche). L’annexe 6 du PLFSS 2027 (financements 2025) n’est pas reprise : ses tableaux changent de champ sans le dire (séjours MCO 42,9 Md€ contre 51,1 Md€ en 2024, produits en sus 9,7 contre 11,8, séjours SMR 4,3 contre 5,3, alors que les dotations progressent d’environ 3 %).",
-              "sources_complementaires": ["plfss_2027_annexe6"]
+              "source": "placss_2025_annexe3",
+              "reports": {"2022": "moyenne de 2021 et de 2023"},
+              "reference": "PLACSS 2025, annexe 3, tableau 7, p. 14 du PDF (2024 et 2025) ; PLFSS 2027, annexe 6, p. 19 et 20 du PDF (2025) ; PLFSS 2026, annexe 6, p. 20 à 22 du PDF (2024) ; PLFSS 2025, annexe 6, p. 16, 19 et 21 du PDF (2023) ; rapport IGAS-IGF de septembre 2025, annexe I, tableau 8, p. 116 du PDF (2021) ; comptes de la santé 2026, cliniques privées (fiche 9, jeu cns_financement).",
+              "date_controle": "2026-12-28",
+              "methode": "Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG, dotation socle des MERRI exclue, chaque année : 3,2 % en 2021, 3,4 % en 2022, 3,6 % en 2023, 3,8 % en 2024, 3,8 % en 2025. Elle est appliquée au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèse : même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant dans le secteur ex-DG en 2024 : 3,14 Md€, sur un total de 85,1 Md€. Ce que le montant comprend : dotations des urgences, moins la part estimée des cliniques ; 2021 : évolution du compte 73114 (forfaits et dotations annuels). 2022 : moyenne de 2021 et de 2023, faute de source publiée (la part de la psychiatrie qui en résulte est celle de la dotation publiée pour 2022). Les sources changent d’une année à l’autre : une évolution de quelques points d’un mode entre 2023 et 2024 peut en venir.",
+              "sources_complementaires": ["plfss_2027_annexe6", "plfss_2026_annexe6", "plfss_2025_annexe6", "igas_igf_2025_hopitaux"]
             }
           },
           {
@@ -4620,20 +4632,21 @@
             "description": "Forfaits annuels (coordination des prélèvements et greffes, activités isolées, maladie rénale chronique) et dotation annuelle de financement des établissements MCO des outre-mer.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 0.200581, "etat": 0, "amc": 0, "menages": 0},
-                "2022": {"amo": 0.211495, "etat": 0, "amc": 0, "menages": 0},
-                "2023": {"amo": 0.22559, "etat": 0, "amc": 0, "menages": 0},
-                "2024": {"amo": 0.232089, "etat": 0, "amc": 0, "menages": 0},
-                "2025": {"amo": 0.238757, "etat": 0, "amc": 0, "menages": 0}
+                "2021": {"amo": 0.134546, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 0.152716, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 0.173635, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 0.208, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 0.214583, "etat": 0, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
               "statut": "estime",
-              "source": "plfss_2026_annexe6",
-              "reference": "PLFSS 2026, annexe 6 : p. 20 du PDF, ligne « Total ».",
-              "date_controle": "2026-12-07",
-              "methode": "Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG en 2024, dotation socle des MERRI exclue : 0,8 %, appliquée chaque année au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèses : structure 2024 pour toutes les années ; hors dotation socle des MERRI, même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant 2024 du mode dans le secteur ex-DG : 0,63 Md€ (forfaits annuels (colonne C) et dotation annuelle de financement MCO (colonne E, établissements des outre-mer), p. 20), sur un total de 83,7 Md€ ; ce total, mesuré dans le champ de l’ONDAM, diffère du financement Sécurité sociale des hôpitaux publics et des ESPIC dans les comptes de la santé (écart de champ, affiché dans la fiche). L’annexe 6 du PLFSS 2027 (financements 2025) n’est pas reprise : ses tableaux changent de champ sans le dire (séjours MCO 42,9 Md€ contre 51,1 Md€ en 2024, produits en sus 9,7 contre 11,8, séjours SMR 4,3 contre 5,3, alors que les dotations progressent d’environ 3 %).",
-              "sources_complementaires": ["plfss_2027_annexe6"]
+              "source": "placss_2025_annexe3",
+              "reports": {"2022": "moyenne de 2021 et de 2023"},
+              "reference": "PLACSS 2025, annexe 3, tableau 7, p. 14 du PDF (2024 et 2025) ; PLFSS 2027, annexe 6, p. 19 et 20 du PDF (2025) ; PLFSS 2026, annexe 6, p. 20 à 22 du PDF (2024) ; PLFSS 2025, annexe 6, p. 16, 19 et 21 du PDF (2023) ; rapport IGAS-IGF de septembre 2025, annexe I, tableau 8, p. 116 du PDF (2021) ; comptes de la santé 2026, cliniques privées (fiche 9, jeu cns_financement).",
+              "date_controle": "2026-12-28",
+              "methode": "Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG, dotation socle des MERRI exclue, chaque année : 0,5 % en 2021, 0,6 % en 2022, 0,6 % en 2023, 0,7 % en 2024, 0,7 % en 2025. Elle est appliquée au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèse : même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant dans le secteur ex-DG en 2024 : 0,58 Md€, sur un total de 85,1 Md€. Ce que le montant comprend : forfaits annuels et dotation annuelle de financement MCO (établissements des outre-mer), moins la part estimée des cliniques ; 2021 : évolution du compte 73114. 2022 : moyenne de 2021 et de 2023, faute de source publiée (la part de la psychiatrie qui en résulte est celle de la dotation publiée pour 2022). Les sources changent d’une année à l’autre : une évolution de quelques points d’un mode entre 2023 et 2024 peut en venir.",
+              "sources_complementaires": ["plfss_2027_annexe6", "plfss_2026_annexe6", "plfss_2025_annexe6", "igas_igf_2025_hopitaux"]
             }
           },
           {
@@ -4645,20 +4658,21 @@
             "description": "Dotation versée selon les résultats des établissements en matière de qualité et de sécurité des soins, en MCO, SMR et psychiatrie.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 0.221071, "etat": 0, "amc": 0, "menages": 0},
-                "2022": {"amo": 0.2331, "etat": 0, "amc": 0, "menages": 0},
-                "2023": {"amo": 0.248635, "etat": 0, "amc": 0, "menages": 0},
-                "2024": {"amo": 0.255798, "etat": 0, "amc": 0, "menages": 0},
-                "2025": {"amo": 0.263147, "etat": 0, "amc": 0, "menages": 0}
+                "2021": {"amo": 0.176715, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 0.20058, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 0.228055, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 0.229248, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 0.229501, "etat": 0, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
               "statut": "estime",
-              "source": "plfss_2026_annexe6",
-              "reference": "PLFSS 2026, annexe 6 : p. 20, 21 et 22 du PDF, ligne « Total ».",
-              "date_controle": "2026-12-07",
-              "methode": "Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG en 2024, dotation socle des MERRI exclue : 0,9 %, appliquée chaque année au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèses : structure 2024 pour toutes les années ; hors dotation socle des MERRI, même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant 2024 du mode dans le secteur ex-DG : 0,70 Md€ (incitation financière à l’amélioration de la qualité en MCO (colonne D, p. 20), en SMR (colonne D, p. 21) et en psychiatrie (colonne F, p. 22), comptée entièrement dans le secteur ex-DG (hypothèse)), sur un total de 83,7 Md€ ; ce total, mesuré dans le champ de l’ONDAM, diffère du financement Sécurité sociale des hôpitaux publics et des ESPIC dans les comptes de la santé (écart de champ, affiché dans la fiche). L’annexe 6 du PLFSS 2027 (financements 2025) n’est pas reprise : ses tableaux changent de champ sans le dire (séjours MCO 42,9 Md€ contre 51,1 Md€ en 2024, produits en sus 9,7 contre 11,8, séjours SMR 4,3 contre 5,3, alors que les dotations progressent d’environ 3 %).",
-              "sources_complementaires": ["plfss_2027_annexe6"]
+              "source": "placss_2025_annexe3",
+              "reports": {"2022": "moyenne de 2021 et de 2023"},
+              "reference": "PLACSS 2025, annexe 3, tableau 7, p. 14 du PDF (2024 et 2025) ; PLFSS 2027, annexe 6, p. 19 et 20 du PDF (2025) ; PLFSS 2026, annexe 6, p. 20 à 22 du PDF (2024) ; PLFSS 2025, annexe 6, p. 16, 19 et 21 du PDF (2023) ; rapport IGAS-IGF de septembre 2025, annexe I, tableau 8, p. 116 du PDF (2021) ; comptes de la santé 2026, cliniques privées (fiche 9, jeu cns_financement).",
+              "date_controle": "2026-12-28",
+              "methode": "Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG, dotation socle des MERRI exclue, chaque année : 0,7 % en 2021, 0,7 % en 2022, 0,8 % en 2023, 0,8 % en 2024, 0,7 % en 2025. Elle est appliquée au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèse : même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant dans le secteur ex-DG en 2024 : 0,63 Md€, sur un total de 85,1 Md€. Ce que le montant comprend : incitation financière à l’amélioration de la qualité en MCO, en SMR et en psychiatrie, moins la part estimée des cliniques ; 2021 : évolution du compte 73114. 2022 : moyenne de 2021 et de 2023, faute de source publiée (la part de la psychiatrie qui en résulte est celle de la dotation publiée pour 2022). Les sources changent d’une année à l’autre : une évolution de quelques points d’un mode entre 2023 et 2024 peut en venir.",
+              "sources_complementaires": ["plfss_2027_annexe6", "plfss_2026_annexe6", "plfss_2025_annexe6", "igas_igf_2025_hopitaux"]
             }
           },
           {
@@ -4670,20 +4684,21 @@
             "description": "Financement mixte des soins médicaux et de réadaptation depuis juillet 2023 : séjours (environ la moitié), dotation populationnelle, plateaux techniques spécialisés et MIGAC.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 2.576916, "etat": 0, "amc": 0, "menages": 0},
-                "2022": {"amo": 2.717138, "etat": 0, "amc": 0, "menages": 0},
-                "2023": {"amo": 2.898213, "etat": 0, "amc": 0, "menages": 0},
-                "2024": {"amo": 2.981716, "etat": 0, "amc": 0, "menages": 0},
-                "2025": {"amo": 3.067375, "etat": 0, "amc": 0, "menages": 0}
+                "2021": {"amo": 2.576358, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 2.761211, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 2.98944, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 2.981789, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 3.093189, "etat": 0, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
               "statut": "estime",
-              "source": "plfss_2026_annexe6",
-              "reference": "PLFSS 2026, annexe 6 : p. 21 du PDF, ligne « Total » ; comptes de la santé 2026, cliniques privées (fiche 9, jeu cns_financement).",
-              "date_controle": "2026-12-07",
-              "methode": "Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG en 2024, dotation socle des MERRI exclue : 9,9 %, appliquée chaque année au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèses : structure 2024 pour toutes les années ; hors dotation socle des MERRI, même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant 2024 du mode dans le secteur ex-DG : 8,11 Md€ (financements SMR (dotations forfaitaires, plateaux techniques spécialisés, MIGAC, séjours, actes externes : p. 21), hors IFAQ et molécules en sus (comptées dans leurs modes), moins le financement Sécurité sociale 2024 du SMR des cliniques), sur un total de 83,7 Md€ ; ce total, mesuré dans le champ de l’ONDAM, diffère du financement Sécurité sociale des hôpitaux publics et des ESPIC dans les comptes de la santé (écart de champ, affiché dans la fiche). L’annexe 6 du PLFSS 2027 (financements 2025) n’est pas reprise : ses tableaux changent de champ sans le dire (séjours MCO 42,9 Md€ contre 51,1 Md€ en 2024, produits en sus 9,7 contre 11,8, séjours SMR 4,3 contre 5,3, alors que les dotations progressent d’environ 3 %).",
-              "sources_complementaires": ["plfss_2027_annexe6"]
+              "source": "placss_2025_annexe3",
+              "reports": {"2022": "moyenne de 2021 et de 2023"},
+              "reference": "PLACSS 2025, annexe 3, tableau 7, p. 14 du PDF (2024 et 2025) ; PLFSS 2027, annexe 6, p. 19 et 20 du PDF (2025) ; PLFSS 2026, annexe 6, p. 20 à 22 du PDF (2024) ; PLFSS 2025, annexe 6, p. 16, 19 et 21 du PDF (2023) ; rapport IGAS-IGF de septembre 2025, annexe I, tableau 8, p. 116 du PDF (2021) ; comptes de la santé 2026, cliniques privées (fiche 9, jeu cns_financement).",
+              "date_controle": "2026-12-28",
+              "methode": "Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG, dotation socle des MERRI exclue, chaque année : 9,9 % en 2021, 10,1 % en 2022, 10,2 % en 2023, 9,9 % en 2024, 10,0 % en 2025. Elle est appliquée au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèse : même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant dans le secteur ex-DG en 2024 : 8,24 Md€, sur un total de 85,1 Md€. Ce que le montant comprend : dotations SMR moins celles des cliniques, et activité SMR du secteur ex-DG (PLACSS 2025) en 2024 et 2025 ; 2023 : tous financements SMR (annexe 6), moins les cliniques ; hors IFAQ et molécules en sus. La réforme de juillet 2023 change la composition du mode, non son champ ; 2021 : évolution commune du SMR et de la psychiatrie dans les comptes des hôpitaux publics. 2022 : moyenne de 2021 et de 2023, faute de source publiée (la part de la psychiatrie qui en résulte est celle de la dotation publiée pour 2022). Les sources changent d’une année à l’autre : une évolution de quelques points d’un mode entre 2023 et 2024 peut en venir.",
+              "sources_complementaires": ["plfss_2027_annexe6", "plfss_2026_annexe6", "plfss_2025_annexe6", "igas_igf_2025_hopitaux"]
             }
           },
           {
@@ -4695,20 +4710,21 @@
             "description": "Dotations de psychiatrie du modèle de financement de 2022 : dotation populationnelle, dotation à la file active, nouvelles activités, activités spécifiques, recherche, transformation.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 3.673722, "etat": 0, "amc": 0, "menages": 0},
-                "2022": {"amo": 3.873627, "etat": 0, "amc": 0, "menages": 0},
-                "2023": {"amo": 4.131771, "etat": 0, "amc": 0, "menages": 0},
-                "2024": {"amo": 4.250815, "etat": 0, "amc": 0, "menages": 0},
-                "2025": {"amo": 4.372933, "etat": 0, "amc": 0, "menages": 0}
+                "2021": {"amo": 3.451258, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 3.698883, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 4.004616, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 4.182953, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 4.27988, "etat": 0, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
               "statut": "estime",
-              "source": "plfss_2026_annexe6",
-              "reference": "PLFSS 2026, annexe 6 : p. 22 du PDF, ligne « Total » ; comptes de la santé 2026, cliniques privées (fiche 9, jeu cns_financement).",
-              "date_controle": "2026-12-07",
-              "methode": "Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG en 2024, dotation socle des MERRI exclue : 14,2 %, appliquée chaque année au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèses : structure 2024 pour toutes les années ; hors dotation socle des MERRI, même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant 2024 du mode dans le secteur ex-DG : 11,56 Md€ (dotations de psychiatrie (populationnelle, nouvelles activités, activités spécifiques, recherche, transformation, file active, qualité du codage : p. 22) hors IFAQ, moins le financement Sécurité sociale 2024 de la psychiatrie des cliniques), sur un total de 83,7 Md€ ; ce total, mesuré dans le champ de l’ONDAM, diffère du financement Sécurité sociale des hôpitaux publics et des ESPIC dans les comptes de la santé (écart de champ, affiché dans la fiche). L’annexe 6 du PLFSS 2027 (financements 2025) n’est pas reprise : ses tableaux changent de champ sans le dire (séjours MCO 42,9 Md€ contre 51,1 Md€ en 2024, produits en sus 9,7 contre 11,8, séjours SMR 4,3 contre 5,3, alors que les dotations progressent d’environ 3 %).",
-              "sources_complementaires": ["plfss_2027_annexe6"]
+              "source": "placss_2025_annexe3",
+              "reports": {"2022": "moyenne de 2021 et de 2023"},
+              "reference": "PLACSS 2025, annexe 3, tableau 7, p. 14 du PDF (2024 et 2025) ; PLFSS 2027, annexe 6, p. 19 et 20 du PDF (2025) ; PLFSS 2026, annexe 6, p. 20 à 22 du PDF (2024) ; PLFSS 2025, annexe 6, p. 16, 19 et 21 du PDF (2023) ; rapport IGAS-IGF de septembre 2025, annexe I, tableau 8, p. 116 du PDF (2021) ; comptes de la santé 2026, cliniques privées (fiche 9, jeu cns_financement).",
+              "date_controle": "2026-12-28",
+              "methode": "Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG, dotation socle des MERRI exclue, chaque année : 13,3 % en 2021, 13,5 % en 2022, 13,7 % en 2023, 13,9 % en 2024, 13,8 % en 2025. Elle est appliquée au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèse : même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant dans le secteur ex-DG en 2024 : 11,56 Md€, sur un total de 85,1 Md€. Ce que le montant comprend : dotations de psychiatrie hors IFAQ (annexes 6), moins le financement Sécurité sociale de la psychiatrie des cliniques ; 2021 : évolution commune du SMR et de la psychiatrie dans les comptes des hôpitaux publics. 2022 : moyenne de 2021 et de 2023, faute de source publiée (la part de la psychiatrie qui en résulte est celle de la dotation publiée pour 2022). Les sources changent d’une année à l’autre : une évolution de quelques points d’un mode entre 2023 et 2024 peut en venir.",
+              "sources_complementaires": ["plfss_2027_annexe6", "plfss_2026_annexe6", "plfss_2025_annexe6", "igas_igf_2025_hopitaux"]
             }
           },
           {
@@ -4763,34 +4779,34 @@
       },
       {
         "offreur": "ch",
-        "libelle": "par mode de paiement (structure du secteur ex-DG et dotation socle des MERRI, estimées)",
+        "libelle": "par mode de financement (structure du secteur ex-DG et dotation socle des MERRI, estimées)",
         "ecart_champ": {
-          "valeurs": {"source": 83.729645, "noeud": 88.487045, "ecart": -4.7574},
+          "valeurs": {"source": 85.13489, "noeud": 88.487045, "ecart": -3.352155},
           "unite": "Md€",
           "annee": 2024,
           "statut": "calcule",
-          "source": "plfss_2026_annexe6",
-          "reference": "PLFSS 2026, annexe 6, p. 20 à 22 du PDF (financements 2024, moins la part des cliniques) ; comptes de la santé 2026, poste p11000, financeur f110.",
-          "date_controle": "2026-12-07",
+          "source": "placss_2025_annexe3",
+          "reference": "PLACSS 2025, annexe 3, tableau 7, p. 14 du PDF ; PLFSS 2026, annexe 6, p. 20 à 22 du PDF (part des cliniques déduite) ; comptes de la santé 2026, poste p11000, financeur f110.",
+          "date_controle": "2026-12-28",
           "verifications": [
             {
               "source": "drees_cns",
               "controle": "Rapproché du financement par la Sécurité sociale des CHU et CHR, des centres hospitaliers et des ESPIC (poste p11000, f110) : écart affiché, non réparti ; voir « Écarts et incohérences »."
             }
           ],
-          "methode": "Total des financements de l’Assurance maladie au secteur ex-DG en 2024 reconstitué ci-dessus (champ de l’ONDAM, valorisation des recettes), comparé au financement par la Sécurité sociale des CHU et CHR, des centres hospitaliers et des ESPIC dans les comptes de la santé (champ de la CSBM, coût de production, unités de soins de longue durée exclues). L’écart est affiché, non réparti : seules les parts sont appliquées.",
+          "methode": "Total des financements de l’Assurance maladie au secteur ex-DG en 2024 reconstitué ci-dessus (champ de l’ONDAM, valorisation des recettes), comparé au financement par la Sécurité sociale des CHU et CHR, des centres hospitaliers et des ESPIC dans les comptes de la santé (champ de la CSBM, coût de production, unités de soins de longue durée exclues). L’écart est affiché, non réparti : seules les parts sont appliquées.",
           "explication": {
-            "valeurs": {"deficit_hopitaux_publics": 2.9, "non_explique": 1.8574},
+            "valeurs": {"deficit_hopitaux_publics": 2.9, "non_explique": 0.452155},
             "unite": "Md€",
             "annee": 2024,
             "statut": "calcule",
             "source": "drees_cns_2026_ouvrage",
-            "date_controle": "2026-12-07",
-            "reference": "DREES, Les dépenses de santé en 2025 (comptes de la santé, édition 2026) : p. 87 (déficit global des hôpitaux publics en 2024), p. 218 et 227 du PDF (méthode).",
-            "methode": "Les comptes de la santé estiment les soins hospitaliers publics par leurs coûts de production, et la part de la Sécurité sociale y intègre le déficit des hôpitaux (coûts non couverts par des recettes la même année) ; l’ONDAM retrace les versements de l’Assurance maladie. Le déficit global des hôpitaux publics (ESPIC non compris) atteint 2,9 Md€ en 2024, soit 61 % de l’écart. Le reste, 1,9 Md€, n’est pas expliqué par les sources consultées (déficit des ESPIC, non publié dans l’ouvrage ; écarts de valorisation entre coûts et recettes) : il n’est pas réparti."
+            "date_controle": "2026-12-28",
+            "reference": "DREES, Les dépenses de santé en 2025 (comptes de la santé, édition 2026) : p. 87 (déficit global des hôpitaux publics en 2024), p. 218 et 227 du PDF (méthode).",
+            "methode": "Les comptes de la santé estiment les soins hospitaliers publics par leurs coûts de production, et la part de la Sécurité sociale y intègre le déficit des hôpitaux (coûts non couverts par des recettes la même année) ; l’ONDAM retrace les versements de l’Assurance maladie. Le déficit global des hôpitaux publics (ESPIC non compris) atteint 2,9 Md€ en 2024, soit 87 % de l’écart. Le reste, 0,5 Md€, n’est pas expliqué par les sources consultées (déficit des ESPIC, non publié dans l’ouvrage ; écarts de valorisation entre coûts et recettes) : il n’est pas réparti."
           }
         },
-        "reference": "PLFSS 2026, annexe 6, financements 2024 par compartiment (p. 20 à 22 du PDF) ; DREES, Les dépenses de santé en 2025 (comptes de la santé, édition 2026), fiches 8 et 9.",
+        "reference": "PLACSS 2025, annexe 3, tableau 7, p. 14 du PDF (2024 et 2025) ; PLFSS 2027, annexe 6, p. 19 et 20 du PDF (2025) ; PLFSS 2026, annexe 6, p. 20 à 22 du PDF (2024) ; PLFSS 2025, annexe 6, p. 16, 19 et 21 du PDF (2023) ; rapport IGAS-IGF de septembre 2025, annexe I, tableau 8, p. 116 du PDF (2021) ; DREES, Les dépenses de santé en 2025 (comptes de la santé, édition 2026), fiches 8 et 9.",
         "modes": [
           {
             "id": "sejours",
@@ -4801,20 +4817,21 @@
             "description": "Séjours de médecine, chirurgie, obstétrique, payés par groupe homogène de séjours (tarification à l’activité), hospitalisation à domicile (groupes homogènes de tarifs) et séances de dialyse, suppléments et sécurisation modulée à l’activité compris.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 17.681631, "etat": 0, "amc": 0, "menages": 0},
-                "2022": {"amo": 18.643771, "etat": 0, "amc": 0, "menages": 0},
-                "2023": {"amo": 19.886224, "etat": 0, "amc": 0, "menages": 0},
-                "2024": {"amo": 20.459182, "etat": 0, "amc": 0, "menages": 0},
-                "2025": {"amo": 21.046934, "etat": 0, "amc": 0, "menages": 0}
+                "2021": {"amo": 18.297749, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 19.209184, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 20.405922, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 21.918056, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 22.350349, "etat": 0, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
               "statut": "estime",
-              "source": "plfss_2026_annexe6",
-              "reference": "PLFSS 2026, annexe 6 : p. 20 du PDF, ligne « Total » ; comptes de la santé 2026, cliniques privées (fiche 9, jeu cns_financement).",
-              "date_controle": "2026-12-07",
-              "methode": "Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG en 2024, dotation socle des MERRI exclue : 46,8 %, appliquée chaque année au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèses : structure 2024 pour toutes les années ; hors dotation socle des MERRI, même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant 2024 du mode dans le secteur ex-DG : 38,21 Md€ (séjours et suppléments MCO et HAD, dialyse comprise (colonne F, p. 20), moins le financement Sécurité sociale 2024 des séjours MCO, de l’HAD et de la dialyse des cliniques privées (comptes de la santé)), sur un total de 83,7 Md€ ; ce total, mesuré dans le champ de l’ONDAM, diffère du financement Sécurité sociale des hôpitaux publics et des ESPIC dans les comptes de la santé (écart de champ, affiché dans la fiche). L’annexe 6 du PLFSS 2027 (financements 2025) n’est pas reprise : ses tableaux changent de champ sans le dire (séjours MCO 42,9 Md€ contre 51,1 Md€ en 2024, produits en sus 9,7 contre 11,8, séjours SMR 4,3 contre 5,3, alors que les dotations progressent d’environ 3 %).",
-              "sources_complementaires": ["plfss_2027_annexe6"]
+              "source": "placss_2025_annexe3",
+              "reports": {"2022": "moyenne de 2021 et de 2023"},
+              "reference": "PLACSS 2025, annexe 3, tableau 7, p. 14 du PDF (2024 et 2025) ; PLFSS 2027, annexe 6, p. 19 et 20 du PDF (2025) ; PLFSS 2026, annexe 6, p. 20 à 22 du PDF (2024) ; PLFSS 2025, annexe 6, p. 16, 19 et 21 du PDF (2023) ; rapport IGAS-IGF de septembre 2025, annexe I, tableau 8, p. 116 du PDF (2021) ; comptes de la santé 2026, cliniques privées (fiche 9, jeu cns_financement).",
+              "date_controle": "2026-12-28",
+              "methode": "Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG, dotation socle des MERRI exclue, chaque année : 48,4 % en 2021, 48,2 % en 2022, 48,0 % en 2023, 50,1 % en 2024, 49,7 % en 2025. Elle est appliquée au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèse : même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant dans le secteur ex-DG en 2024 : 41,64 Md€, sur un total de 85,1 Md€. Ce que le montant comprend : séjours et suppléments MCO et HAD, dialyse comprise. 2024 et 2025 : part « tarifs » du secteur ex-DG (PLACSS 2025), moins les actes externes ; 2023 : tous secteurs (annexe 6), moins la part « tarifs » des cliniques ; 2021 : évolution du compte 73111. 2022 : moyenne de 2021 et de 2023, faute de source publiée (la part de la psychiatrie qui en résulte est celle de la dotation publiée pour 2022). Les sources changent d’une année à l’autre : une évolution de quelques points d’un mode entre 2023 et 2024 peut en venir.",
+              "sources_complementaires": ["plfss_2027_annexe6", "plfss_2026_annexe6", "plfss_2025_annexe6", "igas_igf_2025_hopitaux"]
             }
           },
           {
@@ -4826,20 +4843,21 @@
             "description": "Consultations et actes réalisés à l’hôpital sans hospitalisation, facturés à l’acte, y compris les passages aux urgences non suivis d’hospitalisation.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 2.452991, "etat": 0, "amc": 0, "menages": 0},
-                "2022": {"amo": 2.58647, "etat": 0, "amc": 0, "menages": 0},
-                "2023": {"amo": 2.758836, "etat": 0, "amc": 0, "menages": 0},
-                "2024": {"amo": 2.838324, "etat": 0, "amc": 0, "menages": 0},
-                "2025": {"amo": 2.919863, "etat": 0, "amc": 0, "menages": 0}
+                "2021": {"amo": 2.352028, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 2.444703, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 2.572661, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 2.790487, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 2.837482, "etat": 0, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
               "statut": "estime",
-              "source": "plfss_2026_annexe6",
-              "reference": "PLFSS 2026, annexe 6 : p. 20 du PDF, ligne « Total ».",
-              "date_controle": "2026-12-07",
-              "methode": "Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG en 2024, dotation socle des MERRI exclue : 6,5 %, appliquée chaque année au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèses : structure 2024 pour toutes les années ; hors dotation socle des MERRI, même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant 2024 du mode dans le secteur ex-DG : 5,30 Md€ (actes et consultations externes MCO (colonne G, p. 20), comptés entièrement dans le secteur ex-DG (hypothèse : en clinique, les consultations sont des honoraires de praticiens libéraux)), sur un total de 83,7 Md€ ; ce total, mesuré dans le champ de l’ONDAM, diffère du financement Sécurité sociale des hôpitaux publics et des ESPIC dans les comptes de la santé (écart de champ, affiché dans la fiche). L’annexe 6 du PLFSS 2027 (financements 2025) n’est pas reprise : ses tableaux changent de champ sans le dire (séjours MCO 42,9 Md€ contre 51,1 Md€ en 2024, produits en sus 9,7 contre 11,8, séjours SMR 4,3 contre 5,3, alors que les dotations progressent d’environ 3 %).",
-              "sources_complementaires": ["plfss_2027_annexe6"]
+              "source": "placss_2025_annexe3",
+              "reports": {"2022": "moyenne de 2021 et de 2023"},
+              "reference": "PLACSS 2025, annexe 3, tableau 7, p. 14 du PDF (2024 et 2025) ; PLFSS 2027, annexe 6, p. 19 et 20 du PDF (2025) ; PLFSS 2026, annexe 6, p. 20 à 22 du PDF (2024) ; PLFSS 2025, annexe 6, p. 16, 19 et 21 du PDF (2023) ; rapport IGAS-IGF de septembre 2025, annexe I, tableau 8, p. 116 du PDF (2021) ; comptes de la santé 2026, cliniques privées (fiche 9, jeu cns_financement).",
+              "date_controle": "2026-12-28",
+              "methode": "Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG, dotation socle des MERRI exclue, chaque année : 6,2 % en 2021, 6,1 % en 2022, 6,0 % en 2023, 6,4 % en 2024, 6,3 % en 2025. Elle est appliquée au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèse : même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant dans le secteur ex-DG en 2024 : 5,30 Md€, sur un total de 85,1 Md€. Ce que le montant comprend : actes et consultations externes MCO (annexes 6), comptés entièrement dans le secteur ex-DG (hypothèse : en clinique, les consultations sont des honoraires de praticiens libéraux) ; 2021 : évolution du compte 7312. 2022 : moyenne de 2021 et de 2023, faute de source publiée (la part de la psychiatrie qui en résulte est celle de la dotation publiée pour 2022). Les sources changent d’une année à l’autre : une évolution de quelques points d’un mode entre 2023 et 2024 peut en venir.",
+              "sources_complementaires": ["plfss_2027_annexe6", "plfss_2026_annexe6", "plfss_2025_annexe6", "igas_igf_2025_hopitaux"]
             }
           },
           {
@@ -4851,20 +4869,21 @@
             "description": "Médicaments et dispositifs médicaux de la liste en sus, remboursés en plus du GHS, nets des remises conventionnelles et d’accès dérogatoire versées par les laboratoires.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 3.058618, "etat": 0, "amc": 0, "menages": 0},
-                "2022": {"amo": 3.225051, "etat": 0, "amc": 0, "menages": 0},
-                "2023": {"amo": 3.439974, "etat": 0, "amc": 0, "menages": 0},
-                "2024": {"amo": 3.539086, "etat": 0, "amc": 0, "menages": 0},
-                "2025": {"amo": 3.640757, "etat": 0, "amc": 0, "menages": 0}
+                "2021": {"amo": 2.397303, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 2.615741, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 2.877176, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 3.000695, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 2.989584, "etat": 0, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
               "statut": "estime",
-              "source": "plfss_2026_annexe6",
-              "reference": "PLFSS 2026, annexe 6 : p. 20 du PDF, ligne « Total » ; comptes de la santé 2026, cliniques privées (fiche 9, jeu cns_financement) ; fiche 8, tableau 1, p. 70 du PDF de l’ouvrage.",
-              "date_controle": "2026-12-07",
-              "methode": "Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG en 2024, dotation socle des MERRI exclue : 8,1 %, appliquée chaque année au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèses : structure 2024 pour toutes les années ; hors dotation socle des MERRI, même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant 2024 du mode dans le secteur ex-DG : 6,61 Md€ (produits de santé financés en sus en MCO (colonne H, p. 20, hors remises) et molécules onéreuses en SMR (colonne G, p. 21), moins le financement Sécurité sociale 2024 des médicaments et dispositifs en sus des cliniques et les remises du secteur hospitalier public (fiche 8 des comptes de la santé, tableau 1, p. 70)), sur un total de 83,7 Md€ ; ce total, mesuré dans le champ de l’ONDAM, diffère du financement Sécurité sociale des hôpitaux publics et des ESPIC dans les comptes de la santé (écart de champ, affiché dans la fiche). L’annexe 6 du PLFSS 2027 (financements 2025) n’est pas reprise : ses tableaux changent de champ sans le dire (séjours MCO 42,9 Md€ contre 51,1 Md€ en 2024, produits en sus 9,7 contre 11,8, séjours SMR 4,3 contre 5,3, alors que les dotations progressent d’environ 3 %).",
-              "sources_complementaires": ["plfss_2027_annexe6"]
+              "source": "placss_2025_annexe3",
+              "reports": {"2022": "moyenne de 2021 et de 2023"},
+              "reference": "PLACSS 2025, annexe 3, tableau 7, p. 14 du PDF (2024 et 2025) ; PLFSS 2027, annexe 6, p. 19 et 20 du PDF (2025) ; PLFSS 2026, annexe 6, p. 20 à 22 du PDF (2024) ; PLFSS 2025, annexe 6, p. 16, 19 et 21 du PDF (2023) ; rapport IGAS-IGF de septembre 2025, annexe I, tableau 8, p. 116 du PDF (2021) ; comptes de la santé 2026, cliniques privées (fiche 9, jeu cns_financement) ; fiche 8, tableau 1, p. 70 du PDF de l’ouvrage.",
+              "date_controle": "2026-12-28",
+              "methode": "Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG, dotation socle des MERRI exclue, chaque année : 6,3 % en 2021, 6,6 % en 2022, 6,8 % en 2023, 6,9 % en 2024, 6,6 % en 2025. Elle est appliquée au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèse : même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant dans le secteur ex-DG en 2024 : 5,70 Md€, sur un total de 85,1 Md€. Ce que le montant comprend : produits de santé financés en sus, nets des remises. 2024 et 2025 : liste en sus du secteur ex-DG, SMR compris (PLACSS 2025) ; 2023 : tous secteurs (annexe 6), moins les cliniques et les remises du secteur hospitalier public (fiche 8 des comptes de la santé, tableau 1, p. 70) ; 2021 : évolution des comptes 73112 et 73113, remises de 2021 déduites. 2022 : moyenne de 2021 et de 2023, faute de source publiée (la part de la psychiatrie qui en résulte est celle de la dotation publiée pour 2022). Les sources changent d’une année à l’autre : une évolution de quelques points d’un mode entre 2023 et 2024 peut en venir.",
+              "sources_complementaires": ["plfss_2027_annexe6", "plfss_2026_annexe6", "plfss_2025_annexe6", "igas_igf_2025_hopitaux"]
             }
           },
           {
@@ -4876,20 +4895,28 @@
             "description": "Dotations finançant les missions d’intérêt général (dont l’enseignement, la recherche, le rôle de recours et l’innovation : MERRI) et les aides à la contractualisation, en médecine, chirurgie, obstétrique.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 3.427431, "etat": 0, "amc": 0, "menages": 0},
-                "2022": {"amo": 3.613933, "etat": 0, "amc": 0, "menages": 0},
-                "2023": {"amo": 3.854772, "etat": 0, "amc": 0, "menages": 0},
-                "2024": {"amo": 3.965835, "etat": 0, "amc": 0, "menages": 0},
-                "2025": {"amo": 4.079766, "etat": 0, "amc": 0, "menages": 0}
+                "2021": {"amo": 4.466252, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 4.455793, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 4.50176, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 3.468738, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 3.903569, "etat": 0, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
               "statut": "estime",
-              "source": "plfss_2026_annexe6",
-              "reference": "PLFSS 2026, annexe 6 : p. 20 du PDF, ligne « Total » ; PLFSS 2027, annexe 6, classeur de données, feuille « Détail des MIG », dotation socle 2024 ; Académie nationale de médecine, Bull Acad Natl Med 2024, tableau 1, p. 3 du PDF.",
-              "date_controle": "2026-12-07",
-              "methode": "Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG en 2024, dotation socle des MERRI exclue : 8,7 %, appliquée chaque année au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèses : structure 2024 pour toutes les années ; hors dotation socle des MERRI, même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant 2024 du mode dans le secteur ex-DG : 9,16 Md€ (missions d’intérêt général et aides à la contractualisation MCO (colonne A, p. 20), comptées entièrement dans le secteur ex-DG (hypothèse : la part des cliniques n’est pas publiée)), sur un total de 83,7 Md€ ; ce total, mesuré dans le champ de l’ONDAM, diffère du financement Sécurité sociale des hôpitaux publics et des ESPIC dans les comptes de la santé (écart de champ, affiché dans la fiche). L’annexe 6 du PLFSS 2027 (financements 2025) n’est pas reprise : ses tableaux changent de champ sans le dire (séjours MCO 42,9 Md€ contre 51,1 Md€ en 2024, produits en sus 9,7 contre 11,8, séjours SMR 4,3 contre 5,3, alors que les dotations progressent d’environ 3 %). S’y ajoute la dotation socle des MERRI de l’offreur (CH, CHS, GHT, GCS) : 6,7 % de la dotation socle en 2023 (Académie nationale de médecine, 2024, tableau 1, d’après la première circulaire budgétaire ; service de santé des armées exclu), appliqués à la dotation socle de 2024 (2 016,7 M€, classeur de l’annexe 6 du PLFSS 2027) rapportée au total ex-DG, puis au financement Sécurité sociale des trois offreurs : 0,14 Md€ en 2024. Part du mode dans le financement Sécurité sociale de l’offreur en 2024 : 9,0 %. Pour mémoire, 73 % des MERRI allaient aux CHU en 2016 selon la Cour des comptes.",
-              "sources_complementaires": ["plfss_2027_annexe6", "anm_2024_merri", "ccomptes_2017_chu"]
+              "source": "placss_2025_annexe3",
+              "reports": {"2022": "moyenne de 2021 et de 2023"},
+              "reference": "PLACSS 2025, annexe 3, tableau 7, p. 14 du PDF (2024 et 2025) ; PLFSS 2027, annexe 6, p. 19 et 20 du PDF (2025) ; PLFSS 2026, annexe 6, p. 20 à 22 du PDF (2024) ; PLFSS 2025, annexe 6, p. 16, 19 et 21 du PDF (2023) ; rapport IGAS-IGF de septembre 2025, annexe I, tableau 8, p. 116 du PDF (2021) ; comptes de la santé 2026, cliniques privées (fiche 9, jeu cns_financement) ; PLFSS 2027, annexe 6, classeur de données, feuille « Détail des MIG », dotation socle 2024 ; Académie nationale de médecine, Bull Acad Natl Med 2024, tableau 1, p. 3 du PDF.",
+              "date_controle": "2026-12-28",
+              "methode": "Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG, dotation socle des MERRI exclue, chaque année : 11,5 % en 2021, 10,9 % en 2022, 10,3 % en 2023, 7,6 % en 2024, 8,4 % en 2025. Elle est appliquée au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèse : même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant dans le secteur ex-DG en 2024 : 8,34 Md€, sur un total de 85,1 Md€. Ce que le montant comprend : missions d’intérêt général et aides à la contractualisation MCO (en 2025, dotations « objectifs de santé publique » et « missions spécifiques »), moins la part estimée des cliniques ; 2021 : évolution du compte 73118. 2022 : moyenne de 2021 et de 2023, faute de source publiée (la part de la psychiatrie qui en résulte est celle de la dotation publiée pour 2022). Les sources changent d’une année à l’autre : une évolution de quelques points d’un mode entre 2023 et 2024 peut en venir. S’y ajoute la dotation socle des MERRI de l’offreur (CH, CHS, GHT, GCS) : 6,7 % de la dotation socle en 2023 (Académie nationale de médecine, 2024, tableau 1, d’après la première circulaire budgétaire ; service de santé des armées exclu), appliqués à la dotation socle de 2024 (2 016,7 M€, classeur de l’annexe 6 du PLFSS 2027) rapportée au total ex-DG, puis au financement Sécurité sociale des trois offreurs, chaque année : 0,14 Md€ en 2024. Part du mode dans le financement Sécurité sociale de l’offreur en 2024 : 7,9 %. Pour mémoire, 73 % des MERRI allaient aux CHU en 2016 selon la Cour des comptes.",
+              "sources_complementaires": [
+                "plfss_2027_annexe6",
+                "plfss_2026_annexe6",
+                "plfss_2025_annexe6",
+                "igas_igf_2025_hopitaux",
+                "anm_2024_merri",
+                "ccomptes_2017_chu"
+              ]
             }
           },
           {
@@ -4901,20 +4928,21 @@
             "description": "Dotation populationnelle et compartiment qualité du financement des structures de médecine d’urgence (réforme de 2021).",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 1.594791, "etat": 0, "amc": 0, "menages": 0},
-                "2022": {"amo": 1.681571, "etat": 0, "amc": 0, "menages": 0},
-                "2023": {"amo": 1.793634, "etat": 0, "amc": 0, "menages": 0},
-                "2024": {"amo": 1.845312, "etat": 0, "amc": 0, "menages": 0},
-                "2025": {"amo": 1.898324, "etat": 0, "amc": 0, "menages": 0}
+                "2021": {"amo": 1.196144, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 1.35768, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 1.543651, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 1.652282, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 1.69712, "etat": 0, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
               "statut": "estime",
-              "source": "plfss_2026_annexe6",
-              "reference": "PLFSS 2026, annexe 6 : p. 20 du PDF, ligne « Total ».",
-              "date_controle": "2026-12-07",
-              "methode": "Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG en 2024, dotation socle des MERRI exclue : 4,2 %, appliquée chaque année au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèses : structure 2024 pour toutes les années ; hors dotation socle des MERRI, même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant 2024 du mode dans le secteur ex-DG : 3,45 Md€ (dotations des urgences (colonne B, p. 20), comptées entièrement dans le secteur ex-DG (hypothèse : la part des services d’urgences privés n’est pas publiée)), sur un total de 83,7 Md€ ; ce total, mesuré dans le champ de l’ONDAM, diffère du financement Sécurité sociale des hôpitaux publics et des ESPIC dans les comptes de la santé (écart de champ, affiché dans la fiche). L’annexe 6 du PLFSS 2027 (financements 2025) n’est pas reprise : ses tableaux changent de champ sans le dire (séjours MCO 42,9 Md€ contre 51,1 Md€ en 2024, produits en sus 9,7 contre 11,8, séjours SMR 4,3 contre 5,3, alors que les dotations progressent d’environ 3 %).",
-              "sources_complementaires": ["plfss_2027_annexe6"]
+              "source": "placss_2025_annexe3",
+              "reports": {"2022": "moyenne de 2021 et de 2023"},
+              "reference": "PLACSS 2025, annexe 3, tableau 7, p. 14 du PDF (2024 et 2025) ; PLFSS 2027, annexe 6, p. 19 et 20 du PDF (2025) ; PLFSS 2026, annexe 6, p. 20 à 22 du PDF (2024) ; PLFSS 2025, annexe 6, p. 16, 19 et 21 du PDF (2023) ; rapport IGAS-IGF de septembre 2025, annexe I, tableau 8, p. 116 du PDF (2021) ; comptes de la santé 2026, cliniques privées (fiche 9, jeu cns_financement).",
+              "date_controle": "2026-12-28",
+              "methode": "Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG, dotation socle des MERRI exclue, chaque année : 3,2 % en 2021, 3,4 % en 2022, 3,6 % en 2023, 3,8 % en 2024, 3,8 % en 2025. Elle est appliquée au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèse : même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant dans le secteur ex-DG en 2024 : 3,14 Md€, sur un total de 85,1 Md€. Ce que le montant comprend : dotations des urgences, moins la part estimée des cliniques ; 2021 : évolution du compte 73114 (forfaits et dotations annuels). 2022 : moyenne de 2021 et de 2023, faute de source publiée (la part de la psychiatrie qui en résulte est celle de la dotation publiée pour 2022). Les sources changent d’une année à l’autre : une évolution de quelques points d’un mode entre 2023 et 2024 peut en venir.",
+              "sources_complementaires": ["plfss_2027_annexe6", "plfss_2026_annexe6", "plfss_2025_annexe6", "igas_igf_2025_hopitaux"]
             }
           },
           {
@@ -4926,20 +4954,21 @@
             "description": "Forfaits annuels (coordination des prélèvements et greffes, activités isolées, maladie rénale chronique) et dotation annuelle de financement des établissements MCO des outre-mer.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 0.292175, "etat": 0, "amc": 0, "menages": 0},
-                "2022": {"amo": 0.308073, "etat": 0, "amc": 0, "menages": 0},
-                "2023": {"amo": 0.328604, "etat": 0, "amc": 0, "menages": 0},
-                "2024": {"amo": 0.338072, "etat": 0, "amc": 0, "menages": 0},
-                "2025": {"amo": 0.347784, "etat": 0, "amc": 0, "menages": 0}
+                "2021": {"amo": 0.195808, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 0.222252, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 0.252695, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 0.302707, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 0.312288, "etat": 0, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
               "statut": "estime",
-              "source": "plfss_2026_annexe6",
-              "reference": "PLFSS 2026, annexe 6 : p. 20 du PDF, ligne « Total ».",
-              "date_controle": "2026-12-07",
-              "methode": "Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG en 2024, dotation socle des MERRI exclue : 0,8 %, appliquée chaque année au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèses : structure 2024 pour toutes les années ; hors dotation socle des MERRI, même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant 2024 du mode dans le secteur ex-DG : 0,63 Md€ (forfaits annuels (colonne C) et dotation annuelle de financement MCO (colonne E, établissements des outre-mer), p. 20), sur un total de 83,7 Md€ ; ce total, mesuré dans le champ de l’ONDAM, diffère du financement Sécurité sociale des hôpitaux publics et des ESPIC dans les comptes de la santé (écart de champ, affiché dans la fiche). L’annexe 6 du PLFSS 2027 (financements 2025) n’est pas reprise : ses tableaux changent de champ sans le dire (séjours MCO 42,9 Md€ contre 51,1 Md€ en 2024, produits en sus 9,7 contre 11,8, séjours SMR 4,3 contre 5,3, alors que les dotations progressent d’environ 3 %).",
-              "sources_complementaires": ["plfss_2027_annexe6"]
+              "source": "placss_2025_annexe3",
+              "reports": {"2022": "moyenne de 2021 et de 2023"},
+              "reference": "PLACSS 2025, annexe 3, tableau 7, p. 14 du PDF (2024 et 2025) ; PLFSS 2027, annexe 6, p. 19 et 20 du PDF (2025) ; PLFSS 2026, annexe 6, p. 20 à 22 du PDF (2024) ; PLFSS 2025, annexe 6, p. 16, 19 et 21 du PDF (2023) ; rapport IGAS-IGF de septembre 2025, annexe I, tableau 8, p. 116 du PDF (2021) ; comptes de la santé 2026, cliniques privées (fiche 9, jeu cns_financement).",
+              "date_controle": "2026-12-28",
+              "methode": "Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG, dotation socle des MERRI exclue, chaque année : 0,5 % en 2021, 0,6 % en 2022, 0,6 % en 2023, 0,7 % en 2024, 0,7 % en 2025. Elle est appliquée au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèse : même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant dans le secteur ex-DG en 2024 : 0,58 Md€, sur un total de 85,1 Md€. Ce que le montant comprend : forfaits annuels et dotation annuelle de financement MCO (établissements des outre-mer), moins la part estimée des cliniques ; 2021 : évolution du compte 73114. 2022 : moyenne de 2021 et de 2023, faute de source publiée (la part de la psychiatrie qui en résulte est celle de la dotation publiée pour 2022). Les sources changent d’une année à l’autre : une évolution de quelques points d’un mode entre 2023 et 2024 peut en venir.",
+              "sources_complementaires": ["plfss_2027_annexe6", "plfss_2026_annexe6", "plfss_2025_annexe6", "igas_igf_2025_hopitaux"]
             }
           },
           {
@@ -4951,20 +4980,21 @@
             "description": "Dotation versée selon les résultats des établissements en matière de qualité et de sécurité des soins, en MCO, SMR et psychiatrie.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 0.322022, "etat": 0, "amc": 0, "menages": 0},
-                "2022": {"amo": 0.339544, "etat": 0, "amc": 0, "menages": 0},
-                "2023": {"amo": 0.362172, "etat": 0, "amc": 0, "menages": 0},
-                "2024": {"amo": 0.372607, "etat": 0, "amc": 0, "menages": 0},
-                "2025": {"amo": 0.383311, "etat": 0, "amc": 0, "menages": 0}
+                "2021": {"amo": 0.257179, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 0.29191, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 0.331895, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 0.33363, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 0.333999, "etat": 0, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
               "statut": "estime",
-              "source": "plfss_2026_annexe6",
-              "reference": "PLFSS 2026, annexe 6 : p. 20, 21 et 22 du PDF, ligne « Total ».",
-              "date_controle": "2026-12-07",
-              "methode": "Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG en 2024, dotation socle des MERRI exclue : 0,9 %, appliquée chaque année au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèses : structure 2024 pour toutes les années ; hors dotation socle des MERRI, même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant 2024 du mode dans le secteur ex-DG : 0,70 Md€ (incitation financière à l’amélioration de la qualité en MCO (colonne D, p. 20), en SMR (colonne D, p. 21) et en psychiatrie (colonne F, p. 22), comptée entièrement dans le secteur ex-DG (hypothèse)), sur un total de 83,7 Md€ ; ce total, mesuré dans le champ de l’ONDAM, diffère du financement Sécurité sociale des hôpitaux publics et des ESPIC dans les comptes de la santé (écart de champ, affiché dans la fiche). L’annexe 6 du PLFSS 2027 (financements 2025) n’est pas reprise : ses tableaux changent de champ sans le dire (séjours MCO 42,9 Md€ contre 51,1 Md€ en 2024, produits en sus 9,7 contre 11,8, séjours SMR 4,3 contre 5,3, alors que les dotations progressent d’environ 3 %).",
-              "sources_complementaires": ["plfss_2027_annexe6"]
+              "source": "placss_2025_annexe3",
+              "reports": {"2022": "moyenne de 2021 et de 2023"},
+              "reference": "PLACSS 2025, annexe 3, tableau 7, p. 14 du PDF (2024 et 2025) ; PLFSS 2027, annexe 6, p. 19 et 20 du PDF (2025) ; PLFSS 2026, annexe 6, p. 20 à 22 du PDF (2024) ; PLFSS 2025, annexe 6, p. 16, 19 et 21 du PDF (2023) ; rapport IGAS-IGF de septembre 2025, annexe I, tableau 8, p. 116 du PDF (2021) ; comptes de la santé 2026, cliniques privées (fiche 9, jeu cns_financement).",
+              "date_controle": "2026-12-28",
+              "methode": "Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG, dotation socle des MERRI exclue, chaque année : 0,7 % en 2021, 0,7 % en 2022, 0,8 % en 2023, 0,8 % en 2024, 0,7 % en 2025. Elle est appliquée au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèse : même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant dans le secteur ex-DG en 2024 : 0,63 Md€, sur un total de 85,1 Md€. Ce que le montant comprend : incitation financière à l’amélioration de la qualité en MCO, en SMR et en psychiatrie, moins la part estimée des cliniques ; 2021 : évolution du compte 73114. 2022 : moyenne de 2021 et de 2023, faute de source publiée (la part de la psychiatrie qui en résulte est celle de la dotation publiée pour 2022). Les sources changent d’une année à l’autre : une évolution de quelques points d’un mode entre 2023 et 2024 peut en venir.",
+              "sources_complementaires": ["plfss_2027_annexe6", "plfss_2026_annexe6", "plfss_2025_annexe6", "igas_igf_2025_hopitaux"]
             }
           },
           {
@@ -4976,20 +5006,21 @@
             "description": "Financement mixte des soins médicaux et de réadaptation depuis juillet 2023 : séjours (environ la moitié), dotation populationnelle, plateaux techniques spécialisés et MIGAC.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 3.753651, "etat": 0, "amc": 0, "menages": 0},
-                "2022": {"amo": 3.957905, "etat": 0, "amc": 0, "menages": 0},
-                "2023": {"amo": 4.221666, "etat": 0, "amc": 0, "menages": 0},
-                "2024": {"amo": 4.3433, "etat": 0, "amc": 0, "menages": 0},
-                "2025": {"amo": 4.468074, "etat": 0, "amc": 0, "menages": 0}
+                "2021": {"amo": 3.749445, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 4.018466, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 4.350615, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 4.33948, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 4.501604, "etat": 0, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
               "statut": "estime",
-              "source": "plfss_2026_annexe6",
-              "reference": "PLFSS 2026, annexe 6 : p. 21 du PDF, ligne « Total » ; comptes de la santé 2026, cliniques privées (fiche 9, jeu cns_financement).",
-              "date_controle": "2026-12-07",
-              "methode": "Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG en 2024, dotation socle des MERRI exclue : 9,9 %, appliquée chaque année au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèses : structure 2024 pour toutes les années ; hors dotation socle des MERRI, même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant 2024 du mode dans le secteur ex-DG : 8,11 Md€ (financements SMR (dotations forfaitaires, plateaux techniques spécialisés, MIGAC, séjours, actes externes : p. 21), hors IFAQ et molécules en sus (comptées dans leurs modes), moins le financement Sécurité sociale 2024 du SMR des cliniques), sur un total de 83,7 Md€ ; ce total, mesuré dans le champ de l’ONDAM, diffère du financement Sécurité sociale des hôpitaux publics et des ESPIC dans les comptes de la santé (écart de champ, affiché dans la fiche). L’annexe 6 du PLFSS 2027 (financements 2025) n’est pas reprise : ses tableaux changent de champ sans le dire (séjours MCO 42,9 Md€ contre 51,1 Md€ en 2024, produits en sus 9,7 contre 11,8, séjours SMR 4,3 contre 5,3, alors que les dotations progressent d’environ 3 %).",
-              "sources_complementaires": ["plfss_2027_annexe6"]
+              "source": "placss_2025_annexe3",
+              "reports": {"2022": "moyenne de 2021 et de 2023"},
+              "reference": "PLACSS 2025, annexe 3, tableau 7, p. 14 du PDF (2024 et 2025) ; PLFSS 2027, annexe 6, p. 19 et 20 du PDF (2025) ; PLFSS 2026, annexe 6, p. 20 à 22 du PDF (2024) ; PLFSS 2025, annexe 6, p. 16, 19 et 21 du PDF (2023) ; rapport IGAS-IGF de septembre 2025, annexe I, tableau 8, p. 116 du PDF (2021) ; comptes de la santé 2026, cliniques privées (fiche 9, jeu cns_financement).",
+              "date_controle": "2026-12-28",
+              "methode": "Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG, dotation socle des MERRI exclue, chaque année : 9,9 % en 2021, 10,1 % en 2022, 10,2 % en 2023, 9,9 % en 2024, 10,0 % en 2025. Elle est appliquée au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèse : même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant dans le secteur ex-DG en 2024 : 8,24 Md€, sur un total de 85,1 Md€. Ce que le montant comprend : dotations SMR moins celles des cliniques, et activité SMR du secteur ex-DG (PLACSS 2025) en 2024 et 2025 ; 2023 : tous financements SMR (annexe 6), moins les cliniques ; hors IFAQ et molécules en sus. La réforme de juillet 2023 change la composition du mode, non son champ ; 2021 : évolution commune du SMR et de la psychiatrie dans les comptes des hôpitaux publics. 2022 : moyenne de 2021 et de 2023, faute de source publiée (la part de la psychiatrie qui en résulte est celle de la dotation publiée pour 2022). Les sources changent d’une année à l’autre : une évolution de quelques points d’un mode entre 2023 et 2024 peut en venir.",
+              "sources_complementaires": ["plfss_2027_annexe6", "plfss_2026_annexe6", "plfss_2025_annexe6", "igas_igf_2025_hopitaux"]
             }
           },
           {
@@ -5001,20 +5032,21 @@
             "description": "Dotations de psychiatrie du modèle de financement de 2022 : dotation populationnelle, dotation à la file active, nouvelles activités, activités spécifiques, recherche, transformation.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 5.351307, "etat": 0, "amc": 0, "menages": 0},
-                "2022": {"amo": 5.642497, "etat": 0, "amc": 0, "menages": 0},
-                "2023": {"amo": 6.018523, "etat": 0, "amc": 0, "menages": 0},
-                "2024": {"amo": 6.191927, "etat": 0, "amc": 0, "menages": 0},
-                "2025": {"amo": 6.369809, "etat": 0, "amc": 0, "menages": 0}
+                "2021": {"amo": 5.022709, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 5.383086, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 5.82803, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 6.08757, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 6.228627, "etat": 0, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
               "statut": "estime",
-              "source": "plfss_2026_annexe6",
-              "reference": "PLFSS 2026, annexe 6 : p. 22 du PDF, ligne « Total » ; comptes de la santé 2026, cliniques privées (fiche 9, jeu cns_financement).",
-              "date_controle": "2026-12-07",
-              "methode": "Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG en 2024, dotation socle des MERRI exclue : 14,2 %, appliquée chaque année au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèses : structure 2024 pour toutes les années ; hors dotation socle des MERRI, même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant 2024 du mode dans le secteur ex-DG : 11,56 Md€ (dotations de psychiatrie (populationnelle, nouvelles activités, activités spécifiques, recherche, transformation, file active, qualité du codage : p. 22) hors IFAQ, moins le financement Sécurité sociale 2024 de la psychiatrie des cliniques), sur un total de 83,7 Md€ ; ce total, mesuré dans le champ de l’ONDAM, diffère du financement Sécurité sociale des hôpitaux publics et des ESPIC dans les comptes de la santé (écart de champ, affiché dans la fiche). L’annexe 6 du PLFSS 2027 (financements 2025) n’est pas reprise : ses tableaux changent de champ sans le dire (séjours MCO 42,9 Md€ contre 51,1 Md€ en 2024, produits en sus 9,7 contre 11,8, séjours SMR 4,3 contre 5,3, alors que les dotations progressent d’environ 3 %).",
-              "sources_complementaires": ["plfss_2027_annexe6"]
+              "source": "placss_2025_annexe3",
+              "reports": {"2022": "moyenne de 2021 et de 2023"},
+              "reference": "PLACSS 2025, annexe 3, tableau 7, p. 14 du PDF (2024 et 2025) ; PLFSS 2027, annexe 6, p. 19 et 20 du PDF (2025) ; PLFSS 2026, annexe 6, p. 20 à 22 du PDF (2024) ; PLFSS 2025, annexe 6, p. 16, 19 et 21 du PDF (2023) ; rapport IGAS-IGF de septembre 2025, annexe I, tableau 8, p. 116 du PDF (2021) ; comptes de la santé 2026, cliniques privées (fiche 9, jeu cns_financement).",
+              "date_controle": "2026-12-28",
+              "methode": "Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG, dotation socle des MERRI exclue, chaque année : 13,3 % en 2021, 13,5 % en 2022, 13,7 % en 2023, 13,9 % en 2024, 13,8 % en 2025. Elle est appliquée au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèse : même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant dans le secteur ex-DG en 2024 : 11,56 Md€, sur un total de 85,1 Md€. Ce que le montant comprend : dotations de psychiatrie hors IFAQ (annexes 6), moins le financement Sécurité sociale de la psychiatrie des cliniques ; 2021 : évolution commune du SMR et de la psychiatrie dans les comptes des hôpitaux publics. 2022 : moyenne de 2021 et de 2023, faute de source publiée (la part de la psychiatrie qui en résulte est celle de la dotation publiée pour 2022). Les sources changent d’une année à l’autre : une évolution de quelques points d’un mode entre 2023 et 2024 peut en venir.",
+              "sources_complementaires": ["plfss_2027_annexe6", "plfss_2026_annexe6", "plfss_2025_annexe6", "igas_igf_2025_hopitaux"]
             }
           },
           {
@@ -5069,34 +5101,34 @@
       },
       {
         "offreur": "espic",
-        "libelle": "par mode de paiement (structure du secteur ex-DG et dotation socle des MERRI, estimées)",
+        "libelle": "par mode de financement (structure du secteur ex-DG et dotation socle des MERRI, estimées)",
         "ecart_champ": {
-          "valeurs": {"source": 83.729645, "noeud": 88.487045, "ecart": -4.7574},
+          "valeurs": {"source": 85.13489, "noeud": 88.487045, "ecart": -3.352155},
           "unite": "Md€",
           "annee": 2024,
           "statut": "calcule",
-          "source": "plfss_2026_annexe6",
-          "reference": "PLFSS 2026, annexe 6, p. 20 à 22 du PDF (financements 2024, moins la part des cliniques) ; comptes de la santé 2026, poste p11000, financeur f110.",
-          "date_controle": "2026-12-07",
+          "source": "placss_2025_annexe3",
+          "reference": "PLACSS 2025, annexe 3, tableau 7, p. 14 du PDF ; PLFSS 2026, annexe 6, p. 20 à 22 du PDF (part des cliniques déduite) ; comptes de la santé 2026, poste p11000, financeur f110.",
+          "date_controle": "2026-12-28",
           "verifications": [
             {
               "source": "drees_cns",
               "controle": "Rapproché du financement par la Sécurité sociale des CHU et CHR, des centres hospitaliers et des ESPIC (poste p11000, f110) : écart affiché, non réparti ; voir « Écarts et incohérences »."
             }
           ],
-          "methode": "Total des financements de l’Assurance maladie au secteur ex-DG en 2024 reconstitué ci-dessus (champ de l’ONDAM, valorisation des recettes), comparé au financement par la Sécurité sociale des CHU et CHR, des centres hospitaliers et des ESPIC dans les comptes de la santé (champ de la CSBM, coût de production, unités de soins de longue durée exclues). L’écart est affiché, non réparti : seules les parts sont appliquées.",
+          "methode": "Total des financements de l’Assurance maladie au secteur ex-DG en 2024 reconstitué ci-dessus (champ de l’ONDAM, valorisation des recettes), comparé au financement par la Sécurité sociale des CHU et CHR, des centres hospitaliers et des ESPIC dans les comptes de la santé (champ de la CSBM, coût de production, unités de soins de longue durée exclues). L’écart est affiché, non réparti : seules les parts sont appliquées.",
           "explication": {
-            "valeurs": {"deficit_hopitaux_publics": 2.9, "non_explique": 1.8574},
+            "valeurs": {"deficit_hopitaux_publics": 2.9, "non_explique": 0.452155},
             "unite": "Md€",
             "annee": 2024,
             "statut": "calcule",
             "source": "drees_cns_2026_ouvrage",
-            "date_controle": "2026-12-07",
-            "reference": "DREES, Les dépenses de santé en 2025 (comptes de la santé, édition 2026) : p. 87 (déficit global des hôpitaux publics en 2024), p. 218 et 227 du PDF (méthode).",
-            "methode": "Les comptes de la santé estiment les soins hospitaliers publics par leurs coûts de production, et la part de la Sécurité sociale y intègre le déficit des hôpitaux (coûts non couverts par des recettes la même année) ; l’ONDAM retrace les versements de l’Assurance maladie. Le déficit global des hôpitaux publics (ESPIC non compris) atteint 2,9 Md€ en 2024, soit 61 % de l’écart. Le reste, 1,9 Md€, n’est pas expliqué par les sources consultées (déficit des ESPIC, non publié dans l’ouvrage ; écarts de valorisation entre coûts et recettes) : il n’est pas réparti."
+            "date_controle": "2026-12-28",
+            "reference": "DREES, Les dépenses de santé en 2025 (comptes de la santé, édition 2026) : p. 87 (déficit global des hôpitaux publics en 2024), p. 218 et 227 du PDF (méthode).",
+            "methode": "Les comptes de la santé estiment les soins hospitaliers publics par leurs coûts de production, et la part de la Sécurité sociale y intègre le déficit des hôpitaux (coûts non couverts par des recettes la même année) ; l’ONDAM retrace les versements de l’Assurance maladie. Le déficit global des hôpitaux publics (ESPIC non compris) atteint 2,9 Md€ en 2024, soit 87 % de l’écart. Le reste, 0,5 Md€, n’est pas expliqué par les sources consultées (déficit des ESPIC, non publié dans l’ouvrage ; écarts de valorisation entre coûts et recettes) : il n’est pas réparti."
           }
         },
-        "reference": "PLFSS 2026, annexe 6, financements 2024 par compartiment (p. 20 à 22 du PDF) ; DREES, Les dépenses de santé en 2025 (comptes de la santé, édition 2026), fiches 8 et 9.",
+        "reference": "PLACSS 2025, annexe 3, tableau 7, p. 14 du PDF (2024 et 2025) ; PLFSS 2027, annexe 6, p. 19 et 20 du PDF (2025) ; PLFSS 2026, annexe 6, p. 20 à 22 du PDF (2024) ; PLFSS 2025, annexe 6, p. 16, 19 et 21 du PDF (2023) ; rapport IGAS-IGF de septembre 2025, annexe I, tableau 8, p. 116 du PDF (2021) ; DREES, Les dépenses de santé en 2025 (comptes de la santé, édition 2026), fiches 8 et 9.",
         "modes": [
           {
             "id": "sejours",
@@ -5107,20 +5139,21 @@
             "description": "Séjours de médecine, chirurgie, obstétrique, payés par groupe homogène de séjours (tarification à l’activité), hospitalisation à domicile (groupes homogènes de tarifs) et séances de dialyse, suppléments et sécurisation modulée à l’activité compris.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 5.079222, "etat": 0, "amc": 0, "menages": 0},
-                "2022": {"amo": 5.355606, "etat": 0, "amc": 0, "menages": 0},
-                "2023": {"amo": 5.712512, "etat": 0, "amc": 0, "menages": 0},
-                "2024": {"amo": 5.8771, "etat": 0, "amc": 0, "menages": 0},
-                "2025": {"amo": 6.045938, "etat": 0, "amc": 0, "menages": 0}
+                "2021": {"amo": 5.257618, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 5.519508, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 5.863374, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 6.297866, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 6.422081, "etat": 0, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
               "statut": "estime",
-              "source": "plfss_2026_annexe6",
-              "reference": "PLFSS 2026, annexe 6 : p. 20 du PDF, ligne « Total » ; comptes de la santé 2026, cliniques privées (fiche 9, jeu cns_financement).",
-              "date_controle": "2026-12-07",
-              "methode": "Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG en 2024, dotation socle des MERRI exclue : 46,8 %, appliquée chaque année au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèses : structure 2024 pour toutes les années ; hors dotation socle des MERRI, même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant 2024 du mode dans le secteur ex-DG : 38,21 Md€ (séjours et suppléments MCO et HAD, dialyse comprise (colonne F, p. 20), moins le financement Sécurité sociale 2024 des séjours MCO, de l’HAD et de la dialyse des cliniques privées (comptes de la santé)), sur un total de 83,7 Md€ ; ce total, mesuré dans le champ de l’ONDAM, diffère du financement Sécurité sociale des hôpitaux publics et des ESPIC dans les comptes de la santé (écart de champ, affiché dans la fiche). L’annexe 6 du PLFSS 2027 (financements 2025) n’est pas reprise : ses tableaux changent de champ sans le dire (séjours MCO 42,9 Md€ contre 51,1 Md€ en 2024, produits en sus 9,7 contre 11,8, séjours SMR 4,3 contre 5,3, alors que les dotations progressent d’environ 3 %).",
-              "sources_complementaires": ["plfss_2027_annexe6"]
+              "source": "placss_2025_annexe3",
+              "reports": {"2022": "moyenne de 2021 et de 2023"},
+              "reference": "PLACSS 2025, annexe 3, tableau 7, p. 14 du PDF (2024 et 2025) ; PLFSS 2027, annexe 6, p. 19 et 20 du PDF (2025) ; PLFSS 2026, annexe 6, p. 20 à 22 du PDF (2024) ; PLFSS 2025, annexe 6, p. 16, 19 et 21 du PDF (2023) ; rapport IGAS-IGF de septembre 2025, annexe I, tableau 8, p. 116 du PDF (2021) ; comptes de la santé 2026, cliniques privées (fiche 9, jeu cns_financement).",
+              "date_controle": "2026-12-28",
+              "methode": "Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG, dotation socle des MERRI exclue, chaque année : 48,4 % en 2021, 48,2 % en 2022, 48,0 % en 2023, 50,1 % en 2024, 49,7 % en 2025. Elle est appliquée au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèse : même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant dans le secteur ex-DG en 2024 : 41,64 Md€, sur un total de 85,1 Md€. Ce que le montant comprend : séjours et suppléments MCO et HAD, dialyse comprise. 2024 et 2025 : part « tarifs » du secteur ex-DG (PLACSS 2025), moins les actes externes ; 2023 : tous secteurs (annexe 6), moins la part « tarifs » des cliniques ; 2021 : évolution du compte 73111. 2022 : moyenne de 2021 et de 2023, faute de source publiée (la part de la psychiatrie qui en résulte est celle de la dotation publiée pour 2022). Les sources changent d’une année à l’autre : une évolution de quelques points d’un mode entre 2023 et 2024 peut en venir.",
+              "sources_complementaires": ["plfss_2027_annexe6", "plfss_2026_annexe6", "plfss_2025_annexe6", "igas_igf_2025_hopitaux"]
             }
           },
           {
@@ -5132,20 +5165,21 @@
             "description": "Consultations et actes réalisés à l’hôpital sans hospitalisation, facturés à l’acte, y compris les passages aux urgences non suivis d’hospitalisation.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 0.704646, "etat": 0, "amc": 0, "menages": 0},
-                "2022": {"amo": 0.742989, "etat": 0, "amc": 0, "menages": 0},
-                "2023": {"amo": 0.792503, "etat": 0, "amc": 0, "menages": 0},
-                "2024": {"amo": 0.815336, "etat": 0, "amc": 0, "menages": 0},
-                "2025": {"amo": 0.838759, "etat": 0, "amc": 0, "menages": 0}
+                "2021": {"amo": 0.675824, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 0.702453, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 0.73922, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 0.80181, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 0.815313, "etat": 0, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
               "statut": "estime",
-              "source": "plfss_2026_annexe6",
-              "reference": "PLFSS 2026, annexe 6 : p. 20 du PDF, ligne « Total ».",
-              "date_controle": "2026-12-07",
-              "methode": "Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG en 2024, dotation socle des MERRI exclue : 6,5 %, appliquée chaque année au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèses : structure 2024 pour toutes les années ; hors dotation socle des MERRI, même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant 2024 du mode dans le secteur ex-DG : 5,30 Md€ (actes et consultations externes MCO (colonne G, p. 20), comptés entièrement dans le secteur ex-DG (hypothèse : en clinique, les consultations sont des honoraires de praticiens libéraux)), sur un total de 83,7 Md€ ; ce total, mesuré dans le champ de l’ONDAM, diffère du financement Sécurité sociale des hôpitaux publics et des ESPIC dans les comptes de la santé (écart de champ, affiché dans la fiche). L’annexe 6 du PLFSS 2027 (financements 2025) n’est pas reprise : ses tableaux changent de champ sans le dire (séjours MCO 42,9 Md€ contre 51,1 Md€ en 2024, produits en sus 9,7 contre 11,8, séjours SMR 4,3 contre 5,3, alors que les dotations progressent d’environ 3 %).",
-              "sources_complementaires": ["plfss_2027_annexe6"]
+              "source": "placss_2025_annexe3",
+              "reports": {"2022": "moyenne de 2021 et de 2023"},
+              "reference": "PLACSS 2025, annexe 3, tableau 7, p. 14 du PDF (2024 et 2025) ; PLFSS 2027, annexe 6, p. 19 et 20 du PDF (2025) ; PLFSS 2026, annexe 6, p. 20 à 22 du PDF (2024) ; PLFSS 2025, annexe 6, p. 16, 19 et 21 du PDF (2023) ; rapport IGAS-IGF de septembre 2025, annexe I, tableau 8, p. 116 du PDF (2021) ; comptes de la santé 2026, cliniques privées (fiche 9, jeu cns_financement).",
+              "date_controle": "2026-12-28",
+              "methode": "Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG, dotation socle des MERRI exclue, chaque année : 6,2 % en 2021, 6,1 % en 2022, 6,0 % en 2023, 6,4 % en 2024, 6,3 % en 2025. Elle est appliquée au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèse : même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant dans le secteur ex-DG en 2024 : 5,30 Md€, sur un total de 85,1 Md€. Ce que le montant comprend : actes et consultations externes MCO (annexes 6), comptés entièrement dans le secteur ex-DG (hypothèse : en clinique, les consultations sont des honoraires de praticiens libéraux) ; 2021 : évolution du compte 7312. 2022 : moyenne de 2021 et de 2023, faute de source publiée (la part de la psychiatrie qui en résulte est celle de la dotation publiée pour 2022). Les sources changent d’une année à l’autre : une évolution de quelques points d’un mode entre 2023 et 2024 peut en venir.",
+              "sources_complementaires": ["plfss_2027_annexe6", "plfss_2026_annexe6", "plfss_2025_annexe6", "igas_igf_2025_hopitaux"]
             }
           },
           {
@@ -5157,20 +5191,21 @@
             "description": "Médicaments et dispositifs médicaux de la liste en sus, remboursés en plus du GHS, nets des remises conventionnelles et d’accès dérogatoire versées par les laboratoires.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 0.878618, "etat": 0, "amc": 0, "menages": 0},
-                "2022": {"amo": 0.926428, "etat": 0, "amc": 0, "menages": 0},
-                "2023": {"amo": 0.988166, "etat": 0, "amc": 0, "menages": 0},
-                "2024": {"amo": 1.016637, "etat": 0, "amc": 0, "menages": 0},
-                "2025": {"amo": 1.045843, "etat": 0, "amc": 0, "menages": 0}
+                "2021": {"amo": 0.688833, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 0.751599, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 0.826719, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 0.86221, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 0.859018, "etat": 0, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
               "statut": "estime",
-              "source": "plfss_2026_annexe6",
-              "reference": "PLFSS 2026, annexe 6 : p. 20 du PDF, ligne « Total » ; comptes de la santé 2026, cliniques privées (fiche 9, jeu cns_financement) ; fiche 8, tableau 1, p. 70 du PDF de l’ouvrage.",
-              "date_controle": "2026-12-07",
-              "methode": "Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG en 2024, dotation socle des MERRI exclue : 8,1 %, appliquée chaque année au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèses : structure 2024 pour toutes les années ; hors dotation socle des MERRI, même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant 2024 du mode dans le secteur ex-DG : 6,61 Md€ (produits de santé financés en sus en MCO (colonne H, p. 20, hors remises) et molécules onéreuses en SMR (colonne G, p. 21), moins le financement Sécurité sociale 2024 des médicaments et dispositifs en sus des cliniques et les remises du secteur hospitalier public (fiche 8 des comptes de la santé, tableau 1, p. 70)), sur un total de 83,7 Md€ ; ce total, mesuré dans le champ de l’ONDAM, diffère du financement Sécurité sociale des hôpitaux publics et des ESPIC dans les comptes de la santé (écart de champ, affiché dans la fiche). L’annexe 6 du PLFSS 2027 (financements 2025) n’est pas reprise : ses tableaux changent de champ sans le dire (séjours MCO 42,9 Md€ contre 51,1 Md€ en 2024, produits en sus 9,7 contre 11,8, séjours SMR 4,3 contre 5,3, alors que les dotations progressent d’environ 3 %).",
-              "sources_complementaires": ["plfss_2027_annexe6"]
+              "source": "placss_2025_annexe3",
+              "reports": {"2022": "moyenne de 2021 et de 2023"},
+              "reference": "PLACSS 2025, annexe 3, tableau 7, p. 14 du PDF (2024 et 2025) ; PLFSS 2027, annexe 6, p. 19 et 20 du PDF (2025) ; PLFSS 2026, annexe 6, p. 20 à 22 du PDF (2024) ; PLFSS 2025, annexe 6, p. 16, 19 et 21 du PDF (2023) ; rapport IGAS-IGF de septembre 2025, annexe I, tableau 8, p. 116 du PDF (2021) ; comptes de la santé 2026, cliniques privées (fiche 9, jeu cns_financement) ; fiche 8, tableau 1, p. 70 du PDF de l’ouvrage.",
+              "date_controle": "2026-12-28",
+              "methode": "Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG, dotation socle des MERRI exclue, chaque année : 6,3 % en 2021, 6,6 % en 2022, 6,8 % en 2023, 6,9 % en 2024, 6,6 % en 2025. Elle est appliquée au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèse : même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant dans le secteur ex-DG en 2024 : 5,70 Md€, sur un total de 85,1 Md€. Ce que le montant comprend : produits de santé financés en sus, nets des remises. 2024 et 2025 : liste en sus du secteur ex-DG, SMR compris (PLACSS 2025) ; 2023 : tous secteurs (annexe 6), moins les cliniques et les remises du secteur hospitalier public (fiche 8 des comptes de la santé, tableau 1, p. 70) ; 2021 : évolution des comptes 73112 et 73113, remises de 2021 déduites. 2022 : moyenne de 2021 et de 2023, faute de source publiée (la part de la psychiatrie qui en résulte est celle de la dotation publiée pour 2022). Les sources changent d’une année à l’autre : une évolution de quelques points d’un mode entre 2023 et 2024 peut en venir.",
+              "sources_complementaires": ["plfss_2027_annexe6", "plfss_2026_annexe6", "plfss_2025_annexe6", "igas_igf_2025_hopitaux"]
             }
           },
           {
@@ -5182,20 +5217,28 @@
             "description": "Dotations finançant les missions d’intérêt général (dont l’enseignement, la recherche, le rôle de recours et l’innovation : MERRI) et les aides à la contractualisation, en médecine, chirurgie, obstétrique.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 1.161212, "etat": 0, "amc": 0, "menages": 0},
-                "2022": {"amo": 1.224399, "etat": 0, "amc": 0, "menages": 0},
-                "2023": {"amo": 1.305995, "etat": 0, "amc": 0, "menages": 0},
-                "2024": {"amo": 1.343624, "etat": 0, "amc": 0, "menages": 0},
-                "2025": {"amo": 1.382224, "etat": 0, "amc": 0, "menages": 0}
+                "2021": {"amo": 1.457043, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 1.463491, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 1.488907, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 1.19771, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 1.328428, "etat": 0, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
               "statut": "estime",
-              "source": "plfss_2026_annexe6",
-              "reference": "PLFSS 2026, annexe 6 : p. 20 du PDF, ligne « Total » ; PLFSS 2027, annexe 6, classeur de données, feuille « Détail des MIG », dotation socle 2024 ; Académie nationale de médecine, Bull Acad Natl Med 2024, tableau 1, p. 3 du PDF.",
-              "date_controle": "2026-12-07",
-              "methode": "Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG en 2024, dotation socle des MERRI exclue : 8,7 %, appliquée chaque année au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèses : structure 2024 pour toutes les années ; hors dotation socle des MERRI, même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant 2024 du mode dans le secteur ex-DG : 9,16 Md€ (missions d’intérêt général et aides à la contractualisation MCO (colonne A, p. 20), comptées entièrement dans le secteur ex-DG (hypothèse : la part des cliniques n’est pas publiée)), sur un total de 83,7 Md€ ; ce total, mesuré dans le champ de l’ONDAM, diffère du financement Sécurité sociale des hôpitaux publics et des ESPIC dans les comptes de la santé (écart de champ, affiché dans la fiche). L’annexe 6 du PLFSS 2027 (financements 2025) n’est pas reprise : ses tableaux changent de champ sans le dire (séjours MCO 42,9 Md€ contre 51,1 Md€ en 2024, produits en sus 9,7 contre 11,8, séjours SMR 4,3 contre 5,3, alors que les dotations progressent d’environ 3 %). S’y ajoute la dotation socle des MERRI de l’offreur (CLCC, EBNL) : 11,5 % de la dotation socle en 2023 (Académie nationale de médecine, 2024, tableau 1, d’après la première circulaire budgétaire ; service de santé des armées exclu), appliqués à la dotation socle de 2024 (2 016,7 M€, classeur de l’annexe 6 du PLFSS 2027) rapportée au total ex-DG, puis au financement Sécurité sociale des trois offreurs : 0,25 Md€ en 2024. Part du mode dans le financement Sécurité sociale de l’offreur en 2024 : 10,5 %. Pour mémoire, 73 % des MERRI allaient aux CHU en 2016 selon la Cour des comptes.",
-              "sources_complementaires": ["plfss_2027_annexe6", "anm_2024_merri", "ccomptes_2017_chu"]
+              "source": "placss_2025_annexe3",
+              "reports": {"2022": "moyenne de 2021 et de 2023"},
+              "reference": "PLACSS 2025, annexe 3, tableau 7, p. 14 du PDF (2024 et 2025) ; PLFSS 2027, annexe 6, p. 19 et 20 du PDF (2025) ; PLFSS 2026, annexe 6, p. 20 à 22 du PDF (2024) ; PLFSS 2025, annexe 6, p. 16, 19 et 21 du PDF (2023) ; rapport IGAS-IGF de septembre 2025, annexe I, tableau 8, p. 116 du PDF (2021) ; comptes de la santé 2026, cliniques privées (fiche 9, jeu cns_financement) ; PLFSS 2027, annexe 6, classeur de données, feuille « Détail des MIG », dotation socle 2024 ; Académie nationale de médecine, Bull Acad Natl Med 2024, tableau 1, p. 3 du PDF.",
+              "date_controle": "2026-12-28",
+              "methode": "Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG, dotation socle des MERRI exclue, chaque année : 11,5 % en 2021, 10,9 % en 2022, 10,3 % en 2023, 7,6 % en 2024, 8,4 % en 2025. Elle est appliquée au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèse : même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant dans le secteur ex-DG en 2024 : 8,34 Md€, sur un total de 85,1 Md€. Ce que le montant comprend : missions d’intérêt général et aides à la contractualisation MCO (en 2025, dotations « objectifs de santé publique » et « missions spécifiques »), moins la part estimée des cliniques ; 2021 : évolution du compte 73118. 2022 : moyenne de 2021 et de 2023, faute de source publiée (la part de la psychiatrie qui en résulte est celle de la dotation publiée pour 2022). Les sources changent d’une année à l’autre : une évolution de quelques points d’un mode entre 2023 et 2024 peut en venir. S’y ajoute la dotation socle des MERRI de l’offreur (CLCC, EBNL) : 11,5 % de la dotation socle en 2023 (Académie nationale de médecine, 2024, tableau 1, d’après la première circulaire budgétaire ; service de santé des armées exclu), appliqués à la dotation socle de 2024 (2 016,7 M€, classeur de l’annexe 6 du PLFSS 2027) rapportée au total ex-DG, puis au financement Sécurité sociale des trois offreurs, chaque année : 0,24 Md€ en 2024. Part du mode dans le financement Sécurité sociale de l’offreur en 2024 : 9,3 %. Pour mémoire, 73 % des MERRI allaient aux CHU en 2016 selon la Cour des comptes.",
+              "sources_complementaires": [
+                "plfss_2027_annexe6",
+                "plfss_2026_annexe6",
+                "plfss_2025_annexe6",
+                "igas_igf_2025_hopitaux",
+                "anm_2024_merri",
+                "ccomptes_2017_chu"
+              ]
             }
           },
           {
@@ -5207,20 +5250,21 @@
             "description": "Dotation populationnelle et compartiment qualité du financement des structures de médecine d’urgence (réforme de 2021).",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 0.458119, "etat": 0, "amc": 0, "menages": 0},
-                "2022": {"amo": 0.483048, "etat": 0, "amc": 0, "menages": 0},
-                "2023": {"amo": 0.515239, "etat": 0, "amc": 0, "menages": 0},
-                "2024": {"amo": 0.530084, "etat": 0, "amc": 0, "menages": 0},
-                "2025": {"amo": 0.545312, "etat": 0, "amc": 0, "menages": 0}
+                "2021": {"amo": 0.343696, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 0.390112, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 0.443548, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 0.474762, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 0.487645, "etat": 0, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
               "statut": "estime",
-              "source": "plfss_2026_annexe6",
-              "reference": "PLFSS 2026, annexe 6 : p. 20 du PDF, ligne « Total ».",
-              "date_controle": "2026-12-07",
-              "methode": "Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG en 2024, dotation socle des MERRI exclue : 4,2 %, appliquée chaque année au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèses : structure 2024 pour toutes les années ; hors dotation socle des MERRI, même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant 2024 du mode dans le secteur ex-DG : 3,45 Md€ (dotations des urgences (colonne B, p. 20), comptées entièrement dans le secteur ex-DG (hypothèse : la part des services d’urgences privés n’est pas publiée)), sur un total de 83,7 Md€ ; ce total, mesuré dans le champ de l’ONDAM, diffère du financement Sécurité sociale des hôpitaux publics et des ESPIC dans les comptes de la santé (écart de champ, affiché dans la fiche). L’annexe 6 du PLFSS 2027 (financements 2025) n’est pas reprise : ses tableaux changent de champ sans le dire (séjours MCO 42,9 Md€ contre 51,1 Md€ en 2024, produits en sus 9,7 contre 11,8, séjours SMR 4,3 contre 5,3, alors que les dotations progressent d’environ 3 %).",
-              "sources_complementaires": ["plfss_2027_annexe6"]
+              "source": "placss_2025_annexe3",
+              "reports": {"2022": "moyenne de 2021 et de 2023"},
+              "reference": "PLACSS 2025, annexe 3, tableau 7, p. 14 du PDF (2024 et 2025) ; PLFSS 2027, annexe 6, p. 19 et 20 du PDF (2025) ; PLFSS 2026, annexe 6, p. 20 à 22 du PDF (2024) ; PLFSS 2025, annexe 6, p. 16, 19 et 21 du PDF (2023) ; rapport IGAS-IGF de septembre 2025, annexe I, tableau 8, p. 116 du PDF (2021) ; comptes de la santé 2026, cliniques privées (fiche 9, jeu cns_financement).",
+              "date_controle": "2026-12-28",
+              "methode": "Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG, dotation socle des MERRI exclue, chaque année : 3,2 % en 2021, 3,4 % en 2022, 3,6 % en 2023, 3,8 % en 2024, 3,8 % en 2025. Elle est appliquée au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèse : même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant dans le secteur ex-DG en 2024 : 3,14 Md€, sur un total de 85,1 Md€. Ce que le montant comprend : dotations des urgences, moins la part estimée des cliniques ; 2021 : évolution du compte 73114 (forfaits et dotations annuels). 2022 : moyenne de 2021 et de 2023, faute de source publiée (la part de la psychiatrie qui en résulte est celle de la dotation publiée pour 2022). Les sources changent d’une année à l’autre : une évolution de quelques points d’un mode entre 2023 et 2024 peut en venir.",
+              "sources_complementaires": ["plfss_2027_annexe6", "plfss_2026_annexe6", "plfss_2025_annexe6", "igas_igf_2025_hopitaux"]
             }
           },
           {
@@ -5232,20 +5276,21 @@
             "description": "Forfaits annuels (coordination des prélèvements et greffes, activités isolées, maladie rénale chronique) et dotation annuelle de financement des établissements MCO des outre-mer.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 0.08393, "etat": 0, "amc": 0, "menages": 0},
-                "2022": {"amo": 0.088497, "etat": 0, "amc": 0, "menages": 0},
-                "2023": {"amo": 0.094395, "etat": 0, "amc": 0, "menages": 0},
-                "2024": {"amo": 0.097114, "etat": 0, "amc": 0, "menages": 0},
-                "2025": {"amo": 0.099904, "etat": 0, "amc": 0, "menages": 0}
+                "2021": {"amo": 0.056263, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 0.063861, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 0.072609, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 0.086979, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 0.089732, "etat": 0, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
               "statut": "estime",
-              "source": "plfss_2026_annexe6",
-              "reference": "PLFSS 2026, annexe 6 : p. 20 du PDF, ligne « Total ».",
-              "date_controle": "2026-12-07",
-              "methode": "Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG en 2024, dotation socle des MERRI exclue : 0,8 %, appliquée chaque année au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèses : structure 2024 pour toutes les années ; hors dotation socle des MERRI, même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant 2024 du mode dans le secteur ex-DG : 0,63 Md€ (forfaits annuels (colonne C) et dotation annuelle de financement MCO (colonne E, établissements des outre-mer), p. 20), sur un total de 83,7 Md€ ; ce total, mesuré dans le champ de l’ONDAM, diffère du financement Sécurité sociale des hôpitaux publics et des ESPIC dans les comptes de la santé (écart de champ, affiché dans la fiche). L’annexe 6 du PLFSS 2027 (financements 2025) n’est pas reprise : ses tableaux changent de champ sans le dire (séjours MCO 42,9 Md€ contre 51,1 Md€ en 2024, produits en sus 9,7 contre 11,8, séjours SMR 4,3 contre 5,3, alors que les dotations progressent d’environ 3 %).",
-              "sources_complementaires": ["plfss_2027_annexe6"]
+              "source": "placss_2025_annexe3",
+              "reports": {"2022": "moyenne de 2021 et de 2023"},
+              "reference": "PLACSS 2025, annexe 3, tableau 7, p. 14 du PDF (2024 et 2025) ; PLFSS 2027, annexe 6, p. 19 et 20 du PDF (2025) ; PLFSS 2026, annexe 6, p. 20 à 22 du PDF (2024) ; PLFSS 2025, annexe 6, p. 16, 19 et 21 du PDF (2023) ; rapport IGAS-IGF de septembre 2025, annexe I, tableau 8, p. 116 du PDF (2021) ; comptes de la santé 2026, cliniques privées (fiche 9, jeu cns_financement).",
+              "date_controle": "2026-12-28",
+              "methode": "Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG, dotation socle des MERRI exclue, chaque année : 0,5 % en 2021, 0,6 % en 2022, 0,6 % en 2023, 0,7 % en 2024, 0,7 % en 2025. Elle est appliquée au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèse : même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant dans le secteur ex-DG en 2024 : 0,58 Md€, sur un total de 85,1 Md€. Ce que le montant comprend : forfaits annuels et dotation annuelle de financement MCO (établissements des outre-mer), moins la part estimée des cliniques ; 2021 : évolution du compte 73114. 2022 : moyenne de 2021 et de 2023, faute de source publiée (la part de la psychiatrie qui en résulte est celle de la dotation publiée pour 2022). Les sources changent d’une année à l’autre : une évolution de quelques points d’un mode entre 2023 et 2024 peut en venir.",
+              "sources_complementaires": ["plfss_2027_annexe6", "plfss_2026_annexe6", "plfss_2025_annexe6", "igas_igf_2025_hopitaux"]
             }
           },
           {
@@ -5257,20 +5302,21 @@
             "description": "Dotation versée selon les résultats des établissements en matière de qualité et de sécurité des soins, en MCO, SMR et psychiatrie.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 0.092504, "etat": 0, "amc": 0, "menages": 0},
-                "2022": {"amo": 0.097537, "etat": 0, "amc": 0, "menages": 0},
-                "2023": {"amo": 0.104037, "etat": 0, "amc": 0, "menages": 0},
-                "2024": {"amo": 0.107035, "etat": 0, "amc": 0, "menages": 0},
-                "2025": {"amo": 0.11011, "etat": 0, "amc": 0, "menages": 0}
+                "2021": {"amo": 0.073897, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 0.083876, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 0.095366, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 0.095864, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 0.09597, "etat": 0, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
               "statut": "estime",
-              "source": "plfss_2026_annexe6",
-              "reference": "PLFSS 2026, annexe 6 : p. 20, 21 et 22 du PDF, ligne « Total ».",
-              "date_controle": "2026-12-07",
-              "methode": "Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG en 2024, dotation socle des MERRI exclue : 0,9 %, appliquée chaque année au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèses : structure 2024 pour toutes les années ; hors dotation socle des MERRI, même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant 2024 du mode dans le secteur ex-DG : 0,70 Md€ (incitation financière à l’amélioration de la qualité en MCO (colonne D, p. 20), en SMR (colonne D, p. 21) et en psychiatrie (colonne F, p. 22), comptée entièrement dans le secteur ex-DG (hypothèse)), sur un total de 83,7 Md€ ; ce total, mesuré dans le champ de l’ONDAM, diffère du financement Sécurité sociale des hôpitaux publics et des ESPIC dans les comptes de la santé (écart de champ, affiché dans la fiche). L’annexe 6 du PLFSS 2027 (financements 2025) n’est pas reprise : ses tableaux changent de champ sans le dire (séjours MCO 42,9 Md€ contre 51,1 Md€ en 2024, produits en sus 9,7 contre 11,8, séjours SMR 4,3 contre 5,3, alors que les dotations progressent d’environ 3 %).",
-              "sources_complementaires": ["plfss_2027_annexe6"]
+              "source": "placss_2025_annexe3",
+              "reports": {"2022": "moyenne de 2021 et de 2023"},
+              "reference": "PLACSS 2025, annexe 3, tableau 7, p. 14 du PDF (2024 et 2025) ; PLFSS 2027, annexe 6, p. 19 et 20 du PDF (2025) ; PLFSS 2026, annexe 6, p. 20 à 22 du PDF (2024) ; PLFSS 2025, annexe 6, p. 16, 19 et 21 du PDF (2023) ; rapport IGAS-IGF de septembre 2025, annexe I, tableau 8, p. 116 du PDF (2021) ; comptes de la santé 2026, cliniques privées (fiche 9, jeu cns_financement).",
+              "date_controle": "2026-12-28",
+              "methode": "Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG, dotation socle des MERRI exclue, chaque année : 0,7 % en 2021, 0,7 % en 2022, 0,8 % en 2023, 0,8 % en 2024, 0,7 % en 2025. Elle est appliquée au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèse : même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant dans le secteur ex-DG en 2024 : 0,63 Md€, sur un total de 85,1 Md€. Ce que le montant comprend : incitation financière à l’amélioration de la qualité en MCO, en SMR et en psychiatrie, moins la part estimée des cliniques ; 2021 : évolution du compte 73114. 2022 : moyenne de 2021 et de 2023, faute de source publiée (la part de la psychiatrie qui en résulte est celle de la dotation publiée pour 2022). Les sources changent d’une année à l’autre : une évolution de quelques points d’un mode entre 2023 et 2024 peut en venir.",
+              "sources_complementaires": ["plfss_2027_annexe6", "plfss_2026_annexe6", "plfss_2025_annexe6", "igas_igf_2025_hopitaux"]
             }
           },
           {
@@ -5282,20 +5328,21 @@
             "description": "Financement mixte des soins médicaux et de réadaptation depuis juillet 2023 : séjours (environ la moitié), dotation populationnelle, plateaux techniques spécialisés et MIGAC.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 1.078273, "etat": 0, "amc": 0, "menages": 0},
-                "2022": {"amo": 1.136947, "etat": 0, "amc": 0, "menages": 0},
-                "2023": {"amo": 1.212715, "etat": 0, "amc": 0, "menages": 0},
-                "2024": {"amo": 1.247655, "etat": 0, "amc": 0, "menages": 0},
-                "2025": {"amo": 1.283498, "etat": 0, "amc": 0, "menages": 0}
+                "2021": {"amo": 1.077354, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 1.154654, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 1.250092, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 1.246893, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 1.293477, "etat": 0, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
               "statut": "estime",
-              "source": "plfss_2026_annexe6",
-              "reference": "PLFSS 2026, annexe 6 : p. 21 du PDF, ligne « Total » ; comptes de la santé 2026, cliniques privées (fiche 9, jeu cns_financement).",
-              "date_controle": "2026-12-07",
-              "methode": "Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG en 2024, dotation socle des MERRI exclue : 9,9 %, appliquée chaque année au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèses : structure 2024 pour toutes les années ; hors dotation socle des MERRI, même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant 2024 du mode dans le secteur ex-DG : 8,11 Md€ (financements SMR (dotations forfaitaires, plateaux techniques spécialisés, MIGAC, séjours, actes externes : p. 21), hors IFAQ et molécules en sus (comptées dans leurs modes), moins le financement Sécurité sociale 2024 du SMR des cliniques), sur un total de 83,7 Md€ ; ce total, mesuré dans le champ de l’ONDAM, diffère du financement Sécurité sociale des hôpitaux publics et des ESPIC dans les comptes de la santé (écart de champ, affiché dans la fiche). L’annexe 6 du PLFSS 2027 (financements 2025) n’est pas reprise : ses tableaux changent de champ sans le dire (séjours MCO 42,9 Md€ contre 51,1 Md€ en 2024, produits en sus 9,7 contre 11,8, séjours SMR 4,3 contre 5,3, alors que les dotations progressent d’environ 3 %).",
-              "sources_complementaires": ["plfss_2027_annexe6"]
+              "source": "placss_2025_annexe3",
+              "reports": {"2022": "moyenne de 2021 et de 2023"},
+              "reference": "PLACSS 2025, annexe 3, tableau 7, p. 14 du PDF (2024 et 2025) ; PLFSS 2027, annexe 6, p. 19 et 20 du PDF (2025) ; PLFSS 2026, annexe 6, p. 20 à 22 du PDF (2024) ; PLFSS 2025, annexe 6, p. 16, 19 et 21 du PDF (2023) ; rapport IGAS-IGF de septembre 2025, annexe I, tableau 8, p. 116 du PDF (2021) ; comptes de la santé 2026, cliniques privées (fiche 9, jeu cns_financement).",
+              "date_controle": "2026-12-28",
+              "methode": "Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG, dotation socle des MERRI exclue, chaque année : 9,9 % en 2021, 10,1 % en 2022, 10,2 % en 2023, 9,9 % en 2024, 10,0 % en 2025. Elle est appliquée au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèse : même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant dans le secteur ex-DG en 2024 : 8,24 Md€, sur un total de 85,1 Md€. Ce que le montant comprend : dotations SMR moins celles des cliniques, et activité SMR du secteur ex-DG (PLACSS 2025) en 2024 et 2025 ; 2023 : tous financements SMR (annexe 6), moins les cliniques ; hors IFAQ et molécules en sus. La réforme de juillet 2023 change la composition du mode, non son champ ; 2021 : évolution commune du SMR et de la psychiatrie dans les comptes des hôpitaux publics. 2022 : moyenne de 2021 et de 2023, faute de source publiée (la part de la psychiatrie qui en résulte est celle de la dotation publiée pour 2022). Les sources changent d’une année à l’autre : une évolution de quelques points d’un mode entre 2023 et 2024 peut en venir.",
+              "sources_complementaires": ["plfss_2027_annexe6", "plfss_2026_annexe6", "plfss_2025_annexe6", "igas_igf_2025_hopitaux"]
             }
           },
           {
@@ -5307,20 +5354,21 @@
             "description": "Dotations de psychiatrie du modèle de financement de 2022 : dotation populationnelle, dotation à la file active, nouvelles activités, activités spécifiques, recherche, transformation.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 1.537215, "etat": 0, "amc": 0, "menages": 0},
-                "2022": {"amo": 1.620862, "etat": 0, "amc": 0, "menages": 0},
-                "2023": {"amo": 1.72888, "etat": 0, "amc": 0, "menages": 0},
-                "2024": {"amo": 1.778693, "etat": 0, "amc": 0, "menages": 0},
-                "2025": {"amo": 1.829791, "etat": 0, "amc": 0, "menages": 0}
+                "2021": {"amo": 1.443211, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 1.546759, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 1.674607, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 1.749184, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 1.789715, "etat": 0, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
               "statut": "estime",
-              "source": "plfss_2026_annexe6",
-              "reference": "PLFSS 2026, annexe 6 : p. 22 du PDF, ligne « Total » ; comptes de la santé 2026, cliniques privées (fiche 9, jeu cns_financement).",
-              "date_controle": "2026-12-07",
-              "methode": "Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG en 2024, dotation socle des MERRI exclue : 14,2 %, appliquée chaque année au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèses : structure 2024 pour toutes les années ; hors dotation socle des MERRI, même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant 2024 du mode dans le secteur ex-DG : 11,56 Md€ (dotations de psychiatrie (populationnelle, nouvelles activités, activités spécifiques, recherche, transformation, file active, qualité du codage : p. 22) hors IFAQ, moins le financement Sécurité sociale 2024 de la psychiatrie des cliniques), sur un total de 83,7 Md€ ; ce total, mesuré dans le champ de l’ONDAM, diffère du financement Sécurité sociale des hôpitaux publics et des ESPIC dans les comptes de la santé (écart de champ, affiché dans la fiche). L’annexe 6 du PLFSS 2027 (financements 2025) n’est pas reprise : ses tableaux changent de champ sans le dire (séjours MCO 42,9 Md€ contre 51,1 Md€ en 2024, produits en sus 9,7 contre 11,8, séjours SMR 4,3 contre 5,3, alors que les dotations progressent d’environ 3 %).",
-              "sources_complementaires": ["plfss_2027_annexe6"]
+              "source": "placss_2025_annexe3",
+              "reports": {"2022": "moyenne de 2021 et de 2023"},
+              "reference": "PLACSS 2025, annexe 3, tableau 7, p. 14 du PDF (2024 et 2025) ; PLFSS 2027, annexe 6, p. 19 et 20 du PDF (2025) ; PLFSS 2026, annexe 6, p. 20 à 22 du PDF (2024) ; PLFSS 2025, annexe 6, p. 16, 19 et 21 du PDF (2023) ; rapport IGAS-IGF de septembre 2025, annexe I, tableau 8, p. 116 du PDF (2021) ; comptes de la santé 2026, cliniques privées (fiche 9, jeu cns_financement).",
+              "date_controle": "2026-12-28",
+              "methode": "Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG, dotation socle des MERRI exclue, chaque année : 13,3 % en 2021, 13,5 % en 2022, 13,7 % en 2023, 13,9 % en 2024, 13,8 % en 2025. Elle est appliquée au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèse : même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant dans le secteur ex-DG en 2024 : 11,56 Md€, sur un total de 85,1 Md€. Ce que le montant comprend : dotations de psychiatrie hors IFAQ (annexes 6), moins le financement Sécurité sociale de la psychiatrie des cliniques ; 2021 : évolution commune du SMR et de la psychiatrie dans les comptes des hôpitaux publics. 2022 : moyenne de 2021 et de 2023, faute de source publiée (la part de la psychiatrie qui en résulte est celle de la dotation publiée pour 2022). Les sources changent d’une année à l’autre : une évolution de quelques points d’un mode entre 2023 et 2024 peut en venir.",
+              "sources_complementaires": ["plfss_2027_annexe6", "plfss_2026_annexe6", "plfss_2025_annexe6", "igas_igf_2025_hopitaux"]
             }
           },
           {
@@ -5375,7 +5423,7 @@
       },
       {
         "offreur": "cds_infirmiers",
-        "libelle": "par mode de paiement",
+        "libelle": "par mode de financement",
         "reference": "Open DAMIR 2021 à 2025 (natures de prestation des établissements exécutants de catégorie 2206 : actes, rémunération spécifique 4379 et 4380, forfait patientèle 1173, ROSP, aide à l’installation 1640, expérimentations 1195) et DREES, édition 2025, fiche 10, tableau 1 (prise en charge des cotisations des centres).",
         "modes": [
           {
@@ -5478,7 +5526,7 @@
       },
       {
         "offreur": "cds_dentaires",
-        "libelle": "par mode de paiement",
+        "libelle": "par mode de financement",
         "reference": "Open DAMIR 2021 à 2025 (natures de prestation des établissements exécutants de catégorie 2206 : actes, rémunération spécifique 4379 et 4380, forfait patientèle 1173, ROSP, aide à l’installation 1640, expérimentations 1195) et DREES, édition 2025, fiche 10, tableau 1 (prise en charge des cotisations des centres).",
         "modes": [
           {
@@ -5557,7 +5605,7 @@
       },
       {
         "offreur": "cds_medicaux",
-        "libelle": "par mode de paiement",
+        "libelle": "par mode de financement",
         "reference": "Open DAMIR 2021 à 2025 (natures de prestation des établissements exécutants de catégorie 2206 : actes, rémunération spécifique 4379 et 4380, forfait patientèle 1173, ROSP, aide à l’installation 1640, expérimentations 1195) et DREES, édition 2025, fiche 10, tableau 1 (prise en charge des cotisations des centres).",
         "modes": [
           {
@@ -5694,7 +5742,7 @@
       },
       {
         "offreurs": ["opticiens", "audio", "distrib_dm"],
-        "motif": "Biens médicaux vendus à l’unité, avec la marge du distributeur, au tarif de la liste des produits et prestations ou à prix libre : la notion de mode de paiement ne s’y applique pas. Les fiches 23 à 25 des comptes de la santé les décomposent par panier (100 % Santé ou tarif libre : optique, tableaux 1 et 3, p. 154 et 155 du PDF de l’ouvrage ; audioprothèses, tableaux 1 et 3, p. 158 et 159), par catégorie de dispositifs et par lieu de dispensation (fiche 25, tableaux 1 et 2, p. 161 et 164), remises déduites : une ventilation qui relèverait de « Détailler », non de « Par mode »."
+        "motif": "Biens médicaux vendus à l’unité, avec la marge du distributeur, au tarif de la liste des produits et prestations ou à prix libre : la notion de mode de financement ne s’y applique pas. Les fiches 23 à 25 des comptes de la santé les décomposent par panier (100 % Santé ou tarif libre : optique, tableaux 1 et 3, p. 154 et 155 du PDF de l’ouvrage ; audioprothèses, tableaux 1 et 3, p. 158 et 159), par catégorie de dispositifs et par lieu de dispensation (fiche 25, tableaux 1 et 2, p. 161 et 164), remises déduites : une ventilation qui relèverait de « Détailler », non de « Par mode »."
       }
     ]
   },

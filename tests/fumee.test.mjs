@@ -105,7 +105,7 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       assert.equal(await page.locator('.hf-root').getAttribute('data-style'), 'sobre');
     });
 
-    await t.test('périmètre, bandeau et filtres inactifs', async () => {
+    await t.test('périmètre, bandeau et menus de filtre utiles', async () => {
       // version 0.79.0 : le texte du périmètre (montant de l'année) est dans la rubrique « Définition » de sa fenêtre
       const texteDuPerimetre = async () => {
         await page.locator('.hf-indicateur.choix.actif .hf-tuile-info').click();
@@ -120,7 +120,7 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       assert.match(await page.locator('.hf-sous-titre').textContent(), /ONDAM/);
       assert.match(await page.locator('.hf-diagramme').textContent(), /SOUS-OBJECTIFS ONDAM/);
       const menu = cle => page.locator(`[data-filtre="${cle}"] .hf-filtre-bouton`);
-      assert.ok(await menu('fin').isDisabled(), 'filtre financeur inactif en ONDAM');
+      assert.equal(await menu('fin').count(), 0, 'pas de menu des financeurs en ONDAM, qui n’en a qu’un (version 0.91)');
       assert.ok(!(await menu('off').isDisabled()), 'filtre des postes actif en ONDAM');
       // version 0.80.0 : « Postes de dépenses » cliquable (familles → postes), « Financeurs » titre simple
       assert.equal(await page.locator('[data-bascule="off"][role="button"]').count(), 1, 'postes de l’ONDAM : des familles aux postes');
@@ -137,7 +137,7 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       assert.equal(await noeud('ij').count(), 0, 'indemnités journalières hors DCSi');
       assert.match(await texteDuPerimetre(), new RegExp(md(AG[DEF].dcsi.valeur).source + ' en ' + DEF));
       assert.ok(!(await menu('fin').isDisabled()), 'filtre financeur actif en DCSi');
-      assert.ok(await menu('dest').isDisabled(), 'filtre destination inactif en DCSi');
+      assert.equal(await menu('dest').count(), 0, 'pas de menu des destinations en DCSi (version 0.91)');
       await puce('2021').click();
       assert.match(await texteDuPerimetre(), new RegExp(md(AG['2021'].dcsi.valeur).source + ' en 2021'), 'montant du bandeau DCSi selon l’année');
       await puce(DEF).click();
@@ -186,8 +186,8 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       assert.equal(await bandeau.count(), 0);
       await filtrer(page, 'fin', 'amc');
       assert.ok(await liens.count() < avant, 'flux des autres financeurs retirés');
-      assert.match(await bandeau.textContent(), /Vue filtrée.*Organismes complémentaires.*Md€.*% de la CSBM.*Calculé/s);
-      assert.match(await bandeau.locator('.hf-statut').getAttribute('title'), /prorata/, 'prorata expliqué au survol de « Calculé »');
+      assert.match(await bandeau.textContent(), /Vue filtrée.*Organismes complémentaires.*Md€.*% de la CSBM.*Officiel/s, 'montant du financeur publié (version 0.91)');
+      assert.match(await bandeau.locator('.hf-statut').getAttribute('title'), /prorata/, 'prorata expliqué au survol du statut');
       // le filtre sélectionne le bloc du financeur : sa fiche s'affiche
       await panneau.waitFor();
       assert.match(await panneau.locator('h2').textContent(), /Organismes complémentaires/);
@@ -255,7 +255,7 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       await puce('ONDAM').click();
       await basculer(page, 'off'); // changer de vue revient aux familles d'offreurs (version 0.80.0)
       await noeud('agg_es_pub').click();
-      assert.match(await panneau.textContent(), new RegExp('Montant · ONDAM ' + DEF + '.*Part de l\'ONDAM', 's'));
+      assert.match(await panneau.textContent(), new RegExp('Montant · ONDAM ' + DEF + '.*Part de l’ONDAM', 's'));
       await page.getByRole('button', { name: 'Fermer la fiche et revenir à la vue d’ensemble' }).click();
       await panneau.waitFor({ state: 'detached' });
       assert.equal(selection(), null, 'la croix quitte la sélection');

@@ -76,7 +76,7 @@ test('bandeau enrichi : contexte et fenêtres « i » à quatre tailles d’écr
         // version 0.79.0 : « i » du reste à charge et des importations, et celui du périmètre choisi (bande du
         // sous-titre) ; version 0.80.0 : celui de la case « Établissements »
         // version 0.83 : un « i » par case (huit), plus dans la bande du sous-titre
-        assert.equal(await page.locator('.hf-tuile-info').count(), 8);
+        assert.equal(await page.locator('.hf-indicateurs .hf-tuile-info').count(), 8);
         assert.deepEqual(await debordements(page), [], 'bandeau');
         for (const tuile of TUILES) {
           const declencheur = await ouvrirFenetre(page, tuile);

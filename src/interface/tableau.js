@@ -41,7 +41,7 @@ export function TableauFlux({ app }) {
       </div>
     </div>
     <div class="corps">
-      <p class="texte">${lignes.length} flux de la vue affichée, ${etab ? 'des financeurs vers les règles de paiement' : pathos ? 'des groupes de pathologies vers les postes' : 'du financement vers les destinations'}, par montant décroissant au sein de chaque colonne. Total ${g.filtre ? (pathos ? 'de la vue zoomée' : 'de la vue filtrée') : pathos ? 'de la cartographie' : etab ? PART_ETABLISSEMENTS : dePerimetre(perim.libelle)} : ${fmt(g.total)}.${c ? ` Comparaison avec ${c.annee} : écarts en euros courants.` : ''}</p>
+      <p class="texte">${lignes.length} flux de la vue affichée, ${etab ? 'des financeurs vers les modes de financement' : pathos ? 'des groupes de pathologies vers les postes' : 'du financement vers les destinations'}, par montant décroissant au sein de chaque colonne. Total ${g.filtre ? (pathos && !app.vue.filtres.vue.length ? 'de la vue zoomée' : 'de la vue filtrée') : pathos ? 'de la cartographie' : etab ? PART_ETABLISSEMENTS : dePerimetre(perim.libelle)} : ${fmt(g.total)}.${c ? ` Comparaison avec ${c.annee} : écarts en euros courants.` : ''}</p>
       <div class="hf-tableau-defile" tabindex="0" role="region" aria-labelledby="hf-tableau-titre">
         <table class="hf-tableau">
           <caption class="hf-invisible">${pathos ? 'Dépenses par pathologie' : 'Flux financiers'}, ${pathos ? annee : perim.libelle + ' ' + S.year}, en milliards d'euros</caption>

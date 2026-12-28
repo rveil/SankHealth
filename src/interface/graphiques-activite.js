@@ -65,7 +65,7 @@ function Parts({ v, textes }) {
   const message = { annee: v.annee, activite: v.max.libelle, part: pc(v.max.partOqn), activite_min: v.min.libelle, part_min: pc(v.min.partOqn), unite: u.nom };
   const absentes = v.absentes.length ? ' ' + gabarit(textes.absentes, { activites: v.absentes.map(a => a.libelle).join(', '), annee: v.annee }) : '';
   return html`<${Figure} id=${id} classe="hf-g-activite" titre=${gabarit(textes.titre, message)} statut=${v.statut} lecture=${gabarit(textes.lecture, message)}
-    avant=${legende(v)} dessin=${dessin} note=${`${u.titre}${NB}: ${u.description.charAt(0).toLowerCase() + u.description.slice(1)}${absentes}${ruptures(v)}`}
+    avant=${legende(v)} dessin=${dessin} note=${`${u.titre}. ${u.description}${absentes}${ruptures(v)}`}
     tableau=${{ entetes: [u.libelle, ...v.categories.map(c => c.libelle), 'Total'], lignes: v.activites.map(a => [a.libelle, ...a.parts.map(p => `${fmtEntier(p.valeur)} (${pc(p.part)})`), fmtEntier(a.total)]) }} />`;
 }
 
@@ -84,6 +84,10 @@ function Evolutions({ v, textes }) {
       return html`<g key=${a.id} data-panneau=${a.id}>
         <text x=${X} y=${Y + 13} class="g-libelle g-gras">${a.libelle}</text>
         <line x1=${X} x2=${X + w} y1=${Y + B} y2=${Y + B} class="g-axe" />
+        ${a.rupture && +a.rupture.debut >= v.annees[0] && +a.rupture.fin <= v.annees[v.annees.length - 1] ? html`<g data-rupture-serie=${`${a.rupture.debut}-${a.rupture.fin}`}>
+          <rect x=${x(+a.rupture.debut).toFixed(1)} y=${Y + 22} width=${(x(+a.rupture.fin) - x(+a.rupture.debut)).toFixed(1)} height=${B - 22} fill="var(--muted)" opacity=".13"><title>${a.rupture.texte}</title></rect>
+          <text x=${((x(+a.rupture.debut) + x(+a.rupture.fin)) / 2).toFixed(1)} y=${Y + B - 6} text-anchor="middle" class="g-petit">rupture de déclaration</text>
+        </g>` : null}
         ${a.series.map((s, k) => {
           const P = s.points, t = v.tarifs.find(q => q.id === s.id), d0 = P[0], f = P[P.length - 1];
           if (!P.length) return null;

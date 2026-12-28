@@ -44,10 +44,11 @@ import { fmt, pctEcart } from '../format.js';
 import { gabarit } from '../donnees.js';
 import { estVueAPart, perimetreDuBloc, anneeDesDonnees, estMembre, detaillable, estMode, modesPossibles, estIntermediaire, secteursPossibles, estBandeSecteur } from '../etat.js';
 import {
-  VUE_ENSEMBLE, blocSelectionne, dejaZoome, idFiche, etatSelection, etatModes, cibleModes, titreDesModes, modesAffiches, intermediairesAffiches, etatIntermediaires,
+  VUE_ENSEMBLE, blocSelectionne, dejaZoome, idFiche, etatSelection, etatModes, cibleModes, modesAffiches, intermediairesAffiches, etatIntermediaires,
   cibleIntermediaires, etatIntermediairesDe, etatZoom, cheminDe, etatRemonter, etatClicVide, etatOuverture, etatFermeture, blocDesFiltres, zoomUtile, etatSecteurs,
 } from '../navigation.js';
 import { filtresActifs, bascules, libelleNoeudFiltre } from '../vue.js';
+import { listeFiltresVue } from '../filtres-vues.js';
 import { estPerimetre } from '../perspective.js';
 import { estOrganisme } from '../organismes.js';
 import { colonneDuPanneau } from '../arborescences.js';
@@ -136,7 +137,7 @@ export class App extends Component {
   ouvrirEtat = etat => {
     this.focusPanneau = !!etat.entite;
     if (etat.activeOff) this.dernierFiltre = 'off';
-    this.setState({ activeFin: null, activeOff: null, activeGroup: null, ...etat, ...(etat.entite ? { ficheDepliee: true } : {}), hoverNode: null, yOver: {}, z: 1, px: 0, py: 0 });
+    this.setState({ activeFin: null, activeOff: null, activeGroup: null, filtresVue: {}, ...etat, ...(etat.entite ? { ficheDepliee: true } : {}), hoverNode: null, yOver: {}, z: 1, px: 0, py: 0 });
   };
   // Question proposée par une fiche (version 0.45.0) : la vue qui y répond, fiche
   // ouverte ; les filtres sont retirés, comme pour une entrée d'« Explorer ».
@@ -248,12 +249,10 @@ export class App extends Component {
     const nom = id => (cheminDe(M, id).slice(-1)[0] || {}).libelle || id;
     const zoome = id => !!(S.isoler && S.entite === id);
     const cible = cibleModes(M, S);
-    // « Modes de paiement », ou « Activités » pour l'ensemble des établissements (version 0.90)
-    const T = titreDesModes(M, modesAffiches(S) ? S.entite : cible), t = T.titre.toLowerCase();
     const modes = modesAffiches(S)
-      ? { etat: 'enfonce', colonne: T.titre, titre: `Masquer les ${t}`, activer: () => this.basculerModes(S.entite) }
-      : cible ? { etat: 'actif', colonne: T.titre, titre: zoome(cible) ? `Afficher les ${t} de « ${nom(cible)} »` : `Zoomer sur « ${nom(cible)} » avec ses ${t}`, activer: () => this.basculerModes(cible) }
-        : { etat: 'grise', titre: 'Modes de paiement : sélectionnez un offreur qui en a (médecins, centres de santé, établissements…)', activer: null };
+      ? { etat: 'enfonce', titre: 'Masquer les modes de financement', activer: () => this.basculerModes(S.entite) }
+      : cible ? { etat: 'actif', titre: zoome(cible) ? `Afficher les modes de financement de « ${nom(cible)} »` : `Zoomer sur « ${nom(cible)} » avec ses modes de financement`, activer: () => this.basculerModes(cible) }
+        : { etat: 'grise', titre: 'Modes de financement : sélectionnez un offreur qui en a (médecins, centres de santé, établissements…)', activer: null };
     const fixe = estIntermediaire(M, S.entite);
     const ci = fixe ? null : cibleIntermediaires(M, S, this.graph);
     const intermediaires = fixe ? { etat: 'grise', titre: 'Intermédiaires affichés (bloc choisi)', activer: null }
@@ -534,8 +533,14 @@ export class App extends Component {
     else if (avant.year !== S.year) msgs.push(`Année ${S.year}.`);
     const zoom = s => (s.isoler && s.entite ? s.entite : null);
     if (zoom(avant) !== zoom(S)) msgs.push(zoom(S) ? `Zoom sur « ${nom(zoom(S))} ».` : 'Vue d’ensemble, sans zoom.');
-    for (const [champ, titre] of [['activeFin', 'financeur'], ['activeOff', 'offreur'], ['activeGroup', 'destination']]) {
+    for (const [champ, titre] of [['activeFin', 'financeur'], ['activeOff', 'offreur'], ['activeGroup', S.perimetre === 'professions' ? 'métier' : 'destination']]) {
       if (avant[champ] !== S[champ]) msgs.push(S[champ] ? `Filtre ${titre} : ${libelleNoeudFiltre(M, S[champ])}.` : `Filtre ${titre} retiré.`);
+    }
+    // filtres des vues à part (version 0.91)
+    const fa = listeFiltresVue(M, avant), fs = listeFiltresVue(M, S);
+    if (avant.perimetre === S.perimetre) {
+      for (const f of fs) if (!fa.some(x => x.id === f.id)) msgs.push(`Filtre ${f.nom} : ${libelleNoeudFiltre(M, f.id)}.`);
+      for (const f of fa) if (!fs.some(x => x.cle === f.cle)) msgs.push(`Filtre ${f.nom} retiré.`);
     }
     // comparaison (arbitrage du 20 décembre) : une annonce courte ; le détail du bandeau reste lisible au parcours
     const C = this.comparaison;
@@ -716,7 +721,7 @@ export class App extends Component {
   apresImpression = () => { this.imprimeParBouton = false; if (this.state.impression) this.setState({ impression: null }); };
 
   reinitialiser = () => this.setState({
-    activeFin: null, activeOff: null, activeGroup: null, perimetre: 'csbm', colorMode: 'neutre', detail: DETAIL_VIDE,
+    activeFin: null, activeOff: null, activeGroup: null, filtresVue: {}, perimetre: 'csbm', colorMode: 'neutre', detail: DETAIL_VIDE,
     entite: null, isoler: false, detailler: false, modes: false, secteurs: false, intermediaires: false, selection: null, panneau: null, comparer: null, periode: null, parcours: null, etape: 0,
     z: 1, px: 0, py: 0, yOver: {}, hoverNode: null, ficheDepliee: false,
   });
@@ -725,7 +730,7 @@ export class App extends Component {
   // Pour chaque colonne : { possible, detaille } (src/vue.js, bascules), mémorisé par état.
   basculesColonnes() {
     const S = this.state, M = this.props.modele;
-    const cle = JSON.stringify([S.year, S.perimetre, S.detail, S.entite, S.isoler, S.detailler, S.modes, S.secteurs, S.activeFin, S.activeOff, S.activeGroup]);
+    const cle = JSON.stringify([S.year, S.perimetre, S.detail, S.entite, S.isoler, S.detailler, S.modes, S.secteurs, S.activeFin, S.activeOff, S.activeGroup, S.filtresVue]);
     if (!this.cacheBascules || this.cacheBascules.cle !== cle) this.cacheBascules = { cle, r: bascules(M, S) };
     return this.cacheBascules.r;
   }

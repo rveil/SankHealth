@@ -259,7 +259,7 @@ export function creerNiveaux(donnees, M) {
     if (FIN && FIN.estNoeud(id)) return FIN.libelleDe(id);
     const x = [...M.FINANCEURS, ...M.FIN_DETAIL, ...M.AGG_ACTEURS, ...M.ACTEURS, ...M.AGG_DEST, ...M.DESTINATIONS].find(n => n.id === id);
     if (x) return x.label;
-    // famille d'offreurs (version 0.90 : elle a ses modes de paiement)
+    // famille d'offreurs (version 0.90 : elle a ses modes de financement)
     const f = (((donnees.nomenclature || {}).familles_offreurs || {}).familles || []).find(y => y.id === id);
     return f ? f.libelle : id;
   };

@@ -302,7 +302,7 @@ test('navigateur : aucun montant sans son libellé ; flux colorés par grand pos
       assert.match(await page.locator('#hf-panneau-legende [data-legende="flux"]').textContent(), /grand poste/);
       await page.locator('[data-bande="legende"]').click();
       assert.equal((await page.locator('[data-filtre="flux"] .hf-filtre-valeur').textContent()).trim(), 'Grand poste', 'menu « Flux » : « Grand poste » par défaut');
-      assert.ok(await page.locator('.hf-filtres-note').isVisible(), 'pas de filtre dans la vue Pathologies : la barre le dit');
+      assert.equal(await page.locator('#hf-filtres .hf-filtre-menu').count(), 2, 'deux menus : pathologies et postes (version 0.91)');
       // version 0.80.0 : seul le titre des groupes a un niveau plus fin (sous-groupes)
       assert.equal(await page.locator('[data-bascule="fin"][role="button"]').count(), 1, 'groupes → sous-groupes');
       for (const cle of ['off', 'dest']) assert.equal(await page.locator(`[data-bascule="${cle}"][role="button"]`).count(), 0, 'grands postes et postes : titres simples');

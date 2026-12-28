@@ -21,9 +21,9 @@ export const TYPES = [
   { id: 'pathologies', libelle: 'Pathologies (dépenses remboursées par pathologie)' },
   { id: 'financeurs', libelle: 'Financeurs' },
   { id: 'offreurs', libelle: 'Offreurs de soins et postes de dépenses' },
-  { id: 'modes', libelle: 'Modes de paiement (forfaits, contrats, exercice coordonné…)' },
+  { id: 'modes', libelle: 'Modes de financement (forfaits, contrats, exercice coordonné…)' },
   { id: 'professions', libelle: 'Métiers' },
-  { id: 'etablissements', libelle: 'Établissements (secteurs, activités, règles de paiement)' },
+  { id: 'etablissements', libelle: 'Établissements (secteurs, activités, modes de financement)' },
   { id: 'intermediaires', libelle: 'Intermédiaires' },
   { id: 'destinations', libelle: 'Destinations (emploi des ressources)' },
   { id: 'organismes', libelle: 'Organismes (régimes, caisses, complémentaires, établissements)' },
@@ -89,7 +89,7 @@ export function indexDesEntites(modele, donnees, annee) {
     }
   }
 
-  // Financement des établissements (version 0.90) : le périmètre, puis ses secteurs, activités et règles de paiement
+  // Financement des établissements (version 0.90) : le périmètre, puis ses secteurs, activités et modes de financement
   const ET = modele.ETABLISSEMENTS;
   if (ET) {
     const P = modele.PERIMETRES.etablissements, tot = ET.total(annee), partLibelle = PART_ETABLISSEMENTS, id0 = PREFIXE_PERIMETRE + 'etablissements';
@@ -189,8 +189,8 @@ export function indexDesEntites(modele, donnees, annee) {
     }
   }
 
-  // Modes de paiement (version 0.15.0) : sous leur offreur, qui s'ouvre
-  // zoomé par mode de paiement ; chaque mode y est sélectionné
+  // Modes de financement (version 0.15.0) : sous leur offreur, qui s'ouvre
+  // zoomé par mode de financement ; chaque mode y est sélectionné
   const MO = modele.MODES;
   // groupes communs (établissements, hôpitaux publics ; version 0.90) en tête
   const nomme = id => { const f = familleOffreurs(modele, id); return f ? { label: f.libelle, value: f.blocs.reduce((t, b) => t + (agr.nodes[b] ? agr.nodes[b].value : 0), 0) } : null; };

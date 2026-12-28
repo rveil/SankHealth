@@ -70,7 +70,7 @@ export function feuillesClasseur({ graphe, modele, donnees, annee, perimetre, fi
   };
   const lignesNoeuds = [['Identifiant', 'Libellé', 'Colonne', 'Montant (Md€)', 'Année', 'Périmètre', 'Statut', 'Contrôlé le', 'Sources', ...enteteCmp, ...enteteVote]];
   for (const n of noeuds) {
-    lignesNoeuds.push([n.id, n.label, (n.kind === 'mode' && graphe.titreModes) || colonneDe(n.col, perimetre), arrondi(n.value), annee, libPerimetre, statutDe(n.prov), controleDe(n.prov), sources(n).join(' ; '), ...valeursCmp(c && c.noeuds[n.id], n.kind === 'ecart' ? '' : null), ...valeursVote(n)]);
+    lignesNoeuds.push([n.id, n.label, colonneDe(n.col, perimetre), arrondi(n.value), annee, libPerimetre, statutDe(n.prov), controleDe(n.prov), sources(n).join(' ; '), ...valeursCmp(c && c.noeuds[n.id], n.kind === 'ecart' ? '' : null), ...valeursVote(n)]);
   }
   // onglet « ONDAM voté » (vue ONDAM) : total et sous-objectifs, toutes les années
   const lignesVote = [['Année', 'Identifiant', 'Libellé', 'ONDAM voté (Md€)', 'Loi (voté)', 'ONDAM rectifié (Md€)', 'Loi (rectifié)', 'ONDAM réalisé (Md€)', 'Écart réalisé − voté (Md€)', 'Écart réalisé − voté (%)', 'Écart réalisé − rectifié (Md€)', 'Écart réalisé − rectifié (%)', 'Précaution', 'Sources']];
@@ -95,7 +95,7 @@ export function feuillesClasseur({ graphe, modele, donnees, annee, perimetre, fi
   const lignesSeries = [['Identifiant', 'Libellé', 'Colonne', ...annees.map(a => `Montant ${libAnnee(a)} (Md€)`), ...annees.map(a => `Statut ${a}`), 'Sources']];
   for (const n of noeuds) {
     const par = annees.map(a => (graphes[a] && graphes[a].nodes[n.id]) || null);
-    lignesSeries.push([n.id, n.label, (n.kind === 'mode' && graphe.titreModes) || colonneDe(n.col, perimetre), ...par.map(x => (x ? arrondi(x.value) : null)), ...par.map(x => (x ? statutDe(x.prov) : '')), sources(n).join(' ; ')]);
+    lignesSeries.push([n.id, n.label, colonneDe(n.col, perimetre), ...par.map(x => (x ? arrondi(x.value) : null)), ...par.map(x => (x ? statutDe(x.prov) : '')), sources(n).join(' ; ')]);
   }
   // repère d'inflation (version 0.64.0) : indice des prix à la consommation, une valeur par année,
   // en dernière ligne (même colonnes d'années) ; ce n'est pas un montant de la vue

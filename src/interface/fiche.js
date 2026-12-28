@@ -20,7 +20,7 @@ import { estPerimetre, PREFIXE_PERIMETRE, evolution, evolutionMontree, rang, par
 import { LIBELLES_STATUT } from '../statut.js';
 import { texteDuNoeud } from '../fiches.js';
 import { ficheMetier } from '../professions-vue.js';
-import { optionsDeLaVue } from '../vue.js';
+import { optionsDeLaVue, noeudsDeLEntite } from '../vue.js';
 import { estFamilleOffreurs, familleOffreurs, regrouperEnFamilles } from '../familles-offreurs.js';
 import { effectifsNoeud, remunerationsClinique } from '../effectifs.js';
 import { EncartChamp } from './encart-champ.js';
@@ -35,12 +35,13 @@ import { SituationFinanciere } from './situation-financiere.js';
 import { Panneau } from './panneau.js';
 import { PRORATA } from '../filtres.js';
 import { encreSur } from './contraste.js';
-import { titreDesModes, zoomUtile } from '../navigation.js';
+import { zoomUtile } from '../navigation.js';
 import { estOrganisme, decomposerEntite, idEntiteOrganisme } from '../organismes.js';
 import { ParOrganisme, BlocOrganisme, contenuFicheOrganisme } from './organismes.js';
 import { verificationsDuBloc, regrouperVerifications } from '../sources-methodes.js';
 import { ecartsDuBloc } from '../ecarts.js';
 import { Courbe } from './courbe.js';
+import { rupturesDe } from '../ruptures.js';
 import { indicesPrix } from '../inflation.js';
 import { Croissance, PrixVolume, StructureFinancement } from './evolution.js';
 import { evolutionDeLaFiche, statutDeLaSerie } from '../evolution.js';
@@ -67,7 +68,7 @@ export function dePerimetre(libelle) {
   // total du diagramme, celui des rémunérations ; la part de la CSBM vient en seconde ligne
   if (libelle === 'Professions' || libelle === 'Professionnels') return 'des rémunérations';
   if (libelle === 'Établissements') return 'des établissements';
-  return /^[AEIOUYÉ]/i.test(libelle) ? `de l'${libelle}` : `de la ${libelle}`;
+  return /^[AEIOUYÉ]/i.test(libelle) ? `de l’${libelle}` : `de la ${libelle}`;
 }
 
 // Contenu de la fiche du nœud id dans le graphe affiché.
@@ -141,10 +142,10 @@ export function contenuFiche(app, id) {
   // composante d'un financeur (régime, AME, famille de complémentaires…)
   const finInfo = financeurDuNoeud(app, n);
   if (finInfo) { nature = finInfo.nature; role = finInfo.role; }
-  // mode de paiement (colonne des modes de la vue isolée d'un offreur)
+  // mode de financement (colonne des modes de la vue isolée d'un offreur)
   const modeInfo = modeDuNoeud(app, n);
   if (modeInfo) nature = modeInfo.nature;
-  // offreur : ses modes de paiement de l'année, ou la lacune qui en tient lieu
+  // offreur : ses modes de financement de l'année, ou la lacune qui en tient lieu
   const modes = modeInfo ? null : modesDeLOffreur(app, n.id);
   // médecins libéraux par secteur conventionnel (version 0.53.0) : bande, ou bloc ventilable
   const secteurs = secteursDuNoeud(app, n);
@@ -173,6 +174,7 @@ export function contenuFiche(app, id) {
     montant: fmt(n.value), montantLibelle,
     // Fourchette d'une estimation, quand les profils d'emploi en donnent une.
     fourchette: n.fourchette ? 'Estimation : ' + fmtFourchette(n.fourchette) : null,
+    vueFiltree: filtree ? null : partDansLaVue(app, id, n.value),
     part: pct(n.value, g.totalPerimetre != null ? g.totalPerimetre : g.total), partLibelle,
     // onglet « Effectifs » (version 0.75.0, lot 5 ; étendu en 0.78.0) : offreurs de soins en CSBM, DCSi et ONDAM,
     // offreurs et métiers de la vue « Professions », là où une source publique proche existe
@@ -325,18 +327,18 @@ function financeurDuNoeud(app, n) {
   };
 }
 
-// Mode de paiement (src/remunerations.js) : nature et méthode ; null pour un autre nœud.
+// Mode de financement (src/remunerations.js) : nature et méthode ; null pour un autre nœud.
 function modeDuNoeud(app, n) {
   const { modele } = app.props, MO = modele.MODES;
   if (!MO || !MO.estMode(n.id)) return null;
   const m = MO.mode(n.id), parent = modele.NIVEAUX ? modele.NIVEAUX.libelleDe(m.parent) : m.parent;
   return {
-    nature: `${titreDesModes(modele, m.parent).singulier} · ${parent}`,
+    nature: `Mode de financement · ${parent}`,
     methode: m.financement.methode + ` Référence : ${m.financement.reference}`,
   };
 }
 
-// Modes de paiement d'un offreur (ou d'une famille d'un seul offreur) pour
+// Modes de financement d'un offreur (ou d'une famille d'un seul offreur) pour
 // l'année : { lignes, total, source } ; ou { lacune } ; null si sans objet.
 function modesDeLOffreur(app, id) {
   const { modele } = app.props, S = app.state, MO = modele.MODES;
@@ -349,9 +351,9 @@ function modesDeLOffreur(app, id) {
   const total = liste.reduce((s, m) => s + m.valeur, 0);
   // écart de champ (hôpitaux publics et ESPIC : structure ex-DG tirée de l'ONDAM)
   const g = MO.groupe(o), e = g && g.ecart_champ;
-  const ecart = e ? `Écart de champ (${e.annee}) : ${fmt(e.valeurs.source)} de financements de l’Assurance maladie au secteur ex-DG dans le champ de l’ONDAM (annexe 6 du PLFSS 2026, cliniques déduites), contre ${fmt(e.valeurs.noeud)} de financement par la Sécurité sociale des hôpitaux publics et des ESPIC dans les comptes de la santé, soit ${fmtEcart(e.valeurs.ecart)} ; l’écart est affiché, non réparti : seules les parts des modes sont appliquées.${e.explication ? ' ' + e.explication.methode : ''}` : null;
+  const ecart = e ? `Écart de champ (${e.annee}) : ${fmt(e.valeurs.source)} de financements de l’Assurance maladie au secteur ex-DG dans le champ de l’ONDAM (PLACSS 2025, annexe 3, et PLFSS 2026, annexe 6, cliniques déduites), contre ${fmt(e.valeurs.noeud)} de financement par la Sécurité sociale des hôpitaux publics et des ESPIC dans les comptes de la santé, soit ${fmtEcart(e.valeurs.ecart)} ; l’écart est affiché, non réparti : seules les parts des modes sont appliquées.${e.explication ? ' ' + e.explication.methode : ''}` : null;
   return {
-    offreur: o, titre: titreDesModes(modele, o).titre, total, source: liste[0].source, ecart, libelleGroupe: g.libelle,
+    offreur: o, total, source: liste[0].source, ecart, libelleGroupe: g.libelle,
     lignes: liste.filter(m => m.valeur > 1e-9).map(m => ({ id: m.id, libelle: m.libelle, valeur: m.valeur < 0.1 ? fmtPrecis(m.valeur) : fmt(m.valeur), part: pct(m.valeur, total), statut: m.prov.statut, coordonne: !!m.exercice_coordonne })),
   };
 }
@@ -426,18 +428,31 @@ function ficheDuPerimetre(app, p) {
 // src/pathologies-vue.js, couleurs des lignes prises aux nœuds.
 function fichePathologie(app, id) {
   const { modele, donnees } = app.props, S = app.state, V = modele.PATHOLOGIES;
-  const n = (app.graph && app.graph.nodes[id]) || V.noeudDe(id, S.year);
+  const n0 = V.noeudDe(id, S.year), n = (app.graph && app.graph.nodes[id]) || n0;
   const f = contenuFichePathologie(modele, donnees, id, S.year, app.nodeColor(n));
   if (!f) return null;
   const couleurDe = x => (x ? app.nodeColor((app.graph && app.graph.nodes[x]) || V.noeudDe(x, S.year)) : '#999');
-  return { ...f, flux: f.flux.map(l => ({ ...l, couleur: couleurDe(l.id) })) };
+  return { ...f, vueFiltree: montantFiltre(app, id, n0.value), flux: f.flux.map(l => ({ ...l, couleur: couleurDe(l.id) })) };
+}
+// Fiches des vues à part (version 0.91) : elles décrivent le bloc entier ; avec un filtre, son montant dans la vue, s'il diffère.
+// Bloc entier dont la vue filtrée ne montre que les composantes (famille, financeur composé…) : leur somme.
+function partDansLaVue(app, id, entier) {
+  const v = app.vue, f = v && v.filtres;
+  if (!f || !(f.financeur || f.offreur || f.destination) || !app.graph) return null;
+  const m = noeudsDeLEntite(app.props.modele, app.graph, id).reduce((t, x) => t + ((app.graph.nodes[x] || {}).value || 0), 0);
+  return m > 1e-9 && Math.abs(m - entier) > 1e-6 ? `Dans la vue filtrée\u00a0: ${fmt(m)}` : null;
+}
+function montantFiltre(app, id, entier) {
+  const n = app.vue && app.vue.filtres.vue.length && app.graph && app.graph.nodes[id];
+  return n && Math.abs(n.value - entier) > 1e-6 ? `Dans la vue filtrée\u00a0: ${fmt(n.value)}` : null;
 }
 
 // Fiche d'un bloc du périmètre « Établissements » : contenu de src/etablissements-vue.js, couleurs du dessin.
 function ficheEtablissements(app, id) {
   const { modele, donnees } = app.props, S = app.state, E = modele.ETABLISSEMENTS;
   const couleurDe = x => { const n = (app.graph && app.graph.nodes[x]) || E.noeudDe(x, S.year); return n ? app.nodeColor(n) : '#999'; };
-  return contenuFicheEtablissements(modele, donnees, id, S.year, couleurDe);
+  const f = contenuFicheEtablissements(modele, donnees, id, S.year, couleurDe), n0 = E.noeudDe(id, S.year);
+  return f && { ...f, vueFiltree: montantFiltre(app, id, n0.value) };
 }
 
 function gabaritPerimetre(perim, Y, annee, modele) {
@@ -470,6 +485,8 @@ function mettreEnForme(app, x) {
       statut: v.prov.statut, serie: ev.serie, statutSerie: statutDeLaSerie(ev.serie),
       // repère d'inflation (version 0.64.0) : la série est en euros courants
       indices: indicesPrix(app.props.donnees),
+      // ruptures de série connues (version 0.91)
+      ruptures: rupturesDe(modele, app.props.donnees, x.idEntite),
       // revalorisations tarifaires datées (version 0.67.0)
       reperes: amontCsbm(S.perimetre) || S.perimetre === 'dcsi' ? parAnnee(revalorisationsDe(app.props.donnees, modele, x.idEntite)) : null,
     });
@@ -774,7 +791,8 @@ export function Fiche({ fiche, fermer, app, filtre = null, repliee = false, depl
         </div>
         <div class="chiffres">
           <div><div class="chiffre-libelle">${fiche.montantLibelle}</div><div class="chiffre montant hf-num">${fiche.montant}</div>
-            ${fiche.fourchette ? html`<div class="chiffre-fourchette hf-num">${fiche.fourchette}</div>` : null}</div>
+            ${fiche.fourchette ? html`<div class="chiffre-fourchette hf-num">${fiche.fourchette}</div>` : null}
+            ${fiche.vueFiltree ? html`<div class="chiffre-fourchette hf-num" data-vue-filtree="">${fiche.vueFiltree}</div>` : null}</div>
           <div><div class="chiffre-libelle">${fiche.partLibelle}</div><div class="chiffre hf-num">${fiche.part}</div>
             ${fiche.partCsbm ? html`<div class="chiffre-fourchette hf-num" data-part-csbm="">${fiche.partCsbm}</div>` : null}</div>
         </div>
@@ -807,9 +825,10 @@ function LignesPerspective({ lignes }) {
       <dt>${l.libelle}</dt>
       <dd>
         ${l.encart ? html`<${EncartChamp} encarts=${[l.encart]} />` : null}
-        ${l.serie ? html`<${Courbe} serie=${l.serie} statut=${l.statutSerie} indices=${l.indices} reperes=${l.reperes} />` : null}
+        ${l.serie ? html`<${Courbe} serie=${l.serie} statut=${l.statutSerie} indices=${l.indices} reperes=${l.reperes} ruptures=${l.ruptures} />` : null}
         <span class="hf-num">${l.texte}</span> ${pastille(l.statut)}
         ${l.note ? html`<div class="hf-perspective-note">${l.note}</div>` : null}
+        ${l.ruptures && l.ruptures.length ? html`<div class="hf-perspective-note" data-rupture-note>${l.ruptures.map(r => r.texte).join(' ')}</div>` : null}
       </dd>
     </div>`)}
   </dl>`;
@@ -980,14 +999,14 @@ export function Effectifs({ e, sources }) {
   </div>`;
 }
 
-// Rubrique « Modes de paiement » de la fiche d'un offreur.
+// Rubrique « Modes de financement » de la fiche d'un offreur.
 function ModesRemuneration({ m, app }) {
   if (m.lacune) return html`<div class="hf-modes">
-    <div class="rubrique">Modes de paiement</div>
+    <div class="rubrique">Modes de financement</div>
     <p class="hf-perspective-note">Non ventilés dans les sources consultées. ${m.lacune}</p>
   </div>`;
   return html`<div class="hf-modes">
-    <div class="rubrique">${m.titre} · ${app.state.year}</div>
+    <div class="rubrique">Modes de financement · ${app.state.year}</div>
     ${m.ecart ? html`<p class="hf-perspective-note">${m.ecart}</p>` : null}
     <div class="flux">
       ${m.lignes.map((l, i) => html`<div class=${'flux-ligne' + (i >= 3 ? ' hf-impression-masque' : '')} data-mode=${l.id}>

@@ -348,7 +348,7 @@
       "edition": "Septembre 2025",
       "url": "https://www.igas.gouv.fr/sites/igas/files/2025-12/Sitiuation_financi%C3%A8re_des_h%C3%B4pitaux%20publics%2C_renforcer_l%27efficience_par_une_int%C3%A9gration_territoriale_%28Igas-IGF%29.pdf",
       "date_consultation": "2026-12-12",
-      "note": "Annexe I, tableau 9 « Détail des charges des établissements publics de santé sur la période 2019-2023 » (Diamant, cube DGFiP), p. 121 et 122 du PDF : comptes 6021, 6022, 6066 et 6071 (achats) ; 631, 633 et 63 (impôts et taxes) et total des charges, en 2023 ; relus sur le PDF le 12 décembre 2026. Extrait dans sources/igas/ (voir LISEZMOI). Licence Etalab 2.0 (pied de page du site)."
+      "note": "Annexe I, tableau 9 « Détail des charges des établissements publics de santé sur la période 2019-2023 » (Diamant, cube DGFiP), p. 121 et 122 du PDF : comptes 6021, 6022, 6066 et 6071 (achats) ; 631, 633 et 63 (impôts et taxes) et total des charges, en 2023 ; relus sur le PDF le 12 décembre 2026. Tableau 8, p. 116 du PDF : produits par compte en 2021 et en 2023 (évolution des financements des hôpitaux publics ; lu le 28 décembre 2026). Extraits dans sources/igas/ (voir LISEZMOI). Licence Etalab 2.0 (pied de page du site)."
     },
     "igas_igf_2024_dm": {
       "libelle": "IGAS-IGF — Revue de dépenses : les dispositifs médicaux (mars 2024)",
@@ -1109,9 +1109,27 @@
       "titre": "Les dépenses de santé en 2025 — Résultats des comptes de la santé — Édition 2026 (Panoramas de la DREES)",
       "edition": "Édition 2026, parue le 1er octobre 2026 (PDF de 265 pages, créé le 30 septembre 2026)",
       "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-09/Les%20d%C3%A9penses%20de%20sant%C3%A9%20en%202025_1.pdf",
-      "date_consultation": "2026-12-20",
-      "consultations": ["2026-12-07", "2026-12-08", "2026-12-20"],
-      "note": "Décomposition de chaque offreur par mode de paiement : fiches 9, 11 à 16 et 18 à 21 (tableaux cités par chaque valeur, numéros de page du PDF de l’ouvrage). Extrait des pages dans sources/drees-fiches/cns-2026-ouvrage-remunerations-extrait.txt (voir LISEZMOI). Licence Ouverte 2.0 (Etalab)."
+      "date_consultation": "2026-12-28",
+      "consultations": ["2026-12-07", "2026-12-08", "2026-12-20", "2026-12-28"],
+      "note": "Décomposition de chaque offreur par mode de financement : fiches 9, 11 à 16 et 18 à 21 (tableaux cités par chaque valeur, numéros de page du PDF de l’ouvrage). Extrait des pages dans sources/drees-fiches/cns-2026-ouvrage-remunerations-extrait.txt (voir LISEZMOI). Licence Ouverte 2.0 (Etalab)."
+    },
+    "plfss_2025_annexe6": {
+      "libelle": "PLFSS 2025, annexe 6 — Situation financière des établissements de santé et des établissements médico-sociaux",
+      "organisme": "Direction de la sécurité sociale et direction générale de l’offre de soins (annexes du PLFSS)",
+      "titre": "Projet de loi de financement de la sécurité sociale pour 2025, annexe 6 : situation financière des établissements de santé et des établissements médico-sociaux financés par les régimes obligatoires de base de la sécurité sociale",
+      "edition": "PLFSS 2025, octobre 2024 (PDF du 16 octobre 2024, 92 pages) ; financements 2023 par compartiment et par région",
+      "url": "https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/PLFSS/2025/PLFSS2025-Annexe06.pdf",
+      "date_consultation": "2026-12-28",
+      "note": "Financements 2023 des activités de MCO et d’HAD, de réadaptation et de psychiatrie, ligne « Total » (p. 16, 19 et 21 du PDF), tous secteurs confondus. Extrait dans sources/plfss/ (voir LISEZMOI). Document public sans licence relevée, repris avec citation de la source."
+    },
+    "placss_2025_annexe3": {
+      "libelle": "PLACSS 2025, annexe 3 — ONDAM et dépenses de santé",
+      "organisme": "Direction de la sécurité sociale et direction générale de l’offre de soins (annexes du PLFSS)",
+      "titre": "Projet de loi d’approbation des comptes de la sécurité sociale 2025, annexe 3 : objectif national de dépenses d’assurance maladie (ONDAM) et dépenses de santé",
+      "edition": "mai 2026",
+      "url": "https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1112982/file/x.pdf",
+      "date_consultation": "2026-12-28",
+      "note": "Tableau 7, p. 14 du PDF : dépenses des établissements de santé par secteur tarifaire (constat provisoire 2025, évolution à périmètre constant depuis 2024). Extrait dans sources/plfss/ (voir LISEZMOI). Document public sans licence relevée, repris avec citation de la source."
     },
     "plfss_2026_annexe6": {
       "libelle": "PLFSS 2026, annexe 6 — Situation financière des établissements de santé et des établissements médico-sociaux",
@@ -1129,7 +1147,7 @@
       "edition": "PLFSS 2027, octobre 2026 (PDF du 9 octobre 2026, 87 pages) ; financements 2025 par compartiment et par région",
       "url": "https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/PLFSS/2027/PLFSS2027-Annexe6-vdef.pdf",
       "date_consultation": "2026-12-07",
-      "note": "Tableaux « Financements 2025 » (p. 19 et 20 du PDF, en image) consultés, non repris : ils changent de champ sans le dire (séjours, produits en sus et séjours SMR en baisse de 16 à 19 %, dotations en hausse d’environ 3 %). Seule la dotation socle des MERRI de 2024 est reprise, du classeur de données publié avec l’annexe (feuille « Détail des MIG »). Pages et extrait conservés dans sources/plfss/ (voir LISEZMOI)."
+      "note": "Dotations et actes externes de 2025 lus sur les tableaux « Financements 2025 » (p. 19 et 20 du PDF, en image). Les colonnes des séjours et des produits en sus ne portent que sur le secteur ex-DG (déduction, voir LISEZMOI) : le constat de l’annexe 3 du PLACSS 2025 leur est préféré. Dotation socle des MERRI de 2024 : classeur de données publié avec l’annexe (feuille « Détail des MIG »). Pages et extrait conservés dans sources/plfss/ (voir LISEZMOI)."
     },
     "ccomptes_2017_chu": {
       "libelle": "Cour des comptes — Le rôle des CHU dans l’enseignement supérieur et la recherche médicale (2017)",

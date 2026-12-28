@@ -29,7 +29,7 @@ export function BarreOutils({ app, filtres, dePerim }) {
     </div>
     <${SectionFiltrer} app=${app} filtres=${filtres} />
     <${FiltresActifs} app=${app} filtres=${filtres} dePerim=${dePerim} puces=${false} />
-    <${Annees} app=${app} />
+    <${Annees} app=${app} dePerim=${dePerim} />
     ${S.presentation ? html`<button type="button" class="hf-outil hf-presentation" aria-pressed="true" onClick=${() => app.basculerPresentation(false)}>Quitter le plein écran</button>` : null}
   </div>`;
 }

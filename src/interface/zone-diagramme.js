@@ -13,11 +13,10 @@ import { fmt, pct, fmtEcart, pctEcart } from '../format.js';
 import { gabarit } from '../donnees.js';
 import { LIBELLES_STATUT } from '../statut.js';
 import { legendeDeLaVue } from '../legende.js';
-import { blocSelectionne, cheminAffiche, zoomUtile, secteursProposes } from '../navigation.js';
+import { blocSelectionne, cheminAffiche, zoomUtile, secteursProposes, retraitFiltre, SANS_FILTRES } from '../navigation.js';
 import { secteursActifs } from '../etat.js';
-import { libelleFiltres, libelleNoeudFiltre, libelleCourtFiltre, ARTICLES_PERIMETRES } from '../vue.js';
+import { libelleFiltres, libelleNoeudFiltre, libelleCourtFiltre, statutVueFiltree, ARTICLES_PERIMETRES } from '../vue.js';
 import { titreFiltre } from './filtres-barre.js';
-import { CHAMP_FILTRE } from '../niveaux-colonnes.js';
 import { PRORATA } from '../filtres.js';
 import { limitesComparaison, ondamConstantCompare } from '../comparaison.js';
 import { OPACITE as OPACITE_ECART, libellesEcart, typeReference, ORDRE_LEGENDE, SEUILS_POINTS } from '../differentiel.js';
@@ -65,21 +64,22 @@ export function SousTitrePerimetre({ app, bandeau }) {
 // quand les commandes sont masquées.
 export function FiltresActifs({ app, filtres, dePerim, puces = true }) {
   const S = app.state, M = app.props.modele, vue = app.vue, g = app.graph;
-  const ids = filtres ? [['fin', filtres.financeur], ['off', filtres.offreur], ['dest', filtres.destination]].filter(([, id]) => id) : [];
+  const ids = filtres ? [['fin', filtres.financeur], ['off', filtres.offreur], ['dest', filtres.destination], ...filtres.vue.map(f => [f.cle, f.id, f.titre])].filter(([, id]) => id) : [];
   if (!(vue && vue.filtre && ids.length)) return null;
-  const aval = vue.graphe.links.some(l => l.part < 1 - 1e-9);
+  const statut = statutVueFiltree(vue);
   const libLong = libelleFiltres(M, { ...filtres, entite: null });
   // forme longue « Vue filtrée : 33 Md€, soit 13,0 % de la CSBM » ; forme courte
   // « 33 Md€ · 13,0 % de la CSBM » sous 1 280 px (dénominateur toujours explicite)
   const total = fmt(g ? g.total : 0), part = pct(g ? g.total : 0, g ? g.totalPerimetre : 1);
   return html`<div class="hf-filtre hf-filtres-actifs" role="status" data-nb-filtres=${ids.length}>
-    <span class="hf-filtre-resume" title=${`Vue filtrée : ${total}, soit ${part} ${dePerim} ${app.anneeVue()}`}><strong class="hf-filtre-long">Vue filtrée</strong><span class="hf-invisible"> (${libLong})</span><span class="hf-filtre-long"> : </span><span class="hf-num">${total}</span><span class="hf-filtre-long">, soit </span><span class="hf-filtre-court" aria-hidden="true"> · </span><span class="hf-filtre-part"><span class="hf-num">${part}</span> ${dePerim}<span class="hf-invisible"> ${app.anneeVue()}</span></span>${aval ? html` <span class="hf-statut calcule hf-filtre-statut" title=${PRORATA}>Calculé</span>` : null}</span>
+    <span class="hf-filtre-resume" title=${`Vue filtrée : ${total}, soit ${part} ${dePerim} ${app.anneeVue()}`}><strong class="hf-filtre-long">Vue filtrée</strong><span class="hf-invisible"> (${libLong})</span><span class="hf-filtre-long"> : </span><span class="hf-num">${total}</span><span class="hf-filtre-long">, soit </span><span class="hf-filtre-court" aria-hidden="true"> · </span><span class="hf-filtre-part"><span class="hf-num">${part}</span> ${dePerim}<span class="hf-invisible"> ${app.anneeVue()}</span></span>${statut ? html` <span class=${'hf-statut hf-filtre-statut ' + statut} title=${S.perimetre !== 'csbm' ? null : statut === 'officiel' ? 'Montant publié. Colonnes suivantes\u00a0: ' + PRORATA.charAt(0).toLowerCase() + PRORATA.slice(1) : PRORATA}>${LIBELLES_STATUT[statut]}</span>` : null}</span>
+    ${ids.length > 1 ? html`<button type="button" class="hf-lien hf-filtres-effacer" onClick=${() => app.setState({ ...SANS_FILTRES, hoverNode: null })}>Tout retirer</button>` : null}
     ${puces ? html`<ul class="hf-puces-filtres" aria-label="Filtres actifs">
-      ${ids.map(([cle, id]) => {
+      ${ids.map(([cle, id, titreVue]) => {
         // libellé court dans la puce ; le libellé complet au survol et pour les lecteurs d'écran
-        const lib = libelleNoeudFiltre(M, id), court = libelleCourtFiltre(M, id), titre = titreFiltre(cle, S.perimetre);
+        const lib = libelleNoeudFiltre(M, id), court = libelleCourtFiltre(M, id), titre = titreVue || titreFiltre(cle, S.perimetre);
         return html`<li key=${cle}><span class="hf-puce-filtre" data-puce-filtre=${cle} title=${`${titre} : ${lib}`}><span class="hf-invisible">${titre} : </span>${court !== lib ? html`<span aria-hidden="true">${court}</span><span class="hf-invisible">${lib}</span>` : lib}<button type="button" class="hf-puce-retirer" aria-label=${`Retirer le filtre ${titre} : ${lib}`} title="Retirer ce filtre"
-          onClick=${() => app.setState({ [CHAMP_FILTRE[cle]]: null, hoverNode: null })}>×</button></span></li>`;
+          onClick=${() => app.setState({ ...retraitFiltre(S, cle), hoverNode: null })}>×</button></span></li>`;
       })}
     </ul>` : null}
   </div>`;
@@ -128,7 +128,7 @@ export function BandeauComparaison({ app }) {
     <button type="button" class="hf-lien hf-limites-bouton" aria-expanded=${S.limitesComparaison ? 'true' : 'false'} aria-controls="hf-comparaison-limites"
       onClick=${() => app.setState({ limitesComparaison: !S.limitesComparaison })}>Limites <span aria-hidden="true">${S.limitesComparaison ? '▾' : '▸'}</span></button>
     <span class=${'hf-comparaison-limites' + (S.limitesComparaison ? ' ouvert' : '')} id="hf-comparaison-limites">${k ? html` entre constats\u00a0; <span data-ondam-constant="">à périmètre constant (taux officiels de la Commission des comptes)\u00a0: <span class="hf-num">${pctEcart(k.pct)}</span> <span class=${'hf-statut ' + k.prov.statut}>${LIBELLES_STATUT[k.prov.statut]}</span></span>` : null} ; écart de chaque nœud entre parenthèses, dans le tableau des flux, la fiche et l’export CSV.
-    <span class="hf-statut calcule">Calculé</span> ${pathos ? `Écarts en euros courants (sans correction de l’inflation) entre ${app.comparaison.annee} et ${app.anneeVue()}, série d’une même version de la cartographie des pathologies.` : S.perimetre === 'etablissements' ? `Écarts en euros courants entre ${app.comparaison.annee} et ${app.anneeVue()}, série des comptes de la santé (DREES). La structure du secteur ex-DG est celle de 2024 pour toutes les années : ses activités et ses règles y évoluent presque comme son total.` : limitesComparaison(M, D, app.comparaison, S.year)}</span>
+    <span class="hf-statut calcule">Calculé</span> ${pathos ? `Écarts en euros courants (sans correction de l’inflation) entre ${app.comparaison.annee} et ${app.anneeVue()}, série d’une même version de la cartographie des pathologies.` : S.perimetre === 'etablissements' ? `Écarts en euros courants entre ${app.comparaison.annee} et ${app.anneeVue()}, série des comptes de la santé (DREES). La structure du secteur ex-DG est estimée d’après des sources qui changent d’une année à l’autre (celle de 2022 est la moyenne de 2021 et de 2023) : une petite variation d’une activité ou d’un mode peut en venir.` : limitesComparaison(M, D, app.comparaison, S.year)}</span>
     <div class="hf-legende-ecart" role="group" aria-label=${`Couleur des flux : écart de croissance annuelle avec ${app.comparaison.reference.nom.le}, depuis ${app.comparaison.annee}`}>
       <${EchelleEcart} app=${app} />
       <span class="hf-legende-reperes">
@@ -223,6 +223,7 @@ export function Scene({ app, diagramme, fiche, filtreFiche, ficheRepliee, dePeri
     <div class="hf-dessin">
     <div class="hf-diagramme" id="hf-diagramme" tabindex="-1" ref=${app.refConteneur} onPointerDownCapture=${app.onPointerCapture} style=${{ '--rapport': `${app.taille().W} / ${app.taille().H}` }}>
       ${diagramme}
+      ${g && g.filtre && !Object.keys(g.nodes).length ? html`<p class="hf-vue-vide" role="status">Aucun montant pour cette combinaison de filtres.</p>` : null}
       ${(() => { const t = app.taille(); return t.Vw < t.W - 1 && S.px === 0 && S.py === 0 && S.z === 1 && !S.integre && !S.impression ? html`<p class="hf-indice-glisser" aria-hidden="true">Faites glisser pour voir la suite du diagramme →</p>` : null; })()}
     </div>
     ${!S.integre && !S.impression ? html`<div class="hf-zoom-flottant" role="toolbar" aria-label="Diffuser, afficher et naviguer" aria-orientation="vertical" hidden=${tableau}>
@@ -303,7 +304,7 @@ const CONSIGNES = {
   dcsi: 'qui paie → quels postes de dépense',
   ondam: 'qui paie → quels sous-objectifs et postes',
   pathologies: 'pathologies → grands postes → postes de soins',
-  etablissements: 'qui paie → quel secteur → quelle activité → quelle règle',
+  etablissements: 'qui paie → quel secteur → quelle activité → quel mode',
   professions: 'qui paie → où et comment ils exercent → quel métier',
 };
 const NB = '\u00a0';

@@ -62,14 +62,14 @@ const libelleDe = (liste, i) => { const e = (liste || [])[+i]; return e && e.lib
 export const DESCRIPTEURS = {
   agregats: p => (p[1] === 'annees' ? { libelle: LIBELLES_AGREGATS[p[3]] || humaniser(p[3]), annee: p[2] } : null),
   consommation: (p, donnees) => {
-    // modes de paiement (version 0.15.0) : modes_remuneration.groupes.<g>.modes.<m>.financement
+    // modes de financement (version 0.15.0) : modes_remuneration.groupes.<g>.modes.<m>.financement
     if (p[1] === 'modes_remuneration' && p[2] === 'groupes') {
       const g = (donnees.consommation.modes_remuneration.groupes || [])[+p[3]];
       const o = g && (donnees.consommation.offreurs || []).find(x => x.id === g.offreur);
-      if (p[4] === 'ecart_champ' && p[5] === 'explication') return { libelle: `Explication de l’écart de champ des modes de paiement : ${o ? o.libelle : p[3]}`, annee: g.ecart_champ.explication.annee };
-      if (p[4] === 'ecart_champ') return { libelle: `Écart de champ des modes de paiement : ${o ? o.libelle : p[3]}`, annee: g.ecart_champ.annee };
+      if (p[4] === 'ecart_champ' && p[5] === 'explication') return { libelle: `Explication de l’écart de champ des modes de financement : ${o ? o.libelle : p[3]}`, annee: g.ecart_champ.explication.annee };
+      if (p[4] === 'ecart_champ') return { libelle: `Écart de champ des modes de financement : ${o ? o.libelle : p[3]}`, annee: g.ecart_champ.annee };
       const m = g && g.modes[+p[5]];
-      return { libelle: `Mode de paiement : ${o ? o.libelle : p[3]}, ${m ? m.libelle : p[5]}`, annee: null };
+      return { libelle: `Mode de financement : ${o ? o.libelle : p[3]}, ${m ? m.libelle : p[5]}`, annee: null };
     }
     // partage prix et volume (version 0.43.0) : volume_prix.postes.<i>.<série>
     if (p[1] === 'volume_prix' && p[2] === 'postes') {
@@ -536,7 +536,7 @@ const anneesEnr = enr => (enr.par_annee ? Object.keys(enr.par_annee) : enr.annee
 
 // Sources de vérification des chiffres d'un bloc du diagramme pour une année
 // (fiche du bloc) : enregistrements des organismes et des ensembles rattachés
-// au bloc, de ses modes de paiement et de son financement.
+// au bloc, de ses modes de financement et de son financement.
 // Renvoie [{ source, libelle, url, controles: [texte] }], sources du registre seulement.
 export function verificationsDuBloc(donnees, id, annee) {
   const O = donnees.organismes || {}, C = donnees.consommation || {};
