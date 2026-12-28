@@ -21,6 +21,13 @@ test('chaque chiffre est rangé dans un onglet de périmètre, et les décomptes
   for (const d of [...R.derivees, ...R.nonControlees, ...R.verifications]) assert.ok(ONGLETS_CHIFFRES.includes(d.onglet), `${d.libelle} : ${d.onglet}`);
 });
 
+test('onglets entre « Principes » et « Indicateurs clés » : les périmètres du diagramme, mêmes noms, même ordre', () => {
+  const P = donnees.nomenclature.perimetres, o = ONGLETS_SOURCES.filter(x => !['principes', 'indicateurs', 'sources'].includes(x.id));
+  assert.deepEqual(o.map(x => x.libelle), P.map(x => x.libelle));
+  assert.deepEqual(o.map(x => x.titre), P.map(x => x.nom_complet));
+  for (const x of o) assert.ok(HTML.includes(`<strong>${x.libelle}</strong> — ${x.titre}.`) && HTML.includes(`>${x.libelle}</button>`), x.libelle);
+});
+
 test('classement par chemin : exemples de chaque onglet', () => {
   assert.equal(ongletDe('agregats.annees.2024.ondam_sous_objectifs'), 'ondam');
   assert.equal(ongletDe('agregats.annees.2024.ij'), 'ondam');
@@ -30,7 +37,14 @@ test('classement par chemin : exemples de chaque onglet', () => {
   assert.equal(ongletDe('consommation.ondam.postes.4'), 'ondam');
   assert.equal(ongletDe('pathologies.groupes.0.montants'), 'pathologies');
   assert.equal(ongletDe('professions.cles.cliniques'), 'professionnels');
-  assert.equal(ongletDe('professions.reperes_offreurs.esane.x'), 'etablissements');
+  assert.equal(ongletDe('professions.reperes_offreurs.esane.x'), 'professionnels');
+  assert.equal(ongletDe('professions.reperes_offreurs.etablissements.x'), 'etablissements');
+  assert.equal(ongletDe('carte.professions.0.indicateurs.ensemble'), 'professionnels');
+  assert.equal(ongletDe('effectifs.rpps_exercices.medecins'), 'professionnels');
+  assert.equal(ongletDe('effectifs.etablissements_france.ch'), 'etablissements');
+  assert.equal(ongletDe('reperes.situation_financiere.cliniques'), 'etablissements');
+  const G = donnees.consommation.modes_remuneration.groupes, mode = o => ongletDe(`consommation.modes_remuneration.groupes.${G.findIndex(g => g.offreur === o)}.modes.0.financement`, donnees);
+  assert.equal(mode('ch'), 'etablissements'); assert.equal(mode('cliniques'), 'etablissements'); assert.equal(mode('mg'), 'csbm');
   assert.equal(ongletDe('carte.etablissements.indicateurs.ensemble.france'), 'etablissements');
   assert.equal(ongletDe('reperes.activite_hospitaliere.indicateurs'), 'etablissements');
   assert.equal(ongletDe('contexte.deciles.rac_amo_euros'), 'indicateurs');
@@ -98,7 +112,7 @@ test('navigateur : onglets au clavier, sommaire de l’onglet, ancre d’un ongl
     await page.waitForSelector('html[data-charge="oui"]');
     await page.locator('#derivees a[href="#etablissements-derivees"]').click();
     await page.waitForTimeout(300);
-    assert.equal(await choisi(), 'Établissements et effectifs');
+    assert.equal(await choisi(), 'Établissements');
     assert.deepEqual(erreurs, []);
     await contexte.close();
   } finally { await env.fermer(); }
