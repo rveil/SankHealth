@@ -220,7 +220,6 @@
           "texte": "Les indemnités journalières ({ij}, soit {ij_part} de l’ONDAM) sont des revenus de remplacement : elles comptent dans l’ONDAM, pas dans la consommation de soins. Le diagramme affiche à part, sous leur nom, les autres écarts entre les deux périmètres : les soins de ville hors CSBM et l’écart hospitalier, dont le sens et le nom changent selon l’année. Leur explication figure dans « Écarts et incohérences »."
         },
         {
-          "a_valider": true,
           "titre": "Les soins de ville",
           "etat": {
             "perimetre": "ondam",

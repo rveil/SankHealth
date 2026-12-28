@@ -2,6 +2,19 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.93.0 — 28 décembre 2026
+
+Chiffres plus fiables, et leur fiabilité dans le bouton « Sources » (demandes de l’auteur).
+
+- **Bouton « Sources »** : la fiabilité des chiffres, en barres, par année et par étape du diagramme ; l’hypothèse principale des estimations de la vue, avec le montant qu’elle porte ; les sources. Elle remplace la carte au survol des années et le « i » placé à côté. Mêmes barres dans la rubrique « Sources » des fenêtres « i ».
+- **ONDAM** : les soins de ville prennent les montants publiés chaque année par la Commission des comptes (honoraires, biologie, transports, produits de santé nets des remises, indemnités journalières) ; 2021 est calculé avec les taux d’évolution publiés. La vue d’ensemble est entièrement publiée ou calculée, au lieu d’un quart. Au zoom, le partage des honoraires entre praticiens et celui des établissements entre publics et privés restent estimés. « Soins de ville hors CSBM » réunit désormais les cotisations des praticiens prises en charge et les dépenses de crise.
+- **Hôpitaux publics** : cotisations patronales et partage des autres achats lus dans leurs charges réelles (IGAS-IGF), au lieu d’hypothèses. Les cotisations pesaient trop : en 2025, 1,4 Md€ passe des prélèvements obligatoires aux salaires.
+- **Établissements non lucratifs aux tarifs publics** : leur part est celle que publient les comptes de la santé, chaque année, au lieu d’une part fixe de 2022 : 12,9 Md€ en 2025, au lieu de 13,9.
+- **Professionnels** : le partage des salaires entre métiers suit les effectifs de chaque année, et non plus ceux de 2023.
+- **Évolution** : les destinations, les intermédiaires et les métiers ont leur courbe et leur croissance, avec le statut « Estimé » ; la comparaison d’années colore leurs flux, sauf entre 2024 et 2025, qui ont la même structure.
+- **Tests** : 1 039.
+- **À valider par l’auteur** : quatre paragraphes de la page « Limites » (docs/relecture-a-valider.md) ; les textes du panneau « Sources », de l’évolution et de l’ONDAM sont validés. Voix des plans 9 et 10 de la vidéo à enregistrer.
+
 ## 0.92.0 — 28 décembre 2026
 
 À quoi sert l’argent : une estimation propre à chaque année (demande de l’auteur).

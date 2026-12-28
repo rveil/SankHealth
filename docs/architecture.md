@@ -74,6 +74,7 @@ outils/
   captures.mjs          captures d'écran de la version courante (Playwright)
   profils-emploi.mjs    calcul des profils d'emploi (data/emploi.json) à partir des comptes publiés
   importer-ipa.mjs        infirmiers en pratique avancée libéraux (décembre 2026) : groupe « ide » de detail_offreurs (membre « ipa », règle « montants »), lu dans sources/open-damir/ipa-2021-2025.tsv
+  importer-ondam-ville.mjs  soins de ville de l'ONDAM, ligne à ligne (rapports de la Commission des comptes, version 0.93) ; produit ondam.postes_publies de data/consommation.json
   importer-remunerations.mjs  modes de financement par offreur (ouvrage des comptes de la santé 2026) ; produit modes_remuneration de data/consommation.json
   importer-volume-prix.mjs  partage prix et volume des postes de la DREES (extrait sources/drees/cns_partage_volume_prix-2021-2025.csv) ; produit volume_prix de data/consommation.json (version 0.43.0)
   captures-remunerations.mjs  captures de la vue par mode de financement (docs/captures/remunerations/)
@@ -515,5 +516,9 @@ Le composant principal est une classe : c'est la forme la plus proche de l'origi
 **Écarts rendus visibles plutôt qu'absorbés.** Normaliser les profils à 100 % aurait modifié des valeurs, ce que le lot 0 exclut ; les écarts ont donc été portés par deux nœuds dédiés jusqu'à la révision des profils (lot 2), qui les a fait disparaître en re-sourçant les profils. Un reliquat non documenté par une source (cliniques : 0,6 % des recettes) est montré comme une composante estimée vers la destination « Autres », jamais réparti en silence.
 
 **Profils calculés par un script.** Les profils combinent des dizaines de valeurs lues dans les sources ; les écrire à la main dans le JSON aurait rendu les règles invisibles. Le script `outils/profils-emploi.mjs` garde ensemble les valeurs lues, leur localisation et les règles, et le JSON reste la seule chose que le site lit.
+
+**Fiabilité et hypothèse principale (version 0.93).** `src/fiabilite.js` calcule, pour chaque année et chaque étape du diagramme par défaut, la part publiée ou calculée, estimée avec des données de l'année, ou estimée avec celles d'une autre ; `hypothesePrincipale` y joint le texte du périmètre (`data/textes.json`, `fiabilite.hypotheses`) et le montant estimé de la dernière étape, compté une fois par euro. `src/interface/fiabilite.js` les dessine dans le panneau « Sources » et dans la rubrique « Sources » des fenêtres « i ».
+
+**Clés propres à chaque année (version 0.93).** `emploi.blocs` et `professions.cles` portent `autres_annees` (2021, 2022, 2024), lues par `blocsAnnee` et `affecter` ; `drees.poids.parts_annuelles` donne la part de chaque type d'hôpital par année (ESPIC : part publiée ; CHU et centres hospitaliers : reste partagé selon l'ATIH 2022). L'aval a donc une évolution propre : `evolutionMontree` l'accepte, et `comparer` renvoie `aval`, faux quand les deux années ont la même structure (flux grisés).
 
 **Structure annuelle de l'emploi de l'argent (version 0.92).** `data/emploi.json` : `annees_structure` donne, pour chaque année du site, celle dont la structure est utilisée (`"2025": "2024"` tant que les comptes de 2025 ne sont pas publiés ; `src/annee-structure.js`) ; chaque composante porte ses valeurs de 2023 (`valeurs`, `fourchette`) et celles des autres années dans `autres_annees`. `src/modele.js` : `profilAnnee(profil, annee)`, puis `acteur.profAn(annee)`. La fiabilité (`src/fiabilite.js`) lit la même table et donne ses parts étape par étape (`ETAPES`).

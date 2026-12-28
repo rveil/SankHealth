@@ -792,7 +792,7 @@
       "rubrique": "non_disponible",
       "titre": "Établissements de santé : produits par catégorie après 2022",
       "date": "2026-12-07",
-      "constat": "La note de l’ATIH sur l’exercice 2023 ne publie plus les produits d’assurance maladie par catégorie d’établissement : seul leur total, {total_2023}, est repris. Les parts de 2022 (CHU, centres hospitaliers par taille, CLCC, autres ESPIC) sont donc appliquées de 2023 à 2025. Rapproché du financement par la Sécurité sociale des soins hospitaliers publics, le total de l’ATIH s’en écarte de {ecart_2021} en 2021 et {ecart_2022} en 2022 ; en 2023, le total de l’ATIH n’étant publié qu’au dixième de milliard d’euros près, l’écart ({ecart_2023}) est nul à cette précision.",
+      "constat": "La note de l’ATIH sur l’exercice 2023 ne publie plus les produits d’assurance maladie par catégorie d’établissement : seul leur total, {total_2023}, est repris. Les parts de 2022 (CHU, centres hospitaliers par taille, CLCC, autres ESPIC) sont donc appliquées de 2023 à 2025, séparément pour les hôpitaux publics et pour les établissements non lucratifs, dont les comptes de la santé publient la dépense chaque année. Rapproché du financement par la Sécurité sociale des soins hospitaliers publics, le total de l’ATIH s’en écarte de {ecart_2021} en 2021 et {ecart_2022} en 2022 ; en 2023, le total de l’ATIH n’étant publié qu’au dixième de milliard d’euros près, l’écart ({ecart_2023}) est nul à cette précision.",
       "montants": {
         "total_2023": {
           "libelle": "Produits versés par l’assurance maladie, établissements publics et privés à but non lucratif, 2023",
