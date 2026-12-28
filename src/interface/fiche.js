@@ -192,7 +192,7 @@ export function contenuFiche(app, id) {
     rapprochement: rapprochementSpecialistes(donnees, id, S.perimetre),
     // situation financière des hôpitaux publics et des cliniques (lot 0.79)
     finances: situationFinanciere(donnees, id, S.year, S.perimetre),
-    sources: [...new Set([...(metier ? metier.sources : []), ...(effectifs ? effectifs.sources : []), ...(['cliniques', 'agg_es_priv'].includes(id) && ['csbm', 'dcsi'].includes(S.perimetre) && donnees.effectifs && donnees.effectifs.non_lucratifs_ex_oqn ? [donnees.effectifs.non_lucratifs_ex_oqn.source] : []), ...(['csbm', 'dcsi', 'professions'].includes(S.perimetre) ? ((remunerationsClinique(donnees, id, S.year) || {}).sources || []) : []), ...((prescriptionsDuBloc(donnees, id, S.year, S.perimetre) || {}).sources || []), ...((structureFinancement(donnees, id, S.perimetre) || {}).sources || []), ...((depassementsDuBloc(donnees, id, S.year, S.perimetre) || {}).sources || []), ...[(comptesBranche(donnees, S.year, { id, perimetre: S.perimetre }) || {}).source].filter(Boolean), ...[id === 'menages' ? (racParPoste(donnees, S.perimetre) || {}).source : null, id === 'amc' ? (tsa(donnees, S.year, S.perimetre) || {}).source : null].filter(Boolean), ...((rapprochementSpecialistes(donnees, id, S.perimetre) || {}).sources || []), ...((situationFinanciere(donnees, id, S.year, S.perimetre) || {}).sources || []), ...(secteurs ? secteurs.sources : []), ...(niveau2 ? niveau2.sources : []), ...(amontCsbm(S.perimetre) ? sourcesDesReperes(donnees, id) : []), ...(finInfo ? finInfo.sources : []), ...(modes && modes.source ? [modes.source] : []), ...sourcesFiche(modele, n, texte, S.perimetre), ...sourcesOrganismes])].map(s => ({ id: s, ...donnees.sources.sources[s], ecran: s === 'ameli_prescriptions' && !texte.sources.includes(s) })).filter(s => s.libelle),
+    sources: [...new Set([...(metier ? metier.sources : []), ...(effectifs ? effectifs.sources : []), ...(['cliniques', 'agg_es_priv'].includes(id) && ['csbm', 'dcsi'].includes(S.perimetre) && donnees.effectifs && donnees.effectifs.non_lucratifs_ex_oqn ? [donnees.effectifs.non_lucratifs_ex_oqn.source] : []), ...(['csbm', 'dcsi', 'professions'].includes(S.perimetre) ? ((remunerationsClinique(donnees, id, S.year) || {}).sources || []) : []), ...((prescriptionsDuBloc(donnees, id, S.year, S.perimetre) || {}).sources || []), ...((structureFinancement(donnees, id, S.perimetre) || {}).sources || []), ...((depassementsDuBloc(donnees, id, S.year, S.perimetre) || {}).sources || []), ...[(comptesBranche(donnees, S.year, { id, perimetre: S.perimetre }) || {}).source].filter(Boolean), ...[id === 'menages' ? (racParPoste(donnees, S.perimetre) || {}).source : null, id === 'amc' ? (tsa(donnees, S.year, S.perimetre) || {}).source : null].filter(Boolean), ...((rapprochementSpecialistes(donnees, id, S.perimetre) || {}).sources || []), ...((situationFinanciere(donnees, id, S.year, S.perimetre) || {}).sources || []), ...(secteurs ? secteurs.sources : []), ...(niveau2 ? niveau2.sources : []), ...(amontCsbm(S.perimetre) ? sourcesDesReperes(donnees, id) : []), ...(finInfo ? finInfo.sources : []), ...(modes && modes.source ? [modes.source] : []), ...sourcesFiche(modele, n, texte, S.perimetre, S.year), ...sourcesOrganismes])].map(s => ({ id: s, ...donnees.sources.sources[s], ecran: s === 'ameli_prescriptions' && !texte.sources.includes(s) })).filter(s => s.libelle),
     // sources de vérification (version 0.28.0) et écarts signalés sur la page « Écarts et incohérences »
     verifications: verificationsDuBloc(donnees, id, S.year),
     ecartsSignales: ecartsDuBloc(donnees, id),
@@ -296,7 +296,7 @@ function membreDuNoeud(app, n) {
   const role = m.autres
     ? `Part de « ${parent} » que les membres détaillés (${g.libelle}) ne couvrent pas${x && x.regroupes.length ? ', y compris les plus petits d’entre eux, regroupés pour la lisibilité' : ''}.`
     : `Partie de « ${parent} » au niveau de détail le plus fin (${g.libelle}).`;
-  const sources = x ? [...(x.sources || []), ...modele.sourcesEmploi(m.parent)] : modele.sourcesEmploi(m.parent);
+  const sources = x ? [...(x.sources || []), ...modele.sourcesEmploi(m.parent, S.year)] : modele.sourcesEmploi(m.parent, S.year);
   return {
     nature: `Niveau 2 · ${parent}`, role,
     methode: (x && x.methode ? x.methode : 'Montant non disponible pour cette année.') + emplois,
@@ -573,13 +573,13 @@ const HONORAIRES_TECHNIQUE = 'Spécialité à plateau technique : les honoraires
 
 // Sources de la fiche : celles du texte, puis, en vue CSBM, celles du profil
 // d'emploi de l'offreur ou de l'intermédiaire (ou des offreurs regroupés).
-function sourcesFiche(modele, n, texte, perimetre) {
+function sourcesFiche(modele, n, texte, perimetre, annee) {
   const liste = [...texte.sources];
   if (amontCsbm(perimetre) && (n.kind === 'acteur' || n.kind === 'interm')) {
     const ids = modele.AGG_ACTEURS.some(a => a.id === n.id)
       ? Object.keys(modele.AGG_ACTEUR_MAP).filter(id => modele.AGG_ACTEUR_MAP[id] === n.id)
       : [n.id];
-    for (const id of ids) for (const s of modele.sourcesEmploi(id)) if (!liste.includes(s)) liste.push(s);
+    for (const id of ids) for (const s of modele.sourcesEmploi(id, annee)) if (!liste.includes(s)) liste.push(s);
   }
   return liste;
 }

@@ -588,7 +588,7 @@ test('comparaison dans le navigateur : flux colorés selon l’écart, aval gris
       const hex0 = rvb => '#' + rvb.match(/\d+/g).slice(0, 3).map(v => (+v).toString(16).padStart(2, '0')).join('');
       assert.deepEqual(cases.map(x => hex0(x[1])), cases.map(x => COULEURS[theme][x[0]]));
       const pastilles = await legende.evaluateAll(l => l.map(x => getComputedStyle(x.querySelector('.hf-trait-ecart')).backgroundColor));
-      assert.match(await page.locator('.hf-comparaison').textContent(), /Aval grisé : écart mécanique/);
+      assert.match(await page.locator('.hf-comparaison').textContent(), /Aval grisé : estimé/);
       // couleurs des flux dessinés : celles de la classe de chaque flux
       const e = { ...E, year: DERNIERE, detail: { fin: false, off: true, dest: false } };
       const g = grapheDeLaVue(modele, e).graphe, c = comparer(modele, g, e, 2021);
@@ -610,7 +610,7 @@ test('comparaison dans le navigateur : flux colorés selon l’écart, aval gris
       const sens = await page.locator('.hf-tableau td[data-sens]').evaluateAll(l => [...new Set(l.map(x => x.dataset.sens))]);
       assert.ok(sens.some(x => /^plus-/.test(x)) && sens.some(x => /^moins-/.test(x)) && sens.includes('aval'), sens.join());
       assert.match(await page.locator('.hf-tableau td[data-sens="plus-3"]').first().textContent(), /^Plus de 6 points par an au-dessus des prix \((nouveau|\+\d+,\d\u00a0points? par an, [+−]?\d+,\d\u00a0points? sur la période)\)$/);
-      assert.equal(await page.locator('.hf-tableau td[data-sens="aval"]').first().textContent(), 'Aval : écart mécanique');
+      assert.equal(await page.locator('.hf-tableau td[data-sens="aval"]').first().textContent(), 'Aval : estimé');
       await page.keyboard.press('Escape');
       // bascule de la référence : le total de la vue, écrit dans l'adresse ; légende adaptée
       await page.locator('.hf-ref-choix[data-reference="total"]').click();

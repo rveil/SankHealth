@@ -28,6 +28,7 @@
 //        (montant par financeur détaillé, pour la vue détaillée des financeurs).
 
 import { combiner, provenance, HYPOTHESE } from './statut.js';
+import { anneeStructure as anneeDeStructure } from './annee-structure.js';
 import { creerNiveaux } from './niveaux.js';
 import { creerModes } from './remunerations.js';
 import { creerSecteurs } from './secteurs.js';
@@ -104,6 +105,12 @@ export function detaillerProfil(profil, blocs, profils = {}, pile = []) {
   return r;
 }
 
+// Profil d'une année (version 0.92) : chaque composante porte ses valeurs de l'année de référence (2023) et,
+// dans « autres_annees », celles des autres années ; sans elles (enquête d'une seule année), la référence vaut.
+export function profilAnnee(profil, annee) {
+  return { ...profil, composantes: profil.composantes.map(c => { const { autres_annees: autres, ...reference } = c, x = autres && autres[annee]; return x ? { ...reference, ...x } : c; }) };
+}
+
 export function resoudreProfil(profil, blocs, profils = {}) {
   const d = detaillerProfil(profil, blocs, profils);
   return Object.fromEntries(Object.entries(d).map(([k, x]) => [k, x.part]));
@@ -146,28 +153,36 @@ export function creerModele(donnees) {
   const DESTINATIONS = E.destinations.map(d => ({ id: d.id, label: d.libelle, group: d.famille, importPart: IMPORTS[d.id] }));
 
   // ---- Offreurs, intermédiaires, postes hors CSBM ----------------------------
+  // profilDe[id].annee(y) : parts et détail de l'année ; une année que les sources ne couvrent pas
+  // encore reprend la structure d'une autre (emploi.json, « annees_structure » : 2025 → 2024).
   const profilDe = {};
   const PROFILS = Object.fromEntries(E.profils.map(p => [p.id, p]));
-  for (const p of E.profils) {
-    const detail = detaillerProfil(p, E.blocs, PROFILS);
-    const valeurs = Object.fromEntries(Object.entries(detail).map(([k, x]) => [k, x.part]));
-    for (const id of p.applique_a) profilDe[id] = { valeurs, detail, profil: p };
-  }
+  const anneeStructure = y => anneeDeStructure(donnees, y);
+  const profilsAnnee = {};
+  const detailAnnee = (id, y) => {
+    const a = anneeStructure(y);
+    if (!profilsAnnee[a]) profilsAnnee[a] = { profils: Object.fromEntries(E.profils.map(p => [p.id, profilAnnee(p, a)])), memo: {} };
+    const { profils, memo } = profilsAnnee[a];
+    if (!memo[id]) { const detail = detaillerProfil(profils[id], E.blocs, profils); memo[id] = { detail, valeurs: Object.fromEntries(Object.entries(detail).map(([k, x]) => [k, x.part])) }; }
+    return memo[id];
+  };
+  for (const p of E.profils) for (const id of p.applique_a) profilDe[id] = { profil: p, annee: y => detailAnnee(p.id, y) };
+  const SANS_PROFIL = { valeurs: {}, detail: {} };
   // Même ordre que la table ACTEURS de l'original : l'indice fixe l'ordre d'affichage.
   // finAn(année) : montants par financeur détaillé ; montant(année) : total (Md€).
   const ACTEURS = [
     ...C.offreurs.map(o => ({
       id: o.id, label: o.libelle, court: o.court || null, col: 1, cat: o.categorie,
       finAn: y => financementAnnee(o.financement, y),
-      prof: profilDe[o.id] ? profilDe[o.id].valeurs : {},
-      pFin: provenance(o.financement), dProf: profilDe[o.id] ? profilDe[o.id].detail : {},
+      profAn: y => (profilDe[o.id] ? profilDe[o.id].annee(y) : SANS_PROFIL),
+      pFin: provenance(o.financement),
       methodeFin: o.financement.methode || null,
       // fourchette du montant de l'offreur, par année (Md€) : structures d'exercice coordonné
       fourchetteAn: y => (o.financement.fourchette_par_annee && o.financement.fourchette_par_annee[y]) || null,
     })),
     ...E.intermediaires.map(i => ({
       id: i.id, label: i.libelle, col: 2, cat: i.categorie, interm: true, color: i.couleur, finAn: () => null,
-      prof: profilDe[i.id] ? profilDe[i.id].valeurs : {}, dProf: profilDe[i.id] ? profilDe[i.id].detail : {},
+      profAn: y => (profilDe[i.id] ? profilDe[i.id].annee(y) : SANS_PROFIL),
     })),
     ...C.postes_hors_csbm.map(p => ({
       id: p.id, label: p.libelle, col: 1, cat: p.categorie, horsCSBM: p.perimetres,
@@ -175,7 +190,7 @@ export function creerModele(donnees) {
       // montant lu dans un agrégat de l'année (indemnités journalières de l'ONDAM)
       montantAn: p.montant_agregat ? (y => (agregats.annees[y] && agregats.annees[y][p.montant_agregat] ? agregats.annees[y][p.montant_agregat].valeur : null)) : null,
       provAn: p.montant_agregat ? (y => provenance(agregats.annees[y][p.montant_agregat])) : null,
-      prof: {}, pFin: p.financement ? provenance(p.financement) : null,
+      profAn: () => SANS_PROFIL, pFin: p.financement ? provenance(p.financement) : null,
       methodeFin: p.financement ? p.financement.methode || null : null,
     })),
   ];
@@ -267,14 +282,14 @@ export function creerModele(donnees) {
     // Offreurs → intermédiaires et destinations, puis intermédiaires → destinations (CSBM seulement)
     if (perimetre === 'csbm') {
       ACTEURS.filter(a => a.col === 1 && nodes[a.id]).forEach(a => {
-        const v = nodes[a.id].value, dom = domFin(a);
+        const v = nodes[a.id].value, dom = domFin(a), { valeurs: prof, detail: dProf } = a.profAn(year);
         const pAmont = a.pFin;
         let emis = 0;
-        for (const dest in a.prof) {
-          const val = v * a.prof[dest];
+        for (const dest in prof) {
+          const val = v * prof[dest];
           // flux de moins de 1 M€ non tracé, sauf s'il porte au moins 5 % du nœud (petits nœuds : CPTS en 2021, version 0.35.1)
-          if (val < 0.001 && a.prof[dest] < PART_TOUJOURS_TRACEE) continue;
-          const d = a.dProf[dest];
+          if (val < 0.001 && prof[dest] < PART_TOUJOURS_TRACEE) continue;
+          const d = dProf[dest];
           const prov = combiner(pAmont, d.prov);
           const borne = bornes(v, d);
           if (nodes[dest] && nodes[dest].kind === 'interm') {
@@ -285,20 +300,20 @@ export function creerModele(donnees) {
             links.push({ a: a.id, b: dest, value: val, financeur: dom, group: nodes[dest].group, kind: 'dest', prov, ...borne });
           }
         }
-        if (avecEcarts) ajouterEcart(nodes, links, a.id, v, emis, dom, combiner(pAmont, ...Object.values(a.dProf).map(d => d.prov)));
+        if (avecEcarts) ajouterEcart(nodes, links, a.id, v, emis, dom, combiner(pAmont, ...Object.values(dProf).map(d => d.prov)));
       });
       ACTEURS.filter(a => a.col === 2 && nodes[a.id]).forEach(a => {
-        const v = nodes[a.id].value;
+        const v = nodes[a.id].value, { valeurs: prof, detail: dProf } = a.profAn(year);
         const pAmont = combiner(...links.filter(l => l.b === a.id).map(l => l.prov));
         let emis = 0;
-        for (const dest in a.prof) {
-          const val = v * a.prof[dest];
-          if ((val < 0.001 && a.prof[dest] < PART_TOUJOURS_TRACEE) || !nodes[dest]) continue;
-          const d = a.dProf[dest];
+        for (const dest in prof) {
+          const val = v * prof[dest];
+          if ((val < 0.001 && prof[dest] < PART_TOUJOURS_TRACEE) || !nodes[dest]) continue;
+          const d = dProf[dest];
           nodes[dest].value += val; emis += val;
           links.push({ a: a.id, b: dest, value: val, financeur: 'secu', group: nodes[dest].group, kind: 'dest', prov: combiner(pAmont, d.prov), ...bornes(v, d) });
         }
-        if (avecEcarts) ajouterEcart(nodes, links, a.id, v, emis, 'secu', combiner(pAmont, ...Object.values(a.dProf).map(d => d.prov)));
+        if (avecEcarts) ajouterEcart(nodes, links, a.id, v, emis, 'secu', combiner(pAmont, ...Object.values(dProf).map(d => d.prov)));
       });
     }
 
@@ -380,17 +395,18 @@ export function creerModele(donnees) {
     return base;
   }
 
-  function collapseActors(base) {
+  // publie : les montants sont ceux du financement ; faux dans la vue « Professionnels », réduite aux rémunérations (estimées)
+  function collapseActors(base, publie = true) {
     const orig = base.nodes;
     const mapId = id => (orig[id] && orig[id].kind === 'acteur' && AGG_ACTEUR_MAP[id]) ? AGG_ACTEUR_MAP[id] : id;
     const newNodes = AGG_ACTEURS.map(a => ({ id: a.id, label: a.label, ...(a.court ? { court: a.court } : {}), kind: 'acteur', col: 1, cat: a.cat, value: 0, order: a.order, blockOrder: a.order }));
     applyCollapse(base, mapId, newNodes, n => n.kind === 'acteur' && AGG_ACTEUR_MAP[n.id]);
     // financement d'un regroupement : provenance du regroupement (voir PROV_REGROUPEMENT)
-    base.links.forEach(l => { if (l.kind === 'fin' && PROV_REGROUPEMENT[l.b]) l.prov = PROV_REGROUPEMENT[l.b]; });
-    AGG_ACTEURS.forEach(a => { if (base.nodes[a.id] && PROV_REGROUPEMENT[a.id]) base.nodes[a.id].prov = PROV_REGROUPEMENT[a.id]; });
+    if (publie) base.links.forEach(l => { if (l.kind === 'fin' && PROV_REGROUPEMENT[l.b]) l.prov = PROV_REGROUPEMENT[l.b]; });
+    if (publie) AGG_ACTEURS.forEach(a => { if (base.nodes[a.id] && PROV_REGROUPEMENT[a.id]) base.nodes[a.id].prov = PROV_REGROUPEMENT[a.id]; });
     for (const [id, prov] of Object.entries(TOTAL_REGROUPEMENT)) {
       if (!base.nodes[id]) continue;
-      base.nodes[id].prov = prov;
+      if (publie) base.nodes[id].prov = prov;
       base.links.forEach(l => { if (l.b === id || l.a === id) { delete l.bas; delete l.haut; } });
     }
     return base;
@@ -717,7 +733,7 @@ export function creerModele(donnees) {
     if (!metiers) base.totauxPublies = true;
     if (metiers) METIERS.transformerGraphe(base, { zoom: opts.zoomMetier || null, detail: !!opts.detailMetiers });
     if (opts.intermediaires === false) contournerIntermediaires(base);
-    if (!opts.detailOff && !opts.detailMembres) collapseActors(base);
+    if (!opts.detailOff && !opts.detailMembres) collapseActors(base, !metiers);
     if (!opts.detailDest && !metiers) collapseDest(base);
     // niveau 2 : l'offreur detailMembres cède la place à ses membres (avant la
     // ventilation des financeurs, qui lit le détail de chaque flux)
@@ -764,17 +780,19 @@ export function creerModele(donnees) {
 
   // Sources du profil d'emploi d'un offreur ou d'un intermédiaire (composantes,
   // blocs et profils repris), hors paramétrage du prototype.
-  function sourcesEmploi(id) {
+  // annee : les sources de sa structure (par défaut, celles de l'année de référence des profils)
+  function sourcesEmploi(id, annee = null) {
+    const de = p => (p && annee ? profilAnnee(p, anneeStructure(annee)) : p);
     const vues = new Set(), sources = [];
     const parcourir = p => {
       if (!p || vues.has(p.id)) return;
       vues.add(p.id);
       for (const c of p.composantes) {
         for (const s of [c.source, c.bloc && E.blocs[c.bloc].source]) if (s && s !== 'prototype' && !sources.includes(s)) sources.push(s);
-        if (c.profil) parcourir(PROFILS[c.profil]);
+        if (c.profil) parcourir(de(PROFILS[c.profil]));
       }
     };
-    parcourir(profilDe[id] && profilDe[id].profil);
+    parcourir(de(profilDe[id] && profilDe[id].profil));
     return sources;
   }
 
@@ -789,7 +807,7 @@ export function creerModele(donnees) {
       const excedent = n.excedent || 0;
       if (!nonReparti && !excedent) return;
       const a = PAR_ID[n.id];
-      const part = Object.values(a.prof).reduce((s, x) => s + x, 0);
+      const part = Object.values(a.profAn(year).valeurs).reduce((s, x) => s + x, 0);
       liste.push({ id: n.id, label: n.label, regroupement: AGG_ACTEUR_MAP[n.id] || null, recu: n.value, part, ecart: nonReparti - excedent });
     });
     return liste;

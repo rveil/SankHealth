@@ -511,8 +511,9 @@ export function valeursDocumentation(donnees, formaterMontant) {
     version: donnees.site.version,
     'mise-a-jour': donnees.site.mise_a_jour,
   };
-  const anneesProfils = (donnees.emploi.profils || []).map(x => x.annee).filter(Boolean);
-  if (anneesProfils.length) v['annee-profils'] = String(Math.max(...anneesProfils));
+  // emploi de l'argent : dernière année couverte par les comptes des entreprises et des hôpitaux (version 0.92)
+  const structures = Object.values(donnees.emploi.annees_structure || {});
+  if (structures.length) v['annee-structure'] = String(Math.max(...structures.map(Number)));
   const provisoires = annees.filter(a => ag.annees[a].donnees_provisoires);
   v['annees-provisoires'] = provisoires.join(', ');
   // registre des sources (version 0.28.0) : nombres et noms lus dans data/sources.json

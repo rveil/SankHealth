@@ -2,6 +2,16 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.92.0 — 28 décembre 2026
+
+À quoi sert l’argent : une estimation propre à chaque année (demande de l’auteur).
+
+- **CSBM et « Professionnels »** : la structure des dépenses de chaque offreur (salaires, revenus, achats, charges, impôts) est estimée avec les comptes de chaque année, de 2021 à 2024, et non plus avec ceux de 2023 pour toutes ; 2025, pas encore publiée, reprend 2024. Sources : Ésane de l’Insee (2021 à 2024), comptes de la santé et comptes des cliniques de la DREES, comptes des hôpitaux de l’IGAS et de l’IGF. L’année 2023 ne change pas. La crise sanitaire apparaît : en 2021, les revenus libéraux atteignent 44,9 Md€ au lieu de 39,0, avec les bénéfices des laboratoires et des pharmacies. Le partage des salaires hospitaliers entre métiers reste celui de 2023.
+- **Fiabilité des chiffres** : donnée étape par étape, « Qui paie, qui reçoit » puis « À quoi sert l’argent », au lieu d’un seul pourcentage qui comptait chaque euro deux fois. Même lecture dans « Professionnels » et « Établissements ».
+- **Statuts** : dans « Professionnels », les financeurs et les biens médicaux passent d’« Officiel » à « Estimé » : leur montant est la part qui rémunère les professionnels.
+- **Tests** : 1 036.
+- **À valider par l’auteur** : textes de cette version. Voix des plans 9 et 10 de la vidéo à enregistrer.
+
 ## 0.91.0 — 28 décembre 2026
 
 « Modes de financement », filtres des vues « Pathologies » et « Établissements », ventilation des hôpitaux année par année, fiabilité des chiffres (demandes de l’auteur).

@@ -1,7 +1,12 @@
 // Calcul des profils d'emploi des offreurs (data/emploi.json : blocs et profils).
 //
-// Les valeurs d'entrée ci-dessous sont recopiées des sources citées (Insee,
-// Ésane 2023 ; DREES, Les établissements de santé, éditions 2025 et 2026).
+// Version 0.92 : une structure par année, 2021 à 2024. Les valeurs de 2023 (année
+// de référence) restent dans « valeurs » et « fourchette » de chaque composante ;
+// celles des autres années dans « autres_annees », calculées par les mêmes règles.
+// 2025, que les sources ne couvrent pas encore, reprend 2024 (« annees_structure »).
+// Les valeurs d'entrée d'Ésane sont lues dans sources/insee/ (extraits) ; les
+// autres sont recopiées des sources citées (DREES, Les établissements de santé,
+// éditions 2025 et 2026 ; IGAS-IGF).
 // Le script applique les règles décrites dans le champ « methode » de chaque
 // composante, puis réécrit les clés « blocs » et « profils » de data/emploi.json.
 // Il ne touche à rien d'autre.
@@ -16,6 +21,9 @@ import { fileURLToPath } from 'node:url';
 const RACINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FICHIER = path.join(RACINE, 'data/emploi.json');
 const ANNEE = 2023;
+export const ANNEES_PROFILS = [2021, 2022, 2023, 2024];
+// année sans source : année dont la structure est reprise
+export const ANNEES_STRUCTURE = { 2021: 2021, 2022: 2022, 2023: 2023, 2024: 2024, 2025: 2024 };
 
 // Date du dernier contrôle de chaque source (AAAA-MM-JJ) : valeurs d'entrée
 // confrontées à la source ce jour-là et calcul reproduit. Égale à la
@@ -43,63 +51,66 @@ function dateControle(source) {
 // 1. Données d'entrée
 // ---------------------------------------------------------------------------
 
-// Insee, Ésane 2023, « Principales caractéristiques au niveau sous-classe »
-// (fichier DD_esane23m23ep_caracteristiques.xlsx), en millions d'euros ;
-// ETP = effectifs salariés en équivalent temps plein.
-const ESANE = {
-  '8621Z': { libelle: 'Activité des médecins généralistes', ligne: 1461, CA: 17930.724, VA: 14306.328, FP: 6113.592, EBE: 7542.137, RCAI: 6854.567, ETP: 34569.2 },
-  '8622': { libelle: 'Activité des médecins spécialistes (8622A à C)', ligne: 1462, CA: 17577.178, VA: 13260.101, FP: 6016.083, EBE: 6590.748, RCAI: 6134.973, ETP: 27649.7 },
-  '8623Z': { libelle: 'Pratique dentaire', ligne: 1467, CA: 15863.115, VA: 10122.796, FP: 5420.789, EBE: 4197.59, RCAI: 3807.58, ETP: 38754.7 },
-  '8690A': { libelle: 'Ambulances', ligne: 1470, CA: 4510.398, VA: 3082.131, FP: 2626.583, EBE: 393.137, RCAI: 333.112, ETP: 61021.5 },
-  '8690B': { libelle: "Laboratoires d'analyses médicales", ligne: 1471, CA: 6624.223, VA: 3793.144, FP: 2388.383, EBE: 1186.072, RCAI: -319.68, ETP: 41438.0 },
-  '8690D': { libelle: 'Activités des infirmiers et des sages-femmes', ligne: 1473, CA: 10873.333, VA: 8616.898, FP: 1932.691, EBE: 6134.044, RCAI: 5683.087, ETP: 2310.3 },
-  '8690E': { libelle: "Activités des professionnels de la rééducation, de l'appareillage et des pédicures-podologues", ligne: 1474, CA: 10576.636, VA: 7851.213, FP: 1749.788, EBE: 5598.593, RCAI: 4789.86, ETP: 2415.0 },
-  '8610Z': { libelle: 'Activités hospitalières', ligne: 1458, CA: 16890.512, VA: 8518.065, FP: 7510.9, EBE: 894.669, RCAI: 434.097, ETP: 141832.8 },
-  '4773Z': { libelle: 'Commerce de détail de produits pharmaceutiques en magasin spécialisé', ligne: 1010, CA: 47172.933, VA: 10779.483, FP: 7525.831, EBE: 3041.835, RCAI: 2663.375, ETP: 110705.5 },
-  '4774Z': { libelle: "Commerce de détail d'articles médicaux et orthopédiques en magasin spécialisé", ligne: 1012, CA: 3581.385, VA: 1337.424, FP: 949.92, EBE: 359.735, RCAI: 284.19, ETP: 14392.0 },
-  '4778A': { libelle: "Commerces de détail d'optique", ligne: 1020, CA: 6841.954, VA: 2761.948, FP: 1999.742, EBE: 720.813, RCAI: 593.887, ETP: 35110.0 },
-};
-
-// Insee, Ésane 2023, « Compte de résultat au niveau groupe » (fichiers
-// CR_NV_25_… et CR_NV_16_…_niveau_groupe_23m23.xlsx), en millions d'euros.
+// Insee, Ésane, « Principales caractéristiques au niveau sous-classe » et
+// « Compte de résultat au niveau groupe », en millions d'euros (ETP = effectifs
+// salariés en équivalent temps plein), lus dans les extraits de sources/insee/.
+const CODES = ['8621Z', '8622', '8623Z', '8690A', '8690B', '8690D', '8690E', '8610Z', '4773Z', '4774Z', '4778A'];
+const COLONNES = { CA: "Chiffre d'affaires Hors Taxes", VA: 'Valeur ajoutée - y compris autres produits et autres charges', FP: 'Frais de personnel', EBE: "Excédent brut d'exploitation", RCAI: 'Résultat courant avant impôts', ETP: 'Effectifs salariés en équivalent temps plein' };
 // b, c : achats et variation de stock de marchandises ; e, f : achats et
 // variation de stock de matières premières et approvisionnements ; g : autres
 // achats et charges externes, dont loc (locations) et cb (crédit-bail) ;
 // h, i : autres produits et autres charges d'exploitation ; j, k : impôts et
 // subventions d'exploitation ; m : salaires et traitements ; n : charges
 // patronales.
-const GROUPES = {
-  '861': { b: 656.523, c: 9.076, e: 3015.72, f: -3.168, g: 4771.112, loc: 1194.692, cb: 208.864, i: 132.594, m: 5399.798, n: 2111.102 },
-  '862': { b: 28.378, c: -0.292, e: 3405.109, f: -12.772, g: 10995.18, loc: 2593.959, cb: 250.069, i: 555.629, m: 10673.054, n: 6877.41 },
-  '869': { b: 107.559, c: -1.849, e: 1063.117, f: 40.85, g: 9222.979, loc: 1818.007, cb: 142.594, i: 104.282, m: 4695.741, n: 4241.687 },
-  '464': { CA: 172008.483, b: 98636.619, c: -1171.547, e: 4536.609, f: 149.579, g: 31072.603, h: 3526.263, i: 2030.888, j: 6257.308, k: 109.877, m: 12639.311, n: 5595.637, EBE: 16338.515 },
-  '477': { b: 74439.398, c: -638.402, e: 1449.714, f: -27.355, g: 21223.814, loc: 5919.743, cb: 121.769, i: 1403.866, m: 17465.745, n: 5380.778 },
-};
+const POSTES = { CA: /^Chiffre d'affaires Hors Taxes/, b: /\(b\)$/, c: /\(c\)$/, e: /\(e\)$/, f: /\(f\)$/, g: /\(g\)$/, loc: /^dont : Locations/, cb: /^dont : Crédit-bail/, h: /\(h\)$/, i: /\(i\)$/, j: /\(j\)$/, k: /\(k\)$/, m: /\(m\)$/, n: /\(n\)$/, EBE: /^= Excédent brut/ };
+const extrait = (annee, nom) => fs.readFileSync(path.join(RACINE, `sources/insee/esane-${annee}-${nom}-extrait.csv`), 'utf8').trim().split('\n').map(l => l.split(';'));
+const nombre = x => { const n = Number(x); if (!Number.isFinite(n) || x === '') throw new Error(`valeur Ésane illisible : « ${x} »`); return n; };
+export function lireEsane(annee) {
+  const [entete, ...lignes] = extrait(annee, 'caracteristiques'), esane = {}, groupes = {};
+  for (const code of CODES) {
+    const l = lignes.find(x => x[2] === code);
+    esane[code] = { libelle: l[3].trim() + (code === '8622' ? ' (8622A à C)' : ''), ligne: Number(l[0]), ...Object.fromEntries(Object.entries(COLONNES).map(([k, c]) => [k, nombre(l[entete.indexOf(c)])])) };
+  }
+  let colonnes = [];
+  for (const [n, libelle, ...v] of extrait(annee, 'cr-groupes')) {
+    if (n === 'fichier') continue;
+    if (/^secteur d'activité$/i.test(libelle)) { colonnes = v; v.forEach(g => { groupes[g] = {}; }); continue; }
+    for (const [k, motif] of Object.entries(POSTES)) if (motif.test(libelle)) colonnes.forEach((g, i) => { groupes[g][k] = nombre(v[i]); });
+  }
+  return { ESANE: esane, GROUPES: groupes };
+}
+// données de l'année en cours de calcul (voir « Assemblage »)
+let annee = ANNEE, ESANE, GROUPES;
 
 // DREES, Les établissements de santé, édition 2026, fiche 24, tableau 2 :
 // structure des coûts de production des soins hospitaliers du secteur public
-// (part en 2024, en %) et évolution 2023-2024 (en %).
-const CNS_PUBLIC_2024 = {
-  remu_medical: [14.7, 3.0],
-  remu_non_medical: [47.5, 3.7],
-  services_sante: [2.9, 3.0],
-  biens_medicaux: [13.1, 7.2],
-  energie: [1.7, -29.0],
-  autres_achats: [8.1, -0.6],
-  ccf: [5.4, -1.5],
-  impots_autres: [6.6, 8.0],
+// (part en 2024, en %) et évolutions 2024, 2023 et 2022 (en %).
+export const CNS_PUBLIC_2024 = {
+  remu_medical: [14.7, 3.0, 5.5, 6.4],
+  remu_non_medical: [47.5, 3.7, 4.6, 5.0],
+  services_sante: [2.9, 3.0, 16.9, 11.6],
+  biens_medicaux: [13.1, 7.2, 5.7, 0.0],
+  energie: [1.7, -29.0, 77.3, 13.2],
+  autres_achats: [8.1, -0.6, 6.0, 4.4],
+  ccf: [5.4, -1.5, 2.9, 6.8],
+  impots_autres: [6.6, 8.0, 4.7, 6.0],
 };
 
 // DREES, Les établissements de santé, édition 2026, fiche 24, tableau 3 :
-// secteur privé à but lucratif, 2023, en millions d'euros.
-const CNS_PRIVE_2023 = { honoraires: 6336.7, total: 26033.3 };
+// secteur privé à but lucratif, en millions d'euros.
+export const CNS_PRIVE = {
+  2021: { honoraires: 5701.5, total: 24058.7 }, 2022: { honoraires: 5892.1, total: 24753.9 },
+  2023: { honoraires: 6336.7, total: 26033.3 }, 2024: { honoraires: 6621.6, total: 27096.0 },
+};
 
-// DREES, Les établissements de santé, édition 2025, fiche 24, tableau 1 :
-// compte de résultat des cliniques privées, 2023, en % des recettes.
-const CLINIQUES_2023 = {
-  achats_consommes: 19.9, autres_achats_charges_externes: 27.3, salaires_bruts: 28.1, cotisations_sociales: 11.0,
-  impots_taxes: 4.3, dotations_amortissements: 3.9, charges_financieres: 0.8, charges_exceptionnelles: 1.0,
-  participation: 0.4, impots_benefices: 0.9, resultat_net: 1.8,
+// DREES, compte de résultat des cliniques privées, en % des recettes : 2023,
+// Les établissements de santé, édition 2025, fiche 24, tableau 1 ; 2021, 2022
+// et 2024, édition 2026, fiche 26, tableau 1.
+export const CLINIQUES = {
+  2021: { achats_consommes: 18.6, autres_achats_charges_externes: 26.3, salaires_bruts: 28.3, cotisations_sociales: 11.1, impots_taxes: 4.6, dotations_amortissements: 3.7, charges_financieres: 0.3, charges_exceptionnelles: 1.4, participation: 0.6, impots_benefices: 1.2, resultat_net: 3.4 },
+  2022: { achats_consommes: 18.8, autres_achats_charges_externes: 26.7, salaires_bruts: 28.2, cotisations_sociales: 11.1, impots_taxes: 4.5, dotations_amortissements: 3.8, charges_financieres: 0.4, charges_exceptionnelles: 1.4, participation: 0.4, impots_benefices: 1.0, resultat_net: 2.9 },
+  2023: { achats_consommes: 19.9, autres_achats_charges_externes: 27.3, salaires_bruts: 28.1, cotisations_sociales: 11.0, impots_taxes: 4.3, dotations_amortissements: 3.9, charges_financieres: 0.8, charges_exceptionnelles: 1.0, participation: 0.4, impots_benefices: 0.9, resultat_net: 1.8 },
+  2024: { achats_consommes: 20.3, autres_achats_charges_externes: 27.5, salaires_bruts: 27.8, cotisations_sociales: 10.9, impots_taxes: 4.1, dotations_amortissements: 4.2, charges_financieres: 1.1, charges_exceptionnelles: 1.5, participation: 0.3, impots_benefices: 0.7, resultat_net: 1.0 },
 };
 
 // DREES, Les établissements de santé, édition 2026, fiche 07, tableau 1 :
@@ -135,8 +146,12 @@ const H = {
 const BAREME_REPARTITEURS = { taux: 0.0693, plancher: 0.30, plafond: 32.50 };
 H.marge_grossistes = [BAREME_REPARTITEURS.taux / (1 + BAREME_REPARTITEURS.taux), 0.05, 0.07];
 const coutRef = (code) => ESANE[code].FP / ESANE[code].ETP; // M€ par ETP
-H.cout_salarie_cabinet = [coutRef('8690A'), coutRef('8690A') * 0.8, coutRef('8690A') * 1.2];
-H.cout_salarie_officine = [coutRef('8610Z'), coutRef('8610Z') * 0.8, coutRef('8610Z') * 1.2];
+function chargerAnnee(a) {
+  annee = a;
+  ({ ESANE, GROUPES } = lireEsane(a));
+  H.cout_salarie_cabinet = [coutRef('8690A'), coutRef('8690A') * 0.8, coutRef('8690A') * 1.2];
+  H.cout_salarie_officine = [coutRef('8610Z'), coutRef('8610Z') * 0.8, coutRef('8610Z') * 1.2];
+}
 
 // Ratio des charges patronales dans les frais de personnel d'un groupe Ésane.
 const rho = g => GROUPES[g].n / (GROUPES[g].m + GROUPES[g].n);
@@ -217,8 +232,9 @@ function profilLiberal({ code, groupeCI, revenu, achat, cout = H.cout_salarie_ca
   const S = ESANE[code], CA = S.CA;
   const ci = (CA - S.VA) / CA;
   const taxes = (S.VA - S.FP - S.EBE) / CA;
-  const amort = (S.EBE - S.RCAI) / CA;
-  const fp = S.FP / CA, rcai = S.RCAI / CA;
+  // le résultat courant peut dépasser l'EBE (produits financiers) : il est alors borné à l'EBE
+  const resultat = Math.min(S.RCAI, S.EBE), amort = (S.EBE - resultat) / CA;
+  const fp = S.FP / CA, rcai = resultat / CA;
   const st = structureCI(groupeCI);
   const r = rho('861');
   const sal = c => (S.ETP * c) / CA; // coût des salariés en part du CA
@@ -249,8 +265,9 @@ function profilSociete({ code, groupeCI, groupeFP, revenu, achat, libRevenu }) {
   const st = structureCI(groupeCI);
   const r = rho(groupeFP);
   const deficit = S.RCAI < 0;
-  const amort = deficit ? S.EBE / CA : (S.EBE - S.RCAI) / CA;
-  const res = deficit ? 0 : S.RCAI / CA;
+  const amort = deficit ? S.EBE / CA : Math.max(0, S.EBE - S.RCAI) / CA;
+  // le résultat courant peut dépasser l'EBE (laboratoires en 2021 et 2022 : produits financiers) : borné à l'EBE
+  const res = deficit ? 0 : Math.min(S.RCAI, S.EBE) / CA;
   const calc = {
     impots_production: taxes, amortissements: amort, ...(res ? { [revenu]: res } : {}),
   };
@@ -271,10 +288,11 @@ function profilSociete({ code, groupeCI, groupeFP, revenu, achat, libRevenu }) {
 // 4. Secteur public hospitalier (comptes de la santé)
 // ---------------------------------------------------------------------------
 
-function partsPubliques2023() {
+// Parts de l'année : celles de 2024, ramenées par les évolutions publiées de chaque poste.
+export function partsPubliques(a) {
   const brut = {};
-  for (const [k, [part, evol]] of Object.entries(CNS_PUBLIC_2024)) brut[k] = part / (1 + evol / 100);
-  const t = Object.values(brut).reduce((a, b) => a + b, 0);
+  for (const [k, [part, ...evolutions]] of Object.entries(CNS_PUBLIC_2024)) brut[k] = evolutions.slice(0, 2024 - a).reduce((v, e) => v / (1 + e / 100), part);
+  const t = Object.values(brut).reduce((x, y) => x + y, 0);
   return Object.fromEntries(Object.entries(brut).map(([k, v]) => [k, v / t]));
 }
 
@@ -314,7 +332,7 @@ function blocsHospitaliers() {
 }
 
 function profilPublic() {
-  const p = partsPubliques2023();
+  const p = partsPubliques(annee);
   const [c0, cBas, cHaut] = H.cotisations_publiques;
   const remu = p.remu_medical + p.remu_non_medical;
   const autres = p.autres_achats;
@@ -348,9 +366,9 @@ function profilPublic() {
 // ---------------------------------------------------------------------------
 
 function profilCliniques() {
-  const hon = CNS_PRIVE_2023.honoraires / CNS_PRIVE_2023.total;
+  const hon = CNS_PRIVE[annee].honoraires / CNS_PRIVE[annee].total;
   const k = (1 - hon) / 100;
-  const C = CLINIQUES_2023;
+  const C = CLINIQUES[annee];
   const st = GROUPES['861'];
   const loyers = (st.loc + st.cb) / st.g;
   const somme = Object.values(C).reduce((a, b) => a + b, 0);
@@ -358,7 +376,7 @@ function profilCliniques() {
   return [
     { profil: 'ms', valeur: hon, unite: 'part', annee: ANNEE,
       ...officielOuCalcule('calcule', 'drees_es2026_conso', 'Fiche 24, tableau 3 (secteur privé à but lucratif, 2023), p. 4 du PDF',
-        `Honoraires des praticiens libéraux exerçant en clinique = ${CNS_PRIVE_2023.honoraires.toLocaleString('fr-FR')} M€ sur ${CNS_PRIVE_2023.total.toLocaleString('fr-FR')} M€ de consommation de soins du secteur privé à but lucratif (${pct(hon)}). Ils sont répartis selon le profil des médecins spécialistes libéraux.`) },
+        `Honoraires des praticiens libéraux exerçant en clinique = ${CNS_PRIVE[annee].honoraires.toLocaleString('fr-FR')} M€ sur ${CNS_PRIVE[annee].total.toLocaleString('fr-FR')} M€ de consommation de soins du secteur privé à but lucratif (${pct(hon)}). Ils sont répartis selon le profil des médecins spécialistes libéraux.`) },
     enr({ centrales: k * C.achats_consommes, sal_prive: k * (C.salaires_bruts + C.participation), cot_employeurs: k * C.cotisations_sociales, impots_production: k * (C.impots_taxes + C.impots_benefices),
       amortissements: k * C.dotations_amortissements, chg_financiers: k * C.charges_financieres, autres: k * (C.charges_exceptionnelles + C.resultat_net) },
       officielOuCalcule('calcule', 'drees_es2025_cliniques', 'Fiche 24, tableau 1 (compte de résultat des cliniques privées, 2023, en % des recettes), p. 3 du PDF',
@@ -375,12 +393,15 @@ function profilCliniques() {
 // IGAS-IGF, « Situation financière des hôpitaux publics » (décembre 2025),
 // annexe I, tableau 9, p. 121 et 122 du PDF : charges des établissements publics
 // de santé en 2023 (M€, Diamant, cube DGFiP).
-const ACHATS_EPS_2023 = { c6021: 9534, c6071: 61, c6022: 4579, c6066: 1112 };
+// Le tableau donne 2021 et 2023 ; 2022 est leur moyenne, 2024 reprend 2023.
+const moyenne = (x, y) => Object.fromEntries(Object.keys(x).map(k => [k, (x[k] + y[k]) / 2]));
+const parAnneeEps = (v2021, v2023) => ({ 2021: v2021, 2022: moyenne(v2021, v2023), 2023: v2023, 2024: v2023 });
+export const ACHATS_EPS = parAnneeEps({ c6021: 8185, c6071: 76, c6022: 4473, c6066: 1063 }, { c6021: 9534, c6071: 61, c6022: 4579, c6066: 1112 });
 // Même tableau : impôts, taxes et versements assimilés sur rémunération versés
 // à l'administration des impôts (631 : taxe sur les salaires) et aux autres
 // organismes (633, sauf 6339), autres impôts et taxes (63, sauf 631, 6319, 633
 // et 6339), total des charges, en 2023 (M€).
-const TAXES_EPS_2023 = { c631: 3729, c633: 1706, c63_autres: 48, total: 96425 };
+export const TAXES_EPS = parAnneeEps({ c631: 3366, c633: 1540, c63_autres: 30, total: 86338 }, { c631: 3729, c633: 1706, c63_autres: 48, total: 96425 });
 const REF_TAXES_EPS = 'Annexe I, tableau 9 « Détail des charges des établissements publics de santé sur la période 2019-2023 », colonne 2023, comptes 631, 633 et 63 et total des charges, p. 121 du PDF ; extrait sources/igas/igas-igf-2025-hopitaux-extrait.txt';
 
 // Poste « impôts nets de subventions et autres charges » des comptes de la
@@ -388,7 +409,7 @@ const REF_TAXES_EPS = 'Annexe I, tableau 9 « Détail des charges des établisse
 // les salaires surtout) et autres charges, selon le poids des impôts et taxes
 // dans les charges des hôpitaux publics (IGAS-IGF, Diamant).
 function impotsPublics(poste, refCns, methodeCns) {
-  const T = TAXES_EPS_2023, m = n => n.toLocaleString('fr-FR');
+  const T = TAXES_EPS[annee], m = n => n.toLocaleString('fr-FR');
   const part = x => Math.min(poste, x / T.total);
   const t0 = part(T.c631 + T.c63_autres), tBas = part(T.c631), tHaut = part(T.c631 + T.c63_autres + T.c633);
   // arrondi au millionième fait ici, pour que le poste garde son arrondi d'avant le partage
@@ -469,7 +490,7 @@ function profilCpts() {
 }
 
 function profilCentrales() {
-  const A = ACHATS_EPS_2023, D = DM_INTRA_GHS_2022;
+  const A = ACHATS_EPS[annee], D = DM_INTRA_GHS_2022;
   const consommables6022 = D.non_steriles_uu + D.labo_div;
   const medicaments = A.c6021 + A.c6071;
   const consommables = A.c6066 + consommables6022;
@@ -502,7 +523,7 @@ function profilGrossistes() {
 // ---------------------------------------------------------------------------
 
 const libCab = 'coût moyen par ETP des ambulances, Ésane 8690A';
-const PROFILS = [
+const profilsDeLAnnee = () => [
   { id: 'etab_public', libelle: 'Secteur public hospitalier (établissements publics et ESPIC)', applique_a: ['chu_chr', 'ch', 'espic'],
     description: "Structure des coûts du secteur public hospitalier des comptes de la santé, qui regroupe les établissements publics et la majorité des ESPIC.", composantes: profilPublic() },
   { id: 'cliniques', libelle: 'Cliniques et autres privés aux tarifs privés', applique_a: ['cliniques'],
@@ -545,13 +566,44 @@ const PROFILS = [
   { id: 'grossistes', libelle: 'Grossistes-répartiteurs', applique_a: ['grossistes'], description: 'Marge réglementée des répartiteurs (barème cité par l’IGAS et l’IGF, 2026), emploi de la marge selon Ésane.', composantes: profilGrossistes() },
 ];
 
-for (const p of PROFILS) {
-  arrondirProfil(p.composantes);
-  p.annee = ANNEE;
+// Source d'une composante pour une autre année que 2023 (même tableau, autre millésime).
+const SOURCE_ANNEE = { insee_esane_2023: a => `insee_esane_${a}`, drees_es2025_cliniques: () => 'drees_es2026_f26' };
+export function calculerProfils() {
+  const parAnnee = {};
+  for (const a of ANNEES_PROFILS) {
+    chargerAnnee(a);
+    parAnnee[a] = profilsDeLAnnee();
+    for (const p of parAnnee[a]) arrondirProfil(p.composantes);
+  }
+  const profils = parAnnee[ANNEE], json = JSON.stringify;
+  for (const [i, p] of profils.entries()) {
+    p.annee = ANNEE;
+    for (const [k, c] of p.composantes.entries()) {
+      const autres = {};
+      for (const a of ANNEES_PROFILS.filter(x => x !== ANNEE)) {
+        const x = parAnnee[a][i].composantes[k];
+        if (x.source !== c.source || x.statut !== c.statut || x.bloc !== c.bloc || x.profil !== c.profil) throw new Error(`${p.id}[${k}] : composantes différentes en ${a}`);
+        const f = SOURCE_ANNEE[c.source];
+        autres[a] = { ...(x.valeurs ? { valeurs: x.valeurs } : { valeur: x.valeur }), ...(x.fourchette ? { fourchette: x.fourchette } : {}), ...(f ? { source: f(a) } : {}) };
+      }
+      // composante qui ne dépend pas de l'année (barème, enquête d'une seule année) : pas de valeurs par année
+      const fixe = Object.values(autres).every(x => json(x.valeurs ?? x.valeur) === json(c.valeurs ?? c.valeur));
+      if (!fixe) {
+        const dernieres = Object.entries(ANNEES_STRUCTURE).filter(([y, a]) => +y !== a);
+        const suite = `Valeurs de ${ANNEE} ; même calcul pour ${ANNEES_PROFILS.filter(x => x !== ANNEE).join(', ')}, avec les données de chaque année${dernieres.map(([y, a]) => ` ; ${y} reprend ${a}`).join('')}.`;
+        c.methode = c.methode ? `${c.methode} ${suite}` : suite;
+        c.autres_annees = autres;
+      }
+    }
+  }
+  chargerAnnee(ANNEE);
+  return { blocs: blocsHospitaliers(), profils };
 }
 
+const { blocs, profils: PROFILS } = calculerProfils();
 const emploi = JSON.parse(fs.readFileSync(FICHIER, 'utf8'));
-emploi.blocs = blocsHospitaliers();
+emploi.annees_structure = Object.fromEntries(Object.entries(ANNEES_STRUCTURE).map(([y, a]) => [y, String(a)]));
+emploi.blocs = blocs;
 emploi.profils = PROFILS;
 
 // Mise en forme du dépôt : un objet ou une liste de valeurs simples tient sur
@@ -566,7 +618,9 @@ function formater(v, retrait = 0, prefixe = 0) {
   return '{\n' + Object.entries(v).map(([k, x]) => { const c = JSON.stringify(k) + ': '; return sp + c + formater(x, retrait + 2, c.length); }).join(',\n') + '\n' + ' '.repeat(retrait) + '}';
 }
 
-if (process.argv.includes('--ecrire')) {
+if (process.argv[1] && path.resolve(process.argv[1]) !== fileURLToPath(import.meta.url)) {
+  // importé par un test : rien à écrire ni à afficher
+} else if (process.argv.includes('--ecrire')) {
   fs.writeFileSync(FICHIER, formater(emploi) + '\n');
   console.log('data/emploi.json réécrit (blocs, profils).');
 } else {

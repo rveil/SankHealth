@@ -3,9 +3,9 @@
 //
 // Une évolution n'est lue que là où elle est observée : financeurs, modes de
 // rémunération, offreurs et agrégats (src/perspective.js, evolutionMontree).
-// En aval (intermédiaires, destinations), le profil d'emploi de 2023 est
-// appliqué à toutes les années : toute évolution y est mécanique et n'est
-// jamais présentée (version 0.36.0).
+// En aval (intermédiaires, destinations), l'emploi de l'argent est estimé,
+// chaque année depuis la version 0.92 (2025 reprend 2024) : son évolution
+// n'est pas présentée (version 0.36.0).
 //
 // Module sans dépendance au navigateur.
 

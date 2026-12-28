@@ -83,9 +83,10 @@ test('chaque composante borne ses nouvelles clés comme l’ancienne', () => {
   }
 });
 
-test('montants des prélèvements inchangés, année par année, hors impôts et taxes du secteur public hospitalier', () => {
+test('montants des prélèvements de l’année de référence inchangés, hors impôts et taxes du secteur public hospitalier', () => {
   assert.deepEqual(ANNEES.map(String), Object.keys(REF.annees));
-  for (const y of ANNEES) {
+  // version 0.92 : une structure par année ; seule celle de 2023, année de référence, est restée la même
+  for (const y of [2023]) {
     const r = REF.annees[y];
     const ga = modele.buildGraph(y, { perimetre: 'csbm', detailFin: false, detailOff: false, detailDest: false });
     const g = modele.buildGraph(y, { perimetre: 'csbm', detailFin: false, detailOff: true, detailDest: true, intermediaires: true });

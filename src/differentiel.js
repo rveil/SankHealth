@@ -165,14 +165,14 @@ export function libellesEcart(ref) {
     'moins-1': `De ${s1} à ${s2} points par an en dessous`,
     'moins-2': `De ${s2} à ${s3} points par an en dessous`,
     'moins-3': `Plus de ${s3} points par an en dessous ${N.de}`,
-    aval: 'Aval grisé : écart mécanique',
+    aval: 'Aval grisé : estimé',
   };
 }
 // Libellé complet d'une classe (sans sous-entendu : « … au-dessus des prix »).
 export function libelleClasse(classe, ref) {
   const L = libellesEcart(ref), de = nomReference(ref).de;
-  if (classe === 'aval') return 'Aval : écart mécanique';
-  return /^(plus|moins)-[12]$/.test(classe) ? `${L[classe]} ${de}` : L[classe];  return /^(plus|moins)-[12]$/.test(classe) ? `${L[classe]} ${ref}` : L[classe];
+  if (classe === 'aval') return 'Aval : estimé';
+  return /^(plus|moins)-[12]$/.test(classe) ? `${L[classe]} ${de}` : L[classe];
 }
 // Écart en points, écrit à la française : « +3,2 points », « −0,4 point »,
 // « +1,5 point par an ».

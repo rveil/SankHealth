@@ -6,6 +6,7 @@
 // (aval) sont ceux d'une seule année, appliqués à toutes : l'aval ne varie
 // qu'avec les montants des offreurs.
 
+import { anneeStructure } from './annee-structure.js';
 import { grapheDeLaVue, filtresActifs } from './vue.js';
 import { combiner } from './statut.js';
 import { ondamPerimetreConstant } from './evolution.js';
@@ -52,8 +53,8 @@ export function comparer(modele, g, e, ref) {
 // Texte des limites de la comparaison.
 export function limitesComparaison(modele, donnees, c, annee) {
   const prov = c.provisoire.length ? ` Données ${c.provisoire.join(' et ')} provisoires.` : '';
-  const ap = [...new Set(donnees.emploi.profils.map(p => p.annee))].join(', ');
-  return `Écarts en euros courants (sans correction de l’inflation) entre ${c.annee} et ${annee}, série de l’édition ${donnees.agregats.edition_drees} des comptes de la santé (DREES).${prov} L’emploi des ressources (aval) repose sur les profils d’emploi ${ap}, appliqués à toutes les années : ses écarts ne reflètent que ceux des montants des offreurs, et ses flux sont grisés, non lus comme une évolution.`;
+  const reprise = [c.annee, annee].map(Number).filter(a => anneeStructure(donnees, a) !== a);
+  return `Écarts en euros courants (sans correction de l’inflation) entre ${c.annee} et ${annee}, série de l’édition ${donnees.agregats.edition_drees} des comptes de la santé (DREES).${prov} L’emploi des ressources (aval) est estimé d’après des comptes d’entreprises et d’hôpitaux${reprise.length ? ` (ceux de ${reprise.map(a => anneeStructure(donnees, a)).join(', ')} pour ${reprise.join(', ')})` : ' de chaque année'} : ses flux sont grisés, non lus comme une évolution.`;
 }
 
 // Vue ONDAM non filtrée : évolution du total entre l'année de référence et
