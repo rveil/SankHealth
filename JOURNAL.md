@@ -2,6 +2,14 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.90.1 — 28 décembre 2026
+
+Libellés du périmètre « Établissements ».
+
+- **Diagramme** : chaque bloc garde la place de son nom et de son montant ; ceux des petits blocs (ménages, État et collectivités locales, cures thermales, forfaits de cure) étaient tassés ou masqués.
+- **Tests** : 1 016.
+- **À valider par l’auteur** : rien pour cette version. Voix des plans 9 et 10 de la vidéo à enregistrer.
+
 ## 0.90.0 — 28 décembre 2026
 
 Établissements de santé : comment ils sont payés (demandes de l’auteur).
