@@ -15,7 +15,7 @@ Reconstitué à partir de l'historique git. La version courante est dans `data/s
 - **Fiabilité des chiffres** : au survol d’une année, part des montants du diagramme publiés ou calculés, estimés avec des données de l’année, estimés avec celles d’une autre année ; toutes les années dans la rubrique « Sources » des fenêtres « i » (bouton « i » à côté des années).
 - **Statuts** : en CSBM et en DCSi, les familles « Établissements de santé » et « Soins de ville », sommes de montants publiés, passent d’« Estimé » à « Calculé ».
 - **Ruptures de série** : trait vertical sur les courbes des modes de financement et des activités des établissements, et des médecins à expertise particulière ; période grisée sur les séances du secteur ex-OQN ; mot « rupture » sur les courbes de la cartographie.
-- **Tests** : 1 036.
+- **Tests** : 1 030.
 - **À valider par l’auteur** : rien pour cette version ; les textes nouveaux sont validés. Voix des plans 9 et 10 de la vidéo à enregistrer.
 
 ## 0.90.2 — 28 décembre 2026
