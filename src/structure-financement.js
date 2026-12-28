@@ -9,8 +9,10 @@ const VUES = ['csbm', 'dcsi'];
 // Statut des parts d'un offreur : calculées à partir des montants publiés, ou
 // du poste de la DREES quand l'offreur en reçoit une part fixe (mêmes parts
 // que le poste) ; estimées quand la ventilation entre financeurs l'est.
-function statutParts(f) {
-  if (f.statut === 'officiel' || /^Part (estimée )?du poste/.test(f.methode || '')) return 'calcule';
+const partDuPoste = o => !!(o.drees && o.drees.poids);
+function statutParts(o) {
+  const f = o.financement;
+  if (f.statut === 'officiel' || partDuPoste(o)) return 'calcule';
   return f.statut;
 }
 
@@ -30,11 +32,11 @@ export function structureFinancement(donnees, id, perimetre) {
   const lignes = C.financeurs.map(f => ({ id: f.id, libelle: f.court || f.libelle, couleur: f.couleur,
     parts: Object.fromEntries(annees.map(a => [a, totaux[a] > 0 ? montant(f, a) / totaux[a] : null])) }))
     .filter(l => annees.some(a => l.parts[a] > 1e-6));
-  const statuts = membres.map(o => statutParts(o.financement));
+  const statuts = membres.map(statutParts);
   return {
     annees, lignes,
     statut: statuts.includes('estime') ? 'estime' : statuts.includes('calcule') ? 'calcule' : 'officiel',
-    partsDuPoste: membres.some(o => /^Part (estimée )?du poste/.test(o.financement.methode || '')),
+    partsDuPoste: membres.some(partDuPoste),
     sources: [...new Set(membres.map(o => o.financement.source))],
   };
 }

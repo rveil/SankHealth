@@ -2,6 +2,19 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.95.1 — 28 décembre 2026
+
+Relecture par l’auteur des derniers textes.
+
+- **Infirmiers** : la question d’Explorer précise que les revenus des libéraux sont pris après charges et avant cotisations, et que les revenus moyens de la fiche sont nets de cotisations.
+- **ONDAM** : les méthodes parlent des honoraires des professions médicales (médecins, chirurgiens-dentistes, sages-femmes), et non plus des « honoraires médicaux et dentaires ».
+- **Hôpitaux** : le partage entre CHU, centres hospitaliers et ESPIC est expliqué en deux phrases.
+- **Méthodes de calcul** : textes raccourcis pour les salaires, les cotisations patronales et les achats des hôpitaux, et pour les salaires par métier.
+- **« Sources et méthodes » et fiches** : les repères internes du projet (numéros de version, noms de fichiers et d’outils) ne sont plus affichés.
+- Aucun montant ne change.
+- **Tests** : 1 044.
+- **À valider par l’auteur** : rien pour cette version. Voix des plans 9 et 10 de la vidéo à enregistrer.
+
 ## 0.95.0 — 28 décembre 2026
 
 Fin des corrections de la revue générale (accord de l’auteur).

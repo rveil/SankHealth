@@ -1379,7 +1379,7 @@
         "source": "drees_cns",
         "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p11000 « Soins hospitaliers publics » ; financeurs f110, f120, f200, f300 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
         "date_controle": "2026-12-06",
-        "methode": "Part du poste propre à chaque année (de 36,4 % à 36,8 %), appliquée à chaque financeur (voir « drees.poids ») ; le dernier offreur du groupe reçoit le reste d'arrondi. La somme des offreurs qui se partagent le poste égale exactement le montant publié."
+        "methode": "Ce que ne reçoivent pas les ESPIC se partage entre CHU et centres hospitaliers selon les produits versés par l’assurance maladie en 2022 (ATIH), dernière année publiée. La part obtenue (de 36,4 % à 36,8 % selon l’année) est appliquée à chaque financeur."
       }
     },
     {
@@ -1397,7 +1397,7 @@
           "source": "atih_cf_2022",
           "reference": "ATIH, notes d’analyse des comptes financiers 2022 (p. 27 du PDF) et 2021 (p. 21), tableau « Champ complet » de l’annexe 1, colonne « Produits Assurance Maladie » ; voir data/organismes.json, catégories d’établissements.",
           "date_controle": "2026-12-08",
-          "methode": "Poids des centres hospitaliers : part des centres hospitaliers, toutes tranches de produits (ATIH 2022), qui comprennent les établissements publics que le prototype distinguait sous « autres établissements publics ». Les parts sont celles des produits versés par l’assurance maladie (titre 1 des comptes financiers, y compris forfaits et dotations, établissements répondants) ; elles sont appliquées au poste « Soins hospitaliers publics » de la CSBM, qui couvre tous les financeurs et la consommation de soins : les deux champs diffèrent. Fourchette : étendue 2021-2022 de la part du groupe. Chaque année, ce que ne reçoivent pas les établissements privés à but non lucratif, dont la part est publiée, se partage entre CHU et centres hospitaliers selon ces poids (DREES, Les dépenses de santé en 2025 (édition 2026), fiche 08 « Les soins hospitaliers publics », tableau 1 ; extrait sources/drees-fiches/cns-2026-ouvrage-remunerations-extrait.txt).",
+          "methode": "Poids des centres hospitaliers : part des centres hospitaliers, toutes tranches de produits (ATIH 2022), qui comprennent tous les autres établissements publics. Les parts sont celles des produits versés par l’assurance maladie (titre 1 des comptes financiers, y compris forfaits et dotations, établissements répondants) ; elles sont appliquées au poste « Soins hospitaliers publics » de la CSBM, qui couvre tous les financeurs et la consommation de soins : les deux champs diffèrent. Fourchette : étendue 2021-2022 de la part du groupe. Chaque année, ce que ne reçoivent pas les établissements privés à but non lucratif, dont la part est publiée, se partage entre CHU et centres hospitaliers selon ces poids (DREES, Les dépenses de santé en 2025 (édition 2026), fiche 08 « Les soins hospitaliers publics », tableau 1 ; extrait sources/drees-fiches/cns-2026-ouvrage-remunerations-extrait.txt).",
           "parts_annuelles": {"2021": 0.508502, "2022": 0.508006, "2023": 0.502806, "2024": 0.503173, "2025": 0.502415},
           "fourchette": [0.4952, 0.496046],
           "composantes": [
@@ -1428,7 +1428,7 @@
         "source": "drees_cns",
         "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p11000 « Soins hospitaliers publics » ; financeurs f110, f120, f200, f300 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
         "date_controle": "2026-12-06",
-        "methode": "Part du poste propre à chaque année (de 50,2 % à 50,9 %), appliquée à chaque financeur (voir « drees.poids ») ; le dernier offreur du groupe reçoit le reste d'arrondi. La somme des offreurs qui se partagent le poste égale exactement le montant publié."
+        "methode": "Ce que ne reçoivent pas les ESPIC se partage entre CHU et centres hospitaliers selon les produits versés par l’assurance maladie en 2022 (ATIH), dernière année publiée. La part obtenue (de 50,2 % à 50,9 % selon l’année) est appliquée à chaque financeur."
       }
     },
     {
@@ -1478,7 +1478,7 @@
         "source": "drees_cns",
         "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p11000 « Soins hospitaliers publics » ; financeurs f110, f120, f200, f300 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
         "date_controle": "2026-12-06",
-        "methode": "Part du poste propre à chaque année (de 12,3 % à 13,4 %), appliquée à chaque financeur (voir « drees.poids ») ; le dernier offreur du groupe reçoit le reste d'arrondi. La somme des offreurs qui se partagent le poste égale exactement le montant publié."
+        "methode": "Part des établissements privés à but non lucratif dans les soins hospitaliers publics, publiée chaque année par les comptes de la santé (de 12,3 % à 13,4 % selon l’année), appliquée à chaque financeur. La somme des ESPIC, des CHU et des centres hospitaliers égale le montant publié."
       }
     },
     {
@@ -2524,8 +2524,8 @@
         "agg_transport": "Dans la vue ONDAM, montant publié par la Commission des comptes de la sécurité sociale, hors dépenses de crise sanitaire.",
         "agg_pharma": "Dans la vue ONDAM, montant publié par la Commission des comptes de la sécurité sociale : médicaments d’officine et rétrocession hospitalière, nets des remises des laboratoires et de la clause de sauvegarde. Les comptes de la santé comptent les médicaments avant ces remises.",
         "agg_biens": "Dans la vue ONDAM, montant publié par la Commission des comptes de la sécurité sociale pour les dispositifs médicaux.",
-        "agg_med": "Le total des honoraires médicaux et dentaires, rémunérations forfaitaires comprises, est publié par la Commission des comptes de la sécurité sociale ; il est partagé entre médecins, chirurgiens-dentistes et sages-femmes selon leur financement par la Sécurité sociale dans les comptes de la santé, après déduction des structures d’exercice coordonné. Estimation.",
-        "agg_paramed": "Dans la vue ONDAM, le poste réunit les honoraires paramédicaux et les autres soins de ville, publiés par la Commission des comptes de la sécurité sociale, et la part des chirurgiens-dentistes et des sages-femmes dans les honoraires médicaux et dentaires, estimée d’après les comptes de la santé."
+        "agg_med": "Le total des honoraires des professions médicales (médecins, chirurgiens-dentistes, sages-femmes), rémunérations forfaitaires comprises, est publié par la Commission des comptes de la sécurité sociale ; il est partagé entre elles selon leur financement par la Sécurité sociale dans les comptes de la santé, après déduction des structures d’exercice coordonné. Estimation.",
+        "agg_paramed": "Dans la vue ONDAM, le poste réunit les honoraires paramédicaux et les autres soins de ville, publiés par la Commission des comptes de la sécurité sociale, et la part des chirurgiens-dentistes et des sages-femmes dans les honoraires des professions médicales, estimée d’après les comptes de la santé."
       },
       "par_annee": {
         "2021": {

@@ -413,7 +413,7 @@ const CHAMP_POIDS = 'Les parts sont celles des produits versés par l’assuranc
 // Offreur du diagramme → groupe de catégories ATIH.
 export const GROUPES_HOPITAUX = {
   chu_chr: ['chu', 'CHU et CHR (AP-HP vraisemblablement comprise)', 'Poids des CHU et CHR (AP-HP comprise) : part du groupe CHU (ATIH 2022).'],
-  ch: ['ch', 'centres hospitaliers (quatre tranches de produits)', 'Poids des centres hospitaliers : part des centres hospitaliers, toutes tranches de produits (ATIH 2022), qui comprennent les établissements publics que le prototype distinguait sous « autres établissements publics ».'],
+  ch: ['ch', 'centres hospitaliers (quatre tranches de produits)', 'Poids des centres hospitaliers : part des centres hospitaliers, toutes tranches de produits (ATIH 2022), qui comprennent tous les autres établissements publics.'],
   espic: ['espic', 'ESPIC, CLCC compris', 'Poids des ESPIC : part des établissements privés à but non lucratif, CLCC compris (ATIH 2022).'],
 };
 
@@ -1395,7 +1395,7 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
     poids_appliques: enr({
       valeurs: Object.fromEntries(Object.entries(poids).map(([id, p]) => [id, p.valeur])), unite: 'part', annee: 2022, statut: 'estime', source: 'atih_cf_2022',
       reference: REF_ATIH_GROUPES, date_controle: DATE_POIDS,
-      methode: 'Poids repris dans data/consommation.json (drees.poids de chaque offreur) : parts ATIH 2022 des groupes CHU, centres hospitaliers et ESPIC ; depuis la version 0.93, la part des ESPIC est celle que publient les comptes de la santé, chaque année, et ces poids ne partagent plus que les hôpitaux publics. Voir le détail et les fourchettes dans consommation.json. Jusqu’à la version 0.8.0, l’AP-HP et les « autres établissements publics » étaient isolés à l’intérieur des deux premiers groupes selon les proportions du prototype, sans source (archive retirée en décembre 2026, conservée dans l’historique du dépôt).',
+      methode: 'Parts des CHU, des centres hospitaliers et des ESPIC dans les produits de l’assurance maladie de 2022 (ATIH). La part des ESPIC retenue dans le diagramme est celle que publient les comptes de la santé, chaque année ; ces parts ne servent plus qu’à partager les hôpitaux publics entre CHU et centres hospitaliers.',
       fourchette: Object.fromEntries(Object.entries(poids).map(([id, p]) => [id, p.fourchette])),
     }),
   };
