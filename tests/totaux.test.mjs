@@ -155,7 +155,7 @@ test('ONDAM : honoraires des praticiens en clinique rangés en soins de ville (v
   assert.equal(N.ecart_ondam_so_etab_depasse, 'Déficit hospitalier et autres écarts');
 });
 
-test('ONDAM : postes mesurés par la CSBM à leur assiette, reste du sous-objectif affiché à part', () => {
+test('ONDAM : lignes publiées en ville, établissements à leur assiette de la CSBM, reste du sous-objectif affiché à part', () => {
   const ASSIETTE = C.ondam.assiette_financeurs;
   const parRegroupement = annee => {
     const r = {};
@@ -190,7 +190,10 @@ test('ONDAM : postes mesurés par la CSBM à leur assiette, reste du sous-object
       if (so.postes.length < 2) continue;
       const montant = A.annees[annee].ondam_sous_objectifs.valeurs[so.id];
       let assiettes = 0;
-      for (const id of so.postes) {
+      // version 0.93 : soins de ville, lignes publiées par la Commission des comptes
+      const PP = C.ondam.postes_publies.par_annee[annee], ville = so.id === 'so_ville';
+      if (ville) assiettes = PP.honoraires_medicaux + PP.honoraires_paramedicaux + PP.biologie + PP.transports + PP.medicaments + PP.dispositifs + A.annees[annee].ij.valeur;
+      else for (const id of so.postes) {
         const p = C.ondam.postes.find(x => x.id === id);
         assiettes += p.assiette === 'poste_hors_csbm' ? A.annees[annee][C.postes_hors_csbm.find(x => x.id === id).montant_agregat].valeur
           : (p.regroupements || [id]).reduce((s, x) => s + (r[x] || 0), 0);
@@ -204,7 +207,8 @@ test('ONDAM : postes mesurés par la CSBM à leur assiette, reste du sous-object
         assert.equal(nR.prov.statut, 'calcule', `${ctx} : statut du reste`);
         assert.ok(!nD, `${ctx} : pas de dépassement`);
         // chaque poste mesuré par la CSBM garde son assiette
-        for (const id of so.postes) {
+        for (const [k, id] of Object.entries(C.ondam.postes_publies.repartition)) if (ville && typeof id === 'string' && id !== 'agg_paramed') assert.ok(proche(g.nodes[id].value, PP[k], 1e-9), `${ctx} : ${id} au montant publié`);
+        if (!ville) for (const id of so.postes) {
           const p = C.ondam.postes.find(x => x.id === id);
           if (p.assiette !== 'regroupement') continue;
           const a = (p.regroupements || [id]).reduce((s, x) => s + (r[x] || 0), 0);

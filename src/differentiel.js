@@ -1,12 +1,10 @@
 // Différentiel visuel de la comparaison d'années (version 0.43.0) : sens et
 // couleur de l'écart de chaque flux.
 //
-// Seuls les flux observés portent une couleur d'écart : financeurs, modes de
-// rémunération, offreurs (ou postes). Les flux en aval (vers les
-// intermédiaires et les destinations) et les nœuds d'écart de répartition sont
-// grisés : le profil d'emploi d'une seule année est appliqué à toutes, leur
-// écart est mécanique et ne doit pas être lu comme une évolution (version
-// 0.36.0). Module sans dépendance au navigateur.
+// Les flux de l'aval (vers les intermédiaires, les destinations et les métiers) sont colorés comme les autres depuis
+// la version 0.93, quand les deux années ont chacune leur structure d'emploi. Restent grisés (classe « aval ») : ces
+// mêmes flux quand une année reprend la structure de l'autre (2025 et 2024), car leur écart est mécanique, et les
+// nœuds d'écart de répartition. Module sans dépendance au navigateur.
 
 // Lecture : la couleur d'un flux dit s'il croît plus vite ou moins vite qu'une
 // référence entre les deux années : l'inflation par défaut (version 0.71.0), ou
@@ -62,16 +60,13 @@ export function classeDesPoints(p) {
 // Sens d'une classe (plus, moins, comme, aval).
 export const sensDe = classe => (classe ? classe.replace(/-\d$/, '') : null);
 
-// Flux observé : ses deux extrémités sont des financeurs, des modes de
-// rémunération ou des offreurs (postes), pas un intermédiaire, une
-// destination ni un nœud d'écart de répartition.
-// Vue « Pathologies » (version 0.72.1) : les flux pathologie → grand poste →
-// poste sont publiés par la cartographie de l'Assurance Maladie (statut
-// officiel), sans clé de répartition du site : ils sont observés.
+// Flux comparable : aucune de ses extrémités n'est un nœud d'écart de répartition, ni, si les deux années ont la même
+// structure d'emploi (« aval » faux), un intermédiaire ou une destination.
 const OBSERVES = ['financeur', 'acteur', 'mode', 'pathologie', 'grand_poste', 'poste'];
-export function fluxObserve(graphe, lien) {
-  const a = graphe.nodes[lien.a], b = graphe.nodes[lien.b];
-  return !!a && !!b && OBSERVES.includes(a.kind) && OBSERVES.includes(b.kind);
+const AVAL = ['interm', 'dest'];
+export function fluxObserve(graphe, lien, aval = false) {
+  const a = graphe.nodes[lien.a], b = graphe.nodes[lien.b], ok = k => OBSERVES.includes(k) || (aval && AVAL.includes(k));
+  return !!a && !!b && ok(a.kind) && ok(b.kind);
 }
 
 // Classe d'un flux : e est son écart ({ ref, ecart, pct }) tel que le calcule
@@ -79,8 +74,8 @@ export function fluxObserve(graphe, lien) {
 // deux années (null si le total de référence est nul). Écart de croissance =
 // croissance du flux − croissance du total. Un flux absent de l'année de
 // référence croît plus vite que l'ensemble s'il apparaît.
-export function classeEcart(graphe, lien, e, tauxTotal, n = 1) {
-  if (!e || !fluxObserve(graphe, lien)) return 'aval';
+export function classeEcart(graphe, lien, e, tauxTotal, n = 1, aval = false) {
+  if (!e || !fluxObserve(graphe, lien, aval)) return 'aval';
   if (e.pct == null) return e.ecart > 1e-9 ? 'plus-3' : 'comme';
   if (tauxTotal == null) return 'comme';
   return classeDesPoints(ecartAnnuel(e, tauxTotal, n));
@@ -151,7 +146,7 @@ export function descriptionEcartNoeud(comparaison, noeud) {
   return { classe, points: x.total, annuel: x.annuel, nouveau: x.nouveau, pct: e.pct, texte: libelleClasse(classe, comparaison.reference || typeReference(comparaison)) + precision(comparaison, x) };
 }
 export const classeDuFlux = (comparaison, graphe, lien) =>
-  classeEcart(graphe, lien, comparaison && comparaison.liens[lien.a + '>' + lien.b], tauxReference(comparaison), nAnnees(comparaison));
+  classeEcart(graphe, lien, comparaison && comparaison.liens[lien.a + '>' + lien.b], tauxReference(comparaison), nAnnees(comparaison), !!(comparaison && comparaison.aval));
 
 // Libellés des classes selon la référence (type, ou référence de la
 // comparaison avec son nom) : légende, tableau des flux, nom accessible.
@@ -165,13 +160,13 @@ export function libellesEcart(ref) {
     'moins-1': `De ${s1} à ${s2} points par an en dessous`,
     'moins-2': `De ${s2} à ${s3} points par an en dessous`,
     'moins-3': `Plus de ${s3} points par an en dessous ${N.de}`,
-    aval: 'Aval grisé : estimé',
+    aval: 'Grisé : non comparé',
   };
 }
 // Libellé complet d'une classe (sans sous-entendu : « … au-dessus des prix »).
 export function libelleClasse(classe, ref) {
   const L = libellesEcart(ref), de = nomReference(ref).de;
-  if (classe === 'aval') return 'Aval : estimé';
+  if (classe === 'aval') return 'Non comparé';
   return /^(plus|moins)-[12]$/.test(classe) ? `${L[classe]} ${de}` : L[classe];
 }
 // Écart en points, écrit à la française : « +3,2 points », « −0,4 point »,
@@ -211,5 +206,5 @@ export function legendeTexte(theme, ref = 'total') {
   const b = h === 'sombre' ? 'bleus, de pâle à profond' : 'bleus, de plus en plus foncés';
   const N = nomReference(ref);
   const [s1, s2, s3] = SEUILS_POINTS;
-  return `flux croissant plus vite que ${N.le} ${t} quand l’écart grandit (seuils ${s1}, ${s2} et ${s3} points par an), moins vite ${b}, comme ${N.le} gris foncé, aval grisé`;
+  return `flux croissant plus vite que ${N.le} ${t} quand l’écart grandit (seuils ${s1}, ${s2} et ${s3} points par an), moins vite ${b}, comme ${N.le} gris foncé ; flux non comparés grisés`;
 }

@@ -10,7 +10,7 @@ const VUES = ['csbm', 'dcsi'];
 // du poste de la DREES quand l'offreur en reçoit une part fixe (mêmes parts
 // que le poste) ; estimées quand la ventilation entre financeurs l'est.
 function statutParts(f) {
-  if (f.statut === 'officiel' || /^Part estimée du poste/.test(f.methode || '')) return 'calcule';
+  if (f.statut === 'officiel' || /^Part (estimée )?du poste/.test(f.methode || '')) return 'calcule';
   return f.statut;
 }
 
@@ -34,7 +34,7 @@ export function structureFinancement(donnees, id, perimetre) {
   return {
     annees, lignes,
     statut: statuts.includes('estime') ? 'estime' : statuts.includes('calcule') ? 'calcule' : 'officiel',
-    partsDuPoste: membres.some(o => /^Part estimée du poste/.test(o.financement.methode || '')),
+    partsDuPoste: membres.some(o => /^Part (estimée )?du poste/.test(o.financement.methode || '')),
     sources: [...new Set(membres.map(o => o.financement.source))],
   };
 }

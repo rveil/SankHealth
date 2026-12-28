@@ -14,8 +14,8 @@ export const GABARIT = ['definition', 'contexte', 'chiffres', 'evolution', 'comp
 const R = (id, libelle, place, ...visuels) => ({ id, libelle, place, visuels });
 const DEFINITION = R('definition', 'Définition', 'definition');
 const SOURCES = R('sources', 'Sources', 'sources');
-// périmètres : tableau de la fiabilité des chiffres, année par année (version 0.91)
-const SOURCES_FIABILITE = R('sources', 'Sources', 'sources', 'tableau');
+// périmètres : fiabilité des chiffres, année par année (version 0.91 ; en barres depuis la version 0.93)
+const SOURCES_FIABILITE = R('sources', 'Sources', 'sources', 'graphique');
 
 export const RUBRIQUES = {
   // « Pourquoi 3 agrégats ? » (décision de l'auteur) : en rubriques comme les autres ; la première s'appelle « Explication »

@@ -141,13 +141,11 @@ export function montantEntite(modele, e, id, annee) {
   return n ? { valeur: n.value, prov: n.prov } : null;
 }
 
-// Évolution montrée dans la fiche d'un nœud : pas pour l'aval (destinations,
-// intermédiaires), dont les montants sont estimés d'après des comptes qui ne
-// portent pas sur la seule CSBM (version 0.36.0 ; une structure par année
-// depuis la 0.92). La comparaison d'années, qui le dit dans
-// sa bannière, garde ses écarts. Pas non plus pour un nœud d'écart, qui n'est
-// pas une dépense.
-export const evolutionMontree = n => !!n && n.kind !== 'dest' && n.kind !== 'interm' && n.kind !== 'ecart';
+// Évolution montrée dans la fiche d'un nœud : tous, sauf un nœud d'écart, qui n'est pas une dépense. L'aval
+// (destinations, intermédiaires, métiers) la montre avec réserve depuis la version 0.93 (décision de l'auteur) : ses
+// montants sont estimés d'après une structure par année (0.92) ; sa série dit l'année qui reprend celle d'une autre.
+export const evolutionMontree = n => !!n && n.kind !== 'ecart';
+export const enAval = n => !!n && (n.kind === 'dest' || n.kind === 'interm');
 
 // Série des montants sur toutes les années, et variation de la première à la
 // dernière année disponible (euros courants).

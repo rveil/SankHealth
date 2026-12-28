@@ -3,6 +3,7 @@
 // carte de lecture et fiche), annonces aux lecteurs
 // d'écran, légende et sources.
 
+import { BarresFiabilite, HypothesePrincipale } from './fiabilite.js';
 import { html } from './html.js';
 import { Fiche } from './fiche.js';
 import { CarteParcours } from './parcours.js';
@@ -20,7 +21,7 @@ import { titreFiltre } from './filtres-barre.js';
 import { PRORATA } from '../filtres.js';
 import { anneeStructure } from '../annee-structure.js';
 import { limitesComparaison, ondamConstantCompare } from '../comparaison.js';
-import { OPACITE as OPACITE_ECART, libellesEcart, typeReference, ORDRE_LEGENDE, SEUILS_POINTS } from '../differentiel.js';
+import { OPACITE as OPACITE_ECART, libellesEcart, typeReference, ORDRE_LEGENDE, SEUILS_POINTS, compterClasses } from '../differentiel.js';
 import { couleurDuStyle } from './styles-dessin.js';
 import { ligneSources } from '../sources-methodes.js';
 import { ligneSourcesPathologies } from '../pathologies-vue.js';
@@ -143,10 +144,11 @@ export function BandeauComparaison({ app }) {
 
 // Légende du dégradé en échelle horizontale (version 0.72.0) : sept cases
 // jointives, du bleu profond au rouge-orangé profond, les seuils sous les
-// jonctions, « points par an » une fois ; l'aval grisé à part. Les lecteurs
+// jonctions, « points par an » une fois ; les flux non comparés à part, s'il y en a. Les lecteurs
 // d'écran lisent la liste complète des classes (masquée à l'écran).
 export function EchelleEcart({ app }) {
   const c = app.comparaison, ref = c.reference, N = ref.nom, L = libellesEcart(ref);
+  const gris = !!app.graph && compterClasses(c, app.graph).aval > 0;
   const [s1, s2, s3] = SEUILS_POINTS;
   const seuils = [-s3, -s2, -s1, s1, s2, s3].map(v => (v > 0 ? '+' : '−') + Math.abs(v).toLocaleString('fr-FR'));
   const cases = ['moins-3', 'moins-2', 'moins-1', 'comme', 'plus-1', 'plus-2', 'plus-3'];
@@ -156,9 +158,9 @@ export function EchelleEcart({ app }) {
     <span class="hf-echelle-bout droite" aria-hidden="true">Plus vite</span>
     <span class="hf-echelle-seuils" aria-hidden="true">${seuils.map((t, i) => html`<span class="hf-num" style=${{ left: `${(100 * (i + 1)) / 7}%` }}>${t}</span>`)}</span>
     <span class="hf-echelle-unite" aria-hidden="true">points par an</span>
-    <span class="hf-echelle-aval" aria-hidden="true"><span class="hf-trait-ecart" style=${{ background: app.couleurEcart('aval'), opacity: OPACITE_ECART.aval }}></span>Aval grisé</span>
+    ${gris ? html`<span class="hf-echelle-aval" aria-hidden="true"><span class="hf-trait-ecart" style=${{ background: app.couleurEcart('aval'), opacity: OPACITE_ECART.aval }}></span>Non comparé</span>` : null}
     <ul class="hf-invisible">
-      ${ORDRE_LEGENDE.map(k => html`<li data-classe=${k}><span class="hf-trait-ecart" style=${{ background: app.couleurEcart(k), opacity: OPACITE_ECART[k] }}></span>${L[k]}</li>`)}
+      ${ORDRE_LEGENDE.filter(k => k !== 'aval' || gris).map(k => html`<li data-classe=${k}><span class="hf-trait-ecart" style=${{ background: app.couleurEcart(k), opacity: OPACITE_ECART[k] }}></span>${L[k]}</li>`)}
     </ul>
   </div>`;
 }
@@ -378,8 +380,10 @@ export function BandeConsigne({ app }) {
       ${ouvert === 'legende' ? html`<${ContenuLegende} app=${app} />` : null}
     </div>
     <div class="hf-bande-panneau hf-sources-panneau" id="hf-panneau-sources" role="region" aria-label="Sources de la vue" hidden=${ouvert !== 'sources'}>
-      ${ouvert === 'sources' ? html`<p class="hf-sources">${avecSigles(texteSources(app))}\u00a0; détail\u00a0: <a href="sources-et-methodes.html">Sources et méthodes</a>.</p>
-        <p class="methodo">${avecSigles(noteMethodologique(app))}</p>` : null}
+      ${ouvert === 'sources' ? html`<${BarresFiabilite} app=${app} perimetre=${S.perimetre} niveau="2" />
+        <div class="hf-sources-colonne"><${HypothesePrincipale} app=${app} perimetre=${S.perimetre} niveau="2" />
+          <h2 class="rubrique">Sources</h2>
+          <p class="hf-sources">${avecSigles(texteSources(app).replace(/^Sources\s*:\s*/, ''))}\u00a0; détail\u00a0: <a href="sources-et-methodes.html">Sources et méthodes</a>.</p></div>` : null}
     </div>
   </div>`;
 }

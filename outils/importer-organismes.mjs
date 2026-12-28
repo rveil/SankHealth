@@ -417,6 +417,21 @@ export const GROUPES_HOPITAUX = {
   espic: ['espic', 'ESPIC, CLCC compris', 'Poids des ESPIC : part des établissements privés à but non lucratif, CLCC compris (ATIH 2022).'],
 };
 
+// Consommation de soins hospitaliers publics par type d'établissement, en M€, avant remises (version 0.93) : DREES,
+// Les dépenses de santé en 2025 (édition 2026), fiche 08, tableau 1.
+export const SOINS_HOSPITALIERS_PUBLICS = {
+  annees: [2021, 2022, 2023, 2024, 2025],
+  publics: [72548, 76599, 81207, 83613, 86099], non_lucratif: [10286, 10906, 12526, 12831, 13365], armees: [568, 315, 341, 381, 406],
+  remises: [-1668, -2280, -3081, -3335, -3673], ensemble: [81733, 85539, 90994, 93490, 96197],
+};
+const REF_SOINS_PUBLICS = 'DREES, Les dépenses de santé en 2025 (édition 2026), fiche 08 « Les soins hospitaliers publics », tableau 1 ; extrait sources/drees-fiches/cns-2026-ouvrage-remunerations-extrait.txt';
+// Part publiée du privé non lucratif, chaque année ; le reste (hôpitaux publics, y compris des armées) se partage entre
+// CHU et centres hospitaliers selon les produits de l'assurance maladie de 2022 (ATIH), dernière année publiée.
+export function partsParAnnee(k) {
+  const S = SOINS_HOSPITALIERS_PUBLICS, g = partsGroupes(2022);
+  return Object.fromEntries(S.annees.map((a, i) => { const e = S.non_lucratif[i] / (S.publics[i] + S.non_lucratif[i] + S.armees[i]); return [a, r6(k === 'espic' ? e : (1 - e) * g[k] / (g.chu + g.ch))]; }));
+}
+
 export function poidsHopitaux() {
   const g22 = partsGroupes(2022), g21 = partsGroupes(2021);
   const borne = k => [Math.min(g21[k], g22[k]), Math.max(g21[k], g22[k])];
@@ -426,7 +441,8 @@ export function poidsHopitaux() {
   });
   return Object.fromEntries(Object.entries(GROUPES_HOPITAUX).map(([id, [k, libelle, phrase]]) => [id, {
     valeur: r6(g22[k]), unite: 'part', annee: 2022, statut: 'estime', source: 'atih_cf_2022', reference: REF_ATIH_GROUPES, date_controle: DATE_POIDS,
-    methode: `${phrase} ${CHAMP_POIDS} Fourchette : étendue 2021-2022 de la part du groupe.`,
+    methode: `${phrase} ${CHAMP_POIDS} Fourchette : étendue 2021-2022 de la part du groupe. ${k === 'espic' ? 'Chaque année, le poids est la part publiée des soins en établissements privés à but non lucratif, avant remises' : 'Chaque année, ce que ne reçoivent pas les établissements privés à but non lucratif, dont la part est publiée, se partage entre CHU et centres hospitaliers selon ces poids'} (${REF_SOINS_PUBLICS}).`,
+    parts_annuelles: partsParAnnee(k),
     fourchette: borne(k).map(r6), composantes: [groupe(k, libelle)],
   }]));
 }
@@ -1379,7 +1395,7 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
     poids_appliques: enr({
       valeurs: Object.fromEntries(Object.entries(poids).map(([id, p]) => [id, p.valeur])), unite: 'part', annee: 2022, statut: 'estime', source: 'atih_cf_2022',
       reference: REF_ATIH_GROUPES, date_controle: DATE_POIDS,
-      methode: 'Poids repris dans data/consommation.json (drees.poids de chaque offreur) : parts ATIH 2022 des groupes CHU, centres hospitaliers et ESPIC. Voir le détail et les fourchettes dans consommation.json. Jusqu’à la version 0.8.0, l’AP-HP et les « autres établissements publics » étaient isolés à l’intérieur des deux premiers groupes selon les proportions du prototype, sans source (archive retirée en décembre 2026, conservée dans l’historique du dépôt).',
+      methode: 'Poids repris dans data/consommation.json (drees.poids de chaque offreur) : parts ATIH 2022 des groupes CHU, centres hospitaliers et ESPIC ; depuis la version 0.93, la part des ESPIC est celle que publient les comptes de la santé, chaque année, et ces poids ne partagent plus que les hôpitaux publics. Voir le détail et les fourchettes dans consommation.json. Jusqu’à la version 0.8.0, l’AP-HP et les « autres établissements publics » étaient isolés à l’intérieur des deux premiers groupes selon les proportions du prototype, sans source (archive retirée en décembre 2026, conservée dans l’historique du dépôt).',
       fourchette: Object.fromEntries(Object.entries(poids).map(([id, p]) => [id, p.fourchette])),
     }),
   };

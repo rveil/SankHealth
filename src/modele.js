@@ -43,6 +43,7 @@ export const ID_ECART_ONDAM = 'ecart_arrondi_ondam';
 // En deçà de ce montant (Md€), l'écart entre l'ONDAM et la somme de ses
 // sous-objectifs n'est pas affiché.
 const SEUIL_ARRONDI_ONDAM = 0.0005;
+const ID_EXERCICE_COORDONNE = 'agg_exercice_coordonne';
 const ORDRE_ECART = 99;
 // En deçà de cette part des recettes, un écart est un arrondi de calcul.
 const SEUIL_ECART = 1e-9;
@@ -111,6 +112,9 @@ export function profilAnnee(profil, annee) {
   return { ...profil, composantes: profil.composantes.map(c => { const { autres_annees: autres, ...reference } = c, x = autres && autres[annee]; return x ? { ...reference, ...x } : c; }) };
 }
 
+// Même règle pour une clé de répartition commune (emploi.blocs, version 0.93).
+export const blocsAnnee = (blocs, annee) => Object.fromEntries(Object.entries(blocs).map(([k, b]) => { const { autres_annees: autres, ...reference } = b, x = autres && autres[annee]; return [k, x ? { ...reference, ...x } : b]; }));
+
 export function resoudreProfil(profil, blocs, profils = {}) {
   const d = detaillerProfil(profil, blocs, profils);
   return Object.fromEntries(Object.entries(d).map(([k, x]) => [k, x.part]));
@@ -161,9 +165,9 @@ export function creerModele(donnees) {
   const profilsAnnee = {};
   const detailAnnee = (id, y) => {
     const a = anneeStructure(y);
-    if (!profilsAnnee[a]) profilsAnnee[a] = { profils: Object.fromEntries(E.profils.map(p => [p.id, profilAnnee(p, a)])), memo: {} };
-    const { profils, memo } = profilsAnnee[a];
-    if (!memo[id]) { const detail = detaillerProfil(profils[id], E.blocs, profils); memo[id] = { detail, valeurs: Object.fromEntries(Object.entries(detail).map(([k, x]) => [k, x.part])) }; }
+    if (!profilsAnnee[a]) profilsAnnee[a] = { profils: Object.fromEntries(E.profils.map(p => [p.id, profilAnnee(p, a)])), blocs: blocsAnnee(E.blocs, a), memo: {} };
+    const { profils, blocs, memo } = profilsAnnee[a];
+    if (!memo[id]) { const detail = detaillerProfil(profils[id], blocs, profils); memo[id] = { detail, valeurs: Object.fromEntries(Object.entries(detail).map(([k, x]) => [k, x.part])) }; }
     return memo[id];
   };
   for (const p of E.profils) for (const id of p.applique_a) profilDe[id] = { profil: p, annee: y => detailAnnee(p.id, y) };
@@ -457,6 +461,9 @@ export function creerModele(donnees) {
   // de leur assiette et le dépassement vient d'un nœud d'écart de la colonne
   // des financeurs, compté dans leur hauteur et non dans leur montant (comme
   // l'« Excédent de répartition »). Écart affiché, jamais absorbé.
+  // Version 0.93 : les soins de ville prennent les lignes publiées par la Commission des comptes
+  // (data/consommation.json, ondam.postes_publies ; voir buildOndam) ; leur reste réunit les
+  // cotisations prises en charge et les dépenses de crise.
   // Option ecarts: false : répartition au prorata de l'original, sans écart
   // (non-régression). Version 0.38.0 : les honoraires des praticiens libéraux
   // en clinique passent des établissements privés aux médecins libéraux (voir
@@ -464,11 +471,11 @@ export function creerModele(donnees) {
   // « Déficit hospitalier et autres écarts ».
   // Sous-objectif de plusieurs postes, écarts affichés (voir ci-dessus).
   // Renvoie le rang d'affichage suivant.
-  function ondamAvecEcarts(so, year, raw, pRaw, nodes, links, ord) {
+  function ondamAvecEcarts(so, year, raw, pRaw, nodes, links, ord, publies = new Set()) {
     const Y = YEARS[year];
     const total = montantSO(so, year);
     const pSO = combiner(provenance(Y.enr.ondam_sous_objectifs), provenance(Y.enr.ondam));
-    const fixe = id => ONDAM_POSTES[id] && ONDAM_POSTES[id].assiette === 'poste_hors_csbm';
+    const fixe = id => ONDAM_POSTES[id] && (ONDAM_POSTES[id].assiette === 'poste_hors_csbm' || publies.has(id));
     const fixes = so.postes.filter(id => ONDAM_POSTES[id] && fixe(id));
     const variables = so.postes.filter(id => ONDAM_POSTES[id] && !fixe(id));
     const sFixe = fixes.reduce((s, id) => s + (raw[id] || 0), 0);
@@ -596,11 +603,33 @@ export function creerModele(donnees) {
         if (t.methode_origine) methodesOndam[t.de] = methodesOndam[t.de] ? methodesOndam[t.de] + ' ' + t.methode_origine : t.methode_origine;
       }
     }));
+    // Soins de ville ligne à ligne (version 0.93) : montants publiés par la Commission des comptes, au lieu de
+    // l'assiette de la CSBM. Une ligne partagée entre des postes l'est selon le financement de leurs offreurs par la
+    // Sécurité sociale (estimé) ; l'exercice coordonné garde son montant, déduit des honoraires médicaux.
+    const publies = new Set(), PP = avecEcarts ? C.ondam.postes_publies : null;
+    if (PP && PP.par_annee[year]) {
+      const lignes = PP.par_annee[year], statut = (PP.statut_par_annee && PP.statut_par_annee[year]) || PP.statut;
+      const amo = id => { const m = PAR_ID[id].finAn(year) || {}; return ONDAM_ASSIETTE.reduce((s, c) => s + (m[c] || 0), 0); };
+      const recu = {}, pRecu = {};
+      const ajouter = (id, v, st) => { recu[id] = (recu[id] || 0) + v; pRecu[id] = combiner(pRecu[id], { statut: st, controle: PP.date_controle }); };
+      for (const [k, vers] of Object.entries(PP.repartition)) {
+        if (typeof vers === 'string') { ajouter(vers, lignes[k], PP.calcules.includes(k) ? 'calcule' : statut); continue; }
+        // les honoraires des praticiens en clinique (transferts) sont dans l'assiette du poste, pas dans ses offreurs
+        const poids = Object.fromEntries(Object.entries(vers).map(([id, o]) => [id, o.reduce((s, x) => s + amo(x), 0) + ((ONDAM_POSTES[id].transferts || []).length ? raw[id] - (amoAgg[id] || 0) : 0)]));
+        const t = Object.values(poids).reduce((s, v) => s + v, 0), reste = lignes[k] - (raw[ID_EXERCICE_COORDONNE] || 0);
+        for (const [id, w] of Object.entries(poids)) ajouter(id, reste * w / t, 'estime');
+      }
+      if (raw[ID_EXERCICE_COORDONNE]) { recu[ID_EXERCICE_COORDONNE] = raw[ID_EXERCICE_COORDONNE]; pRecu[ID_EXERCICE_COORDONNE] = combiner(pRaw[ID_EXERCICE_COORDONNE], HYPOTHESE); }
+      for (const [id, v] of Object.entries(recu)) {
+        raw[id] = v; pRaw[id] = pRecu[id]; publies.add(id);
+        if (PP.methodes[id]) methodesOndam[id] = methodesOndam[id] ? PP.methodes[id] + ' ' + methodesOndam[id] : PP.methodes[id];
+      }
+    }
     const nodes = {}, links = [];
     nodes.secu = { id: 'secu', label: ONDAM_FINANCEUR.libelle, kind: 'financeur', col: 0, finId: 'secu', value: 0, order: 0, prov: pOndam };
     let ord = 0;
     SO.forEach(so => {
-      if (avecEcarts && so.postes.length > 1) { ord = ondamAvecEcarts(so, year, raw, pRaw, nodes, links, ord); return; }
+      if (avecEcarts && so.postes.length > 1) { ord = ondamAvecEcarts(so, year, raw, pRaw, nodes, links, ord, publies); return; }
       const sum = so.postes.reduce((s, id) => s + (raw[id] || 0), 0) || 1;
       const f = montantSO(so, year) / sum;
       // Un poste seul dans son sous-objectif reçoit le montant du sous-objectif ;
@@ -629,7 +658,8 @@ export function creerModele(donnees) {
     } else if (ecart < -SEUIL_ARRONDI_ONDAM) {
       throw new Error(`ONDAM ${year} : les sous-objectifs dépassent l'ONDAM de ${-ecart} Md€`);
     }
-    return { nodes, links, year, total: Y.ondam };
+    // familles d'offreurs : sommes de montants publiés (src/familles-offreurs.js)
+    return { nodes, links, year, total: Y.ondam, ...(publies.size ? { totauxPublies: true } : {}) };
   }
 
   // ---- Provenance des nœuds -------------------------------------------------------
@@ -845,6 +875,6 @@ export function creerModele(donnees) {
     YEARS, DEFAULT_YEAR, PATHOLOGIES, ETABLISSEMENTS, METIERS, NIVEAUX, MODES, SECTEURS, FINANCEURS_NIV, FINANCEURS, FIN_IDS, FIN_DETAIL, SECU_SET, CATS, GROUPS, DESTINATIONS, ACTEURS, PERIMETRES, PROFESSIONS, FAMILLES_OFFREURS,
     AGG_ACTEURS, AGG_DEST, AGG_ACTEUR_MAP, ANCIENNES_DEST, SO, ID_NON_REPARTI, ID_EXCEDENT, ID_ECART_ONDAM, estEcartOndam,
     IMPORTS, IMPORTS_F, PROFILS, ONDAM_FINANCEUR, TOTAL_REGROUPEMENT,
-    buildGraph, buildBase, buildOndam, importations, importationsFourchette, ecartsProfils, sourcesEmploi,
+    buildGraph, buildBase, buildOndam, importations, importationsFourchette, ecartsProfils, sourcesEmploi, anneeStructure,
   };
 }

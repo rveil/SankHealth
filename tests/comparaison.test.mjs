@@ -62,7 +62,10 @@ test('CSV : six colonnes de plus avec la comparaison (écart en points, écart a
       assert.equal(classeDesPoints(x.annuel), classe, r[1]);
     }
   }
-  assert.ok(avec.some(r => r[0] === 'Flux' && r.at(-1) === 'Aval : estimé'), 'aval présent');
+  // version 0.93 : l'aval est comparé (2021 a sa propre structure) ; entre 2024 et 2025, il ne l'est pas
+  assert.ok(avec.every(r => r.at(-1) !== 'Non comparé'), 'aval comparé');
+  const c24 = comparer(modele, g, E, 2024); c24.reference = c.reference;
+  assert.ok(lignesCsv({ graphe: g, modele, donnees, annee: Y, perimetre: 'csbm', comparaison: c24 }).some(r => r[0] === 'Flux' && r.at(-1) === 'Non comparé'), 'aval non comparé');
   assert.ok(avec.some(r => r[0] === 'Flux' && /au-dessus/.test(r.at(-1))) && avec.some(r => r[0] === 'Flux' && /en dessous/.test(r.at(-1))));
   // référence inflation : en-tête explicite
   c.reference = { type: 'inflation', pct: 0.03 };

@@ -17,7 +17,8 @@
 // Statut (version 0.91) : en CSBM et en DCSi, une famille entière réunit des postes entiers des comptes de la
 // santé ; son montant, par financeur, est une somme de montants publiés (« calculé »), même quand le partage
 // entre ses offreurs est estimé (CHU, centres hospitaliers et ESPIC ; centres de santé retirés des médecins…).
-// La règle du statut le plus faible reste celle des vues filtrées, de l'ONDAM et de l'aval (emploi de l'argent).
+// Version 0.93 : en ONDAM aussi, chaque famille réunit des lignes publiées par la Commission des comptes.
+// La règle du statut le plus faible reste celle des vues filtrées et de l'aval (emploi de l'argent).
 //
 // Sans dépendance au navigateur.
 

@@ -508,8 +508,8 @@ test('page d’arrivée : un seul écran, volet replié, étiquettes, menu, lég
         // bande du sous-titre ; bouton « Cartes »
         // 45 depuis la version 0.88 : icône du mode éditeur, au pied (demande de l'auteur)
         // 46 depuis la version 0.90 : la case « Établissements » ouvre un périmètre
-        // 47 depuis la version 0.91 : « i » de la fiabilité des chiffres, à côté des années (demande de l'auteur)
-        assert.ok(m.commandes <= (videoDisponible() ? 47 : 46), `${m.commandes} commandes visibles à l’arrivée`);
+        // version 0.93 : la fiabilité des chiffres est dans le panneau « Sources », sans bouton propre
+        assert.ok(m.commandes <= (videoDisponible() ? 46 : 45), `${m.commandes} commandes visibles à l’arrivée`);
         await contexte.close();
       });
     }
@@ -658,7 +658,7 @@ test('page d’arrivée : un seul écran, volet replié, étiquettes, menu, lég
       const ps = page.locator('#hf-panneau-sources');
       assert.match(await ps.textContent(), /DREES/);
       assert.equal(await ps.locator('a[href="sources-et-methodes.html"]').count(), 1);
-      assert.ok(await ps.locator('.methodo').isVisible());
+      assert.ok(await ps.locator('[data-hypothese]').isVisible());
       // Échap referme et rend le focus au bouton
       await page.keyboard.press('Escape');
       assert.equal(await sources.getAttribute('aria-expanded'), 'false');

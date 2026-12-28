@@ -10,6 +10,7 @@
 // Module sans dépendance au navigateur.
 
 import { combiner, provenance } from './statut.js';
+import { gabarit } from './donnees.js';
 import { evolution, PREFIXE_PERIMETRE } from './perspective.js';
 import { decomposition } from './volume-prix.js';
 
@@ -76,7 +77,7 @@ export function croissance(serie, periode) {
 // la mention de la série y figurent.
 // traitement : série en année de traitement (règle « montants », Open DAMIR),
 // que la notion d'année provisoire des comptes de la santé ne concerne pas.
-export function limitesEvolution(donnees, c, serie = null, traitement = false) {
+export function limitesEvolution(donnees, c, serie = null, traitement = false, aval = false) {
   const l = [
     'Euros courants, sans correction de l’inflation : une hausse nominale n’est pas une hausse en volume.',
     serie || mentionDREES(donnees),
@@ -86,7 +87,11 @@ export function limitesEvolution(donnees, c, serie = null, traitement = false) {
     if (c && c.provisoire) l.push(`${c.a} est une année provisoire : la fin de la période sera révisée.`);
     if (c && c.departProvisoire) l.push(`${c.de} est une année provisoire.`);
   }
-  if (c && c.prov.statut === 'estime') l.push('Une partie des montants de ce nœud est estimée : son évolution reprend ces hypothèses.');
+  if (aval) {
+    // structure d'emploi estimée chaque année ; année qui reprend celle d'une autre (version 0.93)
+    const T = donnees.textes.evolution_aval, A = donnees.emploi.annees_structure, reprises = Object.entries(A).filter(([y, a]) => y !== a && (!c || (+y >= c.de && +y <= c.a)));
+    l.splice(1, 0, T.fiche, ...reprises.map(([annee, structure]) => gabarit(T.reprise, { annee, structure })));
+  } else if (c && c.prov.statut === 'estime') l.push('Une partie des montants de ce nœud est estimée : son évolution reprend ces hypothèses.');
   if (c && c.crise.length) l.push(`La période contient ${c.crise.length > 1 ? 'les années' : 'l’année'} ${c.crise.join(' et ')}, marquée${c.crise.length > 1 ? 's' : ''} par la crise sanitaire : un taux calculé à partir de ${c.crise.length > 1 ? 'ces années' : 'cette année'} peut en refléter les effets.`);
   l.push('Un taux annuel moyen lisse la période : il ne dit rien de l’évolution de chaque année.');
   return l;
@@ -189,7 +194,7 @@ export const statutDeLaSerie = serie => combiner(...serie.map(p => p.prov)).stat
 // poste de la DREES. Le nœud doit être d'une nature où l'évolution est
 // observée (evolutionMontree : l'appelant le vérifie) ; null si la série a
 // moins de deux années.
-export function evolutionDeLaFiche(modele, donnees, etat, id, valeurNoeud) {
+export function evolutionDeLaFiche(modele, donnees, etat, id, valeurNoeud, aval = false) {
   const ev = evolution(modele, etat, id);
   if (ev.serie.length < 2) return null;
   const annees = ev.serie.map(p => p.annee);
@@ -200,7 +205,7 @@ export function evolutionDeLaFiche(modele, donnees, etat, id, valeurNoeud) {
     id, serie: ev.serie, statut: statutDeLaSerie(ev.serie), annees, periode, croissance: c,
     // périmètre ONDAM : la croissance entre constats, et à périmètre constant (taux officiels)
     ondamConstant: id === PREFIXE_PERIMETRE + 'ondam' && c ? ondamPerimetreConstant(donnees, c.de, c.a) : null,
-    limites: limitesEvolution(donnees, c, mentionSerie(modele, donnees, id), serieEnAnneeDeTraitement(modele, id)),
+    limites: limitesEvolution(donnees, c, mentionSerie(modele, donnees, id), serieEnAnneeDeTraitement(modele, id), aval),
     prixVolume: decomposition(donnees, id, periode, { provisoires, annee: etat.year, valeurNoeud }),
     anneeVue: etat.year,
   };

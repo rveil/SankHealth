@@ -358,16 +358,9 @@ test('vue ONDAM (version 0.37.0) : accords aux montants dus, écart pris sur le 
     const g0 = modele.buildGraph(+a, { perimetre: 'ondam', ecarts: false });
     assert.ok(g0.nodes.agg_exercice_coordonne);
     const so = Object.values(g.nodes).filter(n => n.so === 'so_ville');
-    const autres = so.filter(n => n.id !== 'agg_exercice_coordonne' && n.kind !== 'ecart');
-    for (const n of autres) if (n.id !== 'ij') {
-      const r = C.ondam.postes.find(p => p.id === n.id);
-      // honoraires des praticiens en clinique ajoutés aux médecins libéraux (version 0.38.0)
-      const transfert = (r && r.transferts || []).reduce((t, x) => {
-        const f = C.modes_remuneration.groupes.find(g => g.offreur === x.offreur).modes.find(m => m.id === x.mode).financement.par_annee[a] || {};
-        return t + C.ondam.assiette_financeurs.reduce((u, c) => u + (f[c] || 0), 0);
-      }, 0);
-      if (r && r.assiette === 'regroupement') assert.ok(Math.abs(n.value - transfert - C.offreurs.filter(o => o.regroupement === n.id).reduce((t, o) => t + assiette(o.id)(a), 0)) < 1e-9, `${a} ${n.id} inchangé`);
-    }
+    // version 0.93 : les honoraires des autres praticiens sont le total publié, moins l'exercice coordonné
+    const lignes = C.ondam.postes_publies.par_annee[a];
+    assert.ok(Math.abs(g.nodes.agg_med.value + g.nodes.agg_paramed.value + attendu - lignes.honoraires_medicaux - lignes.honoraires_paramedicaux) < 1e-9, `${a} : honoraires publiés`);
     assert.ok(Math.abs(so.reduce((t, n) => t + n.value, 0) - donnees.agregats.annees[a].ondam_sous_objectifs.valeurs.so_ville) < 1e-9, `${a} : postes et non rapproché = sous-objectif publié`);
     assert.ok(g.nodes.ecart_ondam_so_ville_reste.value > 0, `${a} : reste non rapproché positif`);
     // provenance : estimation (hypothèse de l'assiette) ; méthode affichée dans la fiche
@@ -377,7 +370,7 @@ test('vue ONDAM (version 0.37.0) : accords aux montants dus, écart pris sur le 
   // 2025 : les deux exercices sont estimés
   for (const m of ['msp', 'cpts']) assert.deepEqual(P.accords[m].statut_par_annee, { 2025: 'estime' });
   assert.doesNotMatch(P.accords.methode, /gardée/);
-  assert.match(P.accords.methode, /Soins de ville hors CSBM/);
+  assert.match(P.accords.methode, /prise sur les honoraires des autres praticiens/);
 });
 
 test('professions et recherche : un dentiste en centre n’est plus dans « Chirurgiens-dentistes » ; MSP, CPTS, centres de santé, CDS', () => {
