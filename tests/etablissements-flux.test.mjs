@@ -64,6 +64,18 @@ test('conservation : colonnes, entrées et sorties, zoom sur chaque bloc ; dessi
   for (const n of Object.values(g.nodes)) assert.ok(n.y >= 0 && n.y + n.h <= 560.5, n.id);
 });
 
+test('mise en page : la place d’un libellé et de son montant entre deux blocs voisins, sans sortir du dessin', () => {
+  for (const a of ANNEES) for (const [w, h] of [[1440, 580], [1440, 460], [1200, 420]]) {
+    const dims = { w, h, padY: 26, nodeW: 13, gap: 4, padL: 24, padR: 300, positions: { 0: 0, 1: 0.32, 2: 0.66, 3: 1 }, pasNoeuds: 30 };
+    const g = computeGraph(vue('annee=' + a).graphe, dims, {}, modele.GROUPS);
+    for (const c of [0, 1, 2, 3]) {
+      const col = Object.values(g.nodes).filter(n => n.col === c).sort((x, y) => x.y - y.y);
+      col.slice(1).forEach((n, i) => assert.ok(n.y + n.h / 2 - col[i].y - col[i].h / 2 >= 30 - 1e-6, `${a}, ${w} × ${h} : ${col[i].id} et ${n.id}`));
+      assert.ok(col[0].y >= 26 - 1e-6 && col.at(-1).y + col.at(-1).h <= h - 26 + 1e-3, `${a}, ${w} × ${h} : colonne ${c} hors du dessin`);
+    }
+  }
+});
+
 test('statuts : le total de chaque financeur et de chaque secteur est une somme de montants publiés ; le partage ex-DG est estimé', () => {
   const g = E.graphe(2025);
   for (const n of Object.values(g.nodes)) if (['financeur', 'tarif'].includes(n.genre)) assert.equal(n.prov.statut, 'calcule', n.id);
@@ -180,6 +192,25 @@ test('interface : case, fiche, zoom, rubrique « Activité », accessibilité', 
       assert.equal(await g.getAttribute('data-graphiques-activite'), 'lits');
       assert.equal(await page.locator('.hf-activite-tableaux').getAttribute('open'), null);
       await axe('rubrique Activité');
+    });
+    await t.test('chaque bloc a son libellé et son montant, sans recouvrement, à toutes les tailles d’écran', async () => {
+      for (const [l, h, q] of [[1920, 1080, ''], [1440, 900, ''], [1440, 900, '&comparer=2021'], [1280, 720, ''], [1024, 768, ''], [390, 844, '']]) {
+        await page.setViewportSize({ width: l, height: h });
+        await page.goto(env.adresse + '?perimetre=etablissements' + q);
+        await noeud('hfin.etat').waitFor();
+        await page.evaluate(() => document.fonts.ready);
+        await page.mouse.move(1, 1);
+        const fautes = await page.evaluate(() => {
+          const f = [], svg = document.querySelector('.hf-diagramme svg');
+          for (const n of svg.querySelectorAll('[data-noeud]')) for (const x of ['libelle', 'montant']) if (!svg.querySelector(`[data-${x}-de="${n.dataset.noeud}"]`)) f.push(`${n.dataset.noeud} : pas de ${x}`);
+          // hauteur des lettres, de la ligne de base au haut des capitales
+          const T = [...svg.querySelectorAll('text[data-col]')].map(t => { const y = +t.getAttribute('y'), r = t.getBoundingClientRect(); return { texte: t.textContent, col: t.dataset.col, y0: y - 0.75 * +t.getAttribute('font-size'), y1: y, r }; });
+          T.forEach((a, i) => T.slice(i + 1).forEach(b => { if (a.col === b.col && a.y0 < b.y1 && b.y0 < a.y1) f.push(`« ${a.texte} » sur « ${b.texte} »`); }));
+          return f;
+        });
+        assert.deepEqual(fautes, [], `${l} × ${h} ${q}`);
+      }
+      await page.setViewportSize({ width: 1440, height: 900 });
     });
     await t.test('accessibilité (axe-core) : vue, styles, téléphone', async () => {
       for (const [l, h, q] of [[1440, 900, '&entite=act.mco'], [1440, 900, '&style=contraste'], [1440, 900, '&comparer=2021'], [390, 800, '']]) {

@@ -84,7 +84,7 @@ export function rendreDiagramme(app) {
   })();
   const positions = csbm ? { 0: 0, 0.5: 0.25, 1: 0.5, 2: 0.75, 3: 1 }
     : isOndam ? { 0: 0, 1: ondam.position } : etab ? { 0: 0, 1: 0.32, 2: 0.66, 3: 1 } : pathos ? { 0: 0, 1: 0.5, 2: 1 } : { 0: 0, 0.5: 0.5, 1: 1 };
-  const dims = { w: W, h: H, padL, padR: pathos ? 300 : 322, padY, nodeW: 13, gap: pathos ? 4 : 5, groupGap: isOndam ? 44 : 16, positions, intermediairesHorsFlux: !pathos, pasLibelle: 12 * F };
+  const dims = { w: W, h: H, padL, padR: pathos ? 300 : 322, padY, nodeW: 13, gap: pathos ? 4 : 5, groupGap: isOndam ? 44 : 16, positions, intermediairesHorsFlux: !pathos, pasLibelle: 12 * F, pasNoeuds: etab ? 30 * F : 0 };
   const g = computeGraph(vue.graphe, dims, S.yOver, modele.GROUPS);
   app.vue = vue;
   app.graph = g;
@@ -164,8 +164,9 @@ export function rendreDiagramme(app) {
     let hautSuivant = Infinity;
     for (let i = arr.length - 1; i >= 0; i--) {
       const n = arr[i], cy = n.y + n.h / 2;
+      // périmètre « Établissements » : la mise en page réserve la place du montant, même sous un bloc très mince
       // métiers détaillés : le montant ne vient qu'au survol, le libellé reste centré sur son bloc
-      deuxLignes[n.id] = !(parMetier && n.metier) && n.h > (n.col === 0.5 ? 24 : 9) * F && n.kind !== 'ecart' && cy + 13 * F <= hautSuivant + 1;
+      deuxLignes[n.id] = !(parMetier && n.metier) && n.h > (etab ? 0 : n.col === 0.5 ? 24 : 9) * F && n.kind !== 'ecart' && cy + 13 * F <= hautSuivant + 1;
       hautSuivant = (deuxLignes[n.id] ? cy - F : cy + 3 * F) - 10 * F;
     }
   });

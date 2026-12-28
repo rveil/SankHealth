@@ -45,6 +45,10 @@ export function computeGraph(graphe, dims, yOver, familles) {
   COLS.forEach(c => byCol[c].sort((a, b) => orderVal(a) - orderVal(b)));
   const hauteur = n => n.value + (n.excedent || 0);
 
+  // hauteur minimale d'un nœud (colonne des modes : celle de son libellé, voir plus bas)
+  const MIN_MODE = 13;
+  const minH = n => (n.col === 0.5 ? MIN_MODE : 3.5);
+
   // écart entre deux nœuds voisins d'une colonne : entre groupes, entre nœuds
   // (sous une accolade de métier, la place d'un libellé par bloc, même très mince)
   const ecartBrut = (a, b) => {
@@ -53,7 +57,12 @@ export function computeGraph(graphe, dims, yOver, familles) {
   };
   // dessin bas (bandeau de comparaison, petit écran) : les écarts laissent au moins un tiers de la hauteur aux blocs
   const serre = !parMetier ? 1 : Math.min(1, 0.66 * (h - 2 * padY) / byCol[3].slice(1).reduce((t, n, i) => t + ecartBrut(byCol[3][i], n), 0));
-  const ecartEntre = (a, b) => ecartBrut(a, b) * (a.metier ? serre : 1);
+  // dims.pasNoeuds (version 0.90.1, périmètre « Établissements ») : distance minimale entre les centres de deux
+  // blocs voisins, la place d'un libellé et de son montant ; dessin bas : au plus 60 % de la hauteur en tout
+  const pas = dims.pasNoeuds ? Math.min(dims.pasNoeuds, 0.6 * (h - 2 * padY) / Math.max(1, ...COLS.map(c => byCol[c].length - 1))) : 0;
+  let ky = Infinity;
+  const demi = n => Math.max(minH(n), hauteur(n) * ky) / 2;
+  const ecartEntre = (a, b) => (pas && isFinite(ky) ? Math.max(ecartBrut(a, b), pas - demi(a) - demi(b)) : ecartBrut(a, b) * (a.metier ? serre : 1));
   function colGaps(items) {
     let g = 0;
     for (let i = 1; i < items.length; i++) g += ecartEntre(items[i - 1], items[i]);
@@ -62,7 +71,6 @@ export function computeGraph(graphe, dims, yOver, familles) {
 
   // ----- échelle verticale commune -----
   const availH = h - 2 * padY;
-  let ky = Infinity;
   [0, 0.5, 1, 3].forEach(c => {
     const items = byCol[c];
     if (!items) return;
@@ -74,8 +82,6 @@ export function computeGraph(graphe, dims, yOver, familles) {
   // colonne des modes : un nœud y mesure au moins la hauteur de son libellé,
   // pour que les petits modes (contrats, forfaits) restent lisibles ;
   // l'échelle est réduite au besoin pour que la colonne tienne
-  const MIN_MODE = 13;
-  const minH = n => (n.col === 0.5 ? MIN_MODE : 3.5);
   if (byCol[0.5] && byCol[0.5].length) {
     const items = byCol[0.5], dispo = availH - colGaps(items);
     for (let i = 0; i < 4; i++) {
@@ -94,6 +100,16 @@ export function computeGraph(graphe, dims, yOver, familles) {
       const place = dispo - petits.reduce((s, n) => s + minH(n), 0);
       if (!somme || somme * ky <= place + 1e-6) break;
       ky = Math.max(1e-6, place / somme);
+    }
+  }
+
+  // place des libellés : la plus grande échelle qui fait tenir toutes les colonnes (la hauteur d'une colonne croît avec elle)
+  if (pas) {
+    const haute = () => Math.max(...COLS.map(c => byCol[c].reduce((s, n) => s + 2 * demi(n), 0) + colGaps(byCol[c])));
+    let bas = 0, haut = ky;
+    if (haute() > availH) {
+      for (let i = 0; i < 40; i++) { ky = (bas + haut) / 2; if (haute() > availH) haut = ky; else bas = ky; }
+      ky = Math.max(1e-6, bas);
     }
   }
 
