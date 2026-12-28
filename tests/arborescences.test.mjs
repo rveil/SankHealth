@@ -106,7 +106,7 @@ test('colonnes optionnelles : blocs qui rendent actifs leurs titres', () => {
   for (const n of cliquables) {
     assert.ok(modesProposes(M, n.id, 'csbm'), n.id);
     assert.equal(n.etat.modes, true);
-    assert.match(n.info, n.id === 'fam_etablissements' ? /^\d+ activités$/ : /^\d+ modes?$/);
+    assert.match(n.info, n.id === 'fam_etablissements' ? /^\d+ modes$/ : /^\d+ modes?$/);
     const v = grapheDeLaVue(M, { ...b, ...n.etat });
     assert.ok(Object.values(v.graphe.nodes).some(x => x.col === 0.5), `${n.id} : colonne des modes`);
   }
