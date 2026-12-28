@@ -802,7 +802,6 @@
     "note_estime": "Ventilation entre financeurs en partie estimée (voir la méthode des sources) : à lire comme un ordre de grandeur."
   },
   "fiabilite": {
-    "a_valider": true,
     "description": "Fiabilité des chiffres d’une année (version 0.92, étape par étape) : carte au survol de l’année et tableau de la rubrique « Sources » des fenêtres « i ». Aucun pourcentage : les parts sont calculées par src/fiabilite.js.",
     "bouton": "Fiabilité des chiffres, année par année",
     "titre": "Fiabilité des chiffres de {annee}",
@@ -810,16 +809,16 @@
     "lecture": "Part des montants du diagramme, en euros :",
     "etapes": {
       "csbm": {
-        "financement": "Qui paie, qui reçoit",
-        "emploi": "À quoi sert l’argent"
+        "financement": "Financeurs → Offreurs de soins",
+        "emploi": "Offreurs de soins → Destinations"
       },
       "professions": {
-        "financement": "Qui paie, qui emploie",
-        "emploi": "Quel métier"
+        "financement": "Financeurs → Lieu et mode d’exercice",
+        "emploi": "Lieu et mode d’exercice → Métiers"
       },
       "etablissements": {
-        "financement": "Qui paie, quel secteur tarifaire",
-        "emploi": "Quelle activité, quel mode de financement"
+        "financement": "Financeurs → Secteurs tarifaires",
+        "emploi": "Secteurs → Activités → Modes de financement"
       }
     },
     "parts": {
