@@ -49,7 +49,7 @@ export function contenuFicheEtablissements(modele, donnees, id, annee, couleurDe
     montant: fmt(x.value), montantLibelle: `Montant · ${a}${provisoire ? ' (données provisoires)' : ''}`, part: pct(x.value, total), partLibelle: 'Part ' + PART_DE,
     repartitions,
     perspective: { lignes: [ligne('evolution', `Évolution ${d.annee}-${f.annee}`, `${fmtEcart(f.valeur - d.valeur)} (${pctEcart(f.valeur / d.valeur - 1)}), en euros courants${f.provisoire ? ` ; ${f.annee} provisoire` : ''}`, estime ? 'estime' : 'calcule',
-      { serie, statutSerie: x.prov.statut, indices: indicesPrix(donnees), ruptures: rupturesDe(modele, donnees, id), legendeRupture: donnees.textes.ruptures.legende })], financeurs: null, manques: null, tableau: null, bloc: null },
+      { serie, statutSerie: x.prov.statut, indices: indicesPrix(donnees), ruptures: rupturesDe(modele, donnees, id) })], financeurs: null, manques: null, tableau: null, bloc: null },
     methodeEntete: 'Méthode :',
     methode: `${L.some(l => l.tarif === 'tar.ex_dg') ? 'Secteur ex-DG : structure estimée chaque année d’après les financements de l’Assurance maladie (annexes des projets de loi de financement et d’approbation des comptes de la sécurité sociale) ; pour 2021, d’après l’évolution des comptes des hôpitaux publics ; pour 2022, moyenne de 2021 et de 2023. ' : ''}${L.some(l => l.tarif === 'tar.ex_oqn') ? 'Secteur ex-OQN : montants publiés par la DREES dans les comptes de la santé, partagés entre financeurs. ' : ''}Ce bloc réunit : ${[...new Set(methodes.map(m => m.libelle.charAt(0).toLowerCase() + m.libelle.slice(1)))].join(' ; ')}.`,
     precautions: [], flux: [], fluxTitre: '', sources: sources(donnees), verifications: [], ecartsSignales: [], questions: [], ecarts: null,

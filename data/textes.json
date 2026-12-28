@@ -802,7 +802,6 @@
     "note_estime": "Ventilation entre financeurs en partie estimée (voir la méthode des sources) : à lire comme un ordre de grandeur."
   },
   "fiabilite": {
-    "a_valider": true,
     "description": "Fiabilité des chiffres d’une année (version 0.91) : carte au survol de l’année et tableau de la rubrique « Sources » des fenêtres « i ». Aucun pourcentage : les parts sont calculées par src/fiabilite.js.",
     "bouton": "Fiabilité des chiffres, année par année",
     "titre": "Fiabilité des chiffres de {annee}",
@@ -825,10 +824,8 @@
     "note": "Une estimation repose sur une hypothèse, décrite dans l’onglet « Sources » de la fiche de chaque bloc."
   },
   "ruptures": {
-    "a_valider": true,
     "description": "Ruptures de série tracées sur les courbes des fiches (version 0.91, src/ruptures.js) : trait vertical entre deux années.",
-    "legende": "Trait vertical : changement de source.",
-    "structure": "Les sources de la répartition entre modes changent entre 2023 et 2024, et 2022 est la moyenne de 2021 et de 2023 : l’écart entre 2023 et 2024 n’est donc pas entièrement une évolution.",
-    "mep": "La part des médecins à expertise particulière vient d’une autre source jusqu’en 2023 : l’écart entre 2023 et 2024 n’est donc pas une évolution."
+    "structure": "Trait vertical : changement de source entre 2023 et 2024. 2022 est la moyenne de 2021 et de 2023.",
+    "mep": "Trait vertical : changement de source entre 2023 et 2024."
   }
 }

@@ -874,6 +874,18 @@
       ]
     },
     {
+      "id": "placss",
+      "terme": "PLACSS",
+      "forme": "projet de loi d’approbation des comptes de la sécurité sociale",
+      "categorie": "sigle",
+      "definition": "Projet de loi examiné au printemps, qui arrête les comptes de l’année écoulée ; ses annexes détaillent les dépenses réalisées.",
+      "origine": "site",
+      "a_valider": true,
+      "renvois": [
+        "#plfss"
+      ]
+    },
+    {
       "id": "plfss",
       "terme": "PLFSS",
       "forme": "projet de loi de financement de la sécurité sociale",
