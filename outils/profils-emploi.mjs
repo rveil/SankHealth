@@ -325,13 +325,13 @@ function blocsHospitaliers(a = ANNEE) {
     salaires_hospitaliers_medicaux: {
       valeurs: med, unite: 'part', annee: ANNEE,
       ...estime('drees_es2026_effectifs', 'Fiche 07, tableau 1 (effectifs au 31 décembre 2023, secteur public), p. 3 du PDF ; fiche 08, tableau 1 (salaires nets 2023, secteur public), p. 2 du PDF',
-        `Répartition de la masse salariale du personnel médical du secteur public : effectifs × salaire mensuel net moyen en EQTP. Médecins, chirurgiens-dentistes et pharmaciens : ${E.medecins.toLocaleString('fr-FR')} × ${W.medecins} € ; sages-femmes : ${E.sages_femmes.toLocaleString('fr-FR')} × ${W.sages_femmes} € (rangées avec les médecins) ; internes, docteurs juniors et FFI : ${E.internes.toLocaleString('fr-FR')} × ${i0} €. Le salaire des internes n'est pas publié dans les fiches lues : c'est une hypothèse (fourchette ${iBas} à ${iHaut} €). Les effectifs sont des personnes physiques et non des ETP.`,
+        `Masse salariale du personnel médical des hôpitaux publics : effectifs, multipliés par le salaire net moyen de 2023. Les sages-femmes sont comptées avec les médecins. Le salaire des internes n’est pas publié dans les fiches lues : ${i0} € nets par mois, hypothèse (fourchette ${iBas} à ${iHaut} €). Les effectifs sont des personnes, non des équivalents temps plein.`,
         { fourchette: { sal_med_hosp: [r6(mHaut.sal_med_hosp), r6(mBas.sal_med_hosp)], sal_internes: [r6(mBas.sal_internes), r6(mHaut.sal_internes)] } }),
     },
     salaires_hospitaliers_non_medicaux: {
       valeurs: nonMed, unite: 'part', annee: ANNEE,
       ...officielOuCalcule('calcule', 'drees_es2026_effectifs', 'Fiche 07, tableau 1 (effectifs au 31 décembre 2023, secteur public), p. 3 du PDF ; fiche 08, tableau 1 (salaires nets 2023, secteur public), p. 2 du PDF',
-        `Répartition de la masse salariale du personnel non médical du secteur public : effectifs × salaire mensuel net moyen en EQTP. Infirmiers : ${W.infirmiers} € ; aides-soignants (catégorie « aides-soignants et agents de service hospitalier ») : ${W.aides_soignants} € ; autres personnels soignants : salaire moyen du personnel soignant, ${W.personnel_soignant} € ; filière administrative : ${W.personnel_administratif} € ; autres personnels non soignants : salaire du personnel technique et ouvrier, ${W.personnel_technique} €.`,
+        `Masse salariale du personnel non médical des hôpitaux publics : effectifs, multipliés par le salaire net moyen de 2023 de la catégorie la plus proche. Les effectifs sont des personnes, non des équivalents temps plein.`,
         { note: "Approximation : les effectifs sont des personnes physiques et non des ETP, et la catégorie de salaire la plus proche est appliquée aux « autres personnels » ; les cadres de direction ne sont pas isolés (ils sont compris dans la filière administrative)." }),
     },
   };
@@ -366,16 +366,16 @@ function profilPublic() {
   const refCns = 'Fiche 24, tableau 2 (structure des coûts du secteur public hospitalier en 2024 et évolutions 2023-2024), p. 3 du PDF';
   const methodeCns = 'Part 2023 = part 2024 / (1 + évolution 2023-2024), puis normalisation à 100 % des huit postes du tableau.';
   const REF_CHARGES = 'Annexe I, tableau 9 « Détail des charges des établissements publics de santé sur la période 2019-2023 », p. 121 et 122 du PDF ; extrait sources/igas/igas-igf-2025-hopitaux-extrait.txt';
-  const LIMITES = 'Le tableau donne 2021 et 2023 : 2022 est leur moyenne, 2024 reprend 2023. Hypothèse : le taux des hôpitaux publics vaut pour les ESPIC du même secteur des comptes de la santé.';
+  const LIMITES = 'Le tableau donne 2021 et 2023 : 2022 est leur moyenne, 2024 reprend 2023. Hypothèse : le même taux vaut pour les ESPIC.', LIMITES_ACHATS = LIMITES.replace('le même taux', 'le même partage');
   const salaires = (bloc, remu, t, lib, comptes, sal, secu, autresC) => ({ bloc, valeur: remu * (1 - t[0]), unite: 'part', annee: ANNEE,
-    ...estime('igas_igf_2025_hopitaux', `${REF_CHARGES} ; DREES, ${refCns}`, `Rémunérations du personnel ${lib} = ${pct(remu)} des coûts des comptes de la santé (calculé : ${methodeCns}). Salaires bruts = rémunérations × (1 − part des cotisations patronales), lue dans les charges des hôpitaux publics en 2023 : ${m(secu + autresC)} M€ de cotisations (${comptes}) pour ${m(sal)} M€ de salaires, soit ${pct(t[0])}. Fourchette : ${pct(t[1])} sans les autres charges sociales, ${pct(t[2])} au taux le plus haut, hôpitaux publics ou cliniques. ${LIMITES}`,
+    ...estime('igas_igf_2025_hopitaux', `${REF_CHARGES} ; DREES, ${refCns}`, `Les comptes de la santé publient les rémunérations du personnel ${lib}, cotisations comprises : ${pct(remu)} des coûts en 2023. La part des cotisations patronales, à retrancher pour obtenir les salaires bruts, est lue dans les charges des hôpitaux publics (IGAS-IGF) : ${pct(t[0])} (${m(secu + autresC)} M€ de cotisations pour ${m(sal)} M€ de salaires). Fourchette : ${pct(t[1])} sans les autres charges sociales, ${pct(t[2])} au taux le plus haut, hôpitaux publics ou cliniques. ${LIMITES}`,
       { fourchette: [remu * (1 - t[2]), remu * (1 - t[1])] }) });
   const cot = i => p.remu_medical * T.medical[i] + p.remu_non_medical * T.nonMedical[i];
   return [
     salaires('salaires_hospitaliers_medicaux', p.remu_medical, T.medical, 'médical', 'comptes 6452 et 6472', C.sal_m, C.secu_m, C.autres_m),
     salaires('salaires_hospitaliers_non_medicaux', p.remu_non_medical, T.nonMedical, 'non médical', 'comptes 6451 et 6471', C.sal_nm, C.secu_nm, C.autres_nm),
     enr({ cot_employeurs: cot(0) }, estime('igas_igf_2025_hopitaux', `${REF_CHARGES} ; DREES, ${refCns}`,
-      `Cotisations patronales = rémunérations du personnel médical × ${pct(T.medical[0])} + rémunérations du personnel non médical × ${pct(T.nonMedical[0])}, taux lus dans les charges des hôpitaux publics (voir les salaires). ${LIMITES}`,
+      `Les comptes de la santé publient les rémunérations, cotisations comprises. La part des cotisations patronales est lue dans les charges des hôpitaux publics (IGAS-IGF) : ${pct(T.medical[0])} pour le personnel médical, ${pct(T.nonMedical[0])} pour les autres. ${LIMITES}`,
       { fourchette: { cot_employeurs: [cot(1), cot(2)] } })),
     enr({ centrales: p.biens_medicaux, chg_autres: p.services_sante, chg_energie: p.energie, amortissements: p.ccf },
       officielOuCalcule('calcule', 'drees_es2026_conso', refCns,
@@ -383,7 +383,7 @@ function profilPublic() {
     ...impotsPublics(p.impots_autres, refCns, methodeCns),
     enr(Object.fromEntries(Object.entries(cle).map(([k, v]) => [k, autres * v])),
       estime('igas_igf_2025_hopitaux', `${REF_CHARGES} ; DREES, ${refCns}`,
-        `Autres achats de biens et de services = ${pct(autres)} des coûts des comptes de la santé (calculé). Partage d'après les charges des hôpitaux publics en 2023 : locations (compte 6131, ${m(C.c6131)} M€) et entretien (compte 6151, ${m(C.c6151)} M€), qui se partagent dans la même proportion les autres services extérieurs (compte 61, ${m(C.c61)} M€), dont le tableau ne donne pas le détail ; services (compte 62, ${m(C.c62)} M€) ; restauration et hôtellerie : approvisionnements et fournitures non médicaux (comptes 602 et 606, ${m(C.c602 + C.c606)} M€), moins l'énergie, comptée à part. ${LIMITES}`)),
+        `Autres achats : ${pct(autres)} des coûts des comptes de la santé en 2023. Partage d’après les charges des hôpitaux publics (IGAS-IGF) : locations, entretien, services, puis restauration et hôtellerie, énergie déduite. Les services extérieurs que le tableau ne détaille pas suivent le partage entre locations et entretien médicaux. ${LIMITES_ACHATS}`)),
   ];
 }
 
@@ -624,7 +624,9 @@ export function calculerProfils() {
       if (!fixe) {
         const dernieres = Object.entries(ANNEES_STRUCTURE).filter(([y, a]) => +y !== a);
         const suite = `Valeurs de ${ANNEE} ; même calcul pour ${ANNEES_PROFILS.filter(x => x !== ANNEE).join(', ')}, avec les données de chaque année${dernieres.map(([y, a]) => ` ; ${y} reprend ${a}`).join('')}.`;
-        c.methode = c.methode ? `${c.methode} ${suite}` : suite;
+        // les méthodes tirées du tableau IGAS-IGF disent déjà quelles années il donne : on n'ajoute que la reprise
+        const court = dernieres.map(([y, x]) => `${y} reprend ${x}.`).join(' ');
+        c.methode = !c.methode ? suite : /^(Les comptes de la santé publient les rémunérations|Autres achats :)/.test(c.methode) ? `${c.methode} ${court}` : `${c.methode} ${suite}`;
         c.autres_annees = autres;
       }
     }
@@ -633,7 +635,7 @@ export function calculerProfils() {
   // clés de répartition des salaires hospitaliers : effectifs de chaque année, écarts de salaire de 2023
   const blocs = blocsHospitaliers();
   for (const a of ANNEES_PROFILS.filter(x => x !== ANNEE)) for (const [k, b] of Object.entries(blocsHospitaliers(a))) (blocs[k].autres_annees ||= {})[a] = { valeurs: b.valeurs, ...(b.fourchette ? { fourchette: b.fourchette } : {}) };
-  for (const b of Object.values(blocs)) b.methode += ` Valeurs de ${ANNEE} ; même calcul pour 2021, 2022 et 2024, avec les effectifs de chaque année (DREES, séries longues) et les salaires de ${ANNEE} ; 2025 reprend 2024.`;
+  for (const b of Object.values(blocs)) b.methode += ` Effectifs de chaque année, de 2021 à 2024 ; 2025 reprend 2024.`;
   return { blocs, profils };
 }
 

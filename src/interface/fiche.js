@@ -33,6 +33,7 @@ import { RacParPoste, RapprochementSpecialistes } from './reperes-financeurs.js'
 import { situationFinanciere } from '../situation-financiere.js';
 import { SituationFinanciere } from './situation-financiere.js';
 import { Panneau } from './panneau.js';
+import { textePublic } from '../texte-public.js';
 import { PRORATA } from '../filtres.js';
 import { encreSur } from './contraste.js';
 import { zoomUtile } from '../navigation.js';
@@ -696,7 +697,7 @@ export function contenusOnglets(fiche, app) {
     fluxFinance ? null : flux,
   ];
   const sources = [
-    fiche.methode ? html`<p class="texte methode"><strong>${fiche.methodeEntete || 'Montant :'}</strong> ${fiche.methode}</p>` : null,
+    fiche.methode ? html`<p class="texte methode"><strong>${fiche.methodeEntete || 'Montant :'}</strong> ${textePublic(fiche.methode)}</p>` : null,
     fiche.precautions && fiche.precautions.length ? html`<div class="ecart hf-precaution" data-precaution=""><strong>Montants estimés.</strong>
       ${fiche.precautions.length > 1 ? html`<ul>${fiche.precautions.map(t => html`<li>${t}</li>`)}</ul>` : ' ' + fiche.precautions[0]}</div>` : null,
     fiche.ecarts ? html`<div class="ecart"><strong>Écart de répartition.</strong> ${fiche.ecarts.intro}

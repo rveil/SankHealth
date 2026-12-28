@@ -6,6 +6,7 @@
 // de vérification (version 0.28.0) sont lus dans data/*.json. Ce module ne
 // dépend pas du navigateur (testé sous Node).
 
+import { textePublic } from './texte-public.js';
 import { listerEnregistrements, datesConsultation } from './donnees.js';
 import { sourcesDesEcarts } from './ecarts.js';
 import { STATUTS } from './statut.js';
@@ -480,7 +481,7 @@ export function assemblerSourcesMethodes(donnees) {
     .filter(e => e.enr.statut !== 'officiel')
     .map(({ chemin, enr, libelle, annees, onglet }) => ({
       chemin, onglet, libelle, annees, statut: enr.statut, source: enr.source,
-      reference: enr.reference || null, methode: enr.methode || null, note: enr.note || null,
+      reference: textePublic(enr.reference) || null, methode: textePublic(enr.methode) || null, note: textePublic(enr.note) || null,
       fourchettes: fourchettesAffichables(enr, libelles), dateControle: enr.date_controle || null,
     }))
     .sort((a, b) => STATUTS.indexOf(b.statut) - STATUTS.indexOf(a.statut) || a.libelle.localeCompare(b.libelle, 'fr'));

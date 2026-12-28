@@ -127,7 +127,7 @@ export function deriverElements(table, elements, financeurs) {
     res[e.id] = {
       par_annee,
       statut: poids ? 'estime' : (postes.length > 1 || derives.length ? 'calcule' : 'officiel'),
-      postes, part, derives, ...(poids && poids.parts_annuelles ? { parts: ans.map(a => poids.parts_annuelles[a]) } : {}),
+      id: e.id, postes, part, derives, ...(poids && poids.parts_annuelles ? { parts: ans.map(a => poids.parts_annuelles[a]) } : {}),
     };
   }
 
@@ -174,8 +174,13 @@ export function methode(d, nomVers) {
     phrases.push(`Pour le poste ${p}, la DREES ne publie que le total « organismes complémentaires et ménages » : la part de chacun est obtenue par différence entre le poste ${r.parent} et les postes ${r.autres.join(' et ')}.`);
   }
   const pc = x => `${(100 * x).toFixed(1).replace('.', ',')} %`;
-  if (d.parts) phrases.push(`Part du poste propre à chaque année (de ${pc(Math.min(...d.parts))} à ${pc(Math.max(...d.parts))}), appliquée à chaque financeur (voir « drees.poids ») ; le dernier offreur du groupe reçoit le reste d'arrondi. La somme des offreurs qui se partagent le poste égale exactement le montant publié.`);
-  else if (d.part !== 1) phrases.push(`Part estimée du poste : ${(100 * d.part).toFixed(1).replace('.', ',')} %, appliquée à chaque financeur et à chaque année (poids relatif, voir « drees.poids ») ; le dernier offreur du groupe reçoit le reste d'arrondi. La somme des offreurs qui se partagent le poste égale exactement le montant publié.`);
+  if (d.parts) {
+    const de = `de ${pc(Math.min(...d.parts))} à ${pc(Math.max(...d.parts))}`;
+    phrases.push(d.id === 'espic'
+      ? `Part des établissements privés à but non lucratif dans les soins hospitaliers publics, publiée chaque année par les comptes de la santé (${de} selon l’année), appliquée à chaque financeur. La somme des ESPIC, des CHU et des centres hospitaliers égale le montant publié.`
+      : `Ce que ne reçoivent pas les ESPIC se partage entre CHU et centres hospitaliers selon les produits versés par l’assurance maladie en 2022 (ATIH), dernière année publiée. La part obtenue (${de} selon l’année) est appliquée à chaque financeur.`);
+  }
+  else if (d.part !== 1) phrases.push(`Part estimée du poste : ${(100 * d.part).toFixed(1).replace('.', ',')} %, appliquée à chaque financeur et à chaque année (poids relatif) ; le dernier offreur du groupe reçoit le reste d'arrondi. La somme des offreurs qui se partagent le poste égale exactement le montant publié.`);
   if (d.reports) phrases.push(`Montant négatif publié pour le reste à charge (${d.reports.join(' ; ')}) : porté à zéro et compensé sur les organismes complémentaires ; l'opération inverse est faite sur « ${nomVers} », pour que les totaux par financeur restent ceux de la DREES. La DREES ne détaille pas le partage entre complémentaires et ménages pour ce poste.`);
   if (d.recoit) phrases.push(`Reçoit la compensation du montant négatif de reste à charge publié pour les sages-femmes (${d.recoit.join(' ; ')}) : reste à charge diminué et complémentaires augmentées d'autant ; totaux par financeur inchangés.`);
   return phrases.join(' ');

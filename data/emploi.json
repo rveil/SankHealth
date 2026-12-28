@@ -113,7 +113,7 @@
       "source": "drees_es2026_effectifs",
       "reference": "Fiche 07, tableau 1 (effectifs au 31 décembre 2023, secteur public), p. 3 du PDF ; fiche 08, tableau 1 (salaires nets 2023, secteur public), p. 2 du PDF",
       "date_controle": "2026-12-08",
-      "methode": "Répartition de la masse salariale du personnel médical du secteur public : effectifs × salaire mensuel net moyen en EQTP. Médecins, chirurgiens-dentistes et pharmaciens : 92 854 × 6811 € ; sages-femmes : 13 450 × 3569 € (rangées avec les médecins) ; internes, docteurs juniors et FFI : 40 264 × 2400 €. Le salaire des internes n'est pas publié dans les fiches lues : c'est une hypothèse (fourchette 2000 à 2900 €). Les effectifs sont des personnes physiques et non des ETP. Valeurs de 2023 ; même calcul pour 2021, 2022 et 2024, avec les effectifs de chaque année (DREES, séries longues) et les salaires de 2023 ; 2025 reprend 2024.",
+      "methode": "Masse salariale du personnel médical des hôpitaux publics : effectifs, multipliés par le salaire net moyen de 2023. Les sages-femmes sont comptées avec les médecins. Le salaire des internes n’est pas publié dans les fiches lues : 2400 € nets par mois, hypothèse (fourchette 2000 à 2900 €). Les effectifs sont des personnes, non des équivalents temps plein. Effectifs de chaque année, de 2021 à 2024 ; 2025 reprend 2024.",
       "fourchette": {"sal_med_hosp": [0.85353, 0.894176], "sal_internes": [0.105824, 0.14647]},
       "autres_annees": {
         "2021": {
@@ -138,7 +138,7 @@
       "source": "drees_es2026_effectifs",
       "reference": "Fiche 07, tableau 1 (effectifs au 31 décembre 2023, secteur public), p. 3 du PDF ; fiche 08, tableau 1 (salaires nets 2023, secteur public), p. 2 du PDF",
       "date_controle": "2026-12-08",
-      "methode": "Répartition de la masse salariale du personnel non médical du secteur public : effectifs × salaire mensuel net moyen en EQTP. Infirmiers : 2872 € ; aides-soignants (catégorie « aides-soignants et agents de service hospitalier ») : 2397 € ; autres personnels soignants : salaire moyen du personnel soignant, 2585 € ; filière administrative : 2381 € ; autres personnels non soignants : salaire du personnel technique et ouvrier, 2341 €. Valeurs de 2023 ; même calcul pour 2021, 2022 et 2024, avec les effectifs de chaque année (DREES, séries longues) et les salaires de 2023 ; 2025 reprend 2024.",
+      "methode": "Masse salariale du personnel non médical des hôpitaux publics : effectifs, multipliés par le salaire net moyen de 2023 de la catégorie la plus proche. Les effectifs sont des personnes, non des équivalents temps plein. Effectifs de chaque année, de 2021 à 2024 ; 2025 reprend 2024.",
       "note": "Approximation : les effectifs sont des personnes physiques et non des ETP, et la catégorie de salaire la plus proche est appliquée aux « autres personnels » ; les cadres de direction ne sont pas isolés (ils sont compris dans la filière administrative).",
       "autres_annees": {
         "2021": {"valeurs": {"sal_ide": 0.321073, "sal_as": 0.231585, "sal_paramed": 0.163982, "sal_admin": 0.28336}},
@@ -163,7 +163,7 @@
           "source": "igas_igf_2025_hopitaux",
           "reference": "Annexe I, tableau 9 « Détail des charges des établissements publics de santé sur la période 2019-2023 », p. 121 et 122 du PDF ; extrait sources/igas/igas-igf-2025-hopitaux-extrait.txt ; DREES, Fiche 24, tableau 2 (structure des coûts du secteur public hospitalier en 2024 et évolutions 2023-2024), p. 3 du PDF",
           "date_controle": "2026-12-12",
-          "methode": "Rémunérations du personnel médical = 14,7 % des coûts des comptes de la santé (calculé : Part 2023 = part 2024 / (1 + évolution 2023-2024), puis normalisation à 100 % des huit postes du tableau.). Salaires bruts = rémunérations × (1 − part des cotisations patronales), lue dans les charges des hôpitaux publics en 2023 : 3 139 M€ de cotisations (comptes 6452 et 6472) pour 9 915 M€ de salaires, soit 24,0 %. Fourchette : 23,9 % sans les autres charges sociales, 28,1 % au taux le plus haut, hôpitaux publics ou cliniques. Le tableau donne 2021 et 2023 : 2022 est leur moyenne, 2024 reprend 2023. Hypothèse : le taux des hôpitaux publics vaut pour les ESPIC du même secteur des comptes de la santé. Valeurs de 2023 ; même calcul pour 2021, 2022, 2024, avec les données de chaque année ; 2025 reprend 2024.",
+          "methode": "Les comptes de la santé publient les rémunérations du personnel médical, cotisations comprises : 14,7 % des coûts en 2023. La part des cotisations patronales, à retrancher pour obtenir les salaires bruts, est lue dans les charges des hôpitaux publics (IGAS-IGF) : 24,0 % (3 139 M€ de cotisations pour 9 915 M€ de salaires). Fourchette : 23,9 % sans les autres charges sociales, 28,1 % au taux le plus haut, hôpitaux publics ou cliniques. Le tableau donne 2021 et 2023 : 2022 est leur moyenne, 2024 reprend 2023. Hypothèse : le même taux vaut pour les ESPIC. 2025 reprend 2024.",
           "fourchette": [0.105469, 0.11174],
           "autres_annees": {
             "2021": {"valeur": 0.1106, "fourchette": [0.104739, 0.110846]},
@@ -180,7 +180,7 @@
           "source": "igas_igf_2025_hopitaux",
           "reference": "Annexe I, tableau 9 « Détail des charges des établissements publics de santé sur la période 2019-2023 », p. 121 et 122 du PDF ; extrait sources/igas/igas-igf-2025-hopitaux-extrait.txt ; DREES, Fiche 24, tableau 2 (structure des coûts du secteur public hospitalier en 2024 et évolutions 2023-2024), p. 3 du PDF",
           "date_controle": "2026-12-12",
-          "methode": "Rémunérations du personnel non médical = 47,1 % des coûts des comptes de la santé (calculé : Part 2023 = part 2024 / (1 + évolution 2023-2024), puis normalisation à 100 % des huit postes du tableau.). Salaires bruts = rémunérations × (1 − part des cotisations patronales), lue dans les charges des hôpitaux publics en 2023 : 11 323 M€ de cotisations (comptes 6451 et 6471) pour 29 832 M€ de salaires, soit 27,5 %. Fourchette : 26,3 % sans les autres charges sociales, 28,1 % au taux le plus haut, hôpitaux publics ou cliniques. Le tableau donne 2021 et 2023 : 2022 est leur moyenne, 2024 reprend 2023. Hypothèse : le taux des hôpitaux publics vaut pour les ESPIC du même secteur des comptes de la santé. Valeurs de 2023 ; même calcul pour 2021, 2022, 2024, avec les données de chaque année ; 2025 reprend 2024.",
+          "methode": "Les comptes de la santé publient les rémunérations du personnel non médical, cotisations comprises : 47,1 % des coûts en 2023. La part des cotisations patronales, à retrancher pour obtenir les salaires bruts, est lue dans les charges des hôpitaux publics (IGAS-IGF) : 27,5 % (11 323 M€ de cotisations pour 29 832 M€ de salaires). Fourchette : 26,3 % sans les autres charges sociales, 28,1 % au taux le plus haut, hôpitaux publics ou cliniques. Le tableau donne 2021 et 2023 : 2022 est leur moyenne, 2024 reprend 2023. Hypothèse : le même taux vaut pour les ESPIC. 2025 reprend 2024.",
           "fourchette": [0.338499, 0.347001],
           "autres_annees": {
             "2021": {"valeur": 0.346037, "fourchette": [0.34357, 0.351558]},
@@ -196,7 +196,7 @@
           "source": "igas_igf_2025_hopitaux",
           "reference": "Annexe I, tableau 9 « Détail des charges des établissements publics de santé sur la période 2019-2023 », p. 121 et 122 du PDF ; extrait sources/igas/igas-igf-2025-hopitaux-extrait.txt ; DREES, Fiche 24, tableau 2 (structure des coûts du secteur public hospitalier en 2024 et évolutions 2023-2024), p. 3 du PDF",
           "date_controle": "2026-12-12",
-          "methode": "Cotisations patronales = rémunérations du personnel médical × 24,0 % + rémunérations du personnel non médical × 27,5 %, taux lus dans les charges des hôpitaux publics (voir les salaires). Le tableau donne 2021 et 2023 : 2022 est leur moyenne, 2024 reprend 2023. Hypothèse : le taux des hôpitaux publics vaut pour les ESPIC du même secteur des comptes de la santé. Valeurs de 2023 ; même calcul pour 2021, 2022, 2024, avec les données de chaque année ; 2025 reprend 2024.",
+          "methode": "Les comptes de la santé publient les rémunérations, cotisations comprises. La part des cotisations patronales est lue dans les charges des hôpitaux publics (IGAS-IGF) : 24,0 % pour le personnel médical, 27,5 % pour les autres. Le tableau donne 2021 et 2023 : 2022 est leur moyenne, 2024 reprend 2023. Hypothèse : le même taux vaut pour les ESPIC. 2025 reprend 2024.",
           "fourchette": {"cot_employeurs": [0.159022, 0.173795]},
           "autres_annees": {
             "2021": {"valeurs": {"cot_employeurs": 0.167509}, "fourchette": {"cot_employeurs": [0.161743, 0.175838]}},
@@ -278,7 +278,7 @@
           "source": "igas_igf_2025_hopitaux",
           "reference": "Annexe I, tableau 9 « Détail des charges des établissements publics de santé sur la période 2019-2023 », p. 121 et 122 du PDF ; extrait sources/igas/igas-igf-2025-hopitaux-extrait.txt ; DREES, Fiche 24, tableau 2 (structure des coûts du secteur public hospitalier en 2024 et évolutions 2023-2024), p. 3 du PDF",
           "date_controle": "2026-12-12",
-          "methode": "Autres achats de biens et de services = 8,4 % des coûts des comptes de la santé (calculé). Partage d'après les charges des hôpitaux publics en 2023 : locations (compte 6131, 280 M€) et entretien (compte 6151, 691 M€), qui se partagent dans la même proportion les autres services extérieurs (compte 61, 1 986 M€), dont le tableau ne donne pas le détail ; services (compte 62, 2 852 M€) ; restauration et hôtellerie : approvisionnements et fournitures non médicaux (comptes 602 et 606, 3 907 M€), moins l'énergie, comptée à part. Le tableau donne 2021 et 2023 : 2022 est leur moyenne, 2024 reprend 2023. Hypothèse : le taux des hôpitaux publics vaut pour les ESPIC du même secteur des comptes de la santé. Valeurs de 2023 ; même calcul pour 2021, 2022, 2024, avec les données de chaque année ; 2025 reprend 2024.",
+          "methode": "Autres achats : 8,4 % des coûts des comptes de la santé en 2023. Partage d’après les charges des hôpitaux publics (IGAS-IGF) : locations, entretien, services, puis restauration et hôtellerie, énergie déduite. Les services extérieurs que le tableau ne détaille pas suivent le partage entre locations et entretien médicaux. Le tableau donne 2021 et 2023 : 2022 est leur moyenne, 2024 reprend 2023. Hypothèse : le même partage vaut pour les ESPIC. 2025 reprend 2024.",
           "autres_annees": {
             "2021": {
               "valeurs": {

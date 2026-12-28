@@ -1323,7 +1323,7 @@
             "perimetre": "professions",
             "entite": "met_infirmiers"
           },
-          "texte": "Salaires bruts des hôpitaux et des cliniques, et revenus des libéraux après leurs charges : {met_infirmiers} au total. La fiche donne aussi les effectifs et le salaire moyen. Les soins infirmiers de longue durée, hors CSBM, n’y sont pas."
+          "texte": "Salaires bruts des hôpitaux et des cliniques, et revenus des libéraux après charges et avant cotisations : {met_infirmiers} au total. La fiche donne aussi les effectifs et les revenus moyens, nets de cotisations. Les soins infirmiers de longue durée (qui sont hors CSBM) n’y sont pas."
         }
       ]
     },

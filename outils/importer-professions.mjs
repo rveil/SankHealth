@@ -186,8 +186,8 @@ export function cles() {
   const parAnnee = Object.fromEntries(ANNEES_CLES.map(a => [a, clesAnnee(a)])), r = parAnnee[2023];
   for (const [k, c] of Object.entries(r)) {
     c.methode += k === 'officines' || k === 'laboratoires'
-      ? ' Valeurs de 2023 ; même calcul pour 2021, 2022 et 2024, avec les effectifs et les salaires de chaque année (salaires de 2023 pour 2024) ; 2025 reprend 2024.'
-      : ' Valeurs de 2023 ; même calcul pour 2021, 2022 et 2024, avec les effectifs de chaque année et les salaires de 2023 ; 2025 reprend 2024.';
+      ? ' Effectifs et salaires de chaque année (salaires de 2023 pour 2024) ; 2025 reprend 2024.'
+      : ' Effectifs de chaque année, salaires de 2023 ; 2025 reprend 2024.';
     c.autres_annees = Object.fromEntries(ANNEES_CLES.filter(a => a !== 2023).map(a => [a, { valeurs: parAnnee[a][k].valeurs }]));
   }
   return r;
@@ -231,22 +231,22 @@ function clesAnnee(an) {
     hospitaliers_medicaux: {
       valeurs: hosp, ...commun, source: 'drees_demographie_ps',
       reference: `DREES, Les établissements de santé, édition 2026 : fiche 07, tableau 1 (effectifs 2023 du secteur public), p. 3 du PDF ; fiche 08, tableau 1 (salaires nets 2023), p. 2 du PDF ; DREES, démographie des professionnels de santé, RPPS au 1er janvier 2023 (exercice « salarié hospitalier »)`,
-      methode: `Masse salariale du personnel médical hospitalier public (bloc des médecins hospitaliers) répartie par effectifs × salaire mensuel net moyen en EQTP : médecins, chirurgiens-dentistes et pharmaciens ${f(nMed)} × ${f(sMed)} € ; sages-femmes ${f(nSf)} × ${f(sSf)} €. La première part est partagée selon les effectifs salariés hospitaliers du RPPS (médecins ${f(hm)}, pharmaciens ${f(hp)}, chirurgiens-dentistes ${f(hd)}), à salaire égal.`,
+      methode: `Personnel médical des hôpitaux publics : effectifs, multipliés par le salaire net moyen. Médecins, pharmaciens et chirurgiens-dentistes ont le même salaire moyen dans la source : leur part suit leurs effectifs salariés (RPPS).`,
     },
     cliniques: {
       valeurs: cliniques, ...commun, date_controle: '2026-12-20', source: 'drees_sae_bases',
       reference: `DREES, SAE, bases statistiques 2023, établissements privés aux tarifs privés (lucratifs, non lucratifs ex-OQN et autres), ETP moyens annuels rémunérés des salariés par catégorie (extrait ${SAE_MFT}) ; DREES, Les établissements de santé, édition 2026, fiche 08, tableau 1 (salaires nets 2023, colonne « secteur privé à but lucratif »), p. 2 du PDF`,
-      methode: `Salaires des cliniques et autres privés aux tarifs privés répartis par ETP salariés de la SAE (établissements classés par mode de fixation des tarifs, comme le montant) × salaire mensuel net moyen du privé lucratif : médecins ${f(cl.med[0])} × ${f(cl.med[1])} € ; internes ${f(cl.int[0])} × ${f(cl.int[1])} € (hypothèse, comme pour le secteur public) ; sages-femmes ${f(cl.sf[0])} × ${f(cl.sf[1])} € ; infirmiers ${f(cl.ide[0])} × ${f(cl.ide[1])} € ; aides-soignants ${f(cl.as[0])} × ${f(cl.as[1])} € ; autres soignants ${f(cl.aps[0])} × ${f(cl.aps[1])} € ; personnel administratif ${f(cl.adm[0])} × ${f(cl.adm[1])} € ; personnel technique et ouvrier ${f(cl.tech[0])} × ${f(cl.tech[1])} €. Effectifs en ETP de la SAE ; les non lucratifs ex-OQN et à tarif d’autorité ou « autres » sont comptés avec les lucratifs (classement à valider).`,
+      methode: `Salariés des cliniques et des autres établissements aux tarifs privés : équivalents temps plein (SAE), multipliés par le salaire net moyen du privé à but lucratif. Internes : ${f(cl.int[1])} € nets par mois, hypothèse.`,
     },
     officines: {
       valeurs: officines, ...commun, source: 'insee_bts_series',
       reference: `DREES, démographie des professionnels de santé, RPPS au 1er janvier 2023 (pharmaciens, secteur « Pharmacie », exercice « autre salarié ») ; Insee, Ésane 2023, sous-classe 4773Z (ligne 1010) ; Insee, Base Tous salariés, séries longues, tableau EQTP02 (2023)`,
-      methode: `Salaires des officines répartis entre ${f(offPh)} pharmaciens salariés, au salaire net moyen des cadres du privé (${f(s1)} € par an en EQTP), et ${f(offEtp - offPh)} autres salariés (ETP Ésane moins les pharmaciens), au salaire des professions intermédiaires (${f(s2)} €). Approximation : les pharmaciens sont comptés en personnes et non en ETP.`,
+      methode: `Pharmaciens salariés des officines au salaire moyen des cadres du privé, autres salariés au salaire moyen des professions intermédiaires. Approximation : les pharmaciens sont comptés en personnes, non en équivalents temps plein.`,
     },
     laboratoires: {
       valeurs: laboratoires, ...commun, source: 'insee_bts_series',
       reference: `DREES, démographie des professionnels de santé, RPPS au 1er janvier 2023 (pharmaciens, secteur « Laboratoire », exercice « autre salarié ») ; Insee, Ésane 2023, sous-classe 8690B (ligne 1471) ; Insee, Base Tous salariés, séries longues, tableau EQTP02 (2023)`,
-      methode: `Salaires des laboratoires répartis entre ${f(labPh)} pharmaciens biologistes salariés, au salaire net moyen des cadres du privé (${f(s1)} €), et ${f(labEtp - labPh)} autres salariés (ETP Ésane moins les pharmaciens), au salaire des professions intermédiaires (${f(s2)} €). Les médecins biologistes salariés ne sont pas isolés par le RPPS publié : ils sont comptés avec les autres salariés.`,
+      methode: `Pharmaciens biologistes salariés au salaire moyen des cadres du privé, autres salariés au salaire moyen des professions intermédiaires. Les médecins biologistes salariés, que la source n’isole pas, sont comptés avec les autres salariés.`,
     },
   };
 }
