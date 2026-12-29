@@ -166,7 +166,7 @@ test('sommaire à deux niveaux : chapitres puis sections, rubriques internes exc
       // l'onglet (bande) ; le sommaire liste ses h3 (chapitres) et h4 (sections)
       guide: null, 'lisez-moi': null, limites: null, ecarts: null,
       // sous-onglets (version 0.80) : le sommaire suit l'onglet affiché, « Principes » à l'ouverture
-      'sources-et-methodes': ['Lire cette page', 'Statuts et décompte', 'Source initiale et sources de vérification', 'Valeurs calculées et estimées', 'Valeurs non contrôlées'],
+      'sources-et-methodes': ['Lire cette page', 'Statuts et décompte', 'Source initiale et sources de vérification', 'Valeurs calculées et estimées', 'Convention de fongibilité', 'Valeurs non contrôlées'],
     };
     for (const [p, n] of Object.entries(attendus)) {
       await page.goto(`${env.adresse}${p}.html`);
