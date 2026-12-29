@@ -64,6 +64,8 @@ export function creerProfessions(donnees) {
 // des ressources ne sont pas montrés, l'amont est réduit au prorata et le total
 // du diagramme est celui des professions (Salaires + Revenus libéraux de la CSBM).
 export const PREFIXE = 'met_';
+// Offreurs qui vendent des biens médicaux (voir transformerGraphe).
+export const VENTES = ['pharmacies', 'opticiens', 'audio', 'distrib_dm'];
 export const EXERCICES = ['salarie', 'liberal'];
 // colonne détaillée (version 0.88) : sous l'accolade de son métier, un bloc ne répète pas le nom du métier
 const DANS_METIER = { salarie: 'Salariés', liberal: 'Libéraux', as_hospitaliers: 'Hospitaliers', as_cliniques: 'Cliniques', adm_hospitaliers: 'Hospitaliers', adm_cliniques: 'Cliniques', adm_cabinets: 'Cabinets' };
@@ -153,7 +155,7 @@ export function creerMetiers(donnees, combiner) {
     const avant = base.links.map(l => ({ a: l.a, value: l.value }));
     const liens = new Map();
     const nodes = Object.fromEntries(Object.entries(base.nodes).filter(([, n]) => n.kind !== 'dest'));
-    const ajouter = (l, vers, part, prov) => {
+    const ajouter = (l, vers, part, prov, provRemuneration) => {
       if (!nodes[vers]) nodes[vers] = noeud(vers);
       const k = l.a + '→' + vers;
       const v = l.value * part;
@@ -162,9 +164,12 @@ export function creerMetiers(donnees, combiner) {
         x.value += v;
         if (l.bas != null && x.bas != null) { x.bas += l.bas * part; x.haut += l.haut * part; } else { delete x.bas; delete x.haut; }
         x.prov = combiner(x.prov, prov);
+        x.provRemuneration = combiner(x.provRemuneration, provRemuneration);
+        if (l.estime != null) x.estime += l.estime * part;
       } else {
-        const n = { ...l, b: vers, value: v, group: nodes[vers].group, prov };
+        const n = { ...l, b: vers, value: v, group: nodes[vers].group, prov, provRemuneration };
         delete n.detail;
+        if (l.estime != null) n.estime = l.estime * part; // src/fiabilite.js
         if (l.bas != null) { n.bas = l.bas * part; n.haut = l.haut * part; }
         liens.set(k, n);
       }
@@ -179,10 +184,13 @@ export function creerMetiers(donnees, combiner) {
       if (!parts) throw new Error(`Flux de rémunération sans règle : ${l.a} → ${l.b}`);
       const r = donnees.professions.regles.find(x => x.destination === l.b && (!x.offreurs || x.offreurs.includes(l.a)));
       let prov = r.cle ? combiner(l.prov, { statut: donnees.professions.cles[r.cle].statut, controle: donnees.professions.cles[r.cle].date_controle }) : l.prov;
-      // un offreur est supposé dépenser l'argent des soins comme l'ensemble de ses recettes : estimé, même quand les comptes
-      // de son secteur sont publiés (transports, optique ; version 0.95)
-      prov = combiner(prov, { statut: 'estime', controle: prov.controle });
-      for (const { sous, part } of parts) ajouter(l, cible(sous, z || (detail ? PREFIXE + sousParId[sous].profession : null)), part, prov);
+      // L'argent d'un offreur est fongible : le répartir comme l'ensemble de ses dépenses est une convention, pas une
+      // hypothèse (décision de l'auteur, version 0.96). Sauf pour ceux qui vendent des biens : le coût d'achat se rattache
+      // à chaque produit, et la marge des produits de la CSBM n'est pas publiée à part.
+      const biens = VENTES.includes(l.a) ? { statut: 'estime', controle: l.prov.controle } : null;
+      prov = combiner(prov, biens);
+      const provRemuneration = combiner(l.prov, biens);
+      for (const { sous, part } of parts) ajouter(l, cible(sous, z || (detail ? PREFIXE + sousParId[sous].profession : null)), part, prov, provRemuneration);
     }
     base.links = [...autres, ...liens.values()];
     for (const n of Object.values(nodes)) if (n.kind === 'dest') n.value = 0;
@@ -209,7 +217,7 @@ export function creerMetiers(donnees, combiner) {
       const k = origine > 0 ? sorties / origine : 0;
       // le montant versé n'est plus celui publié, mais la part qui rémunère les professionnels : au mieux, le
       // statut des flux de rémunération (version 0.92 ; il gardait jusque-là celui du financement entier)
-      const prov = combiner(...base.links.filter(l => l.a === n.id).map(l => l.prov));
+      const prov = combiner(...base.links.filter(l => l.a === n.id).map(l => l.provRemuneration || l.prov));
       for (const l of base.links) if (l.b === n.id) {
         l.value *= k;
         l.prov = combiner(l.prov, prov);

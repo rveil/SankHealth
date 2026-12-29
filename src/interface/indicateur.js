@@ -29,7 +29,7 @@ import { champCarte } from '../etat.js';
 import { serieOndamVote } from '../ondam-vote.js';
 import { SerieOndamVote } from './ondam-vote.js';
 import { Courbe } from './courbe.js';
-import { BarresFiabilite, HypothesePrincipale } from './fiabilite.js';
+import { Fiabilite } from './fiabilite.js';
 import { SOURCES as SOURCES_ETABLISSEMENTS } from '../etablissements-vue.js';
 import { Pictos } from './pictos.js';
 import { Pyramide } from './pyramide.js';
@@ -304,10 +304,10 @@ function couleursBlocs(app) {
 }
 
 // Sources : licence, sources, signalement (« Méthode et sources » jusqu'à la version 0.80).
-// périmètres dont la rubrique « Sources » commence par la fiabilité des chiffres, année par année (version 0.91)
+// périmètres dont la rubrique « Sources » commence par la fiabilité des chiffres, étape par étape (versions 0.91 et 0.96)
 const PERIMETRES_FIABILITE = ['csbm', 'ondam', 'dcsi', 'pathologies', 'professions', 'etablissements'];
 const RubriqueSources = ({ app, c, tuile }) => html`${c.textes.licence ? html`<p class="hf-graphique-note hf-licence">${c.textes.licence}</p>` : null}
-  ${PERIMETRES_FIABILITE.includes(tuile) ? html`<${BarresFiabilite} app=${app} perimetre=${tuile} /><${HypothesePrincipale} app=${app} perimetre=${tuile} />` : null}
+  ${PERIMETRES_FIABILITE.includes(tuile) ? html`<${Fiabilite} app=${app} perimetre=${tuile} />` : null}
   <div class="rubrique">Sources</div>
   ${sourcesListe(c.sources)}
   ${c.montant ? html`<${LienSignaler} app=${app} bloc=${c.titre} identifiant=${'indicateur ' + tuile} montant=${c.montant} statut=${c.statut ? LIBELLES_STATUT[c.statut] || '' : ''} cible="cet indicateur" />` : null}`;

@@ -23,7 +23,7 @@
 
 import { combiner } from './statut.js';
 
-export const PRORATA = 'Au prorata : hypothèse qu’un euro est employé de la même façon quel que soit son financeur.';
+export const PRORATA = 'Au prorata : par convention, un euro est employé de la même façon quel que soit son financeur.';
 
 // contraintes : [Set d'identifiants de nœuds], chacune dans une seule colonne.
 // Renvoie un nouveau graphe { nodes, links, year, total, filtre } ou le graphe
@@ -86,6 +86,7 @@ export function filtrerGraphe(g, contraintes) {
 
   // graphe filtré
   const links = [];
+  let financementEntier = true;
   for (const l of g.links) {
     const u = g.nodes[l.a], v = g.nodes[l.b];
     if (!u || !v || !F[l.a] || enjambe(u, v) || !admis(v)) continue;
@@ -97,6 +98,7 @@ export function filtrerGraphe(g, contraintes) {
     if (l.bas != null) { lien.bas = l.bas * k; lien.haut = l.haut * k; }
     if (l.detail) lien.detail = Object.fromEntries(Object.entries(l.detail).map(([c, x]) => [c, x * k]));
     // montant obtenu au prorata : statut au mieux calculé
+    if (!entier && l.kind === 'fin') financementEntier = false;
     if (!entier) lien.prov = combiner(l.prov, { statut: 'calcule', controle: l.prov ? l.prov.controle : null });
     links.push(lien);
   }
@@ -117,7 +119,8 @@ export function filtrerGraphe(g, contraintes) {
   // (sans les dépassements de l'ONDAM, nœuds d'écart de cette colonne : ils ne sont pas dans l'objectif ; version 0.91)
   const col0 = Math.min(...Object.values(nodes).map(n => n.col)), premiers = Object.values(nodes).filter(n => n.col === col0);
   const total = (premiers.some(n => n.kind !== 'ecart') ? premiers.filter(n => n.kind !== 'ecart') : premiers).reduce((s, n) => s + n.value, 0);
-  return { nodes, links, year: g.year, total: isFinite(total) ? total : 0, totalPerimetre: g.total, filtre: true };
+  // un financeur seul : ce qu'il verse à chaque famille d'offreurs reste une somme de montants publiés (version 0.96)
+  return { nodes, links, year: g.year, total: isFinite(total) ? total : 0, totalPerimetre: g.total, filtre: true, ...(g.totauxPublies && financementEntier ? { totauxPublies: true } : {}) };
 }
 
 function vide(g) {

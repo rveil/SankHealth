@@ -657,8 +657,8 @@ test('page d’arrivée : un seul écran, volet replié, étiquettes, menu, lég
       assert.equal(await legende.getAttribute('aria-expanded'), 'false');
       const ps = page.locator('#hf-panneau-sources');
       assert.match(await ps.textContent(), /DREES/);
-      assert.equal(await ps.locator('a[href="sources-et-methodes.html"]').count(), 1);
-      assert.ok(await ps.locator('[data-hypothese]').isVisible());
+      assert.equal(await ps.locator('a[href="sources-et-methodes.html#onglet-csbm"]').count(), 1);
+      assert.ok(await ps.locator('[data-hypothese]').first().isVisible());
       // Échap referme et rend le focus au bouton
       await page.keyboard.press('Escape');
       assert.equal(await sources.getAttribute('aria-expanded'), 'false');

@@ -3,7 +3,7 @@
 // carte de lecture et fiche), annonces aux lecteurs
 // d'écran, légende et sources.
 
-import { BarresFiabilite, HypothesePrincipale } from './fiabilite.js';
+import { Fiabilite, adresseMethode } from './fiabilite.js';
 import { html } from './html.js';
 import { Fiche } from './fiche.js';
 import { CarteParcours } from './parcours.js';
@@ -322,6 +322,7 @@ function texteSources(app) {
 // flux (et, en comparaison, couleurs d'écart et référence), couleurs des nœuds.
 function ContenuLegende({ app }) {
   const S = app.state, M = app.props.modele, g = app.graph;
+  const STATUTS_DEF = app.props.donnees.textes.fiabilite.statuts;
   const pastille = c => html`<span class="pastille" style=${{ background: couleurDuStyle(c, app.styleDessin()) }}></span>`;
   const mode = modesCouleur(S.perimetre).find(m => m.id === S.colorMode);
   const legende = g ? legendeDeLaVue(g, M, S.perimetre) : { sections: [], estimation: false, ecart: false };
@@ -330,9 +331,9 @@ function ContenuLegende({ app }) {
     <div class="section" data-legende="statuts">
       <span class="section-titre">Statut des montants${NB}:</span>
       <span class="elements">
-        <span class="element"><span class="hf-statut officiel">${LIBELLES_STATUT.officiel}</span><span class="hf-legende-expl"> publié par la source</span></span>
-        <span class="element"><span class="hf-statut calcule">${LIBELLES_STATUT.calcule}</span><span class="hf-legende-expl"> calculé à partir de chiffres publiés</span></span>
-        <span class="element"><span class="hachures"></span><span class="hf-statut estime">${LIBELLES_STATUT.estime}</span><span class="hf-legende-expl"> estimé (nœud hachuré)</span></span>
+        <span class="element"><span class="hf-statut officiel">${LIBELLES_STATUT.officiel}</span><span class="hf-legende-expl"> ${STATUTS_DEF.officiel}</span></span>
+        <span class="element"><span class="hf-statut calcule">${LIBELLES_STATUT.calcule}</span><span class="hf-legende-expl"> ${STATUTS_DEF.calcule}</span></span>
+        <span class="element"><span class="hachures"></span><span class="hf-statut estime">${LIBELLES_STATUT.estime}</span><span class="hf-legende-expl"> ${STATUTS_DEF.estime} (nœud hachuré)</span></span>
         <span class="element"><span class="hf-statut controle">Non contrôlé</span><span class="hf-legende-expl"> pas encore confronté à sa source</span></span>
       </span>
     </div>
@@ -370,20 +371,19 @@ export function BandeConsigne({ app }) {
   const S = app.state;
   if (S.integre) return null;
   const ouvert = S.panneauBande || null;
-  const bouton = (cle, libelle) => html`<button type="button" class="hf-outil hf-bande-bouton" data-bande=${cle}
-    aria-expanded=${ouvert === cle ? 'true' : 'false'} aria-controls=${'hf-panneau-' + cle}
+  // nom : nom accessible, quand le libellé est abrégé au téléphone (le fil d'Ariane partage la ligne)
+  const bouton = (cle, libelle, nom = null) => html`<button type="button" class="hf-outil hf-bande-bouton" data-bande=${cle}
+    aria-expanded=${ouvert === cle ? 'true' : 'false'} aria-controls=${'hf-panneau-' + cle} aria-label=${nom}
     onClick=${() => app.setState({ panneauBande: ouvert === cle ? null : cle })}>${libelle} <span aria-hidden="true">${ouvert === cle ? '▴' : '▾'}</span></button>`;
   return html`<div class="hf-consigne">
     <p class="hf-consigne-texte">${app.commandesMasquees() && !(S.entite && app.vue && app.vue.entite) ? html`<span class="hf-contexte-vue">${contexteVue(app)}</span>` : null}<span class="hf-consigne-long">Lire de gauche à droite${NB}: </span><span class="hf-consigne-coeur">${CONSIGNES[S.perimetre] || CONSIGNES.csbm}</span><span class="hf-consigne-long"> · <a href="lisez-moi.html">Comment lire ce diagramme</a></span></p>
-    <div class="hf-consigne-boutons">${app.apparenceDansBarre() ? null : html`<${SectionCouleurs} app=${app} />`}${bouton('legende', 'Légende')}${bouton('sources', 'Sources')}</div>
+    <div class="hf-consigne-boutons">${app.apparenceDansBarre() ? null : html`<${SectionCouleurs} app=${app} />`}${bouton('legende', 'Légende')}${bouton('sources', html`Sources<span class="hf-libelle-long"> et méthodes</span>`, 'Sources et méthodes')}</div>
     <div class="hf-bande-panneau hf-legende-panneau" id="hf-panneau-legende" role="region" aria-label="Légende de la vue" hidden=${ouvert !== 'legende'}>
       ${ouvert === 'legende' ? html`<${ContenuLegende} app=${app} />` : null}
     </div>
-    <div class="hf-bande-panneau hf-sources-panneau" id="hf-panneau-sources" role="region" aria-label="Sources de la vue" hidden=${ouvert !== 'sources'}>
-      ${ouvert === 'sources' ? html`<${BarresFiabilite} app=${app} perimetre=${S.perimetre} niveau="2" />
-        <div class="hf-sources-colonne"><${HypothesePrincipale} app=${app} perimetre=${S.perimetre} niveau="2" />
-          <h2 class="rubrique">Sources</h2>
-          <p class="hf-sources">${avecSigles(texteSources(app).replace(/^Sources\s*:\s*/, ''))}\u00a0; détail\u00a0: <a href="sources-et-methodes.html">Sources et méthodes</a>.</p></div>` : null}
+    <div class="hf-bande-panneau hf-sources-panneau" id="hf-panneau-sources" role="region" aria-label="Sources et méthodes de la vue" hidden=${ouvert !== 'sources'}>
+      ${ouvert === 'sources' ? html`<${Fiabilite} app=${app} niveau="2" />
+        <p class="hf-sources"><strong>Sources${NB}:</strong> ${avecSigles(texteSources(app).replace(/^Sources\s*:\s*/, ''))} · <a href=${adresseMethode(S.perimetre)}>Toutes les hypothèses et les sources de cette vue</a></p>` : null}
     </div>
   </div>`;
 }

@@ -58,9 +58,28 @@ function decompteOnglet(d) {
     ` ; ${nombre(d.controles)}\u00a0avec une date de contrôle.`);
 }
 
+// Hypothèses de la vue (version 0.96) : mêmes textes, mêmes montants que la fenêtre « Sources et méthodes » du diagramme
+// (src/fiabilite.js). D'abord celles de la vue d'ensemble, étape par étape, avec les réserves propres à certaines
+// années ; puis celles qui n'apparaissent qu'au zoom. h : hypothesesDuPerimetre ; T : textes « fiabilite ».
+export function rendreHypotheses(id, h, T) {
+  const ligne = x => el('li', {}, el('p', {}, x.texte), x.libelleMontant ? el('strong', {}, x.libelleMontant) : null, x.precision || x.effet ? el('p', { class: 'sm-precision' }, [x.precision, x.effet].filter(Boolean).join(' ')) : null);
+  return [
+    el('h2', { id: `${id}-hypotheses` }, 'Hypothèses et années'),
+    el('p', {}, `Ce qu’il a fallu supposer pour estimer un flux que personne ne publie, et le montant qui en dépend en ${h.annee}\u00a0; un même euro peut dépendre de plusieurs hypothèses. Mêmes textes dans le diagramme, bouton «\u00a0Sources et méthodes\u00a0», où ils suivent la vue et le bloc choisis. `,
+      el('a', { href: `./?perimetre=${h.perimetre}` }, 'Voir le diagramme'), '.'),
+    h.etapes.map(e => {
+      const reserves = e.annees.filter(a => a.reserve);
+      return el('section', { class: 'sm-etape' }, el('h3', { id: `${id}-hypotheses-${e.id}` }, e.titre),
+        e.hypotheses.length ? el('ul', { class: 'sm-hypotheses' }, e.hypotheses.map(ligne)) : e.sans ? el('p', {}, e.sans) : null,
+        reserves.length ? [el('p', {}, `Années à lire avec prudence\u00a0:`), el('ul', {}, reserves.map(a => el('li', {}, el('strong', {}, `${a.annee}\u00a0: `), a.reserve)))] : null);
+    }),
+    h.zoom.length ? el('section', { class: 'sm-etape' }, el('h3', { id: `${id}-hypotheses-zoom` }, 'Au zoom, ou avec un filtre'), el('ul', { class: 'sm-hypotheses' }, h.zoom.map(ligne))) : null,
+  ];
+}
+
 // Contenu d'un onglet de chiffres : décompte, valeurs dérivées par famille,
 // vérifications, valeurs non contrôlées.
-export function rendreOngletChiffres(id, r) {
+export function rendreOngletChiffres(id, r, methode = null) {
   const derivees = r.derivees.filter(d => d.onglet === id);
   const verifs = r.verifications.filter(v => v.onglet === id);
   const nonCtrl = r.nonControlees.filter(v => v.onglet === id);
@@ -68,9 +87,10 @@ export function rendreOngletChiffres(id, r) {
   const familles = grouperParFamille(derivees);
   return [
     decompteOnglet(d),
+    methode ? rendreHypotheses(id, methode.hypotheses, methode.textes) : null,
     el('h2', { id: `${id}-derivees` }, 'Valeurs calculées et estimées'),
     derivees.length
-      ? [el('p', {}, `${pluriel(derivees.length, 'valeur', 'valeurs')}, en ${pluriel(familles.length, 'famille', 'familles')}. Une valeur calculée est dérivée de chiffres officiels par une règle explicite ; une valeur estimée est une hypothèse de l’auteur.`),
+      ? [el('p', {}, `${pluriel(derivees.length, 'valeur', 'valeurs')}, en ${pluriel(familles.length, 'famille', 'familles')}. Une valeur calculée est déduite directement de chiffres officiels ; une valeur estimée a nécessité de poser une ou plusieurs hypothèses.`),
         familles.map(([f, l]) => el('section', { class: 'sm-famille', id: `${id}-${ancre(f)}`, 'aria-labelledby': `${id}-${ancre(f)}-titre` },
           el('h3', { id: `${id}-${ancre(f)}-titre` }, f, el('span', { class: 'sm-compte' }, ` (${l.length})`)),
           replier(l.length, rendreDerivees(l))))]
@@ -79,7 +99,7 @@ export function rendreOngletChiffres(id, r) {
     verifs.length ? replier(verifs.length, rendreVerifications(verifs, r.sources)) : el('p', {}, 'Aucun chiffre de cet onglet ne porte de source de vérification.'),
     el('h2', { id: `${id}-non-controlees` }, 'Valeurs non contrôlées'),
     rendreNonControlees(nonCtrl),
-  ].flat(Infinity);
+  ].flat(Infinity).filter(Boolean);
 }
 
 // Synthèse par onglet (onglet « Principes ») : nombre de valeurs dérivées et non

@@ -6,7 +6,6 @@ import { html } from './html.js';
 import { Puce } from './volets.js';
 import { ligneContexte } from '../contexte.js';
 import { fmt, fmtFourchette, fmtEntier as entier } from '../format.js';
-import { comparaisonPossible } from '../etat.js';
 import { tuilePathologies } from '../pathologies-vue.js';
 import { tuileProfessions } from '../professions-vue.js';
 import { ondamVote } from '../ondam-vote.js';
@@ -128,21 +127,20 @@ export function Annees({ app }) {
   const S = app.state, M = app.props.modele;
   const Y = M.YEARS[S.year];
   const pathos = S.perimetre === 'pathologies';
-  const choisirAnnee = y => app.setState({ year: +y, yOver: {}, comparer: comparaisonPossible(M, S.perimetre, +y, S.comparer) ? S.comparer : null });
   const nonPubliee = y => pathos && M.PATHOLOGIES && !M.PATHOLOGIES.annees().includes(+y);
   const raison = y => `${y}\u00a0: pas encore publiée par la cartographie`;
   // année provisoire (retouche de l'auteur, 0.81) : « 2025 (prov.) » dans le bouton même, nom accessible
   // « 2025, données provisoires » ; plus de note à côté, qui décalait les boutons quand on choisissait 2025
   const prov = y => !!(M.YEARS[y] && M.YEARS[y].provisoire);
   const annees = Object.keys(M.YEARS).map(y => html`<${Puce} label=${prov(y) ? html`${y}<span class="hf-annee-prov"> (prov.)</span>` : y} actif=${String(S.year) === y} desactive=${nonPubliee(y)}
-    titre=${nonPubliee(y) ? raison(y) : null} nom=${prov(y) ? `${y}, données provisoires` : null} annee=${y} onClick=${() => choisirAnnee(y)} />`);
+    titre=${nonPubliee(y) ? raison(y) : null} nom=${prov(y) ? `${y}, données provisoires` : null} annee=${y} onClick=${() => app.choisirAnnee(y)} />`);
   const decalee = pathos && M.PATHOLOGIES && !M.PATHOLOGIES.annees().includes(+S.year);
   const note = decalee ? `Pathologies : ${app.anneeVue()}` : '';
   void Y;
   return html`<div class="hf-annees" role="group" aria-labelledby="hf-titre-annee">
       <div class="libelle" id="hf-titre-annee">Année</div>
       <div class="hf-puces">${annees}</div>
-      ${S.integre ? null : html`<select class="hf-select hf-annee-liste" id="hf-annee" aria-labelledby="hf-titre-annee" value=${String(S.year)} onChange=${e => choisirAnnee(e.target.value)}>
+      ${S.integre ? null : html`<select class="hf-select hf-annee-liste" id="hf-annee" aria-labelledby="hf-titre-annee" value=${String(S.year)} onChange=${e => app.choisirAnnee(e.target.value)}>
         ${Object.keys(M.YEARS).map(y => html`<option value=${y} disabled=${nonPubliee(y)} aria-label=${nonPubliee(y) ? raison(y) : prov(y) ? `${y}, données provisoires` : null}>${y}${nonPubliee(y) ? ' (non publiée)' : M.YEARS[y].provisoire ? ' (prov.)' : ''}</option>`)}
       </select>`}
       <div class=${'reglage-note' + (decalee ? ' decalee' : '') + (note ? '' : ' vide')}>${note || ESPACE}</div>

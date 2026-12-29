@@ -75,9 +75,10 @@ const sommeValeurs = o => Object.values(o || {}).reduce((s, x) => s + x, 0);
 export function detaillerProfil(profil, blocs, profils = {}, pile = []) {
   if (pile.includes(profil.id)) throw new Error(`Profil récursif : ${[...pile, profil.id].join(' → ')}`);
   const r = {};
-  const ajouter = (dest, part, bas, haut, prov) => {
-    const x = r[dest] || (r[dest] = { part: 0, bas: 0, haut: 0, prov: null });
-    x.part += part; x.bas += bas; x.haut += haut;
+  // estime : ce qui, dans la part, vient de composantes estimées (le statut, lui, est celui de la plus faible)
+  const ajouter = (dest, part, bas, haut, prov, estime = prov.statut === 'estime' ? part : 0) => {
+    const x = r[dest] || (r[dest] = { part: 0, bas: 0, haut: 0, prov: null, estime: 0 });
+    x.part += part; x.bas += bas; x.haut += haut; x.estime += estime;
     x.prov = combiner(x.prov, prov);
   };
   for (const c of profil.composantes) {
@@ -101,7 +102,7 @@ export function detaillerProfil(profil, blocs, profils = {}, pile = []) {
     } else {
       sous = detaillerProfil(profils[c.profil], blocs, profils, [...pile, profil.id]);
     }
-    for (const d in sous) ajouter(d, sous[d].part * k, sous[d].bas * kb, sous[d].haut * kh, combiner(sous[d].prov, pc));
+    for (const d in sous) ajouter(d, sous[d].part * k, sous[d].bas * kb, sous[d].haut * kh, combiner(sous[d].prov, pc), pc.statut === 'estime' ? sous[d].part * k : (sous[d].estime ?? (sous[d].prov.statut === 'estime' ? sous[d].part : 0)) * k);
   }
   return r;
 }
@@ -163,12 +164,14 @@ export function creerModele(donnees) {
   const PROFILS = Object.fromEntries(E.profils.map(p => [p.id, p]));
   const anneeStructure = y => anneeDeStructure(donnees, y);
   const profilsAnnee = {};
+  // Structure d'une autre année : une hypothèse, même quand cette structure est publiée (version 0.96).
+  const reprise = d => Object.fromEntries(Object.entries(d).map(([k, x]) => [k, { ...x, prov: { ...x.prov, statut: 'estime' } }]));
   const detailAnnee = (id, y) => {
-    const a = anneeStructure(y);
+    const a = anneeStructure(y), cle = a === +y ? id : id + '@' + y;
     if (!profilsAnnee[a]) profilsAnnee[a] = { profils: Object.fromEntries(E.profils.map(p => [p.id, profilAnnee(p, a)])), blocs: blocsAnnee(E.blocs, a), memo: {} };
     const { profils, blocs, memo } = profilsAnnee[a];
-    if (!memo[id]) { const detail = detaillerProfil(profils[id], blocs, profils); memo[id] = { detail, valeurs: Object.fromEntries(Object.entries(detail).map(([k, x]) => [k, x.part])) }; }
-    return memo[id];
+    if (!memo[cle]) { const d = detaillerProfil(profils[id], blocs, profils), detail = a === +y ? d : reprise(d); memo[cle] = { detail, valeurs: Object.fromEntries(Object.entries(detail).map(([k, x]) => [k, x.part])) }; }
+    return memo[cle];
   };
   for (const p of E.profils) for (const id of p.applique_a) profilDe[id] = { profil: p, annee: y => detailAnnee(p.id, y) };
   const SANS_PROFIL = { valeurs: {}, detail: {} };
@@ -287,7 +290,8 @@ export function creerModele(donnees) {
     if (perimetre === 'csbm') {
       ACTEURS.filter(a => a.col === 1 && nodes[a.id]).forEach(a => {
         const v = nodes[a.id].value, dom = domFin(a), { valeurs: prof, detail: dProf } = a.profAn(year);
-        const pAmont = a.pFin;
+        // « statutPropre » : statut de l'emploi seul, sans celui du montant reçu (src/fiabilite.js)
+        const pAmont = options.statutPropre ? null : a.pFin;
         let emis = 0;
         for (const dest in prof) {
           const val = v * prof[dest];
@@ -295,7 +299,7 @@ export function creerModele(donnees) {
           if (val < 0.001 && prof[dest] < PART_TOUJOURS_TRACEE) continue;
           const d = dProf[dest];
           const prov = combiner(pAmont, d.prov);
-          const borne = bornes(v, d);
+          const borne = { ...bornes(v, d), ...(options.statutPropre ? { estime: d.part ? val * d.estime / d.part : 0 } : {}) };
           if (nodes[dest] && nodes[dest].kind === 'interm') {
             nodes[dest].value += val; emis += val;
             links.push({ a: a.id, b: dest, value: val, financeur: dom, group: 'biens', kind: 'mid', prov, ...borne });
@@ -315,7 +319,7 @@ export function creerModele(donnees) {
           if ((val < 0.001 && prof[dest] < PART_TOUJOURS_TRACEE) || !nodes[dest]) continue;
           const d = dProf[dest];
           nodes[dest].value += val; emis += val;
-          links.push({ a: a.id, b: dest, value: val, financeur: 'secu', group: nodes[dest].group, kind: 'dest', prov: combiner(pAmont, d.prov), ...bornes(v, d) });
+          links.push({ a: a.id, b: dest, value: val, financeur: 'secu', group: nodes[dest].group, kind: 'dest', prov: combiner(pAmont, d.prov), ...bornes(v, d), ...(options.statutPropre ? { estime: d.part ? val * d.estime / d.part : 0 } : {}) });
         }
         if (avecEcarts) ajouterEcart(nodes, links, a.id, v, emis, 'secu', combiner(pAmont, ...Object.values(dProf).map(d => d.prov)));
       });
@@ -710,6 +714,7 @@ export function creerModele(donnees) {
       }
       if (lien.value > l.value) l.financeur = lien.financeur;
       l.value += lien.value;
+      if (lien.estime != null) l.estime += lien.estime;
       l.prov = combiner(l.prov, lien.prov);
     };
     for (const id of inter) {
@@ -721,6 +726,7 @@ export function creerModele(donnees) {
         for (const s of sorties) {
           const lien = { a: e.a, b: s.b, value: s.value * k, financeur: e.financeur, group: s.group, kind: s.kind, prov: combiner(e.prov, s.prov) };
           if (s.bas != null) { lien.bas = s.bas * k; lien.haut = s.haut * k; }
+          if (s.estime != null) lien.estime = lien.value * (1 - (1 - e.estime / e.value) * (1 - s.estime / s.value));
           ajouter(lien);
         }
       }

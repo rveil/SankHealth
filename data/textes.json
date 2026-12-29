@@ -813,58 +813,97 @@
     "comparaison_mecanique": "À quoi sert l’argent n’est pas comparé (flux grisés) : {annee} reprend la structure de {structure}."
   },
   "fiabilite": {
-    "description": "Fiabilité des chiffres (version 0.93) : barres par année et par étape, et hypothèse principale des estimations de chaque périmètre ; panneau « Sources » de la bande de consigne et rubrique « Sources » des fenêtres « i ». Aucun pourcentage ni montant : ils sont calculés par src/fiabilite.js.",
-    "rubrique": "Fiabilité des chiffres, par année",
-    "lecture": "Part des montants du diagramme complet, en euros. À droite : la part la plus grande, publiée (ou calculée) ou estimée.",
-    "etapes": {
-      "csbm": {
-        "financement": "Financeurs → Offreurs de soins",
-        "emploi": "Offreurs de soins → Destinations"
-      },
-      "professions": {
-        "financement": "Financeurs → Lieu et mode d’exercice",
-        "emploi": "Lieu et mode d’exercice → Métiers"
-      },
-      "etablissements": {
-        "financement": "Financeurs → Secteurs tarifaires",
-        "emploi": "Secteurs → Activités → Modes de financement"
-      }
+    "description": "Panneau « Sources et méthodes » (version 0.96) : pour chaque étape du diagramme, statuts des montants par année, réserves propres à une année et hypothèses. Mêmes textes dans la rubrique « Sources » des fenêtres « i » et en tête des onglets de la page « Sources et méthodes ». Aucun pourcentage ni montant : ils sont calculés par src/fiabilite.js. Portée d'une hypothèse : offreurs et destinations (identifiants du niveau le plus fin), ou secteur tarifaire ; « detail » : seulement quand la vue montre ces destinations une à une.",
+    "statuts": {
+      "officiel": "publié par une ou plusieurs sources institutionnelles",
+      "calcule": "déduit directement de chiffres officiels",
+      "estime": "a nécessité de poser une ou plusieurs hypothèses"
     },
-    "parts": {
-      "publie": "publiés ou calculés",
-      "annee": "estimés, données de l’année",
-      "autre": "estimés, données d’une autre année"
+    "colonnes": {
+      "csbm": {"0": "Financeurs", "0.5": "Modes de financement", "1": "Offreurs de soins", "2": "Intermédiaires", "3": "Destinations"},
+      "ondam": {"0": "Financeur", "0.5": "Modes de financement", "1": "Postes"},
+      "dcsi": {"0": "Financeurs", "0.5": "Modes de financement", "1": "Postes"},
+      "pathologies": {"0": "Pathologies", "1": "Grands postes", "2": "Postes de soins"},
+      "professions": {"0": "Financeurs", "0.5": "Modes de financement", "1": "Lieu et mode d’exercice", "2": "Intermédiaires", "3": "Métiers"},
+      "etablissements": {"0": "Financeurs", "1": "Secteurs tarifaires", "2": "Activités", "3": "Modes de financement"}
     },
-    "courts": {"publie": "publiés", "estime": "estimés"},
-    "hypothese": "Hypothèse principale",
-    "methode": "Voir la méthode",
+    "titre": "Fiabilité et méthode",
+    "hypotheses_titre": {
+      "une": "Hypothèse",
+      "plusieurs": "Hypothèses, de la plus lourde à la moins lourde en euros"
+    },
+    "autres": {
+      "une": "et une autre hypothèse, de moindre portée",
+      "plusieurs": "et {n} autres hypothèses, de moindre portée"
+    },
+    "annee_pleine": "données de l’année.",
+    "provisoire": {
+      "defaut": "compte provisoire, qui sera révisé."
+    },
+    "sans_hypothese": {
+      "csbm": "Aucune hypothèse : montants des comptes de la santé (DREES), ou sommes de ces montants.",
+      "dcsi": "Aucune hypothèse : montants des comptes de la santé (DREES), ou sommes de ces montants.",
+      "ondam": "Aucune hypothèse : montants de la Commission des comptes de la sécurité sociale, ou calculés à partir d’eux.",
+      "pathologies": "Aucune hypothèse de notre part : l’Assurance Maladie rattache elle-même les dépenses aux pathologies, selon sa propre méthode.",
+      "professions": "Aucune hypothèse : rémunérations lues dans les comptes du secteur.",
+      "etablissements": "Aucune hypothèse : montants des comptes de la santé (DREES), par financeur et par secteur."
+    },
     "hypotheses": {
-      "csbm": {
-        "texte": "Un offreur dépense l’argent de la CSBM comme l’ensemble de ses recettes, d’après les comptes de son secteur.",
-        "portee": "Porte sur les {montant} de la seconde étape.",
-        "reprise": "En {annee_reprise}, comptes de {structure}."
-      },
-      "ondam": {
-        "texte": "Aucune dans la vue d’ensemble : chaque bloc est publié ou calculé à partir de montants publiés. Au zoom, le partage d’un bloc entre offreurs est estimé d’après les comptes de la santé."
-      },
-      "dcsi": {
-        "texte": "Aucune : tous les montants viennent des comptes de la santé de l’année."
-      },
-      "professions": {
-        "texte": "Dans les établissements et les pharmacies, chaque métier reçoit une part des salaires égale à son poids dans la masse salariale du secteur.",
-        "portee": "Porte sur les {montant} de la seconde étape.",
-        "reprise": "En {annee_reprise}, comptes de {structure}."
-      },
-      "pathologies": {
-        "texte": "Aucune : tous les montants viennent de la cartographie des pathologies de l’Assurance Maladie, qui rattache elle-même les dépenses aux pathologies."
-      },
-      "etablissements": {
-        "texte": "Les soins des hôpitaux publics se répartissent comme les versements de l’Assurance maladie au secteur ex-DG, avec la même structure pour les CHU, les centres hospitaliers et les ESPIC.",
-        "portee": "Porte sur {montant} des {total} de la seconde étape.",
-        "reprise": "En 2022, moyenne de 2021 et de 2023.",
-        "reprise_fixe": true
-      }
-    }
+      "csbm": [
+        {"id": "ventes-biens", "etape": "emploi", "tout": true, "offreurs": ["pharmacies", "opticiens", "audio", "distrib_dm"], "texte": "Faute de comptes séparés pour les produits de la CSBM, on applique aux pharmacies, à l’optique et au matériel médical la structure de l’ensemble de leurs ventes."},
+        {"id": "detail-achats", "etape": "emploi", "offreurs": ["mg", "ms", "ide", "mk", "sage_femmes", "autres_ps", "dentistes", "labos", "transports", "cliniques", "pharmacies", "opticiens", "audio", "distrib_dm"], "destinations": ["bien_medicaments", "bien_dm", "bien_consommables", "chg_loyers", "chg_autres", "chg_energie"], "texte": "Faute de détail des achats de chaque type d’offreur, on applique celui de sa branche d’activité dans les comptes de l’Insee."},
+        {"id": "cotisations-hopitaux", "etape": "emploi", "offreurs": ["chu_chr", "ch", "espic"], "destinations": ["sal_med_hosp", "sal_internes", "sal_ide", "sal_as", "sal_paramed", "sal_admin", "cot_employeurs"], "texte": "Faute de partage publié entre salaires et cotisations patronales, on applique aux hôpitaux publics et aux ESPIC le taux des comptes des hôpitaux publics."},
+        {"id": "cout-salaries", "etape": "emploi", "offreurs": ["mg", "ms", "ide", "mk", "sage_femmes", "autres_ps", "dentistes", "pharmacies", "cliniques"], "destinations": ["sal_prive", "cot_employeurs", "rev_mg", "rev_ms", "rev_ide", "rev_mk", "rev_autres_ps", "rev_dentistes", "rev_pharma"], "texte": "Faute de coût publié pour les salariés des cabinets et des pharmacies, on applique celui des ambulances et celui des hôpitaux ; le revenu libéral est ce qui reste.", "effet": {"destinations": "rev_", "texte": "Fourchette testée : revenus libéraux entre {bas} et {haut}."}},
+        {"id": "impots-hopitaux", "etape": "emploi", "offreurs": ["chu_chr", "ch", "espic"], "destinations": ["impots_production", "autres"], "texte": "Faute de partage publié entre impôts et autres charges, on applique aux hôpitaux publics et aux ESPIC celui des comptes des hôpitaux publics."},
+        {"id": "centres-sante", "etape": "emploi", "offreurs": ["cds_infirmiers", "cds_dentaires", "cds_medicaux"], "texte": "Faute de comptes publiés des centres de santé, on applique la part médiane des salaires relevée par l’IGAS, et le reste comme dans les cabinets libéraux."},
+        {"id": "salaires-metiers", "etape": "emploi", "detail": true, "offreurs": ["chu_chr", "ch", "espic"], "destinations": ["sal_med_hosp", "sal_internes", "sal_ide", "sal_as", "sal_paramed", "sal_admin"], "texte": "Faute de masse salariale publiée par métier, on multiplie les effectifs de chaque métier par son salaire net moyen."},
+        {"id": "achats-hopitaux", "etape": "emploi", "detail": true, "offreurs": ["chu_chr", "ch", "espic"], "destinations": ["chg_loyers", "chg_maintenance", "chg_services", "chg_restauration"], "texte": "Faute de détail publié des autres achats, on applique aux hôpitaux publics et aux ESPIC celui des comptes des hôpitaux publics."},
+        {"id": "biens-etablissements", "etape": "emploi", "detail": true, "offreurs": ["chu_chr", "ch", "espic", "cliniques"], "destinations": ["bien_medicaments", "bien_dm", "bien_consommables"], "texte": "Faute de détail publié des achats de biens médicaux, on applique à tous les établissements celui des hôpitaux publics."},
+        {"id": "composantes", "etape": "emploi", "profilParent": true, "texte": "Faute de comptes propres à chaque composante d’un bloc, on applique à chacune la structure des dépenses de l’ensemble."},
+        {"id": "modes-hopitaux", "etape": "financement", "modes": true, "offreurs": ["chu_chr", "ch", "espic"], "texte": "Faute de financement publié par mode pour chaque catégorie d’hôpital, on applique la structure des versements de l’Assurance Maladie au secteur des tarifs publics."},
+        {"id": "types-hopitaux", "etape": "financement", "hors_famille": true, "offreurs": ["chu_chr", "ch", "espic"], "texte": "Faute de financement publié par type d’hôpital, on applique à chaque financeur le même partage entre ESPIC (part publiée), CHU et centres hospitaliers (versements de l’Assurance Maladie en 2022)."},
+        {"id": "cle", "etape": "financement", "defaut": true, "texte": "Faute de montant publié à ce niveau de détail, on partage le montant de l’ensemble selon une clé de répartition, donnée dans la fiche de chaque bloc."}
+      ],
+      "dcsi": [
+        {"id": "types-hopitaux", "etape": "financement", "hors_famille": true, "offreurs": ["chu_chr", "ch", "espic"], "texte": "Faute de financement publié par type d’hôpital, on applique à chaque financeur le même partage entre ESPIC (part publiée), CHU et centres hospitaliers (versements de l’Assurance Maladie en 2022)."},
+        {"id": "cle", "etape": "financement", "defaut": true, "texte": "Faute de montant publié à ce niveau de détail, on partage le montant de l’ensemble selon une clé de répartition, donnée dans la fiche de chaque bloc."}
+      ],
+      "ondam": [
+        {"id": "cle", "etape": "financement", "defaut": true, "texte": "Faute de partage publié à ce niveau de détail, on répartit le montant publié selon les financements par la Sécurité sociale dans les comptes de la santé."}
+      ],
+      "pathologies": [],
+      "professions": [
+        {"id": "cotisations-hopitaux", "etape": "financement", "offreurs": ["chu_chr", "ch", "espic"], "texte": "Faute de partage publié entre salaires et cotisations patronales, on applique aux hôpitaux publics et aux ESPIC le taux des comptes des hôpitaux publics."},
+        {"id": "cout-salaries", "etape": "financement", "offreurs": ["mg", "ms", "ide", "mk", "sage_femmes", "autres_ps", "dentistes", "pharmacies", "cliniques"], "texte": "Faute de coût publié pour les salariés des cabinets et des pharmacies, on applique celui des ambulances et celui des hôpitaux ; le revenu libéral est ce qui reste."},
+        {"id": "ventes-biens", "etape": "financement", "tout": true, "offreurs": ["pharmacies", "opticiens", "audio", "distrib_dm"], "texte": "Faute de comptes séparés pour les produits de la CSBM, on applique aux pharmacies, à l’optique et au matériel médical la part des rémunérations dans l’ensemble de leurs ventes."},
+        {"id": "centres-sante", "etape": "financement", "offreurs": ["cds_infirmiers", "cds_dentaires", "cds_medicaux"], "texte": "Faute de comptes publiés des centres de santé, on applique la part médiane des salaires relevée par l’IGAS, et le reste comme dans les cabinets libéraux."},
+        {"id": "salaires-metiers", "etape": "emploi", "offreurs": ["chu_chr", "ch", "espic", "cliniques", "pharmacies", "labos"], "exercice": "salarie", "texte": "Faute de masse salariale publiée par métier, on multiplie les effectifs de chaque métier par son salaire net moyen."}
+      ],
+      "etablissements": [
+        {"id": "structure-ex-dg", "tarif": "tar.ex_dg", "texte": "Faute de détail par activité et par mode pour les hôpitaux publics et les ESPIC, on applique la structure des versements de l’Assurance Maladie à leur secteur tarifaire.", "precision": "Même structure pour les CHU, les centres hospitaliers et les ESPIC."},
+        {"id": "financeurs-cliniques", "tarif": "tar.ex_oqn", "texte": "Faute de partage publié entre complémentaires et ménages pour chaque activité des cliniques, on applique celui de l’ensemble des cliniques."}
+      ]
+    },
+    "reserves": {
+      "csbm": [
+        {"etape": "emploi", "structure": true, "texte": "comptes des hôpitaux et des entreprises pas encore publiés ; leur structure de {structure} est reprise."},
+        {"etape": "emploi", "offreurs": ["chu_chr", "ch", "espic"], "annees": {"2022": "cotisations patronales et détail des achats des hôpitaux publics publiés pour 2021 et 2023 seulement ; leur moyenne est appliquée.", "2024": "cotisations patronales et détail des achats des hôpitaux publics repris de 2023, dernière année publiée."}}
+      ],
+      "professions": [
+        {"etape": "financement", "structure": true, "texte": "comptes des hôpitaux et des entreprises pas encore publiés ; leur structure de {structure} est reprise."},
+        {"etape": "financement", "offreurs": ["chu_chr", "ch", "espic"], "annees": {"2022": "cotisations patronales des hôpitaux publics publiées pour 2021 et 2023 seulement ; leur moyenne est appliquée.", "2024": "cotisations patronales des hôpitaux publics reprises de 2023, dernière année publiée."}},
+        {"etape": "emploi", "structure": true, "texte": "effectifs par métier pas encore publiés ; ceux de {structure} sont repris, avec les salaires par métier de 2023."},
+        {"etape": "emploi", "offreurs": ["chu_chr", "ch", "espic", "cliniques"], "annees": {"2021": "effectifs de l’année, mais salaires par métier de 2023 à l’hôpital et en clinique.", "2022": "effectifs de l’année, mais salaires par métier de 2023 à l’hôpital et en clinique.", "2024": "effectifs de l’année, mais salaires par métier de 2023 à l’hôpital et en clinique."}}
+      ],
+      "etablissements": [
+        {"etape": "emploi", "tarif": "tar.ex_dg", "annees": {"2022": "structure des versements aux hôpitaux publics non publiée ; moyenne de 2021 et de 2023."}}
+      ],
+      "ondam": [
+        {"etape": "financement", "annees": {"2021": "montants des soins de ville reconstitués à partir des évolutions publiées."}}
+      ]
+    },
+    "seule_reprise": "Pas d’autre hypothèse que la reprise de {structure}.",
+    "prorata": "Part, au prorata des financeurs, des flux de l’étape suivante : mêmes hypothèses."
   },
   "ruptures": {
     "description": "Ruptures de série tracées sur les courbes des fiches (version 0.91, src/ruptures.js) : trait vertical entre deux années.",

@@ -55,7 +55,7 @@ test('ligne « Sources » du diagramme : produite à partir du registre, princip
   assert.ok(!/Sources : DREES|Agrégats : DREES|ONDAM réalisé : (CCSS|Commission)/.test(app));
   assert.match(app, /ligneSources\(D\)\.texte/);
   assert.match(app, /ligneSources\(D, 4\)\.texte\} \(voir «\\u00a0Sources et méthodes\\u00a0»\)/, 'légende des images exportées');
-  assert.match(app, /détail\\u00a0: <a href="sources-et-methodes\.html">Sources et méthodes<\/a>/);
+  assert.match(app, /adresseMethode\(S\.perimetre\)\}>Toutes les hypothèses et les sources de cette vue<\/a>/);
 });
 
 // ---- Sources de vérification ----
