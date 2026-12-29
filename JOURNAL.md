@@ -2,19 +2,19 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
-## 0.96.0 — 28 décembre 2026
+## 0.96.0 — 29 décembre 2026
 
 Le bouton « Sources » devient « Sources et méthodes » (demandes de l’auteur).
 
 - **Une colonne par étape du diagramme** : une seule ligne d’années au lieu d’une barre par année ; parts des montants officiels, calculés et estimés, dans les mots et les couleurs des fiches ; plus de légende à part.
 - **Pourquoi une année est moins sûre** : un astérisque et une note, qui change au survol d’une année (données d’une autre année, compte provisoire).
 - **Hypothèses** : celles qui touchent la vue et le bloc choisi, trois au plus par étape, avec le montant qui en dépend ; chacune dit ce qui manque et ce qui le remplace.
-- **Fongibilité** : répartir l’argent d’un offreur comme l’ensemble de ses dépenses est une convention, et non plus une hypothèse, sauf pour les pharmacies, l’optique et le matériel médical. Dans « Professionnels », les transports sanitaires redeviennent « Calculé ».
+- **Fongibilité** : répartir l’argent d’un offreur comme l’ensemble de ses dépenses est une convention, expliquée sur la page « Sources et méthodes », et non plus une hypothèse, sauf pour les pharmacies, l’optique et le matériel médical. Dans « Professionnels », les transports sanitaires redeviennent « Calculé ».
 - **Page « Sources et méthodes »** : chaque onglet commence par les mêmes hypothèses, toutes réunies ; liens dans les deux sens.
 - **Statuts** : activités des cliniques, publiées par la DREES, et versements d’un financeur choisi à chaque famille d’offreurs, d’« Estimé » à « Calculé » ; emploi de l’argent en 2025, entièrement « Estimé », puisqu’il reprend la structure de 2024. Mêmes définitions des trois statuts dans la légende, le Lisez-moi et la page « Sources et méthodes ».
 - Aucun montant ne change.
 - **Tests** : 1 046.
-- **À valider par l’auteur** : textes des hypothèses et des notes d’année. Voix des plans 9 et 10 de la vidéo à enregistrer.
+- **À valider par l’auteur** : rien pour cette version. Voix des plans 9 et 10 de la vidéo à enregistrer.
 
 ## 0.95.1 — 28 décembre 2026
 

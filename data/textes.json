@@ -817,7 +817,7 @@
     "statuts": {
       "officiel": "publié par une ou plusieurs sources institutionnelles",
       "calcule": "déduit directement de chiffres officiels",
-      "estime": "obtenu à l’aide d’une ou plusieurs hypothèses"
+      "estime": "a nécessité de poser une ou plusieurs hypothèses"
     },
     "colonnes": {
       "csbm": {"0": "Financeurs", "0.5": "Modes de financement", "1": "Offreurs de soins", "2": "Intermédiaires", "3": "Destinations"},
@@ -901,11 +901,6 @@
       "ondam": [
         {"etape": "financement", "annees": {"2021": "montants des soins de ville reconstitués à partir des évolutions publiées."}}
       ]
-    },
-    "conventions": {
-      "csbm": {"etape": "emploi"},
-      "professions": {"etape": "financement"},
-      "texte": "Convention : l’argent d’un offreur est fongible ; quel que soit le financeur, chaque euro est réparti comme l’ensemble de ses dépenses."
     },
     "seule_reprise": "Pas d’autre hypothèse que la reprise de {structure}.",
     "prorata": "Part, au prorata des financeurs, des flux de l’étape suivante : mêmes hypothèses."

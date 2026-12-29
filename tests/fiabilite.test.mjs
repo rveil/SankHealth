@@ -5,7 +5,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
-import { chargerTout, RACINE, ANNEES } from './aides.mjs';
+import { chargerTout, lireTexte, RACINE, ANNEES } from './aides.mjs';
 import { SAUT, demarrer } from './navigateur.mjs';
 import { lireExtrait, montantsPoste, FINANCEURS_DREES } from '../outils/importer-drees.mjs';
 import { fiabilite, fiabiliteDuPerimetre, hypothesesDuPerimetre, pourcentagesEntiers, ETAPES } from '../src/fiabilite.js';
@@ -91,9 +91,9 @@ test('hypothèses : elles suivent la vue, le bloc choisi et l’étape ; montant
   // établissements choisis : rien sur les pharmacies ; soins de ville : rien sur les hôpitaux
   assert.ok(!ids(E('&entite=fam_etablissements')).includes('ventes-biens') && ids(E('&entite=fam_etablissements')).includes('cotisations-hopitaux'));
   assert.ok(!ids(E('&entite=fam_ville')).some(i => /hopitaux|ventes/.test(i)));
-  // fongibilité : une convention, citée à part, sauf pour ceux qui vendent des biens (décision de l'auteur)
-  assert.match(E('').convention, /^Convention.*fongible/);
-  assert.equal(E('&entite=fam_biens').convention, null);
+  // fongibilité : une convention, dite une seule fois sur la page « Sources et méthodes », sauf pour ceux qui vendent des biens (décision de l'auteur)
+  assert.doesNotMatch(JSON.stringify(donnees.textes.fiabilite), /fongible/);
+  assert.equal(lireTexte('sources-et-methodes.html').match(/est fongible/g).length, 1);
   assert.ok(ids(E('&entite=fam_biens')).includes('ventes-biens'));
   const transports = a => etape(vue('perimetre=professions&entite=met_transports&isoler=1&annee=' + a), 'financement').annees.find(x => x.annee === a).parts;
   assert.equal(transports(2024).find(p => p.id === 'calcule').pourcent, 100);

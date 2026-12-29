@@ -9,7 +9,7 @@
 // donc lues dans le graphe entièrement détaillé de la même année, alors que le bloc est hachuré dès qu'une de ses
 // composantes est estimée. Portée d'une hypothèse (data/textes.json, « fiabilite ») : des offreurs, des destinations ou
 // un secteur tarifaire, à ce niveau le plus fin. L'argent d'un offreur est fongible : le répartir comme l'ensemble de
-// ses dépenses est une convention, dite à part, et non une hypothèse (décision de l'auteur).
+// ses dépenses est une convention, dite une seule fois sur la page « Sources et méthodes », et non une hypothèse (décision de l'auteur).
 //
 // Module sans dépendance au navigateur.
 
@@ -106,9 +106,6 @@ const vise = (ctx, r, x) => {
 };
 // Le détail que règle une hypothèse « detail » est-il montré, destination par destination ?
 const montre = (ctx, r) => Object.values(ctx.g.nodes).some(n => r.destinations.includes(n.id));
-
-// L'offreur vend-il des biens (hypothèse « tout ») ? La convention de fongibilité ne s'y applique pas.
-const horsConvention = (ctx, etape, x) => ctx.hypotheses.some(h => h.tout && h.etape === ctx.idEtape(etape) && vise(ctx, h, x));
 
 // Part estimée d'un flux fin, à cette étape, hors reprise d'une autre année. Un bloc qui réunit plusieurs destinations ne
 // dépend pas de leur partage : ce que seule une hypothèse de détail non montrée rend estimé est calculé à ce niveau.
@@ -224,7 +221,6 @@ export function fiabilite(modele, donnees, e) {
     const col = choisis ? g.nodes[[...choisis][0]].col : null, nom = choisis && (entite || g.nodes[[...choisis][0]]);
     const libelles = T.colonnes[e.perimetre], ctx = contexte(modele, donnees, e, affichee.annee, affichee.v);
     return { id, titre: colonnes.map(c => (c === col ? nom.court || nom.label : libelles[c] || null)).filter(Boolean).join(' → '), annees, total: somme(entrees(g, links), l => l.value),
-      convention: (T.conventions[e.perimetre] || {}).etape === id && links.some(l => !finsDuFlux(ctx, i, l).every(x => horsConvention(ctx, i, x))) ? T.conventions.texte : null,
       hypotheses: hypothesesDe(ctx, i, id, links), sans: !i && ctx.prorataAval ? T.prorata : ctx.reprise && auFin(ctx, i) ? gabarit(T.seule_reprise, { structure: anneeStructure(donnees, affichee.annee) }) : T.sans_hypothese[e.perimetre] || null };
   }).filter(Boolean);
   const r = { perimetre: e.perimetre, annee: affichee.annee, etapes };

@@ -70,7 +70,6 @@ export function rendreHypotheses(id, h, T) {
     h.etapes.map(e => {
       const reserves = e.annees.filter(a => a.reserve);
       return el('section', { class: 'sm-etape' }, el('h3', { id: `${id}-hypotheses-${e.id}` }, e.titre),
-        e.convention ? el('p', {}, e.convention) : null,
         e.hypotheses.length ? el('ul', { class: 'sm-hypotheses' }, e.hypotheses.map(ligne)) : e.sans ? el('p', {}, e.sans) : null,
         reserves.length ? [el('p', {}, `Années à lire avec prudence\u00a0:`), el('ul', {}, reserves.map(a => el('li', {}, el('strong', {}, `${a.annee}\u00a0: `), a.reserve)))] : null);
     }),
@@ -91,7 +90,7 @@ export function rendreOngletChiffres(id, r, methode = null) {
     methode ? rendreHypotheses(id, methode.hypotheses, methode.textes) : null,
     el('h2', { id: `${id}-derivees` }, 'Valeurs calculées et estimées'),
     derivees.length
-      ? [el('p', {}, `${pluriel(derivees.length, 'valeur', 'valeurs')}, en ${pluriel(familles.length, 'famille', 'familles')}. Une valeur calculée est déduite directement de chiffres officiels ; une valeur estimée est obtenue à l’aide d’une ou plusieurs hypothèses.`),
+      ? [el('p', {}, `${pluriel(derivees.length, 'valeur', 'valeurs')}, en ${pluriel(familles.length, 'famille', 'familles')}. Une valeur calculée est déduite directement de chiffres officiels ; une valeur estimée a nécessité de poser une ou plusieurs hypothèses.`),
         familles.map(([f, l]) => el('section', { class: 'sm-famille', id: `${id}-${ancre(f)}`, 'aria-labelledby': `${id}-${ancre(f)}-titre` },
           el('h3', { id: `${id}-${ancre(f)}-titre` }, f, el('span', { class: 'sm-compte' }, ` (${l.length})`)),
           replier(l.length, rendreDerivees(l))))]
