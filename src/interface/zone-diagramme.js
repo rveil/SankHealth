@@ -207,7 +207,7 @@ function FilAriane({ app, filtres, fiche }) {
 
 // Scène : le dessin, l'indice de glissement, la carte
 // de lecture et la fiche ; puis l'aide et l'annonce aux lecteurs d'écran.
-export function Scene({ app, diagramme, fiche, filtreFiche, ficheRepliee, dePerim }) {
+export function Scene({ app, diagramme, fiche, filtreFiche, ficheRepliee, dePerim, agrandie = false }) {
   const S = app.state, M = app.props.modele, D = app.props.donnees, g = app.graph;
   // version 0.74.1 (décision de l'auteur) : plus de vignette au survol d'un bloc ; la fiche et son onglet
   // « Évolution » portent ces informations, le nom accessible du bloc les donne au clavier
@@ -260,7 +260,7 @@ export function Scene({ app, diagramme, fiche, filtreFiche, ficheRepliee, dePeri
     ${S.parcours || fiche || accueil ? html`<div class=${'hf-cote' + (S.parcours && fiche ? ' double' : '') + (!S.parcours && !fiche ? ' accueil' : '')}>
       ${S.parcours && !S.cartes ? html`<${CarteParcours} app=${app} />` : null}
       ${!fiche && !S.parcours ? html`<${PanneauAccueil} app=${app} />` : null}
-      <${Fiche} fiche=${fiche} fermer=${app.fermerFiche} app=${app} indice=${app.survolTactile && zoomSel && fiche && fiche.id === selId ? 'Touchez à nouveau le bloc pour zoomer' : null}
+      <${Fiche} fiche=${agrandie ? null : fiche} fermer=${app.fermerFiche} app=${app} indice=${app.survolTactile && zoomSel && fiche && fiche.id === selId ? 'Touchez à nouveau le bloc pour zoomer' : null}
         filtre=${filtreFiche ? filtreFiche.cle : null} repliee=${ficheRepliee} deplier=${() => app.setState({ ficheDepliee: !S.ficheDepliee })} />
     </div>` : null}
   </div>

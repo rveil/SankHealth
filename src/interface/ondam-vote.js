@@ -3,6 +3,8 @@
 // ONDAM ; ligne « voté » des accolades du diagramme (src/interface/diagramme.js). Calculs : src/ondam-vote.js.
 
 import { html } from './html.js';
+import { TitreExport } from './exporter.js';
+import { col, MD, montant, points } from '../export-tableau.js';
 import { LIBELLES_STATUT } from '../statut.js';
 import { ondamVote, sousObjectifDe, posteEgalSousObjectif, md1, ecartMd, ecartPct } from '../ondam-vote.js';
 
@@ -20,6 +22,8 @@ export function voteDuNoeud(donnees, n, annee) {
   return v ? { v, renvoi: posteEgalSousObjectif(donnees, n.id) ? null : so.libelle } : null;
 }
 
+const lignesVote = v => [['Voté', v.initial, v.ecartInitial], ['Rectifié', v.rectifie, v.ecartRectifie], ['Réalisé', v.realise, null]].map(([n, x, e]) => [v.annee, v.libelle, n, x.loi || '', montant(x.valeur), e ? montant(e.md) : null, e ? points(e.part) : null]);
+const COLONNES_VOTE = [col('annee', 'Année'), col('champ', 'Champ'), col('objectif', 'Montant de l’ONDAM'), col('loi', 'Loi'), col('montant', 'Montant', MD), col('ecart', 'Écart du réalisé', MD), col('ecart_pct', 'Écart du réalisé', '%')];
 export function OndamVote({ b, textes }) {
   if (!b || !b.v) return null;
   const v = b.v, T = textes || {};
@@ -30,7 +34,7 @@ export function OndamVote({ b, textes }) {
     <td class="hf-num">${ecart ? ecartPct(ecart.part) : '—'}</td>
   </tr>`;
   return html`<div class="hf-ondam-vote" data-ondam-vote=${v.cle}>
-    <div class="rubrique">${v.cle === 'ondam' ? 'ONDAM voté et réalisé' : `Sous-objectif « ${v.libelle} » : voté et réalisé`} · ${v.annee}</div>
+    <${TitreExport} t=${() => ({ id: 'ondam-vote', titre: `ONDAM voté, rectifié et réalisé, ${v.libelle}, ${v.annee}`, statut: v.statutEcarts, sources: v.sources, note: T.champ, colonnes: COLONNES_VOTE, lignes: lignesVote(v) })} nom="ONDAM voté et réalisé">${v.cle === 'ondam' ? 'ONDAM voté et réalisé' : `Sous-objectif « ${v.libelle} » : voté et réalisé`} · ${v.annee}<//>
     ${b.renvoi ? html`<p class="hf-perspective-note">${T.renvoi || ''} « ${b.renvoi} ».</p>` : null}
     <table class="hf-table-secteurs hf-tableau-vote">
       <caption class="hf-invisible">${`ONDAM voté, rectifié et réalisé, ${v.libelle}, ${v.annee} ; écarts du réalisé à chaque objectif`}</caption>
@@ -51,7 +55,7 @@ export function OndamVote({ b, textes }) {
 export function SerieOndamVote({ serie, annee, textes }) {
   const T = textes || {};
   return html`<div class="hf-ondam-vote-serie">
-    <div class="rubrique">${T.serie_titre || 'ONDAM voté, rectifié et réalisé'}</div>
+    <${TitreExport} t=${() => ({ id: 'ondam-vote-serie', titre: T.serie_titre || 'ONDAM voté, rectifié et réalisé', statut: serie[0].statutEcarts, sources: [...new Set(serie.flatMap(v => v.sources))], note: T.champ, colonnes: COLONNES_VOTE, lignes: serie.flatMap(lignesVote) })} nom="ONDAM voté, rectifié et réalisé">${T.serie_titre || 'ONDAM voté, rectifié et réalisé'}<//>
     <div class="hf-defile" tabindex="0" role="region" aria-label=${T.serie_titre || 'ONDAM voté, rectifié et réalisé'}>
     <table class="hf-table-secteurs hf-tableau-vote">
       <caption class="hf-invisible">${T.serie_titre || ''}, par année ; écarts du réalisé à l’objectif voté et à l’objectif rectifié</caption>

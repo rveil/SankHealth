@@ -57,7 +57,7 @@ test('fiche en onglets : clavier, onglets vides absents, onglet gardé d’une f
       // ni « Zoomer » ni « Retour » ; icône d'impression nommée
       assert.equal(await panneau.getByRole('button', { name: 'Zoomer' }).count(), 0);
       assert.equal(await panneau.getByRole('button', { name: /^Retour/ }).count(), 0);
-      assert.ok(await panneau.getByRole('button', { name: 'Imprimer la fiche' }).isVisible());
+      assert.ok(await panneau.getByRole('button', { name: 'Agrandir la fiche' }).isVisible());
       // chaque onglet présent a un contenu
       const vides = await page.$$eval('.hf-panneau [role="tabpanel"]', ps => ps.filter(p => !p.textContent.trim()).map(p => p.id));
       assert.deepEqual(vides, []);

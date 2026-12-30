@@ -35,6 +35,9 @@ import { RacParPoste, RapprochementSpecialistes } from './reperes-financeurs.js'
 import { situationFinanciere } from '../situation-financiere.js';
 import { SituationFinanciere } from './situation-financiere.js';
 import { Panneau } from './panneau.js';
+import { Fenetre } from './fenetre.js';
+import { Exporter, TitreExport, LigneFormats, ICONE_TELECHARGER, tableauxDe, exporterEnsemble } from './exporter.js';
+import { col, MD, montant as brut, points, statutLisible } from '../export-tableau.js';
 import { textePublic } from '../texte-public.js';
 import { PRORATA } from '../filtres.js';
 import { encreSur } from './contraste.js';
@@ -45,7 +48,7 @@ import { verificationsDuBloc, regrouperVerifications } from '../sources-methodes
 import { ecartsDuBloc } from '../ecarts.js';
 import { Courbe } from './courbe.js';
 import { rupturesDe } from '../ruptures.js';
-import { indicesPrix } from '../inflation.js';
+import { serieInflation, indicesPrix } from '../inflation.js';
 import { Croissance, PrixVolume, StructureFinancement } from './evolution.js';
 import { evolutionDeLaFiche, statutDeLaSerie } from '../evolution.js';
 import { structureFinancement } from '../structure-financement.js';
@@ -127,6 +130,8 @@ export function contenuFiche(app, id) {
     const autre = g.nodes[dir === 'in' ? l.a : l.b];
     return { label: (dir === 'in' ? '← ' : '→ ') + (autre ? autre.label : '?'), value: l.value < 0.1 ? fmtPrecis(l.value) : fmt(l.value), couleur: autre ? app.nodeColor(autre) : '#999' };
   };
+  // export de la liste (version 0.98) : tous les flux du bloc, pas les seuls affichés
+  const fluxExport = [...ins.map(l => ['Amont', l, l.a]), ...outs.map(l => ['Aval', l, l.b])].map(([sens, l, autre]) => [sens, g.nodes[autre] ? g.nodes[autre].label : autre, brut(l.value), n.value ? points(l.value / n.value) : null, statutLisible(l.prov && l.prov.statut)]);
   let flux, fluxTitre = 'Flux amont / aval';
   if (ins.length && outs.length) flux = ins.slice(0, 4).map(l => mk(l, 'in')).concat(outs.slice(0, 6).map(l => mk(l, 'out')));
   else if (outs.length) { flux = outs.slice(0, 9).map(l => mk(l, 'out')); fluxTitre = 'Flux aval (vers)'; }
@@ -176,7 +181,7 @@ export function contenuFiche(app, id) {
     lienOrganisme: niveau2 ? niveau2.organisme : finInfo ? finInfo.organisme : null,
     liensOrganismes: finInfo ? finInfo.organismes : null,
     statut: n.prov ? n.prov.statut : 'estime', controle: n.prov ? n.prov.controle : null,
-    montant: fmt(n.value), montantLibelle,
+    montant: fmt(n.value), montantLibelle, bruts: [brut(n.value), points(n.value / (g.totalPerimetre != null ? g.totalPerimetre : g.total))],
     // Fourchette d'une estimation, quand les profils d'emploi en donnent une.
     fourchette: n.fourchette && fmtFourchette(n.fourchette) ? 'Estimation : ' + fmtFourchette(n.fourchette) : null,
     vueFiltree: filtree ? null : partDansLaVue(app, id, n.value),
@@ -187,7 +192,7 @@ export function contenuFiche(app, id) {
     partCsbm: S.perimetre === 'professions' && modele.YEARS[S.year] ? pct(n.value, modele.YEARS[S.year].csbm) + ' de la CSBM' : null,
     perspective: perspectiveDuNoeud(app, id, base),
     ecarts: amontCsbm(S.perimetre) && !niveau2 ? ecartsDuNoeud(app, n) : null,
-    flux, fluxTitre, couleur: app.nodeColor(n),
+    flux, fluxTitre, fluxExport, couleur: app.nodeColor(n),
     // structures d'exercice coordonné : totaux publiés et repères hors champ (version 0.31.0)
     reperes: amontCsbm(S.perimetre) && !niveau2 ? reperesDuNoeud(donnees, id, S.year, n.value) : null,
     // comptes de la branche maladie (lot 0.79) : fiche de la Sécurité sociale
@@ -199,6 +204,9 @@ export function contenuFiche(app, id) {
     // situation financière des hôpitaux publics et des cliniques (lot 0.79)
     finances: situationFinanciere(donnees, id, S.year, S.perimetre),
     sources: [...new Set([...(metier ? metier.sources : []), ...((gestion || prevention || {}).sources || []), ...(effectifs ? effectifs.sources : []), ...(['cliniques', 'agg_es_priv'].includes(id) && ['csbm', 'dcsi'].includes(S.perimetre) && donnees.effectifs && donnees.effectifs.non_lucratifs_ex_oqn ? [donnees.effectifs.non_lucratifs_ex_oqn.source] : []), ...(['csbm', 'dcsi', 'professions'].includes(S.perimetre) ? ((remunerationsClinique(donnees, id, S.year) || {}).sources || []) : []), ...((prescriptionsDuBloc(donnees, id, S.year, S.perimetre) || {}).sources || []), ...((structureFinancement(donnees, id, S.perimetre) || {}).sources || []), ...((depassementsDuBloc(donnees, id, S.year, S.perimetre) || {}).sources || []), ...[(comptesBranche(donnees, S.year, { id, perimetre: S.perimetre }) || {}).source].filter(Boolean), ...[id === 'menages' ? (racParPoste(donnees, S.perimetre) || {}).source : null, id === 'amc' ? (tsa(donnees, S.year, S.perimetre) || {}).source : null].filter(Boolean), ...((rapprochementSpecialistes(donnees, id, S.perimetre) || {}).sources || []), ...((situationFinanciere(donnees, id, S.year, S.perimetre) || {}).sources || []), ...(secteurs ? secteurs.sources : []), ...(niveau2 ? niveau2.sources : []), ...(amontCsbm(S.perimetre) ? sourcesDesReperes(donnees, id) : []), ...(finInfo ? finInfo.sources : []), ...(modes && modes.source ? [modes.source] : []), ...sourcesFiche(modele, n, texte, S.perimetre, S.year), ...sourcesOrganismes])].map(s => ({ id: s, ...donnees.sources.sources[s], ecran: s === 'ameli_prescriptions' && !texte.sources.includes(s) })).filter(s => s.libelle),
+    // sources des montants du bloc seulement, sans celles des effectifs et des repères : exports de la courbe et des flux ;
+    // hors ONDAM, les comptes de la santé, dont viennent les montants, en premier
+    sourcesMontant: [...new Set([...sourcesFiche(modele, n, texte, S.perimetre, S.year), ...(finInfo ? finInfo.sources : [])])].sort((a, b) => (S.perimetre === 'ondam' ? 0 : /^drees_cns/.test(b) - /^drees_cns/.test(a))),
     // sources de vérification (version 0.28.0) et écarts signalés sur la page « Écarts et incohérences »
     verifications: verificationsDuBloc(donnees, id, S.year),
     ecartsSignales: ecartsDuBloc(donnees, id),
@@ -234,7 +242,7 @@ function secteursDuNoeud(app, n) {
   const eff = SE.effectifs(bloc, S.year);
   const lignes = SE.SECTEURS.map(sec => ({
     id: sec.id, libelle: sec.libelle, bande: SE.idBande(bloc, sec.id), courante: b && b.secteur === sec.id,
-    montant: fmt(v.montant[sec.id]), part: pct(v.montant[sec.id], total), depassements: fmt(v.depassements[sec.id]),
+    montant: fmt(v.montant[sec.id]), part: pct(v.montant[sec.id], total), depassements: fmt(v.depassements[sec.id]), bruts: [brut(v.montant[sec.id]), points(v.montant[sec.id] / total), brut(v.depassements[sec.id])],
     effectif: eff ? eff.valeurs[sec.id] : null,
   }));
   const statutParts = (SE.provDesParts(v) || { statut: 'estime' }).statut;
@@ -360,7 +368,7 @@ function modesDeLOffreur(app, id) {
   const ecart = e ? `Écart de champ (${e.annee}) : ${fmt(e.valeurs.source)} de financements de l’Assurance maladie au secteur ex-DG dans le champ de l’ONDAM (PLACSS 2025, annexe 3, et PLFSS 2026, annexe 6, cliniques déduites), contre ${fmt(e.valeurs.noeud)} de financement par la Sécurité sociale des hôpitaux publics et des ESPIC dans les comptes de la santé, soit ${fmtEcart(e.valeurs.ecart)} ; l’écart est affiché, non réparti : seules les parts des modes sont appliquées.${e.explication ? ' ' + e.explication.methode : ''}` : null;
   return {
     offreur: o, total, source: liste[0].source, ecart, libelleGroupe: g.libelle,
-    lignes: liste.filter(m => m.valeur > 1e-9).map(m => ({ id: m.id, libelle: m.libelle, valeur: m.valeur < 0.1 ? fmtPrecis(m.valeur) : fmt(m.valeur), part: pct(m.valeur, total), statut: m.prov.statut, coordonne: !!m.exercice_coordonne })),
+    lignes: liste.filter(m => m.valeur > 1e-9).map(m => ({ id: m.id, libelle: m.libelle, valeur: m.valeur < 0.1 ? fmtPrecis(m.valeur) : fmt(m.valeur), part: pct(m.valeur, total), bruts: [brut(m.valeur), points(m.valeur / total)], statut: m.prov.statut, coordonne: !!m.exercice_coordonne })),
   };
 }
 
@@ -411,15 +419,17 @@ function ficheDuPerimetre(app, p) {
   const fin = financementAgregat(modele, p, S.year);
   const textes = donnees.textes;
   const texte = gabaritPerimetre(perim, Y, S.year, modele);
+  const totalFin = fin ? fin.lignes.reduce((t, l) => t + l.valeur, 0) : 0;
   const lignesFin = fin ? fin.lignes.map(l => ({ label: '← ' + l.label, value: fmt(l.valeur), couleur: ([...modele.FIN_DETAIL, ...modele.FINANCEURS].find(f => f.id === l.id) || {}).color || '#999' })) : [];
   return {
     titre: perim.nom_complet + ' (' + perim.libelle + ')', nature: 'Périmètre', role: texte, aValider: false, methode: null,
     statut: m.prov.statut, controle: m.prov.controle,
-    montant: fmt(m.valeur), montantLibelle: `Montant · ${S.year}${Y.provisoire ? ' (données provisoires)' : ''}`,
+    bruts: [brut(m.valeur), ra.partPib ? points(ra.partPib.valeur) : null], montant: fmt(m.valeur), montantLibelle: `Montant · ${S.year}${Y.provisoire ? ' (données provisoires)' : ''}`,
     fourchette: null,
     part: ra.partPib ? pct(ra.partPib.valeur, 1) : '—', partLibelle: 'Part du PIB',
-    ecarts: null, flux: lignesFin, fluxTitre: lignesFin.length ? 'Financement (publié)' : '', couleur: 'var(--accent)',
+    ecarts: null, fluxExport: fin ? fin.lignes.map(l => ['Amont', l.label, brut(l.valeur), points(l.valeur / totalFin), 'Officiel']) : [], flux: lignesFin, fluxTitre: lignesFin.length ? 'Financement (publié)' : '', couleur: 'var(--accent)',
     perspective: mettreEnForme(app, { rang: null, financeurs: null, evolution: ev, bloc, ratios: ra, sourcesContexte: sourcesContexte(donnees, ra) }),
+    sourcesMontant: [p === 'ondam' ? Y.enr.ondam.source : 'drees_cns'],
     sources: [...new Set([p === 'ondam' ? Y.enr.ondam.source : 'drees_cns', ...sourcesContexte(donnees, ra), ...[(comptesBranche(donnees, S.year, { perimetre: p, fichePerimetre: true }) || {}).source].filter(Boolean)])]
       .map(s => ({ id: s, ...(donnees.sources.sources[s] || {}) })).filter(s => s.libelle),
     verifications: regrouperVerifications(donnees, [Y.enr[p]].filter(Boolean)),
@@ -490,7 +500,7 @@ function mettreEnForme(app, x) {
       texte: `${fmtEcart(v.md)}${v.pct != null ? ' (' + pctEcart(v.pct) + ')' : ''}, en euros courants${v.provisoire ? ` ; ${v.a} provisoire` : ''}`,
       statut: v.prov.statut, serie: ev.serie, statutSerie: statutDeLaSerie(ev.serie),
       // repère d'inflation (version 0.64.0) : la série est en euros courants
-      indices: indicesPrix(app.props.donnees),
+      indices: indicesPrix(app.props.donnees), sourceIndices: ((app.props.donnees.perspective || {}).ipc || {}).source,
       // ruptures de série connues (version 0.91)
       ruptures: rupturesDe(modele, app.props.donnees, x.idEntite),
       // revalorisations tarifaires datées (version 0.67.0)
@@ -562,7 +572,7 @@ function mettreEnForme(app, x) {
   }
   const tableau = ho && ho.tableau ? {
     annee: ra.annee, statut: ho.tableau[0].prov.statut,
-    lignes: ho.tableau.map(h => ({ id: h.id, libelle: h.libelle, valeurHonoraires: h.honoraires, technique: h.technique, honoraires: fmt(h.honoraires), effectif: h.effectif.toLocaleString('fr-FR'), ratio: fmtEuros(h.valeur) })),
+    lignes: ho.tableau.map(h => ({ id: h.id, libelle: h.libelle, valeurHonoraires: h.honoraires, technique: h.technique, honoraires: fmt(h.honoraires), effectif: h.effectif.toLocaleString('fr-FR'), ratio: fmtEuros(h.valeur), bruts: [brut(h.honoraires), h.effectif, Math.round(h.valeur)] })),
   } : null;
   const manques = ra.manques.length ? `Non disponible pour ${ra.annee} : ${ra.manques.join(', ')} (source non intégrée ou non publiée).` : null;
   const fin = x.financeurs && x.financeurs.lignes.length ? {
@@ -638,6 +648,9 @@ export const ONGLETS = [
 // Lignes de la mise en perspective rangées dans l'onglet « Évolution ».
 const LIGNES_EVOLUTION = new Set(['evolution', 'comparaison']);
 
+// Fiche agrandie (version 0.98) : ouverte dans une fenêtre, hors impression.
+export const agrandie = app => !!app && app.state.panneau === 'fiche-agrandie' && !app.state.impression;
+
 // Contenu de chaque onglet : tableau de vnodes (null : rien). Exporté pour les tests.
 export function contenusOnglets(fiche, app) {
   const p = fiche.perspective;
@@ -645,7 +658,7 @@ export function contenusOnglets(fiche, app) {
   const lignesDet = p ? p.lignes.filter(l => !LIGNES_EVOLUTION.has(l.id)) : [];
   // flux de la fiche d'un périmètre : « Financement (publié) », qui finance
   const fluxFinance = /^Financement/.test(fiche.fluxTitre || '');
-  const flux = fiche.flux && fiche.flux.length ? html`${fiche.fluxTitre ? html`<div class="rubrique">${fiche.fluxTitre}</div>` : null}
+  const flux = fiche.flux && fiche.flux.length ? html`${fiche.fluxTitre ? html`<${TitreExport} nom=${fiche.fluxTitre} t=${() => ({ id: 'flux', titre: `${fiche.titre}, ${fiche.fluxTitre.toLowerCase()}`, statut: fiche.statut, sources: fiche.sourcesMontant || [], colonnes: [col('sens', 'Sens'), col('bloc', 'Bloc lié'), col('montant', 'Montant', MD), col('part', 'Part du bloc', '%'), col('statut', 'Statut')], lignes: fiche.fluxExport || [] })}>${fiche.fluxTitre}<//>` : null}
     <div class="flux">
       ${fiche.flux.map((c, i) => html`<div class=${'flux-ligne' + (i >= 3 ? ' hf-impression-masque' : '')}>
         <span class="flux-nom"><span class="flux-point" style=${{ background: c.couleur }}></span><span>${c.label}</span></span>
@@ -655,8 +668,8 @@ export function contenusOnglets(fiche, app) {
   const essentiel = [
     fiche.role ? html`<${TexteRepliable} key=${'texte-' + (fiche.id || fiche.titre)} texte=${avecSigles(fiche.role)} tout=${!!(app && app.state.impression)} />` : null,
     fiche.aValider ? html`<p class="a-valider">Texte provisoire, en attente de validation.</p>` : null,
-    p && p.financeurs ? html`<${Financeurs} f=${p.financeurs} />` : null,
-    fiche.ceQueFinance ? html`<${CeQueFinance} c=${fiche.ceQueFinance} id=${fiche.id} app=${app} />` : null,
+    p && p.financeurs ? html`<${Financeurs} f=${p.financeurs} contexte=${{ statut: statutDesFlux(fiche, 'Amont'), sources: p.structure ? p.structure.sources : null }} />` : null,
+    fiche.ceQueFinance ? html`<${CeQueFinance} c=${fiche.ceQueFinance} id=${fiche.id} app=${app} contexte=${{ statut: statutDesFlux(fiche, 'Aval') }} />` : null,
     // répartitions d'un bloc du périmètre « Établissements » (version 0.90)
     ...(fiche.repartitions || []).map(r => html`<${BarreParts} key=${r.id} cle=${'repartition-' + r.id} titre=${r.titre} lignes=${r.lignes}
       ouvrir=${app && !app.state.integre ? id => app.ouvrirEntite(id) : null} />`),
@@ -667,7 +680,7 @@ export function contenusOnglets(fiche, app) {
     fiche.secteurs ? html`<${ParSecteur} s=${fiche.secteurs} app=${app} />` : null,
     fiche.metier && fiche.metier.lignes.length ? html`<${ReperesMetier} m=${fiche.metier} />` : null,
     // fiche d'un organisme : sa présentation est l'essentiel
-    fiche.organisme && app ? html`<${BlocOrganisme} o=${fiche.organisme} app=${app} />` : null,
+    fiche.organisme && app ? html`<${BlocOrganisme} o=${fiche.organisme} app=${app} titre=${fiche.titre} sources=${(fiche.sources || []).map(s => s.id)} />` : null,
     fiche.questions && fiche.questions.length && app ? html`<div class="hf-questions-noeud">
       <div class="rubrique" id="hf-questions-noeud">Questions</div>
       <ul aria-labelledby="hf-questions-noeud">${fiche.questions.map(q => html`<li key=${q.id}>${q.href
@@ -680,7 +693,7 @@ export function contenusOnglets(fiche, app) {
       onClick=${() => app.ouvrirEntite(o.id, { perimetre: 'csbm' })}>« ${o.libelle} »</button>`)}.</p>` : null,
   ];
   const evolution = [
-    lignesEv.length ? html`<${LignesPerspective} lignes=${lignesEv} />` : null,
+    lignesEv.length ? html`<${LignesPerspective} lignes=${lignesEv} sources=${fiche.sourcesMontant} large=${agrandie(app) ? 520 : 168} />` : null,
     fiche.metier && fiche.metier.evolution ? html`<p class="hf-perspective-note" data-evolution-metier="">${fiche.metier.evolution}</p>` : null,
     p && p.bloc && app ? html`<${Croissance} e=${p.bloc} app=${app} /><${PrixVolume} e=${p.bloc} app=${app} />` : null,
     p && p.structure && app ? html`<${StructureFinancement} s=${p.structure} app=${app} />` : null,
@@ -765,7 +778,7 @@ export function Fiche({ fiche, fermer, app, filtre = null, repliee = false, depl
   const actif = ongletAffiche(app ? app.state.ongletFiche : 'essentiel', presents.map(o => o.id));
   const tout = !!(app && app.state.impression === 'fiche');
   // changement d'onglet : le contenu repart du haut, sous l'en-tête figé
-  const choisir = id => app && app.setState({ ongletFiche: id }, () => { const p = document.getElementById('hf-panneau-fiche'); if (p) p.scrollTop = 0; });
+  const choisir = id => app && app.setState({ ongletFiche: id }, () => { const p = document.querySelector('.hf-fiche-agrandie') || document.getElementById('hf-panneau-fiche'); if (p) p.scrollTop = 0; });
   // flèches, Début et Fin : onglet suivant, précédent, premier, dernier (sélection automatique)
   const clavier = e => {
     const i = presents.findIndex(o => o.id === actif), n = presents.length;
@@ -780,7 +793,19 @@ export function Fiche({ fiche, fermer, app, filtre = null, repliee = false, depl
   const appuiTete = e => {
     if (repliee && deplier && matchMedia('(max-width: 1023px)').matches && !(e.target instanceof Element && e.target.closest('button, a, [role="tab"]'))) deplier();
   };
-  return html`<${Panneau} id="hf-panneau-fiche" titreId="hf-fiche-titre" app=${app} repliee=${repliee}>
+  const grande = agrandie(app);
+  // fiche agrandie : toute la fiche en un classeur (un onglet par tableau) ou en JSON
+  const exporterFiche = async format => {
+    if (app.state.exportEnCours) return;
+    const boite = document.querySelector('.hf-fiche-agrandie');
+    const essentiel = { id: 'essentiel', onglet: 'Essentiel', titre: `${fiche.titre}, l’essentiel`, statut: fiche.statut, colonnes: [col('rubrique', 'Rubrique'), col('valeur', 'Valeur'), col('unite', 'Unité')],
+      lignes: [fiche.bruts ? [fiche.montantLibelle, fiche.bruts[0], MD] : [fiche.montantLibelle, fiche.montant, null], fiche.bruts && fiche.bruts[1] != null ? [fiche.partLibelle, fiche.bruts[1], '%'] : [fiche.partLibelle, fiche.part, null], ...(fiche.fourchette ? [['Fourchette', fiche.fourchette, null]] : []), ...((fiche.perspective || {}).lignes || []).map(l => [l.libelle, l.texte, null])] };
+    app.setState({ exportEnCours: true });
+    try { await exporterEnsemble([essentiel, ...tableauxDe(boite)], fiche.titre, format); } catch (e) { console.warn('Export de la fiche impossible :', e); } finally { app.setState({ exportEnCours: false }); }
+  };
+  const Cadre = grande ? Fenetre : Panneau;
+  const cadre = grande ? { titreId: 'hf-fiche-titre', classe: 'large hf-fiche-agrandie', fermer: app.fermer } : { id: 'hf-panneau-fiche', titreId: 'hf-fiche-titre', app, repliee };
+  return html`<${Cadre} ...${cadre}>
       <div class="tete" onClick=${appuiTete}>
         <div class="tete-ligne">
           <div>
@@ -792,11 +817,15 @@ export function Fiche({ fiche, fermer, app, filtre = null, repliee = false, depl
             <h2 id="hf-fiche-titre" tabindex="-1">${fiche.titre}</h2>
           </div>
           <span class="hf-fiche-boutons">
-            ${app && app.imprimer ? html`<button type="button" class="hf-imprimer-fiche" aria-label="Imprimer la fiche"
-              title="Imprimer la fiche (tous les onglets) ; « Enregistrer en PDF » dans la fenêtre d’impression" onClick=${() => app.imprimer('fiche')}>${ICONE_IMPRIMER}</button>` : null}
-            ${deplier ? html`<button type="button" class="hf-deplier" aria-expanded=${repliee ? 'false' : 'true'} aria-controls="hf-fiche-corps"
+            ${grande ? html`<${MenuFiche} choisir=${exporterFiche} enCours=${app.state.exportEnCours} />
+              <button type="button" class="hf-imprimer-fiche" aria-label="Imprimer la fiche"
+              title="Imprimer la fiche (tous les onglets) ; « Enregistrer en PDF » dans la fenêtre d’impression" onClick=${() => app.imprimer('fiche')}>${ICONE_IMPRIMER}</button>`
+            : app && app.imprimer && !app.state.integre ? html`<button type="button" class="hf-agrandir-fiche" data-tuile="agrandir-fiche" aria-haspopup="dialog" aria-label="Agrandir la fiche"
+              title="Agrandir la fiche dans une fenêtre (télécharger, imprimer)" onClick=${() => app.setState({ panneau: 'fiche-agrandie' })}>${ICONE_AGRANDIR}</button>` : null}
+            ${deplier && !grande ? html`<button type="button" class="hf-deplier" aria-expanded=${repliee ? 'false' : 'true'} aria-controls="hf-fiche-corps"
               aria-label=${repliee ? 'Déplier la fiche' : 'Replier la fiche'} onClick=${deplier}><span aria-hidden="true">${repliee ? '▴' : '▾'}</span></button>` : null}
-            <button type="button" class="hf-fermer" onClick=${fermer} aria-label=${fermerLibelle} title=${fermerLibelle}>×</button>
+            ${grande ? html`<button type="button" class="hf-fermer" data-focus-initial onClick=${app.fermer} aria-label="Fermer la fenêtre et revenir à la fiche" title="Fermer la fenêtre et revenir à la fiche">×</button>`
+              : html`<button type="button" class="hf-fermer" onClick=${fermer} aria-label=${fermerLibelle} title=${fermerLibelle}>×</button>`}
           </span>
         </div>
         <div class="chiffres">
@@ -824,18 +853,41 @@ export function Fiche({ fiche, fermer, app, filtre = null, repliee = false, depl
   <//>`;
 }
 
+// « Télécharger » de la fiche agrandie : toute la fiche, en classeur ou en JSON.
+class MenuFiche extends Component {
+  constructor() { super(); this.state = { ouvert: false }; }
+  componentWillUnmount() { document.removeEventListener('pointerdown', this.dehors, true); }
+  dehors = e => { if (this.base && !this.base.contains(e.target)) this.basculer(false); };
+  basculer = ouvert => { document[ouvert ? 'addEventListener' : 'removeEventListener']('pointerdown', this.dehors, true); this.setState({ ouvert }); };
+  clavier = e => { if (e.key === 'Escape' && this.state.ouvert) { e.preventDefault(); e.stopPropagation(); this.basculer(false); this.base.querySelector('button').focus(); } };
+  render({ choisir, enCours }, { ouvert }) {
+    return html`<span class="hf-export hf-export-fiche" onKeyDown=${this.clavier}>
+      <button type="button" class="hf-telecharger-fiche" aria-expanded=${ouvert ? 'true' : 'false'} aria-label="Télécharger les données de la fiche" title="Télécharger les données de la fiche (tous les tableaux)" onClick=${() => this.basculer(!ouvert)}>${ICONE_TELECHARGER}</button>
+      ${ouvert ? html`<span class="hf-export-menu" role="group" aria-label="Télécharger la fiche"><${LigneFormats} titre="Toute la fiche" formats=${['xlsx', 'json']} choisir=${choisir} enCours=${enCours} /></span>` : null}
+    </span>`;
+  }
+}
+
+// Icône d'agrandissement (deux flèches vers les coins).
+const ICONE_AGRANDIR = html`<svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg>`;
 // Icône d'impression (imprimante), en ligne, couleur du texte.
 const ICONE_IMPRIMER = html`<svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>`;
 
 // Lignes de la mise en perspective (rang, ratios ; évolution et écart à
 // l'année comparée dans l'onglet « Évolution »).
-function LignesPerspective({ lignes }) {
+const donneesSerie = (l, sources) => () => {
+  const repere = l.indices ? serieInflation(l.serie, l.indices) : null;
+  return { id: 'evolution', sansTitre: true, titre: `${l.libelle}, euros courants`, statut: l.statutSerie, sources: sources && sources.length ? [...sources, repere ? l.sourceIndices : null] : [], note: (l.ruptures || []).map(r => r.texte).join(' ') || null,
+    colonnes: [col('annee', 'Année'), col('provisoire', 'Provisoire'), col('montant', 'Montant', MD), ...(repere ? [col('repere_inflation', 'Si la dépense avait suivi l’inflation', MD)] : [])],
+    lignes: l.serie.map((p, i) => [p.annee, !!p.provisoire, brut(p.valeur), ...(repere ? [repere[i] ? brut(repere[i].valeur) : null] : [])]) };
+};
+function LignesPerspective({ lignes, sources = null, large = 168 }) {
   return html`<dl class="hf-perspective-liste">
     ${lignes.map(l => html`<div class=${'hf-perspective-ligne' + (l.ecran ? ' hf-impression-masque' : '')} data-ratio=${l.id}>
       <dt>${l.libelle}</dt>
       <dd>
         ${l.encart ? html`<${EncartChamp} encarts=${[l.encart]} />` : null}
-        ${l.serie ? html`<${Courbe} serie=${l.serie} statut=${l.statutSerie} indices=${l.indices} reperes=${l.reperes} ruptures=${l.ruptures} />` : null}
+        ${l.serie ? html`<span class="hf-courbe-export" data-zone-export=""><${Courbe} serie=${l.serie} statut=${l.statutSerie} indices=${l.indices} reperes=${l.reperes} ruptures=${l.ruptures} large=${large} haut=${large > 200 ? 90 : 0} /><${Exporter} t=${donneesSerie(l, sources)} image=${true} nom=${l.libelle} /></span>` : null}
         <span class="hf-num">${l.texte}</span> ${pastille(l.statut)}
         ${l.note ? html`<div class="hf-perspective-note">${l.note}</div>` : null}
         ${l.ruptures && l.ruptures.length ? html`<div class="hf-perspective-note" data-rupture-note>${l.ruptures.map(r => r.texte).join(' ')}</div>` : null}
@@ -879,11 +931,12 @@ function CompositionFamille({ c, app }) {
 // chaque segment), qui porte aussi le nom accessible de la figure.
 const SEUIL_ETIQUETTE = 0.12;
 const encre = c => (/^#[0-9a-f]{6}$/i.test(c || '') ? encreSur(c) : '#ffffff');
-function BarreParts({ cle, titre, lignes, note = null, lien = null, classe = '', ouvrir = null, attrs = {} }) {
+function BarreParts({ cle, titre, lignes, note = null, lien = null, classe = '', ouvrir = null, attrs = {}, contexte = {} }) {
   const idTitre = 'hf-parts-' + cle;
   const resume = lignes.map(l => `${l.label} : ${pct(l.part, 1)} (${fmt(l.valeur)})`).join(' ; ');
-  return html`<section class=${'hf-parts ' + classe} data-parts=${cle} aria-labelledby=${idTitre} ...${attrs}>
-    <div class="rubrique" id=${idTitre}>${titre}</div>
+  const donnees = () => ({ id: 'parts-' + cle, titre, note: typeof note === 'string' ? note : null, ...contexte, colonnes: [col('bloc', 'Bloc'), col('montant', 'Montant', MD), col('part', 'Part', '%')], lignes: lignes.map(l => [l.label, brut(l.valeur), points(l.part)]) });
+  return html`<section class=${'hf-parts ' + classe} data-parts=${cle} aria-labelledby=${idTitre} data-zone-export="" ...${attrs}>
+    <${TitreExport} id=${idTitre} t=${donnees} image=${true} nom=${titre}>${titre}<//>
     ${note}
     <div class="hf-parts-barre" role="img" aria-label=${`${titre} : ${resume}`}>
       ${lignes.map(l => html`<span class="hf-parts-seg" key=${l.id || l.label} data-part=${l.id || null} style=${{ flexGrow: l.part, background: l.couleur, color: encre(l.couleur) }}
@@ -899,22 +952,24 @@ function BarreParts({ cle, titre, lignes, note = null, lien = null, classe = '',
 }
 
 // Financement du bloc, en parts : « qui finance » (onglet « Essentiel »).
-function Financeurs({ f }) {
-  return html`<${BarreParts} cle="financement" classe="hf-financeurs" titre=${'Financement' + (f.prorata ? ' (au prorata)' : '')} lignes=${f.lignes}
+// statut le plus faible des flux d'un côté du bloc (export d'une répartition)
+const statutDesFlux = (fiche, sens) => { const s = (fiche.fluxExport || []).filter(l => l[0] === sens).map(l => l[4]); return ['Estimé', 'Calculé', 'Officiel'].find(x => s.includes(x)) || null; };
+function Financeurs({ f, contexte }) {
+  return html`<${BarreParts} cle="financement" classe="hf-financeurs" titre=${'Financement' + (f.prorata ? ' (au prorata)' : '')} lignes=${f.lignes} contexte=${contexte}
     note=${f.prorata ? html`<p class="hf-perspective-note"><span class="hf-statut estime">${LIBELLES_STATUT.estime}</span> ${PRORATA}</p>` : null} />`;
 }
 
 // Ce que finance un financeur, entre les offreurs du niveau affiché ; lien pour zoomer sur ses flux.
-function CeQueFinance({ c, id, app }) {
+function CeQueFinance({ c, id, app, contexte }) {
   const zoom = app && !app.state.integre && !app.state.impression && zoomUtile(app.props.modele, app.state, app.graph, id);
-  return html`<${BarreParts} cle="finance" classe="hf-ce-que-finance" titre="Ce que finance ce bloc" lignes=${c.lignes}
+  return html`<${BarreParts} cle="finance" classe="hf-ce-que-finance" titre="Ce que finance ce bloc" lignes=${c.lignes} contexte=${contexte}
     lien=${zoom ? html`<button type="button" class="hf-lien hf-parts-zoom" onClick=${() => app.zoomerSur(id)}>Zoomer sur ses flux</button>` : null} />`;
 }
 
 // Honoraires par spécialité (médecins spécialistes).
 function Honoraires({ t }) {
   return html`<section class="hf-honoraires" aria-labelledby="hf-honoraires-titre">
-    <div class="rubrique" id="hf-honoraires-titre">Honoraires par spécialité · ${t.annee} ${pastille(t.statut)}</div>
+    <${TitreExport} id="hf-honoraires-titre" nom="Honoraires par spécialité" t=${() => ({ id: 'honoraires-par-specialite', titre: `Honoraires des médecins spécialistes libéraux par spécialité, ${t.annee}`, statut: t.statut, sources: ['ameli_honoraires'], note: HONORAIRES_NOTE, colonnes: [col('annee', 'Année'), col('specialite', 'Spécialité'), col('honoraires', 'Honoraires', MD), col('liberaux', 'Libéraux', 'personnes'), col('par_praticien', 'Par praticien', '€'), col('plateau_technique', 'Plateau technique')], lignes: t.lignes.map(l => [t.annee, l.libelle, ...l.bruts, !!l.technique]) })}>Honoraires par spécialité · ${t.annee} ${pastille(t.statut)}<//>
     <table class="hf-reperes-table hf-honoraires-table">
       <caption class="hf-invisible">Honoraires des médecins spécialistes libéraux par spécialité en ${t.annee}</caption>
       <thead><tr><th scope="col">Spécialité</th><th scope="col">Honoraires</th><th scope="col">Libéraux</th><th scope="col">Par praticien</th></tr></thead>
@@ -938,13 +993,13 @@ function Reperes({ r, sources, annee }) {
     return x ? `${o ? o.court : x.organisme}, ${x.edition}` : id;
   };
   return html`<div class="hf-reperes">
-    ${r.totaux.length ? html`<div class="rubrique">Totaux publiés · ${annee}</div>
+    ${r.totaux.length ? html`<${TitreExport} nom="Totaux publiés" t=${() => ({ id: 'totaux-publies', titre: `Totaux publiés, ${annee}`, sources: r.totaux.map(t => t.source), note: r.methodeTotal, colonnes: [col('annee', 'Année'), col('total', 'Total'), col('montant', 'Montant', MD), col('statut', 'Statut')], lignes: r.totaux.map(t => [annee, t.libelle, brut(t.valeur), statutLisible(t.prov.statut)]) })}>Totaux publiés · ${annee}<//>
       <div class="flux">${r.totaux.map(t => html`<div class="flux-ligne"><span class="flux-nom">${t.libelle}</span><span class="flux-valeur hf-num">${md(t.valeur)} ${pastille(t.prov.statut)}</span></div>`)}</div>
       ${r.methodeTotal ? html`<p class="hf-perspective-note">${r.methodeTotal}</p>` : null}` : null}
     ${r.series.length ? html`<div class="rubrique">Repères hors champ · montants versés</div>
       ${r.description ? html`<p class="hf-perspective-note">${r.description}</p>` : null}
       ${r.series.map((s, k) => html`<section class=${'hf-repere-serie' + (k >= 3 ? ' hf-impression-masque' : '')} data-repere=${s.id} aria-label=${s.libelle}>
-        <h4>${s.libelle}</h4>
+        <div class="hf-titre-export"><h4>${s.libelle}</h4><${Exporter} nom=${s.libelle} t=${() => ({ id: 'repere', fichier: s.id, titre: s.libelle, note: s.champ, sources: s.valeurs.map(v => v.source), colonnes: [col('annee', 'Année'), col('montant', 'Montant', MD), col('statut', 'Statut'), col('reference', 'Référence')], lignes: s.valeurs.map(v => [v.annee, brut(v.valeur), statutLisible(v.prov.statut), v.reference]) })} /></div>
         <p class="hf-perspective-note">${s.champ}</p>
         <table class="hf-reperes-table">
           <caption class="hf-invisible">${s.libelle}</caption>
@@ -965,7 +1020,7 @@ function Reperes({ r, sources, annee }) {
 // (version 0.75.0) : effectifs, revenus et salaires moyens, hors montants du diagramme.
 function ReperesMetier({ m }) {
   return html`<div class="hf-reperes-metier">
-    <div class="rubrique">Repères publiés</div>
+    <${TitreExport} nom="Repères publiés" t=${() => ({ id: 'reperes-publies', titre: 'Repères publiés', colonnes: [col('repere', 'Repère'), col('valeur', 'Valeur'), col('note', 'À savoir')], lignes: m.lignes.map(l => [l.libelle, l.texte, l.note]) })}>Repères publiés<//>
     <div class="flux">${m.lignes.map(l => html`<div class="flux-ligne hf-repere-metier" data-repere-metier=${l.id}>
       <span class="flux-nom">${l.libelle}</span>
       <span class="flux-valeur">${l.texte}</span>
@@ -994,7 +1049,7 @@ export function Effectifs({ e, sources }) {
   return html`<div class="hf-effectifs">
     <${EncartChamp} encarts=${e.encarts} />
     ${e.blocs.map((b, i) => html`<section key=${i} class="hf-effectifs-bloc" data-effectifs-annee=${b.annee} data-ecart-champ=${b.ecartChamp ? b.ecartChamp.join(' ') : null} aria-label=${b.titre}>
-      <h4>${b.titre} <span class="hf-effectifs-date">· ${b.date}</span></h4>
+      <div class="hf-titre-export"><h4>${b.titre} <span class="hf-effectifs-date">· ${b.date}</span></h4><${Exporter} nom=${b.titre} t=${() => ({ id: 'effectifs', fichier: b.titre, titre: `${b.titre}, ${b.date}`, sources: b.sources, note: b.champ, colonnes: [col('annee', 'Année'), col('rubrique', 'Rubrique'), col('valeur', 'Valeur'), col('unite', 'Unité'), col('statut', 'Statut')], lignes: b.lignes.map(l => [b.annee, l.libelle, l.brut, l.unite, statutLisible(l.statut)]) })} /></div>
       ${b.ecart ? html`<p class="hf-effectifs-ecart">${b.ecart}</p>` : null}
       ${b.rupture ? html`<p class="hf-effectifs-ecart" data-rupture>${b.rupture}</p>` : null}
       ${b.noteChamp ? html`<p class="hf-effectifs-note-champ">${b.noteChamp}</p>` : null}
@@ -1016,7 +1071,7 @@ function ModesRemuneration({ m, app }) {
     <p class="hf-perspective-note">Non ventilés dans les sources consultées. ${m.lacune}</p>
   </div>`;
   return html`<div class="hf-modes">
-    <div class="rubrique">Modes de financement · ${app.state.year}</div>
+    <${TitreExport} nom="Modes de financement" t=${() => ({ id: 'modes-de-financement', titre: `Modes de financement, ${app.state.year}`, sources: [m.source], note: m.ecart, colonnes: [col('annee', 'Année'), col('mode', 'Mode de financement'), col('montant', 'Montant', MD), col('part', 'Part', '%'), col('statut', 'Statut')], lignes: m.lignes.map(l => [app.state.year, l.libelle, ...l.bruts, statutLisible(l.statut)]) })}>Modes de financement · ${app.state.year}<//>
     ${m.ecart ? html`<p class="hf-perspective-note">${m.ecart}</p>` : null}
     <div class="flux">
       ${m.lignes.map((l, i) => html`<div class=${'flux-ligne' + (i >= 3 ? ' hf-impression-masque' : '')} data-mode=${l.id}>
@@ -1032,7 +1087,7 @@ function ModesRemuneration({ m, app }) {
 function ParSecteur({ s, app }) {
   const nb = x => (x == null ? '—' : x.toLocaleString('fr-FR'));
   return html`<div class="hf-secteurs" data-secteurs=${s.bloc}>
-    <div class="rubrique">Par secteur conventionnel · ${s.annee}</div>
+    <${TitreExport} nom="Par secteur conventionnel" t=${() => ({ id: 'secteurs-conventionnels', titre: `${s.libelleBloc} par secteur conventionnel, ${s.annee}`, statut: s.statutParts, sources: s.sources, note: s.notes.join(' '), colonnes: [col('annee', 'Année'), col('secteur', 'Secteur'), col('medecins', 'Médecins au 31 décembre'), col('montant', 'Montant', MD), col('part', 'Part', '%'), col('depassements', 'dont dépassements', MD)], lignes: [...s.lignes.map(l => [s.annee, l.libelle, l.effectif, ...l.bruts]), ...(s.secteur3 ? [[s.annee, s.secteur3.libelle, s.secteur3.effectif, null, null, null]] : [])] })}>Par secteur conventionnel · ${s.annee}<//>
     <table class="hf-table-secteurs">
       <caption class="hf-invisible">${s.libelleBloc} par secteur conventionnel, ${s.annee}</caption>
       <thead><tr><th scope="col">Secteur<span class="hf-secteur-effectif">médecins au 31 décembre</span></th><th scope="col">Montant</th><th scope="col">Part</th><th scope="col">dont dépas­sements</th></tr></thead>

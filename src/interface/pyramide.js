@@ -8,6 +8,7 @@ import { lireParHttp } from '../donnees.js';
 import { donneesPyramide, messagePyramide, lecturePyramide, reperesPyramide, entier, MODES } from '../demographie.js';
 import { gabarit } from '../donnees.js';
 import { Figure } from './graphiques-contexte.js';
+import { col } from '../export-tableau.js';
 
 let promesse = null;
 export const chargerDemographie = () => (promesse = promesse || lireParHttp()('demographie.json').catch(e => { promesse = null; throw e; }));
@@ -98,7 +99,9 @@ export class Pyramide extends Component {
     const tableau = { entetes, lignes: [...d.tranches.map((t, j) => ligne(t, [d.vue.h[j], d.vue.f[j]], r && [r.h[j], r.f[j]])).reverse(), ligne('Ensemble', [d.vue.hommes, d.vue.femmes], r && [r.hommes, r.femmes])] };
     return html`<div class="hf-pyramide" data-pyramide=${d.profession} data-annee=${d.annee} data-a-valider=${textes.a_valider ? '' : null}>
       ${reglages}
-      <${Figure} id="hf-pyramide" titre=${messagePyramide(d)} statut=${d.statut} lecture=${lecturePyramide(d, textes)} avant=${html`${chiffres}${temps}`} dessin=${L => dessin(d, L)} note=${notes} tableau=${tableau} />
+      <${Figure} id="hf-pyramide" titre=${messagePyramide(d)} statut=${d.statut} lecture=${lecturePyramide(d, textes)} avant=${html`${chiffres}${temps}`} dessin=${L => dessin(d, L)} note=${notes} tableau=${tableau}
+        donnees=${{ fichier: d.nom + ' ' + d.annee, contexte: `${d.nom}, ${MODES[d.mode].toLowerCase()}, ${d.annee}`, sources: [d.source], colonnes: [col('annee', 'Année'), col('tranche', 'Tranche d’âge'), col('hommes', 'Hommes', 'personnes'), col('femmes', 'Femmes', 'personnes')],
+          lignes: [[d.annee, d.vue], ...(r ? [[r.annee, r]] : [])].flatMap(([a, x]) => [...d.tranches.map((t, j) => [a, t, x.h[j], x.f[j]]), [a, 'Ensemble', x.hommes, x.femmes]]) }} />
       ${textes.a_valider ? html`<p class="a-valider">Textes provisoires, en attente de validation.</p>` : null}
     </div>`;
   }

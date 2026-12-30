@@ -69,7 +69,7 @@ export const PANNEAUX_COLONNES = ['colonne-financeurs', 'colonne-modes', 'colonn
 // Fenêtres « i » des tuiles du bandeau (lot 6, version 0.47.0) : src/contexte.js.
 // fenêtre « i » à onglets (version 0.72.0) : « info-agregats » ouvre l'onglet « 3 agrégats »
 export const PANNEAUX_INFO = ['info-agregats', 'info-csbm', 'info-ondam', 'info-dcsi', 'info-pathologies', 'info-professions', 'info-etablissements', 'info-reste_a_charge', 'info-importations'];
-export const PANNEAUX = ['tableau', 'limites', 'explorer', 'parcours', 'video', 'aide', ...PANNEAUX_COLONNES, ...PANNEAUX_INFO];
+export const PANNEAUX = ['tableau', 'fiche-agrandie', 'limites', 'explorer', 'parcours', 'video', 'aide', ...PANNEAUX_COLONNES, ...PANNEAUX_INFO];
 // Lectures guidées : la démo générale (« parcours=demo », ou le raccourci
 // « ?demo »), les parcours thématiques et les questions d'« Explorer ». Les
 // parcours par profil de lecteur ont été remplacés : leurs anciens liens

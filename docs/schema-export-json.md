@@ -51,4 +51,17 @@ Pour utiliser le fichier : parcourir `donnees` et retenir tout objet qui contien
 
 ## Autres exports du site
 
-Le CSV et le classeur Excel portent la vue affichée (nœuds et flux, avec statut, date de contrôle et sources) ; le classeur ajoute les séries par année, le registre des sources, les écarts et un onglet « Lisez-moi » (périmètre, année, réglages, date, version, citation). Le JSON est le seul export du jeu de données entier.
+Le CSV, le classeur Excel et le JSON de la vue (`sankhealth-<périmètre>-<année>.json` : `vue`, `blocs`, `flux`, `export`) portent la vue affichée, avec statut, date de contrôle et sources ; le classeur ajoute les séries par année, le registre des sources, les écarts et un onglet « Lisez-moi » (périmètre, année, réglages, date, version, citation).
+
+Depuis la version 0.98, chaque graphique, courbe, carte et tableau du site a les mêmes formats (`src/export-tableau.js`). Son JSON a une seule forme :
+
+| Clé | Contenu |
+|---|---|
+| `id`, `titre`, `contexte` | élément exporté, bloc et vue |
+| `statut`, `note` | statut commun des valeurs et précautions, s'il y en a |
+| `colonnes` | `{ id, libelle, unite }` de chaque colonne |
+| `lignes` | un objet par ligne, clés = identifiants des colonnes ; valeurs brutes, pourcentages en points, `null` si non publié |
+| `sources` | `{ id, libelle, edition, url }` |
+| `export` | site, version, date, adresse de la vue, citation, licences |
+
+La fiche agrandie réunit ses tableaux : `{ titre, tableaux: […], export }`.

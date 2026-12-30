@@ -3,6 +3,8 @@
 // périmètre « Établissements » ; branché à l'intégration de la version 0.79.
 
 import { html } from './html.js';
+import { Exporter } from './exporter.js';
+import { col, points } from '../export-tableau.js';
 import { LIBELLES_STATUT } from '../statut.js';
 
 const ESPACE = '\u00a0';
@@ -17,7 +19,8 @@ export function ActiviteHospitaliere({ a, sources }) {
   if (!a) return null;
   const S = (sources && sources.sources) || {}, src = S[a.source];
   return html`<div class="hf-activite-hospitaliere" data-bloc="activite-hospitaliere">
-    ${a.activites.map(act => html`<div class="hf-graphique-tableau" tabindex="0" role="region" aria-label=${'Activité hospitalière : ' + act.libelle} data-activite=${act.id}><table class="hf-reperes-table">
+    ${a.activites.map(act => html`<div class="hf-graphique-tableau" tabindex="0" role="region" aria-label=${'Activité hospitalière : ' + act.libelle} data-activite=${act.id}>
+      <${Exporter} nom=${act.libelle} t=${() => ({ id: 'activite-' + act.id, titre: `${act.libelle}, ${a.annee}`, statut: a.statut, sources: [a.source], note: a.methode, colonnes: [col('indicateur', 'Activité'), ...a.colonnes.flatMap(c => [col(c.id, c.libelle), ...(c.id === 'ensemble' ? [] : [col(c.id + '_part', c.libelle + ', part', '%')])])], lignes: act.lignes.map(l => [l.libelle, ...a.colonnes.flatMap(c => [l.valeurs[c.id], ...(c.id === 'ensemble' ? [] : [points(l.part[c.id])])])]) })} /><table class="hf-reperes-table">
       <caption>${act.libelle}, ${a.annee}${a.exacte ? '' : ' (dernière année publiée)'}</caption>
       <thead><tr><th scope="col">Activité</th>${a.colonnes.map(c => html`<th scope="col" class="hf-num" data-colonne=${c.id}>${c.libelle}</th>`)}</tr></thead>
       <tbody>${act.lignes.map(l => html`<tr data-indicateur=${l.id}>

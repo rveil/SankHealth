@@ -25,7 +25,7 @@ export function nombreFr(v) {
   return v.toFixed(3).replace('.', ',').replace(/^-(0,000)$/, '$1');
 }
 
-function champ(v) {
+export function champ(v) {
   const s = v == null ? '' : String(v);
   return /[;"\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
 }
@@ -70,7 +70,7 @@ export function lignesCsv({ graphe, modele, donnees, annee, perimetre, filtre = 
   const lignes = [c ? [...ENTETES, `Montant ${c.annee}`, `Écart ${c.annee}-${annee} (Md€, euros courants)`, `Écart ${c.annee}-${annee} (%)`,
     `Écart à la référence (points, ${refTexte})`, 'Écart annuel moyen à la référence (points par an)', 'Classe de couleur'] : ENTETES];
   for (const n of noeuds) {
-    lignes.push(['Nœud', n.id, n.label, colonneDe(n.col, perimetre), '', '', nombreFr(n.value), 'Md€', annee, libPerimetre,
+    lignes.push(['Bloc', n.id, n.label, colonneDe(n.col, perimetre), '', '', nombreFr(n.value), 'Md€', annee, libPerimetre,
       statut(n.prov), controle(n.prov), sources(n).join(' ; '), donneesAnnee, ...enPlus(c && c.noeuds[n.id], n.kind === 'ecart' ? '' : null)]);
   }
   for (const l of flux) {

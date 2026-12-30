@@ -304,14 +304,14 @@ test('clavier, tableau des flux, exports, présentation, légende', { skip: SAUT
       assert.deepEqual([...octets.subarray(0, 3)], [0xef, 0xbb, 0xbf], 'UTF-8 avec BOM');
       const lignes = lireCsv(octets.toString('utf8'));
       assert.deepEqual(lignes[0], ENTETES);
-      const fin = lignes.filter(l => l[0] === 'Nœud' && l[3] === 'Financeurs' && !l[1].startsWith('ecart'));
+      const fin = lignes.filter(l => l[0] === 'Bloc' && l[3] === 'Financeurs' && !l[1].startsWith('ecart'));
       const total = fin.reduce((s, l) => s + nombre(l[6]), 0);
       const indicateur = await page.locator('.hf-indicateur', { hasText: 'CSBM' }).locator('.valeur').textContent();
       assert.equal(Math.round(total), Number(indicateur.replace(/\D/g, '')), `total ${total} / indicateur ${indicateur}`);
       const nbFlux = await page.locator('.hf-diagramme svg > g > g:nth-of-type(1) path').count();
       assert.equal(lignes.filter(l => l[0] === 'Flux').length, nbFlux);
       if (PROV) assert.ok(lignes.slice(1).every(l => l[l.length - 1] === 'provisoires'), 'caractère provisoire dans le CSV');
-      assert.equal(lignes.filter(l => l[0] === 'Nœud').length, await page.locator('[data-noeud]').count());
+      assert.equal(lignes.filter(l => l[0] === 'Bloc').length, await page.locator('[data-noeud]').count());
     });
 
     await t.test('export de l’image en SVG et en PNG', async () => {

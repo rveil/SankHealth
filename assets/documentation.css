@@ -406,3 +406,18 @@ main.avec-sommaire > .doc-bande { grid-column: 1 / -1; }
 .edition-bouton:hover { color: var(--accent); }
 .edition-bouton:focus-visible { outline: 2px solid var(--focus, var(--accent)); outline-offset: 1px; }
 @media print { .edition-bouton { display: none; } }
+
+/* « Télécharger » des tableaux et du diagramme des pages (version 0.98) */
+.avec-telecharger { display: flex; flex-direction: column; }
+.telecharger { position: relative; align-self: flex-end; display: inline-block; margin: 0 0 4px; }
+.carto-tableau > .telecharger { display: block; width: max-content; margin-left: auto; }
+.tele-bouton, .tele-menu button { font: inherit; font-size: 13px; font-weight: 600; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 7px; padding: 4px 10px; min-height: 28px; cursor: pointer; }
+.tele-bouton:hover, .tele-menu button:hover { border-color: var(--muted); }
+.tele-bouton:focus-visible, .tele-menu button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.tele-menu { position: absolute; right: 0; top: calc(100% + 4px); z-index: 10; display: flex; flex-direction: column; gap: 6px; padding: 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 10px 30px rgba(0, 0, 0, .18); }
+.tele-menu[hidden] { display: none; }
+.tele-ligne { display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+.tele-nom { flex: 1 1 auto; min-width: 62px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.tele-etat:empty { display: none; }
+@media (pointer: coarse) { .tele-bouton, .tele-menu button { min-height: 44px; } }
+@media print { .telecharger { display: none; } }

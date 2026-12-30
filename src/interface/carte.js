@@ -24,6 +24,17 @@ const RMAX = { departements: 56, regions: 110 };
 const CENTRES = new Map();
 const centre = d => { if (!CENTRES.has(d)) CENTRES.set(d, centreDuChemin(d)); return CENTRES.get(d); };
 import { LIBELLES_STATUT } from '../statut.js';
+import { Exporter } from './exporter.js';
+import { col, points } from '../export-tableau.js';
+
+// Données de la carte (valeurs de l'année ou de la période, parts des camemberts) et de sa courbe (version 0.98).
+const donneesDeLaCarte = (d, titre, id) => () => {
+  const parts = (d.territoires.find(t => t.parts) || {}).parts || [], libelle = d.uniteNombre && d.indicateur === 'nombre' ? 'Nombre d’établissements' : (INDICATEURS_ETAB[d.indicateur] && d.uniteNombre ? INDICATEURS_ETAB[d.indicateur] : INDICATEURS[d.indicateur]) || 'Valeur';
+  const france = d.france != null && !(d.indicateur === 'tendance' && d.reference === 'france') ? [['FR', 'France entière', d.france, ...parts.map(() => null)]] : [];
+  return { id: id + '-carte', fichier: `${d.libelle} ${d.fin}`, titre, contexte: `${d.libelle}${d.libelleMode ? ', ' + d.libelleMode.toLowerCase() : ''}, ${d.indicateur === 'tendance' ? `${d.dateDebut} au ${d.dateFin}` : d.dateFin}`, statut: d.statut, sources: [d.source], note: d.methode,
+    colonnes: [col('code', 'Code'), col('territoire', d.niveau === 'departements' ? 'Département' : 'Région'), col('valeur', libelle, d.unite), ...parts.map(p => col(p.id, p.libelle || (d.libellesModes || {})[p.id] || p.id, d.unite))],
+    lignes: [...d.tableauCarte.map(t => [t.code, t.nom, t.valeur, ...parts.map(p => { const x = (t.parts || []).find(q => q.id === p.id); return x ? x.valeur : null; })]), ...france] };
+};
 
 let promesse = null;
 export const chargerCarte = () => (promesse = promesse || lireParHttp()('carte.json').catch(e => { promesse = null; throw e; }));
@@ -144,7 +155,7 @@ export class CarteProfessions extends Component {
     };
     const anneesAvant = d.annees.filter(a => a < d.fin);
     const ruptures = d.ruptures.filter(r => r.annee == null || (r.annee > d.debut && r.annee <= d.fin));
-    return html`<figure class="hf-graphique hf-carte" data-carte=${d.niveau} data-indicateur=${d.indicateur} aria-labelledby=${idTitre}>
+    return html`<figure class="hf-graphique hf-carte" data-carte=${d.niveau} data-indicateur=${d.indicateur} aria-labelledby=${idTitre} data-zone-export="">
       <div class="hf-carte-reglages" role="group" aria-label="Filtres de la carte, de la courbe et du tableau">
         <label>Profession <select data-carte-choix="profession" value=${d.profession} onChange=${e => this.choisir('profession', e.target.value)}>
           ${carte.professions.map(p => html`<option key=${p.id} value=${p.id}>${p.libelle}</option>`)}</select></label>
@@ -159,7 +170,7 @@ export class CarteProfessions extends Component {
           ${d.annees.filter(a => a > d.annees[0] || d.annees.length === 1).map(a => html`<option key=${a} value=${String(a)}>${dateSituation(a, d.situation, true)}</option>`)}</select></label>
         ${d.indicateur === 'tendance' ? html`<label class="hf-carte-reference"><input type="checkbox" data-carte-choix="reference" checked=${d.reference === 'france'} onChange=${e => this.choisir('reference', e.target.checked ? 'france' : 'absolue')} /> par rapport à l’évolution France entière</label>` : null}
       </div>
-      <figcaption class="hf-graphique-titre" id=${idTitre}>${messageCarte(d)}</figcaption>
+      <figcaption class="avec-export"><span class="hf-graphique-titre" id=${idTitre}>${messageCarte(d)}</span><${Exporter} t=${donneesDeLaCarte(d, messageCarte(d), 'professionnels')} image=${true} nom="Carte des professionnels" /></figcaption>
       <div class="hf-carte-vues">
         <div class="hf-carte-gauche">
           <div class="hf-carte-niveaux" role="group" aria-label="Découpage">
@@ -207,9 +218,11 @@ export class CarteProfessions extends Component {
           ${d.indicateur === 'tendance' && textes.tendance ? html`<p class="hf-graphique-note">${textes.tendance}</p>` : null}
           ${d.niveau === 'departements' ? html`<p class="hf-graphique-note">${textes.encart || ''}</p>` : null}
         </div>
-        <div class="hf-carte-droite">
+        <div class="hf-carte-droite" data-zone-export="">
           <div class="hf-carte-territoire">
             <strong>${d.nomTerritoire}</strong>
+            <${Exporter} image=${true} nom=${`${d.libelle}, ${d.nomTerritoire}`} t=${() => (tendance ? { id: 'professionnels-evolution', contexte: d.libelle, fichier: `${d.libelle} ${d.nomTerritoire}`, titre: `${d.libelle}, ${d.nomTerritoire} : densité et son évolution`, statut: 'calcule', sources: [d.source], colonnes: [col('annee', 'Année'), col('densite', 'Densité', 'pour 100 000 habitants'), col('annuelle', 'Évolution sur un an', '%'), col('cumulee', `Évolution cumulée depuis ${d.debut}`, '%')], lignes: d.evolutions.lignes.map(l => [l.annee, l.brut, ...l.bruts.map(points)]) }
+              : { id: 'professionnels', contexte: d.libelle, fichier: `${d.libelle} ${d.nomTerritoire}`, titre: `${d.libelle}, ${d.nomTerritoire} : ${d.tableau.indicateur === 'effectif' ? 'effectifs' : 'densité'} par mode d’exercice`, statut: d.statut, sources: [d.source], note: d.methode, colonnes: [col('annee', 'Année'), ...d.tableau.modes.map(m => col(m.id, m.libelle, d.tableau.indicateur === 'effectif' ? 'personnes' : 'pour 100 000 habitants'))], lignes: d.tableau.lignes.map(l => [l.annee, ...l.bruts]) })} />
             ${d.territoire ? html`<button type="button" class="hf-puce" data-carte-france onClick=${() => this.choisir('territoire', null)}>France entière</button>` : html`<span class="hf-graphique-note">${(tendance ? textes.choisir_tendance : textes.choisir) || ''}</span>`}
           </div>
           ${tendance ? html`<table class="hf-reperes-table hf-carte-table hf-carte-modes" data-carte-evolutions>
@@ -330,7 +343,7 @@ export class CarteEtablissements extends Component {
     };
     const anneesAvant = d.annees.filter(a => a < d.fin);
     const rmax = RMAX[d.niveau] * 0.8;
-    return html`<figure class="hf-graphique hf-carte hf-carte-etab" data-carte=${d.niveau} data-indicateur=${d.indicateur === 'nombre' ? 'effectif' : 'densite'} aria-labelledby=${idTitre}>
+    return html`<figure class="hf-graphique hf-carte hf-carte-etab" data-carte=${d.niveau} data-indicateur=${d.indicateur === 'nombre' ? 'effectif' : 'densite'} aria-labelledby=${idTitre} data-zone-export="">
       <div class="hf-carte-reglages" role="group" aria-label="Filtres de la carte, de la courbe et du tableau">
         <label>Type d’établissement <select data-etab-choix="categorie" value=${d.categorie} onChange=${e => this.choisir('categorie', e.target.value)}>
           ${d.types.filter(k => !k.bloc).map(k => html`<option key=${k.id} value=${k.id}>${'\u00a0'.repeat(4 * Math.max(0, k.niveau - 1))}${k.liste || k.libelle}</option>`)}
@@ -350,7 +363,7 @@ export class CarteEtablissements extends Component {
           ${d.annees.filter(a => a > d.annees[0] || d.annees.length === 1).map(a => html`<option key=${a} value=${String(a)}>${dateSituation(a, d.situation, true)}</option>`)}</select></label>
         </div>
       </div>
-      <figcaption class="hf-graphique-titre" id=${idTitre}>${messageEtablissements(d)}</figcaption>
+      <figcaption class="avec-export"><span class="hf-graphique-titre" id=${idTitre}>${messageEtablissements(d)}</span><${Exporter} t=${donneesDeLaCarte(d, messageEtablissements(d), 'etablissements')} image=${true} nom="Carte des établissements" /></figcaption>
       <div class="hf-carte-vues">
         <div class="hf-carte-gauche">
           <div class="hf-carte-niveaux" role="group" aria-label="Découpage">
@@ -395,9 +408,10 @@ export class CarteEtablissements extends Component {
           ${d.indicateur !== 'nombre' && textes.capacites ? html`<p class="hf-graphique-note" data-etab-capacites>${textes.capacites}</p>` : null}
           ${d.niveau === 'departements' ? html`<p class="hf-graphique-note">${textes.encart || ''}</p>` : null}
         </div>
-        <div class="hf-carte-droite">
+        <div class="hf-carte-droite" data-zone-export="">
           <div class="hf-carte-territoire">
             <strong>${d.nomTerritoire}</strong>
+            <${Exporter} image=${true} nom=${d.nomTerritoire} t=${() => ({ id: 'etablissements', contexte: `${d.libelle}${d.libelleActivite && d.indicateur !== 'nombre' ? ', ' + d.libelleActivite : ''}`, fichier: `${d.libelle} ${d.nomTerritoire}`, titre: `${d.libelle}, ${d.nomTerritoire} : ${d.unite}, en fin d’année`, statut: d.statut, sources: [d.source], note: d.methode, colonnes: [col('type', d.tableau.detail === 'activite' ? 'Activité' : 'Type'), ...d.tableau.annees.map(x => col(String(x.annee), String(x.annee), d.unite))], lignes: d.tableau.lignes.map(l => [l.libelle, ...l.bruts]) })} />
             ${d.territoire ? html`<button type="button" class="hf-puce" data-carte-france onClick=${() => this.choisir('territoire', null)}>France entière</button>` : html`<span class="hf-graphique-note">${textes.choisir || ''}</span>`}
           </div>
           <${Courbe} d=${d} couleurs=${{ mode: couleurBase, ...couleursParts }} />

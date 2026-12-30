@@ -136,8 +136,8 @@ test('filtres, adresse, zoom et Échap depuis la vue détaillée', () => {
 test('export CSV, légende et fiches de la vue détaillée', () => {
   const v = vue({ fin: true, off: true });
   const lignes = lignesCsv({ graphe: v.graphe, modele, donnees, annee: DEF.year, perimetre: 'csbm' });
-  for (const id of ['amo_rg', 'amc_ip', 'clcc', 'taxis']) assert.ok(lignes.some(l => l[0] === 'Nœud' && l[1] === id), id);
-  assert.ok(!lignes.some(l => l[0] === 'Nœud' && ['amo', 'amc', 'espic', 'transports'].includes(l[1])));
+  for (const id of ['amo_rg', 'amc_ip', 'clcc', 'taxis']) assert.ok(lignes.some(l => l[0] === 'Bloc' && l[1] === id), id);
+  assert.ok(!lignes.some(l => l[0] === 'Bloc' && ['amo', 'amc', 'espic', 'transports'].includes(l[1])));
   assert.ok(lignes.some(l => l[0] === 'Flux' && l[1].startsWith('amo_rg>')));
   const leg = legendeDeLaVue(v.graphe, modele, 'csbm');
   const fins = leg.sections.find(s => s.id === 'financeurs').elements;

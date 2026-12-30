@@ -20,6 +20,8 @@ import { Component } from 'preact';
 import { html } from './html.js';
 import { fmt, pctEcart } from '../format.js';
 import { LIBELLES_STATUT } from '../statut.js';
+import { Exporter } from './exporter.js';
+import { col, MD, montant, points as pc } from '../export-tableau.js';
 import {
   points, solde, treemapLisible, trancher, largeurTexte, remplir, PAS_LIGNE,
 } from '../contexte.js';
@@ -57,10 +59,12 @@ class Mesure extends Component {
 }
 
 // Figure commune : titre-message, lecture et statut, SVG, légende éventuelle, note, tableau.
-export function Figure({ id, titre, statut, lecture, legende, dessin, avant, apres, tableau, note, classe, ouvert = false }) {
-  return html`<figure class=${'hf-graphique' + (classe ? ' ' + classe : '')} aria-labelledby=${id + '-titre'}>
-    <figcaption>
-      <span class="hf-graphique-titre" id=${id + '-titre'}>${exposants(titre)}</span>
+export function Figure({ id, titre, statut, lecture, legende, dessin, avant, apres, tableau, note, classe, ouvert = false, donnees = null }) {
+  // « Télécharger » (version 0.98) : données brutes de la figure, décrites par « donnees »
+  const exporter = donnees ? () => ({ id: id.replace(/^hf-(g-)?/, ''), titre, statut, note, ...donnees }) : null;
+  return html`<figure class=${'hf-graphique' + (classe ? ' ' + classe : '')} aria-labelledby=${id + '-titre'} data-zone-export="">
+    <figcaption class=${exporter ? 'avec-export' : null}>
+      <span class="hf-graphique-titre" id=${id + '-titre'}>${exposants(titre)}</span>${exporter ? html`<${Exporter} t=${exporter} image=${true} nom=${titre} />` : null}
       ${lecture || statut ? html`<span class="hf-graphique-lecture">${lecture} ${pastille(statut)}</span>` : null}
     </figcaption>
     ${avant || null}
@@ -158,7 +162,9 @@ export function GraphiqueCsbm({ s, textes, annee, message, id = 'hf-g-csbm' }) {
   const provisoires = s.lignes.filter(l => l.provisoire).map(l => l.annee);
   return html`<${Figure} id=${id} titre=${remplir(textes.titre, message)} statut=${s.prov.statut} lecture=${textes.lecture} dessin=${dessin}
     note=${(provisoires.length ? `* ${provisoires.join(', ')} : données provisoires. ` : '') + textes.mise_en_garde}
-    tableau=${{ entetes: ['Année', ...s.financeurs.map(f => f.libelle), 'CSBM', 'Part de la Sécurité sociale', 'Reste à charge'], lignes: s.lignes.map(l => [String(l.annee), ...s.financeurs.map(f => fmt(l.valeurs[f.id])), fmt(l.total), points(100 * l.valeurs.amo / l.total), points(100 * l.racPart)]) }} />`;
+    tableau=${{ entetes: ['Année', ...s.financeurs.map(f => f.libelle), 'CSBM', 'Part de la Sécurité sociale', 'Reste à charge'], lignes: s.lignes.map(l => [String(l.annee), ...s.financeurs.map(f => fmt(l.valeurs[f.id])), fmt(l.total), points(100 * l.valeurs.amo / l.total), points(100 * l.racPart)]) }}
+    donnees=${{ id: 'financement-csbm', sources: s.sources, colonnes: [col('annee', 'Année'), col('provisoire', 'Provisoire'), ...s.financeurs.map(f => col(f.id, f.libelle, MD)), col('csbm', 'CSBM', MD), col('part_secu', 'Part de la Sécurité sociale', '%'), col('part_menages', 'Reste à charge', '%')],
+      lignes: s.lignes.map(l => [l.annee, !!l.provisoire, ...s.financeurs.map(f => montant(l.valeurs[f.id])), montant(l.total), pc(l.valeurs.amo / l.total), pc(l.racPart)]) }} />`;
 }
 
 // ---- Schéma d'emboîtement -----------------------------------------------------
@@ -216,6 +222,8 @@ export function SchemaEmboitement({ e, textes, message, id = 'hf-emb' }) {
   return html`<${Figure} id=${id} titre=${remplir(textes.titre, message)} statut="calcule" lecture=${textes.lecture}
     dessin=${dessin} tableau=${tableau}
     legende=${[{ classe: 'g-accent', libelle: 'En commun (CSBM financée par l’ONDAM)' }, { classe: 'g-hachures', libelle: 'ONDAM hors CSBM' }]}
+    donnees=${{ id: 'trois-agregats', sources: e.sources, colonnes: [col('annee', 'Année'), col('agregat', 'Barre'), col('segment', 'Segment'), col('montant', 'Montant', MD)],
+      lignes: e.barres.flatMap(b => [...b.segments.flatMap(s => [[e.annee, b.libelle, s.libelle, montant(s.valeur)], ...(s.dont ? [[e.annee, b.libelle, 'dont ' + s.dont.libelle, montant(s.dont.valeur)]] : [])]), [e.annee, b.libelle, 'Total', montant(b.total)]]) }}
     note=${textes.mise_en_garde + (e.provisoire ? ` Données ${e.annee} provisoires.` : '') + ' ' + textes.source} />`;
 }
 
@@ -270,7 +278,9 @@ export function TreemapDepenses({ d, textes, message, id = 'hf-g-cofog' }) {
     legende=${[{ classe: 'g-accent', libelle: `Santé (${message.code_sante})` }, { classe: 'g-accent-3', libelle: `${message.maladie} (${message.code_maladie}, protection sociale)` }]}
     apres=${encadre}
     note=${`Total : ${fmt(d.total)}${d.provisoire ? ` (${d.annee} provisoire)` : ''}${d.decalee ? ` ; ${d.annee}, dernière année publiée` : ''}. Les petites fonctions sont regroupées dans « Autres » quand leur libellé ne tient pas : voir les données.`}
-    tableau=${{ entetes: ['Fonction', 'Montant', 'Part'], lignes: [...lignesTableau, ['Total', fmt(d.total), points(100)], ['ONDAM (champ différent)', d.ondam != null ? fmt(d.ondam) : '—', '—']] }} />`;
+    tableau=${{ entetes: ['Fonction', 'Montant', 'Part'], lignes: [...lignesTableau, ['Total', fmt(d.total), points(100)], ['ONDAM (champ différent)', d.ondam != null ? fmt(d.ondam) : '—', '—']] }}
+    donnees=${{ id: 'depenses-publiques-par-fonction', sources: d.sources, colonnes: [col('annee', 'Année'), col('code', 'Code'), col('fonction', 'Fonction'), col('niveau', 'Niveau'), col('montant', 'Montant', MD), col('part', 'Part', '%')],
+      lignes: [...d.fonctions.slice().sort((a, b) => b.valeur - a.valeur).flatMap(f => [[d.annee, f.id, f.libelle, 1, montant(f.valeur), pc(f.part)], ...d.sousFonctions.filter(s => s.parent === f.id).map(s => [d.annee, s.code, s.libelle, 2, montant(s.valeur), pc(s.part)])]), [d.annee, '', 'Total', 0, montant(d.total), 100]] }} />`;
 }
 
 // ---- DCSi par pays ----------------------------------------------------------------
@@ -294,7 +304,8 @@ export function BarresPays({ c, textes, message, id = 'hf-g-pays' }) {
   };
   return html`<${Figure} id=${id} titre=${remplir(textes.titre, message)} statut=${c.prov.statut} lecture=${lecture} dessin=${dessin}
     note=${remplir(textes.mise_en_garde, { annee: c.annee })}
-    tableau=${{ entetes: ['Pays', `${c.annee}${c.provisoire ? ' (provisoire)' : ''}`, String(c.precedente)], lignes: c.lignes.map(l => [l.libelle, points(l.valeur, 2), l.precedente != null ? points(l.precedente, 2) : '—']) }} />`;
+    tableau=${{ entetes: ['Pays', `${c.annee}${c.provisoire ? ' (provisoire)' : ''}`, String(c.precedente)], lignes: c.lignes.map(l => [l.libelle, points(l.valeur, 2), l.precedente != null ? points(l.precedente, 2) : '—']) }}
+    donnees=${{ id: 'dcsi-part-du-pib', sources: c.sources, colonnes: [col('pays', 'Pays'), col('part_' + c.annee, `DCSi ${c.annee}`, '% du PIB'), col('part_' + c.precedente, `DCSi ${c.precedente}`, '% du PIB')], lignes: c.lignes.map(l => [l.libelle, l.valeur, l.precedente]) }} />`;
 }
 
 // ---- Reste à charge par décile ----------------------------------------------------
@@ -356,12 +367,15 @@ export function GraphiquesDeciles({ r, textes, messages, id = 'hf-g-deciles', pa
     ${parties.includes('revenu') ? html`<${Figure} id=${id} titre=${remplir(textes.titre, avecAnnee(M.revenu))} statut=${r.prov.revenu.statut} lecture=${textes.lecture} dessin=${dessin1}
       legende=${[{ classe: 'g-menages', libelle: 'Reste à charge après complémentaire' }, { classe: 'g-neutre-2', libelle: 'Primes des complémentaires' }]}
       note=${'Reste à charge en part du revenu lu sur le graphique publié (non étiqueté), au centième de point près. ' + textes.mise_en_garde}
-      tableau=${{ entetes: ['Dixième de niveau de vie', 'Primes', 'Reste à charge', 'Total'], lignes: r.revenu.map(l => [l.libelle, points(l.primes), points(l.rac, 2), points(l.primes + l.rac)]) }} />` : null}
+      tableau=${{ entetes: ['Dixième de niveau de vie', 'Primes', 'Reste à charge', 'Total'], lignes: r.revenu.map(l => [l.libelle, points(l.primes), points(l.rac, 2), points(l.primes + l.rac)]) }}
+      donnees=${{ id: 'reste-a-charge-revenu', sources: r.sources, colonnes: [col('dixieme', 'Dixième de niveau de vie'), col('primes', 'Primes', '% du revenu'), col('reste_a_charge', 'Reste à charge', '% du revenu'), col('total', 'Total', '% du revenu')], lignes: r.revenu.map(l => [l.libelle, l.primes, l.rac, montant(l.primes + l.rac)]) }} />` : null}
     ${parties.includes('euros') ? html`<${Figure} id=${id + '-e'} titre=${remplir(textes.titre_euros, avecAnnee(M.euros))} statut=${r.prov.euros.statut} lecture=${textes.lecture_euros} dessin=${dessin2}
       legende=${[{ classe: 'g-neutre-2', libelle: 'Avant complémentaire (après assurance maladie obligatoire)' }, { classe: 'g-menages', libelle: 'Après complémentaire' }]}
-      tableau=${{ entetes: ['Dixième de niveau de vie', 'Avant complémentaire', 'Après complémentaire'], lignes: r.euros.map(l => [l.libelle, `${l.avantAmc}${ESPACE}€`, `${l.apresAmc}${ESPACE}€`]) }} />` : null}
+      tableau=${{ entetes: ['Dixième de niveau de vie', 'Avant complémentaire', 'Après complémentaire'], lignes: r.euros.map(l => [l.libelle, `${l.avantAmc}${ESPACE}€`, `${l.apresAmc}${ESPACE}€`]) }}
+      donnees=${{ id: 'reste-a-charge-euros', sources: r.sources, colonnes: [col('dixieme', 'Dixième de niveau de vie'), col('avant', 'Avant complémentaire', '€ par personne'), col('apres', 'Après complémentaire', '€ par personne')], lignes: r.euros.map(l => [l.libelle, l.avantAmc, l.apresAmc]) }} />` : null}
     ${M.dispersion && parties.includes('dispersion') ? html`<${Figure} id=${id + '-d'} titre=${remplir(textes.titre_dispersion, avecAnnee(M.dispersion))} statut=${r.prov.dispersion.statut} lecture=${textes.lecture_dispersion} dessin=${dessin3}
-      tableau=${{ entetes: ['Dixième de taux d’effort', 'Effort total'], lignes: r.dispersion.map(l => [l.libelle, points(l.valeur)]) }} />` : null}
+      tableau=${{ entetes: ['Dixième de taux d’effort', 'Effort total'], lignes: r.dispersion.map(l => [l.libelle, points(l.valeur)]) }}
+      donnees=${{ id: 'reste-a-charge-dispersion', sources: r.sources, colonnes: [col('dixieme', 'Dixième de taux d’effort'), col('effort', 'Effort total', '% du revenu')], lignes: r.dispersion.map(l => [l.libelle, l.valeur]) }} />` : null}
   </div>`;
 }
 
@@ -447,13 +461,14 @@ export function GraphiqueBalance({ b, textes, annee, message, id = 'hf-g-balance
   };
   const titre = message.debut ? remplir(textes.titre, message) : remplir(textes.titre_repli, message);
   const legende = [...b.postes.map(p => ({ classe: CLASSES_POSTES[p.id], libelle: `${p.court} (${p.nomenclature})` })), { classe: 'g-point-legende', libelle: 'Solde de l’ensemble des produits de santé' }];
+  const donneesBalance = { id: 'echanges-produits-de-sante', sources: b.sources, colonnes: [col('annee', 'Année'), ...b.postes.map(p => col(p.id, p.court, MD)), col('sante', 'Ensemble santé', MD), col('total', 'Ensemble des biens', MD)], lignes: b.lignes.map(l => [l.annee, ...b.postes.map(p => montant(l.postes[p.id])), montant(l.sante), montant(l.total)]) };
   return html`<div class="hf-graphiques">
     ${parties.includes('sante') ? html`<${Figure} id=${id} titre=${titre} statut=${b.prov.statut} ouvert=${tableauOuvert} lecture=${remplir(textes.lecture, { debut: b.debut, fin: b.fin })} dessin=${dessin1}
       legende=${legende}
       note=${`2000 et 2010 : repères de l’analyse annuelle des douanes ; ${b.debut} à ${b.fin} : séries annuelles. ` + textes.mise_en_garde}
-      tableau=${{ entetes: ['Année', ...b.postes.map(p => p.court), 'Ensemble santé', 'Ensemble des biens'], lignes: b.lignes.map(l => [String(l.annee), ...b.postes.map(p => solde(l.postes[p.id])), solde(l.sante), solde(l.total)]) }} />` : null}
+      tableau=${{ entetes: ['Année', ...b.postes.map(p => p.court), 'Ensemble santé', 'Ensemble des biens'], lignes: b.lignes.map(l => [String(l.annee), ...b.postes.map(p => solde(l.postes[p.id])), solde(l.sante), solde(l.total)]) }} donnees=${donneesBalance} />` : null}
     ${parties.includes('total') ? html`<${Figure} id=${id + '-t'} titre=${remplir(textes.titre_total, message)} statut=${b.prov.statut} dessin=${dessin2} classe=${parties.includes('sante') ? 'hf-graphique-second' : ''}
-      lecture=${textes.lecture_total} />` : null}
+      lecture=${textes.lecture_total} donnees=${donneesBalance} />` : null}
   </div>`;
 }
 
@@ -535,7 +550,8 @@ export function TreemapPathologies({ g, grandsPostes, textes, id = 'hf-g-patho-c
   ];
   return html`<${Figure} id=${id} titre=${remplir(textes.titre, g.message)} statut="officiel" lecture=${textes.lecture} dessin=${dessin}
     legende=${legende} note=${textes.mise_en_garde}
-    tableau=${{ entetes: ['Groupe', 'Dépense', 'Part', ...ordre.map(o => libGp[o])], lignes: g.groupes.map(x => [x.libelle, fmt(x.valeur), points(100 * x.valeur / g.total), ...ordre.map(o => fmt(x.grandsPostes[o]))]) }} />`;
+    tableau=${{ entetes: ['Groupe', 'Dépense', 'Part', ...ordre.map(o => libGp[o])], lignes: g.groupes.map(x => [x.libelle, fmt(x.valeur), points(100 * x.valeur / g.total), ...ordre.map(o => fmt(x.grandsPostes[o]))]) }}
+    donnees=${{ id: 'pathologies', sources: ['ameli_cartographie'], colonnes: [col('groupe', 'Groupe'), col('depense', 'Dépense', MD), col('part', 'Part', '%'), ...ordre.map(o => col(o, libGp[o], MD))], lignes: g.groupes.map(x => [x.libelle, montant(x.valeur), pc(x.valeur / g.total), ...ordre.map(o => montant(x.grandsPostes[o]))]) }} />`;
 }
 
 // ---- Pathologies : bulles (patients, dépense par patient, dépense totale) -----------
@@ -606,7 +622,10 @@ export function BullesPathologies({ b, textes, id = 'hf-g-patho-bulles' }) {
     tableau=${{ entetes: ['Groupe', 'Patients', 'Dépense par patient', 'Dépense'], lignes: [
       ...P.slice().sort((p, q) => q.valeur - p.valeur).map(p => [p.libelle, p.patients.toLocaleString('fr-FR'), `${Math.round(p.parPatient).toLocaleString('fr-FR')}${ESPACE}€`, fmt(p.valeur)]),
       ...(b.moyenne ? [['Ensemble de la cartographie (dépense moyenne par personne)', b.personnes.toLocaleString('fr-FR'), `${Math.round(b.moyenne).toLocaleString('fr-FR')}${ESPACE}€`, fmt(b.moyenne * b.personnes / 1e9)]] : []),
-    ] }} />`;
+    ] }}
+    donnees=${{ id: 'pathologies-cout-par-patient', sources: ['ameli_cartographie'], colonnes: [col('groupe', 'Groupe'), col('patients', 'Patients', 'personnes'), col('par_patient', 'Dépense par patient', '€'), col('depense', 'Dépense', MD)], lignes: [
+      ...P.slice().sort((p, q) => q.valeur - p.valeur).map(p => [p.libelle, p.patients, Math.round(p.parPatient), montant(p.valeur)]),
+      ...(b.moyenne ? [['Ensemble de la cartographie (dépense moyenne par personne)', b.personnes, Math.round(b.moyenne), montant(b.moyenne * b.personnes / 1e9)]] : [])] }} />`;
 }
 
 // ---- Pathologies : rapprochement avec l'ONDAM et la CSBM ---------------------------
@@ -634,6 +653,7 @@ export function GraphiqueRapprochement({ r, annee, textes, id = 'hf-g-patho' }) 
   const message = { part: points(100 * r.ondam.cartographie / r.ondam.ondam, 0), annee };
   return html`<${Figure} id=${id} titre=${remplir(textes.titre, message)} statut="calcule" lecture=${textes.lecture} dessin=${dessin}
     note=${textes.mise_en_garde}
-    tableau=${{ entetes: ['Rapprochement', 'Cartographie', 'Référence', 'Écart'], lignes: paires.map(p => [p.libelle, fmt(p.a[1]), `${fmt(p.b[1])} (${p.b[0]})`, pctEcart(p.ecart)]) }} />`;
+    tableau=${{ entetes: ['Rapprochement', 'Cartographie', 'Référence', 'Écart'], lignes: paires.map(p => [p.libelle, fmt(p.a[1]), `${fmt(p.b[1])} (${p.b[0]})`, pctEcart(p.ecart)]) }}
+    donnees=${{ id: 'pathologies-rapprochement', sources: ['ameli_cartographie', ...(r.ondam.sources || []), ...(r.csbm.sources || [])], colonnes: [col('annee', 'Année'), col('champ', 'Rapprochement'), col('cartographie', 'Cartographie', MD), col('reference', 'Référence'), col('montant_reference', 'Montant de la référence', MD), col('ecart', 'Écart', '%')], lignes: paires.map(p => [annee, p.libelle, montant(p.a[1]), p.b[0], montant(p.b[1]), pc(p.ecart)]) }} />`;
 }
 

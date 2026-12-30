@@ -93,7 +93,7 @@ export function rendreOngletChiffres(id, r, methode = null) {
       ? [el('p', {}, `${pluriel(derivees.length, 'valeur', 'valeurs')}, en ${pluriel(familles.length, 'famille', 'familles')}. Une valeur calculée est déduite directement de chiffres officiels ; une valeur estimée a nécessité de poser une ou plusieurs hypothèses.`),
         familles.map(([f, l]) => el('section', { class: 'sm-famille', id: `${id}-${ancre(f)}`, 'aria-labelledby': `${id}-${ancre(f)}-titre` },
           el('h3', { id: `${id}-${ancre(f)}-titre` }, f, el('span', { class: 'sm-compte' }, ` (${l.length})`)),
-          replier(l.length, rendreDerivees(l))))]
+          replier(l.length, rendreDerivees(l, f))))]
       : el('p', {}, 'Tous les chiffres de cet onglet sont officiels.'),
     el('h2', { id: `${id}-verifications` }, 'Chiffres vérifiés avec une autre source'),
     verifs.length ? replier(verifs.length, rendreVerifications(verifs, r.sources)) : el('p', {}, 'Aucun chiffre de cet onglet ne porte de source de vérification.'),

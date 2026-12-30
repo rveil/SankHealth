@@ -12,6 +12,8 @@
 // gabarits remplis ici). Chiffres : src/contexte.js et src/pathologies-vue.js.
 
 import { html } from './html.js';
+import { Exporter, TitreExport } from './exporter.js';
+import { col, MD, montant, points as pourcent } from '../export-tableau.js';
 import { Fenetre } from './fenetre.js';
 import { fmt, fmtFourchette, pct, fmtEntier, pctEcart } from '../format.js';
 import { LIBELLES_STATUT, provenance } from '../statut.js';
@@ -179,8 +181,9 @@ function BarresProfessions({ r, textes, groupes }) {
   const premier = [...r.professions].sort((a, b) => b.valeur - a.valeur)[0];
   const message = gabarit(textes.titre, { groupe: premier.libelle, part: pct(premier.valeur, r.total), annee: r.annee });
   const cs = (groupes.salaires || {}).color, cl = (groupes.revenus || {}).color;
-  return html`<figure class="hf-graphique hf-barres-professions">
-    <figcaption class="hf-graphique-titre">${message}</figcaption>
+  const donnees = () => ({ id: 'remuneration-par-metier', titre: message, statut: 'estime', sources: SOURCES_PROFESSIONS, note: textes.lecture, colonnes: [col('annee', 'Année'), col('metier', 'Métier'), col('salaires', 'Salaires', MD), col('revenus_liberaux', 'Revenus libéraux', MD), col('total', 'Total', MD), col('part', 'Part', '%')], lignes: r.professions.map(p => [r.annee, p.libelle, montant(p.salarie), montant(p.liberal), montant(p.valeur), pourcent(p.valeur / r.total)]) });
+  return html`<figure class="hf-graphique hf-barres-professions" data-zone-export="">
+    <figcaption class="avec-export"><span class="hf-graphique-titre">${message}</span><${Exporter} t=${donnees} image=${true} nom="Rémunération par métier" /></figcaption>
     <ul class="hf-barres-liste">
       ${r.professions.map(p => html`<li key=${p.id}>
         <span class="nom">${p.libelle}</span>
@@ -259,8 +262,9 @@ function EvolutionSerie({ app, c, tuile }) {
   if (!c.serie || c.serie.length < 2) return null;
   const indices = indicesPrix(D), repere = indices ? serieInflation(c.serie, indices) : null;
   const nom = tuile === 'ondam' ? 'ONDAM réalisé' : M.PERIMETRES[tuile].libelle;
-  return html`<div class="hf-evolution-agregat" data-evolution-agregat=${tuile}>
-      <div class="rubrique">${nom}, ${c.serie[0].annee}-${c.serie.at(-1).annee}, euros courants</div>
+  const donnees = () => ({ id: 'evolution-' + tuile, titre: `${nom}, ${c.serie[0].annee}-${c.serie.at(-1).annee}, euros courants`, statut: statutDeLaSerie(c.serie), sources: [...c.sources.map(s => s.id), ...(repere ? ['insee_ipc'] : [])], colonnes: [col('annee', 'Année'), col('provisoire', 'Provisoire'), col('montant', 'Montant', MD), col('evolution', 'Évolution annuelle', '%'), ...(repere ? [col('repere_inflation', 'Si la dépense avait suivi l’inflation', MD)] : [])], lignes: c.serie.map((p, i) => [p.annee, !!p.provisoire, montant(p.valeur), i ? pourcent(p.valeur / c.serie[i - 1].valeur - 1) : null, ...(repere ? [repere[i] ? montant(repere[i].valeur) : null] : [])]) });
+  return html`<div class="hf-evolution-agregat" data-evolution-agregat=${tuile} data-zone-export="">
+      <${TitreExport} t=${donnees} image=${true} nom=${`Évolution, ${nom}`}>${nom}, ${c.serie[0].annee}-${c.serie.at(-1).annee}, euros courants<//>
       <${Courbe} serie=${c.serie} statut=${statutDeLaSerie(c.serie)} indices=${indices} large=${260} />
       <table class="hf-reperes-table hf-evolution-tableau" data-evolution-tableau=${tuile}>
         <caption class="hf-invisible">${nom}, montants par année, en euros courants</caption>

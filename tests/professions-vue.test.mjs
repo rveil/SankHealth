@@ -96,7 +96,7 @@ test('IDE à deux niveaux (IPA, version 0.75.0) : IPA + autres soins infirmiers 
 test('export CSV de la vue : nœuds et flux, colonne « Professions »', () => {
   const v = grapheDeLaVue(modele, lireEtat('?perimetre=professions&annee=2024', modele));
   const csv = lignesCsv({ graphe: v.graphe, modele, donnees, annee: 2024, perimetre: 'professions' });
-  const noeuds = csv.filter(l => l[0] === 'Nœud');
+  const noeuds = csv.filter(l => l[0] === 'Bloc');
   assert.ok(noeuds.some(l => l.includes('Médecins')));
   assert.ok(csv.filter(l => l[0] === 'Flux').length > 20);
 });

@@ -79,7 +79,7 @@ function bloc(titre, champ, nature, elements, annee, opts = {}) {
     if (vs.some(v => v == null)) return null;
     utilises.push(...enrs);
     const v = vs.reduce((a, b) => a + b, 0), u = enrs[0].unite;
-    return { libelle: e.libelle, valeur: u === 'pour 100 000 habitants' ? nf1(v) : nf(v), unite: UNITES[u] || u, statut: enrs.some(x => x.statut === 'calcule') || enrs.length > 1 ? (enrs.every(x => x.statut === 'officiel') ? 'officiel' : 'calcule') : enrs[0].statut, total: !!e.total };
+    return { libelle: e.libelle, brut: v, valeur: u === 'pour 100 000 habitants' ? nf1(v) : nf(v), unite: UNITES[u] || u, statut: enrs.some(x => x.statut === 'calcule') || enrs.length > 1 ? (enrs.every(x => x.statut === 'officiel') ? 'officiel' : 'calcule') : enrs[0].statut, total: !!e.total };
   }).filter(Boolean);
   if (!lignes.length) return null;
   const sources = [...new Set(utilises.map(x => x.source))];

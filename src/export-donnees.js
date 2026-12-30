@@ -12,13 +12,14 @@ import { assemblerEcarts } from './ecarts.js';
 import { ondamVote, sousObjectifDe, posteEgalSousObjectif, CLE_TOTAL } from './ondam-vote.js';
 import { dateLongue } from './format.js';
 import { indicesPrix, provenanceIpc } from './inflation.js';
+import { objetsDeFeuille, metadonnees } from './export-tableau.js';
 import { citer, TITRE, ADRESSE, LICENCES, MENTION_LICENCES } from './documentation/citation.js';
 
 const statutDe = p => LIBELLES_STATUT[p ? p.statut : 'estime'];
 const controleDe = p => (p && p.controle) || '';
 const arrondi = v => Math.round(v * 1e6) / 1e6; // au euro près en Md€ : pas de bruit de virgule flottante
 
-export const NOMS_FEUILLES = ['Lisez-moi', 'Flux', 'Nœuds', 'Séries', 'Sources', 'Écarts'];
+export const NOMS_FEUILLES = ['Lisez-moi', 'Flux', 'Blocs', 'Séries', 'Sources', 'Écarts'];
 // Ligne de l'indice des prix dans l'onglet « Séries » (version 0.64.0).
 export const IPC_ID = 'ipc';
 export const IPC_LIBELLE = 'Indice des prix (IPC) — Insee, ensemble des ménages, moyenne annuelle, base 100 en 2015 (repère, pas un montant)';
@@ -51,7 +52,7 @@ export function feuillesClasseur({ graphe, modele, donnees, annee, perimetre, fi
     const p = ecartEnPoints(e, taux), pa = ecartAnnuel(e, taux, n);
     const k = classe === null ? (estNouveau(e) ? 'plus-3' : pa != null ? classeDesPoints(pa) : '') : classe;
     const r1 = v => (k && k !== 'aval' && v != null ? Math.round(10 * v) / 10 : null);
-    return [e ? arrondi(e.ref) : null, e ? arrondi(e.ecart) : null, e && e.pct != null ? Math.round(1000 * e.pct) / 1000 : null,
+    return [e ? arrondi(e.ref) : null, e ? arrondi(e.ecart) : null, e && e.pct != null ? Math.round(1000 * e.pct) / 10 : null,
       r1(p), r1(pa), k ? libelleClasse(k, ref) + (estNouveau(e) && k !== 'aval' ? ' (nouveau)' : '') : null];
   };
 
@@ -77,8 +78,8 @@ export function feuillesClasseur({ graphe, modele, donnees, annee, perimetre, fi
   if (ondam) for (const a of Object.keys(donnees.agregats.annees)) for (const cle of [CLE_TOTAL, ...donnees.consommation.ondam.sous_objectifs.map(x => x.id)]) {
     const v = ondamVote(donnees, a, cle);
     if (!v) continue;
-    const r1 = x => Math.round(10 * x) / 10, r3 = x => Math.round(1000 * x) / 1000;
-    lignesVote.push([v.annee, cle, v.libelle, v.initial.valeur, v.initial.loi, v.rectifie.valeur, v.rectifie.loi, v.realise.valeur, r1(v.ecartInitial.md), r3(v.ecartInitial.part), r1(v.ecartRectifie.md), r3(v.ecartRectifie.part), v.delicate || '', v.sources.join(' ; ')]);
+    const r1 = x => Math.round(10 * x) / 10, pct3 = x => Math.round(1000 * x) / 10;
+    lignesVote.push([v.annee, cle, v.libelle, v.initial.valeur, v.initial.loi, v.rectifie.valeur, v.rectifie.loi, v.realise.valeur, r1(v.ecartInitial.md), pct3(v.ecartInitial.part), r1(v.ecartRectifie.md), pct3(v.ecartRectifie.part), v.delicate || '', v.sources.join(' ; ')]);
   }
   const lignesFlux = [['Origine', 'Destination', 'Identifiant origine', 'Identifiant destination', 'Montant (Md€)', 'Année', 'Périmètre', 'Statut', 'Contrôlé le', 'Sources', ...enteteCmp]];
   for (const l of flux) {
@@ -126,9 +127,9 @@ export function feuillesClasseur({ graphe, modele, donnees, annee, perimetre, fi
     ...(filtre ? [['Vue filtrée', filtre]] : []),
     ...(c ? [['Comparaison', `${c.annee} → ${annee}`]] : []),
     ...reglages.map(([k, v]) => [k, v]),
-    ['Unité', 'Md€, euros courants ; une ligne par bloc (onglet « Nœuds ») et par flux (onglet « Flux »)'],
+    ['Unité', 'Md€, euros courants ; une ligne par bloc (onglet « Blocs ») et par flux (onglet « Flux »)'],
     ['Statuts', 'Officiel : publié par une ou plusieurs sources institutionnelles ; Calculé : déduit directement de chiffres officiels ; Estimation : a nécessité de poser une ou plusieurs hypothèses. Les blocs hachurés du diagramme sont des estimations.'],
-    ['Onglets', 'Flux, Nœuds, Séries (montant et statut par année, blocs de la vue ; en dernière ligne, l’indice des prix à la consommation, repère d’inflation), Sources (registre), Écarts (écarts et incohérences connus)' + (ondam ? ', ONDAM voté (objectif initial et rectifié, réalisé et écarts, total et sous-objectifs, toutes les années).' : '.')],
+    ['Onglets', 'Flux, Blocs, Séries (montant et statut par année, blocs de la vue ; en dernière ligne, l’indice des prix à la consommation, repère d’inflation), Sources (registre), Écarts (écarts et incohérences connus)' + (ondam ? ', ONDAM voté (objectif initial et rectifié, réalisé et écarts, total et sous-objectifs, toutes les années).' : '.')],
     ['Indice des prix (IPC)', 'Dernière ligne de l’onglet « Séries » : indice des prix à la consommation de l’Insee, ensemble des ménages, moyennes annuelles, base 100 en 2015. Repère seulement : les montants restent en euros courants ; « si la dépense avait suivi l’inflation » = montant de la première année × IPC de l’année ÷ IPC de la première année.'],
     ['Adresse de la vue', adresse],
     ['Date de l’export', date ? dateLongue(date) : ''],
@@ -140,7 +141,7 @@ export function feuillesClasseur({ graphe, modele, donnees, annee, perimetre, fi
   return [
     { nom: 'Lisez-moi', lignes: [['Rubrique', 'Valeur'], ...lisezMoi] },
     { nom: 'Flux', lignes: lignesFlux },
-    { nom: 'Nœuds', lignes: lignesNoeuds },
+    { nom: 'Blocs', lignes: lignesNoeuds },
     { nom: 'Séries', lignes: lignesSeries },
     { nom: 'Sources', lignes: lignesSources },
     { nom: 'Écarts', lignes: lignesEcarts },
@@ -163,3 +164,12 @@ export function jeuDeDonnees(donnees, date) {
 }
 
 export const construireJson = (donnees, date) => JSON.stringify(jeuDeDonnees(donnees, date), null, 1) + '\n';
+
+// JSON de la vue affichée (version 0.98) : ses blocs et ses flux, comme le classeur, avec le contexte de la vue.
+export function construireJsonVue(options) {
+  const f = Object.fromEntries(feuillesClasseur(options).map(x => [x.nom, x.lignes])), { donnees, annee, perimetre, modele, filtre = '', comparaison = null, adresse, date } = options;
+  return JSON.stringify({
+    vue: { perimetre, libelle: modele.PERIMETRES[perimetre].libelle, annee, ...(filtre ? { filtre } : {}), ...(comparaison ? { comparee_a: comparaison.annee } : {}), unite: 'Md€' },
+    blocs: objetsDeFeuille(f.Blocs), flux: objetsDeFeuille(f.Flux), ...(f['ONDAM voté'] ? { ondam_vote: objetsDeFeuille(f['ONDAM voté']) } : {}), export: metadonnees(donnees, { adresse, date }),
+  }, null, 2) + '\n';
+}

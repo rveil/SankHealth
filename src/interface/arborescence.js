@@ -8,6 +8,8 @@
 // (version 0.56.0).
 
 import { html } from './html.js';
+import { Exporter } from './exporter.js';
+import { col, MD, montant } from '../export-tableau.js';
 import { Fenetre } from './fenetre.js';
 import { contenuColonne, colonneDuPanneau } from '../arborescences.js';
 import { fmt } from '../format.js';
@@ -45,6 +47,14 @@ export function Arbre({ noeuds, ouvrir, libelle, arbre = true }) {
   return html`<ul class="hf-arbre racine" aria-label=${libelle}>${noeuds.map(x => ligne(x, 0))}</ul>`;
 }
 
+// Données d'une arborescence : une ligne par bloc, avec son niveau et son parent (version 0.98).
+export const donneesArbre = (id, titre, groupes) => () => {
+  const lignes = [];
+  const suivre = (n, niveau, parent, g) => { lignes.push([g, niveau, n.id, n.libelle, parent, montant(n.montant)]); for (const e of n.enfants || []) suivre(e, niveau + 1, n.libelle, g); };
+  for (const g of groupes) for (const n of g.noeuds) suivre(n, 1, '', g.titre || '');
+  return { id: 'arborescence-' + id, titre, note: 'Montants sans filtre ; le montant d’un bloc comprend celui de ses composantes. Statut et sources de chaque montant : dans la fiche du bloc.', colonnes: [col('groupe', 'Groupe'), col('niveau', 'Niveau'), col('identifiant', 'Identifiant'), col('bloc', 'Bloc'), col('parent', 'Bloc parent'), col('montant', 'Montant', MD)], lignes };
+};
+
 // Titre d'une colonne : « Postes de dépenses » pour les offreurs hors CSBM.
 export const titreColonne = (c, perimetre) => (perimetre === 'professions' && c.id === 'offreurs' ? 'Lieu et mode d’exercice' : perimetre === 'professions' && c.id === 'destinations' ? 'Métiers (tous modes d’exercice)' : c.id === 'offreurs' && perimetre !== 'csbm' ? 'Postes de dépenses' : c.titre);
 // Phrase des niveaux de zoom d'une arborescence de colonne.
@@ -73,6 +83,7 @@ export function FenetreColonne({ app, fermer }) {
             <div class="nature"><span class="type">${c.nature} · ${M.PERIMETRES[S.perimetre].libelle} ${S.year}${provisoire ? ' (données provisoires)' : ''}</span></div>
             <h2 id="hf-colonne-titre">${titre}</h2>
           </div>
+          ${contenu.vide ? null : html`<${Exporter} t=${donneesArbre(c.id, titre, contenu.groupes)} nom=${`Arborescence, ${titre}`} />`}
           <button type="button" class="hf-fermer" data-focus-initial onClick=${fermer} aria-label=${`Fermer la fenêtre « ${titre} »`}>×</button>
         </div>
         ${niveaux ? html`<p class="hf-colonne-niveaux">${niveaux}</p>` : null}

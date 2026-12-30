@@ -19,13 +19,14 @@ import { libelleMesure, dateCourte } from '../revalorisations.js';
 // reperes : revalorisations tarifaires regroupées par année d'effet
 // (src/revalorisations.js, version 0.67.0) : une petite marque sous le point
 // de l'année, détail au survol, et dans le nom accessible.
+// haut : pixels de hauteur en plus (fiche agrandie, version 0.98) ; le montant est alors écrit au-dessus de chaque point.
 // ruptures : ruptures de série connues (src/ruptures.js, version 0.91) : trait vertical entre l'année de la
 // rupture et la précédente, texte au survol et dans le nom accessible.
-export function Courbe({ serie, statut = null, etiquettes = true, large = 168, indices = null, reperes = null, ruptures = null }) {
+export function Courbe({ serie, statut = null, etiquettes = true, large = 168, indices = null, reperes = null, ruptures = null, haut = 0 }) {
   const repere = indices ? serieInflation(serie, indices) : null;
   // bande de 7 px sous le tracé pour les marques des revalorisations
   const mr = (reperes || []).some(g => serie.some(p => +p.annee === +g.annee)) ? 7 : 0;
-  const W = large, H = (etiquettes ? 54 : 40) + mr, m = 6, bas = (etiquettes ? 14 : 0) + mr;
+  const W = large, H = (etiquettes ? 54 : 40) + mr + haut, m = haut ? 18 : 6, bas = (etiquettes ? 14 : 0) + mr;
   const vals = [...serie.map(p => p.valeur), ...(repere ? repere.map(p => p.valeur) : [])];
   const min = Math.min(...vals), max = Math.max(...vals), e = max - min || 1;
   const x = i => m + (W - 2 * m) * (serie.length > 1 ? i / (serie.length - 1) : 0.5);
@@ -53,6 +54,7 @@ export function Courbe({ serie, statut = null, etiquettes = true, large = 168, i
     ${pleine.length > 1 ? html`<polyline points=${pleine.map(pt).join(' ')} fill="none" stroke="currentColor" stroke-width="1.6" />` : null}
     ${provisoireFin ? html`<polyline class="hf-courbe-provisoire" points=${[serie[dernier - 1], serie[dernier]].map((p, k) => pt(p, dernier - 1 + k)).join(' ')} fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 3" />` : null}
     ${serie.map((p, i) => html`<circle cx=${x(i)} cy=${y(p.valeur)} r="2.6" fill=${p.provisoire ? 'var(--panel)' : 'currentColor'} stroke="currentColor" stroke-width="1.2"><title>${p.annee} : ${fmt(p.valeur)}${p.provisoire ? ' (provisoire)' : ''}</title></circle>`)}
+    ${haut ? serie.map((p, i) => html`<text class="hf-courbe-valeur" x=${i === 0 ? x(i) - 4 : i === dernier ? x(i) + 4 : x(i)} y=${y(p.valeur) - 7} text-anchor=${i === 0 ? 'start' : i === dernier ? 'end' : 'middle'} font-size="11" fill="currentColor" stroke="var(--panel)" stroke-width="3" paint-order="stroke">${fmt(p.valeur)}</text>`) : null}
     ${marques.map(g => html`<g class="hf-courbe-revalorisation" data-revalorisation=${g.annee}>
       <path d=${`M ${xr(g).toFixed(1)} ${(H - bas + 1).toFixed(1)} l 3.5 5 h -7 z`} fill="var(--accent)" />
       <rect x=${xr(g) - 6} y=${H - bas} width="12" height=${mr} fill="transparent"><title>${texteMarque(g)}</title></rect>

@@ -35,6 +35,9 @@ export function remplirTexte(texte, montants = {}) {
   return texte.replace(/\{(\w+)\}/g, (m, cle) => (montants[cle] ? formaterMontant(montants[cle]) : m));
 }
 
+// Valeur brute pour l'export (version 0.98) : une part devient un pourcentage en points.
+const brut = enr => (enr.unite === 'part' ? { valeur: Math.round(1e6 * enr.valeur) / 1e4, unite: '%' } : { valeur: enr.valeur, unite: enr.unite });
+
 // Clés {cle} citées par un texte.
 export const clesDuTexte = texte => [...String(texte).matchAll(/\{(\w+)\}/g)].map(m => m[1]);
 
@@ -78,7 +81,7 @@ export function assemblerEcarts(donnees) {
     id: p.id, titre: p.titre, date: p.date, dateLongue: dateLongue(p.date),
     constat: remplirTexte(p.constat, p.montants),
     montants: Object.entries(p.montants || {}).map(([cle, enr]) => ({
-      cle, libelle: enr.libelle, texte: formaterMontant(enr), statut: enr.statut, source: enr.source,
+      cle, libelle: enr.libelle, texte: formaterMontant(enr), ...brut(enr), statut: enr.statut, source: enr.source,
       sourceLibelle: registre[enr.source] ? registre[enr.source].libelle : enr.source,
       reference: enr.reference, controle: enr.date_controle || null, methode: enr.methode || enr.note || null,
     })),

@@ -133,6 +133,13 @@ test('accessibilité : axe-core (WCAG 2.1 AA) et contrastes du diagramme', { ski
         await page.locator('[data-noeud="ch_moins_20"]').click();
         await page.locator('#hf-fiche-titre', { hasText: /moins de 20/ }).waitFor();
         assert.deepEqual(await axe(page), [], 'fiche d’un membre de niveau 2');
+        // fiche agrandie et menu d'un tableau ouvert (version 0.98.0)
+        await page.getByRole('button', { name: 'Agrandir la fiche' }).click();
+        await page.getByRole('dialog').locator('.hf-export-bouton:visible').first().click();
+        assert.deepEqual(await axe(page), [], 'fiche agrandie, téléchargement ouvert');
+        await page.keyboard.press('Escape');
+        await page.keyboard.press('Escape');
+        await page.getByRole('dialog').waitFor({ state: 'detached' });
         await page.keyboard.press('Escape');
         await reinitialiser(page);
         // choix des parcours thématiques ; démo : carte d'étape ; question d'« Explorer » : carte de lecture

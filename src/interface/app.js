@@ -20,9 +20,10 @@
 import { Component } from 'preact';
 import { html } from './html.js';
 import { rendreDiagramme } from './diagramme.js';
-import { contenuFiche, dePerimetre } from './fiche.js';
+import { contenuFiche, dePerimetre, agrandie, Fiche } from './fiche.js';
+import { definirContexteExport } from './exporter.js';
 import { Limites } from './limites.js';
-import { FenetreIndicateur } from './indicateur.js';
+import { FenetreIndicateur, ONGLETS_INFO } from './indicateur.js';
 import { PageCartes } from './page-cartes.js';
 import { tuileDuPanneau } from '../contexte.js';
 import { Explorer } from './explorer.js';
@@ -69,6 +70,8 @@ const SAISIE = /^(INPUT|SELECT|TEXTAREA)$/;
 export class App extends Component {
   constructor(props) {
     super(props);
+    // exports de chaque graphique et tableau (version 0.98) : données du site, vue affichée, fiche ouverte
+    definirContexteExport(() => ({ donnees: this.props.donnees, contexte: this.contexteExport(), fiche: this.ficheCourante ? { titre: this.ficheCourante.titre, vue: this.ficheCourante.vueExport || this.vueCourte(), sources: (this.ficheCourante.sources || []).map(s => s.id) } : null }));
     // État initial : celui de l'adresse (lot 3), vue par défaut sinon.
     const adresse = etatDeLAdresse(this);
     this.state = {
@@ -702,6 +705,15 @@ export class App extends Component {
   };
 
   // ---- Exports ----
+  // Contexte d'un export : l'indicateur de la fenêtre « i » ouverte, sinon la vue affichée.
+  contexteExport() {
+    const o = ONGLETS_INFO.find(x => 'info-' + x.id === this.state.panneau);
+    return o ? o.libelle : this.state.cartes ? 'Cartographie de l’offre de soins' : descriptionVue(this);
+  }
+  vueCourte() {
+    const S = this.state, M = this.props.modele, a = this.anneeVue();
+    return `${M.PERIMETRES[S.perimetre].libelle} ${a}${M.YEARS[a] && M.YEARS[a].provisoire ? ' (données provisoires)' : ''}${this.vue && this.vue.filtre && filtresActifs(M, S) && this.vue.filtres && (this.vue.filtres.financeur || this.vue.filtres.offreur || this.vue.filtres.destination) ? ', vue filtrée' : ''}`;
+  }
   // Année des données affichées : celle choisie, sauf dans la vue « Pathologies »
   // quand elle n'est pas publiée (dernière année de la cartographie).
   anneeVue() {
@@ -883,6 +895,8 @@ export class App extends Component {
     const idF = idSel || (filtreFiche ? filtreFiche.id : null);
     const fiche = !S.integre && idF && (nEntite || estPerimetre(idF) || estOrganisme(idF) || filtreFiche) ? contenuFiche(this, idF) : null;
     const filtres = vue ? filtresActifs(M, S) : null;
+    this.ficheCourante = fiche; // contexte et sources des exports (src/interface/exporter.js)
+    const ficheAgrandie = !!fiche && agrandie(this);
     const ficheRepliee = !!fiche && !S.ficheDepliee && !S.impression;
 
     // commande mise en évidence par l'étape de la démo (puis, à « Explorer », par sa suite)
@@ -915,7 +929,7 @@ export class App extends Component {
           <${BandeConsigne} app=${this} />
         </div>
 
-        <${Scene} app=${this} diagramme=${diagramme} fiche=${fiche} filtreFiche=${filtreFiche} ficheRepliee=${ficheRepliee} dePerim=${dePerim} />
+        <${Scene} app=${this} diagramme=${diagramme} fiche=${fiche} filtreFiche=${filtreFiche} ficheRepliee=${ficheRepliee} dePerim=${dePerim} agrandie=${ficheAgrandie} />
 
         <${Legende} app=${this} />
       </main>
@@ -924,6 +938,7 @@ export class App extends Component {
 
       ${!S.integre && S.panneau === 'limites' ? html`<${Limites} textes=${D.textes} fermer=${this.fermer} />` : null}
       ${!S.integre && tuileDuPanneau(S.panneau) ? html`<${FenetreIndicateur} app=${this} fermer=${this.fermer} />` : null}
+      ${!S.integre && ficheAgrandie ? html`<${Fiche} key="agrandie" fiche=${fiche} fermer=${this.fermer} app=${this} />` : null}
       ${!S.integre && S.panneau === 'aide' ? html`<${Aide} textes=${D.textes} fermer=${this.fermer} />` : null}
       ${!S.integre && S.panneau === 'explorer' ? html`<${Explorer} app=${this} fermer=${this.fermer} onglet=${S.ongletExplorer} />` : null}
       ${!S.integre && S.panneau === 'parcours' ? html`<${FenetreParcours} app=${this} fermer=${this.fermer} />` : null}

@@ -156,7 +156,7 @@ export function donneesCarte(carte, choix = {}, anneeVue = null) {
   const [nivT, codeT] = c.territoire ? [c.niveau, c.territoire] : ['france', 'FR'];
   const tableau = {
     indicateur: indicCourbe, territoire: nomTerritoire, modes: c.modes.map(m => ({ id: m, libelle: L[m] })),
-    lignes: [...annees].reverse().map(a => ({ annee: a, date: dateSituation(a, c.situation, true), valeurs: c.modes.map(m => formaterValeur(valeurDe(p, indicCourbe, m, nivT, a, codeT), indicCourbe)) })),
+    lignes: [...annees].reverse().map(a => ({ annee: a, date: dateSituation(a, c.situation, true), valeurs: c.modes.map(m => formaterValeur(valeurDe(p, indicCourbe, m, nivT, a, codeT), indicCourbe)), bruts: c.modes.map(m => valeurDe(p, indicCourbe, m, nivT, a, codeT)) })),
   };
   // tendance (demande de l'auteur, 0.84) : densité de chaque année de la période pour le territoire choisi (France
   // entière par défaut), évolution sur un an et évolution cumulée depuis le début de la période ; en pied,
@@ -167,7 +167,7 @@ export function donneesCarte(carte, choix = {}, anneeVue = null) {
     const v = a => valeurDe(p, 'densite', c.mode, nivT, a, codeT), debut = v(annees[0]);
     return {
       territoire: nomTerritoire, moyenne: formaterValeur(tendanceDe(nivT, codeT), 'tendance'),
-      lignes: annees.map((a, i) => ({ annee: a, date: dateSituation(a, c.situation, true), densite: formaterValeur(v(a), 'densite'), annuelle: i ? evolution(v(a), v(annees[i - 1])) : '—', cumulee: i ? evolution(v(a), debut) : '—' })).reverse(),
+      lignes: annees.map((a, i) => ({ annee: a, brut: v(a), bruts: i && v(a) != null ? [v(annees[i - 1]) > 0 ? v(a) / v(annees[i - 1]) - 1 : null, debut > 0 ? v(a) / debut - 1 : null] : [null, null], date: dateSituation(a, c.situation, true), densite: formaterValeur(v(a), 'densite'), annuelle: i ? evolution(v(a), v(annees[i - 1])) : '—', cumulee: i ? evolution(v(a), debut) : '—' })).reverse(),
     };
   })();
   const enr = p.indicateurs[c.indicateur === 'tendance' ? 'densite' : c.indicateur][c.mode][c.niveau];
@@ -390,9 +390,9 @@ export function donneesEtablissements(carte, choix = {}, anneeVue = null) {
     // choisi) ; en détail par activité (0.83), le type choisi puis ses activités
     detail: c.detailEffectif === 'activite' ? 'activite' : 'categorie',
     lignes: c.detailEffectif === 'activite'
-      ? [{ id: c.categorie, libelle: cat.libelle, court: libelleCat(c.categorie), niveau: 0, valeurs: annees.map(a => formaterValeur(valeur(c.categorie, nivT, a, codeT), format)) },
-        ...sousEnsembles.map(x => ({ id: x.id, libelle: x.libelle, niveau: 2, valeurs: annees.map(a => formaterValeur(x.valeur(nivT, a, codeT), format)) }))]
-      : TYPES_ETAB.filter(k => !k.bloc || k.id === c.categorie).map(k => ({ id: k.id, libelle: k.libelle, court: libelleCat(k.id), niveau: k.niveau, valeurs: annees.map(a => formaterValeur(valeur(k.id, nivT, a, codeT), format)) })),
+      ? [{ id: c.categorie, libelle: cat.libelle, court: libelleCat(c.categorie), niveau: 0, valeurs: annees.map(a => formaterValeur(valeur(c.categorie, nivT, a, codeT), format)), bruts: annees.map(a => valeur(c.categorie, nivT, a, codeT)) },
+        ...sousEnsembles.map(x => ({ id: x.id, libelle: x.libelle, niveau: 2, valeurs: annees.map(a => formaterValeur(x.valeur(nivT, a, codeT), format)), bruts: annees.map(a => x.valeur(nivT, a, codeT)) }))]
+      : TYPES_ETAB.filter(k => !k.bloc || k.id === c.categorie).map(k => ({ id: k.id, libelle: k.libelle, court: libelleCat(k.id), niveau: k.niveau, valeurs: annees.map(a => formaterValeur(valeur(k.id, nivT, a, codeT), format)), bruts: annees.map(a => valeur(k.id, nivT, a, codeT)) })),
   };
   // axe vertical commun à tous les territoires (0.83, comme pour les professionnels ; nombres d'un territoire
   // choisi : axe à sa mesure, voir NOMBRES_DU_TERRITOIRE) : maximum sur la France

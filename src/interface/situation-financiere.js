@@ -2,6 +2,8 @@
 // (lot 0.79, point 7 ; données : src/situation-financiere.js).
 
 import { html } from './html.js';
+import { TitreExport } from './exporter.js';
+import { col, MD, montant } from '../export-tableau.js';
 import { fmtEcart } from '../format.js';
 import { LIBELLES_STATUT } from '../statut.js';
 import { EncartChamp } from './encart-champ.js';
@@ -20,7 +22,8 @@ export function SituationFinanciere({ s, sources }) {
   const res = s.resultat.filter(r => s.annees.includes(r.annee));
   // à l’écran seulement : l’impression des fiches hospitalières tient en trois pages
   return html`<div class="hf-situation-financiere hf-impression-masque" data-bloc="situation-financiere" data-type=${s.type}>
-    <div class="rubrique">Situation financière ${hop ? 'des hôpitaux publics' : 'des cliniques privées à but lucratif'}</div>
+    <${TitreExport} t=${() => ({ id: 'situation-financiere', titre: `Situation financière ${hop ? 'des hôpitaux publics' : 'des cliniques privées à but lucratif'}`, statut: s.statut, sources: s.sources, note: s.note, colonnes: [col('ligne', 'Ligne'), col('unite', 'Unité'), ...s.annees.map(a => col(String(a), String(a)))],
+      lignes: [...s.lignes.map(l => [l.libelle, l.unite === 'M€' ? 'M€' : '% des recettes', ...s.annees.map(a => l.valeurs[a])]), ...(res.length ? [['Résultat net', MD, ...s.annees.map(a => { const x = res.find(q => q.annee === a); return x ? montant(x.valeur) : null; })]] : [])] })} nom="Situation financière">Situation financière ${hop ? 'des hôpitaux publics' : 'des cliniques privées à but lucratif'}<//>
     ${s.encart ? html`<${EncartChamp} encarts=${[s.encart]} />` : null}
     <div class="hf-graphique-tableau" tabindex="0" role="region" aria-label="Situation financière"><table class="hf-reperes-table">
       <caption class="hf-invisible">${hop ? 'Excédent ou déficit en % des recettes, par catégorie d’hôpital' : 'Compte de résultat des cliniques privées'}</caption>

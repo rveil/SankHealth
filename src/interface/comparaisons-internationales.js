@@ -4,6 +4,8 @@
 // à l'intégration de la version 0.79.
 
 import { html } from './html.js';
+import { Exporter } from './exporter.js';
+import { col } from '../export-tableau.js';
 import { LIBELLES_STATUT } from '../statut.js';
 
 const ESPACE = '\u00a0';
@@ -18,7 +20,7 @@ export function ComparaisonsInternationales({ c, sources }) {
   const S = (sources && sources.sources) || {};
   const ids = [...new Set(c.colonnes.map(x => x.source))];
   return html`<div class="hf-comparaisons-internationales" data-bloc="comparaisons-internationales">
-    <div class="hf-graphique-tableau" tabindex="0" role="region" aria-label="Comparaisons internationales de la dépense courante de santé"><table class="hf-reperes-table">
+    <div class="hf-graphique-tableau" tabindex="0" role="region" aria-label="Comparaisons internationales de la dépense courante de santé"><${Exporter} nom="Comparaisons internationales" t=${() => ({ id: 'dcsi-par-pays', titre: 'Dépense courante de santé par habitant, financement et soins de longue durée, par pays', statut: c.colonnes[0].statut, sources: ids, note: c.colonnes[0].note, colonnes: [col('pays', 'Pays'), ...c.colonnes.map(x => col(x.id, `${ENTETES[x.id] || x.libelle}, ${x.annee}`.replace(' (€ PPA santé)', ''), x.unite))], lignes: c.lignes.map(l => [l.libelle, ...c.colonnes.map(x => l.valeurs[x.id])]) })} /><table class="hf-reperes-table">
       <caption class="hf-invisible">DCSi par habitant, part financée par les administrations publiques et par les ménages, part des soins de longue durée, par pays</caption>
       <thead><tr><th scope="col">Pays</th>${c.colonnes.map(x => html`<th scope="col" class="hf-num" data-colonne=${x.id}>${ENTETES[x.id] || x.libelle} <span class="hf-perspective-note">${x.annee}</span></th>`)}</tr></thead>
       <tbody>${c.lignes.map(l => html`<tr data-pays=${l.id} class=${l.france ? 'annee-vue' : ''}>

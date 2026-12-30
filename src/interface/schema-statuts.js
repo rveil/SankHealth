@@ -5,6 +5,8 @@
 // toucher, ses zones ressortent et sa définition s'affiche sous le schéma. Nombres : src/etablissements.js.
 import { Component } from 'preact';
 import { html } from './html.js';
+import { Exporter } from './exporter.js';
+import { col } from '../export-tableau.js';
 import { gabarit } from '../donnees.js';
 import { fmtEntier } from '../format.js';
 import { LIBELLES_STATUT } from '../statut.js';
@@ -32,8 +34,9 @@ export class SchemaStatuts extends Component {
         <span class="nombre hf-num">${nombre(id)}<span class="hf-invisible"> établissements</span></span></button>`;
     };
     const zone = id => bouton(id, 'zone'), titre = id => bouton(id, 'titre');
-    return html`<figure class="hf-statuts" data-schema-statuts="">
-      <figcaption class="hf-graphique-titre">${textes.titre}</figcaption>
+    const export_ = () => ({ id: 'etablissements-par-statut', titre: textes.titre, statut: s.statut, sources: s.sources || (s.source ? [s.source] : []), note: gabarit(textes.note, valeurs), colonnes: [col('annee', 'Année'), col('ensemble', 'Ensemble'), col('nombre', 'Nombre', 'établissements'), col('definition', 'Définition')], lignes: Object.keys(textes.ensembles).map(id => [s.annee, textes.ensembles[id].nom || textes.ensembles[id].libelle, s.nombres[id], definition(id)]) });
+    return html`<figure class="hf-statuts" data-schema-statuts="" data-zone-export="">
+      <figcaption class="avec-export"><span class="hf-graphique-titre">${textes.titre}</span><${Exporter} t=${export_} image=${true} nom="Établissements par statut et tarif" /></figcaption>
       <div class="hf-statuts-grille" role="group" aria-label=${textes.titre}>
         <div class="colonne-ex-dg">${titre('ex_dg')}</div>
         <div class="colonne-ex-oqn">${titre('ex_oqn')}</div>

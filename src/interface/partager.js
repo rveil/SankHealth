@@ -12,7 +12,8 @@ import { adresseVue } from './adresse.js';
 import { modesCouleur } from './volets.js';
 import { fmt, dateLongue } from '../format.js';
 import { construireCsv } from '../export-csv.js';
-import { feuillesClasseur, construireJson } from '../export-donnees.js';
+import { feuillesClasseur, construireJson, construireJsonVue } from '../export-donnees.js';
+import { LigneFormats, signatureImage } from './exporter.js';
 import { libelleFiltres, filtresActifs, grapheDeLaVue } from '../vue.js';
 import { legendeTexte, typeReference } from '../differentiel.js';
 import { ligneSources } from '../sources-methodes.js';
@@ -78,15 +79,17 @@ export function exporterCsv(app) {
   telecharger(csv, nomFichier(app, 'csv'), 'text/csv;charset=utf-8');
 }
 // Classeur Excel : la bibliothèque est chargée au clic (src/interface/export-classeur.js).
+const optionsVue = app => {
+  const S = app.state, M = app.props.modele, D = app.props.donnees;
+  return { graphe: app.graph, modele: M, donnees: D, annee: app.anneeVue(), perimetre: S.perimetre, filtre: libelleFiltreVue(app), comparaison: app.comparaison, reglages: reglagesLisibles(app), adresse: location.href, graphePourAnnee: a => grapheDeLaVue(M, S, a).graphe, date: new Date().toISOString().slice(0, 10) };
+};
+// JSON de la vue affichée (version 0.98) : blocs et flux ; le jeu complet du site est à part (exporterJson).
+export function exporterJsonVue(app) { telecharger(construireJsonVue(optionsVue(app)), nomFichier(app, 'json'), 'application/json;charset=utf-8'); }
 export async function exporterClasseur(app) {
   if (app.state.exportEnCours) return;
   app.setState({ exportEnCours: true, messageExport: 'Préparation du classeur…' });
   try {
-    const S = app.state, M = app.props.modele, D = app.props.donnees;
-    const feuilles = feuillesClasseur({
-      graphe: app.graph, modele: M, donnees: D, annee: app.anneeVue(), perimetre: S.perimetre, filtre: libelleFiltreVue(app), comparaison: app.comparaison,
-      reglages: reglagesLisibles(app), adresse: location.href, graphePourAnnee: a => grapheDeLaVue(M, S, a).graphe, date: new Date().toISOString().slice(0, 10),
-    });
+    const feuilles = feuillesClasseur(optionsVue(app));
     const classeur = await construireClasseur(feuilles);
     telecharger(classeur, nomFichier(app, 'xlsx'), classeur.type);
     app.setState({ messageExport: null });
@@ -111,7 +114,7 @@ export async function exporterImage(app, format) {
     const legende = S.perimetre === 'etablissements' ? `${ligneSourcesEtablissements(D)} ; structure du secteur ex-DG estimée (blocs hachurés) · ${location.href}` : S.perimetre === 'pathologies'
       ? `${ligneSourcesPathologies(D, app.anneeVue())} · ${location.href}`
       : `${app.vue && app.vue.opts && app.vue.opts.secteurs ? ligneSources(D, 4, { secteurs: true }).texte : ligneSources(D, 4).texte} (voir «\u00a0Sources et méthodes\u00a0»)\u00a0; découpage de travail estimé (blocs hachurés)${app.vue && app.vue.opts && app.vue.opts.secteurs ? '\u00a0; médecins par secteur conventionnel\u00a0: ventilation estimée' : ''} · ${location.href}`;
-    const signature = `© ${D.textes.pied_de_page.signature} · version ${site.version} · mise à jour le ${dateLongue(site.mise_a_jour)} · licence CC BY-SA 4.0`;
+    const signature = signatureImage(site);
     const image = await svgAutonome(svg, { titre: TITRE_SITE, sousTitre: descriptionVue(app), legende, signature, fond: P.bg, encre: P.muted, encreTitre: P.ink });
     if (format === 'svg') telecharger(image.texte, nomFichier(app, 'svg'), 'image/svg+xml');
     else telecharger(await pngDepuisSvg(image, 2), nomFichier(app, 'png'), 'image/png');
@@ -158,15 +161,16 @@ function Menu({ app, cle, libelle, etiquette, children }) {
   </div>`;
 }
 
+// Mêmes formats et même ordre que le bouton de chaque graphique et tableau (src/interface/exporter.js, version 0.98).
 export function MenuTelecharger({ app }) {
   const S = app.state;
+  const choisir = f => ({ png: () => exporterImage(app, 'png'), svg: () => exporterImage(app, 'svg'), xlsx: () => exporterClasseur(app), csv: () => exporterCsv(app), json: () => exporterJsonVue(app) }[f]());
   return html`<${Menu} app=${app} cle="telecharger" libelle="Télécharger" etiquette="Télécharger la vue">
-    <button type="button" class="hf-outil" disabled=${S.exportEnCours} onClick=${() => exporterImage(app, 'png')}>Image PNG</button>
-    <button type="button" class="hf-outil" disabled=${S.exportEnCours} onClick=${() => exporterImage(app, 'svg')}>Image SVG</button>
-    <button type="button" class="hf-outil" disabled=${S.exportEnCours} onClick=${() => exporterClasseur(app)} title="Classeur à onglets : flux, nœuds, séries, sources, écarts, Lisez-moi">Classeur Excel de la vue</button>
-    <button type="button" class="hf-outil" onClick=${() => exporterCsv(app)} title="Flux de la vue, pour un tableur réglé en français">Données de la vue en CSV</button>
-    <button type="button" class="hf-outil" onClick=${() => exporterJson(app)} title="Jeu de données complet, avec statut, source et date de contrôle de chaque chiffre">Jeu de données complet en JSON</button>
+    <${LigneFormats} titre="Image" formats=${['png', 'svg']} choisir=${choisir} enCours=${S.exportEnCours} />
+    <${LigneFormats} titre="Données" formats=${['xlsx', 'csv', 'json']} choisir=${choisir} enCours=${S.exportEnCours} noms=${{ xlsx: 'Classeur Excel de la vue', csv: 'Données de la vue en CSV', json: 'Données de la vue en JSON' }}
+      titres=${{ xlsx: 'Classeur à onglets : flux, blocs, séries, sources, écarts, Lisez-moi', csv: 'Blocs et flux de la vue, pour un tableur réglé en français', json: 'Blocs et flux de la vue' }} />
     <button type="button" class="hf-outil" onClick=${() => app.imprimer('vue')} title="Diagramme, bandeaux, légende et sources ; « Enregistrer en PDF » dans la fenêtre d’impression">Imprimer la vue</button>
+    <button type="button" class="hf-outil" onClick=${() => exporterJson(app)} title="Toutes les années et tous les périmètres, avec statut, source et date de contrôle de chaque chiffre">Jeu de données complet en JSON</button>
   <//>`;
 }
 
