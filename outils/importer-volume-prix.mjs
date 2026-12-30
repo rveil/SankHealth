@@ -44,13 +44,13 @@ export const CORRESPONDANCES = [
   { poste: 'p22300', noeuds: ['transports', 'agg_transport'], champ: 'identique' },
   {
     poste: 'p11000', noeuds: ['agg_es_pub', 'chu_chr', 'ch', 'agg_espic', 'espic'],
-    champ: 'Le poste de la DREES réunit les soins des hôpitaux publics et ceux des ESPIC ; ce nœud n’en est qu’une part, dont le partage est estimé (voir « Poids des hôpitaux publics »).',
+    champ: 'Le poste de la DREES réunit les soins des hôpitaux publics et ceux des ESPIC ; ce bloc n’en est qu’une part, dont le partage est estimé (voir « Poids des hôpitaux publics »).',
   },
-  { poste: 'p21411_p21110', noeuds: ['mg'], champ: 'Le poste de la DREES réunit l’exercice libéral et les centres de santé ; depuis la version 0.31.0, la part des centres de santé et des structures d’exercice coordonné est retirée de ce nœud.' },
-  { poste: 'p21431_p21210', noeuds: ['ide'], champ: 'Le poste de la DREES réunit l’exercice libéral et les centres de santé ; depuis la version 0.31.0, la part des centres de santé et des structures d’exercice coordonné est retirée de ce nœud.' },
-  { poste: 'p21432_p21220', noeuds: ['mk'], champ: 'Le poste de la DREES réunit l’exercice libéral et les centres de santé ; depuis la version 0.31.0, la part des centres de santé et des structures d’exercice coordonné est retirée de ce nœud.' },
-  { poste: 'p21413_p21130', noeuds: ['sage_femmes'], champ: 'Le poste de la DREES réunit l’exercice libéral et les centres de santé ; depuis la version 0.31.0, la part des centres de santé et des structures d’exercice coordonné est retirée de ce nœud.' },
-  { poste: 'p22100', noeuds: ['labos', 'agg_biologie'], champ: 'Le poste de la DREES comprend les analyses des centres de santé ; depuis la version 0.31.0, la part des centres de santé est retirée de ce nœud.' },
+  { poste: 'p21411_p21110', noeuds: ['mg'], champ: 'Le poste de la DREES réunit l’exercice libéral et les centres de santé ; depuis la version 0.31.0, la part des centres de santé et des structures d’exercice coordonné est retirée de ce bloc.' },
+  { poste: 'p21431_p21210', noeuds: ['ide'], champ: 'Le poste de la DREES réunit l’exercice libéral et les centres de santé ; depuis la version 0.31.0, la part des centres de santé et des structures d’exercice coordonné est retirée de ce bloc.' },
+  { poste: 'p21432_p21220', noeuds: ['mk'], champ: 'Le poste de la DREES réunit l’exercice libéral et les centres de santé ; depuis la version 0.31.0, la part des centres de santé et des structures d’exercice coordonné est retirée de ce bloc.' },
+  { poste: 'p21413_p21130', noeuds: ['sage_femmes'], champ: 'Le poste de la DREES réunit l’exercice libéral et les centres de santé ; depuis la version 0.31.0, la part des centres de santé et des structures d’exercice coordonné est retirée de ce bloc.' },
+  { poste: 'p22100', noeuds: ['labos', 'agg_biologie'], champ: 'Le poste de la DREES comprend les analyses des centres de santé ; depuis la version 0.31.0, la part des centres de santé est retirée de ce bloc.' },
 ];
 
 const md = euros => Math.round(euros / 1e3) / 1e6; // euros → Md€, au millier d'euros près
@@ -100,7 +100,7 @@ export function construire(table = lireExtrait()) {
     });
   }
   return {
-    description: 'Partage volume/prix de la DREES (édition 2026) : taux de croissance annuels de la valeur, du volume et du prix, et indices chaînés, pour les postes qui correspondent à un nœud du diagramme. « correspondances » relie chaque poste à ses nœuds ; « champ » vaut « identique » quand le montant du nœud est celui du poste, sinon dit en quoi le nœud n’en est qu’une part.',
+    description: 'Partage volume/prix de la DREES (édition 2026) : taux de croissance annuels de la valeur, du volume et du prix, et indices chaînés, pour les postes qui correspondent à un bloc du diagramme. « correspondances » relie chaque poste à ses blocs ; « champ » vaut « identique » quand le montant du bloc est celui du poste, sinon dit en quoi le bloc n’en est qu’une part.',
     correspondances: CORRESPONDANCES.map(c => ({ ...c })),
     postes,
   };

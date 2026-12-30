@@ -61,8 +61,8 @@ export function PrixVolume({ e, app }) {
     <div class="rubrique">Prix et volume</div>
     <p class="hf-perspective-note">Poste de la DREES « ${pv.libelle} » : taux de croissance annuels publiés, en euros courants. ${pastille(pv.prov.statut)}
       Le taux de la valeur se décompose en celui du volume et celui du prix.</p>
-    ${pv.champ ? html`<p class="ecart hf-ecart-champ"><strong>Champ du poste.</strong> ${pv.champ}${pv.montants ? ` En ${pv.montants.annee} : ${fmt(pv.montants.poste)} pour le poste, ${fmt(pv.montants.noeud)} pour ce nœud.` : ''}
-      Les taux ci-dessous sont ceux du poste, non ceux du nœud.</p>` : null}
+    ${pv.champ ? html`<p class="ecart hf-ecart-champ"><strong>Champ du poste.</strong> ${pv.champ}${pv.montants ? ` En ${pv.montants.annee} : ${fmt(pv.montants.poste)} pour le poste, ${fmt(pv.montants.noeud)} pour ce bloc.` : ''}
+      Les taux ci-dessous sont ceux du poste, non ceux du bloc.</p>` : null}
     <table class="hf-reperes-table hf-prix-volume-table">
       <caption class="hf-invisible">Taux de croissance de la valeur, du volume et du prix, poste ${pv.libelle}</caption>
       <thead><tr><th scope="col">Année</th><th scope="col">Valeur</th><th scope="col">Volume</th><th scope="col">Prix</th></tr></thead>

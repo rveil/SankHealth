@@ -17,6 +17,7 @@
   - comptes financiers de CHU dont les mentions légales réservent les droits de reproduction ou n’autorisent que la réutilisation non commerciale (Bordeaux, Montpellier) ; les CHU de Nancy, Rouen et Tours, consultés sans qu’aucun de leurs chiffres soit repris, ne figurent pas au registre des sources (`sources/chu/LISEZMOI.md`) ;
   - rapports SFCR de Malakoff Humanis (reproduction interdite sans autorisation) ;
   - statistiques de la MSA (statistiques.msa.fr : reproduction ou distribution non autorisée interdite) ;
+  - portail de la Sécurité sociale, qui publie les rapports de la Commission des comptes (reproduction « sur demande préalable adressée au webmestre du site », source citée, intégrité respectée, pas de fins commerciales ou publicitaires ; mentions du 2 juin 2024, lues le 30 décembre 2026) ;
   - document de méthode de la cartographie des pathologies (aucune mention).
 
   Pour les organismes publics, la portée de ces restrictions face au régime des informations publiques reste à apprécier ; par prudence, les chiffres qui en proviennent ne sont pas couverts par les licences du site, et leur réutilisation, notamment commerciale, relève des conditions de leur source.

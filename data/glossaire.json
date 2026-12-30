@@ -383,7 +383,7 @@
       },
       "origine": "citation",
       "renvois": [
-        "lisez-moi.html#quatre-perimetres",
+        "lisez-moi.html#vues",
         "guide.html#perimetre"
       ]
     },
@@ -408,7 +408,7 @@
       },
       "origine": "citation",
       "renvois": [
-        "lisez-moi.html#quatre-perimetres",
+        "lisez-moi.html#vues",
         "guide.html#perimetre"
       ]
     },
@@ -850,7 +850,7 @@
       },
       "origine": "citation",
       "renvois": [
-        "lisez-moi.html#quatre-perimetres",
+        "lisez-moi.html#vues",
         "guide.html#perimetre",
         "#objectif-vote",
         "#sous-objectif"
@@ -1327,16 +1327,16 @@
       "id": "soins-de-longue-duree",
       "terme": "soins de longue durée",
       "categorie": "financement",
-      "definition": "Soins aux personnes âgées ou handicapées dépendantes, en établissement médico-social, en unité de soins de longue durée ou à domicile ; ils entrent dans la DCSi mais pas dans la CSBM (sauf les unités hospitalières de soins de longue durée).",
+      "definition": "Soins aux personnes âgées ou handicapées dépendantes, en établissement médico-social, en unité de soins de longue durée ou à domicile ; tous, y compris en unité hospitalière, entrent dans la DCSi et non dans la CSBM.",
       "origine": "auteur",
       "renvois": [
         "#dcsi",
         "#csbm"
       ],
       "citation": {
-        "texte": "Les unités de soins de longue durée des hôpitaux publics et privés à but non lucratif sont prises en compte dans l’ensemble des agrégats.",
-        "source": "drees_cns2026_panorama",
-        "page": "annexe 1, p. 218 du PDF"
+        "texte": "excluant les soins hospitaliers publics en unité de soins de longue durée (classés en soins de longue durée et non en CSBM, en accord avec les conventions internationales régissant les comptes de la santé)",
+        "source": "drees_cns_2026_ouvrage",
+        "page": "annexe 2, p. 227 du PDF"
       }
     },
     {
@@ -1435,7 +1435,7 @@
       "id": "statut-officiel",
       "terme": "officiel (statut)",
       "categorie": "outil",
-      "definition": "Chiffre repris tel quel d’une publication.",
+      "definition": "Chiffre publié par une ou plusieurs sources institutionnelles, et repris tel quel.",
       "origine": "site",
       "renvois": [
         "lisez-moi.html#statuts"
@@ -1445,7 +1445,7 @@
       "id": "statut-calcule",
       "terme": "calculé (statut)",
       "categorie": "outil",
-      "definition": "Chiffre dérivé de chiffres officiels par une règle explicite.",
+      "definition": "Chiffre déduit directement de chiffres officiels : somme, différence, répartition, ratio.",
       "origine": "site",
       "renvois": [
         "lisez-moi.html#statuts"
@@ -1455,7 +1455,7 @@
       "id": "statut-estime",
       "terme": "estimé (statut)",
       "categorie": "outil",
-      "definition": "Chiffre qui repose sur une hypothèse, avec sa méthode et, si possible, une fourchette ; le bloc est hachuré.",
+      "definition": "Chiffre qui a nécessité de poser une ou plusieurs hypothèses, avec sa méthode et, si possible, une fourchette ; le bloc est hachuré.",
       "origine": "site",
       "renvois": [
         "lisez-moi.html#statuts",
@@ -1477,10 +1477,10 @@
       "id": "perimetre",
       "terme": "périmètre",
       "categorie": "outil",
-      "definition": "Façon de délimiter la dépense : CSBM, ONDAM, DCSi ou Pathologies ; chacun a son total.",
+      "definition": "Façon de délimiter la dépense, choisie dans le bandeau : CSBM, ONDAM, DCSi, Pathologies, Professionnels ou Établissements ; chacun a son total.",
       "origine": "site",
       "renvois": [
-        "lisez-moi.html#quatre-perimetres",
+        "lisez-moi.html#vues",
         "guide.html#perimetre"
       ]
     },
@@ -1574,10 +1574,11 @@
       "id": "prorata",
       "terme": "prorata",
       "categorie": "outil",
-      "definition": "Règle qui répartit les montants en aval d’un financeur selon sa part dans les recettes de chaque offreur.",
+      "definition": "Règle qui répartit les montants en aval d’un financeur selon sa part dans les recettes de chaque offreur ; par convention, un euro est employé de la même façon quel que soit son financeur.",
       "origine": "site",
       "renvois": [
-        "limites.html#limite-filtres"
+        "limites.html#limite-filtres",
+        "sources-et-methodes.html#convention"
       ]
     },
     {

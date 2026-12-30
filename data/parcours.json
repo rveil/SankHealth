@@ -247,7 +247,7 @@
             "perimetre": "ondam",
             "comparer": "debut"
           },
-          "texte": "Entre {annee_debut} et {annee}, l’ONDAM réalisé passe de {ondam_debut} à {ondam}, soit {evol_ondam_pct} en euros courants. Sur la dernière année, le taux officiel de la Commission des comptes, à périmètre constant, est de {taux_ondam} ; la fiche du périmètre et la fenêtre « i » de la tuile ONDAM le donnent à côté de l’évolution entre constats. L’ONDAM réalisé pèse {ondam_pib} du PIB.",
+          "texte": "Entre {annee_debut} et {annee}, l’ONDAM réalisé passe de {ondam_debut} à {ondam}, soit {evol_ondam_pct} en euros courants. Sur la dernière année, le taux officiel de la Commission des comptes, à périmètre constant, est de {taux_ondam} ; la fiche du périmètre et la fenêtre « i » de la case ONDAM le donnent à côté de l’évolution entre constats. L’ONDAM réalisé pèse {ondam_pib} du PIB.",
           "texte_si_debut": "{annee} est l’année de départ de la série : l’ONDAM réalisé atteint {ondam}. Choisissez une autre année pour voir son évolution."
         }
       ]
@@ -428,7 +428,7 @@
           "etat": {
             "perimetre": "pathologies"
           },
-          "texte": "La cartographie de l’Assurance Maladie répartit {patho_total} de dépenses remboursées en {annee_patho} entre groupes de pathologies, traitements et épisodes de soins. Elle ne couvre que les dépenses rattachables à une personne : elle ne se raccorde ni à la CSBM ni à l’ONDAM, et la ligne du périmètre, sous « En savoir plus », affiche l’écart sans le répartir."
+          "texte": "La cartographie de l’Assurance Maladie répartit {patho_total} de dépenses remboursées en {annee_patho} entre groupes de pathologies, traitements et épisodes de soins. Elle ne couvre que les dépenses rattachables à une personne : elle ne se raccorde ni à la CSBM ni à l’ONDAM, et la fenêtre « Tout savoir sur ce périmètre » donne l’écart, sans le répartir."
         },
         {
           "titre": "Les pathologies les plus coûteuses",
@@ -509,7 +509,7 @@
             "isoler": true,
             "detailler": true
           },
-          "texte": "Les achats de biens ({biens}) comprennent les médicaments, les dispositifs médicaux et les consommables. Les importations en représentent environ {imports}, dans une fourchette de {imports_bas} à {imports_haut} ; la fenêtre « i » de la tuile « Importations » donne aussi le solde des échanges de produits de santé ({solde_sante} en {annee_balance}), qui n’est pas la même mesure."
+          "texte": "Les achats de biens ({biens}) comprennent les médicaments, les dispositifs médicaux et les consommables. Les importations en représentent environ {imports}, dans une fourchette de {imports_bas} à {imports_haut} ; la fenêtre « i » de la case « Importations » donne aussi le solde des échanges de produits de santé ({solde_sante} en {annee_balance}), qui n’est pas la même mesure."
         }
       ]
     },
@@ -530,7 +530,7 @@
           "etat": {},
           "cible": "explorer-bouton",
           "commande": "Le bouton « Explorer », en haut à droite, ou la touche « / » : onglets « Rechercher », « Arborescences » et « Questions ».",
-          "texte": "« Explorer » a trois onglets. « Rechercher » trouve un financeur, une profession, un poste, un organisme, une question ou un parcours, et liste les flux d’au moins un montant donné. « Arborescences » montre, une puce à la fois, huit arbres : ceux des colonnes du diagramme, des périmètres, des pathologies et des professions. « Questions » range les questions par thème, chacune avec sa réponse tirée des données : par exemple, la CSBM atteint {csbm} en {annee}."
+          "texte": "« Explorer » a trois onglets. « Rechercher » trouve un financeur, une profession, un poste, un organisme, une question ou un parcours, et liste les flux d’au moins un montant donné. « Arborescences » montre, une puce à la fois, neuf arbres : ceux des colonnes du diagramme, des périmètres, des pathologies, des métiers et des établissements. « Questions » range les questions par thème, chacune avec sa réponse tirée des données : par exemple, la CSBM atteint {csbm} en {annee}."
         },
         {
           "titre": "Zoomer et remonter",
@@ -579,11 +579,11 @@
           "commande": "En bas à droite du diagramme, le menu « Télécharger » : image PNG ou SVG, classeur Excel, données CSV et JSON, impression ; le menu « Partager » : lien de la vue, code d’intégration, tableau des flux ; le bouton « Plein écran », juste dessous, agrandit le diagramme.",
           "liens": [
             {
-              "texte": "Retours",
+              "texte": "Contacter l’auteur",
               "href": "retours.html"
             }
           ],
-          "texte": "Chaque vue a son lien, qui rouvre l’année, le périmètre, le zoom et la fiche ({csbm} en {annee} ici). Les exports reprennent les montants affichés, avec leur statut et leurs sources ; la page « Retours » permet de signaler une erreur ou de proposer une évolution."
+          "texte": "Chaque vue a son lien, qui rouvre l’année, le périmètre, le zoom et la fiche ({csbm} en {annee} ici). Les exports reprennent les montants affichés, avec leur statut et leurs sources ; la page « Contacter l’auteur » permet de signaler une erreur ou de proposer une évolution."
         },
         {
           "titre": "Les fenêtres « i » des indicateurs",
@@ -617,7 +617,7 @@
           "etat": {
             "entite": "perimetre.csbm"
           },
-          "texte": "La CSBM atteint {csbm} en {annee}{provisoire}, soit environ {csbm_hab} par habitant. La fiche du périmètre donne sa définition et ses sources ; la dépense courante de santé au sens international ({dcsi}) et l’ONDAM ({ondam}) se lisent dans les deux autres périmètres."
+          "texte": "La CSBM atteint {csbm} en {annee}{provisoire}, soit environ {csbm_hab} par habitant. La fiche du périmètre donne sa définition et ses sources ; la dépense courante de santé au sens international ({dcsi}) et l’ONDAM ({ondam}) se lisent dans les vues DCSi et ONDAM."
         }
       ]
     },
@@ -1616,7 +1616,7 @@
           "etat": {
             "perimetre": "pathologies"
           },
-          "texte": "La vue Pathologies répartit {patho_total} de dépenses remboursées en {annee_patho} entre groupes, grands postes et postes : les cancers comptent {patho_cancers}. Elle ne se raccorde ni à la CSBM ni à l’ONDAM, car son champ est différent : elle ne compte que les dépenses remboursées par l’assurance maladie, tous régimes, qui peuvent être rattachées à une personne, prestations en espèces comprises (indemnités journalières notamment), sans la part des complémentaires ni celle des ménages, et sa dernière année publiée est {annee_patho}. La ligne du périmètre, sous « En savoir plus », affiche l’écart."
+          "texte": "La vue Pathologies répartit {patho_total} de dépenses remboursées en {annee_patho} entre groupes, grands postes et postes : les cancers comptent {patho_cancers}. Elle ne se raccorde ni à la CSBM ni à l’ONDAM, car son champ est différent : elle ne compte que les dépenses remboursées par l’assurance maladie, tous régimes, qui peuvent être rattachées à une personne, prestations en espèces comprises (indemnités journalières notamment), sans la part des complémentaires ni celle des ménages, et sa dernière année publiée est {annee_patho}. La fenêtre « Tout savoir sur ce périmètre » donne l’écart."
         }
       ]
     },
@@ -1672,7 +1672,7 @@
           "etat": {
             "entite": "perimetre.csbm"
           },
-          "texte": "En {annee}{provisoire}, la CSBM ({csbm}) représente {csbm_pib} du PIB, l’ONDAM réalisé ({ondam}) {ondam_pib} et la dépense courante de santé au sens international ({dcsi}) {dcsi_pib}. Ces rapports sont calculés avec le PIB de l’Insee (comptes nationaux) ; ils figurent aussi dans les tuiles de périmètre, en haut de page."
+          "texte": "En {annee}{provisoire}, la CSBM ({csbm}) représente {csbm_pib} du PIB, l’ONDAM réalisé ({ondam}) {ondam_pib} et la dépense courante de santé au sens international ({dcsi}) {dcsi_pib}. Ces rapports sont calculés avec le PIB de l’Insee (comptes nationaux) ; ils figurent aussi dans les cases du bandeau, en haut de page."
         }
       ]
     },
@@ -1700,7 +1700,7 @@
             "entite": "agg_biens_dest",
             "panneau": "info-importations"
           },
-          "texte": "Les achats de biens ({biens}) comprennent des importations estimées entre {imports_bas} et {imports_haut}, avec une valeur centrale de {imports}. La fenêtre « i » de la tuile « Importations » montre aussi le solde commercial des produits de santé, c’est-à-dire les exportations moins les importations ({solde_sante} en {annee_balance}) : c’est une autre mesure, qui porte sur tous les échanges du pays, et non sur les seuls achats compris dans la dépense de santé."
+          "texte": "Les achats de biens ({biens}) comprennent des importations estimées entre {imports_bas} et {imports_haut}, avec une valeur centrale de {imports}. La fenêtre « i » de la case « Importations » montre aussi le solde commercial des produits de santé, c’est-à-dire les exportations moins les importations ({solde_sante} en {annee_balance}) : c’est une autre mesure, qui porte sur tous les échanges du pays, et non sur les seuls achats compris dans la dépense de santé."
         }
       ]
     },
@@ -1728,7 +1728,7 @@
             "activeFin": "menages",
             "panneau": "info-reste_a_charge"
           },
-          "texte": "La fenêtre « i » de la tuile « Reste à charge » montre, par dixième de niveau de vie, le reste à charge et les primes de complémentaire : l’effort culmine à {effort_max} du revenu, contre {effort_dernier} pour les plus aisés (DREES, {annee_deciles}). Ces chiffres viennent d’une microsimulation au champ plus étroit que la CSBM, où les ménages paient {menages}."
+          "texte": "La fenêtre « i » de la case « Reste à charge » montre, par dixième de niveau de vie, le reste à charge et les primes de complémentaire : l’effort culmine à {effort_max} du revenu, contre {effort_dernier} pour les plus aisés (DREES, {annee_deciles}). Ces chiffres viennent d’une microsimulation au champ plus étroit que la CSBM, où les ménages paient {menages}."
         }
       ]
     },
@@ -1757,7 +1757,7 @@
             "perimetre": "dcsi",
             "panneau": "info-dcsi"
           },
-          "texte": "La fenêtre « i » de la tuile « DCSi » compare la France ({dcsi_pib_fr} du PIB en {annee_international}) à six pays et à la moyenne de l’Union européenne ({dcsi_pib_ue}), d’après la DREES. Dans le diagramme, la dépense courante de santé atteint {dcsi}."
+          "texte": "La fenêtre « i » de la case « DCSi » compare la France ({dcsi_pib_fr} du PIB en {annee_international}) à six pays et à la moyenne de l’Union européenne ({dcsi_pib_ue}), d’après la DREES. Dans le diagramme, la dépense courante de santé atteint {dcsi}."
         }
       ]
     }

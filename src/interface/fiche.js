@@ -611,8 +611,8 @@ function ecartsDuNoeud(app, n) {
     const part = (100 * e.part).toFixed(1).replace('.', ',') + ' %';
     return {
       intro: e.ecart > 0
-        ? `Le profil d'emploi de ce poste totalise ${part} de ses recettes : ${fmtPrecis(e.ecart)} ne sont répartis vers aucune destination (nœud « Non réparti »).`
-        : `Le profil d'emploi de ce poste totalise ${part} de ses recettes : il attribue ${fmtPrecis(-e.ecart)} de plus que ce qu'il reçoit (nœud « Excédent de répartition »).`,
+        ? `Le profil d'emploi de ce poste totalise ${part} de ses recettes : ${fmtPrecis(e.ecart)} ne sont répartis vers aucune destination (bloc « Non réparti »).`
+        : `Le profil d'emploi de ce poste totalise ${part} de ses recettes : il attribue ${fmtPrecis(-e.ecart)} de plus que ce qu'il reçoit (bloc « Excédent de répartition »).`,
       lignes: [],
     };
   }
@@ -955,7 +955,7 @@ function Reperes({ r, sources, annee }) {
             <td><span title=${(sources.sources && sources.sources[v.source] ? sources.sources[v.source].libelle + ' — ' : '') + v.reference}>${src(v.source)}</span></td>
           </tr>`)}</tbody>
         </table>
-        ${s.comparaison ? html`<p class="ecart hf-ecart-champ"><strong>Écart de champ (${s.comparaison.annee}).</strong> ${md(s.comparaison.repere)} dus au titre de l’exercice contre ${md(s.comparaison.noeud)} pour le nœud, soit ${fmtEcart(s.comparaison.ecart)}. ${s.ecart}</p>`
+        ${s.comparaison ? html`<p class="ecart hf-ecart-champ"><strong>Écart de champ (${s.comparaison.annee}).</strong> ${md(s.comparaison.repere)} dus au titre de l’exercice contre ${md(s.comparaison.noeud)} pour le bloc, soit ${fmtEcart(s.comparaison.ecart)}. ${s.ecart}</p>`
           : html`<p class="hf-perspective-note"><strong>Champ.</strong> ${s.ecart}</p>`}
       </section>`)}` : null}
   </div>`;

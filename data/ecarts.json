@@ -421,11 +421,10 @@
         }
       },
       "hypotheses": [
-        "Révisions de méthode et de champ décrites par l’annexe du panorama de la DREES consacrée aux révisions, que le site n’a pas encore rapprochées poste par poste.",
-        "Le prototype d’origine attribue sa CSBM 2023 à l’édition 2024 des comptes de la santé (« éd. 2024, données 2023 », sans page) : le montant n’a pas été confronté à cette publication."
+        "Révisions de méthode et de champ décrites par l’annexe du panorama de la DREES consacrée aux révisions, que le site n’a pas encore rapprochées poste par poste."
       ],
       "verification": {
-        "texte": "Retrouver la CSBM et la DCSi 2023 publiées par les éditions 2024 (panorama dont une copie est au registre) et 2025, puis décomposer la révision par poste à l’aide de l’annexe sur les révisions de l’édition 2026.",
+        "texte": "Décomposer la révision par poste à l’aide de l’annexe sur les révisions de l’édition 2026.",
         "aupres_de": "Publications de la DREES (panoramas 2024 à 2026) ; DREES (bureau des comptes de la santé) si l’annexe ne suffit pas"
       },
       "sources": ["drees_cns", "drees_cns2025_f04", "drees_cns2024_panorama", "drees_cns2025_panorama", "prototype"],
@@ -1139,7 +1138,7 @@
       "rubrique": "non_disponible",
       "titre": "Régimes d’assurance maladie : prestations en nature par régime non publiées",
       "date": "2026-12-08",
-      "constat": "La part de chaque régime dans la colonne des financeurs vient de ses charges de droit commun dans la branche maladie (colonne « PUMa » de la Commission des comptes), d’un champ plus large que la CSBM : en 2024, les charges nettes de la branche dépassent de {ecart_2024} la CSBM financée par la Sécurité sociale. Aucune source en ligne ne donne les prestations en nature ni l’ONDAM par régime.",
+      "constat": "La part de chaque régime dans la colonne des financeurs suit ce qu’il finance lui-même : le régime général porte les prestations de droit commun de tous les régimes intégrés financièrement, les autres régimes la part de leurs prestations spécifiques que la dotation d’équilibrage ne couvre pas. Cette clé vient des comptes de la branche maladie, d’un champ plus large que la CSBM : en 2024, les charges nettes de la branche dépassent de {ecart_2024} la CSBM financée par la Sécurité sociale. Aucune source en ligne ne donne les prestations en nature ni l’ONDAM par régime.",
       "montants": {
         "ecart_2024": {
           "libelle": "Charges nettes de la branche maladie moins CSBM financée par la Sécurité sociale, 2024",
@@ -1155,11 +1154,11 @@
         }
       },
       "hypotheses": [
-        "Les régimes n’ont pas la même structure de dépenses (âge des assurés, indemnités journalières, invalidité et médico-social de droit commun) : la clé surestime sans doute la part des régimes où ces dépenses pèsent le plus.",
+        "On suppose la même structure de dépenses (soins, indemnités journalières, invalidité) pour tous les régimes ; seules les indemnités journalières des exploitants agricoles, publiées, sont retirées. La clé surestime sans doute la part des régimes où les dépenses hors CSBM pèsent le plus.",
         "Les soins AT-MP du régime général sont isolés avant la clé ; ceux des régimes agricoles, mêlés aux indemnités journalières dans les comptes publiés, restent répartis comme la maladie."
       ],
       "verification": {
-        "texte": "Rechercher les prestations en nature de chaque régime (rapports annuels des caisses, sur des sites non accessibles depuis l’environnement de travail) ou une ventilation de l’ONDAM par régime.",
+        "texte": "Rechercher les prestations en nature de chaque régime (rapports annuels des caisses) ou une ventilation de l’ONDAM par régime.",
         "aupres_de": "Caisses des régimes ; direction de la sécurité sociale"
       },
       "sources": ["ccss_2026_10", "drees_cns"],

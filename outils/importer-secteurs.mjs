@@ -592,12 +592,12 @@ function construireBrut() {
       ms: {
         valeur: arrondi((TABLEAU2.total.v[0] + TABLEAU2.total.v[1] + TABLEAU2.total.v[2]) / 1000), unite: 'Md€', annee: 2025, statut: 'calcule', source: 'drees_cns2026_f12',
         reference: 'Fiche 12, tableau 2 (p. 3 du PDF de la fiche), ligne « Total médecins spécialistes (hors médecins généralistes) », colonnes des cabinets libéraux (secteur 1, secteur 2 signataires de l’Optam, secteur 2 hors Optam). Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt.',
-        date_controle: DATE_CONTROLE, methode: 'Somme des trois colonnes des cabinets libéraux (centres de santé exclus) ; à comparer au nœud des spécialistes, imagerie retirée.',
+        date_controle: DATE_CONTROLE, methode: 'Somme des trois colonnes des cabinets libéraux (centres de santé exclus) ; à comparer au bloc des spécialistes, imagerie retirée.',
       },
       mg: {
         valeur: arrondi((TABLEAU4_MG.mg_hors_mep.v[0] + TABLEAU4_MG.mg_hors_mep.v[1] + TABLEAU4_MG.mg_mep.v[0] + TABLEAU4_MG.mg_mep.v[1]) / 1000), unite: 'Md€', annee: 2025, statut: 'calcule', source: 'drees_cns2026_f11',
         reference: 'Fiche 11, tableau 4 (p. 4 du PDF de la fiche), lignes « Médecine générale » et « Médecins à expertise particulière », colonnes des cabinets libéraux (secteur 1, secteur 2). Extrait conservé dans sources/drees-fiches/cns-2026-fiche11-extrait.txt.',
-        date_controle: DATE_CONTROLE, methode: 'Somme des colonnes des cabinets libéraux (centres de santé exclus) ; à comparer au nœud des généralistes.',
+        date_controle: DATE_CONTROLE, methode: 'Somme des colonnes des cabinets libéraux (centres de santé exclus) ; à comparer au bloc des généralistes.',
       },
     },
   };

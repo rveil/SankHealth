@@ -59,7 +59,7 @@ test('guide d’utilisation : sept chapitres, sections dans l’ordre décidé, 
 test('lisez-moi : trois chapitres', () => {
   const c = chapitres(lireTexte('lisez-moi.html'));
   assert.deepEqual(c.map(x => x.titre), ['L’outil', 'Les chiffres', 'Limites']);
-  assert.deepEqual(c.map(x => x.sections), [['ce-que-montre-l-outil', 'lire-le-diagramme'], ['quatre-perimetres', 'deux-blocs', 'statuts', 'ecarts', 'millesime'], []]);
+  assert.deepEqual(c.map(x => x.sections), [['ce-que-montre-l-outil', 'lire-le-diagramme'], ['vues', 'deux-blocs', 'statuts', 'ecarts', 'millesime'], []]);
   assert.equal(c[2].titreId, 'limites', 'chapitre d’une seule section fusionné');
 });
 

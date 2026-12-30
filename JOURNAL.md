@@ -2,6 +2,19 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.97.1 — 30 décembre 2026
+
+Revue de cohérence : chaque page et chaque parcours relus face au site actuel (demande de l’auteur).
+
+- **Vues** : le Lisez-moi, le Guide et le Glossaire présentent les six vues, « Professionnels » et « Établissements » comprises.
+- **Méthode** : soins de longue durée hospitaliers hors de la CSBM dans le Glossaire, comme partout ailleurs (méthode de la DREES) ; clé des régimes d’assurance maladie décrite telle qu’elle est calculée ; répartition au prorata des financeurs présentée partout comme une convention ; classement d’Asalée signalé partout comme non publié.
+- **Fonctions et noms** : fiabilité des années, cinq onglets de la fiche, neuf arbres d’« Explorer », bouton « Sources et méthodes » et page « Contacter l’auteur » décrits sous leur nom actuel.
+- **Vocabulaire** : « bloc » et « case », et non plus « nœud » ni « tuile » ; mêmes définitions des trois statuts dans le Glossaire et le classeur exporté.
+- **À propos** : conditions de réutilisation des rapports de la Commission des comptes de la sécurité sociale, lues sur son site.
+- **Tests** : 1 057. Cinq nouveaux signalent une vue, un onglet ou un arbre oublié, et un nom cité qui n’existe plus.
+- Aucun montant ne change.
+- **À valider par l’auteur** : textes corrigés de cette version.
+
 ## 0.97.0 — 30 décembre 2026
 
 Deux postes de la DCSi détaillés dans leur fiche (demandes de l’auteur).

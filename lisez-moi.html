@@ -35,27 +35,31 @@
       <p>Il ne montre ni les actes, ni les prix unitaires, ni de projection ; les patients n’y figurent que comptés par pathologie, et les régimes ou caisses que dans le champ de leur source. Aucune donnée individuelle n’y figure. Ce n’est pas une publication officielle : c’est une lecture personnelle de données publiques (voir <a href="a-propos.html">À propos</a>).</p>
 
       <h3 id="lire-le-diagramme">Lire le diagramme</h3>
-      <p>Le diagramme se lit de gauche à droite : les <strong>financeurs</strong> (Sécurité sociale, État et collectivités, organismes complémentaires, ménages), les <strong>offreurs de soins</strong> (hôpitaux, professionnels libéraux, structures d’exercice coordonné, laboratoires, pharmacies…) et les <strong>destinations</strong> (ce que les offreurs font des recettes). Deux colonnes, les <strong>modes de financement</strong> et les <strong>intermédiaires</strong>, s’ajoutent sur demande (voir le <a href="guide.html#entite">Guide d’utilisation</a>).</p>
-      <p>L’épaisseur d’un flux est proportionnelle à son montant. Les flux se conservent : ce qui entre dans un nœud en sort. La couleur des flux se règle (neutre, couleur de l’origine ou de la destination) ; un nœud <strong>hachuré</strong> est une estimation. La légende, sous le diagramme, indique les couleurs effectivement affichées.</p>
+      <p>Le diagramme se lit de gauche à droite : les <strong>financeurs</strong> (Sécurité sociale, État et collectivités, organismes complémentaires, ménages), les <strong>offreurs de soins</strong>, en trois familles (établissements de santé, soins de ville, biens médicaux), et les <strong>destinations</strong> (ce que les offreurs font des recettes). Deux colonnes, les <strong>modes de financement</strong> et les <strong>intermédiaires</strong>, s’ajoutent sur demande (voir le <a href="guide.html#entite">Guide d’utilisation</a>).</p>
+      <p>L’épaisseur d’un flux est proportionnelle à son montant. Les flux se conservent : ce qui entre dans un bloc en sort. La couleur des flux se règle (neutre, couleur de l’origine ou de la destination) ; un bloc <strong>hachuré</strong> est une estimation. Au-dessus du diagramme, « Légende » indique les couleurs effectivement affichées, et « Sources et méthodes » la part des montants officiels, calculés et estimés, avec les principales hypothèses.</p>
     </section>
 
     <section class="chapitre" id="chapitre-chiffres" aria-labelledby="chapitre-chiffres-titre">
       <h2 id="chapitre-chiffres-titre">Les chiffres</h2>
       <p class="chapitre-intro">D’où viennent les totaux, ce que signifie le statut d’un chiffre et comment se lisent les années.</p>
 
-      <h3 id="quatre-perimetres">Quatre périmètres, quatre totaux</h3>
-      <p>Le site propose quatre façons de délimiter la dépense. Leurs totaux diffèrent parce qu’ils ne mesurent pas la même chose, non parce que l’un serait faux. En <span data-donnee="annee-defaut">…</span>, pour les trois agrégats :</p>
+      <h3 id="vues"><span id="quatre-perimetres"></span>Six vues, et ce que mesure chacune</h3>
+      <p>Le bandeau propose six vues. Les trois premières sont des agrégats de dépenses : leurs totaux diffèrent parce qu’ils ne mesurent pas la même chose, non parce que l’un serait faux. En <span data-donnee="annee-defaut">…</span> :</p>
       <ul>
-        <li>la <strong>CSBM</strong> (consommation de soins et de biens médicaux) : <span class="chiffre" data-donnee="csbm">…</span>. Soins hospitaliers et de ville, médicaments, dispositifs médicaux, transports sanitaires ; elle exclut la prévention, les soins de longue durée et la gouvernance. C’est le seul périmètre qui détaille l’emploi des ressources par les offreurs ;</li>
+        <li>la <strong>CSBM</strong> (consommation de soins et de biens médicaux) : <span class="chiffre" data-donnee="csbm">…</span>. Soins hospitaliers et de ville, médicaments, dispositifs médicaux, transports sanitaires ; elle exclut la prévention, les soins de longue durée et la gouvernance. C’est la vue qui détaille l’emploi des ressources par les offreurs ;</li>
         <li>la <strong>DCSi</strong> (dépense courante de santé au sens international) : <span class="chiffre" data-donnee="dcsi">…</span>. Elle ajoute à la CSBM les soins de longue durée, la prévention et la gouvernance du système, soit <span class="chiffre" data-donnee="ecart-dcsi-csbm">…</span> de plus ; elle exclut les indemnités journalières ;</li>
         <li>l’<strong>ONDAM</strong> réalisé (objectif national de dépenses d’assurance maladie) : <span class="chiffre" data-donnee="ondam">…</span>. Il ne couvre que les dépenses des régimes obligatoires d’assurance maladie, y compris les indemnités journalières et le secteur médico-social, présentées par sous-objectif.</li>
       </ul>
-      <p>La vue <strong>Pathologies</strong> (cartographie de l’Assurance Maladie : dépenses remboursées rattachables à une personne) n’est ni la CSBM ni l’ONDAM et ne se raccorde pas aux financeurs.</p>
-      <p>La vue <strong>Professionnels</strong> donne les salaires et revenus libéraux par métier, avec les montants de la CSBM. La colonne des offreurs part de trois familles (établissements de santé, soins de ville, biens médicaux) ; la case <strong>Établissements</strong> donne le nombre d’établissements de santé et leurs lits et places.</p>
-      <p>Ces totaux ne s’additionnent pas et ne se comparent pas poste à poste sans précaution ; le « i » de chaque case du bandeau les définit (voir le <a href="guide.html#perimetre">Guide d’utilisation</a>).</p>
+      <p>Les trois autres regardent la dépense sous un angle particulier :</p>
+      <ul>
+        <li><strong>Pathologies</strong> : les dépenses remboursées et rattachables à une personne, réparties par pathologie (cartographie de l’Assurance Maladie). Ce n’est ni la CSBM ni l’ONDAM, et la vue ne se raccorde pas aux financeurs ;</li>
+        <li><strong>Professionnels</strong> : les salaires bruts et les revenus libéraux avant cotisations, par métier. C’est une partie de la CSBM ;</li>
+        <li><strong>Établissements</strong> : le financement des établissements de santé, par secteur tarifaire, activité et mode de financement. C’est aussi une partie de la CSBM ; le nombre d’établissements, leurs lits et leurs places sont dans la fenêtre « i » de cette vue.</li>
+      </ul>
+      <p>Ces totaux ne s’additionnent pas et ne se comparent pas poste à poste sans précaution ; le « i » de chaque case du bandeau les définit (voir le <a href="guide.html#perimetre">Guide d’utilisation</a>).</p>
 
-      <h3 id="deux-blocs">Deux blocs de données</h3>
-      <p>Le <strong>bloc consommation</strong> va du financeur au poste de dépense puis à l’offreur ; il repose sur les comptes de la santé. Le <strong>bloc emploi des ressources</strong> décrit ce que chaque offreur fait de ses recettes ; il repose sur les comptes des offreurs (Insee, DREES), avec une structure estimée pour chaque année ; celle de la dernière année couverte, <span data-donnee="annee-structure">…</span>, vaut pour les suivantes. Le second est donc moins précis que le premier.</p>
+      <h3 id="deux-blocs">Deux ensembles de données</h3>
+      <p>L’ensemble <strong>consommation</strong> va du financeur au poste de dépense puis à l’offreur ; il repose sur les comptes de la santé. L’ensemble <strong>emploi des ressources</strong> décrit ce que chaque offreur fait de ses recettes ; il repose sur les comptes des offreurs (Insee, DREES), avec une structure estimée pour chaque année ; celle de la dernière année couverte, <span data-donnee="annee-structure">…</span>, vaut pour les suivantes. Le second est donc moins précis que le premier.</p>
 
       <h3 id="statuts">Officiel, calculé, estimé</h3>
       <p>Chaque chiffre porte un statut, visible sur sa fiche :</p>
@@ -67,7 +71,7 @@
       <p>Un chiffre qui dépend de plusieurs autres prend le statut le plus faible d’entre eux. Un chiffre dont la valeur n’a pas encore été confrontée à sa source est signalé « non contrôlé ». Pour une estimation, « contrôlé » signifie que ses valeurs d’entrée ont été relues dans leurs sources et son calcul refait ; l’hypothèse qui la fonde n’est pas validée pour autant. Chaque chiffre est lu dans une seule source, sa source initiale ; d’autres sources peuvent servir à le vérifier, sans changer sa valeur (fiche, rubrique « Vérifié avec »). La liste des valeurs calculées, estimées et non contrôlées, et celle des vérifications, sont sur la page <a href="sources-et-methodes.html">Sources et méthodes</a>.</p>
 
       <h3 id="ecarts">Écarts affichés</h3>
-      <p>Un écart n’est jamais absorbé : il est affiché. Si une répartition ne totalise pas 100 %, la part non répartie apparaît sous la forme d’un nœud « Non réparti » (ou « Excédent de répartition » dans le cas inverse). En vue ONDAM, les sous-objectifs publiés sont arrondis : leur somme peut s’écarter de l’ONDAM publié, et l’écart d’arrondi est alors représenté par un nœud. Dans un sous-objectif, l’écart entre ses postes et son montant publié est lui aussi affiché à part, jamais réparti.</p>
+      <p>Un écart n’est jamais absorbé : il est affiché. Si une répartition ne totalise pas 100 %, la part non répartie apparaît sous la forme d’un bloc « Non réparti » (ou « Excédent de répartition » dans le cas inverse). En vue ONDAM, les sous-objectifs publiés sont arrondis : leur somme peut s’écarter de l’ONDAM publié, et l’écart d’arrondi est alors représenté par un bloc. Dans un sous-objectif, l’écart entre ses postes et son montant publié est lui aussi affiché à part, jamais réparti.</p>
 
       <h3 id="millesime">Millésime, année provisoire, révisions</h3>
       <p>Toutes les années viennent d’une même édition des comptes de la santé (édition <span data-donnee="edition-drees">…</span>), qui révise les années antérieures : les niveaux diffèrent donc de ceux des éditions précédentes, y compris pour des années déjà publiées. Les données de l’année <span data-donnee="annees-provisoires">…</span> sont provisoires. Une nouvelle édition peut modifier tous ces chiffres ; la version du site et sa date de mise à jour sont rappelées en bas de chaque page.</p>

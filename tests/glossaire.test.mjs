@@ -58,8 +58,8 @@ test('glossaire : corrections de l’auteur (19 décembre 2026)', () => {
   assert.match(e('assurance-maladie').definition, /^Avec des majuscules, l’Assurance Maladie désigne l’organisme du régime général.*Sans majuscules, l’assurance maladie désigne la branche maladie/);
   assert.deepEqual(e('assurance-maladie').variantes, ['CNAM', 'CNAM-Maladie']);
   assert.equal(e('sld').voir, 'soins-de-longue-duree');
-  assert.match(e('soins-de-longue-duree').definition, /\(sauf les unités hospitalières de soins de longue durée\)\.$/);
-  assert.equal(e('soins-de-longue-duree').citation.page, 'annexe 1, p. 218 du PDF');
+  assert.match(e('soins-de-longue-duree').definition, /tous, y compris en unité hospitalière, entrent dans la DCSi et non dans la CSBM\.$/); // 0.97.1 : méthode de la DREES
+  assert.equal(e('soins-de-longue-duree').citation.page, 'annexe 2, p. 227 du PDF');
   assert.equal(e('oc').voir, 'organisme-complementaire');
   assert.match(e('optam').definition, /^Option ouverte aux médecins de secteur 2/);
   assert.match(e('puma').definition, /stable et régulière à la prise en charge de ses frais de santé\.$/);
@@ -110,7 +110,7 @@ test('assurance maladie : les dix-huit passages au sens de la branche, tous rég
 });
 
 test('glossaire : citations tirées du registre des sources et retrouvées dans les extraits conservés', () => {
-  const extraits = { drees_cns2026_panorama: 'sources/drees-etat/cns-2026-annexe1-extrait.txt', drees_es2026_a02: 'sources/drees-fiches/es-2026-annexe02-extrait.txt', plfss_2026_annexe6: 'sources/plfss/plfss-2026-annexe6-extrait.txt' };
+  const extraits = { drees_cns_2026_ouvrage: 'sources/drees-fiches/cns-2026-ouvrage-remunerations-extrait.txt', drees_cns2026_panorama: 'sources/drees-etat/cns-2026-annexe1-extrait.txt', drees_es2026_a02: 'sources/drees-fiches/es-2026-annexe02-extrait.txt', plfss_2026_annexe6: 'sources/plfss/plfss-2026-annexe6-extrait.txt' };
   const aplatir = t => t.replace(/-\s*\n\s*/g, '').replace(/\s+/g, ' ').replace(/[’']/g, '’');
   for (const e of G.entrees.filter(x => x.citation)) {
     assert.ok(SOURCES[e.citation.source], `${e.id} : source ${e.citation.source} absente du registre`);
@@ -147,7 +147,7 @@ const PAGES = ['lisez-moi', 'guide', 'sources-et-methodes', 'limites', 'ecarts',
 // Faux positifs : noms propres, formats de fichier, licences, mots en capitales,
 // codes de lignes de tableaux cités et éléments de sigles composés.
 export const EXCLUSIONS = new Set([
-  'AAA', 'AG2R', 'AXA', 'BTP', 'BY-SA', 'CC', 'CITATION', 'CSV', 'EUPL', 'GitHub', 'II', 'JOURNAL', 'JSON', 'JavaScript', 'LICENCES', 'LICENSE', 'LICENSES',
+  'AAA', 'AG2R', 'AXA', 'BTP', 'BY-SA', 'CC', 'CITATION', 'CSV', 'EUPL', 'GitHub', 'II', 'JSON', 'JavaScript', 'LICENCES', 'LICENSE', 'LICENSES',
   'LISEZMOI', 'LMG', 'MIT', 'MPL', 'ODF', 'ODbL', 'PDF', 'PNG', 'SIL', 'SVG', 'SankHealth', 'SheetJS', 'UniHA', 'AT', 'MP', 'SNCF', 'MGEN',
 ]);
 function siglesEmployes() {

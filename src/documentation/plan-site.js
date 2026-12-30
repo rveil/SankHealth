@@ -47,6 +47,7 @@ export function assemblerPlan(donnees) {
   const colonnes = PANNEAUX_COLONNES.map(p => { const id = p.replace('colonne-', ''); return { id, libelle: COLONNES[id] || id, adresse: adresse(`panneau=${p}`) }; });
   const fiches = { onglets: ONGLETS_FICHE, exemples: FICHES_EXEMPLES.map(([id, libelle]) => ({ id, libelle, adresse: adresse(`entite=${id}`) })), zoom: { libelle: 'Médecins libéraux, zoom par secteur conventionnel', adresse: adresse('entite=agg_med&isoler=1&secteurs=1') } };
   const demo = parcours.find(p => p.id === DEMO);
+  // « Légende » et « Sources et méthodes » : panneaux du diagramme, sans adresse propre
   const lectures = [
     { id: 'demo', libelle: demo ? demo.titre : 'Démo générale', detail: demo ? `${(demo.etapes || []).length}\u00a0étapes` : '', adresse: adresse('demo') },
     { id: 'thematiques', libelle: 'Thèmes', detail: 'choix des parcours', adresse: adresse('panneau=parcours'), enfants: parcours.filter(p => p.type === 'parcours').map(p => ({ id: p.id, libelle: p.titre, detail: `${(p.etapes || []).length}\u00a0étapes`, adresse: adresse(`parcours=${p.id}`) })) },
@@ -55,6 +56,8 @@ export function assemblerPlan(donnees) {
       { id: 'cartes-professions', libelle: 'Professionnels : effectifs et densités', adresse: adresse('cartes=professions') },
       { id: 'cartes-etablissements', libelle: 'Établissements : nombre, lits et places', adresse: adresse('cartes=etablissements') }] },
     { id: 'video', libelle: 'Vidéo de présentation', adresse: adresse('panneau=video') },
+    { id: 'legende', libelle: 'Légende', detail: 'couleurs et statuts de la vue, au-dessus du diagramme' },
+    { id: 'sources-vue', libelle: 'Sources et méthodes', detail: 'fiabilité par année, hypothèses et sources de la vue, au-dessus du diagramme' },
     { id: 'tableau', libelle: 'Tableau des flux (alternative textuelle du diagramme)', adresse: adresse('panneau=tableau') },
     { id: 'aide', libelle: 'Aide des gestes', adresse: adresse('panneau=aide') },
     { id: 'limites', libelle: 'Limites de cette version', adresse: adresse('panneau=limites') },
@@ -69,7 +72,7 @@ export function adressesDuPlan(plan) {
   for (const i of plan.indicateurs) i.rubriques.forEach(r => a.push(r.adresse));
   plan.colonnes.forEach(c => a.push(c.adresse));
   plan.fiches.exemples.forEach(f => a.push(f.adresse)); a.push(plan.fiches.zoom.adresse);
-  for (const l of plan.lectures) { a.push(l.adresse); (l.enfants || []).forEach(e => a.push(e.adresse)); }
+  for (const l of plan.lectures) { if (l.adresse) a.push(l.adresse); (l.enfants || []).forEach(e => a.push(e.adresse)); }
   return a;
 }
 
@@ -107,7 +110,7 @@ export function rendrePlan(plan) {
       el('h3', { id: 'plan-fiches-onglets' }, 'Onglets'), el('ul', { class: 'plan-puces' }, plan.fiches.onglets.map(o => el('li', {}, o.libelle))),
       el('h3', { id: 'plan-fiches-exemples' }, 'Exemples'), puces(plan.fiches.exemples)),
     section('plan-lectures', 'Lectures guidées et outils', 'Boutons en haut à droite, et barre d’outils du diagramme.',
-      el('ul', { class: 'plan-arbre' }, plan.lectures.map(l => el('li', {}, lien(l.adresse, l.libelle), l.detail ? ` · ${l.detail}` : '',
+      el('ul', { class: 'plan-arbre' }, plan.lectures.map(l => el('li', {}, l.adresse ? lien(l.adresse, l.libelle) : l.libelle, l.detail ? ` · ${l.detail}` : '',
         l.enfants ? el('ul', {}, l.enfants.map(e => el('li', {}, lien(e.adresse, e.libelle), e.detail ? ` · ${e.detail}` : ''))) : null)))),
     section('plan-documentation', 'Documentation', 'Pages reliées par la barre en haut de chaque page de documentation et par le pied du diagramme ; entre parenthèses, le nom court de la barre.',
       el('ul', { class: 'plan-puces' }, plan.documentation.map(p => el('li', {}, lien(p.fichier, p.titre), p.court !== p.titre ? ` (${p.court})` : '')))),

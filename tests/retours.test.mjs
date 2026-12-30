@@ -44,7 +44,7 @@ test('libellé « Contacter l’auteur » : « Contact » dans les onglets et le
 
 test('vue d’origine décrite à partir de l’adresse du diagramme', () => {
   assert.equal(decrireVue(''), '');
-  assert.equal(decrireVue('perimetre=ondam&annee=2024&entite=ij'), 'ONDAM · 2024 · nœud ij');
+  assert.equal(decrireVue('perimetre=ondam&annee=2024&entite=ij'), 'ONDAM · 2024 · bloc ij');
   assert.equal(decrireVue('?annee=2023&comparer=2021'), 'CSBM · 2023 · comparé à 2021');
 });
 
