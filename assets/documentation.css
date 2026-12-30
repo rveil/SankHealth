@@ -102,8 +102,12 @@ summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
 .signature-bloc { font-family: 'Spectral', Georgia, serif; font-size: 1.25rem; font-weight: 600; margin: .5rem 0 0; }
 
 /* ---- Pied ---- */
-.doc-pied { border-top: 1px solid var(--line); background: var(--panel); }
-.doc-pied-interieur { max-width: 60rem; margin: 0 auto; padding: 14px 16px; font-size: .9rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 20px; justify-content: space-between; }
+/* toujours visible en bas de l'écran, comme celui du diagramme (version 0.99.2, demande de l'auteur) */
+body { min-height: 100vh; display: flex; flex-direction: column; }
+body > main { flex: 1 0 auto; width: 100%; }
+html { scroll-padding-bottom: var(--hauteur-pied-seul, 40px); }
+.doc-pied { position: sticky; bottom: 0; z-index: 12; flex: none; border-top: 1px solid var(--line); background: var(--panel); }
+.doc-pied-interieur { max-width: 60rem; margin: 0 auto; padding: 7px 16px; font-size: .8rem; line-height: 1.5; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0 16px; justify-content: space-between; }
 .doc-pied p { margin: 0; max-width: none; }
 
 @media (max-width: 600px) {
@@ -136,7 +140,8 @@ summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
   body { background: #fff; font-size: 10pt; line-height: 1.35; color: #000; }
   .doc-nav, .doc-retour, .evitement, .essayer, .sommaire { display: none; }
   .doc-entete, .doc-pied { background: none; border: 0; }
-  .doc-entete { position: static; }
+  .doc-entete, .doc-pied { position: static; }
+  body { display: block; min-height: 0; }
   .doc-entete-interieur, main, .doc-pied-interieur { max-width: none; padding-left: 0; padding-right: 0; }
   main { padding-top: 8px; padding-bottom: 0; }
   h1 { font-size: 20pt; } h2 { font-size: 13pt; margin-top: 12pt; break-after: avoid; } h3 { font-size: 11pt; break-after: avoid; }
@@ -232,12 +237,20 @@ code { overflow-wrap: anywhere; }
 @media print { .doc-sommaire { display: none !important; } main.avec-sommaire { display: block; } }
 
 /* Page « Versions » en étapes (version 0.72) */
-.etape h2 .statut, .version h3 .statut { margin-left: 6px; vertical-align: middle; }
+.etape h3 .statut, .version h4 .statut { margin-left: 6px; vertical-align: middle; }
 .etape-periode { color: var(--muted); font-weight: 600; margin: .2rem 0; }
 .etape-detail { margin: .6rem 0 1.4rem; }
 .etape-detail > summary { cursor: pointer; font-weight: 600; color: var(--accent-fort); padding: 6px 0; }
 .etape-detail .version { border-left: 3px solid var(--line); padding-left: 14px; margin: .4rem 0 1rem; }
-.etape-detail .version h3 { margin-top: .8rem; }
+.etape-detail .version h4 { margin: .8rem 0 .3rem; font-size: 1.05rem; }
+.etape > h3 { font-size: 1.25rem; margin-bottom: .2rem; }
+/* onglets par thème (version 0.99.2) : numéro de la version à gauche, ses lignes à droite */
+.versions-lignes { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr); gap: 0 12px; margin: .4rem 0 1rem; }
+.versions-lignes dt { padding: 8px 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.versions-lignes dd { margin: 0; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.versions-lignes dd > ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.versions-lignes dd li ul { margin: 4px 0 0; padding-left: 1.2rem; }
+@media (max-width: 600px) { .versions-lignes { grid-template-columns: minmax(0, 1fr); } .versions-lignes dt { padding-bottom: 0; } .versions-lignes dd { padding-top: 2px; } }
 #versions-sommaire ol { padding-left: 1.3rem; margin: 0; }
 
 /* Chapitres et sections (version 0.73) */

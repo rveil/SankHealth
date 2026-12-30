@@ -402,9 +402,9 @@ test('pages dans un navigateur : chargement, aucune requête externe, pas de dé
             // versions regroupées en étapes (0.72) : l'étape de la version en ligne est ouverte, les autres repliées
             const etapes = lireJson('data/etapes-versions.json').etapes;
             assert.equal(await page.locator('#journal section.etape').count(), etapes.length);
-            assert.match(await page.locator('#journal section.version h3').first().textContent(), new RegExp(`^${site.version.replace(/\./g, '\\.')} — .*version en ligne`));
+            assert.match(await page.locator('#journal section.version h4').first().textContent(), new RegExp(`^${site.version.replace(/\./g, '\\.')} — .*version en ligne`));
             assert.equal(await page.locator('#journal details.etape-detail[open]').count(), 1);
-            assert.equal(await page.locator('#journal details[open] section.version h3', { hasText: 'version en ligne' }).count(), 1);
+            assert.equal(await page.locator('#journal details[open] section.version h4', { hasText: 'version en ligne' }).count(), 1);
             assert.equal(await page.locator('#versions-sommaire a').count(), etapes.length);
             // le sommaire de la page liste les étapes, et elles seules
             assert.deepEqual(await page.locator('.doc-sommaire a').evaluateAll(as => as.map(a => a.getAttribute('href'))), etapes.map((_, i) => `#etape-${etapes.length - i}`));
@@ -476,7 +476,7 @@ test('page « Versions » : le journal régénéré, conforme à JOURNAL.md', as
   assert.deepEqual(segments('**Tests** : `a.js` et texte'), [{ type: 'gras', texte: 'Tests' }, { type: 'texte', texte: ' : ' }, { type: 'code', texte: 'a.js' }, { type: 'texte', texte: ' et texte' }]);
   // la page est le journal régénéré (outils/generer-versions.mjs) : à jour à chaque version
   const { pageVersions } = await import('../src/documentation/journal.js');
-  assert.equal(pageVersions(lireTexte('versions.html'), lireTexte('JOURNAL.md'), site.version, lireJson('data/etapes-versions.json').etapes), lireTexte('versions.html'),
+  assert.equal(pageVersions(lireTexte('versions.html'), lireTexte('JOURNAL.md'), site.version, lireJson('data/etapes-versions.json').etapes, lireJson('data/themes-versions.json')), lireTexte('versions.html'),
     'versions.html ne correspond pas au journal : lancer node outils/generer-versions.mjs');
 });
 

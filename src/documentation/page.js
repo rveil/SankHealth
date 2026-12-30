@@ -9,6 +9,7 @@ import { assemblerEcarts } from '../ecarts.js';
 import { citer } from './citation.js';
 import { definirContexteExport } from '../interface/export-fichiers.js';
 import { construireSommaire, reconstruireSommaire, ouvrirDetails } from './sommaire.js';
+import { remplirThemes } from './themes-versions.js';
 import { rendreOngletChiffres, rendreSyntheseOnglets, installerOnglets, chapitresEnOnglets, brancherRechercheOnglets } from './sources-onglets.js';
 import { ONGLETS_CHIFFRES } from '../sources-methodes.js';
 import { assemblerCartographie, rendreSchema, rendreTableau, rendreFlux, rendreNonUtilisees } from './cartographie.js';
@@ -52,6 +53,7 @@ function ajusterBandeau() {
     // pied et marge basse de <main> : la colonne du sommaire, plus courte d'autant, ne remonte pas sous la bande en fin de page
     const pied = document.querySelector('.doc-pied'), main = document.querySelector('main');
     racine.setProperty('--hauteur-pied', (pied ? pied.offsetHeight : 0) + (main ? parseFloat(getComputedStyle(main).paddingBottom) || 0 : 0) + 'px');
+    racine.setProperty('--hauteur-pied-seul', (pied ? pied.offsetHeight : 0) + 8 + 'px');
     // recherche du glossaire, collée sous la bande (version 0.74.2) quand elle l'est : les ancres s'arrêtent sous elle
     const recherche = document.querySelector('.glossaire-recherche');
     const collee = recherche && getComputedStyle(recherche).position === 'sticky';
@@ -177,6 +179,7 @@ try {
 try {
   // onglets de « Sources et méthodes » (version 0.80) : le sommaire suit l'onglet affiché
   // pages longues en onglets par chapitre (version 0.81)
+  if (document.querySelector('[data-theme-versions]')) remplirThemes(document.querySelector('main'));
   if (document.body.dataset.onglets === 'chapitres') chapitresEnOnglets(document.querySelector('main'));
   installerBande(document.querySelector('main'));
   const liste = document.querySelector('.sm-onglets');

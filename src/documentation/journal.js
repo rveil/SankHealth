@@ -65,15 +65,34 @@ export function typographier(s) {
 const echapper = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const enLigneHtml = s => segments(s).map(x => (x.type === 'gras' ? `<strong>${echapper(typographier(x.texte))}</strong>`
   : x.type === 'code' ? `<code>${echapper(x.texte)}</code>` : echapper(typographier(x.texte)))).join('');
-// Une version du journal en HTML (titre de niveau 2, ou 3 dans une étape).
-function versionEnHtml(v, enLigne, niveau = 2) {
+// ---- Thèmes (version 0.99.2) ----
+// data/themes-versions.json donne une lettre par puce de chaque version (ou par paragraphe, sans puce) : le thème de
+// la ligne, ou « - » pour une ligne de suivi. Les onglets par thème sont composés dans le navigateur à partir de ces
+// marques (themes-versions.js) : une ligne du journal n'est écrite qu'une fois dans la page.
+export const lignesDe = v => { const l = v.blocs.filter(b => b.type === 'liste').flatMap(b => b.items.map(i => i.texte)); return l.length ? l : v.blocs.map(b => b.texte); };
+export function verifierClassement(versions, { themes, classement }) {
+  const codes = new Set(themes.map(t => t.code)), fautes = [];
+  for (const v of versions) {
+    const c = classement[v.version], n = lignesDe(v).length;
+    if (c == null) fautes.push(`${v.version} : version absente`);
+    else if (c.length !== n) fautes.push(`${v.version} : ${c.length} lettre(s) pour ${n} ligne(s)`);
+    else if ([...c].some(x => x !== '-' && !codes.has(x))) fautes.push(`${v.version} : lettre inconnue`);
+  }
+  for (const k of Object.keys(classement)) if (!versions.some(v => v.version === k)) fautes.push(`${k} : absente du journal`);
+  return fautes;
+}
+
+// Une version du journal en HTML (titre de niveau 2, ou 4 dans une étape).
+function versionEnHtml(v, enLigne, niveau = 2, classement = null) {
   const h = 'h' + niveau;
+  const lettres = [...(classement ? classement[v.version] || '' : '')], puces = v.blocs.some(b => b.type === 'liste');
+  const marque = deListe => { if (!classement || deListe !== puces) return ''; const c = lettres.shift(); return c && c !== '-' ? ` data-theme="${c}"` : ''; };
   return [
     `<section class="version" id="${v.id}" aria-labelledby="${v.id}-titre">`,
     `  <${h} id="${v.id}-titre">${echapper(v.version)} — ${echapper(typographier(v.date))}${v.version === enLigne ? ' <span class="statut officiel">version en ligne</span>' : ''}</${h}>`,
     ...v.blocs.map(b => (b.type === 'liste'
-      ? '  <ul>\n' + b.items.map(i => `    <li>${enLigneHtml(i.texte)}${i.sous.length ? '\n      <ul>\n' + i.sous.map(x => `        <li>${enLigneHtml(x)}</li>`).join('\n') + '\n      </ul>\n    ' : ''}</li>`).join('\n') + '\n  </ul>'
-      : `  <p>${enLigneHtml(b.texte)}</p>`)),
+      ? '  <ul>\n' + b.items.map(i => `    <li${marque(true)}>${enLigneHtml(i.texte)}${i.sous.length ? '\n      <ul>\n' + i.sous.map(x => `        <li>${enLigneHtml(x)}</li>`).join('\n') + '\n      </ul>\n    ' : ''}</li>`).join('\n') + '\n  </ul>'
+      : `  <p${marque(false)}>${enLigneHtml(b.texte)}</p>`)),
     '</section>',
   ].join('\n');
 }
@@ -135,7 +154,7 @@ const majuscule = s => s.charAt(0).toUpperCase() + s.slice(1);
 // { sommaire, sections }, chaînes échappées. La version en ligne est signalée ;
 // avec des étapes, chaque étape a sa période, son résumé et le détail de ses
 // versions, replié sauf pour l'étape de la version en ligne.
-export function journalEnHtml(versions, enLigne, etapes = null) {
+export function journalEnHtml(versions, enLigne, etapes = null, classement = null) {
   if (!etapes) {
     const sommaire = '<ul>' + versions.map(v => `<li><a href="#${v.id}">${echapper(v.version)}</a></li>`).join('') + '</ul>';
     return { sommaire, sections: versions.map(v => versionEnHtml(v, enLigne)).join('\n') };
@@ -149,12 +168,12 @@ export function journalEnHtml(versions, enLigne, etapes = null) {
     const bornes = n === 1 ? `version ${nomV(g.premiere)}` : `${n} versions, de ${nomV(g.premiere)} à ${nomV(g.derniere)}`;
     return [
       `<section class="etape" id="${g.id}" aria-labelledby="${g.id}-titre">`,
-      `<h2 id="${g.id}-titre">Étape ${g.numero} · ${echapper(typographier(g.nom))}${enCours ? ' <span class="statut officiel">en cours</span>' : ''}</h2>`,
+      `<h3 id="${g.id}-titre">Étape ${g.numero} · ${echapper(typographier(g.nom))}${enCours ? ' <span class="statut officiel">en cours</span>' : ''}</h3>`,
       `<p class="etape-periode">${echapper(majuscule(g.periode))} · ${bornes}</p>`,
       `<p class="etape-resume">${echapper(typographier(g.resume))}</p>`,
       `<details class="etape-detail"${enCours ? ' open' : ''}>`,
       `<summary>Détail ${n === 1 ? 'de la version' : `des ${n} versions`}</summary>`,
-      ...g.versions.map(v => versionEnHtml(v, enLigne, 3)),
+      ...g.versions.map(v => versionEnHtml(v, enLigne, 4, classement)),
       '</details>',
       '</section>',
     ].join('\n');
@@ -163,11 +182,15 @@ export function journalEnHtml(versions, enLigne, etapes = null) {
 }
 
 // Page « Versions » régénérée : contenu entre les marqueurs remplacé.
-export const MARQUEURS = { sommaire: ['<!-- debut-sommaire -->', '<!-- fin-sommaire -->'], journal: ['<!-- debut-journal -->', '<!-- fin-journal -->'] };
-export function pageVersions(page, journal, enLigne, etapes = null) {
-  const { sommaire, sections } = journalEnHtml(analyserJournal(journal), enLigne, etapes);
+export const MARQUEURS = { themes: ['<!-- debut-themes -->', '<!-- fin-themes -->'], sommaire: ['<!-- debut-sommaire -->', '<!-- fin-sommaire -->'], journal: ['<!-- debut-journal -->', '<!-- fin-journal -->'] };
+export function pageVersions(page, journal, enLigne, etapes, themes) {
+  const versions = analyserJournal(journal), fautes = verifierClassement(versions, themes);
+  if (fautes.length) throw new Error(`data/themes-versions.json à compléter :\n${fautes.join('\n')}`);
+  const { sommaire, sections } = journalEnHtml(versions, enLigne, etapes, themes.classement);
+  // un onglet par thème, rempli dans le navigateur ; masqué sans JavaScript, où le journal entier reste affiché
+  const onglets = themes.themes.map(t => `<section class="chapitre versions-theme" id="versions-${t.id}" data-theme-versions="${t.code}" hidden>\n  <h2>${echapper(typographier(t.nom))}</h2>\n  <p class="chapitre-intro">${echapper(typographier(t.resume))}</p>\n</section>`).join('\n');
   let r = page;
-  for (const [cle, contenu] of [['sommaire', sommaire], ['journal', sections]]) {
+  for (const [cle, contenu] of [['sommaire', sommaire], ['journal', sections], ['themes', onglets]]) {
     const [a, b] = MARQUEURS[cle], i = r.indexOf(a), j = r.indexOf(b);
     if (i < 0 || j < i) throw new Error(`versions.html : marqueurs ${cle} absents`);
     r = r.slice(0, i + a.length) + '\n' + contenu + '\n' + r.slice(j);

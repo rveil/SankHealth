@@ -7,7 +7,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { lireJson, lireTexte } from './aides.mjs';
 import { SAUT, demarrer } from './navigateur.mjs';
-import { analyserJournal, grouperEtapes, periode, lireDate, journalEnHtml } from '../src/documentation/journal.js';
+import { analyserJournal, grouperEtapes, periode, lireDate, journalEnHtml, lignesDe, verifierClassement } from '../src/documentation/journal.js';
 
 // « Contacter l'auteur » (retours.html) a son sommaire depuis la version 0.74 (trois chapitres)
 import { PAGES_DOC } from '../src/documentation/pages.js';
@@ -96,6 +96,86 @@ test('page « Versions » : l’étape de la version en ligne est seule déplié
   for (const v of JOURNAL) assert.ok(html.includes(`<section class="version" id="${v.id}"`), v.version);
   // sans étapes, la page reste un simple journal (compatibilité du générateur)
   assert.ok(journalEnHtml(JOURNAL.slice(0, 2), '0.0.0').sections.includes('<h2 id='));
+});
+
+// ---- Onglets par thème et pied fixe (version 0.99.2, demandes de l'auteur) ----
+
+const THEMES = lireJson('data/themes-versions.json');
+test('thèmes : chaque ligne du journal est classée, les lignes de suivi à part, un attribut par ligne dans la page', () => {
+  assert.deepEqual(verifierClassement(JOURNAL, THEMES), [], 'data/themes-versions.json à compléter');
+  for (const v of JOURNAL) lignesDe(v).forEach((l, i) => {
+    if (/^\*\*(Tests?|À valider par l.auteur)\b/.test(l)) assert.equal(THEMES.classement[v.version][i], '-', `${v.version} : « ${l.slice(0, 40)} » est une ligne de suivi`);
+  });
+  const lettres = Object.values(THEMES.classement).join('').replace(/-/g, '');
+  const html = lireTexte('versions.html');
+  for (const t of THEMES.themes) {
+    const n = [...lettres].filter(x => x === t.code).length;
+    assert.ok(n >= 50, `${t.nom} : ${n} lignes`);
+    assert.equal((html.match(new RegExp(`data-theme="${t.code}"`, 'g')) || []).length, n, t.nom);
+  }
+  // une version oubliée, une ligne en trop ou une lettre inconnue sont refusées
+  const { [JOURNAL[0].version]: _, ...reste } = THEMES.classement;
+  assert.match(verifierClassement(JOURNAL, { ...THEMES, classement: reste })[0], /absente/);
+  assert.match(verifierClassement(JOURNAL, { ...THEMES, classement: { ...THEMES.classement, [JOURNAL[0].version]: 'AAAAAAAAAAAA' } })[0], /lettre\(s\) pour/);
+});
+
+test('page « Versions » : un onglet par thème, mêmes lignes que le journal, le numéro mène à la version entière', { skip: SAUT, timeout: 90000 }, async t => {
+  const env = await demarrer(t);
+  if (!env) return;
+  try {
+    for (const options of [{ viewport: { width: 1440, height: 900 } }, TELEPHONE]) {
+      const contexte = await env.navigateur.newContext(options), page = await contexte.newPage();
+      const erreurs = [];
+      page.on('pageerror', e => erreurs.push(e.message));
+      await page.goto(`${env.adresse}versions.html`);
+      await page.waitForSelector('html[data-charge="oui"]');
+      assert.deepEqual(await page.locator('.doc-bande [role="tab"]').allTextContents(), ['Toutes les versions', ...THEMES.themes.map(x => x.nom)]);
+      for (const x of THEMES.themes) {
+        await page.locator('.doc-bande [role="tab"]', { hasText: x.nom }).click();
+        const zone = page.locator(`#versions-${x.id}`);
+        await zone.waitFor();
+        const [ici, journal] = await page.evaluate(([id, code]) => [[...document.querySelectorAll(`#versions-${id} .versions-lignes dd > ul > li`)], [...document.querySelectorAll(`#journal [data-theme="${code}"]`)]].map(l => l.map(e => e.textContent)), [x.id, x.code]);
+        assert.deepEqual(ici, journal, x.nom);
+        assert.equal(await zone.locator('details[open]').count(), 1, `${x.nom} : dernière étape dépliée`);
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), true, x.nom);
+      }
+      const lien = page.locator('#versions-documentation details[open] dt a').first(), cible = (await lien.getAttribute('href')).slice(1);
+      await lien.click();
+      await page.waitForFunction(id => { const e = document.getElementById(id); return e.getClientRects().length > 0 && e.getBoundingClientRect().top < innerHeight; }, cible);
+      assert.equal(await page.locator('.doc-bande [role="tab"][aria-selected="true"]').textContent(), 'Toutes les versions');
+      assert.deepEqual(erreurs, []);
+      await contexte.close();
+    }
+  } finally { await env.fermer(); }
+});
+
+test('pied des pages de documentation : toujours visible en bas, sans couvrir le sommaire ni la fin de la page', { skip: SAUT, timeout: 120000 }, async t => {
+  const env = await demarrer(t);
+  if (!env) return;
+  try {
+    for (const [options, max] of [[{ viewport: { width: 1440, height: 900 } }, 44], [TELEPHONE, 64]]) {
+      const contexte = await env.navigateur.newContext(options), page = await contexte.newPage();
+      for (const doc of TOUTES) {
+        await page.goto(`${env.adresse}${doc}.html`);
+        await page.waitForSelector('html[data-charge]');
+        for (const y of [0, 500, 1e7]) {
+          await page.evaluate(v => scrollTo(0, v), y);
+          await page.waitForTimeout(60);
+          const m = await page.evaluate(() => {
+            const p = document.querySelector('.doc-pied').getBoundingClientRect(), s = document.querySelector('.doc-sommaire').getBoundingClientRect(), f = document.querySelector('.doc-corps').getBoundingClientRect();
+            return { bas: Math.round(innerHeight - p.bottom), hauteur: p.height, sommaire: s.bottom <= p.top + 1, fin: f.bottom <= p.top + 1, bout: scrollY + innerHeight >= document.documentElement.scrollHeight - 2 };
+          });
+          assert.equal(m.bas, 0, `${doc} à ${y} : pied en bas de l'écran`);
+          assert.ok(m.hauteur <= max, `${doc} : pied de ${m.hauteur} px`);
+          assert.ok(m.sommaire, `${doc} à ${y} : sommaire sous le pied`);
+          if (m.bout) assert.ok(m.fin, `${doc} : la fin du texte reste lisible`);
+        }
+      }
+      await page.emulateMedia({ media: 'print' });
+      assert.equal(await page.locator('.doc-pied').evaluate(e => getComputedStyle(e).position), 'static', 'impression');
+      await contexte.close();
+    }
+  } finally { await env.fermer(); }
 });
 
 // ---- Navigateur ----
@@ -261,7 +341,7 @@ test('pages lisibles sans JavaScript : contenu présent, aucun sommaire génér�
       await page.goto(`${env.adresse}${doc}.html`);
       assert.equal(await page.locator('.doc-sommaire').count(), 0, doc);
       assert.equal(await page.locator('h1').isVisible(), true, doc);
-      assert.ok(await page.locator('main h2:visible').count() >= 3, doc);
+      assert.ok(await page.locator('main h2:visible, main h3:visible').count() >= 3, doc);
     }
     // versions : le sommaire écrit dans la page mène aux étapes
     await page.goto(`${env.adresse}versions.html`);
