@@ -13,7 +13,7 @@ Revue de cohérence : chaque page et chaque parcours relus face au site actuel (
 - **À propos** : conditions de réutilisation des rapports de la Commission des comptes de la sécurité sociale, lues sur son site.
 - **Tests** : 1 057. Cinq nouveaux signalent une vue, un onglet ou un arbre oublié, et un nom cité qui n’existe plus.
 - Aucun montant ne change.
-- **À valider par l’auteur** : textes corrigés de cette version.
+- **À valider par l’auteur** : rien pour cette version. Voix des plans 9 et 10 de la vidéo à enregistrer.
 
 ## 0.97.0 — 30 décembre 2026
 

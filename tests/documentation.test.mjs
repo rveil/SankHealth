@@ -103,7 +103,7 @@ test('le guide : chaque fonctionnalité a la même structure et figure au sommai
 
 test('autonomie : aucune ressource d’un domaine tiers', () => {
   const fautes = [];
-  const permis = /^https:\/\/(github\.com\/rveil\/SankHealth(\/|$)|drees\.solidarites-sante\.gouv\.fr\/article\/mentions-legales$|www\.insee\.fr\/fr\/information\/2008466$)/;
+  const permis = /^https:\/\/(github\.com\/rveil\/SankHealth(\/|$)|drees\.solidarites-sante\.gouv\.fr\/article\/mentions-legales$|www\.insee\.fr\/fr\/information\/2008466$|www\.securite-sociale\.fr\/mentions-legales$)/;
   for (const p of PAGES) {
     const h = lireTexte(p);
     for (const [, balise] of h.matchAll(/<(?:script|link|img|iframe|source|video|audio)\b[^>]*>/g).map(m => [m[0], m[0]])) {

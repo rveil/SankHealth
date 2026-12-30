@@ -42,10 +42,10 @@ test('organismes : fiches, index, recherche, clavier, accessibilité', { skip: S
       for (const nom of ['Régime général', 'MSA exploitants', 'Caisse nationale / CPAM', 'CNSA', 'État (AME)', 'SNCF']) assert.match(texte, new RegExp(nom.replace(/[()/]/g, '\\$&')), nom);
       // l'écart de champ est donné sous le tableau, avec ses deux termes
       const ecart = page.locator('.hf-ecart-champ[data-ecart="ecart_champ"]').first();
-      assert.match(await ecart.textContent(), /Écart de champ\..*Branche maladie.*Md€\scontre .*Md€\spour le nœud, soit \+\d+\sMd€.*n’est réparti entre aucun organisme/s);
+      assert.match(await ecart.textContent(), /Écart de champ\..*Branche maladie.*Md€\scontre .*Md€\spour le bloc, soit \+\d+\sMd€.*n’est réparti entre aucun organisme/s);
       // la somme des montants rapportés retrouve le montant du nœud
       const lignes = await section.locator('tfoot tr').allTextContents();
-      assert.ok(lignes.some(l => /Somme des montants rapportés/.test(l)) && lignes.some(l => /Montant du nœud \(CSBM 2025\)/.test(l)));
+      assert.ok(lignes.some(l => /Somme des montants rapportés/.test(l)) && lignes.some(l => /Montant du bloc \(CSBM 2025\)/.test(l)));
       // le régime général est une estimation non contrôlée ; l'AME garde son champ
       const rg = section.locator('[data-organisme="regime_general"]');
       assert.match(await rg.textContent(), /Estimé/);
@@ -101,7 +101,7 @@ test('organismes : fiches, index, recherche, clavier, accessibilité', { skip: S
       assert.match(texte, /Détaille une ligne déjà comptée/);
       // le montant du nœud reprend le statut du nœud (part estimée du poste p11000, les ESPIC formant le reste)
       assert.match(await page.locator('.hf-fenetre .nature .hf-statut').first().textContent(), /Estimé/);
-      assert.match(await page.locator('.hf-organismes tfoot tr', { hasText: 'Montant du nœud' }).textContent(), /Estimé/);
+      assert.match(await page.locator('.hf-organismes tfoot tr', { hasText: 'Montant du bloc' }).textContent(), /Estimé/);
       // la famille ESPIC : CLCC et autres ESPIC
       await page.goto(env.adresse + '?entite=agg_espic&annee=2022');
       await onglet(page, 'detail');
