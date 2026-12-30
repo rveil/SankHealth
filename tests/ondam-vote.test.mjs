@@ -71,7 +71,7 @@ test('exports : onglet « ONDAM voté » et colonnes des nœuds en vue ONDAM ; J
     const v = ondamVote(donnees, String(l[0]), l[1]);
     assert.equal(l[iV], v.initial.valeur); assert.equal(l[iR], v.rectifie.valeur);
   }
-  const noeuds = feuilles.find(f => f.nom === 'Nœuds').lignes;
+  const noeuds = feuilles.find(f => f.nom === 'Blocs').lignes;
   const jV = noeuds[0].indexOf('ONDAM voté (Md€)');
   assert.ok(jV > 0);
   const secu = noeuds.find(l => l[0] === 'secu'), med = noeuds.find(l => l[0] === 'agg_med'), fir = noeuds.find(l => l[0] === 'fir');

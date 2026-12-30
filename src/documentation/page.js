@@ -7,6 +7,7 @@ import { assemblerSourcesMethodes, valeursDocumentation } from '../sources-metho
 import { rendreDecompte, rendreRegistre, rendreDerivees, rendreNonControlees, rendreLimites, rendreVerifications, rendreEcarts } from './rendu.js';
 import { assemblerEcarts } from '../ecarts.js';
 import { citer } from './citation.js';
+import { definirContexteExport } from '../interface/export-fichiers.js';
 import { construireSommaire, reconstruireSommaire, ouvrirDetails } from './sommaire.js';
 import { rendreOngletChiffres, rendreSyntheseOnglets, installerOnglets, chapitresEnOnglets, brancherRechercheOnglets } from './sources-onglets.js';
 import { ONGLETS_CHIFFRES } from '../sources-methodes.js';
@@ -107,6 +108,8 @@ function remplir(id, contenu) {
 let rechercheGlossaire = null;
 try {
   const donnees = await chargerDonnees(lireParHttp());
+  // exports des tableaux de la page (version 0.98)
+  definirContexteExport(() => ({ donnees, contexte: (document.querySelector('h1') || {}).textContent || '' }));
   const valeurs = valeursDocumentation(donnees, fmt);
   valeurs['mise-a-jour-longue'] = dateLongue(donnees.site.mise_a_jour);
   valeurs.citation = citer(donnees.site);

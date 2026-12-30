@@ -12,6 +12,7 @@ import { largeurTexte } from '../contexte.js';
 import { volumesHospitaliers, fmtVolume, volumeNomme } from '../activite.js';
 import { fmtEntier, pctEcart } from '../format.js';
 import { gabarit } from '../donnees.js';
+import { col, points as pourcent } from '../export-tableau.js';
 
 const NB = '\u00a0';
 const pc = p => `${Math.round(100 * p)}${NB}%`;
@@ -66,7 +67,8 @@ function Parts({ v, textes }) {
   const absentes = v.absentes.length ? ' ' + gabarit(textes.absentes, { activites: v.absentes.map(a => a.libelle).join(', '), annee: v.annee }) : '';
   return html`<${Figure} id=${id} classe="hf-g-activite" titre=${gabarit(textes.titre, message)} statut=${v.statut} lecture=${gabarit(textes.lecture, message)}
     avant=${legende(v)} dessin=${dessin} note=${`${u.titre}. ${u.description}${absentes}${ruptures(v)}`}
-    tableau=${{ entetes: [u.libelle, ...v.categories.map(c => c.libelle), 'Total'], lignes: v.activites.map(a => [a.libelle, ...a.parts.map(p => `${fmtEntier(p.valeur)} (${pc(p.part)})`), fmtEntier(a.total)]) }} />`;
+    tableau=${{ entetes: [u.libelle, ...v.categories.map(c => c.libelle), 'Total'], lignes: v.activites.map(a => [a.libelle, ...a.parts.map(p => `${fmtEntier(p.valeur)} (${pc(p.part)})`), fmtEntier(a.total)]) }}
+    donnees=${{ sources: [v.source], colonnes: [col('annee', 'Année'), col('activite', 'Activité'), col('categorie', 'Catégorie'), col('volume', u.libelle), col('part', 'Part de l’activité', '%')], lignes: v.activites.flatMap(a => [...a.parts.map(p => [v.annee, a.libelle, v.categories.find(c => c.id === p.id).libelle, p.valeur, pourcent(p.part)]), [v.annee, a.libelle, 'Total', a.total, 100]]) }} />`;
 }
 
 // Évolution : un petit graphique par activité, axe depuis zéro propre à chacun, une ligne par secteur tarifaire,
@@ -108,5 +110,6 @@ function Evolutions({ v, textes }) {
   const lignes = v.activites.flatMap(a => a.series.map(s => [`${a.libelle}, ${v.tarifs.find(t => t.id === s.id).libelle}`, ...v.annees.map(an => { const p = s.points.find(q => q.annee === an); return p ? fmtEntier(p.valeur) : '—'; })]));
   return html`<${Figure} id=${id} classe="hf-g-activite hf-g-courbes" titre=${gabarit(textes.evolution_titre, { debut: v.annees[0], fin: v.annees[v.annees.length - 1] })} statut=${v.statut} lecture=${textes.evolution_lecture}
     avant=${html`<ul class="hf-graphique-legende" aria-hidden="true">${v.tarifs.map(t => html`<li key=${t.id}><span class="pastille" style=${{ background: t.couleur }}></span>${t.libelle}</li>`)}</ul>`}
-    dessin=${dessin} note=${ruptures(v).trim() || null} tableau=${{ entetes: [u.libelle, ...v.annees.map(String)], lignes }} />`;
+    dessin=${dessin} note=${ruptures(v).trim() || null} tableau=${{ entetes: [u.libelle, ...v.annees.map(String)], lignes }}
+    donnees=${{ sources: [v.source], colonnes: [col('annee', 'Année'), col('activite', 'Activité'), col('secteur', 'Secteur tarifaire'), col('volume', u.libelle)], lignes: v.activites.flatMap(a => a.series.flatMap(s => s.points.map(p => [p.annee, a.libelle, v.tarifs.find(t => t.id === s.id).libelle, p.valeur]))) }} />`;
 }

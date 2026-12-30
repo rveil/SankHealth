@@ -477,6 +477,7 @@ test('navigateur : onglet « Effectifs » à 1440 et 390 px, absent sans source,
         await page.goto(env.adresse + `?annee=2024&entite=${id}`);
         await page.waitForSelector('#hf-panneau-fiche');
         await page.evaluate(() => { window.__impressions = 0; window.print = () => { window.__impressions++; }; });
+        await page.getByRole('button', { name: 'Agrandir la fiche' }).click();
         await page.getByRole('button', { name: 'Imprimer la fiche' }).click();
         await page.waitForFunction(() => window.__impressions === 1);
         await page.emulateMedia({ media: 'print' });

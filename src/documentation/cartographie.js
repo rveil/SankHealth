@@ -14,6 +14,8 @@ import { FICHIERS_CHIFFRES, decrireChemin, anneesDe, ongletDe, organismeCourt, v
 import { listerEnregistrements } from '../donnees.js';
 import { sourcesDesEcarts } from '../ecarts.js';
 import { LIBELLES_STATUT, STATUTS } from '../statut.js';
+import { col } from '../export-tableau.js';
+import { boutonTelecharger } from './telecharger.js';
 
 // Vues du site (colonne de droite du diagramme de flux) : les onglets de
 // « Sources et méthodes », plus les pages et textes qui citent une source sans en lire de chiffre.
@@ -265,6 +267,9 @@ export function rendreTableau(c) {
       el('label', { for: 'carto-producteur' }, 'Producteur'), prod,
       el('label', { for: 'carto-vue' }, 'Vue'), vue),
     compte,
+    // les sources affichées, filtres compris
+    boutonTelecharger(() => ({ id: 'sources-et-emplacements', titre: 'Sources du registre utilisées par le site', colonnes: [col('identifiant', 'Identifiant'), col('producteur', 'Producteur'), col('source', 'Jeu de données'), col('edition', 'Édition'), col('annees', 'Années'), col('chiffres', 'Chiffres'), ...STATUTS.map(k => col(k, LIBELLES_STATUT[k])), col('verifies', 'Vérifie'), col('emplacements', 'Où elle sert'), col('adresse', 'Adresse')],
+      lignes: c.utilisees.filter((x, i) => !lignes[i].hidden).map(x => [x.id, x.producteur, x.titre, x.edition || '', annees(x.annees), x.chiffres || 0, ...STATUTS.map(k => x.parStatut[k] || 0), x.verifies || 0, x.emplacements.map(e => e.libelle).join(' | '), x.url || '']) }), { nom: 'Sources et emplacements' }),
     el('div', { class: 'defile', tabindex: '0', role: 'region', 'aria-label': 'Cartographie des sources' }, el('table', {},
       el('caption', {}, 'Sources du registre utilisées par le site'),
       el('thead', {}, el('tr', {}, ['Producteur', 'Jeu de données', 'Années', 'Chiffres et statut', 'Où elle sert'].map(h => el('th', { scope: 'col' }, h)))),
@@ -339,5 +344,6 @@ export function rendreFlux(c) {
     for (const ev of ['mouseenter', 'focus']) g.addEventListener(ev, () => surligner(g.dataset.producteur));
     for (const ev of ['mouseleave', 'blur']) g.addEventListener(ev, () => surligner(null));
   }
-  return el('div', { class: 'defile carto-flux-cadre' }, svg);
+  const cadre = el('div', { class: 'defile carto-flux-cadre' }, svg);
+  return el('div', { class: 'avec-telecharger' }, boutonTelecharger(() => ({ id: 'donnees-producteurs-vues', titre: 'Des producteurs aux vues du site', note: 'Nombre de chiffres lus ou vérifiés et de citations ; l’épaisseur des flux en est la racine carrée.', sansTitre: true, colonnes: [col('producteur', 'Producteur'), col('vue', 'Vue du site'), col('nombre', 'Chiffres et citations')], lignes: tries.map(l => [l.g, libelleVue(l.v), l.n]) }), { nom: 'Des producteurs aux vues du site', zone: cadre }), cadre);
 }

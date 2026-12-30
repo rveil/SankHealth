@@ -9,12 +9,14 @@
 import { Component } from 'preact';
 import { PART_DE as PART_ETABLISSEMENTS } from '../etablissements-vue.js';
 import { html } from './html.js';
+import { Exporter } from './exporter.js';
+import { col, MD, montant, points } from '../export-tableau.js';
 import { Fenetre } from './fenetre.js';
 import { Puce } from './volets.js';
 import { fmt, pct } from '../format.js';
 import { indexDesEntites, rechercher, TYPES } from '../index-entites.js';
 import { COLONNES, contenuColonne } from '../arborescences.js';
-import { Arbre, titreColonne, phraseNiveaux, estArbre } from './arborescence.js';
+import { Arbre, titreColonne, phraseNiveaux, estArbre, donneesArbre } from './arborescence.js';
 import { md } from './organismes.js';
 import { dePerimetre } from './fiche.js';
 import { questions, parcoursGuides, allerEtape, etapeDeLaDemo, fenetreFlottante, variables } from './parcours.js';
@@ -152,7 +154,7 @@ export class Explorer extends Component {
     const flux = fluxAuDessus(M, S.year, S.perimetre, seuil), MAX = 40;
     const lib = M.PERIMETRES[S.perimetre].libelle;
     return html`<section key="flux" class="hf-explorer-section" aria-labelledby="hf-ex-flux">
-      <h3 id="hf-ex-flux">Flux d’au moins ${fmt(seuil)}</h3>
+      <div class="hf-titre-export"><h3 id="hf-ex-flux">Flux d’au moins ${fmt(seuil)}</h3>${flux.length ? html`<${Exporter} nom="Liste des flux" t=${() => ({ id: 'flux', fichier: `${S.perimetre} ${S.year} ${seuil}`, titre: `Flux d’au moins ${fmt(seuil)}, ${lib} ${S.year}`, colonnes: [col('origine', 'Origine'), col('destination', 'Destination'), col('montant', 'Montant', MD), col('part', 'Part de la vue', '%')], lignes: flux.map(f => [f.libelleA, f.libelleB, montant(f.valeur), points(f.part)]) })} />` : null}</div>
       <p class="hf-perspective-note" role="status">${flux.length
         ? `${flux.length} flux ${flux.length > 1 ? 'atteignent' : 'atteint'} ce montant en ${S.year}, périmètre ${lib}${flux.length > MAX ? ` ; les ${MAX} plus gros sont listés` : ''}. Choisissez un bloc pour le sélectionner : ses flux, celui-ci compris, sont mis en avant.`
         : `Aucun flux n’atteint ce montant en ${S.year}, périmètre ${lib}.`}</p>
@@ -228,11 +230,12 @@ export class Explorer extends Component {
     const libellePuce = a => (a.id === 'offreurs' && !['csbm', 'professions'].includes(S.perimetre) ? 'Postes' : a.libelle);
     const titre = a => (a.colonne ? titreColonne(COLONNES.find(c => c.id === a.id), S.perimetre) : (TYPES.find(t => t.id === a.id) || {}).libelle);
     const a = ARBRES.find(x => x.id === choisi) || ARBRES[1];
-    let corps;
+    let corps, groupesExport = [];
     if (a.colonne) {
       const c = COLONNES.find(x => x.id === a.id);
       const contenu = S.perimetre === 'pathologies' || S.perimetre === 'etablissements' ? { vide: `La vue ${M.PERIMETRES[S.perimetre].libelle} n’a pas cette colonne : son arbre est sous la puce « ${M.PERIMETRES[S.perimetre].libelle} ».`, groupes: [], niveaux: [] } : contenuColonne(M, S, c.id);
       const arbre = estArbre(c), niveaux = arbre && !contenu.vide ? phraseNiveaux(contenu) : null;
+      groupesExport = contenu.groupes.filter(g => g.noeuds.length);
       corps = [
         niveaux ? html`<p class="hf-colonne-niveaux">${niveaux}</p>` : null,
         contenu.intro && !contenu.vide ? html`<p class="hf-perspective-note">${contenu.intro}</p>` : null,
@@ -243,6 +246,7 @@ export class Explorer extends Component {
           <${Arbre} noeuds=${g.noeuds} ouvrir=${n => app.ouvrirBloc(n.etat, n.id)} libelle=${g.titre || titre(a)} arbre=${arbre} />
         </div>`)];
     } else {
+      groupesExport = [{ titre: null, noeuds: arbreDepuisIndex(parType(a.id)) }];
       corps = [
         a.id === 'professions' ? html`<p class="hf-perspective-note">Exercice libéral et centres de santé : les professionnels salariés des établissements figurent dans les salaires hospitaliers (destinations).</p>` : null,
         html`<${Arbre} noeuds=${arbreDepuisIndex(parType(a.id))} ouvrir=${parIndex} libelle=${titre(a)} />`];
@@ -253,7 +257,7 @@ export class Explorer extends Component {
       </div>`,
       html`<p key="note" class="hf-perspective-note">Montants de l’année ${S.year}, périmètre ${M.PERIMETRES[S.perimetre].libelle}, comme dans les fenêtres « i » des titres de colonnes. Un clic ouvre le bloc dans le diagramme, sa fiche ouverte. La recherche couvre toutes les entités.</p>`,
       html`<section key=${'arbre-' + a.id} class="hf-explorer-section" aria-labelledby="hf-ex-arbre">
-        <h3 id="hf-ex-arbre">${titre(a)}</h3>${corps}</section>`,
+        <div class="hf-titre-export"><h3 id="hf-ex-arbre">${titre(a)}</h3>${groupesExport.length ? html`<${Exporter} nom=${`Arborescence, ${titre(a)}`} t=${donneesArbre(a.id, titre(a), groupesExport)} />` : null}</div>${corps}</section>`,
     ];
   }
 

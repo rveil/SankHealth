@@ -255,7 +255,7 @@ test('navigation : gestes au doigt (téléphone)', { skip: SAUT, timeout: 120000
     if (await fiche.locator('.corps').isHidden()) await page.getByRole('button', { name: 'Déplier la fiche' }).tap();
     await fiche.locator('.corps').waitFor();
     assert.equal(await fiche.getByRole('button', { name: /^Retour à la vue précédente/ }).count(), 0);
-    const r = await fiche.getByRole('button', { name: 'Imprimer la fiche' }).boundingBox();
+    const r = await fiche.getByRole('button', { name: 'Agrandir la fiche' }).boundingBox();
     assert.ok(r.width >= 40 && r.height >= 40, `cible tactile (${r.width} × ${r.height})`);
     assert.ok(r.x >= 0 && r.x + r.width <= page.viewportSize().width, 'dans l’écran');
     await page.goBack();

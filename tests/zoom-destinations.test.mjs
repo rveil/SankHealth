@@ -83,7 +83,7 @@ test('comparaison d’années et export : les destinations du zoom y figurent', 
     assert.ok(c.noeuds[id].ref > 0, `${id} : montant de référence`);
   }
   const lignes = lignesCsv({ graphe: g, modele: M, donnees, annee: 2024, perimetre: 'csbm', comparaison: c });
-  const ids = lignes.filter(l => l[0] === 'Nœud').map(l => l[1]);
+  const ids = lignes.filter(l => l[0] === 'Bloc').map(l => l[1]);
   for (const id of ['cot_employeurs', 'impots_production']) assert.ok(ids.includes(id), `export : ${id}`);
   assert.ok(!ids.includes('agg_prelev'));
 });

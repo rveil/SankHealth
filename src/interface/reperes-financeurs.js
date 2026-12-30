@@ -4,6 +4,8 @@
 // rapprochement des honoraires des spécialistes (onglet Détail de la fiche).
 
 import { html } from './html.js';
+import { TitreExport } from './exporter.js';
+import { col, MD, montant } from '../export-tableau.js';
 import { fmt, fmtEcart } from '../format.js';
 import { LIBELLES_STATUT } from '../statut.js';
 import { EncartChamp } from './encart-champ.js';
@@ -18,7 +20,7 @@ export function RacParPoste({ r, sources, categories = ['ensemble', 'D1', 'D5', 
   const cats = categories.filter(c => r.categories.includes(c));
   const nom = c => (c === 'ensemble' ? 'Ensemble' : c);
   return html`<div class="hf-rac-par-poste" data-bloc="rac-par-poste">
-    <div class="rubrique">Reste à charge après complémentaire, par poste (${r.annee})</div>
+    <${TitreExport} t=${() => ({ id: 'reste-a-charge-par-poste', titre: `Reste à charge après complémentaire, par poste (${r.annee})`, statut: r.statut, sources: [r.source], colonnes: [col('poste', 'Poste'), ...r.categories.map(c => col(c, nom(c), '€ par personne'))], lignes: [...r.postes.map(p => [p.libelle, ...r.categories.map(c => p.valeurs[c])]), ['Total', ...r.categories.map(c => r.total[c])]] })} nom="Reste à charge par poste">Reste à charge après complémentaire, par poste (${r.annee})<//>
     ${r.encart ? html`<${EncartChamp} encarts=${[r.encart]} />` : null}
     <div class="hf-graphique-tableau" tabindex="0" role="region" aria-label="Reste à charge après complémentaire, par poste et niveau de vie"><table class="hf-reperes-table">
       <caption class="hf-invisible">Reste à charge après complémentaire par poste de soins et dixième de niveau de vie, euros par personne, ${r.annee}</caption>
@@ -36,7 +38,7 @@ export function RapprochementSpecialistes({ r, sources }) {
   if (!r) return null;
   // à l’écran seulement : l’impression de la fiche des spécialistes tient en trois pages
   return html`<div class="hf-rapprochement hf-impression-masque" data-bloc="rapprochement-specialistes">
-    <div class="rubrique">Honoraires de l’Assurance Maladie et comptes de la santé (${r.annee})</div>
+    <${TitreExport} t=${() => ({ id: 'rapprochement-honoraires', titre: `Honoraires de l’Assurance Maladie et comptes de la santé (${r.annee})`, statut: r.statut, sources: r.sources, note: r.methode, colonnes: [col('ligne', 'Ligne'), col('montant', 'Montant', MD)], lignes: r.lignes.map(l => [l.libelle, montant(l.valeur)]) })} nom="Rapprochement des honoraires">Honoraires de l’Assurance Maladie et comptes de la santé (${r.annee})<//>
     <table class="hf-reperes-table">
       <caption class="hf-invisible">Rapprochement des honoraires des médecins spécialistes, ${r.annee}</caption>
       <thead><tr><th scope="col">Ligne</th><th scope="col" class="hf-num">Montant</th></tr></thead>

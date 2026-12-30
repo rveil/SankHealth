@@ -144,7 +144,7 @@ test('perspective : série des années publiées seulement (2025 non publiée), 
 test('exports : CSV et classeur de la vue (colonnes et années de la cartographie), JSON complet, légende, sources', () => {
   const g = grapheDeLaVue(modele, { ...E, year: 2024 }).graphe;
   const csv = lignesCsv({ graphe: g, modele, donnees, annee: 2024, perimetre: 'pathologies' });
-  const noeuds = csv.filter(l => l[0] === 'Nœud'), flux = csv.filter(l => l[0] === 'Flux');
+  const noeuds = csv.filter(l => l[0] === 'Bloc'), flux = csv.filter(l => l[0] === 'Flux');
   assert.equal(noeuds.length, Object.keys(g.nodes).length);
   assert.equal(flux.length, g.links.length, 'tous les flux, aval compris');
   assert.deepEqual([...new Set(noeuds.map(l => l[3]))], ['Groupes de pathologies', 'Grands postes', 'Postes']);

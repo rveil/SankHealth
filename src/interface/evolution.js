@@ -9,6 +9,8 @@ import { html } from './html.js';
 import { fmt, fmtEcart, pctEcart, pct } from '../format.js';
 import { LIBELLES_STATUT } from '../statut.js';
 import { ajusterPeriode } from '../evolution.js';
+import { TitreExport } from './exporter.js';
+import { col, points } from '../export-tableau.js';
 
 const pastille = statut => statut ? html`<span class=${'hf-statut ' + statut}>${LIBELLES_STATUT[statut]}</span>` : null;
 // Taux avec sa valeur exacte (deux décimales) au survol.
@@ -57,8 +59,11 @@ export function PrixVolume({ e, app }) {
   const sources = app.props.donnees.sources;
   const src = sources.sources[pv.source];
   const p = pv.periode;
+  const T = ['valeur', 'volume', 'prix'];
+  const tableau = () => ({ id: 'prix-volume', titre: `Prix et volume, poste de la DREES « ${pv.libelle} »`, statut: pv.prov.statut, sources: [pv.source], note: pv.champ, colonnes: [col('periode', 'Période'), col('valeur', 'Valeur', '%'), col('volume', 'Volume', '%'), col('prix', 'Prix', '%')],
+    lignes: [...pv.parAnnee.map(r => [String(r.annee), ...T.map(k => points(r[k]))]), ...(p ? [[`${p.de}-${p.a}`, ...T.map(k => points(p[k]))], [`${p.de}-${p.a}, par an`, ...T.map(k => points(p[k + 'ParAn']))]] : [])] });
   return html`<div class="hf-prix-volume" data-bloc="prix-volume">
-    <div class="rubrique">Prix et volume</div>
+    <${TitreExport} t=${tableau} nom="Prix et volume">Prix et volume<//>
     <p class="hf-perspective-note">Poste de la DREES « ${pv.libelle} » : taux de croissance annuels publiés, en euros courants. ${pastille(pv.prov.statut)}
       Le taux de la valeur se décompose en celui du volume et celui du prix.</p>
     ${pv.champ ? html`<p class="ecart hf-ecart-champ"><strong>Champ du poste.</strong> ${pv.champ}${pv.montants ? ` En ${pv.montants.annee} : ${fmt(pv.montants.poste)} pour le poste, ${fmt(pv.montants.noeud)} pour ce bloc.` : ''}
@@ -93,9 +98,10 @@ export function StructureFinancement({ s, app }) {
   const T = app.props.donnees.textes.structure_financement || {};
   const sources = app.props.donnees.sources.sources;
   const annee = app.state.year;
+  const tableau = () => ({ id: 'structure-financement', titre: T.titre || 'Structure du financement', statut: s.statut, sources: s.sources, colonnes: [col('annee', 'Année'), ...s.lignes.map(l => col(l.id, l.libelle, '%'))], lignes: s.annees.map(a => [a, ...s.lignes.map(l => points(l.parts[a]))]) });
   // à l'écran seulement : l'impression de la fiche tient en trois pages (parts de l'année dans « Essentiel »)
   return html`<div class="hf-structure-financement hf-impression-masque" data-bloc="structure-financement">
-    <div class="rubrique">${T.titre || 'Structure du financement'}</div>
+    <${TitreExport} t=${tableau} nom=${T.titre || 'Structure du financement'}>${T.titre || 'Structure du financement'}<//>
     <table class="hf-reperes-table">
       <caption class="hf-invisible">Part de chaque financeur dans le financement du bloc, par année</caption>
       <thead><tr><th scope="col">Année</th>${s.lignes.map(l => html`<th scope="col"><span class="flux-point" style=${{ background: l.couleur }}></span> ${l.libelle}</th>`)}</tr></thead>

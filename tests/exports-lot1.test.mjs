@@ -31,7 +31,7 @@ test('classeur : onglets, totaux égaux au graphe, pour chaque périmètre et an
     // vue ONDAM (version 0.65.0) : un onglet « ONDAM voté » en plus
     assert.deepEqual(feuilles.map(f => f.nom), perimetre === 'ondam' ? [...NOMS_FEUILLES, 'ONDAM voté'] : NOMS_FEUILLES);
     for (const f of feuilles) for (const l of f.lignes) assert.equal(l.length, f.lignes[0].length, `${cas} ${f.nom} : lignes de même largeur`);
-    const noeuds = feuilleDe(feuilles, 'Nœuds'), flux = feuilleDe(feuilles, 'Flux'), series = feuilleDe(feuilles, 'Séries');
+    const noeuds = feuilleDe(feuilles, 'Blocs'), flux = feuilleDe(feuilles, 'Flux'), series = feuilleDe(feuilles, 'Séries');
     // montants : des nombres, pas des textes
     for (const l of noeuds.slice(1)) assert.equal(typeof l[3], 'number', `${cas} ${l[0]}`);
     // financeurs = total du graphe ; flux issus des financeurs = total
@@ -73,7 +73,7 @@ test('classeur : sources, écarts, Lisez-moi et comparaison', () => {
   }
   const total = lm.find(l => l[0] === 'Total de la vue (Md€)')[1];
   assert.ok(Math.abs(total - graphe.total) < 1e-6);
-  const noeuds = feuilleDe(feuilles, 'Nœuds');
+  const noeuds = feuilleDe(feuilles, 'Blocs');
   assert.ok(noeuds[0].includes('Montant 2023 (Md€)') && noeuds[0].length === 15, 'colonnes de comparaison');
   assert.deepEqual(noeuds[0].slice(12), ['Écart à la référence (points, croissance de l’ensemble)', 'Écart annuel moyen à la référence (points par an)', 'Classe de couleur']);
   const flux = feuilleDe(feuilles, 'Flux');
@@ -93,7 +93,7 @@ test('classeur : écriture .xlsx et relecture, onglets et montants', () => {
   for (const { nom, lignes } of feuilles) XLSX.utils.book_append_sheet(classeur, XLSX.utils.aoa_to_sheet(lignes), nom);
   const relu = XLSX.read(XLSX.write(classeur, { bookType: 'xlsx', type: 'buffer' }), { type: 'buffer' });
   assert.deepEqual(relu.SheetNames, NOMS_FEUILLES);
-  const noeuds = XLSX.utils.sheet_to_json(relu.Sheets['Nœuds']);
+  const noeuds = XLSX.utils.sheet_to_json(relu.Sheets['Blocs']);
   const fin = noeuds.filter(n => n['Colonne'] === 'Financeurs' && !n['Identifiant'].startsWith('ecart')).reduce((s, n) => s + n['Montant (Md€)'], 0);
   assert.ok(Math.abs(fin - graphe.total) < 0.01);
 });
@@ -263,7 +263,7 @@ test('classeur Excel dans le navigateur : bibliothèque chargée au clic, onglet
     assert.deepEqual(journal.horsOrigine, [], 'aucune requête hors du site');
     const relu = XLSX.read(fs.readFileSync(await d.path()), { type: 'buffer' });
     assert.deepEqual(relu.SheetNames, NOMS_FEUILLES);
-    const noeuds = XLSX.utils.sheet_to_json(relu.Sheets['Nœuds']);
+    const noeuds = XLSX.utils.sheet_to_json(relu.Sheets['Blocs']);
     const fin = noeuds.filter(n => n['Colonne'] === 'Financeurs' && !n['Identifiant'].startsWith('ecart')).reduce((s, n) => s + n['Montant (Md€)'], 0);
     const indicateur = await page.locator('.hf-indicateur', { hasText: 'CSBM' }).locator('.valeur').textContent();
     assert.equal(Math.round(fin), Number(indicateur.replace(/\D/g, '')), 'total du classeur = indicateur');
@@ -405,7 +405,8 @@ test('impression : feuille de style de la vue et de la fiche, sans débordement,
       await page.goto(env.adresse + '?entite=pharmacies');
       await page.waitForSelector('#hf-panneau-fiche');
       await page.evaluate(() => { window.__impressions = 0; window.print = () => { window.__impressions++; }; });
-      await page.getByRole('button', { name: 'Imprimer la fiche' }).click();
+      await page.getByRole('button', { name: 'Agrandir la fiche' }).click();
+        await page.getByRole('button', { name: 'Imprimer la fiche' }).click();
       await page.waitForFunction(() => window.__impressions === 1);
       await page.emulateMedia({ media: 'print' });
       await page.setViewportSize({ width: 700, height: 1000 }); // A4 portrait

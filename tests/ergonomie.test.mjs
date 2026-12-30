@@ -353,7 +353,8 @@ test('Essentiel : financement en barre empilée à 100 % ; « Ce que finance ce 
     await page.goto(env.adresse + '?entite=agg_med&detail=off');
     await page.waitForSelector('#hf-panneau-fiche [data-parts="financement"]');
     assert.equal(await page.locator('#hf-panneau-fiche [data-parts="finance"]').count(), 0);
-    // espacement : un seul jeton entre les sections, dans tous les onglets
+    // espacement : un seul jeton entre les sections, dans tous les onglets ; rien sous un titre, seul ou avec son
+    // bouton « Télécharger » (version 0.98.0)
     for (const onglet of ['essentiel', 'evolution', 'detail', 'effectifs']) {
       const b = page.locator(`#hf-panneau-fiche [data-onglet="${onglet}"]`);
       if (!(await b.count())) continue;
@@ -361,7 +362,7 @@ test('Essentiel : financement en barre empilée à 100 % ; « Ce que finance ce 
       const ecarts = await page.evaluate(o => {
         const p = document.querySelector(`[data-onglet-panneau="${o}"]`), jeton = parseFloat(getComputedStyle(p).getPropertyValue('--espace-section'));
         const enfants = [...p.children].filter(e => e.offsetParent && !e.matches('.rubrique, .a-valider, .hf-onglet-titre-impression'));
-        return { jeton, marges: enfants.slice(1).filter(e => !(e.previousElementSibling && e.previousElementSibling.matches('.rubrique, .hf-onglet-titre-impression'))).map(e => parseFloat(getComputedStyle(e).marginTop)) };
+        return { jeton, marges: enfants.slice(1).filter(e => !(e.previousElementSibling && e.previousElementSibling.matches('.rubrique, .hf-titre-export, .hf-onglet-titre-impression'))).map(e => parseFloat(getComputedStyle(e).marginTop)) };
       }, onglet);
       assert.ok(ecarts.jeton >= 20, `${onglet} : jeton d’espacement`);
       assert.ok(ecarts.marges.every(m => m === ecarts.jeton), `${onglet} : marges ${ecarts.marges}`);

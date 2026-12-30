@@ -369,7 +369,7 @@ test('comparaison d’années et export : les nœuds des secteurs y figurent, so
   const c = comparer(M, g, e, e.comparer);
   for (const id of ['mg_hors_mep@s2o', 'mg_mep@s2o']) assert.ok(c.noeuds[id] && c.noeuds[id].ref > 0, `comparaison : ${id}`);
   const lignes = lignesCsv({ graphe: g, modele: M, donnees, annee: 2025, perimetre: 'csbm', comparaison: c });
-  const noeuds = lignes.filter(l => l[0] === 'Nœud');
+  const noeuds = lignes.filter(l => l[0] === 'Bloc');
   const l = noeuds.find(x => x[1] === 'mg_mep@s2o');
   assert.ok(l, 'export : nœud d’un secteur');
   assert.ok(l.includes('Médecins généralistes à expertise particulière (MEP, exclusifs ou non) — Secteur 2 Optam'), 'libellé : bloc et secteur');

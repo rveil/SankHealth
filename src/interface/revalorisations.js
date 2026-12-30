@@ -3,6 +3,8 @@
 // source ; garde-fous lus dans data/textes.json (« revalorisations »).
 
 import { html } from './html.js';
+import { TitreExport } from './exporter.js';
+import { col, statutLisible } from '../export-tableau.js';
 import { tarifs, dateCourte } from '../revalorisations.js';
 
 export function Revalorisations({ mesures, textes, sources }) {
@@ -10,7 +12,7 @@ export function Revalorisations({ mesures, textes, sources }) {
   const T = textes || {};
   const S = (sources && sources.sources) || {};
   return html`<section class="hf-revalorisations" aria-labelledby="hf-revalorisations-titre">
-    <div class="rubrique" id="hf-revalorisations-titre">Revalorisations tarifaires</div>
+    <${TitreExport} id="hf-revalorisations-titre" nom="Revalorisations tarifaires" t=${() => ({ id: 'revalorisations', titre: 'Revalorisations tarifaires', sources: mesures.map(m => m.tarif.source), note: T.garde_fou, colonnes: [col('date_effet', 'Date d’effet'), col('acte', 'Acte ou forfait'), col('profession', 'Profession'), col('ancien', 'Ancien tarif'), col('nouveau', 'Nouveau tarif'), col('unite', 'Unité'), col('texte', 'Texte'), col('statut', 'Statut')], lignes: mesures.map(m => [m.date_effet, m.acte, m.profession || '', (m.tarif.valeurs || {}).ancien, (m.tarif.valeurs || {}).nouveau, m.tarif.unite, m.texte, statutLisible(m.tarif.statut)]) })}>Revalorisations tarifaires<//>
     <ul class="hf-revalorisations-liste">
       ${mesures.map(m => {
         const src = S[m.tarif.source] || {};

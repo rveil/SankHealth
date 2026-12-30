@@ -306,7 +306,7 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
   .hf-root.avec-fiche.fiche-repliee { padding-bottom: 92px; }
   /* version 0.78.0 : la carte de lecture reste en bas ; la page garde de quoi faire défiler le groupe flottant au-dessus d'elle */
   .hf-root.avec-parcours.avec-fiche.fiche-repliee { padding-bottom: 30vh; }
-  .hf-panneau.repliee .corps, .hf-panneau.repliee .hf-imprimer-fiche, .hf-panneau.repliee .hf-fiche-onglets, .hf-panneau.repliee .chiffres > div + div,
+  .hf-panneau.repliee .corps, .hf-panneau.repliee .hf-agrandir-fiche, .hf-panneau.repliee .hf-fiche-onglets, .hf-panneau.repliee .chiffres > div + div,
   .hf-panneau.repliee .chiffre-libelle, .hf-panneau.repliee .chiffre-fourchette, .hf-panneau.repliee .nature .type { display: none; }
   .hf-panneau.repliee { overflow: hidden; }
   .hf-panneau.repliee .tete { padding: 8px 12px 8px 16px; border-bottom: 0; cursor: pointer;
@@ -407,14 +407,15 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-parts-legende .valeur { color: var(--muted); text-align: right; }
 .hf-parts-zoom { margin-top: 8px; padding: 4px 0; font-size: 13px; }
 /* espacement des sections des fiches : un seul jeton, dans tous les onglets */
-.hf-panneau { --espace-section: 22px; }
+.hf-panneau, .hf-fiche-agrandie { --espace-section: 22px; }
 /* impression de la fiche : le même jeton, resserré (la fiche tient sur trois pages) */
 .hf-root.impression-fiche .hf-panneau { --espace-section: 8px; }
-.hf-root .hf-panneau .hf-onglet-panneau > * { margin-top: 0; margin-bottom: 0; }
-.hf-root .hf-panneau .hf-onglet-panneau > * + * { margin-top: var(--espace-section); }
-.hf-root .hf-panneau .hf-onglet-panneau > .rubrique { margin-bottom: 7px; }
-.hf-root .hf-panneau .hf-onglet-panneau > :is(.rubrique, .hf-onglet-titre-impression) + * { margin-top: 0; }
-.hf-root .hf-panneau .hf-onglet-panneau > .a-valider { margin-top: 6px; }
+.hf-root :is(.hf-panneau, .hf-fiche-agrandie) .hf-onglet-panneau > * { margin-top: 0; margin-bottom: 0; }
+.hf-root :is(.hf-panneau, .hf-fiche-agrandie) .hf-onglet-panneau > * + * { margin-top: var(--espace-section); }
+.hf-root :is(.hf-panneau, .hf-fiche-agrandie) .hf-onglet-panneau > .rubrique, .hf-root :is(.hf-panneau, .hf-fiche-agrandie) .hf-onglet-panneau > .hf-titre-export { margin-bottom: 7px; }
+.hf-root :is(.hf-panneau, .hf-fiche-agrandie) .hf-onglet-panneau > .hf-titre-export + * { margin-top: 0; }
+.hf-root :is(.hf-panneau, .hf-fiche-agrandie) .hf-onglet-panneau > :is(.rubrique, .hf-onglet-titre-impression) + * { margin-top: 0; }
+.hf-root :is(.hf-panneau, .hf-fiche-agrandie) .hf-onglet-panneau > .a-valider { margin-top: 6px; }
 .hf-barre-fin { display: grid; grid-template-columns: minmax(8em, 1.3fr) 2fr auto; align-items: center; gap: 8px; font-size: 12.5px; padding: 3px 0; }
 .hf-barre-fin .jauge { height: 8px; background: var(--bg2); border-radius: 4px; overflow: hidden; }
 .hf-barre-fin .jauge span { display: block; height: 100%; }
@@ -636,14 +637,14 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-statut.estime { color: var(--estime); border-color: var(--estime); }
 .hf-statut.controle { color: var(--muted); border-color: var(--line); }
 .hf-fenetre h2 { font-family: 'Spectral', serif; font-weight: 700; font-size: 21px; margin: 6px 0 0; color: var(--ink); line-height: 1.15; }
-.hf-fermer, .hf-deplier, .hf-imprimer-fiche {
+.hf-fermer, .hf-deplier, .hf-imprimer-fiche, .hf-agrandir-fiche, .hf-telecharger-fiche {
   flex: none; width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--line); background: var(--bg2);
   color: var(--ink); font-size: 18px; cursor: pointer; line-height: 1;
 }
 /* boutons de la fiche : déplier (tablette et téléphone seulement), fermer */
 .hf-fiche-boutons { flex: none; display: flex; gap: 6px; }
 .hf-deplier { display: none; align-items: center; justify-content: center; font-size: 14px; }
-.hf-imprimer-fiche { display: inline-flex; align-items: center; justify-content: center; }
+.hf-imprimer-fiche, .hf-agrandir-fiche, .hf-telecharger-fiche { display: inline-flex; align-items: center; justify-content: center; }
 /* onglets de la fiche (version 0.71.0) : Essentiel, Évolution, Détail, Sources */
 .hf-fiche-onglets { display: flex; gap: 0; margin: 0 0 10px; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
 .hf-onglet { flex: 1 1 auto; font: inherit; font-size: 13px; font-weight: 600; padding: 7px 8px; min-height: 36px; border: 0; border-bottom: 3px solid transparent; white-space: nowrap; margin-bottom: -1px;
@@ -1284,7 +1285,7 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
   .hf-fenetre, .hf-fenetre.large { width: 100%; height: 100%; max-height: 100%; border-radius: 0; border: 0; }
   .hf-fenetre .tete { padding: 14px 16px 12px; }
   .hf-fenetre .corps { padding: 14px 16px 20px; }
-  .hf-fermer, .hf-fiche-boutons .hf-imprimer-fiche { width: 44px; height: 44px; }
+  .hf-fermer, .hf-fiche-boutons .hf-imprimer-fiche, .hf-fiche-boutons .hf-agrandir-fiche, .hf-fiche-boutons .hf-telecharger-fiche { width: 44px; height: 44px; }
   .hf-zoom .hf-outil { min-width: 40px; min-height: 36px; }
   .hf-pied .infos { margin-left: 0; }
 }
@@ -1572,7 +1573,7 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
    même encombrement que dans les autres styles, la barre d'outils tient sur une ligne), anneau de focus de 3 px */
 .hf-root[data-style="contraste"] .hf-outil, .hf-root[data-style="contraste"] .hf-puce,
 .hf-root[data-style="contraste"] .hf-filtre-bouton, .hf-root[data-style="contraste"] .hf-fermer,
-.hf-root[data-style="contraste"] .hf-deplier, .hf-root[data-style="contraste"] .hf-imprimer-fiche,
+.hf-root[data-style="contraste"] .hf-deplier, .hf-root[data-style="contraste"] .hf-imprimer-fiche, .hf-root[data-style="contraste"] .hf-agrandir-fiche, .hf-root[data-style="contraste"] .hf-telecharger-fiche,
 .hf-root[data-style="contraste"] select, .hf-root[data-style="contraste"] input { border: 1px solid #000000; box-shadow: inset 0 0 0 1px #000000; }
 .hf-root[data-style="contraste"] .hf-statut { border-width: 2px; }
 .hf-root[data-style="contraste"] :focus-visible { outline: 3px solid #000000; outline-offset: 2px; }
@@ -2411,3 +2412,36 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 :is(.hf-gestion, .hf-prevention) .hf-reperes-table :is(th:first-child, th[scope="row"]) { padding-left: 0; }
 :is(.hf-gestion, .hf-prevention) .hf-reperes-table .hf-num { text-align: right; color: var(--ink); }
 :is(.hf-gestion, .hf-prevention) .hf-reperes-table thead th { text-transform: none; letter-spacing: 0; }
+
+/* « Télécharger » de chaque graphique, courbe, carte et tableau (version 0.98) : icône au bout du titre, menu des
+   formats ; même présentation dans le menu « Télécharger » du diagramme */
+.hf-export { position: relative; display: inline-flex; flex: none; }
+.hf-export-bouton { width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 1px solid transparent; border-radius: 7px; background: none; color: var(--muted); cursor: pointer; }
+.hf-export-bouton:hover, .hf-export.ouvert > .hf-export-bouton { color: var(--ink); background: var(--bg2); border-color: var(--line); }
+.hf-export-bouton:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; color: var(--ink); }
+.hf-export-menu { position: absolute; right: 0; top: calc(100% + 4px); z-index: 30; display: flex; flex-direction: column; gap: 6px; padding: 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.18); text-transform: none; letter-spacing: 0; }
+.hf-export-ligne { display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+.hf-export-nom { flex: 1 1 auto; min-width: 62px; padding-right: 6px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.hf-export-ligne .hf-outil.hf-export-format, .hf-menu-liste .hf-export-ligne .hf-outil { flex: none; padding: 5px 9px; min-height: 28px; border-color: var(--line); background: var(--panel); text-align: center; }
+.hf-export-ligne .hf-outil.hf-export-format:hover:not(:disabled) { background: var(--bg2); border-color: var(--muted); }
+.hf-menu-liste .hf-export-ligne { padding: 3px 10px; }
+.hf-menu-liste .hf-export-ligne + .hf-outil { margin-top: 4px; border-top: 1px solid var(--line); border-radius: 0; }
+.hf-titre-export { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; }
+.hf-titre-export > :first-child { min-width: 0; margin: 0 !important; }
+.hf-graphique figcaption.avec-export, .hf-statuts figcaption.avec-export { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px 8px; margin-bottom: 8px; }
+figcaption.avec-export > .hf-graphique-titre { flex: 1 1 0; min-width: 0; }
+.hf-graphique-tableau > .hf-export, .hf-fiabilite > .hf-export { float: right; }
+.hf-fiabilite { position: relative; }
+.hf-fiabilite.deux > .hf-export { position: absolute; right: 0; top: -4px; float: none; }
+.hf-courbe-export { display: flex; align-items: flex-start; gap: 4px; }
+.hf-carte-territoire > .hf-export { margin-left: auto; order: 9; }
+@media (pointer: coarse) { .hf-export-bouton { width: 44px; height: 44px; } .hf-export-ligne .hf-outil.hf-export-format { min-height: 44px; min-width: 48px; } }
+@media print { .hf-export { display: none !important; } }
+/* fiche agrandie (version 0.98) : même cadre que les fenêtres « i » */
+.hf-fenetre.large.hf-fiche-agrandie { width: min(1080px, 100%); }
+.hf-voile > .hf-fiche-agrandie { height: 84vh; }
+.hf-fiche-agrandie .tete .hf-fiche-onglets { margin: 12px 0 -14px; border-bottom: 0; }
+.hf-fiche-agrandie .hf-onglet { flex: 0 0 auto; padding: 8px 16px; font-size: 14px; }
+.hf-fiche-agrandie .texte.replie { display: block; -webkit-line-clamp: none; line-clamp: none; overflow: visible; }
+.hf-fiche-agrandie .hf-lire-suite { display: none; }
+@media (max-width: 767px) { .hf-voile > .hf-fiche-agrandie { height: 100%; } .hf-fiche-agrandie .hf-onglet { padding: 8px 10px; } }

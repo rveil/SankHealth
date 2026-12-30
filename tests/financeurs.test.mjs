@@ -315,7 +315,7 @@ test('fenêtre « i », « Explorer », fiche, export CSV', () => {
   // export CSV de la vue zoomée : les composantes, leur statut
   const v = grapheDeLaVue(modele, { ...DEF, ...etatZoom(modele, DEF, 'amo_rs') });
   const lignes = lignesCsv({ graphe: v.graphe, modele, donnees, annee: DEF.year, perimetre: 'csbm' });
-  const sncf = lignes.find(l => l[0] === 'Nœud' && l[1] === 'amo_rs_sncf');
+  const sncf = lignes.find(l => l[0] === 'Bloc' && l[1] === 'amo_rs_sncf');
   assert.ok(sncf && sncf[3] === 'Financeurs' && sncf[10] === 'Estimé', JSON.stringify(sncf));
   assert.ok(lignes.some(l => l[0] === 'Flux' && l[1].startsWith('amo_rs_sncf>')));
 });

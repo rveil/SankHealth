@@ -2,6 +2,17 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.98.0 — 30 décembre 2026
+
+Fiche agrandie et données de chaque graphique (demandes de l’auteur).
+
+- **Fiche** : « Agrandir la fiche » remplace l’impression dans la fiche de droite et l’ouvre dans une fenêtre, comme celles des « i ». On y imprime la fiche et on télécharge tous ses tableaux d’un coup, en un classeur Excel (un onglet par tableau) ou en JSON. La fenêtre a son adresse, à partager.
+- **Exports** : chaque graphique, courbe, carte et tableau a son bouton « Télécharger », dans les fiches, les fenêtres « i », « Explorer », la cartographie de l’offre et les pages de documentation. Données en Excel, CSV ou JSON ; image PNG ou SVG quand il y a un dessin. Valeurs brutes et non arrondies, unité dans l’en-tête, statut, sources et adresse de la vue.
+- **Diagramme** : mêmes formats, dans le même ordre ; les données de la vue existent aussi en JSON. Dans le classeur, l’onglet « Nœuds » s’appelle « Blocs » et les pourcentages sont en points, comme dans le CSV.
+- Aucun montant ne change.
+- **Tests** : 1 064.
+- **À valider par l’auteur** : rien pour cette version. Voix des plans 9 et 10 de la vidéo à enregistrer.
+
 ## 0.97.1 — 30 décembre 2026
 
 Revue de cohérence : chaque page et chaque parcours relus face au site actuel (demande de l’auteur).

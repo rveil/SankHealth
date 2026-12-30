@@ -7,6 +7,8 @@
 
 import { Component } from 'preact';
 import { html } from './html.js';
+import { Exporter } from './exporter.js';
+import { col, MD, montant } from '../export-tableau.js';
 import { avecSigles } from './sigles.js';
 import { fiabilite, fiabiliteDuPerimetre, MAX_HYPOTHESES } from '../fiabilite.js';
 import { gabarit } from '../donnees.js';
@@ -51,6 +53,8 @@ export function Fiabilite({ app, perimetre = null, niveau = 3 }) {
   const f = perimetre ? fiabiliteDuPerimetre(modele, donnees, perimetre, annee) : fiabilite(modele, donnees, { ...app.state, year: annee });
   if (!f || !f.etapes.length) return null;
   return html`<section class=${'hf-fiabilite' + (f.etapes.length > 1 ? ' deux' : '')} data-fiabilite=${f.perimetre} aria-label=${donnees.textes.fiabilite.titre}>
+    <${Exporter} nom=${donnees.textes.fiabilite.titre} t=${() => ({ id: 'fiabilite-' + f.perimetre, titre: donnees.textes.fiabilite.titre, statut: 'calcule', note: 'Calcul du site, d’après le statut de chaque flux : part de chaque statut dans les montants de l’étape, en euros.', colonnes: [col('etape', 'Étape'), col('annee', 'Année'), col('statut', 'Statut'), col('montant', 'Montant', MD), col('part', 'Part', '%'), col('reserve', 'À savoir')],
+      lignes: f.etapes.flatMap(e => e.annees.flatMap(a => a.parts.map(p => [e.titre, a.annee, LIBELLES_STATUT[p.id], montant(p.valeur), a.total ? Math.round(1e4 * p.valeur / a.total) / 100 : null, a.reserve || '']))) })} />
     ${f.etapes.map(e => html`<${Etape} key=${e.id} app=${app} etape=${e} annee=${f.annee} titre=${'h' + niveau} />`)}
   </section>`;
 }

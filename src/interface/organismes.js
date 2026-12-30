@@ -11,6 +11,8 @@
 //     « source non consultée ».
 
 import { html } from './html.js';
+import { TitreExport, Exporter } from './exporter.js';
+import { col, MD, montant, points, statutLisible } from '../export-tableau.js';
 import { fmt, fmtPrecis, fmtEcart, pct, pctEcart } from '../format.js';
 import { LIBELLES_STATUT } from '../statut.js';
 import { LIBELLES_TYPE, PREFIXE_ORGANISME, ficheOrganisme } from '../organismes.js';
@@ -97,8 +99,11 @@ function LigneOrganisme({ l, ouvrir, rang = 0 }) {
 function Groupe({ g, dec, ouvrir, plusieurs }) {
   const sommeRapportee = g.sommeRapportee, nm = g.montantNoeud;
   const titre = plusieurs && g.detail ? LIBELLES_DETAIL[g.detail] || g.detail : null;
+  const donnees = () => ({ id: 'organismes', fichier: titre, titre: `Par organisme${titre ? ', ' + titre.toLowerCase() : ''}, ${dec.annee}`, sources: [...new Set(g.lignes.flatMap(l => l.sources || (l.source ? [l.source] : [])))],
+    note: 'Chaque montant est dans le champ de sa source ; la part le rapporte au montant du bloc.', colonnes: [col('annee', 'Année'), col('organisme', 'Organisme'), col('champ', 'Champ de la mesure'), col('montant', 'Montant dans son champ', MD), col('part', 'Part', '%'), col('annee_part', 'Année de la part'), col('rapporte', 'Rapporté au bloc', MD), col('statut', 'Statut')],
+    lignes: [...g.lignes.map(l => [dec.annee, l.libelle || l.court, l.champCourt, l.montantChamp ? montant(l.montantChamp.valeur) : null, l.part ? points(l.part.valeur) : null, l.part ? l.part.annee || dec.annee : null, l.montantRapporte ? montant(l.montantRapporte.valeur) : null, statutLisible(l.statut)]), ...(nm ? [[dec.annee, 'Montant du bloc', 'CSBM', null, null, null, montant(nm.valeur), statutLisible(nm.statut)]] : [])] });
   return html`<section class="hf-organismes-groupe" aria-label=${titre || 'Organismes'}>
-    ${titre ? html`<h4>${titre}</h4>` : null}
+    <div class="hf-titre-export">${titre ? html`<h4>${titre}</h4>` : html`<span></span>`}<${Exporter} t=${donnees} nom=${titre || 'Par organisme'} /></div>
     ${g.ensemble && g.ensemble.note ? html`<p class="hf-ensemble-note">${g.ensemble.note}</p>` : null}
     <table class="hf-organismes-table">
       <caption class="hf-invisible">Décomposition par organisme, ${dec.annee}${titre ? ' : ' + titre : ''}</caption>
@@ -137,7 +142,7 @@ function Valeurs({ m }) {
   </div>`;
 }
 
-export function BlocOrganisme({ o, app }) {
+export function BlocOrganisme({ o, app, titre, sources = [] }) {
   const { modele } = app.props;
   const annees = o.annees;
   return html`<div class="hf-organisme">
@@ -146,7 +151,7 @@ export function BlocOrganisme({ o, app }) {
     ${o.sansPart && !o.absence ? html`<p class="hf-perspective-note">Aucune part n’est calculée pour cet organisme : son montant reste dans son champ d’origine et ne se rapporte pas au bloc (il recouvre le champ de plusieurs lignes ou le dépasse).</p>` : null}
     ${o.absence ? html`<p class="ecart"><strong>${o.absence[0].toUpperCase() + o.absence.slice(1)}.</strong> Aucun montant n’est inventé : ce que les sources lues ne donnent pas reste sans chiffre.</p>` : null}
     ${!o.absence && !o.mesures.length && !annees.some(a => a.montantChamp) && annees.some(a => a.part) ? html`<p class="hf-perspective-note">La source ne publie que le poids de l’organisme dans le champ nommé ci-dessus : aucun montant en milliards d’euros n’est donné par elle, et aucun n’est inventé.</p>` : null}
-    ${annees.some(a => a.montantChamp || a.part) ? html`<div class="rubrique">Par année</div>
+    ${annees.some(a => a.montantChamp || a.part) ? html`<${TitreExport} nom="Par année" t=${() => ({ id: 'organisme', titre: `${titre || 'Organisme'}, par année`, sources, colonnes: [col('annee', 'Année'), col('montant', 'Montant dans son champ', MD), col('part', 'Part', '%'), col('annee_part', 'Année de la part'), ...o.noeuds.map(n => col('rapporte_' + n.id, `Rapporté au bloc « ${n.libelle} »`, MD)), col('statut', 'Statut')], lignes: annees.map(a => [a.annee, a.montantChamp ? montant(a.montantChamp.valeur) : null, a.part ? points(a.part.valeur) : null, a.part ? a.part.annee : null, ...o.noeuds.map(n => { const r = a.rapportes.find(x => x.libelle === n.libelle) || (o.noeuds.length === 1 ? a.rapportes[0] : null); return r ? montant(r.valeur) : null; }), statutLisible(a.statut)]) })}>Par année<//>
     <table class="hf-organismes-table hf-organisme-annees">
       <caption class="hf-invisible">Montants et parts par année</caption>
       <thead><tr><th scope="col">Année</th><th scope="col">Montant dans son champ</th><th scope="col">Part</th><th scope="col">Rapporté au bloc</th><th scope="col">Statut</th></tr></thead>
@@ -159,7 +164,7 @@ export function BlocOrganisme({ o, app }) {
       </tr>`)}</tbody>
     </table>
     ${o.evolution ? html`<div class="hf-perspective-ligne" data-ratio="evolution-organisme">
-      <dl class="hf-perspective-liste"><div class="hf-perspective-ligne"><dt>Évolution ${o.evolution.de}-${o.evolution.a}</dt><dd><${Courbe} serie=${o.evolution.serie} indices=${app ? indicesPrix(app.props.donnees) : null} />
+      <dl class="hf-perspective-liste"><div class="hf-perspective-ligne"><dt>Évolution ${o.evolution.de}-${o.evolution.a}</dt><dd><span class="hf-courbe-export" data-zone-export=""><${Courbe} serie=${o.evolution.serie} indices=${app ? indicesPrix(app.props.donnees) : null} /><${Exporter} image=${true} nom=${`Évolution ${o.evolution.de}-${o.evolution.a}`} t=${() => ({ id: 'evolution', sansTitre: true, titre: `Évolution ${o.evolution.de}-${o.evolution.a}, euros courants`, statut: 'calcule', sources, colonnes: [col('annee', 'Année'), col('montant', 'Montant dans son champ', MD)], lignes: o.evolution.serie.map(p => [p.annee, montant(p.valeur)]) })} /></span>
         <span class="hf-num">${fmtEcart(o.evolution.md)}${o.evolution.pct != null ? ' (' + pctEcart(o.evolution.pct) + ')' : ''}</span>, dans son champ, en euros courants ${pastille('calcule')}</dd></div></dl>
     </div>` : null}` : null}
     ${o.mesures.length ? html`<div class="rubrique">Détail · ${o.anneeCourante}</div>${o.mesures.map(m => html`<${Valeurs} m=${m} />`)}` : null}

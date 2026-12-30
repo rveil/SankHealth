@@ -34,7 +34,7 @@ test('CSV : nœuds et flux cohérents avec les totaux, pour chaque année et pé
     const opts = { perimetre, detailFin: detail && perimetre === 'csbm', detailOff: detail && perimetre === 'csbm', detailDest: detail && perimetre === 'csbm' };
     const graphe = modele.buildGraph(annee, opts);
     const lignes = lireCsv(construireCsv({ graphe, modele, donnees, annee, perimetre })).slice(1);
-    const noeuds = lignes.filter(l => l[0] === 'Nœud'), flux = lignes.filter(l => l[0] === 'Flux');
+    const noeuds = lignes.filter(l => l[0] === 'Bloc'), flux = lignes.filter(l => l[0] === 'Flux');
     const cas = `${annee} ${perimetre} détail=${detail}`;
     // financeurs = total du périmètre
     const fin = noeuds.filter(l => l[3] === 'Financeurs' && !l[1].startsWith('ecart')).reduce((s, l) => s + nombre(l[6]), 0);

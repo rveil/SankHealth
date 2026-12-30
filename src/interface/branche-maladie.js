@@ -3,6 +3,8 @@
 // ONDAM (données : src/branche-maladie.js).
 
 import { html } from './html.js';
+import { TitreExport } from './exporter.js';
+import { col, MD, montant } from '../export-tableau.js';
 import { fmt } from '../format.js';
 import { LIBELLES_STATUT } from '../statut.js';
 import { EncartChamp } from './encart-champ.js';
@@ -13,7 +15,7 @@ export function ComptesBranche({ b, sources }) {
   if (!b) return null;
   const src = (sources.sources || {})[b.source];
   return html`<div class="hf-branche-maladie" data-bloc="branche-maladie">
-    <div class="rubrique">Comptes de la branche maladie (tous régimes de base), ${b.annee}${b.exacte ? '' : ' (dernière année publiée)'}</div>
+    <${TitreExport} t=${() => ({ id: 'branche-maladie', titre: `Comptes de la branche maladie (tous régimes de base), ${b.annee}`, statut: b.statut, sources: [b.source], note: b.note, colonnes: [col('charge', 'Charges'), col('montant', 'Montant', MD)], lignes: [...b.lignes.map(l => [l.libelle, montant(l.valeur)]), ...(b.total != null ? [['Charges nettes', montant(b.total)]] : [])] })} nom="Comptes de la branche maladie">Comptes de la branche maladie (tous régimes de base), ${b.annee}${b.exacte ? '' : ' (dernière année publiée)'}<//>
     ${b.encart ? html`<${EncartChamp} encarts=${[b.encart]} />` : null}
     <table class="hf-reperes-table">
       <caption class="hf-invisible">Charges nettes de la branche maladie, ${b.annee}</caption>
