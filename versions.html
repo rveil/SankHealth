@@ -6,10 +6,85 @@
   <title>Versions — Les flux financiers du système de santé français</title>
   <meta name="description" content="Journal des versions du diagramme des flux financiers de la santé : ce qui a changé à chaque version, de la plus récente à la plus ancienne.">
   <meta name="author" content="Raphaël Veil">
+  <meta name="version-site" content="0.99.3">
   <link rel="icon" href="assets/icone.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/polices.css">
-  <link rel="stylesheet" href="assets/documentation.css">
-  <script type="module" src="src/documentation/page.js"></script>
+  <link rel="stylesheet" href="assets/polices.css?v=0.99.3">
+  <link rel="stylesheet" href="assets/documentation.css?v=0.99.3">
+  <script type="importmap">
+{
+ "imports": {
+  "./src/annee-structure.js": "./src/annee-structure.js?v=0.99.3",
+  "./src/cadrage-image.js": "./src/cadrage-image.js?v=0.99.3",
+  "./src/carte.js": "./src/carte.js?v=0.99.3",
+  "./src/champs.js": "./src/champs.js?v=0.99.3",
+  "./src/comparaison.js": "./src/comparaison.js?v=0.99.3",
+  "./src/demographie.js": "./src/demographie.js?v=0.99.3",
+  "./src/differentiel.js": "./src/differentiel.js?v=0.99.3",
+  "./src/documentation/cartographie.js": "./src/documentation/cartographie.js?v=0.99.3",
+  "./src/documentation/citation.js": "./src/documentation/citation.js?v=0.99.3",
+  "./src/documentation/crayon.js": "./src/documentation/crayon.js?v=0.99.3",
+  "./src/documentation/pages.js": "./src/documentation/pages.js?v=0.99.3",
+  "./src/documentation/plan-site.js": "./src/documentation/plan-site.js?v=0.99.3",
+  "./src/documentation/recherche-glossaire.js": "./src/documentation/recherche-glossaire.js?v=0.99.3",
+  "./src/documentation/rendu.js": "./src/documentation/rendu.js?v=0.99.3",
+  "./src/documentation/sigles.js": "./src/documentation/sigles.js?v=0.99.3",
+  "./src/documentation/sommaire.js": "./src/documentation/sommaire.js?v=0.99.3",
+  "./src/documentation/sources-onglets.js": "./src/documentation/sources-onglets.js?v=0.99.3",
+  "./src/documentation/telecharger.js": "./src/documentation/telecharger.js?v=0.99.3",
+  "./src/documentation/themes-versions.js": "./src/documentation/themes-versions.js?v=0.99.3",
+  "./src/donnees.js": "./src/donnees.js?v=0.99.3",
+  "./src/ecarts.js": "./src/ecarts.js?v=0.99.3",
+  "./src/edition/acces.js": "./src/edition/acces.js?v=0.99.3",
+  "./src/edition/calcul.js": "./src/edition/calcul.js?v=0.99.3",
+  "./src/edition/composants.js": "./src/edition/composants.js?v=0.99.3",
+  "./src/edition/empreinte.js": "./src/edition/empreinte.js?v=0.99.3",
+  "./src/edition/mode.js": "./src/edition/mode.js?v=0.99.3",
+  "./src/encarts.js": "./src/encarts.js?v=0.99.3",
+  "./src/etablissements-flux.js": "./src/etablissements-flux.js?v=0.99.3",
+  "./src/etablissements-vue.js": "./src/etablissements-vue.js?v=0.99.3",
+  "./src/etablissements.js": "./src/etablissements.js?v=0.99.3",
+  "./src/etat.js": "./src/etat.js?v=0.99.3",
+  "./src/evolution.js": "./src/evolution.js?v=0.99.3",
+  "./src/export-csv.js": "./src/export-csv.js?v=0.99.3",
+  "./src/export-tableau.js": "./src/export-tableau.js?v=0.99.3",
+  "./src/familles-offreurs.js": "./src/familles-offreurs.js?v=0.99.3",
+  "./src/fiabilite.js": "./src/fiabilite.js?v=0.99.3",
+  "./src/fiches.js": "./src/fiches.js?v=0.99.3",
+  "./src/filtres-vues.js": "./src/filtres-vues.js?v=0.99.3",
+  "./src/filtres.js": "./src/filtres.js?v=0.99.3",
+  "./src/financeurs.js": "./src/financeurs.js?v=0.99.3",
+  "./src/format.js": "./src/format.js?v=0.99.3",
+  "./src/fraicheur.js": "./src/fraicheur.js?v=0.99.3",
+  "./src/glossaire-sigles.js": "./src/glossaire-sigles.js?v=0.99.3",
+  "./src/inflation.js": "./src/inflation.js?v=0.99.3",
+  "./src/interface/couleurs.js": "./src/interface/couleurs.js?v=0.99.3",
+  "./src/interface/export-classeur.js": "./src/interface/export-classeur.js?v=0.99.3",
+  "./src/interface/export-fichiers.js": "./src/interface/export-fichiers.js?v=0.99.3",
+  "./src/interface/export-figure.js": "./src/interface/export-figure.js?v=0.99.3",
+  "./src/interface/export-image.js": "./src/interface/export-image.js?v=0.99.3",
+  "./src/limites-chapitres.js": "./src/limites-chapitres.js?v=0.99.3",
+  "./src/modele.js": "./src/modele.js?v=0.99.3",
+  "./src/niveaux-colonnes.js": "./src/niveaux-colonnes.js?v=0.99.3",
+  "./src/niveaux.js": "./src/niveaux.js?v=0.99.3",
+  "./src/organismes.js": "./src/organismes.js?v=0.99.3",
+  "./src/pathologies.js": "./src/pathologies.js?v=0.99.3",
+  "./src/perspective.js": "./src/perspective.js?v=0.99.3",
+  "./src/professions-vue.js": "./src/professions-vue.js?v=0.99.3",
+  "./src/professions.js": "./src/professions.js?v=0.99.3",
+  "./src/remunerations.js": "./src/remunerations.js?v=0.99.3",
+  "./src/rubriques-info.js": "./src/rubriques-info.js?v=0.99.3",
+  "./src/ruptures.js": "./src/ruptures.js?v=0.99.3",
+  "./src/secteurs.js": "./src/secteurs.js?v=0.99.3",
+  "./src/sources-methodes.js": "./src/sources-methodes.js?v=0.99.3",
+  "./src/statut.js": "./src/statut.js?v=0.99.3",
+  "./src/texte-public.js": "./src/texte-public.js?v=0.99.3",
+  "./src/video.js": "./src/video.js?v=0.99.3",
+  "./src/volume-prix.js": "./src/volume-prix.js?v=0.99.3",
+  "./src/vue.js": "./src/vue.js?v=0.99.3"
+ }
+}
+  </script>
+  <script type="module" src="src/documentation/page.js?v=0.99.3"></script>
 </head>
 <body data-onglets="chapitres">
   <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -39,12 +114,22 @@
 <!-- debut-journal -->
 <section class="etape" id="etape-8" aria-labelledby="etape-8-titre">
 <h3 id="etape-8-titre">Étape 8 · Fiabilité, relecture et exports <span class="statut officiel">en cours</span></h3>
-<p class="etape-periode">Du 28 au 30 décembre 2026 · 13 versions, de 0.91.0 à 0.99.2</p>
+<p class="etape-periode">Du 28 au 30 décembre 2026 · 14 versions, de 0.91.0 à 0.99.3</p>
 <p class="etape-resume">Une estimation propre à chaque année, fiabilité des chiffres affichée par étape, revue de cohérence du site, fiches à agrandir, à imprimer et à télécharger, données de chaque graphique.</p>
 <details class="etape-detail" open>
-<summary>Détail des 13 versions</summary>
+<summary>Détail des 14 versions</summary>
+<section class="version" id="v0-99-3" aria-labelledby="v0-99-3-titre">
+  <h4 id="v0-99-3-titre">0.99.3 — 30 décembre 2026 <span class="statut officiel">version en ligne</span></h4>
+  <p>Une page n’affiche plus le mélange de deux versions (défaut signalé par l’auteur).</p>
+  <ul>
+    <li data-theme="F"><strong>Après une publication</strong> : le navigateur garde les fichiers du site dix minutes ; une page pouvait montrer l’ancienne mise en forme avec le nouveau numéro de version. Chaque page demande maintenant ses fichiers sous son propre numéro, et se recharge d’elle-même, une fois, si une version plus récente est en ligne. Rien n’est stocké dans le navigateur.</li>
+    <li>Aucun montant ne change.</li>
+    <li><strong>Tests</strong> : 1 073. Un nouveau rejoue une publication entre deux visites.</li>
+    <li><strong>À valider par l’auteur</strong> : rien pour cette version. Voix des plans 9 et 10 de la vidéo à enregistrer.</li>
+  </ul>
+</section>
 <section class="version" id="v0-99-2" aria-labelledby="v0-99-2-titre">
-  <h4 id="v0-99-2-titre">0.99.2 — 30 décembre 2026 <span class="statut officiel">version en ligne</span></h4>
+  <h4 id="v0-99-2-titre">0.99.2 — 30 décembre 2026</h4>
   <p>Pages de documentation : pied fixe, et « Versions » en onglets (demandes de l’auteur).</p>
   <ul>
     <li data-theme="D"><strong>Pied des pages</strong> : il reste visible en bas de l’écran au défilement, plus fin, comme celui du diagramme.</li>

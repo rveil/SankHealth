@@ -128,7 +128,7 @@ test('export : éléments affichés par périmètre, nom des colonnes', () => {
 // ---- Préchargement ----
 test('index.html précharge exactement les modules du graphe d’imports statique de main.js', () => {
   const html = lireTexte('index.html');
-  const liens = [...html.matchAll(/<link rel="modulepreload" href="([^"]+)">/g)].map(m => m[1]).sort();
+  const liens = [...html.matchAll(/<link rel="modulepreload" href="([^"?]+)(?:\?v=[^"]*)?">/g)].map(m => m[1]).sort();
   const alias = { preact: 'vendor/preact/preact.module.js', 'preact/hooks': 'vendor/preact/hooks.module.js' };
   const vus = new Set();
   const visiter = rel => {

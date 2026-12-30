@@ -1,4 +1,5 @@
 // Point d'entrée : charge les données, construit le modèle, affiche l'application.
+import './fraicheur.js';
 import { render } from 'preact';
 import { html } from './interface/html.js';
 import { App } from './interface/app.js';

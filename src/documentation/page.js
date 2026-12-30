@@ -1,6 +1,7 @@
 // Script commun des pages de documentation : lit les données et remplit les
 // zones repérées. Les pages restent lisibles sans JavaScript, hors zones lues
 // dans les données.
+import '../fraicheur.js';
 import { chargerDonnees, lireParHttp } from '../donnees.js';
 import { fmt, dateLongue } from '../format.js';
 import { assemblerSourcesMethodes, valeursDocumentation } from '../sources-methodes.js';

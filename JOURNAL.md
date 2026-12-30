@@ -2,6 +2,15 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.99.3 — 30 décembre 2026
+
+Une page n’affiche plus le mélange de deux versions (défaut signalé par l’auteur).
+
+- **Après une publication** : le navigateur garde les fichiers du site dix minutes ; une page pouvait montrer l’ancienne mise en forme avec le nouveau numéro de version. Chaque page demande maintenant ses fichiers sous son propre numéro, et se recharge d’elle-même, une fois, si une version plus récente est en ligne. Rien n’est stocké dans le navigateur.
+- Aucun montant ne change.
+- **Tests** : 1 073. Un nouveau rejoue une publication entre deux visites.
+- **À valider par l’auteur** : rien pour cette version. Voix des plans 9 et 10 de la vidéo à enregistrer.
+
 ## 0.99.2 — 30 décembre 2026
 
 Pages de documentation : pied fixe, et « Versions » en onglets (demandes de l’auteur).
