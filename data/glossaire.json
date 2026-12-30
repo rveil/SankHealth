@@ -531,6 +531,28 @@
       "origine": "site"
     },
     {
+      "id": "flca",
+      "terme": "FLCA",
+      "forme": "fonds de lutte contre les addictions",
+      "categorie": "sigle",
+      "definition": "Fonds géré par l’Assurance Maladie, qui finance la prévention du tabac, de l’alcool, des autres drogues et des addictions sans substance.",
+      "origine": "site",
+      "renvois": [
+        "#fnpeis"
+      ]
+    },
+    {
+      "id": "fnpeis",
+      "terme": "FNPEIS",
+      "forme": "fonds national de prévention, d’éducation et d’information sanitaires",
+      "categorie": "sigle",
+      "definition": "Fonds de prévention de l’Assurance Maladie : centres d’examens de santé, invitations aux dépistages, campagnes.",
+      "origine": "site",
+      "renvois": [
+        "#flca"
+      ]
+    },
+    {
       "id": "fspoeie",
       "terme": "FSPOEIE",
       "forme": "Fonds spécial des pensions des ouvriers des établissements industriels de l’État",

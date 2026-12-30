@@ -4562,6 +4562,390 @@
       }
     }
   },
+  "gestion": {
+    "organismes": {
+      "secu": {
+        "libelle": "Sécurité sociale",
+        "gestion": {
+          "valeurs": {"2021": 6.612392, "2022": 6.744342, "2023": 6.739058, "2024": 7.001286, "2025": 7.22879},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_cns",
+          "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste q30000 « Gouvernance », financeur f110 ; extrait sources/drees/cns_financement-2021-2025.csv",
+          "date_controle": "2026-12-08"
+        },
+        "depenses": {
+          "valeurs": {"2021": 220.145891, "2022": 226.142294, "2023": 233.680148, "2024": 241.27286, "2025": 249.222645},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_cns",
+          "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste d00000 « Dépense courante de santé au sens international (DCSi) », financeur f110 ; extrait sources/drees/cns_financement-2021-2025.csv",
+          "date_controle": "2026-12-08"
+        }
+      },
+      "prevoyance": {
+        "libelle": "Institutions de prévoyance",
+        "gestion": {
+          "valeurs": {"2021": 0.959756, "2022": 1.007787, "2023": 1.046143, "2024": 1.068178, "2025": 1.0863},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_cns",
+          "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste q30000 « Gouvernance », financeur f220 ; extrait sources/drees/cns_financement-2021-2025.csv",
+          "date_controle": "2026-12-08"
+        },
+        "depenses": {
+          "valeurs": {"2021": 6.323297, "2022": 6.675127, "2023": 7.130536, "2024": 7.315874, "2025": 7.714473},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_cns",
+          "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste d00000 « Dépense courante de santé au sens international (DCSi) », financeur f220 ; extrait sources/drees/cns_financement-2021-2025.csv",
+          "date_controle": "2026-12-08"
+        },
+        "natures": {
+          "acquisition": {
+            "valeurs": {"2021": 0.315, "2022": 0.321, "2023": 0.329, "2024": 0.33},
+            "unite": "Md€",
+            "annee": 2024,
+            "statut": "officiel",
+            "source": "drees_oc_comptes",
+            "reference": "DREES, jeu « organismes_complementaires_comptes_detailles » (rapport 2025 sur la situation financière des organismes complémentaires), Institutions de prévoyance, tous contrats, code 2.3 ; extrait sources/drees-oc/organismes_complementaires_comptes_detailles-2021-2024.csv",
+            "date_controle": "2026-12-06"
+          },
+          "administration": {
+            "valeurs": {"2021": 0.371, "2022": 0.37, "2023": 0.415, "2024": 0.431},
+            "unite": "Md€",
+            "annee": 2024,
+            "statut": "officiel",
+            "source": "drees_oc_comptes",
+            "reference": "DREES, jeu « organismes_complementaires_comptes_detailles » (rapport 2025 sur la situation financière des organismes complémentaires), Institutions de prévoyance, tous contrats, code 2.4 ; extrait sources/drees-oc/organismes_complementaires_comptes_detailles-2021-2024.csv",
+            "date_controle": "2026-12-06"
+          },
+          "sinistres": {
+            "valeurs": {"2021": 0.274, "2022": 0.316, "2023": 0.302, "2024": 0.307},
+            "unite": "Md€",
+            "annee": 2024,
+            "statut": "officiel",
+            "source": "drees_oc_comptes",
+            "reference": "DREES, jeu « organismes_complementaires_comptes_detailles » (rapport 2025 sur la situation financière des organismes complémentaires), Institutions de prévoyance, tous contrats, code 2.2 ; extrait sources/drees-oc/organismes_complementaires_comptes_detailles-2021-2024.csv",
+            "date_controle": "2026-12-06"
+          },
+          "cotisations": {
+            "valeurs": {"2021": 6.819, "2022": 7.067, "2023": 7.492, "2024": 7.802},
+            "unite": "Md€",
+            "annee": 2024,
+            "statut": "officiel",
+            "source": "drees_oc_comptes",
+            "reference": "DREES, jeu « organismes_complementaires_comptes_detailles » (rapport 2025 sur la situation financière des organismes complémentaires), Institutions de prévoyance, tous contrats, code 1.1 ; extrait sources/drees-oc/organismes_complementaires_comptes_detailles-2021-2024.csv",
+            "date_controle": "2026-12-06"
+          }
+        }
+      },
+      "mutuelles": {
+        "libelle": "Mutuelles",
+        "gestion": {
+          "valeurs": {"2021": 3.687267, "2022": 3.774885, "2023": 3.875763, "2024": 3.933788, "2025": 4.086449},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_cns",
+          "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste q30000 « Gouvernance », financeur f210 ; extrait sources/drees/cns_financement-2021-2025.csv",
+          "date_controle": "2026-12-08"
+        },
+        "depenses": {
+          "valeurs": {"2021": 17.176102, "2022": 17.382219, "2023": 17.907884, "2024": 17.966986, "2025": 18.62116},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_cns",
+          "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste d00000 « Dépense courante de santé au sens international (DCSi) », financeur f210 ; extrait sources/drees/cns_financement-2021-2025.csv",
+          "date_controle": "2026-12-08"
+        },
+        "natures": {
+          "acquisition": {
+            "valeurs": {"2021": 1.228, "2022": 1.264, "2023": 1.284, "2024": 1.315},
+            "unite": "Md€",
+            "annee": 2024,
+            "statut": "officiel",
+            "source": "drees_oc_comptes",
+            "reference": "DREES, jeu « organismes_complementaires_comptes_detailles » (rapport 2025 sur la situation financière des organismes complémentaires), Mutuelles, tous contrats, code 2.3 ; extrait sources/drees-oc/organismes_complementaires_comptes_detailles-2021-2024.csv",
+            "date_controle": "2026-12-06"
+          },
+          "administration": {
+            "valeurs": {"2021": 1.705, "2022": 1.772, "2023": 1.817, "2024": 1.856},
+            "unite": "Md€",
+            "annee": 2024,
+            "statut": "officiel",
+            "source": "drees_oc_comptes",
+            "reference": "DREES, jeu « organismes_complementaires_comptes_detailles » (rapport 2025 sur la situation financière des organismes complémentaires), Mutuelles, tous contrats, code 2.4 ; extrait sources/drees-oc/organismes_complementaires_comptes_detailles-2021-2024.csv",
+            "date_controle": "2026-12-06"
+          },
+          "sinistres": {
+            "valeurs": {"2021": 0.762, "2022": 0.763, "2023": 0.784, "2024": 0.769},
+            "unite": "Md€",
+            "annee": 2024,
+            "statut": "officiel",
+            "source": "drees_oc_comptes",
+            "reference": "DREES, jeu « organismes_complementaires_comptes_detailles » (rapport 2025 sur la situation financière des organismes complémentaires), Mutuelles, tous contrats, code 2.2 ; extrait sources/drees-oc/organismes_complementaires_comptes_detailles-2021-2024.csv",
+            "date_controle": "2026-12-06"
+          },
+          "cotisations": {
+            "valeurs": {"2021": 18.582, "2022": 18.982, "2023": 19.66, "2024": 20.349},
+            "unite": "Md€",
+            "annee": 2024,
+            "statut": "officiel",
+            "source": "drees_oc_comptes",
+            "reference": "DREES, jeu « organismes_complementaires_comptes_detailles » (rapport 2025 sur la situation financière des organismes complémentaires), Mutuelles, tous contrats, code 1.1 ; extrait sources/drees-oc/organismes_complementaires_comptes_detailles-2021-2024.csv",
+            "date_controle": "2026-12-06"
+          }
+        }
+      },
+      "assurances": {
+        "libelle": "Entreprises d’assurance",
+        "gestion": {
+          "valeurs": {"2021": 3.044922, "2022": 3.122281, "2023": 3.3413, "2024": 3.742085, "2025": 4.003279},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_cns",
+          "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste q30000 « Gouvernance », financeur f230 ; extrait sources/drees/cns_financement-2021-2025.csv",
+          "date_controle": "2026-12-08"
+        },
+        "depenses": {
+          "valeurs": {"2021": 12.644602, "2022": 13.089267, "2023": 14.143922, "2024": 16.321415, "2025": 17.053121},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_cns",
+          "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste d00000 « Dépense courante de santé au sens international (DCSi) », financeur f230 ; extrait sources/drees/cns_financement-2021-2025.csv",
+          "date_controle": "2026-12-08"
+        },
+        "natures": {
+          "acquisition": {
+            "valeurs": {"2021": 1.63, "2022": 1.661, "2023": 1.733, "2024": 1.921},
+            "unite": "Md€",
+            "annee": 2024,
+            "statut": "officiel",
+            "source": "drees_oc_comptes",
+            "reference": "DREES, jeu « organismes_complementaires_comptes_detailles » (rapport 2025 sur la situation financière des organismes complémentaires), Entreprises d'assurance, tous contrats, code 2.3 ; extrait sources/drees-oc/organismes_complementaires_comptes_detailles-2021-2024.csv",
+            "date_controle": "2026-12-06"
+          },
+          "administration": {
+            "valeurs": {"2021": 0.813, "2022": 0.83, "2023": 0.943, "2024": 1.085},
+            "unite": "Md€",
+            "annee": 2024,
+            "statut": "officiel",
+            "source": "drees_oc_comptes",
+            "reference": "DREES, jeu « organismes_complementaires_comptes_detailles » (rapport 2025 sur la situation financière des organismes complémentaires), Entreprises d'assurance, tous contrats, code 2.4 ; extrait sources/drees-oc/organismes_complementaires_comptes_detailles-2021-2024.csv",
+            "date_controle": "2026-12-06"
+          },
+          "sinistres": {
+            "valeurs": {"2021": 0.623, "2022": 0.633, "2023": 0.666, "2024": 0.737},
+            "unite": "Md€",
+            "annee": 2024,
+            "statut": "officiel",
+            "source": "drees_oc_comptes",
+            "reference": "DREES, jeu « organismes_complementaires_comptes_detailles » (rapport 2025 sur la situation financière des organismes complémentaires), Entreprises d'assurance, tous contrats, code 2.2 ; extrait sources/drees-oc/organismes_complementaires_comptes_detailles-2021-2024.csv",
+            "date_controle": "2026-12-06"
+          },
+          "cotisations": {
+            "valeurs": {"2021": 13.989, "2022": 14.492, "2023": 15.819, "2024": 18.333},
+            "unite": "Md€",
+            "annee": 2024,
+            "statut": "officiel",
+            "source": "drees_oc_comptes",
+            "reference": "DREES, jeu « organismes_complementaires_comptes_detailles » (rapport 2025 sur la situation financière des organismes complémentaires), Entreprises d'assurance, tous contrats, code 1.1 ; extrait sources/drees-oc/organismes_complementaires_comptes_detailles-2021-2024.csv",
+            "date_controle": "2026-12-06"
+          }
+        }
+      },
+      "complementaires": {
+        "libelle": "Ensemble des complémentaires",
+        "gestion": {
+          "valeurs": {"2021": 7.691945, "2022": 7.904953, "2023": 8.263206, "2024": 8.744051, "2025": 9.176028},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_cns",
+          "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste q30000 « Gouvernance », financeur f200 ; extrait sources/drees/cns_financement-2021-2025.csv",
+          "date_controle": "2026-12-08"
+        },
+        "depenses": {
+          "valeurs": {"2021": 36.144001, "2022": 37.146613, "2023": 39.182342, "2024": 41.604275, "2025": 43.388754},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_cns",
+          "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste d00000 « Dépense courante de santé au sens international (DCSi) », financeur f200 ; extrait sources/drees/cns_financement-2021-2025.csv",
+          "date_controle": "2026-12-08"
+        },
+        "natures": {
+          "acquisition": {
+            "valeurs": {"2021": 3.173, "2022": 3.247, "2023": 3.346, "2024": 3.566},
+            "unite": "Md€",
+            "annee": 2024,
+            "statut": "officiel",
+            "source": "drees_oc_comptes",
+            "reference": "DREES, jeu « organismes_complementaires_comptes_detailles » (rapport 2025 sur la situation financière des organismes complémentaires), Ensemble, tous contrats, code 2.3 ; extrait sources/drees-oc/organismes_complementaires_comptes_detailles-2021-2024.csv",
+            "date_controle": "2026-12-06"
+          },
+          "administration": {
+            "valeurs": {"2021": 2.888, "2022": 2.972, "2023": 3.175, "2024": 3.372},
+            "unite": "Md€",
+            "annee": 2024,
+            "statut": "officiel",
+            "source": "drees_oc_comptes",
+            "reference": "DREES, jeu « organismes_complementaires_comptes_detailles » (rapport 2025 sur la situation financière des organismes complémentaires), Ensemble, tous contrats, code 2.4 ; extrait sources/drees-oc/organismes_complementaires_comptes_detailles-2021-2024.csv",
+            "date_controle": "2026-12-06"
+          },
+          "sinistres": {
+            "valeurs": {"2021": 1.659, "2022": 1.712, "2023": 1.752, "2024": 1.814},
+            "unite": "Md€",
+            "annee": 2024,
+            "statut": "officiel",
+            "source": "drees_oc_comptes",
+            "reference": "DREES, jeu « organismes_complementaires_comptes_detailles » (rapport 2025 sur la situation financière des organismes complémentaires), Ensemble, tous contrats, code 2.2 ; extrait sources/drees-oc/organismes_complementaires_comptes_detailles-2021-2024.csv",
+            "date_controle": "2026-12-06"
+          },
+          "cotisations": {
+            "valeurs": {"2021": 39.389, "2022": 40.541, "2023": 42.971, "2024": 46.484},
+            "unite": "Md€",
+            "annee": 2024,
+            "statut": "officiel",
+            "source": "drees_oc_comptes",
+            "reference": "DREES, jeu « organismes_complementaires_comptes_detailles » (rapport 2025 sur la situation financière des organismes complémentaires), Ensemble, tous contrats, code 1.1 ; extrait sources/drees-oc/organismes_complementaires_comptes_detailles-2021-2024.csv",
+            "date_controle": "2026-12-06"
+          }
+        }
+      }
+    }
+  },
+  "prevention": {
+    "travail": {
+      "libelle": "Prévention au travail",
+      "montant": {
+        "valeurs": {"2021": 2.562, "2022": 2.633, "2023": 2.567, "2024": 2.676},
+        "unite": "Md€",
+        "annee": 2024,
+        "statut": "officiel",
+        "source": "drees_cns2025_panorama",
+        "reference": "DREES, Les dépenses de santé en 2024 (édition 2025), fiche 23, tableau 1, p. 133 du PDF, ligne « Prévention au travail » ; extrait sources/drees-fiches/cns-2025-prevention-gestion-extrait.txt",
+        "date_controle": "2026-12-30"
+      }
+    },
+    "immunisation": {
+      "libelle": "Vaccination",
+      "montant": {
+        "valeurs": {"2021": 4.274, "2022": 2.323, "2023": 1.529, "2024": 1.494},
+        "unite": "Md€",
+        "annee": 2024,
+        "statut": "officiel",
+        "source": "drees_cns2025_panorama",
+        "reference": "DREES, Les dépenses de santé en 2024 (édition 2025), fiche 23, tableau 1, p. 133 du PDF, ligne « Programmes d’immunisation » ; extrait sources/drees-fiches/cns-2025-prevention-gestion-extrait.txt",
+        "date_controle": "2026-12-30"
+      }
+    },
+    "pmi": {
+      "libelle": "Protection maternelle et infantile",
+      "montant": {
+        "valeurs": {"2021": 0.832, "2022": 0.846, "2023": 0.922, "2024": 1.003},
+        "unite": "Md€",
+        "annee": 2024,
+        "statut": "officiel",
+        "source": "drees_cns2025_panorama",
+        "reference": "DREES, Les dépenses de santé en 2024 (édition 2025), fiche 23, tableau 1, p. 133 du PDF, ligne « Protection maternelle et infantile (PMI) » ; extrait sources/drees-fiches/cns-2025-prevention-gestion-extrait.txt",
+        "date_controle": "2026-12-30"
+      }
+    },
+    "scolaire": {
+      "libelle": "Médecine scolaire",
+      "montant": {
+        "valeurs": {"2021": 0.594, "2022": 0.596, "2023": 0.65, "2024": 0.669},
+        "unite": "Md€",
+        "annee": 2024,
+        "statut": "officiel",
+        "source": "drees_cns2025_panorama",
+        "reference": "DREES, Les dépenses de santé en 2024 (édition 2025), fiche 23, tableau 1, p. 133 du PDF, ligne « Médecine scolaire » ; extrait sources/drees-fiches/cns-2025-prevention-gestion-extrait.txt",
+        "date_controle": "2026-12-30"
+      }
+    },
+    "depistage": {
+      "libelle": "Dépistage",
+      "montant": {
+        "valeurs": {"2021": 7.029, "2022": 4.889, "2023": 0.864, "2024": 0.608},
+        "unite": "Md€",
+        "annee": 2024,
+        "statut": "officiel",
+        "source": "drees_cns2025_panorama",
+        "reference": "DREES, Les dépenses de santé en 2024 (édition 2025), fiche 23, tableau 1, p. 133 du PDF, ligne « précoce des maladies » ; extrait sources/drees-fiches/cns-2025-prevention-gestion-extrait.txt",
+        "date_controle": "2026-12-30"
+      }
+    },
+    "epidemio": {
+      "libelle": "Surveillance épidémiologique, contrôle des risques",
+      "montant": {
+        "valeurs": {"2021": 0.257, "2022": 0.298, "2023": 0.318, "2024": 0.331},
+        "unite": "Md€",
+        "annee": 2024,
+        "statut": "officiel",
+        "source": "drees_cns2025_panorama",
+        "reference": "DREES, Les dépenses de santé en 2024 (édition 2025), fiche 23, tableau 1, p. 133 du PDF, ligne « contrôle des risques et des maladies » ; extrait sources/drees-fiches/cns-2025-prevention-gestion-extrait.txt",
+        "date_controle": "2026-12-30"
+      }
+    },
+    "urgences": {
+      "libelle": "Préparation aux urgences sanitaires",
+      "montant": {
+        "valeurs": {"2021": 0.487, "2022": 0.262, "2023": 0.221, "2024": 0.263},
+        "unite": "Md€",
+        "annee": 2024,
+        "statut": "officiel",
+        "source": "drees_cns2025_panorama",
+        "reference": "DREES, Les dépenses de santé en 2024 (édition 2025), fiche 23, tableau 1, p. 133 du PDF, ligne « d’intervention en cas de catastrophe » ; extrait sources/drees-fiches/cns-2025-prevention-gestion-extrait.txt",
+        "date_controle": "2026-12-30"
+      }
+    },
+    "addictions": {
+      "libelle": "Lutte contre les addictions",
+      "montant": {
+        "valeurs": {"2021": 0.083, "2022": 0.1, "2023": 0.117, "2024": 0.12},
+        "unite": "Md€",
+        "annee": 2024,
+        "statut": "officiel",
+        "source": "drees_cns2025_panorama",
+        "reference": "DREES, Les dépenses de santé en 2024 (édition 2025), fiche 23, tableau 1, p. 133 du PDF, ligne « Lutte contre les addictions » ; extrait sources/drees-fiches/cns-2025-prevention-gestion-extrait.txt",
+        "date_controle": "2026-12-30"
+      }
+    },
+    "autres": {
+      "libelle": "Autres (information, examens de santé…)",
+      "montant": {
+        "valeurs": {"2021": 1.337, "2022": 1.383, "2023": 1.469, "2024": 1.567},
+        "unite": "Md€",
+        "annee": 2024,
+        "statut": "calcule",
+        "source": "drees_cns2025_panorama",
+        "reference": "DREES, Les dépenses de santé en 2024 (édition 2025), fiche 23, tableau 1, p. 133 du PDF ; extrait sources/drees-fiches/cns-2025-prevention-gestion-extrait.txt",
+        "date_controle": "2026-12-30",
+        "methode": "Total de la prévention, moins les lignes détaillées ici."
+      }
+    },
+    "total": {
+      "libelle": "Total",
+      "montant": {
+        "valeurs": {"2021": 17.455, "2022": 13.33, "2023": 8.657, "2024": 8.731},
+        "unite": "Md€",
+        "annee": 2024,
+        "statut": "officiel",
+        "source": "drees_cns2025_panorama",
+        "reference": "DREES, Les dépenses de santé en 2024 (édition 2025), fiche 23, tableau 1, p. 133 du PDF, ligne « Ensemble de la prévention » ; extrait sources/drees-fiches/cns-2025-prevention-gestion-extrait.txt",
+        "date_controle": "2026-12-30"
+      }
+    }
+  },
   "champs": {
     "drees_ines_omar_rac_amc": {
       "population": "menages_ordinaires",
@@ -4612,6 +4996,13 @@
       "territoire": "france_entiere",
       "temps": "annee"
     },
+    "drees_gestion": {
+      "population": "assures_puma",
+      "activite": "frais_de_gestion",
+      "etablissements": null,
+      "territoire": "france_entiere",
+      "temps": "annee"
+    },
     "ameli_prescriptions": {
       "population": "prescriptions_des_medecins_liberaux",
       "activite": "prescriptions_executees_base_remboursement",
@@ -4658,6 +5049,17 @@
         "defaut": ["activite"]
       },
       "declaration": "ccss_tsa"
+    },
+    "gestion": {
+      "textes": {
+        "defaut": "repère hors champ : les frais de gestion ne font pas partie de la consommation de soins ; ils ne s’ajoutent pas au montant.",
+        "dcsi": "repère : les frais de gestion sont une part du montant ; ils arrivent dans le bloc « Gouvernance du système de santé »."
+      },
+      "dimensions": {
+        "defaut": ["activite"],
+        "dcsi": ["activite"]
+      },
+      "declaration": "drees_gestion"
     },
     "finances_hopitaux": {
       "textes": {

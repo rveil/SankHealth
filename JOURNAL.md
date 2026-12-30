@@ -2,6 +2,17 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.97.0 — 30 décembre 2026
+
+Deux postes de la DCSi détaillés dans leur fiche (demandes de l’auteur).
+
+- **Frais de gestion, par type d’organisme** : Sécurité sociale, institutions de prévoyance, mutuelles et entreprises d’assurance, dans un même champ, en part des dépenses que chacun finance ; nature des frais des complémentaires, en part de leurs cotisations. L’avertissement de la DREES accompagne la comparaison. Fiches « Gouvernance du système de santé » (DCSi) et « Organismes complémentaires ».
+- **Prévention, par nature** : prévention au travail, vaccination, dépistage, médecine scolaire, addictions… ; tableau complet de la DREES, qui comprend les fonds de l’Assurance Maladie sans les isoler.
+- **Explorer** : deux questions nouvelles ; « frais de gestion », « FNPEIS », « FLCA » et « médecine du travail » mènent à ces blocs. FNPEIS et FLCA entrent au glossaire.
+- Aucun montant du diagramme ne change.
+- **Tests** : 1 050.
+- **À valider par l’auteur** : rien pour cette version. Voix des plans 9 et 10 de la vidéo à enregistrer.
+
 ## 0.96.0 — 29 décembre 2026
 
 Le bouton « Sources » devient « Sources et méthodes » (demandes de l’auteur).

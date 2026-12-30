@@ -280,6 +280,53 @@ function situationFinanciere() {
   };
 }
 
+// ---- Frais de gestion par type d'organisme, prévention par nature (version 0.97, demandes de l'auteur) ----
+// Deux postes de la DCSi que le diagramme ne détaille pas. Gestion : frais et dépenses financées de chaque type
+// d'organisme, dans le même champ (comptes de la santé, gestion comprise, indemnités journalières exclues) ; frais des
+// complémentaires par nature. Prévention : tableau complet de la DREES, par programme.
+const CNS = 'sources/drees/cns_financement-2021-2025.csv', OC = 'sources/drees-oc/organismes_complementaires_comptes_detailles-2021-2024.csv', CNS25 = 'sources/drees-fiches/cns-2025-prevention-gestion-extrait.txt';
+const DATES_097 = { drees_cns: '2026-12-08', drees_oc_comptes: '2026-12-06', drees_cns2025_panorama: '2026-12-30' };
+const e097 = (valeurs, unite, statut, source, reference, extra) => ({ ...enr(valeurs, unite, statut, source, reference, extra), date_controle: DATES_097[source] });
+export const ORGANISMES_GESTION = [['secu', 'f110', 'Sécurité sociale', null], ['prevoyance', 'f220', 'Institutions de prévoyance', 'Institutions de prévoyance'], ['mutuelles', 'f210', 'Mutuelles', 'Mutuelles'], ['assurances', 'f230', 'Entreprises d’assurance', "Entreprises d'assurance"], ['complementaires', 'f200', 'Ensemble des complémentaires', 'Ensemble']];
+export const NATURES_GESTION = { acquisition: '2.3', administration: '2.4', sinistres: '2.2', cotisations: '1.1' };
+function gestion() {
+  const cns = csv(CNS), oc = lire(OC).replace(/^\uFEFF/, '').trim().split('\n').slice(1).map(l => l.split(';'));
+  const serie = (poste, f) => { const r = Object.fromEntries(cns.filter(l => l.poste === poste && l.financeur === f).map(l => [l.annee, arrondi(Number(l.montant) / 1e9)])); if (Object.keys(r).length !== 5) throw new Error(`comptes de la santé : ${poste} ${f}`); return r; };
+  const code = (type, c) => { const r = Object.fromEntries(oc.filter(l => l[1] === type && l[2] === 'Ensemble' && l[4] === c).map(l => [l[0], arrondi(Number(l[3]) / 1000)])); if (Object.keys(r).length !== 4) throw new Error(`comptes des complémentaires : ${type} ${c}`); return r; };
+  const ref = (poste, nom, f) => `data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste ${poste} « ${nom} », financeur ${f} ; extrait ${CNS}`;
+  return { organismes: Object.fromEntries(ORGANISMES_GESTION.map(([id, f, libelle, type]) => [id, {
+    libelle,
+    gestion: e097(serie('q30000', f), 'Md€', 'officiel', 'drees_cns', ref('q30000', 'Gouvernance', f)),
+    depenses: e097(serie('d00000', f), 'Md€', 'officiel', 'drees_cns', ref('d00000', 'Dépense courante de santé au sens international (DCSi)', f)),
+    ...(type ? { natures: Object.fromEntries(Object.entries(NATURES_GESTION).map(([k, c]) => [k, e097(code(type, c), 'Md€', 'officiel', 'drees_oc_comptes', `DREES, jeu « organismes_complementaires_comptes_detailles » (rapport 2025 sur la situation financière des organismes complémentaires), ${type}, tous contrats, code ${c} ; extrait ${OC}`)])) } : {}),
+  }])) };
+}
+// lignes du tableau 1 de la fiche 23 : libellé dans l'extrait (dernière ligne quand il en occupe plusieurs), identifiant, libellé du site, « dont »
+export const PROGRAMMES_PREVENTION = [
+  ['Prévention au travail', 'travail', 'Prévention au travail'],
+  ['Programmes d’immunisation', 'immunisation', 'Vaccination'],
+  ['Protection maternelle et infantile (PMI)', 'pmi', 'Protection maternelle et infantile'],
+  ['Médecine scolaire', 'scolaire', 'Médecine scolaire'],
+  ['précoce des maladies', 'depistage', 'Dépistage'],
+  ['contrôle des risques et des maladies', 'epidemio', 'Surveillance épidémiologique, contrôle des risques'],
+  ['d’intervention en cas de catastrophe', 'urgences', 'Préparation aux urgences sanitaires'],
+  ['Lutte contre les addictions', 'addictions', 'Lutte contre les addictions'],
+  ['Ensemble de la prévention', 'total', 'Total'],
+];
+function preventionParNature() {
+  const t = lire(CNS25), A = [2021, 2022, 2023, 2024];
+  // colonnes : 2014, 2020, 2021, 2022, 2023, 2024, évolution
+  const ligne = lib => {
+    const L = t.split('\n'), i = L.findIndex(x => x.trim().startsWith(lib)), apres = x => nombres(x.replace(lib, ''));
+    const v = [i, i - 1].map(k => apres(L[k] || '')).find(n => n.length >= 7) || nombres((L[i + 1] || '')); if (i < 0 || v.length < 7) throw new Error('prévention : ' + lib);
+    return Object.fromEntries(A.map((a, k) => [a, v[v.length - 7 + 2 + k] / 1000]));
+  };
+  const lignes = Object.fromEntries(PROGRAMMES_PREVENTION.map(([lib, id, libelle]) => [id, { libelle, montant: e097(ligne(lib), 'Md€', 'officiel', 'drees_cns2025_panorama', `DREES, Les dépenses de santé en 2024 (édition 2025), fiche 23, tableau 1, p. 133 du PDF, ligne « ${lib} » ; extrait ${CNS25}`) }]));
+  const reste = Object.fromEntries(A.map(a => [a, arrondi(lignes.total.montant.valeurs[a] - Object.entries(lignes).filter(([k]) => k !== 'total').reduce((s, [, x]) => s + x.montant.valeurs[a], 0))]));
+  const { total, ...autres } = lignes;
+  return { ...autres, autres: { libelle: 'Autres (information, examens de santé…)', montant: e097(reste, 'Md€', 'calcule', 'drees_cns2025_panorama', `DREES, Les dépenses de santé en 2024 (édition 2025), fiche 23, tableau 1, p. 133 du PDF ; extrait ${CNS25}`, { methode: 'Total de la prévention, moins les lignes détaillées ici.' }) }, total };
+}
+
 // ---- Champs et encarts des éléments de ce fichier (règle de l'audit des champs) ----
 const c = (population, activite, etablissements = null, territoire = 'france_entiere', temps = 'annee') => ({ population, activite, etablissements, territoire, temps });
 export const CHAMPS = {
@@ -298,6 +345,8 @@ export const CHAMPS = {
   drees_revenu_liberal: c('liberaux_conventionnes_70_ans', 'revenu_apres_charges_et_cotisations'),
   carmf_rnai: c('medecins_cotisants_carmf', 'revenu_declare_caisse_retraite'),
   ccss_branche_maladie: c('assures_puma', 'charges_branche_maladie'),
+  // frais de gestion (gouvernance de la DCSi, hors CSBM)
+  drees_gestion: c('assures_puma', 'frais_de_gestion'),
   ameli_prescriptions: c('prescriptions_des_medecins_liberaux', 'prescriptions_executees_base_remboursement'),
 };
 const E = (textes, dimensions) => ({ textes, dimensions: { defaut: dimensions } });
@@ -320,6 +369,10 @@ export const ENCARTS = {
   tsa: { textes: {
     defaut: 'repère hors champ : taxe sur les cotisations des contrats de complémentaire santé, affectée à la branche maladie ; ce n’est pas une dépense de soins et elle ne s’ajoute pas au montant.',
   }, dimensions: { defaut: ['activite'] }, declaration: 'ccss_tsa' },
+  gestion: { textes: {
+    defaut: 'repère hors champ : les frais de gestion ne font pas partie de la consommation de soins ; ils ne s’ajoutent pas au montant.',
+    dcsi: 'repère : les frais de gestion sont une part du montant ; ils arrivent dans le bloc « Gouvernance du système de santé ».',
+  }, dimensions: { defaut: ['activite'], dcsi: ['activite'] }, declaration: 'drees_gestion' },
   finances_hopitaux: { textes: {
     defaut: 'repère : comptes des hôpitaux publics (budget global, y compris les budgets annexes : soins de longue durée, Ehpad, instituts de formation), hors service de santé des armées ; ces résultats ne se rapportent pas au montant du bloc.',
   }, dimensions: { defaut: ['activite'] }, declaration: 'drees_es_finances_hopitaux' },
@@ -352,6 +405,8 @@ export function construire() {
     international: international(),
     activite_hospitaliere: activiteHospitaliere(),
     situation_financiere: situationFinanciere(),
+    gestion: gestion(),
+    prevention: preventionParNature(),
     champs: CHAMPS,
     encarts: { ...ENCARTS, rac_par_poste: { ...ENCARTS.rac_par_poste, textes: { defaut: ENCARTS.rac_par_poste.textes.defaut.replace('{annee}', anneesRac[0]) } } },
     elements_detail: ELEMENTS_DETAIL,
