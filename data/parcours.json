@@ -576,7 +576,7 @@
           "titre": "Partager et exporter",
           "etat": {},
           "cible": "telecharger",
-          "commande": "En bas à droite du diagramme, le menu « Télécharger » : image PNG ou SVG, classeur Excel, données CSV et JSON, impression ; le menu « Partager » : lien de la vue, code d’intégration, tableau des flux ; le bouton « Plein écran », juste dessous, agrandit le diagramme.",
+          "commande": "À droite du diagramme, le menu « Télécharger » : image PNG ou SVG, classeur Excel, données CSV et JSON, impression ; le menu « Partager » : lien de la vue, code d’intégration, tableau des flux ; le bouton « Plein écran », juste dessous, agrandit le diagramme.",
           "liens": [
             {
               "texte": "Contacter l’auteur",

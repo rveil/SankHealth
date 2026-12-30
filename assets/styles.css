@@ -1041,8 +1041,9 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-tableau-vue .tete h2 { margin: 2px 0 6px; font-family: 'Spectral', serif; font-size: 20px; }
 .hf-tableau-vue .tete-ligne { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .hf-tableau-vue .nature { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
-/* ---- Barre d'outils, zoom et aide des gestes : groupe vertical discret, en bas à droite du cadre ---- */
-.hf-zoom-flottant { position: absolute; right: 8px; bottom: 8px; z-index: 7; display: flex; flex-direction: column; gap: 4px; }
+/* ---- Barre d'outils, zoom et aide des gestes : groupe vertical discret, en haut à droite du cadre (version 0.99.1, demande de l'auteur) ---- */
+/* sous la bande de consigne (z-index 6) : ses menus, « Style » et « Couleur des flux », s'ouvrent devant le groupe */
+.hf-zoom-flottant { position: absolute; right: 8px; top: 8px; z-index: 5; display: flex; flex-direction: column; gap: 4px; }
 .hf-zoom-flottant[hidden] { display: none; }
 /* version 0.78.0 : « diffuser » en haut (télécharger, partager, plein écran), navigation dessous, séparés par un filet */
 /* version 0.78.0 (design des rangées) : trois sous-groupes séparés par un filet : Diffuser (Télécharger, Partager),
@@ -1051,16 +1052,16 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-flottant-diffuser, .hf-flottant-affichage { padding-bottom: 4px; margin-bottom: 4px; border-bottom: 1px solid var(--line); }
 .hf-zoom-flottant .hf-menu { position: relative; }
 .hf-zoom-flottant .hf-menu-bouton[aria-expanded="true"] { color: var(--ink); background: color-mix(in srgb, var(--ink) 7%, transparent); border-color: var(--line); }
-/* les listes s'ouvrent vers la gauche, alignées sur le bas du bouton : le diagramme reste visible au-dessus */
-.hf-zoom-flottant .hf-menu-liste { right: calc(100% + 6px); left: auto; top: auto; bottom: 0; max-height: min(70vh, 420px); overflow-y: auto; }
+/* les listes s'ouvrent vers la gauche, alignées sur le haut du bouton : le diagramme reste visible en dessous */
+.hf-zoom-flottant .hf-menu-liste { right: calc(100% + 6px); left: auto; top: 0; bottom: auto; max-height: min(70vh, 420px); overflow-y: auto; }
 .hf-menu-titre { margin: 2px 10px 4px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
 .hf-zoom-flottant .hf-icone svg { display: block; }
 /* fenêtre basse : le groupe passe à l'horizontale, en bande sous le dessin */
 @media (min-width: 1101px) and (max-height: 600px) {
   .hf-dessin { flex-direction: column; }
   .hf-dessin > .hf-diagramme { margin-right: 0; }
-  .hf-zoom-flottant { position: relative; align-self: flex-end; flex-direction: row; margin: 2px 8px 4px; }
-  .hf-zoom-flottant .hf-menu-liste { right: 0; bottom: calc(100% + 6px); }
+  .hf-zoom-flottant { position: relative; top: auto; right: auto; align-self: flex-end; flex-direction: row; margin: 2px 8px 4px; }
+  .hf-zoom-flottant .hf-menu-liste { right: 0; top: auto; bottom: calc(100% + 6px); }
 }
 /* le dessin laisse au groupe sa colonne, à droite : aucun libellé dessous (accolades des destinations comprises) */
 .hf-dessin > .hf-diagramme { margin-right: 44px; }
@@ -1078,7 +1079,7 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 @media (max-width: 1100px) {
   .hf-dessin { flex-direction: column; }
   .hf-dessin > .hf-diagramme { margin-right: 0; }
-  .hf-zoom-flottant { position: relative; align-self: flex-end; flex-direction: row; margin: 2px 8px 4px; }
+  .hf-zoom-flottant { position: relative; top: auto; right: auto; align-self: flex-end; flex-direction: row; margin: 2px 8px 4px; }
 }
 /* groupe horizontal (tablette, téléphone, fenêtre basse) : sous-groupes côte à côte, filet vertical ; listes vers le haut */
 @media (max-width: 1100px) {
@@ -1087,7 +1088,7 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
   /* liste alignée sur le groupe entier (et non sur son bouton) : elle reste dans la largeur */
   .hf-zoom-flottant { position: relative; }
   .hf-zoom-flottant .hf-menu { position: static; }
-  .hf-zoom-flottant .hf-menu-liste { right: 0; bottom: calc(100% + 6px); max-width: calc(100vw - 32px); }
+  .hf-zoom-flottant .hf-menu-liste { right: 0; top: auto; bottom: calc(100% + 6px); max-width: calc(100vw - 32px); }
 }
 @media (min-width: 1101px) and (max-height: 600px) {
   .hf-zoom-flottant { position: relative; }
@@ -1270,7 +1271,7 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
   /* zoom : bande sous le dessin, à droite (rien ne masque les libellés du diagramme, qui défile) */
   .hf-dessin { flex-direction: column; }
   .hf-dessin > .hf-diagramme { margin-right: 0; }
-  .hf-zoom-flottant { position: relative; align-self: flex-end; flex-direction: row; margin: 2px 8px 4px; }
+  .hf-zoom-flottant { position: relative; top: auto; right: auto; align-self: flex-end; flex-direction: row; margin: 2px 8px 4px; }
   .hf-icone { width: 44px; height: 44px; }
   .hf-tableau-vue { padding: 8px 16px 12px; }
   .hf-groupe { flex-wrap: wrap; }

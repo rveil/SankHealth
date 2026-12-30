@@ -55,6 +55,9 @@ test('groupe flottant : diffuser puis naviguer, menus vers la gauche, clavier, c
       assert.deepEqual(m.boutons.map(b => b.nom), ['Télécharger', 'Partager', 'Plein écran', 'Masquer les commandes', 'Zoom avant', 'Zoom arrière', 'Recentrer le diagramme', 'Aide : gestes et raccourcis']);
       assert.ok(m.boutons.every(b => b.titre), 'infobulle sur chaque icône');
       assert.ok(m.boutons.every((b, i) => i === 0 || b.y > m.boutons[i - 1].y), 'groupe vertical');
+      // en haut à droite du cadre (version 0.99.1, demande de l'auteur)
+      const place = await page.evaluate(() => { const g = document.querySelector('.hf-zoom-flottant').getBoundingClientRect(), d = document.querySelector('.hf-dessin').getBoundingClientRect(); return { haut: g.top - d.top, droite: d.right - g.right }; });
+      assert.ok(place.haut >= 0 && place.haut <= 12 && place.droite >= 0 && place.droite <= 12, 'en haut à droite : ' + JSON.stringify(place));
       assert.ok(m.filet, 'filet entre les sous-groupes');
       assert.ok(m.barreSansDiffuser, 'barre d’outils sans Diffuser ni Apparence');
       assert.deepEqual(m.ordreConsigne, ['Couleur', 'Style', 'Légende', 'Sources']);
@@ -76,6 +79,18 @@ test('groupe flottant : diffuser puis naviguer, menus vers la gauche, clavier, c
       await page.keyboard.press('Escape');
       assert.equal(await bouton.getAttribute('aria-expanded'), 'false');
       assert.equal(await page.evaluate(() => document.activeElement.dataset.menuBouton), 'telecharger', 'focus rendu au bouton');
+      // les menus et panneaux de la bande s'ouvrent devant le groupe, sans rien de couvert (version 0.99.1)
+      for (const [ouvrir, zone] of [['[data-filtre="flux"] .hf-filtre-bouton', '[data-filtre="flux"] [role="option"]'], ['[data-filtre="style"] .hf-filtre-bouton', '[data-filtre="style"] [role="option"]'], ['.hf-bande-bouton >> nth=0', '.hf-bande-panneau:not([hidden])'], ['.hf-bande-bouton >> nth=1', '.hf-bande-panneau:not([hidden])']]) {
+        await page.locator(ouvrir).click();
+        await page.locator(zone).first().waitFor();
+        const couverts = await page.evaluate(z => [...document.querySelectorAll(z)].filter(e => e.offsetParent).flatMap(e => {
+          const b = e.getBoundingClientRect(), r = [];
+          for (const x of [b.left + 4, b.left + b.width / 2, b.right - 30]) for (const y of [b.top + 4, b.top + b.height / 2]) { const v = document.elementFromPoint(x, Math.min(y, innerHeight - 2)); if (!v || !e.contains(v)) r.push(z + ' : ' + (v ? v.outerHTML.slice(0, 60) : 'rien')); }
+          return r;
+        }), zone);
+        assert.deepEqual(couverts, []);
+        await page.keyboard.press('Escape');
+      }
       // commandes masquées : la barre disparaît, le groupe flottant et la bande de consigne (Apparence) restent
       await page.locator('.hf-bascule-barre').click();
       assert.equal(await page.locator('#hf-barre-outils').isVisible(), false);
