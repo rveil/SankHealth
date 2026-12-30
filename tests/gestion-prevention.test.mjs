@@ -64,6 +64,7 @@ test('navigateur : comparaison et tableau dans les fiches, « FNPEIS » trouvé 
     await axe();
     await page.goto(env.adresse + '?perimetre=dcsi&entite=prevention');
     await page.locator('.hf-panneau [data-bloc="prevention-nature"] [data-nature="addictions"]').waitFor();
+    assert.match(await page.locator('[data-bloc="prevention-nature"] .hf-gestion-reserve').textContent(), /sur le risque.*droit commun/s);
     await axe();
     await page.locator('.hf-explorer-bouton').click();
     await page.locator('#hf-recherche-champ').fill('FNPEIS');

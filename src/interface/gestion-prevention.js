@@ -42,6 +42,7 @@ export function PreventionParNature({ r, annee }) {
       <tbody>${r.lignes.map(l => { const v = a => Math.round(1000 * l.valeurs[a]).toLocaleString('fr-FR'); return html`<tr key=${l.id} data-nature=${l.id}><th scope="row">${l.total ? html`<strong>${l.libelle}</strong>` : l.libelle}</th>
         ${r.annees.map(a => html`<td class="hf-num">${l.total ? html`<strong>${v(a)}</strong>` : v(a)}</td>`)}</tr>`; })}</tbody>
     </table></div>
+    <p class="hf-gestion-reserve"><strong>Une partie de la prévention est comptée ailleurs.</strong> ${avecSigles(`Une action lancée sur un fonds de prévention passe régulièrement « sur le risque », c’est-à-dire dans les remboursements ordinaires de l’Assurance Maladie, quand elle entre dans le droit commun${NB}: ainsi, en 2024, de vaccins contre la grippe et la rougeole. La DREES garde ici les vaccins et les examens qu’elle repère dans les remboursements${NB}; le reste est compté dans les soins. Une baisse peut donc tenir à un changement de financement, et non à un recul de la prévention.`)}</p>
     <p class="hf-perspective-note"><${Statut} s="officiel" /> ${avecSigles(`Édition 2025 des comptes de la santé, tous financeurs${NB}: le total peut différer un peu du montant du bloc, révisé depuis. 2021 et 2022 comprennent la crise sanitaire. Les dépenses des fonds de prévention de l’Assurance Maladie (FNPEIS, FLCA…) sont comprises dans ces lignes${NB}; la DREES ne les isole pas.`)}</p>
   </div>`;
 }

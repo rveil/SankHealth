@@ -3,7 +3,9 @@
 //   - frais de gestion : fiches de la gouvernance et des organismes complémentaires ; part des frais dans les dépenses
 //     financées, de la Sécurité sociale à chaque famille de complémentaires, dans un même champ ; puis nature des frais
 //     des complémentaires, en part de leurs cotisations. L'avertissement de la DREES sur la comparaison y figure ;
-//   - prévention : fiche de la prévention institutionnelle, tableau complet par programme.
+//   - prévention : fiche de la prévention institutionnelle, tableau complet par programme ; ce qui passe des fonds de
+//     prévention aux remboursements ordinaires y est signalé (Commission des comptes, juin 2025, p. 92 du PDF : transfert
+//     de la vaccination contre la grippe et des vaccins ROR vers les prestations de l'ONDAM).
 //
 // Module sans dépendance au navigateur.
 
@@ -37,5 +39,5 @@ export function fraisDeGestion(donnees, id, annee, perimetre) {
 export function preventionParNature(donnees, id, perimetre) {
   const P = (donnees.reperes || {}).prevention;
   if (!P || id !== 'prevention' || perimetre !== 'dcsi') return null;
-  return { annees: annees(P.total.montant), lignes: Object.entries(P).map(([k, x]) => ({ id: k, libelle: x.libelle, valeurs: x.montant.valeurs, total: k === 'total' })), sources: [P.total.montant.source] };
+  return { annees: annees(P.total.montant), lignes: Object.entries(P).map(([k, x]) => ({ id: k, libelle: x.libelle, valeurs: x.montant.valeurs, total: k === 'total' })), sources: [P.total.montant.source, 'ccss_2025_06'] };
 }
