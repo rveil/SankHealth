@@ -136,7 +136,7 @@
      "survoler": "[data-onglet=\"essentiel\"]"
     },
     {
-     "jusqua": 5.6
+     "jusqua": 5.3
     },
     {
      "cliquer": "[data-onglet=\"evolution\"]"
@@ -355,6 +355,15 @@
     },
     {
      "survoler": "[data-noeud=\"agg_charges\"]"
+    },
+    {
+     "jusqua": 16.1
+    },
+    {
+     "curseur": [
+      1430,
+      940
+     ]
     }
    ],
    "texte": "Chaque chiffre est qualifié par un statut : officiel quand une source le publie explicitement, calculé quand il a nécessité de recroiser plusieurs chiffres officiels entre eux, et enfin estimé quand il repose sur au moins une hypothèse. Dans ce cas, le bloc est alors hachuré."
@@ -397,55 +406,61 @@
   {
    "id": "commencer",
    "titre": "Pour commencer",
-   "duree_cible": 19,
+   "duree_cible": 16.9,
    "actions": [
     {
      "aller": ""
     },
     {
-     "jusqua": 1
+     "jusqua": 0.9
     },
     {
      "cliquer": ".hf-demo-bouton"
     },
     {
-     "jusqua": 4
+     "jusqua": 3.6
     },
     {
      "cliquer": ".hf-carte-actions .suivant"
     },
     {
-     "jusqua": 6.3
+     "jusqua": 5.9
     },
     {
      "aller": ""
     },
     {
-     "jusqua": 7
+     "jusqua": 6.7
     },
     {
      "cliquer": ".hf-thematiques-bouton"
     },
     {
-     "jusqua": 10.4
+     "jusqua": 8.4
+    },
+    {
+     "survoler": "[data-parcours=\"parcours-negociation-medecins\"]"
+    },
+    {
+     "jusqua": 9.4
     },
     {
      "cliquer": "[data-parcours=\"parcours-negociation-medecins\"]"
     },
     {
-     "jusqua": 11.6
+     "jusqua": 11.1
     },
     {
      "aller": ""
     },
     {
-     "jusqua": 12.2
+     "jusqua": 11.9
     },
     {
      "cliquer": ".hf-explorer-bouton"
     },
     {
-     "jusqua": 13.6
+     "jusqua": 13.4
     },
     {
      "saisir": {
@@ -454,42 +469,42 @@
      }
     }
    ],
-   "texte": "Pour une première visite, la Démo enchaîne quelques vues commentées, et vous permet de découvrir comment naviguer sur la page. Le bouton Thèmes vous propose une succession de vues prédéfinies sur un sujet donné. Et le bouton Explorer vous permet de rechercher un sujet particulier et d’y accéder directement."
+   "texte": "Pour une première visite, la Démo enchaîne quelques vues commentées, et vous permet de découvrir comment naviguer sur la page. Le bouton Thèmes vous propose une succession de vues prédéfinies sur un sujet donné. Et le bouton Explorer vous permet de rechercher un sujet en particulier et d’y accéder directement."
   },
   {
    "id": "cartographie",
    "titre": "Cartographie de l’offre",
-   "duree_cible": 11.5,
+   "duree_cible": 12.7,
    "actions": [
     {
      "aller": ""
     },
     {
-     "jusqua": 0.6
+     "jusqua": 0.4
     },
     {
      "cliquer": ".hf-cartes-bouton"
     },
     {
-     "jusqua": 4.6
+     "jusqua": 4.7
     },
     {
      "cliquer": "[data-cartes-onglet=\"etablissements\"]"
     },
     {
-     "jusqua": 6.8
+     "jusqua": 6.7
     },
     {
      "cliquer": ".hf-carte-territoires path[data-territoire=\"13\"]"
     },
     {
-     "jusqua": 9
+     "jusqua": 10.4
     },
     {
      "survoler": ".hf-carte-courbe svg"
     }
    ],
-   "texte": "Enfin, la Cartographie de l’offre montre où exercent les professionnels de santé, et où se trouvent les établissements, jusqu’à une maille départementale, et l’évolution de l’offre dans le temps."
+   "texte": "Enfin, la Cartographie de l’offre montre où exercent les professionnels de santé, et où se trouvent les établissements, jusqu’à une maille départementale, et vous pouvez aussi visualiser l’évolution de l’offre dans le temps."
   },
   {
    "id": "fin",

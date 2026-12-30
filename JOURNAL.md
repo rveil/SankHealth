@@ -2,6 +2,17 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.99.4 — 30 décembre 2026
+
+Nouvelle vidéo de présentation (voix des plans 9 et 10 enregistrée par l’auteur, maquette validée).
+
+- **Vidéo de présentation** : onze plans, deux minutes et quarante secondes, tournés sur le site actuel ; « Démo », « Thèmes » et « Explorer » présentés ensemble, et un plan nouveau sur la cartographie de l’offre.
+- **Image de la vidéo** : nette dès le début de chaque vue, sans écran de chargement ; sous-titres calés sur la voix.
+- **Légende** : le panneau est un peu plus large, la définition d’« Estimé » tient sur une ligne.
+- Aucun montant ne change.
+- **Tests** : 1 073.
+- **À valider par l’auteur** : rien pour cette version.
+
 ## 0.99.3 — 30 décembre 2026
 
 Une page n’affiche plus le mélange de deux versions (défaut signalé par l’auteur).

@@ -16,7 +16,7 @@ export const VIDEO = {
   soustitres: 'assets/video/presentation.fr.vtt',
   incrustes: true,
   affiche: 'assets/video/presentation.jpg',
-  duree: 'environ 2 min 30',
+  duree: 'environ 2 min 40',
 };
 
 export const videoDisponible = () => !!(VIDEO && (VIDEO.webm || VIDEO.mp4));

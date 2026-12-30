@@ -560,7 +560,7 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-consigne .hf-filtre-liste { left: auto; right: 0; }
 @media (max-width: 1279px) { .hf-consigne .hf-section-apparence .hf-filtre-valeur { max-width: 5.5em; } }
 .hf-bande-bouton { padding-top: 3px; padding-bottom: 3px; }
-.hf-bande-panneau { position: absolute; top: 100%; right: 24px; width: min(640px, calc(100% - 48px)); max-height: 60vh; overflow: auto; margin-top: 2px;
+.hf-bande-panneau { position: absolute; top: 100%; right: 24px; width: min(680px, calc(100% - 48px)); max-height: 60vh; overflow: auto; margin-top: 2px;
   padding: 10px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.14); font-size: 12px; color: var(--ink); }
 .hf-bande-panneau[hidden] { display: none; }
 .hf-legende-panneau { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; align-items: baseline; }
