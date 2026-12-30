@@ -9,6 +9,7 @@
 // tableaux équivalents suivent la carte et la courbe.
 
 import { Component, createRef } from 'preact';
+import { textePublic } from '../texte-public.js';
 import { html } from './html.js';
 import { lireParHttp } from '../donnees.js';
 import { couleursDesBlocs } from '../etablissements.js';
@@ -127,7 +128,7 @@ export class CarteProfessions extends Component {
   render({ annee, sources, textes = {}, couleurs = {}, onChoix, choix: choixParent }, { carte, erreur, choix: choixPropre, survol }) {
     const choix = onChoix ? choixParent || {} : choixPropre;
     if (erreur) return html`<p class="hf-graphique-note">Carte indisponible : ${erreur}</p>`;
-    if (!carte) return html`<p class="hf-graphique-note" aria-live="polite">Chargement de la carte…</p>`;
+    if (!carte) return html`<p class="hf-graphique-note" aria-live="polite" data-chargement="">Chargement de la carte…</p>`;
     const d = donneesCarte(carte, choix, annee);
     const fond = carte.fond, chemins = fond[d.niveau];
     const parCode = Object.fromEntries(d.territoires.map(t => [t.code, t]));
@@ -253,7 +254,7 @@ export class CarteProfessions extends Component {
       </details>
       <p class="hf-graphique-note">
         <span class=${'hf-statut ' + (d.statut || '')}>${LIBELLES_STATUT[d.statut] || d.statut}</span>
-        ${d.methode ? ' ' + d.methode : ''} Source : ${src ? src.libelle : d.source}. ${textes.lecture || ''}</p>
+        ${d.methode ? ' ' + textePublic(d.methode) : ''} Source : ${src ? src.libelle : d.source}. ${textes.lecture || ''}</p>
       ${textes.mise_en_garde ? html`<p class="hf-graphique-note hf-mise-en-garde">${textes.mise_en_garde}</p>` : null}
     </figure>`;
   }
@@ -311,7 +312,7 @@ export class CarteEtablissements extends Component {
   render({ annee, sources, textes = {}, couleurs = {}, onChoix, choix: choixParent }, { carte, erreur, choix: choixPropre, survol }) {
     const choix = onChoix ? choixParent || {} : choixPropre;
     if (erreur) return html`<p class="hf-graphique-note">Carte indisponible : ${erreur}</p>`;
-    if (!carte) return html`<p class="hf-graphique-note" aria-live="polite">Chargement de la carte…</p>`;
+    if (!carte) return html`<p class="hf-graphique-note" aria-live="polite" data-chargement="">Chargement de la carte…</p>`;
     if (!carte.etablissements) return null;
     const d = donneesEtablissements(carte, choix, annee);
     const fond = carte.fond, chemins = fond[d.niveau];
@@ -437,7 +438,7 @@ export class CarteEtablissements extends Component {
       </details>
       <p class="hf-graphique-note">
         <span class=${'hf-statut ' + (d.statut || '')}>${LIBELLES_STATUT[d.statut] || d.statut}</span>
-        ${d.methode ? ' ' + d.methode : ''} Source : ${src ? src.libelle : d.source}. ${textes.lecture || ''}</p>
+        ${d.methode ? ' ' + textePublic(d.methode) : ''} Source : ${src ? src.libelle : d.source}. ${textes.lecture || ''}</p>
       ${textes.mise_en_garde ? html`<p class="hf-graphique-note hf-mise-en-garde">${textes.mise_en_garde}</p>` : null}
     </figure>`;
   }

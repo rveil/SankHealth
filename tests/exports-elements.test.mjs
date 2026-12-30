@@ -5,6 +5,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { chargerTout, lireTexte } from './aides.mjs';
 import { col, MD, montant, points, csvTableau, jsonTableaux, feuillesTableaux, nomOnglet, nomFichierTableau, objetsDeFeuille } from '../src/export-tableau.js';
+import { textePublic } from '../src/texte-public.js';
+import { RUBRIQUES } from '../src/rubriques-info.js';
 import { SAUT, demarrer, ouvrir, partager, dessinAJour } from './navigateur.mjs';
 
 const { donnees } = await chargerTout();
@@ -199,5 +201,85 @@ test('documentation : les tableaux se téléchargent, sans envoi', { skip: SAUT,
     assert.match(d.suggestedFilename(), /^sankhealth-.+\.csv$/);
     assert.ok((await lireFichier(d)).toString().split('\r\n').length > 2);
     assert.deepEqual(journal.horsOrigine, []);
+  } finally { await env.fermer(); }
+});
+
+// ---- Version 0.99.0 : fiches des périmètres et indicateurs clés, en entier ----
+test('repères internes : retirés des notes et des fichiers téléchargés', () => {
+  assert.equal(textePublic('Fiche 14, graphique 6, extrait sources/drees/fiche14.csv'), 'Fiche 14, graphique 6');
+  assert.equal(textePublic('classés par la table ID selon outils/categorie_sae.py (outils/extraire-sae-lits.py).'), 'classés par la table ID.');
+  assert.doesNotMatch(csvTableau({ ...T, lignes: [['Comptage (outils/x.py)', 1, 2]] }, donnees), /outils/);
+});
+
+test('fenêtre « i » : toute la fiche téléchargée et imprimée, puis une seule rubrique à l’écran', { skip: SAUT, timeout: 240000 }, async t => {
+  const env = await demarrer(t);
+  if (!env) return;
+  try {
+    const { page: premiere, contexte, journal } = await ouvrir(env, { viewport: { width: 1440, height: 900 }, volet: 'replie' });
+    await premiere.close();
+    const tuiles = Object.keys(RUBRIQUES);
+    let i = 0;
+    const suivre = async () => {
+      const page = await contexte.newPage();
+      while (i < tuiles.length) {
+        const tuile = tuiles[i++], ids = RUBRIQUES[tuile].map(r => r.id);
+        await page.goto(`${env.adresse}?panneau=info-${tuile}`);
+        const f = page.getByRole('dialog');
+        await f.locator('.hf-telecharger-fiche').click();
+        const d = await telechargement(page, () => f.locator('.hf-export-fiche [data-format="xlsx"]').click());
+        assert.match(d.suggestedFilename(), /^sankhealth-fiche-.+\.xlsx$/);
+        const noms = XLSX.read(await lireFichier(d), { type: 'buffer' }).SheetNames;
+        assert.deepEqual([noms[0], noms[1], noms.at(-1)], ['Lisez-moi', 'Essentiel', 'Sources'], tuile);
+        assert.ok(noms.length >= (tuile === 'agregats' ? 4 : 5), `${tuile} : ${noms.join(', ')}`);
+        await page.waitForFunction(() => document.querySelectorAll('.hf-info-rubrique').length === 1);
+        // impression : toutes les rubriques, dans l'ordre, sans commande ; rien ne dépasse de la page
+        await page.evaluate(() => { window.__impressions = 0; window.print = () => { window.__impressions++; }; });
+        await f.getByRole('button', { name: 'Imprimer la fiche' }).click();
+        await page.waitForFunction(() => window.__impressions === 1);
+        await page.emulateMedia({ media: 'print' });
+        const vu = await page.evaluate(() => {
+          const visible = e => e.getClientRects().length > 0, z = document.querySelector('.hf-indicateur-fenetre'), l = z.getBoundingClientRect();
+          return { ids: [...z.querySelectorAll('.hf-info-rubrique')].filter(visible).map(e => e.dataset.rubriqueContenu), attente: z.querySelectorAll('[data-chargement]').length,
+            commandes: [...z.querySelectorAll('button, select, input, summary')].filter(visible).filter(e => !e.closest('.hf-fiabilite, .hf-statuts, .hf-carte-dessin, svg')).map(e => e.outerHTML.slice(0, 90)),
+            diagramme: visible(document.querySelector('.hf-diagramme')), citation: visible(z.querySelector('.hf-info-citation')),
+            dehors: [...z.querySelectorAll('table, figure, .hf-svg-cadre')].filter(visible).filter(e => e.getBoundingClientRect().right > l.right + 4).map(e => e.className) };
+        });
+        assert.deepEqual(vu, { ids, attente: 0, commandes: [], diagramme: false, citation: true, dehors: [] }, tuile);
+        await page.emulateMedia({ media: 'screen' });
+        await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+        await page.waitForFunction(() => document.querySelectorAll('.hf-info-rubrique').length === 1 && !document.querySelector('.hf-root.impression'));
+      }
+      await page.close();
+    };
+    await Promise.all([suivre(), suivre(), suivre()]);
+    assert.deepEqual(journal.erreurs, []);
+    assert.deepEqual(journal.horsOrigine, []);
+  } finally { await env.fermer(); }
+});
+
+test('fenêtres « i » et fiches : aucun repère interne du projet affiché', { skip: SAUT, timeout: 240000 }, async t => {
+  const env = await demarrer(t);
+  if (!env) return;
+  try {
+    const { page: premiere, contexte } = await ouvrir(env, { viewport: { width: 1440, height: 900 }, volet: 'replie' });
+    await premiere.close();
+    const vues = [...Object.entries(RUBRIQUES).flatMap(([o, l]) => l.map(r => `?panneau=info-${o}&rubrique=${r.id}`)),
+      ...['agg_med', 'ms', 'mg', 'secu', 'amc', 'menages', 'agg_es_pub', 'cliniques', 'pharmacies', 'agg_salaires', 'perimetre.csbm'].map(e => `?entite=${e}&panneau=fiche-agrandie`)];
+    const trouves = [];
+    let i = 0;
+    const suivre = async () => {
+      const page = await contexte.newPage();
+      while (i < vues.length) {
+        const q = vues[i++];
+        await page.goto(env.adresse + q);
+        await page.getByRole('dialog').waitFor();
+        await page.waitForFunction(() => !document.querySelector('[role=dialog] [data-chargement]'));
+        const texte = await page.evaluate(() => { const d = document.querySelector('[role=dialog]'); return d.textContent + ' ' + [...d.querySelectorAll('[title]')].map(e => e.title).join(' '); });
+        for (const m of texte.matchAll(/.{0,50}(?:\.json\b|\.csv\b|\.py\b|\b(?:outils|src|data)\/|version 0\.\d|(?:arbitrage|décision) de l’auteur).{0,30}/g)) trouves.push(`${q} : ${m[0]}`);
+      }
+      await page.close();
+    };
+    await Promise.all([suivre(), suivre(), suivre()]);
+    assert.deepEqual(trouves, []);
   } finally { await env.fermer(); }
 });

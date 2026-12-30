@@ -3,6 +3,7 @@
 // (composant autonome, aussi destiné à la fenêtre « i » du reste à charge) ;
 // rapprochement des honoraires des spécialistes (onglet Détail de la fiche).
 
+import { textePublic } from '../texte-public.js';
 import { html } from './html.js';
 import { TitreExport } from './exporter.js';
 import { col, MD, montant } from '../export-tableau.js';
@@ -30,7 +31,7 @@ export function RacParPoste({ r, sources, categories = ['ensemble', 'D1', 'D5', 
         <tr data-poste="total"><th scope="row"><strong>Total</strong></th>${cats.map(c => html`<td class="hf-num"><strong>${euros(r.total[c])}</strong></td>`)}</tr>
       </tbody>
     </table></div>
-    <p class="hf-perspective-note">${pastille(r.statut)} Euros par personne et par an ; D1 : dixième des personnes aux niveaux de vie les plus faibles, D10 : les plus élevés. Source : ${lien(sources, r.source)} (${r.reference}).</p>
+    <p class="hf-perspective-note">${pastille(r.statut)} Euros par personne et par an ; D1 : dixième des personnes aux niveaux de vie les plus faibles, D10 : les plus élevés. Source : ${lien(sources, r.source)} (${textePublic(r.reference)}).</p>
   </div>`;
 }
 

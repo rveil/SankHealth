@@ -33,9 +33,10 @@ export async function exporterTableau(t0, format, zone, dansFiche = false) {
   const image = await imageDeZone(zone, { surtitre: [t.sansTitre ? t.titre : null, t.contexte].filter(Boolean).join(' · '), pied: `${src.length ? `Source${src.length > 1 ? 's' : ''}\u00a0: ${src.join(' ; ')} · ` : ''}${location.href}`, signature: signatureImage(donnees.site) });
   return format === 'svg' ? telecharger(image.texte, nom, TYPES.svg) : telecharger(await pngDepuisSvg(image, 2), nom, TYPES.png);
 }
-// Tous les tableaux d'un ensemble (fiche agrandie) : un onglet, ou un objet, par tableau.
-export async function exporterEnsemble(tableaux, titre, format) {
-  const { donnees, contexte, fiche } = fournisseur(), infos = { titre, adresse: location.href, date: jour() }, liste = tableaux.map(t => completer(t, `${titre} · ${fiche ? fiche.vue : contexte}`, fiche ? fiche.sources : []));
+// Tous les tableaux d'un ensemble (fiche agrandie, fiche d'un périmètre) : un onglet, ou un objet, par tableau.
+// duBloc : la fiche est celle du bloc choisi, qui donne son contexte et ses sources aux tableaux sans source propre.
+export async function exporterEnsemble(tableaux, titre, format, { duBloc = true } = {}) {
+  const { donnees, contexte, fiche: choisie } = fournisseur(), fiche = duBloc ? choisie : null, infos = { titre, adresse: location.href, date: jour() }, liste = tableaux.map(t => completer(t, fiche ? `${titre} · ${fiche.vue}` : contexte, fiche ? fiche.sources : []));
   const nom = `sankhealth-fiche-${fragment(titre)}.${format}`;
   if (format === 'json') return telecharger(jsonTableaux(liste, donnees, infos), nom, TYPES.json);
   const c = await classeur(feuillesTableaux(liste, donnees, infos));

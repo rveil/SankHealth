@@ -77,7 +77,7 @@ export class Pyramide extends Component {
   };
   render({ textes }, { donnees, erreur, lecture }) {
     if (erreur) return html`<p class="hf-graphique-note">Pyramide indisponible : ${erreur}</p>`;
-    if (!donnees) return html`<p class="hf-graphique-note" aria-live="polite">Chargement de la pyramide…</p>`;
+    if (!donnees) return html`<p class="hf-graphique-note" aria-live="polite" data-chargement="">Chargement de la pyramide…</p>`;
     const d = this.vue(), r = d.reference, i = d.annees.indexOf(d.annee), plusieurs = d.annees.length > 1;
     const liste = (cle, libelle, valeur, options) => html`<label>${libelle} <select data-pyramide-choix=${cle} value=${valeur} onChange=${e => this.choisir(cle, e.target.value)}>${options.map(o => html`<option key=${o.id} value=${o.id}>${o.libelle}</option>`)}</select></label>`;
     const reglages = html`<div class="hf-carte-reglages" role="group" aria-label="Filtres de la pyramide">

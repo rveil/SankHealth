@@ -12,8 +12,9 @@
 // gabarits remplis ici). Chiffres : src/contexte.js et src/pathologies-vue.js.
 
 import { html } from './html.js';
-import { Exporter, TitreExport } from './exporter.js';
+import { Exporter, TitreExport, MenuEnsemble, BoutonImprimer, tableauxDe, exporterEnsemble } from './exporter.js';
 import { col, MD, montant, points as pourcent } from '../export-tableau.js';
+import { citer } from '../documentation/citation.js';
 import { Fenetre } from './fenetre.js';
 import { fmt, fmtFourchette, pct, fmtEntier, pctEcart } from '../format.js';
 import { LIBELLES_STATUT, provenance } from '../statut.js';
@@ -68,6 +69,7 @@ export function contenuIndicateur(app, tuile) {
     const perim = M.PERIMETRES[tuile];
     c.titre = `${perim.libelle} — ${perim.nom_complet}`;
     c.montant = fmt(Y[tuile]);
+    c.brut = [montant(Y[tuile]), MD];
     c.statut = provenance(A[tuile]).statut;
     c.contexte = ligneContexte(M, D, tuile, S.year);
     c.sources.push(A[tuile].source, ...(c.contexte ? c.contexte.sources : []));
@@ -89,6 +91,7 @@ export function contenuIndicateur(app, tuile) {
     const p = tuilePathologies(M, S.year), perim = M.PERIMETRES.pathologies;
     c.titre = `${perim.libelle} — ${perim.nom_complet}`;
     c.montant = fmt(p.valeur);
+    c.brut = [montant(p.valeur), MD];
     c.annee = p.annee;
     c.decalee = p.decalee;
     c.provisoire = false;
@@ -101,6 +104,7 @@ export function contenuIndicateur(app, tuile) {
     const r = remunerations(M, S.year), perim = M.PERIMETRES.professions;
     c.titre = `${perim.libelle} — ${perim.nom_complet}`;
     c.montant = fmt(r.total);
+    c.brut = [montant(r.total), MD];
     c.statut = 'estime';
     c.remunerations = r;
     c.sources.push(A.csbm.source, ...SOURCES_PROFESSIONS, 'drees_demographie_ps', 'ign_admin_express');
@@ -110,6 +114,7 @@ export function contenuIndicateur(app, tuile) {
     if (!e) return null;
     c.titre = t.titre;
     c.montant = `${fmtEntier(e.nombre)} établissements`;
+    c.brut = [e.nombre, 'établissements'];
     c.complement = `${fmtEntier(e.litsPlaces)} lits et places${e.decalee ? ` (SAE ${e.annee})` : ''}`;
     c.statut = e.statut;
     c.annee = e.annee;
@@ -119,6 +124,7 @@ export function contenuIndicateur(app, tuile) {
   } else if (tuile === 'reste_a_charge') {
     c.titre = t.titre;
     c.montant = points(100 * Y.fin.menages);
+    c.brut = [pourcent(Y.fin.menages), '% de la CSBM'];
     c.complement = `${fmt(Y.csbm * Y.fin.menages)} payés par les ménages`;
     c.statut = provenance(A.financement_csbm).statut;
     c.graphique = resteAChargeDeciles(D);
@@ -127,6 +133,7 @@ export function contenuIndicateur(app, tuile) {
     const imp = app.importationsDe(S.year);
     c.titre = t.titre;
     c.montant = '≈ ' + fmt(imp.valeur);
+    c.brut = [montant(imp.valeur), MD];
     c.complement = imp.fourchette ? `Fourchette : ${fmtFourchette(imp.fourchette)}` : '';
     c.statut = 'estime';
     c.graphique = balanceSante(D);
@@ -409,6 +416,36 @@ function contenuAgregats(app) {
   return { tuile: 'agregats', titre: T.agregats.titre, textes: { ...T.agregats, schema: T.schema }, emboitement: e, sources };
 }
 
+// ---- Toute la fiche : télécharger ou imprimer toutes ses rubriques (version 0.99, demande de l'auteur) ----
+// Une seule rubrique est dessinée à l'écran : les autres le sont le temps de l'opération (state.infoEntiere), et on
+// attend les données lues à la demande (cartes, pyramide des âges).
+const pause = ms => new Promise(r => setTimeout(r, ms));
+async function ficheEntiere(app, etat, action) {
+  if (app.state.infoEntiere) return;
+  await new Promise(r => app.setState({ infoEntiere: true, ...etat }, r));
+  const boite = document.getElementById('hf-info-panneau');
+  for (let i = 0; i < 150 && boite.isConnected && boite.querySelector('[data-chargement]'); i++) await pause(100);
+  // les graphiques mesurent leur largeur, puis se redessinent
+  await pause(250);
+  if (boite.isConnected) await action(boite);
+}
+const imprimerFiche = app => ficheEntiere(app, { impression: 'indicateur' }, () => app.imprimer('indicateur'));
+function essentielDe(c, titre) {
+  const t = c.textes, l = [];
+  if (c.brut) l.push([`${titre}, ${c.annee}${c.provisoire ? ' (provisoire)' : ''}`, ...c.brut]);
+  if (c.complement) l.push(['Précision', c.complement, null]);
+  if (c.contexte) l.push(['Part du PIB', Math.round(c.contexte.partPib * 1e4) / 1e4, '%'], ['Par habitant', Math.round(c.contexte.parHabitant), '€']);
+  for (const [nom, texte] of [['Nature', t.nature], ['Présentation', t.introduction], ['Définition', t.definition], ['Comprend', (t.comprend || []).join(' ; ')], ['Ne comprend pas', (t.ne_comprend_pas || []).join(' ; ')], ['À quoi sert-il', t.usages]]) if (texte) l.push([nom, texte, null]);
+  return { id: 'essentiel', onglet: 'Essentiel', titre: `${titre}, l’essentiel`, statut: c.statut, sources: c.sources.map(s => s.id), colonnes: [col('rubrique', 'Rubrique'), col('valeur', 'Valeur'), col('unite', 'Unité')], lignes: l };
+}
+async function exporterFiche(app, c, titre, format) {
+  if (app.state.exportEnCours) return;
+  app.setState({ exportEnCours: true });
+  try {
+    await ficheEntiere(app, {}, boite => exporterEnsemble([essentielDe(c, titre), ...tableauxDe(boite)], titre, format, { duBloc: false }));
+  } catch (e) { console.warn('Export de la fiche impossible :', e); } finally { app.setState({ exportEnCours: false, infoEntiere: false }); }
+}
+
 export function FenetreIndicateur({ app, fermer }) {
   const S = app.state;
   const tuile = tuileDuPanneau(S.panneau);
@@ -416,7 +453,8 @@ export function FenetreIndicateur({ app, fermer }) {
   if (!c) return null;
   const titreId = 'hf-indicateur-titre';
   const actif = rubriqueAffichee(tuile, S.rubrique);
-  const R = rendu(tuile, actif);
+  const imprimee = S.impression === 'indicateur', nom = ONGLETS_INFO.find(o => o.id === tuile).libelle.replace(/\s*\?$/, '');
+  const rubriques = S.infoEntiere ? rubriquesDe(tuile) : rubriquesDe(tuile).filter(r => r.id === actif);
   // surtitre (décision de l'auteur, 0.81) : la famille du bandeau ; la nature ouvre « Définition »
   const famille = (GROUPES_ONGLETS.find(g => g.ids.includes(tuile)) || {}).titre;
   return html`<${Fenetre} titreId=${titreId} classe="large hf-indicateur-fenetre avec-rubriques" fermer=${fermer} flottante=${fenetreFlottante(app)}>
@@ -426,13 +464,21 @@ export function FenetreIndicateur({ app, fermer }) {
             <div class="nature"><span class="type" data-surtitre="">${famille}</span></div>
             <h2 id=${titreId}>${c.titre}</h2>
           </div>
-          <button type="button" class="hf-fermer" data-focus-initial onClick=${fermer} aria-label=${`Fermer la fenêtre « ${c.titre} »`}>×</button>
+          <span class="hf-fiche-boutons">
+            <${MenuEnsemble} choisir=${f => exporterFiche(app, c, nom, f)} enCours=${S.exportEnCours} />
+            <${BoutonImprimer} onClick=${() => imprimerFiche(app)} />
+            <button type="button" class="hf-fermer" data-focus-initial onClick=${fermer} aria-label=${`Fermer la fenêtre « ${c.titre} »`}>×</button>
+          </span>
         </div>
         <${OngletsInfo} app=${app} actif=${tuile} />
         <${RubriquesInfo} app=${app} tuile=${tuile} actif=${actif} />
       </div>
       <div class="corps" id="hf-info-panneau" role="tabpanel" aria-labelledby=${'hf-info-rubrique-' + actif} tabindex="0" data-rubrique=${actif}>
-        ${R ? html`<${R} app=${app} c=${c} tuile=${tuile} />` : null}
+        ${rubriques.map(r => { const R = rendu(tuile, r.id); return R ? html`<div key=${tuile + '-' + r.id} class="hf-info-rubrique" data-rubrique-contenu=${r.id} hidden=${r.id !== actif && !imprimee}>
+          ${imprimee ? html`<h3 class="hf-onglet-titre-impression">${r.libelle}</h3>` : null}
+          <${R} app=${app} c=${c} tuile=${tuile} />
+        </div>` : null; })}
+        ${imprimee ? html`<p class="hf-info-citation">${citer(app.props.donnees.site)} · adresse de la vue : ${location.href}</p>` : null}
       </div>
   <//>`;
 }

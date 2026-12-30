@@ -10,6 +10,7 @@
 import { BOM, SEPARATEUR, champ } from './export-csv.js';
 import { LIBELLES_STATUT } from './statut.js';
 import { dateLongue } from './format.js';
+import { textePublic } from './texte-public.js';
 import { citer, TITRE, ADRESSE, MENTION_LICENCES } from './documentation/citation.js';
 
 export const col = (id, libelle, unite = null) => ({ id, libelle, unite });
@@ -20,7 +21,7 @@ export const statutLisible = s => LIBELLES_STATUT[s] || s || '';
 
 const enTete = c => (c.unite ? `${c.libelle} (${c.unite})` : c.libelle);
 const sansInsecable = t => String(t == null ? '' : t).replace(/[\u00a0\u202f]/g, ' ').replace(/\u00ad/g, '');
-const valeur = v => (v == null ? null : typeof v === 'number' ? v : typeof v === 'boolean' ? (v ? 'oui' : 'non') : sansInsecable(v));
+const valeur = v => (v == null ? null : typeof v === 'number' ? v : typeof v === 'boolean' ? (v ? 'oui' : 'non') : sansInsecable(textePublic(v)));
 // Sources : identifiant du registre, ou libellé libre.
 export function sourcesDe(t, donnees) {
   const registre = (donnees && donnees.sources && donnees.sources.sources) || {};
@@ -57,7 +58,7 @@ export function feuillesTableaux(tableaux, donnees, { titre, adresse = ADRESSE, 
     if (!seul) lisezMoi.push([`Onglet « ${nom} »`, sansInsecable(t.titre)]);
     if (seul && t.contexte) lisezMoi.push(['Contexte', sansInsecable(t.contexte)]);
     if (t.statut) lisezMoi.push([seul ? 'Statut' : `Statut, « ${nom} »`, statutLisible(t.statut)]);
-    if (t.note) lisezMoi.push([seul ? 'À savoir' : `À savoir, « ${nom} »`, sansInsecable(t.note)]);
+    if (t.note) lisezMoi.push([seul ? 'À savoir' : `À savoir, « ${nom} »`, sansInsecable(textePublic(t.note))]);
   }
   lisezMoi.push(['Nombres', 'Valeurs brutes, dans l’unité de l’en-tête : montants en euros courants, pourcentages en points. Une case vide est une valeur non publiée ou sans objet.'],
     ['Adresse de la vue', adresse], ['Site', `${TITRE}, version ${site.version}, mise à jour le ${dateLongue(site.mise_a_jour)}`],
@@ -71,7 +72,7 @@ export function feuillesTableaux(tableaux, donnees, { titre, adresse = ADRESSE, 
 
 // ---- JSON : colonnes décrites, une ligne par objet ----
 const objet = (t, donnees) => ({
-  id: t.id, titre: sansInsecable(t.titre), ...(t.contexte ? { contexte: sansInsecable(t.contexte) } : {}), ...(t.statut ? { statut: t.statut } : {}), ...(t.note ? { note: sansInsecable(t.note) } : {}),
+  id: t.id, titre: sansInsecable(t.titre), ...(t.contexte ? { contexte: sansInsecable(t.contexte) } : {}), ...(t.statut ? { statut: t.statut } : {}), ...(t.note ? { note: sansInsecable(textePublic(t.note)) } : {}),
   colonnes: t.colonnes.map(c => ({ id: c.id, libelle: sansInsecable(c.libelle), ...(c.unite ? { unite: c.unite } : {}) })),
   lignes: t.lignes.map(l => Object.fromEntries(t.colonnes.map((c, i) => [c.id, valeur(l[i])]))),
   sources: sourcesDe(t, donnees),

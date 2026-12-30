@@ -62,3 +62,22 @@ export class Exporter extends Component {
 }
 // Titre d'un bloc et son bouton, sur une ligne. `classe` : celle du titre (« rubrique » par défaut).
 export const TitreExport = ({ t, image, nom, classe = 'rubrique', id = null, children }) => html`<div class="hf-titre-export"><div class=${classe} id=${id}>${children}</div><${Exporter} t=${t} image=${image} nom=${nom} /></div>`;
+
+// ---- Toute la fiche (bloc, périmètre ou indicateur clé) : télécharger tous ses tableaux, ou l'imprimer ----
+export class MenuEnsemble extends Component {
+  constructor() { super(); this.state = { ouvert: false }; }
+  componentWillUnmount() { document.removeEventListener('pointerdown', this.dehors, true); }
+  dehors = e => { if (this.base && !this.base.contains(e.target)) this.basculer(false); };
+  basculer = ouvert => { document[ouvert ? 'addEventListener' : 'removeEventListener']('pointerdown', this.dehors, true); this.setState({ ouvert }); };
+  clavier = e => { if (e.key === 'Escape' && this.state.ouvert) { e.preventDefault(); e.stopPropagation(); this.basculer(false); this.base.querySelector('button').focus(); } };
+  render({ choisir, enCours }, { ouvert }) {
+    return html`<span class="hf-export hf-export-fiche" onKeyDown=${this.clavier}>
+      <button type="button" class="hf-telecharger-fiche" aria-expanded=${ouvert ? 'true' : 'false'} aria-label="Télécharger les données de la fiche" title="Télécharger les données de la fiche (tous les tableaux)" onClick=${() => this.basculer(!ouvert)}>${ICONE_TELECHARGER}</button>
+      ${ouvert ? html`<span class="hf-export-menu" role="group" aria-label="Télécharger la fiche"><${LigneFormats} titre="Toute la fiche" formats=${['xlsx', 'json']} choisir=${choisir} enCours=${enCours} /></span>` : null}
+    </span>`;
+  }
+}
+// Icône d'impression (imprimante), en ligne, couleur du texte.
+const ICONE_IMPRIMER = html`<svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>`;
+export const BoutonImprimer = ({ onClick }) => html`<button type="button" class="hf-imprimer-fiche" aria-label="Imprimer la fiche"
+  title="Imprimer la fiche (tous les onglets) ; « Enregistrer en PDF » dans la fenêtre d’impression" onClick=${onClick}>${ICONE_IMPRIMER}</button>`;
