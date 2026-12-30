@@ -14,6 +14,7 @@ import { PREFIXE_PERIMETRE } from './perspective.js';
 import { idEntiteOrganisme, mesuresAnnee } from './organismes.js';
 import { offreurDeLaProfession } from './etat.js';
 import { PART_DE as PART_ETABLISSEMENTS } from './etablissements-vue.js';
+import { montantPerimetre } from './professions-vue.js';
 import { familleOffreurs } from './familles-offreurs.js';
 
 export const TYPES = [
@@ -221,6 +222,11 @@ export function indexDesEntites(modele, donnees, annee) {
 
   // Métiers du périmètre « Professionnels » (version 0.94) : rémunération, salariés et libéraux ; un mot de rémunération
   // ajouté au métier les trouve aussi (« salaire infirmier »)
+  // le périmètre « Professionnels » d'abord, qui manquait à la liste (version 0.97)
+  if (modele.METIERS) {
+    const P = modele.PERIMETRES.professions;
+    ajouter('perimetres', PREFIXE_PERIMETRE + 'professions', `${P.libelle} — ${P.nom_complet}`, montantPerimetre(modele, annee), 'professions', {}, 0, { part: null });
+  }
   if (modele.METIERS) for (const n of Object.values(modele.buildGraph(annee, { perimetre: 'professions' }).nodes).filter(x => x.kind === 'dest')) {
     const noms = [n.label, ...(synonymes[n.id] || [])];
     ajouter('metiers', n.id, n.label, n.value, 'professions', {}, 0, { partLibelle: 'des rémunérations', termes: [...noms, ...noms.map(t => t + ' salaire salaires revenu revenus rémunération gagne gagnent')].map(normaliser) });
@@ -260,6 +266,10 @@ export function indexDesEntites(modele, donnees, annee) {
     const e = r && entrees.find(x => x.id === r);
     if (e) e.termes.push(...termes.map(normaliser));
   }
+  // périmètres dans l'ordre du bandeau (nomenclature), en tête de l'index
+  const ordre = Object.keys(modele.PERIMETRES).map(p => PREFIXE_PERIMETRE + p), estPerim = e => e.type === 'perimetres';
+  const perims = entrees.filter(estPerim).sort((a, b) => ordre.indexOf(a.id) - ordre.indexOf(b.id));
+  entrees.splice(0, entrees.length, ...perims, ...entrees.filter(e => !estPerim(e)));
   return entrees;
 }
 

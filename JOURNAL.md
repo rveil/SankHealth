@@ -9,8 +9,9 @@ Deux postes de la DCSi détaillés dans leur fiche (demandes de l’auteur).
 - **Frais de gestion, par type d’organisme** : Sécurité sociale, institutions de prévoyance, mutuelles et entreprises d’assurance, dans un même champ, en part des dépenses que chacun finance ; nature des frais des complémentaires, en part de leurs cotisations. L’avertissement de la DREES accompagne la comparaison. Fiches « Gouvernance du système de santé » (DCSi) et « Organismes complémentaires ».
 - **Prévention, par nature** : prévention au travail, vaccination, dépistage, médecine scolaire, addictions… ; tableau complet de la DREES, qui comprend les fonds de l’Assurance Maladie sans les isoler ; un avertissement signale les actions qui passent d’un fonds aux remboursements ordinaires.
 - **Explorer** : deux questions nouvelles ; « frais de gestion », « FNPEIS », « FLCA » et « médecine du travail » mènent à ces blocs. FNPEIS et FLCA entrent au glossaire.
+- **Explorer, « Arborescences »** : la liste des périmètres comprend « Professionnels », qui y manquait, et suit l’ordre du bandeau ; le texte de sa fiche est rempli.
 - Aucun montant du diagramme ne change.
-- **Tests** : 1 050.
+- **Tests** : 1 052.
 - **À valider par l’auteur** : rien pour cette version. Voix des plans 9 et 10 de la vidéo à enregistrer.
 
 ## 0.96.0 — 29 décembre 2026

@@ -464,7 +464,7 @@ function ficheEtablissements(app, id) {
 function gabaritPerimetre(perim, Y, annee, modele) {
   // vue « Professions » : le montant du gabarit est la rémunération de l'année
   const montant = perim.id === 'professions' && modele && modele.METIERS ? montantPerimetre(modele, annee) : Y[perim.id];
-  return perim.nom_complet + '. ' + perim.note.replace('{montant}', fmt(montant)).replace('{annee}', annee);
+  return perim.nom_complet + '. ' + perim.note.replace('{montant}', fmt(montant)).replace('{annee}', annee).replace('{part}', pct(montant, Y.csbm));
 }
 
 function sourcesContexte(donnees, ra) {

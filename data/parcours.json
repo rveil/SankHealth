@@ -1374,7 +1374,7 @@
         "frais de gestion de la Sécurité sociale",
         "coûts de gestion des assurances santé"
       ],
-      "reponse": "La gestion représente {gestion_secu_part} des dépenses financées par la Sécurité sociale ({gestion_secu}) et {gestion_amc_part} de celles des complémentaires ({gestion_amc}) en {annee}{provisoire}. La DREES ne juge pas ces frais directement comparables.",
+      "reponse": "La gouvernance du système de santé coûte {gouvernance} en {annee}{provisoire}. La gestion représente {gestion_secu_part} des dépenses que finance la Sécurité sociale, et {gestion_amc_part} de celles que financent les complémentaires ; la DREES ne juge pas ces frais directement comparables.",
       "verifie": {
         "noeud": "gestion",
         "montant": "gouvernance",

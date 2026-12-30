@@ -13,6 +13,7 @@ import { lireSeuil, fluxAuDessus } from '../src/filtre-montant.js';
 import { rechercherQuestions, motsSignificatifs } from '../src/questions.js';
 import { questionsDuNoeud, MIN_QUESTIONS, MAX_QUESTIONS } from '../src/questions-noeud.js';
 import { fmt } from '../src/format.js';
+import { indexDesEntites } from '../src/index-entites.js';
 import { SAUT, demarrer, ouvrir, dessinAJour } from './navigateur.mjs';
 
 const { donnees, modele } = await chargerTout();
@@ -20,6 +21,29 @@ const QUESTIONS = donnees.parcours.parcours.filter(p => p.type === 'question');
 const IDS = donnees.parcours.parcours.map(p => p.id);
 const PERIMETRES = ['csbm', 'dcsi', 'ondam'];
 const AVEC_ESPACE_AVANT = /[a-zéèêàù0-9] [?:;!»]/;
+
+// ---- périmètres (version 0.97) ----
+test('périmètres : tous ceux du bandeau, dans le même ordre, avec un montant, pour chaque année', () => {
+  for (const y of ANNEES) {
+    const l = indexDesEntites(modele, donnees, y).filter(e => e.type === 'perimetres');
+    assert.deepEqual(l.map(e => e.id), donnees.nomenclature.perimetres.map(p => 'perimetre.' + p.id), y);
+    assert.ok(l.every(e => e.montant > 0), y);
+  }
+});
+
+test('navigateur : la fiche de chaque périmètre s’ouvre, texte rempli', { skip: SAUT, timeout: 60000 }, async t => {
+  const env = await demarrer(t);
+  if (!env) return;
+  try {
+    const { page, journal } = await ouvrir(env, { viewport: { width: 1440, height: 900 } });
+    for (const { id, libelle } of donnees.nomenclature.perimetres) {
+      await page.goto(`${env.adresse}?perimetre=${id}&entite=perimetre.${id}`);
+      await page.locator('.hf-panneau', { hasText: `(${libelle})` }).waitFor();
+      assert.doesNotMatch(await page.locator('.hf-panneau').textContent(), /\{\w+\}|undefined|NaN/, id);
+    }
+    assert.deepEqual(journal.erreurs, []);
+  } finally { await env.fermer(); }
+});
 
 // ---- filtre par montant ----
 test('seuil : milliards d’euros saisis à la française', () => {
