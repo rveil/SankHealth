@@ -36,7 +36,7 @@ import { situationFinanciere } from '../situation-financiere.js';
 import { SituationFinanciere } from './situation-financiere.js';
 import { Panneau } from './panneau.js';
 import { Fenetre } from './fenetre.js';
-import { Exporter, TitreExport, LigneFormats, ICONE_TELECHARGER, tableauxDe, exporterEnsemble } from './exporter.js';
+import { Exporter, TitreExport, MenuEnsemble, BoutonImprimer, tableauxDe, exporterEnsemble } from './exporter.js';
 import { col, MD, montant as brut, points, statutLisible } from '../export-tableau.js';
 import { textePublic } from '../texte-public.js';
 import { PRORATA } from '../filtres.js';
@@ -817,9 +817,8 @@ export function Fiche({ fiche, fermer, app, filtre = null, repliee = false, depl
             <h2 id="hf-fiche-titre" tabindex="-1">${fiche.titre}</h2>
           </div>
           <span class="hf-fiche-boutons">
-            ${grande ? html`<${MenuFiche} choisir=${exporterFiche} enCours=${app.state.exportEnCours} />
-              <button type="button" class="hf-imprimer-fiche" aria-label="Imprimer la fiche"
-              title="Imprimer la fiche (tous les onglets) ; « Enregistrer en PDF » dans la fenêtre d’impression" onClick=${() => app.imprimer('fiche')}>${ICONE_IMPRIMER}</button>`
+            ${grande ? html`<${MenuEnsemble} choisir=${exporterFiche} enCours=${app.state.exportEnCours} />
+              <${BoutonImprimer} onClick=${() => app.imprimer('fiche')} />`
             : app && app.imprimer && !app.state.integre ? html`<button type="button" class="hf-agrandir-fiche" data-tuile="agrandir-fiche" aria-haspopup="dialog" aria-label="Agrandir la fiche"
               title="Agrandir la fiche dans une fenêtre (télécharger, imprimer)" onClick=${() => app.setState({ panneau: 'fiche-agrandie' })}>${ICONE_AGRANDIR}</button>` : null}
             ${deplier && !grande ? html`<button type="button" class="hf-deplier" aria-expanded=${repliee ? 'false' : 'true'} aria-controls="hf-fiche-corps"
@@ -853,25 +852,8 @@ export function Fiche({ fiche, fermer, app, filtre = null, repliee = false, depl
   <//>`;
 }
 
-// « Télécharger » de la fiche agrandie : toute la fiche, en classeur ou en JSON.
-class MenuFiche extends Component {
-  constructor() { super(); this.state = { ouvert: false }; }
-  componentWillUnmount() { document.removeEventListener('pointerdown', this.dehors, true); }
-  dehors = e => { if (this.base && !this.base.contains(e.target)) this.basculer(false); };
-  basculer = ouvert => { document[ouvert ? 'addEventListener' : 'removeEventListener']('pointerdown', this.dehors, true); this.setState({ ouvert }); };
-  clavier = e => { if (e.key === 'Escape' && this.state.ouvert) { e.preventDefault(); e.stopPropagation(); this.basculer(false); this.base.querySelector('button').focus(); } };
-  render({ choisir, enCours }, { ouvert }) {
-    return html`<span class="hf-export hf-export-fiche" onKeyDown=${this.clavier}>
-      <button type="button" class="hf-telecharger-fiche" aria-expanded=${ouvert ? 'true' : 'false'} aria-label="Télécharger les données de la fiche" title="Télécharger les données de la fiche (tous les tableaux)" onClick=${() => this.basculer(!ouvert)}>${ICONE_TELECHARGER}</button>
-      ${ouvert ? html`<span class="hf-export-menu" role="group" aria-label="Télécharger la fiche"><${LigneFormats} titre="Toute la fiche" formats=${['xlsx', 'json']} choisir=${choisir} enCours=${enCours} /></span>` : null}
-    </span>`;
-  }
-}
-
 // Icône d'agrandissement (deux flèches vers les coins).
 const ICONE_AGRANDIR = html`<svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg>`;
-// Icône d'impression (imprimante), en ligne, couleur du texte.
-const ICONE_IMPRIMER = html`<svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>`;
 
 // Lignes de la mise en perspective (rang, ratios ; évolution et écart à
 // l'année comparée dans l'onglet « Évolution »).
@@ -1007,7 +989,7 @@ function Reperes({ r, sources, annee }) {
           <tbody>${s.valeurs.map((v, i) => html`<tr class=${(v.annee === annee ? 'annee-vue' : '') + (v.annee === annee || (!s.valeurs.some(x => x.annee === annee) && i === s.valeurs.length - 1) ? '' : ' hf-impression-masque')}>
             <th scope="row" class="hf-num">${v.annee}</th>
             <td class="hf-num">${md(v.valeur)} ${pastille(v.prov.statut)}</td>
-            <td><span title=${(sources.sources && sources.sources[v.source] ? sources.sources[v.source].libelle + ' — ' : '') + v.reference}>${src(v.source)}</span></td>
+            <td><span title=${(sources.sources && sources.sources[v.source] ? sources.sources[v.source].libelle + ' — ' : '') + textePublic(v.reference)}>${src(v.source)}</span></td>
           </tr>`)}</tbody>
         </table>
         ${s.comparaison ? html`<p class="ecart hf-ecart-champ"><strong>Écart de champ (${s.comparaison.annee}).</strong> ${md(s.comparaison.repere)} dus au titre de l’exercice contre ${md(s.comparaison.noeud)} pour le bloc, soit ${fmtEcart(s.comparaison.ecart)}. ${s.ecart}</p>`

@@ -2,6 +2,16 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.99.0 — 30 décembre 2026
+
+Fiches des périmètres et indicateurs clés : tout télécharger, tout imprimer (demande de l’auteur).
+
+- **Fenêtres « i » du bandeau** : à côté de la croix, les deux boutons de la fiche agrandie. « Télécharger » réunit la définition et tous les tableaux en un classeur Excel (un onglet par tableau) ou en JSON ; « Imprimer » met toutes les rubriques à la suite, sur des pages en portrait, avec leurs graphiques, leurs cartes et leurs sources. Pour les neuf entrées, « Pourquoi 3 agrégats ? » comprise.
+- **Textes affichés** : des noms de scripts et de fichiers et un numéro de version restaient visibles dans quelques notes ; ils n’apparaissent plus, ni à l’écran ni dans les fichiers téléchargés.
+- Aucun montant ne change.
+- **Tests** : 1 067.
+- **À valider par l’auteur** : rien pour cette version. Voix des plans 9 et 10 de la vidéo à enregistrer.
+
 ## 0.98.0 — 30 décembre 2026
 
 Fiche agrandie et données de chaque graphique (demandes de l’auteur).

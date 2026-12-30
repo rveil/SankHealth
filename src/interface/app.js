@@ -78,7 +78,7 @@ export class App extends Component {
       Wc: 1400, Hc: 720, marge: 24,
       ...adresse,
       hoverNode: null,
-      filtresOuverts: false, commandesPresentation: false, menuPartager: false, telephone: typeof matchMedia === 'function' && matchMedia('(max-width: 767px)').matches, ficheDepliee: false, ongletFiche: 'essentiel', ...ouverturesDeLEtat(props.donnees, adresse), panneauBande: null, presentation: false, exportEnCours: false, lienCopie: null, codeCopie: null, impression: null,
+      filtresOuverts: false, commandesPresentation: false, menuPartager: false, telephone: typeof matchMedia === 'function' && matchMedia('(max-width: 767px)').matches, ficheDepliee: false, ongletFiche: 'essentiel', ...ouverturesDeLEtat(props.donnees, adresse), panneauBande: null, presentation: false, exportEnCours: false, lienCopie: null, codeCopie: null, impression: null, infoEntiere: false,
       z: 1, px: 0, py: 0, yOver: {},
     };
     this.importations = {};
@@ -735,7 +735,7 @@ export class App extends Component {
     this.setState({ impression: mode, menuPartager: false }, () => requestAnimationFrame(() => window.print()));
   };
   avantImpression = () => { if (!this.state.impression) this.setState({ impression: 'vue' }); };
-  apresImpression = () => { this.imprimeParBouton = false; if (this.state.impression) this.setState({ impression: null }); };
+  apresImpression = () => { this.imprimeParBouton = false; if (this.state.impression) this.setState({ impression: null, infoEntiere: false }); };
 
   reinitialiser = () => this.setState({
     activeFin: null, activeOff: null, activeGroup: null, filtresVue: {}, perimetre: 'csbm', colorMode: 'neutre', detail: DETAIL_VIDE,
@@ -913,7 +913,7 @@ export class App extends Component {
       <main class="hf-principal">
         <div class="hf-impression-entete" aria-hidden="true">
           <h2>${TITRE_SITE}</h2>
-          <p>${descriptionVue(this)}${S.impression === 'fiche' ? ' · fiche d’un bloc' : ''}</p>
+          <p>${S.impression === 'indicateur' ? `${this.contexteExport()} · ${S.year}` : descriptionVue(this)}${S.impression === 'fiche' ? ' · fiche d’un bloc' : ''}</p>
         </div>
         ${/* bande du périmètre : entre le bandeau et la barre d'outils ; en présentation sans les commandes,
             sous la barre, qui ne porte plus que le titre de la vue */ ''}

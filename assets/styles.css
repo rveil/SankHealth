@@ -2445,3 +2445,40 @@ figcaption.avec-export > .hf-graphique-titre { flex: 1 1 0; min-width: 0; }
 .hf-fiche-agrandie .texte.replie { display: block; -webkit-line-clamp: none; line-clamp: none; overflow: visible; }
 .hf-fiche-agrandie .hf-lire-suite { display: none; }
 @media (max-width: 767px) { .hf-voile > .hf-fiche-agrandie { height: 100%; } .hf-fiche-agrandie .hf-onglet { padding: 8px 10px; } }
+/* fiches des périmètres et indicateurs clés, toutes rubriques imprimées (version 0.99) : la fenêtre prend la largeur
+   de la page dès l'écran, pour que les graphiques, qui mesurent leur cadre, se dessinent à la bonne taille */
+.hf-info-rubrique[hidden], .hf-info-citation { display: none; }
+.hf-root.impression-indicateur .hf-voile { display: block; position: static; padding: 0; background: none; backdrop-filter: none; }
+.hf-root.impression-indicateur .hf-indicateur-fenetre { display: block !important; width: 184mm !important; max-width: none !important; height: auto !important; max-height: none !important; overflow: visible !important; border: 0; border-radius: 0; box-shadow: none; background: #fff; }
+.hf-root.impression-indicateur .hf-indicateur-fenetre .tete { display: block; padding: 0 0 2mm; }
+.hf-root.impression-indicateur .hf-indicateur-fenetre .tete-ligne { padding: 0; border: 0; }
+.hf-root.impression-indicateur .hf-indicateur-fenetre .corps { padding: 0; border: 0; overflow: visible; }
+.hf-root.impression-indicateur :is(.hf-info-onglets, .hf-info-rubriques, .hf-fiche-boutons, .hf-export, .hf-carte-agrandir, .hf-carte-reglages, .hf-carte-niveaux, .hf-pyramide-temps, .hf-unites-ligne, .hf-carte-territoire > .hf-graphique-note, .hf-statuts-definition, details:not([open])) { display: none !important; }
+.hf-root.impression-indicateur .hf-onglet-titre-impression { display: block; font-family: 'Spectral', serif; font-size: 13pt; margin: 6mm 0 2mm; padding-bottom: 1mm; border-bottom: 0.3mm solid #b8bdc4; break-after: avoid; }
+.hf-root.impression-indicateur .hf-info-rubrique:first-child .hf-onglet-titre-impression { margin-top: 2mm; }
+@media print {
+  .hf-root.impression-indicateur { page: fiche; }
+  .hf-root.impression-indicateur .hf-principal { display: block !important; height: auto; overflow: visible; }
+  .hf-root.impression-indicateur .hf-principal > :not(.hf-impression-entete), .hf-root.impression-indicateur .hf-impression-pied { display: none !important; }
+  .hf-root.impression-indicateur .hf-voile, .hf-root.impression-indicateur .hf-indicateur-fenetre { display: block !important; }
+  .hf-root.impression-indicateur .hf-indicateur-fenetre, .hf-root.impression-indicateur .hf-indicateur-fenetre * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .hf-root.impression-indicateur .hf-courbe-repere { display: inline !important; }
+  .hf-root.impression-indicateur .hf-courbe-legende { display: flex !important; }
+  .hf-root.impression-indicateur :is(tr, .hf-svg-cadre, .hf-graphique:not(.hf-carte), .hf-evolution-agregat, .hf-carte-dessin, .hf-carte-courbe, .hf-info-chiffres, .hf-champ, .hf-info-rubrique > .texte) { break-inside: avoid; }
+  .hf-root.impression-indicateur :is(.rubrique, figcaption, .hf-titre-export, .hf-info-chiffres, .hf-info-nature) { break-after: avoid; }
+  .hf-root.impression-indicateur .hf-svg { overflow: visible; }
+  .hf-root.impression-indicateur .hf-graphique { margin-bottom: 4mm; }
+  .hf-root.impression-indicateur .hf-statuts-grille { margin-bottom: 4mm; }
+  .hf-root.impression-indicateur .hf-carte-courbe svg { width: 120mm; }
+  .hf-root.impression-indicateur .hf-graphique-tableau { overflow: visible; }
+  .hf-root.impression-indicateur .hf-graphique-tableau :is(th, td) { padding-left: 1mm; padding-right: 1mm; font-size: 8pt; letter-spacing: 0; }
+  .hf-root.impression-indicateur .hf-perspective-note { font-size: 8pt; line-height: 1.5; }
+  .hf-root.impression-indicateur details[open] > summary { display: none !important; }
+  .hf-root.impression-indicateur :is(.hf-fiabilite-lue, .hf-hypotheses li, .hf-rac-par-poste) { break-inside: avoid; }
+  .hf-root.impression-indicateur :is(.etape-titre, .hf-fiabilite-annees, .hf-hypotheses-titre, .hf-carte-territoire, .hf-licence) { break-after: avoid; }
+  .hf-root.impression-indicateur .sources { gap: 0.8mm; }
+  .hf-root.impression-indicateur .sources :is(a, span) { font-size: 8pt; line-height: 1.25; }
+  .hf-root.impression-indicateur a { color: inherit; text-decoration: none; }
+  .hf-root.impression-indicateur .sources a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 7.5pt; overflow-wrap: anywhere; }
+  .hf-root.impression-indicateur .hf-info-citation { display: block; margin: 4mm 0 0; padding-top: 2mm; border-top: 0.3mm solid #b8bdc4; font-size: 8pt; line-height: 1.35; color: #394552; overflow-wrap: anywhere; }
+}
