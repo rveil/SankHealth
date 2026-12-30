@@ -176,6 +176,8 @@ export const DESCRIPTEURS = {
   reperes: (p, donnees) => {
     const P = (donnees.reperes || {}).prescriptions || {};
     if (p[1] === 'depassements' && p[2] === 'par_bloc') return { libelle: `Dépassements d’honoraires des médecins libéraux (${humaniser(p[3])})${p[4] === 'sans_depassement' ? ' : honoraires sans dépassement' : ''}`, annee: null };
+    if (p[1] === 'gestion') { const o = ((donnees.reperes.gestion || {}).organismes || {})[p[3]] || {}; return { libelle: `Frais de gestion : ${o.libelle || humaniser(p[3])}, ${{ gestion: 'montant', depenses: 'dépenses financées' }[p[4]] || humaniser(p[5]).toLowerCase()}`, annee: null }; }
+    if (p[1] === 'prevention') return { libelle: `Prévention par programme : ${((donnees.reperes.prevention || {})[p[2]] || {}).libelle || humaniser(p[2])}`, annee: null };
     if (p[1] !== 'prescriptions' || p[2] !== 'par_bloc') return null;
     return { libelle: `Prescriptions des médecins libéraux (${humaniser(p[3])}) : ${(P.postes || {})[p[5]] || humaniser(p[5])}`, annee: null };
   },
@@ -244,7 +246,7 @@ export function ongletDe(chemin, donnees = {}) {
       if (e && /clinique|hôpita|etabl|établ/i.test(e.id + ' ' + (e.libelle || ''))) return 'etablissements';
       return 'csbm';
     }
-    case 'reperes': return ['activite_hospitaliere', 'situation_financiere'].includes(p[1]) ? 'etablissements' : 'csbm';
+    case 'reperes': return ['gestion', 'prevention'].includes(p[1]) ? 'dcsi' : ['activite_hospitaliere', 'situation_financiere'].includes(p[1]) ? 'etablissements' : 'csbm';
     case 'pathologies': return 'pathologies';
     case 'professions': return p[1] === 'reperes_offreurs' && p[2] === 'etablissements' ? 'etablissements' : 'professionnels';
     case 'demographie': return 'professionnels';

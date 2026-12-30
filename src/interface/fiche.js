@@ -26,6 +26,8 @@ import { effectifsNoeud, remunerationsClinique } from '../effectifs.js';
 import { EncartChamp } from './encart-champ.js';
 import { encartElement, elementDetail } from '../encarts.js';
 import { prescriptionsDuBloc, depassementsDuBloc } from '../reperes.js';
+import { fraisDeGestion, preventionParNature } from '../gestion-prevention.js';
+import { FraisDeGestion, PreventionParNature } from './gestion-prevention.js';
 import { comptesBranche } from '../branche-maladie.js';
 import { ComptesBranche } from './branche-maladie.js';
 import { racParPoste, tsa, rapprochementSpecialistes } from '../reperes-financeurs.js';
@@ -156,6 +158,8 @@ export function contenuFiche(app, id) {
   if (metier) { nature = metier.nature; role = metier.role; }
 
   const effectifs = n.famille ? null : effectifsNoeud(donnees, modele, n, S.year, S.perimetre);
+  // frais de gestion par type d'organisme, prévention par nature (version 0.97)
+  const gestion = fraisDeGestion(donnees, id, S.year, S.perimetre), prevention = preventionParNature(donnees, id, S.perimetre);
   return {
     composition,
     ceQueFinance: ceQueFinance(app, id),
@@ -189,11 +193,12 @@ export function contenuFiche(app, id) {
     // comptes de la branche maladie (lot 0.79) : fiche de la Sécurité sociale
     branche: comptesBranche(donnees, S.year, { id, perimetre: S.perimetre }),
     // reste à charge après complémentaire par poste (fiche des ménages) ; rapprochement des honoraires (spécialistes)
+    gestion, prevention,
     racPoste: id === 'menages' ? racParPoste(donnees, S.perimetre) : null,
     rapprochement: rapprochementSpecialistes(donnees, id, S.perimetre),
     // situation financière des hôpitaux publics et des cliniques (lot 0.79)
     finances: situationFinanciere(donnees, id, S.year, S.perimetre),
-    sources: [...new Set([...(metier ? metier.sources : []), ...(effectifs ? effectifs.sources : []), ...(['cliniques', 'agg_es_priv'].includes(id) && ['csbm', 'dcsi'].includes(S.perimetre) && donnees.effectifs && donnees.effectifs.non_lucratifs_ex_oqn ? [donnees.effectifs.non_lucratifs_ex_oqn.source] : []), ...(['csbm', 'dcsi', 'professions'].includes(S.perimetre) ? ((remunerationsClinique(donnees, id, S.year) || {}).sources || []) : []), ...((prescriptionsDuBloc(donnees, id, S.year, S.perimetre) || {}).sources || []), ...((structureFinancement(donnees, id, S.perimetre) || {}).sources || []), ...((depassementsDuBloc(donnees, id, S.year, S.perimetre) || {}).sources || []), ...[(comptesBranche(donnees, S.year, { id, perimetre: S.perimetre }) || {}).source].filter(Boolean), ...[id === 'menages' ? (racParPoste(donnees, S.perimetre) || {}).source : null, id === 'amc' ? (tsa(donnees, S.year, S.perimetre) || {}).source : null].filter(Boolean), ...((rapprochementSpecialistes(donnees, id, S.perimetre) || {}).sources || []), ...((situationFinanciere(donnees, id, S.year, S.perimetre) || {}).sources || []), ...(secteurs ? secteurs.sources : []), ...(niveau2 ? niveau2.sources : []), ...(amontCsbm(S.perimetre) ? sourcesDesReperes(donnees, id) : []), ...(finInfo ? finInfo.sources : []), ...(modes && modes.source ? [modes.source] : []), ...sourcesFiche(modele, n, texte, S.perimetre, S.year), ...sourcesOrganismes])].map(s => ({ id: s, ...donnees.sources.sources[s], ecran: s === 'ameli_prescriptions' && !texte.sources.includes(s) })).filter(s => s.libelle),
+    sources: [...new Set([...(metier ? metier.sources : []), ...((gestion || prevention || {}).sources || []), ...(effectifs ? effectifs.sources : []), ...(['cliniques', 'agg_es_priv'].includes(id) && ['csbm', 'dcsi'].includes(S.perimetre) && donnees.effectifs && donnees.effectifs.non_lucratifs_ex_oqn ? [donnees.effectifs.non_lucratifs_ex_oqn.source] : []), ...(['csbm', 'dcsi', 'professions'].includes(S.perimetre) ? ((remunerationsClinique(donnees, id, S.year) || {}).sources || []) : []), ...((prescriptionsDuBloc(donnees, id, S.year, S.perimetre) || {}).sources || []), ...((structureFinancement(donnees, id, S.perimetre) || {}).sources || []), ...((depassementsDuBloc(donnees, id, S.year, S.perimetre) || {}).sources || []), ...[(comptesBranche(donnees, S.year, { id, perimetre: S.perimetre }) || {}).source].filter(Boolean), ...[id === 'menages' ? (racParPoste(donnees, S.perimetre) || {}).source : null, id === 'amc' ? (tsa(donnees, S.year, S.perimetre) || {}).source : null].filter(Boolean), ...((rapprochementSpecialistes(donnees, id, S.perimetre) || {}).sources || []), ...((situationFinanciere(donnees, id, S.year, S.perimetre) || {}).sources || []), ...(secteurs ? secteurs.sources : []), ...(niveau2 ? niveau2.sources : []), ...(amontCsbm(S.perimetre) ? sourcesDesReperes(donnees, id) : []), ...(finInfo ? finInfo.sources : []), ...(modes && modes.source ? [modes.source] : []), ...sourcesFiche(modele, n, texte, S.perimetre, S.year), ...sourcesOrganismes])].map(s => ({ id: s, ...donnees.sources.sources[s], ecran: s === 'ameli_prescriptions' && !texte.sources.includes(s) })).filter(s => s.libelle),
     // sources de vérification (version 0.28.0) et écarts signalés sur la page « Écarts et incohérences »
     verifications: verificationsDuBloc(donnees, id, S.year),
     ecartsSignales: ecartsDuBloc(donnees, id),
@@ -459,7 +464,7 @@ function ficheEtablissements(app, id) {
 function gabaritPerimetre(perim, Y, annee, modele) {
   // vue « Professions » : le montant du gabarit est la rémunération de l'année
   const montant = perim.id === 'professions' && modele && modele.METIERS ? montantPerimetre(modele, annee) : Y[perim.id];
-  return perim.nom_complet + '. ' + perim.note.replace('{montant}', fmt(montant)).replace('{annee}', annee);
+  return perim.nom_complet + '. ' + perim.note.replace('{montant}', fmt(montant)).replace('{annee}', annee).replace('{part}', pct(montant, Y.csbm));
 }
 
 function sourcesContexte(donnees, ra) {
@@ -656,6 +661,9 @@ export function contenusOnglets(fiche, app) {
     ...(fiche.repartitions || []).map(r => html`<${BarreParts} key=${r.id} cle=${'repartition-' + r.id} titre=${r.titre} lignes=${r.lignes}
       ouvrir=${app && !app.state.integre ? id => app.ouvrirEntite(id) : null} />`),
     fluxFinance ? flux : null,
+    // la réponse est l'essentiel de ces deux blocs, que le diagramme ne détaille pas ; en détail pour les complémentaires
+    fiche.gestion && fiche.id !== 'amc' ? html`<${FraisDeGestion} r=${fiche.gestion} />` : null,
+    fiche.prevention ? html`<${PreventionParNature} r=${fiche.prevention} annee=${app ? app.state.year : null} />` : null,
     fiche.secteurs ? html`<${ParSecteur} s=${fiche.secteurs} app=${app} />` : null,
     fiche.metier && fiche.metier.lignes.length ? html`<${ReperesMetier} m=${fiche.metier} />` : null,
     // fiche d'un organisme : sa présentation est l'essentiel
@@ -691,6 +699,7 @@ export function contenusOnglets(fiche, app) {
     fiche.reperes ? html`<${Reperes} r=${fiche.reperes} sources=${app ? app.props.donnees.sources : {}} annee=${app ? app.state.year : null} />` : null,
     fiche.organismes && app ? html`<${ParOrganisme} dec=${fiche.organismes} app=${app} />` : null,
     fiche.branche && app ? html`<${ComptesBranche} b=${fiche.branche} sources=${app.props.donnees.sources} />` : null,
+    fiche.gestion && fiche.id === 'amc' ? html`<${FraisDeGestion} r=${fiche.gestion} />` : null,
     fiche.racPoste && app ? html`<${RacParPoste} r=${fiche.racPoste} sources=${app.props.donnees.sources} />` : null,
     fiche.rapprochement && app ? html`<${RapprochementSpecialistes} r=${fiche.rapprochement} sources=${app.props.donnees.sources} />` : null,
     fiche.finances && app ? html`<${SituationFinanciere} s=${fiche.finances} sources=${app.props.donnees.sources} />` : null,

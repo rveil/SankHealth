@@ -1363,6 +1363,64 @@
       ]
     },
     {
+      "id": "frais-gestion",
+      "type": "question",
+      "theme": "financeurs",
+      "titre": "Combien coûte la gestion de la Sécurité sociale et des complémentaires ?",
+      "resume": "Frais de gestion par type d’organisme : Sécurité sociale, mutuelles, assureurs, institutions de prévoyance.",
+      "formulations": [
+        "frais de gestion des mutuelles",
+        "frais de gestion des complémentaires",
+        "frais de gestion de la Sécurité sociale",
+        "coûts de gestion des assurances santé"
+      ],
+      "reponse": "La gouvernance du système de santé coûte {gouvernance} en {annee}{provisoire}. La gestion représente {gestion_secu_part} des dépenses que finance la Sécurité sociale, et {gestion_amc_part} de celles que financent les complémentaires ; la DREES ne juge pas ces frais directement comparables.",
+      "verifie": {
+        "noeud": "gestion",
+        "montant": "gouvernance",
+        "perimetre": "dcsi"
+      },
+      "etapes": [
+        {
+          "titre": "La gouvernance du système de santé",
+          "etat": {
+            "perimetre": "dcsi",
+            "entite": "gestion"
+          },
+          "texte": "Les frais de gestion ne sont pas des soins : on ne les voit que dans la DCSi, bloc « Gouvernance du système de santé » ({gouvernance}). La fiche compare les types d’organismes et dit ce que recouvrent leurs frais."
+        }
+      ]
+    },
+    {
+      "id": "prevention-nature",
+      "type": "question",
+      "theme": "financeurs",
+      "titre": "À quoi sert l’argent de la prévention ?",
+      "resume": "Prévention au travail, vaccination, dépistage, médecine scolaire…",
+      "formulations": [
+        "budget de la prévention",
+        "FNPEIS",
+        "FLCA",
+        "fonds de lutte contre les addictions"
+      ],
+      "reponse": "La prévention institutionnelle coûte {prevention} en {annee}{provisoire}. La prévention au travail et la vaccination en sont les premiers postes.",
+      "verifie": {
+        "noeud": "prevention",
+        "montant": "prevention",
+        "perimetre": "dcsi"
+      },
+      "etapes": [
+        {
+          "titre": "La prévention institutionnelle",
+          "etat": {
+            "perimetre": "dcsi",
+            "entite": "prevention"
+          },
+          "texte": "L’État, l’Assurance Maladie et les entreprises, pour la médecine du travail, financent l’essentiel de ces {prevention}. La fiche donne le détail par nature."
+        }
+      ]
+    },
+    {
       "id": "financement-etablissements",
       "type": "question",
       "theme": "hopital",

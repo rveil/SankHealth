@@ -567,7 +567,8 @@
       "titre": "Les dépenses de santé en 2024 — Résultats des comptes de la santé, édition 2025",
       "edition": "2025",
       "url": "https://www.vie-publique.fr/files/rapport/pdf/300515.pdf",
-      "date_consultation": "2026-12-08",
+      "date_consultation": "2026-12-30",
+      "consultations": ["2026-12-08", "2026-12-30"],
       "note": "Vue d’ensemble, tableau 1 (CSBM et DCSi par poste, 2014 à 2024) : p. 9 et 10 du PDF ; copie publiée par vie-publique.fr, le site de la DREES n’étant pas accessible depuis l’environnement de travail. Extrait : sources/drees-etat/cns-2025-panorama-csbm-dcsi-extrait.txt."
     },
     "insee_bilan_demo_2025": {

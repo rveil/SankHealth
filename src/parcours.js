@@ -74,6 +74,12 @@ export function variablesParcours(modele, donnees, annee) {
     }
   }
   noeud(dcsi, 'sld', 'sld', Y.dcsi); noeud(dcsi, 'prevention', 'prevention', Y.dcsi); noeud(dcsi, 'gestion', 'gouvernance', Y.dcsi);
+  // frais de gestion par type d'organisme (version 0.97)
+  const G = ((donnees.reperes || {}).gestion || {}).organismes;
+  if (G) for (const [id, nom] of [['secu', 'gestion_secu'], ['complementaires', 'gestion_amc']]) {
+    const m = G[id].gestion.valeurs[annee], d = G[id].depenses.valeurs[annee];
+    if (m) { v[nom] = fmt(m); v[nom + '_part'] = pct(m, d); }
+  }
   // niveau 2 de l'offre de soins : les CHU et CHR détaillés (vue isolée), dont l'AP-HP
   const chu = grapheDeLaVue(modele, { ...etatParDefaut(modele), year: annee, entite: 'chu_chr', isoler: true, detailler: true });
   if (chu.entite && chu.base.nodes.chu_aphp) {

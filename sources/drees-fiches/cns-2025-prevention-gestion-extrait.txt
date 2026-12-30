@@ -1,0 +1,311 @@
+# DREES, Les dépenses de santé en 2024 (édition 2025), fiches 23 « Les dépenses de prévention » et 24 « Les dépenses de gestion du système de santé »
+# Texte des pages par « pdftotext -layout », sans modification.
+
+===== Page 1 du PDF =====
+PANORAMAS
+DE LA DREES
+SANTÉ
+
+
+
+
+Les dépenses
+de santé en 2024
+Résultats des comptes
+de la santé
+
+
+ÉDITION 2025
+
+
+
+
+Direction
+de la recherche,
+des études,
+de l’évaluation
+et des statistiques
+
+===== Page 133 du PDF =====
+23     Les dépenses de prévention
+
+
+
+
+     Tableau 1 Dépenses de prévention entre 2014 et 2024
+
+                                                                                                      En millions d’euros
+                                                                                                          Évolution 2024
+                                                 2014    2020     2021      2022      2023     2024
+                                                                                                              (en %)
+      Programmes d’information,
+                                                 922     1 038    1 104    1 164     1 254     1 315           4,9
+      d’éducation et de conseil
+      Lutte contre les addictions                 73      77       83       100       117       120            1,9
+      Médecine scolaire                          531     552      594       596       650       669            3,0
+      Autres dépenses                            318     409      427       468       487       527            8,2
+      Programmes d’immunisation                  803     866      4 274    2 323     1 529     1 494           -2,3
+      Vaccination Covid-19                        0       0       3 273    1 381      351       268           -23,7
+      Vaccination hors Covid-19                  803     866      1 001     942      1 178     1 226           4,1
+      Programmes de détection
+                                                 296     2 587    7 029    4 889      864       608           -29,7
+      précoce des maladies
+      Dépistage d’autres pathologies             197     260      675       591       344       342            -0,6
+      Dépistage des tumeurs                      100     135      150       148       170       142           -16,2
+      Dépistage du Covid-19                       0      2 192    6 204    4 150      350       123           -64,9
+      Programmes de
+                                                 3 226   3 738    4 305    4 394     4 472     4 719           5,5
+      surveillance de l’état de santé
+      Prévention au travail                      2 096   2 424    2 562    2 633     2 567     2 676           4,2
+      Protection maternelle et infantile (PMI)   816     878      832       846       922      1 003           8,7
+      Autres dépenses                            314     435      911       915       982      1 041           6,0
+      Programmes de
+      surveillance épidémiologique et de         314     241      257       298       318       331            4,2
+      contrôle des risques et des maladies
+      Préparation aux programmes
+      d’intervention en cas de catastrophe        50     868      487       262       221       263            19,2
+      et d’urgence
+      Ensemble de la prévention                  5 611   9 339   17 455    13 330    8 657     8 731           0,9
+     Source > DREES, comptes de la santé.
+
+
+     Les organismes de prévention contribuent                    retrouve son niveau antérieur à la crise sanitaire :
+     pour moitié aux dépenses de prévention                      4 % des dépenses en 2024.
+
+     En 2024, les organismes de prévention contribuent           Les organismes de prévention sont les seuls
+     pour 50 % (graphique 2). Ceux-ci regroupent                 fournisseurs de prévention au titre de la surveillance
+     principalement les fonds nationaux de prévention,           épidémiologique et de préparation aux programmes
+     les opérateurs, les organismes privés de prévention         d’intervention en cas d’urgence (graphique 3), et
+     ou les agences nationales (Anses, Anact).                   contribuent pour 66 % aux dépenses sur les
+                                                                 programmes de surveillance de l’état de santé. Les
+     Ensuite, les centres de santé assurant de la                dépenses de médecine scolaire contribuent pour
+     prévention (lutte contre les addictions, planning           51 % aux dépenses d’information, d’éducation et de
+     familial) et les pharmacies (fournisseurs des tests de      conseil.
+     dépistage et des vaccins) contribuent à hauteur de
+     14 %. La contribution des pharmacies augmente par           Les pharmacies contribuent à hauteur de 77 % des
+     rapport à 2019 à la suite de l’extension de leur            dépenses d’immunisation, et les laboratoires à
+     champ de compétence vaccinal1.                              hauteur de 60 % des dépenses de dépistage. Les
+                                                                 médecins participent à hauteur de 21 % aux
+     La contribution des laboratoires est en baisse par          programmes de dépistage, principalement pour les
+     rapport au niveau atteint durant la crise sanitaire et      actions de dépistage des tumeurs.
+
+
+
+
+     1 Vaccination contre la grippe saisonnière depuis 2019,     dies (diphtérie, tétanos, poliomyélite, coqueluche, papil-
+     contre le Covid-19 depuis mars 2021 et contre 14 mala-      lomavirus, pneumocoques, hépatites, méningocoques,
+                                                                 rage) depuis mars 2022.
+
+
+
+     134                  Les dépenses de santé en 2024 > Édition 2025 > DREES
+
+===== Page 137 du PDF =====
+  24             Fiche 24 •   Les dépenses de gestion du système de
+                              santé
+
+
+En 2024, les dépenses de gestion du système de santé s’élèvent à 16,9 milliards
+d’euros, soit 5,1 % de la dépense courante de santé au sens international (DCSi).
+Elles augmentent de nouveau (+4,9 %, après +2,4 % en 2023). Les organismes de
+Sécurité sociale et les organismes complémentaires contribuent à ces
+augmentations. Pour les organismes de Sécurité sociale, les dépenses de gestion
+augmentent notamment en raison des revalorisations salariales prises dans un
+contexte d’inflation élevée.
+
+Depuis la crise sanitaire, les dépenses de                     poursuite de la croissance des frais de gestion des
+gestion du système de santé accélèrent                         organismes complémentaires (+2,2 % en moyenne
+                                                               annuelle) est compensée par une baisse de ceux
+Les dépenses de gestion du système de santé sont               des régimes de Sécurité sociale (-1,7 % en
+évaluées à 16,9 milliards d’euros en 2024, en                  moyenne annuelle) du fait des réductions d’effectifs
+hausse de 4,9 % par rapport à 2023 (tableau 1).                et des efforts de gestion dans le cadre des
+Elles représentent 5,1 % de la DCSi. Ces dépenses              conventions d’objectif et de gestion (COG) au cours
+comprennent les frais de gestion :                             de la période.
+• des régimes de Sécurité sociale (41 %) ;
+                                                               Avec la crise sanitaire, les dépenses de gestion
+• des     organismes     complémentaires       (OC) :          rebondissent à partir de 2021 (+1,7 % en 2021 et
+   mutuelles, entreprises d’assurance et institutions          +2,2 % en 2022). Les frais de gestion des
+   de prévoyance, au titre de leur activité en santé           organismes de Sécurité sociale repartent à la
+   (52 %) ;                                                    hausse, à la faveur de la signature d’un avenant à la
+• du budget de fonctionnement du ministère chargé              COG 2018-2022 de la Caisse nationale de
+   de la santé, y compris les agences régionales de            l’Assurance maladie pour prendre en compte les
+   santé (6 %) ;                                               nouvelles dépenses liées à la crise sanitaire.
+• des financements publics ou prélèvements
+   affectés au fonctionnement des opérateurs                   Les dépenses de gestion augmentent de 2,4 % en
+   publics contribuant au pilotage du système de               2023, et accélèrent à +4,9 % en 2024. En 2023,
+   santé (1 %).                                                cette croissance est portée exclusivement par les
+Entre 2010 et 2014, les dépenses de gestion                    organismes complémentaires, et majoritairement
+augmentent régulièrement (+2,4 % par an en                     par les entreprises d’assurance, dont les charges de
+moyenne), portées par la croissance de celles des              gestion augmentent de 7 %. Cette augmentation
+organismes complémentaires, qui contribuent à la               des charges de gestion des OC se prolonge en 2024
+majorité de la hausse (graphique 1).                           (+12 % pour les entreprises d’assurance en 2024),
+                                                               mais les régimes de Sécurité sociale contribuent
+Les années suivantes, la croissance ralentit entre             également à cette hausse : leurs charges de gestion
+2014 et 2020 (+0,3 % en moyenne annuelle). La                  progressent de 3,9 % en 2024.
+
+Tableau 1 Dépenses de gestion du système de santé
+
+                                                                                                  En millions d’euros
+                                                                                             Évolution      Structure
+                                    2014     2020      2021      2022     2023      2024       2024           2024
+                                                                                              (en %)         (en %)
+ Sécurité sociale                   7 214    6 520     6 590     6 729    6 728    6 990         3,9          41,4
+ Organismes complémentaires         6 784    7 621     7 692     7 905    8 263    8 744         5,8          51,7
+ Mutuelles                          3 472    3 696     3 687     3 775    3 876    3 934         1,5          23,3
+ Institutions de prévoyance          875      978       960      1 008    1 046    1 068         2,1           6,3
+ Entreprises d'assurance            2 437    2 947     3 045     3 122    3 341    3 742        12,0          22,1
+ Administrations publiques
+                                     938     1 008     1 126     1 111    1 129    1 171         3,7           6,9
+ centrales
+ État                                831      849       966       954      956      968          1,3           5,7
+ Opérateurs publics                  107      160       159       156      173      203         16,7           1,2
+ Ensemble                           14 935 15 150 15 408 15 744 16 120 16 905                   4,9          100,0
+Note > Les dépenses de gestion de l’État correspondent à celles du ministère chargé de la santé, tandis que celles de la
+Sécurité sociale correspondent aux dépenses des régimes de Sécurité sociale (CNAM, etc.).
+Source > DREES, comptes de la santé.
+
+
+
+
+138                  Les dépenses de santé en 2024 > Édition 2025 > DREES
+
+===== Page 138 du PDF =====
+                                                          Les dépenses de gestion du système de santé               24
+
+
+
+Graphique 1 Évolution des dépenses de gestion et principales contributions
+à la croissance
+
+             Administrations publiques centrales                     Organismes complémentaires
+             Sécurité sociale                                        Total
+
+       En %, contributions en points de pourcentage
+  5
+
+  4
+
+  3
+
+  2
+
+  1
+
+  0
+
+  -1
+
+  -2
+       2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024
+Source > DREES, comptes de la santé.
+
+En 2024, les dépenses de gestion                          la crise sanitaire (+1,1 % en moyenne annuelle de
+des organismes complémentaires                            2019 à 2024).
+et de la Sécurité sociale sont en hausse
+                                                          Ces dépenses sont composées des charges de per-
+Les dépenses de gestion des OC ne sont pas                sonnel et des autres charges de gestion courante
+directement comparables à ceux des régimes de             des différents régimes ; les charges liées à la déli-
+base, car ces acteurs n’ont pas les mêmes rôles et        vrance des indemnités journalières sont par conven-
+ne réalisent pas exactement les mêmes tâches              tion exclues du champ (annexe 1).
+(Lapinte, et al., 2024). Certaines activités ne
+relèvent que des régimes de base (délivrer des            Les dépenses de gestion des administrations pu-
+attestations de couverture par la complémentaire          bliques centrales accélèrent en 2024, +3,7 % après
+santé solidaire [C2S] ou des admissions en affection      +1,7 % en 2023 et s’établissent à 1,1 milliard
+de longue durée [ALD] par exemple). Par ailleurs,         d’euros. La plus grande partie de ces coûts sont por-
+les régimes de base effectuent souvent un premier         tés par l’État (1,0 milliard d’euros), mais l’augmenta-
+traitement administratif des demandes de                  tion est principalement portée par les frais de ges-
+remboursement – et peuvent recevoir en première           tion des opérateurs publics (0,2 milliard d’euros en
+instance des feuilles de soins papier, plus coûteuses
+                                                          2024).
+à traiter que les feuilles électroniques – avant de les
+transmettre sous forme dématérialisée aux
+                                                          Les dépenses de gestion des OC augmentent ten-
+organismes complémentaires.
+                                                          danciellement : entre 2014 et 2024, ils ont progressé
+                                                          de 2,6 % par an en moyenne. En 2024, ils s’établis-
+Les OC, quant à eux, font face à des coûts de
+                                                          sent à 8,7 milliards d’euros en 2024 : 3,9 milliards
+publicité, pour acquérir de nouveaux clients. Enfin,
+                                                          d’euros pour les mutuelles, 3,7 milliards pour les en-
+les OC interviennent directement dans le cas de
+                                                          treprises d’assurance et 1,2 milliard pour les institu-
+dépenses non prises en charge par la Sécurité
+                                                          tions de prévoyance.
+sociale (implants dentaires, ostéopathie, chambres
+particulières, etc.).
+                                                          Les dépenses de gestion des OC sont de trois
+En 2024, les dépenses de gestion des différents ré-       sortes (Poulon, 2024) : les frais de gestion des si-
+gimes de Sécurité sociale augmentent après une            nistres correspondent à l’activité d’indemnisation
+stagnation (+3,9 % après +0,0 % en 2023), pour at-        des assurés (traitement des demandes de rembour-
+teindre 7,0 milliards d’euros. De 2010 à 2019, ils        sement), les frais d’acquisition sont engagés pour
+                                                          attirer de nouveaux clients (frais de réseau, de pu-
+étaient orientés à la baisse (-1,1 % par an en
+moyenne), tandis qu’ils repartent à la hausse depuis
+
+
+                                 Les dépenses de santé en 2024 > Édition 2025 > DREES                       139
+
+===== Page 139 du PDF =====
+24     Les dépenses de gestion du système de santé
+
+
+
+     blicité, d’ouverture des dossiers) et les frais d’admi-           prévoyance, spécialisées en contrats collectifs, pré-
+     nistration et autres charges techniques nettes retra-             sentent donc les coûts de gestion les plus faibles, en
+     cent la gestion courante des contrats et des sys-                 part des cotisations. A contrario, les entreprises
+     tèmes d’information (encaissement des cotisations,                d’assurance ont les coûts de gestion les plus élevés
+     mise à jour des dossiers, etc.). Les contrats collectifs          en part de leurs cotisations, du fait notamment de
+     (souscrits par une personne morale au bénéfice d’un               frais d’acquisition sensiblement plus élevés que
+     ensemble de personnes) ont globalement des coûts                  ceux des autres organismes complémentaires. Les
+     de gestion réduits (graphique 2), en raison des éco-              mutuelles ont, quant à elles, des frais d’administra-
+     nomies d’échelle permises par l’interlocuteur unique              tion plus importants.
+     qu’est l’entreprise souscriptrice. Les institutions de
+
+     Graphique 2 Part des dépenses de gestion en santé dans les cotisations hors taxes
+     perçues en santé par les organismes complémentaires, en 2024, selon leur nature
+
+                                    Frais d'administration et autres charges techniques nettes
+                                    Frais d'acquisition
+                                    Frais de gestion des sinistres
+                                    Ensemble des frais de gestion
+
+             En %
+       25
+                                       20,4                                                      20,7
+                   19,4                                                      18,8
+       20
+                                                                                                                    17,0
+                                       5,9
+                                                          13,7                                    8,3
+       15           9,1                                                       7,3
+                                                                                                                     6,2
+                                                           5,5
+       10
+                                       10,5
+                                                                              7,7                 8,8                6,6
+                    6,5
+                                                           4,2
+        5
+
+                    3,8                4,0                 3,9                3,9                 3,6                4,2
+        0
+                Mutuelles         Entreprises       Institutions de       Ensemble            Contrats            Contrats
+                                  d'assurance        prévoyance                              individuels          collectifs
+     Note > Les frais de gestion sont définis comme la somme des frais de gestion des sinistres, des frais d’acquisition et des frais
+     d’administration et autres charges techniques nettes. Les subventions d’exploitation ne sont pas retirées ici.
+     Lecture > En 2024, les frais de gestion des sinistres représentent 3,8 % des cotisations collectées en santé (frais de soins)
+     pour les mutuelles.
+     Source > DREES, comptes de la santé.
+
+
+       Pour en savoir plus
+       > Lapinte, A., Pollak, C., Solotareff, R. (2024). La complémentaire santé : acteurs, bénéficiaires, garan-
+         ties – Édition 2024. Paris, France : DREES, coll. Panoramas de la DREES-Santé.
+       > Poulon, P. (2024, décembre). Rapport 2024 sur la situation financière des organismes complémen-
+         taires assurant une couverture santé. DREES, rapport.
+
+
+
+
+     140                  Les dépenses de santé en 2024 > Édition 2025 > DREES
+
