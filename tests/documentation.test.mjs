@@ -36,7 +36,7 @@ test('les sept pages existent, avec langue, titre hiérarchisé et feuille de st
     assert.match(h, /<html lang="fr">/, p);
     assert.match(h, /<meta name="viewport"/, p);
     assert.equal((h.match(/<h1[ >]/g) || []).length, 1, `${p} : un seul h1`);
-    assert.match(h, /href="assets\/documentation\.css"/, p);
+    assert.match(h, /href="assets\/documentation\.css(\?v=[\d.]+)?"/, p);
     assert.match(h, /<title>[^<]+<\/title>/, p);
     // hiérarchie des titres : pas de saut de niveau
     let niveau = 1;
@@ -118,7 +118,7 @@ test('autonomie : aucune ressource d’un domaine tiers', () => {
   }
   assert.deepEqual(fautes, []);
   // ressources locales présentes
-  for (const p of PAGES) for (const [, r] of lireTexte(p).matchAll(/<(?:link|script)\b[^>]*(?:href|src)="([^"#]+)"/g)) assert.ok(fs.existsSync(path.join(RACINE, r)), `${p} : ${r}`);
+  for (const p of PAGES) for (const [, r] of lireTexte(p).matchAll(/<(?:link|script)\b[^>]*(?:href|src)="([^"#]+)"/g)) assert.ok(fs.existsSync(path.join(RACINE, r.split('?')[0])), `${p} : ${r}`);
   for (const [, r] of lireTexte('assets/documentation.css').matchAll(/url\(\s*["']?([^"')]+)/g)) assert.ok(fs.existsSync(path.join(RACINE, 'assets', r)), r);
 });
 

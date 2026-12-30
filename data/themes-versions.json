@@ -7,6 +7,7 @@
     {"code":"D","id":"documentation","nom":"Documentation","resume":"Les pages de documentation, les textes, le glossaire et la vidéo."}
   ],
   "classement": {
+    "0.99.3": "F---",
     "0.99.2": "DDD---",
     "0.99.1": "A---",
     "0.99.0": "FD---",

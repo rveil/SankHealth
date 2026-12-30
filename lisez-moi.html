@@ -6,10 +6,85 @@
   <title>Lisez-moi — Les flux financiers du système de santé français</title>
   <meta name="description" content="Note de lecture : ce que montre le diagramme des flux financiers de la santé en France, comment le lire, les périmètres, les statuts des chiffres et leurs limites.">
   <meta name="author" content="Raphaël Veil">
+  <meta name="version-site" content="0.99.3">
   <link rel="icon" href="assets/icone.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/polices.css">
-  <link rel="stylesheet" href="assets/documentation.css">
-  <script type="module" src="src/documentation/page.js"></script>
+  <link rel="stylesheet" href="assets/polices.css?v=0.99.3">
+  <link rel="stylesheet" href="assets/documentation.css?v=0.99.3">
+  <script type="importmap">
+{
+ "imports": {
+  "./src/annee-structure.js": "./src/annee-structure.js?v=0.99.3",
+  "./src/cadrage-image.js": "./src/cadrage-image.js?v=0.99.3",
+  "./src/carte.js": "./src/carte.js?v=0.99.3",
+  "./src/champs.js": "./src/champs.js?v=0.99.3",
+  "./src/comparaison.js": "./src/comparaison.js?v=0.99.3",
+  "./src/demographie.js": "./src/demographie.js?v=0.99.3",
+  "./src/differentiel.js": "./src/differentiel.js?v=0.99.3",
+  "./src/documentation/cartographie.js": "./src/documentation/cartographie.js?v=0.99.3",
+  "./src/documentation/citation.js": "./src/documentation/citation.js?v=0.99.3",
+  "./src/documentation/crayon.js": "./src/documentation/crayon.js?v=0.99.3",
+  "./src/documentation/pages.js": "./src/documentation/pages.js?v=0.99.3",
+  "./src/documentation/plan-site.js": "./src/documentation/plan-site.js?v=0.99.3",
+  "./src/documentation/recherche-glossaire.js": "./src/documentation/recherche-glossaire.js?v=0.99.3",
+  "./src/documentation/rendu.js": "./src/documentation/rendu.js?v=0.99.3",
+  "./src/documentation/sigles.js": "./src/documentation/sigles.js?v=0.99.3",
+  "./src/documentation/sommaire.js": "./src/documentation/sommaire.js?v=0.99.3",
+  "./src/documentation/sources-onglets.js": "./src/documentation/sources-onglets.js?v=0.99.3",
+  "./src/documentation/telecharger.js": "./src/documentation/telecharger.js?v=0.99.3",
+  "./src/documentation/themes-versions.js": "./src/documentation/themes-versions.js?v=0.99.3",
+  "./src/donnees.js": "./src/donnees.js?v=0.99.3",
+  "./src/ecarts.js": "./src/ecarts.js?v=0.99.3",
+  "./src/edition/acces.js": "./src/edition/acces.js?v=0.99.3",
+  "./src/edition/calcul.js": "./src/edition/calcul.js?v=0.99.3",
+  "./src/edition/composants.js": "./src/edition/composants.js?v=0.99.3",
+  "./src/edition/empreinte.js": "./src/edition/empreinte.js?v=0.99.3",
+  "./src/edition/mode.js": "./src/edition/mode.js?v=0.99.3",
+  "./src/encarts.js": "./src/encarts.js?v=0.99.3",
+  "./src/etablissements-flux.js": "./src/etablissements-flux.js?v=0.99.3",
+  "./src/etablissements-vue.js": "./src/etablissements-vue.js?v=0.99.3",
+  "./src/etablissements.js": "./src/etablissements.js?v=0.99.3",
+  "./src/etat.js": "./src/etat.js?v=0.99.3",
+  "./src/evolution.js": "./src/evolution.js?v=0.99.3",
+  "./src/export-csv.js": "./src/export-csv.js?v=0.99.3",
+  "./src/export-tableau.js": "./src/export-tableau.js?v=0.99.3",
+  "./src/familles-offreurs.js": "./src/familles-offreurs.js?v=0.99.3",
+  "./src/fiabilite.js": "./src/fiabilite.js?v=0.99.3",
+  "./src/fiches.js": "./src/fiches.js?v=0.99.3",
+  "./src/filtres-vues.js": "./src/filtres-vues.js?v=0.99.3",
+  "./src/filtres.js": "./src/filtres.js?v=0.99.3",
+  "./src/financeurs.js": "./src/financeurs.js?v=0.99.3",
+  "./src/format.js": "./src/format.js?v=0.99.3",
+  "./src/fraicheur.js": "./src/fraicheur.js?v=0.99.3",
+  "./src/glossaire-sigles.js": "./src/glossaire-sigles.js?v=0.99.3",
+  "./src/inflation.js": "./src/inflation.js?v=0.99.3",
+  "./src/interface/couleurs.js": "./src/interface/couleurs.js?v=0.99.3",
+  "./src/interface/export-classeur.js": "./src/interface/export-classeur.js?v=0.99.3",
+  "./src/interface/export-fichiers.js": "./src/interface/export-fichiers.js?v=0.99.3",
+  "./src/interface/export-figure.js": "./src/interface/export-figure.js?v=0.99.3",
+  "./src/interface/export-image.js": "./src/interface/export-image.js?v=0.99.3",
+  "./src/limites-chapitres.js": "./src/limites-chapitres.js?v=0.99.3",
+  "./src/modele.js": "./src/modele.js?v=0.99.3",
+  "./src/niveaux-colonnes.js": "./src/niveaux-colonnes.js?v=0.99.3",
+  "./src/niveaux.js": "./src/niveaux.js?v=0.99.3",
+  "./src/organismes.js": "./src/organismes.js?v=0.99.3",
+  "./src/pathologies.js": "./src/pathologies.js?v=0.99.3",
+  "./src/perspective.js": "./src/perspective.js?v=0.99.3",
+  "./src/professions-vue.js": "./src/professions-vue.js?v=0.99.3",
+  "./src/professions.js": "./src/professions.js?v=0.99.3",
+  "./src/remunerations.js": "./src/remunerations.js?v=0.99.3",
+  "./src/rubriques-info.js": "./src/rubriques-info.js?v=0.99.3",
+  "./src/ruptures.js": "./src/ruptures.js?v=0.99.3",
+  "./src/secteurs.js": "./src/secteurs.js?v=0.99.3",
+  "./src/sources-methodes.js": "./src/sources-methodes.js?v=0.99.3",
+  "./src/statut.js": "./src/statut.js?v=0.99.3",
+  "./src/texte-public.js": "./src/texte-public.js?v=0.99.3",
+  "./src/video.js": "./src/video.js?v=0.99.3",
+  "./src/volume-prix.js": "./src/volume-prix.js?v=0.99.3",
+  "./src/vue.js": "./src/vue.js?v=0.99.3"
+ }
+}
+  </script>
+  <script type="module" src="src/documentation/page.js?v=0.99.3"></script>
 </head>
 <body data-onglets="chapitres">
   <a class="evitement" href="#contenu">Aller au contenu</a>

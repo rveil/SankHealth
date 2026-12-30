@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pageVersions } from '../src/documentation/journal.js';
+import { versionnerPages } from './versionner-pages.mjs';
 
 const RACINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const lire = f => fs.readFileSync(path.join(RACINE, f), 'utf8');
@@ -18,3 +19,5 @@ const themes = JSON.parse(lire('data/themes-versions.json'));
 const page = pageVersions(lire('versions.html'), lire('JOURNAL.md'), site.version, etapes, themes);
 fs.writeFileSync(path.join(RACINE, 'versions.html'), page);
 console.log(`versions.html régénérée (version en ligne : ${site.version}).`);
+const { n } = versionnerPages();
+if (n) console.log(`${n} page(s) mises à la version ${site.version} (outils/versionner-pages.mjs).`);

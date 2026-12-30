@@ -6,6 +6,7 @@
   <title>Les flux financiers du système de santé français</title>
   <meta name="description" content="Diagramme de Sankey interactif : qui finance la dépense de santé en France, quels offreurs de soins la reçoivent et ce qu'ils en font (salaires, revenus, charges, biens importés, prélèvements). CSBM, ONDAM, DCSi, pathologies, professionnels et établissements, sur les années publiées par la DREES. Prototype personnel, chiffres en cours de fiabilisation.">
   <meta name="author" content="Raphaël Veil">
+  <meta name="version-site" content="0.99.3">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="assets/icone.svg" type="image/svg+xml">
   <!-- Aperçu de partage : les adresses absolues pointent vers le site lui-même. -->
@@ -19,150 +20,290 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Diagramme de Sankey des flux financiers de la santé en France">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="assets/polices.css">
-  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/polices.css?v=0.99.3">
+  <link rel="stylesheet" href="assets/styles.css?v=0.99.3">
   <script type="importmap">
-    {
-      "imports": {
-        "preact": "./vendor/preact/preact.module.js",
-        "preact/hooks": "./vendor/preact/hooks.module.js"
-      }
-    }
+{
+ "imports": {
+  "preact": "./vendor/preact/preact.module.js?v=0.99.3",
+  "preact/hooks": "./vendor/preact/hooks.module.js?v=0.99.3",
+  "./src/activite-hospitaliere.js": "./src/activite-hospitaliere.js?v=0.99.3",
+  "./src/activite.js": "./src/activite.js?v=0.99.3",
+  "./src/annee-structure.js": "./src/annee-structure.js?v=0.99.3",
+  "./src/arborescences.js": "./src/arborescences.js?v=0.99.3",
+  "./src/branche-maladie.js": "./src/branche-maladie.js?v=0.99.3",
+  "./src/cadrage-image.js": "./src/cadrage-image.js?v=0.99.3",
+  "./src/carte.js": "./src/carte.js?v=0.99.3",
+  "./src/champs.js": "./src/champs.js?v=0.99.3",
+  "./src/comparaison.js": "./src/comparaison.js?v=0.99.3",
+  "./src/contact.js": "./src/contact.js?v=0.99.3",
+  "./src/contexte.js": "./src/contexte.js?v=0.99.3",
+  "./src/demographie.js": "./src/demographie.js?v=0.99.3",
+  "./src/differentiel.js": "./src/differentiel.js?v=0.99.3",
+  "./src/documentation/citation.js": "./src/documentation/citation.js?v=0.99.3",
+  "./src/documentation/crayon.js": "./src/documentation/crayon.js?v=0.99.3",
+  "./src/documentation/pages.js": "./src/documentation/pages.js?v=0.99.3",
+  "./src/donnees.js": "./src/donnees.js?v=0.99.3",
+  "./src/ecarts.js": "./src/ecarts.js?v=0.99.3",
+  "./src/edition/acces.js": "./src/edition/acces.js?v=0.99.3",
+  "./src/edition/calcul.js": "./src/edition/calcul.js?v=0.99.3",
+  "./src/edition/composants.js": "./src/edition/composants.js?v=0.99.3",
+  "./src/edition/empreinte.js": "./src/edition/empreinte.js?v=0.99.3",
+  "./src/edition/mode.js": "./src/edition/mode.js?v=0.99.3",
+  "./src/effectifs.js": "./src/effectifs.js?v=0.99.3",
+  "./src/encarts.js": "./src/encarts.js?v=0.99.3",
+  "./src/etablissements-flux.js": "./src/etablissements-flux.js?v=0.99.3",
+  "./src/etablissements-vue.js": "./src/etablissements-vue.js?v=0.99.3",
+  "./src/etablissements.js": "./src/etablissements.js?v=0.99.3",
+  "./src/etat.js": "./src/etat.js?v=0.99.3",
+  "./src/evolution.js": "./src/evolution.js?v=0.99.3",
+  "./src/exercice-coordonne.js": "./src/exercice-coordonne.js?v=0.99.3",
+  "./src/export-csv.js": "./src/export-csv.js?v=0.99.3",
+  "./src/export-donnees.js": "./src/export-donnees.js?v=0.99.3",
+  "./src/export-tableau.js": "./src/export-tableau.js?v=0.99.3",
+  "./src/familles-offreurs.js": "./src/familles-offreurs.js?v=0.99.3",
+  "./src/fiabilite.js": "./src/fiabilite.js?v=0.99.3",
+  "./src/fiches.js": "./src/fiches.js?v=0.99.3",
+  "./src/filtre-montant.js": "./src/filtre-montant.js?v=0.99.3",
+  "./src/filtres-vues.js": "./src/filtres-vues.js?v=0.99.3",
+  "./src/filtres.js": "./src/filtres.js?v=0.99.3",
+  "./src/financeurs.js": "./src/financeurs.js?v=0.99.3",
+  "./src/format.js": "./src/format.js?v=0.99.3",
+  "./src/fraicheur.js": "./src/fraicheur.js?v=0.99.3",
+  "./src/gestion-prevention.js": "./src/gestion-prevention.js?v=0.99.3",
+  "./src/glossaire-sigles.js": "./src/glossaire-sigles.js?v=0.99.3",
+  "./src/index-entites.js": "./src/index-entites.js?v=0.99.3",
+  "./src/inflation.js": "./src/inflation.js?v=0.99.3",
+  "./src/interface/activite-hospitaliere.js": "./src/interface/activite-hospitaliere.js?v=0.99.3",
+  "./src/interface/adresse.js": "./src/interface/adresse.js?v=0.99.3",
+  "./src/interface/aide.js": "./src/interface/aide.js?v=0.99.3",
+  "./src/interface/app.js": "./src/interface/app.js?v=0.99.3",
+  "./src/interface/arborescence.js": "./src/interface/arborescence.js?v=0.99.3",
+  "./src/interface/branche-maladie.js": "./src/interface/branche-maladie.js?v=0.99.3",
+  "./src/interface/carte.js": "./src/interface/carte.js?v=0.99.3",
+  "./src/interface/comparaisons-internationales.js": "./src/interface/comparaisons-internationales.js?v=0.99.3",
+  "./src/interface/contraste.js": "./src/interface/contraste.js?v=0.99.3",
+  "./src/interface/couleurs.js": "./src/interface/couleurs.js?v=0.99.3",
+  "./src/interface/courbe.js": "./src/interface/courbe.js?v=0.99.3",
+  "./src/interface/diagramme.js": "./src/interface/diagramme.js?v=0.99.3",
+  "./src/interface/encart-champ.js": "./src/interface/encart-champ.js?v=0.99.3",
+  "./src/interface/entete.js": "./src/interface/entete.js?v=0.99.3",
+  "./src/interface/evolution.js": "./src/interface/evolution.js?v=0.99.3",
+  "./src/interface/explorer.js": "./src/interface/explorer.js?v=0.99.3",
+  "./src/interface/export-classeur.js": "./src/interface/export-classeur.js?v=0.99.3",
+  "./src/interface/export-fichiers.js": "./src/interface/export-fichiers.js?v=0.99.3",
+  "./src/interface/export-figure.js": "./src/interface/export-figure.js?v=0.99.3",
+  "./src/interface/export-image.js": "./src/interface/export-image.js?v=0.99.3",
+  "./src/interface/exporter.js": "./src/interface/exporter.js?v=0.99.3",
+  "./src/interface/fenetre.js": "./src/interface/fenetre.js?v=0.99.3",
+  "./src/interface/fiabilite.js": "./src/interface/fiabilite.js?v=0.99.3",
+  "./src/interface/fiche.js": "./src/interface/fiche.js?v=0.99.3",
+  "./src/interface/filtres-barre.js": "./src/interface/filtres-barre.js?v=0.99.3",
+  "./src/interface/gestion-prevention.js": "./src/interface/gestion-prevention.js?v=0.99.3",
+  "./src/interface/graphiques-activite.js": "./src/interface/graphiques-activite.js?v=0.99.3",
+  "./src/interface/graphiques-contexte.js": "./src/interface/graphiques-contexte.js?v=0.99.3",
+  "./src/interface/html.js": "./src/interface/html.js?v=0.99.3",
+  "./src/interface/indicateur.js": "./src/interface/indicateur.js?v=0.99.3",
+  "./src/interface/limites.js": "./src/interface/limites.js?v=0.99.3",
+  "./src/interface/ondam-vote.js": "./src/interface/ondam-vote.js?v=0.99.3",
+  "./src/interface/organismes.js": "./src/interface/organismes.js?v=0.99.3",
+  "./src/interface/outils.js": "./src/interface/outils.js?v=0.99.3",
+  "./src/interface/page-cartes.js": "./src/interface/page-cartes.js?v=0.99.3",
+  "./src/interface/panneau.js": "./src/interface/panneau.js?v=0.99.3",
+  "./src/interface/parcours.js": "./src/interface/parcours.js?v=0.99.3",
+  "./src/interface/partager.js": "./src/interface/partager.js?v=0.99.3",
+  "./src/interface/pictos.js": "./src/interface/pictos.js?v=0.99.3",
+  "./src/interface/pied.js": "./src/interface/pied.js?v=0.99.3",
+  "./src/interface/pile.js": "./src/interface/pile.js?v=0.99.3",
+  "./src/interface/pyramide.js": "./src/interface/pyramide.js?v=0.99.3",
+  "./src/interface/reglages-dessin.js": "./src/interface/reglages-dessin.js?v=0.99.3",
+  "./src/interface/reperes-financeurs.js": "./src/interface/reperes-financeurs.js?v=0.99.3",
+  "./src/interface/reperes.js": "./src/interface/reperes.js?v=0.99.3",
+  "./src/interface/revalorisations.js": "./src/interface/revalorisations.js?v=0.99.3",
+  "./src/interface/schema-statuts.js": "./src/interface/schema-statuts.js?v=0.99.3",
+  "./src/interface/sigles.js": "./src/interface/sigles.js?v=0.99.3",
+  "./src/interface/signaler.js": "./src/interface/signaler.js?v=0.99.3",
+  "./src/interface/situation-financiere.js": "./src/interface/situation-financiere.js?v=0.99.3",
+  "./src/interface/styles-dessin.js": "./src/interface/styles-dessin.js?v=0.99.3",
+  "./src/interface/tableau.js": "./src/interface/tableau.js?v=0.99.3",
+  "./src/interface/transitions.js": "./src/interface/transitions.js?v=0.99.3",
+  "./src/interface/video.js": "./src/interface/video.js?v=0.99.3",
+  "./src/interface/volets.js": "./src/interface/volets.js?v=0.99.3",
+  "./src/interface/zone-diagramme.js": "./src/interface/zone-diagramme.js?v=0.99.3",
+  "./src/international.js": "./src/international.js?v=0.99.3",
+  "./src/legende.js": "./src/legende.js?v=0.99.3",
+  "./src/limites-chapitres.js": "./src/limites-chapitres.js?v=0.99.3",
+  "./src/mise-en-page.js": "./src/mise-en-page.js?v=0.99.3",
+  "./src/modele.js": "./src/modele.js?v=0.99.3",
+  "./src/navigation.js": "./src/navigation.js?v=0.99.3",
+  "./src/niveaux-colonnes.js": "./src/niveaux-colonnes.js?v=0.99.3",
+  "./src/niveaux.js": "./src/niveaux.js?v=0.99.3",
+  "./src/ondam-vote.js": "./src/ondam-vote.js?v=0.99.3",
+  "./src/organismes.js": "./src/organismes.js?v=0.99.3",
+  "./src/parcours.js": "./src/parcours.js?v=0.99.3",
+  "./src/pathologies-vue.js": "./src/pathologies-vue.js?v=0.99.3",
+  "./src/pathologies.js": "./src/pathologies.js?v=0.99.3",
+  "./src/perspective.js": "./src/perspective.js?v=0.99.3",
+  "./src/pile-navigation.js": "./src/pile-navigation.js?v=0.99.3",
+  "./src/professions-vue.js": "./src/professions-vue.js?v=0.99.3",
+  "./src/professions.js": "./src/professions.js?v=0.99.3",
+  "./src/questions-noeud.js": "./src/questions-noeud.js?v=0.99.3",
+  "./src/questions.js": "./src/questions.js?v=0.99.3",
+  "./src/remunerations.js": "./src/remunerations.js?v=0.99.3",
+  "./src/reperes-financeurs.js": "./src/reperes-financeurs.js?v=0.99.3",
+  "./src/reperes.js": "./src/reperes.js?v=0.99.3",
+  "./src/revalorisations.js": "./src/revalorisations.js?v=0.99.3",
+  "./src/rubriques-info.js": "./src/rubriques-info.js?v=0.99.3",
+  "./src/ruptures.js": "./src/ruptures.js?v=0.99.3",
+  "./src/secteurs.js": "./src/secteurs.js?v=0.99.3",
+  "./src/situation-financiere.js": "./src/situation-financiere.js?v=0.99.3",
+  "./src/sources-methodes.js": "./src/sources-methodes.js?v=0.99.3",
+  "./src/statut.js": "./src/statut.js?v=0.99.3",
+  "./src/structure-financement.js": "./src/structure-financement.js?v=0.99.3",
+  "./src/texte-public.js": "./src/texte-public.js?v=0.99.3",
+  "./src/video.js": "./src/video.js?v=0.99.3",
+  "./src/volume-prix.js": "./src/volume-prix.js?v=0.99.3",
+  "./src/vue.js": "./src/vue.js?v=0.99.3",
+  "./vendor/htm/htm.module.js": "./vendor/htm/htm.module.js?v=0.99.3",
+  "./vendor/preact/preact.module.js": "./vendor/preact/preact.module.js?v=0.99.3"
+ }
+}
   </script>
   <!-- Préchargement des modules du graphe statique d'imports de src/main.js (liste vérifiée par tests/corrections-code.test.mjs) -->
-  <link rel="modulepreload" href="src/arborescences.js">
-  <link rel="modulepreload" href="src/cadrage-image.js">
-  <link rel="modulepreload" href="src/comparaison.js">
-  <link rel="modulepreload" href="src/contact.js">
-  <link rel="modulepreload" href="src/contexte.js">
-  <link rel="modulepreload" href="src/differentiel.js">
-  <link rel="modulepreload" href="src/documentation/citation.js">
-  <link rel="modulepreload" href="src/documentation/pages.js">
-  <link rel="modulepreload" href="src/documentation/crayon.js">
-  <link rel="modulepreload" href="src/donnees.js">
-  <link rel="modulepreload" href="src/ecarts.js">
-  <link rel="modulepreload" href="src/effectifs.js">
-  <link rel="modulepreload" href="src/champs.js">
-  <link rel="modulepreload" href="src/encarts.js">
-  <link rel="modulepreload" href="src/reperes.js">
-  <link rel="modulepreload" href="src/structure-financement.js">
-  <link rel="modulepreload" href="src/branche-maladie.js">
-  <link rel="modulepreload" href="src/interface/branche-maladie.js">
-  <link rel="modulepreload" href="src/reperes-financeurs.js">
-  <link rel="modulepreload" href="src/interface/reperes-financeurs.js">
-  <link rel="modulepreload" href="src/situation-financiere.js">
-  <link rel="modulepreload" href="src/international.js">
-  <link rel="modulepreload" href="src/interface/comparaisons-internationales.js">
-  <link rel="modulepreload" href="src/activite-hospitaliere.js">
-  <link rel="modulepreload" href="src/activite.js">
-  <link rel="modulepreload" href="src/interface/activite-hospitaliere.js">
-  <link rel="modulepreload" href="src/interface/situation-financiere.js">
-  <link rel="modulepreload" href="src/etat.js">
-  <link rel="modulepreload" href="src/rubriques-info.js">
-  <link rel="modulepreload" href="src/evolution.js">
-  <link rel="modulepreload" href="src/inflation.js">
-  <link rel="modulepreload" href="src/video.js">
-  <link rel="modulepreload" href="src/exercice-coordonne.js">
-  <link rel="modulepreload" href="src/export-csv.js">
-  <link rel="modulepreload" href="src/export-donnees.js">
-  <link rel="modulepreload" href="src/fiches.js">
-  <link rel="modulepreload" href="src/filtre-montant.js">
-  <link rel="modulepreload" href="src/filtres.js">
-  <link rel="modulepreload" href="src/filtres-vues.js">
-  <link rel="modulepreload" href="src/fiabilite.js">
-  <link rel="modulepreload" href="src/gestion-prevention.js">
-  <link rel="modulepreload" href="src/texte-public.js">
-  <link rel="modulepreload" href="src/annee-structure.js">
-  <link rel="modulepreload" href="src/ruptures.js">
-  <link rel="modulepreload" href="src/interface/fiabilite.js">
-  <link rel="modulepreload" href="src/interface/gestion-prevention.js">
-  <link rel="modulepreload" href="src/financeurs.js">
-  <link rel="modulepreload" href="src/format.js">
-  <link rel="modulepreload" href="src/glossaire-sigles.js">
-  <link rel="modulepreload" href="src/index-entites.js">
-  <link rel="modulepreload" href="src/interface/adresse.js">
-  <link rel="modulepreload" href="src/interface/aide.js">
-  <link rel="modulepreload" href="src/interface/app.js">
-  <link rel="modulepreload" href="src/interface/arborescence.js">
-  <link rel="modulepreload" href="src/interface/contraste.js">
-  <link rel="modulepreload" href="src/interface/couleurs.js">
-  <link rel="modulepreload" href="src/interface/courbe.js">
-  <link rel="modulepreload" href="src/interface/diagramme.js">
-  <link rel="modulepreload" href="src/interface/entete.js">
-  <link rel="modulepreload" href="src/interface/evolution.js">
-  <link rel="modulepreload" href="src/interface/video.js">
-  <link rel="modulepreload" href="src/interface/explorer.js">
-  <link rel="modulepreload" href="src/interface/export-classeur.js">
-  <link rel="modulepreload" href="src/interface/export-image.js">
-  <link rel="modulepreload" href="src/interface/fenetre.js">
-  <link rel="modulepreload" href="src/interface/encart-champ.js">
-  <link rel="modulepreload" href="src/interface/fiche.js">
-  <link rel="modulepreload" href="src/interface/graphiques-activite.js">
-  <link rel="modulepreload" href="src/interface/graphiques-contexte.js">
-  <link rel="modulepreload" href="src/interface/html.js">
-  <link rel="modulepreload" href="src/interface/indicateur.js">
-  <link rel="modulepreload" href="src/interface/limites.js">
-  <link rel="modulepreload" href="src/interface/ondam-vote.js">
-  <link rel="modulepreload" href="src/interface/organismes.js">
-  <link rel="modulepreload" href="src/interface/revalorisations.js">
-  <link rel="modulepreload" href="src/interface/outils.js">
-  <link rel="modulepreload" href="src/interface/filtres-barre.js">
-  <link rel="modulepreload" href="src/interface/reglages-dessin.js">
-  <link rel="modulepreload" href="src/interface/sigles.js">
-  <link rel="modulepreload" href="src/interface/signaler.js">
-  <link rel="modulepreload" href="src/interface/styles-dessin.js">
-  <link rel="modulepreload" href="src/interface/panneau.js">
-  <link rel="modulepreload" href="src/interface/parcours.js">
-  <link rel="modulepreload" href="src/interface/partager.js">
-  <link rel="modulepreload" href="src/interface/pictos.js">
-  <link rel="modulepreload" href="src/demographie.js">
-  <link rel="modulepreload" href="src/interface/pyramide.js">
-  <link rel="modulepreload" href="src/interface/pied.js">
-  <link rel="modulepreload" href="src/interface/pile.js">
-  <link rel="modulepreload" href="src/interface/reperes.js">
-  <link rel="modulepreload" href="src/interface/tableau.js">
-  <link rel="modulepreload" href="src/interface/transitions.js">
-  <link rel="modulepreload" href="src/interface/volets.js">
-  <link rel="modulepreload" href="src/interface/zone-diagramme.js">
-  <link rel="modulepreload" href="src/legende.js">
-  <link rel="modulepreload" href="src/limites-chapitres.js">
-  <link rel="modulepreload" href="src/mise-en-page.js">
-  <link rel="modulepreload" href="src/modele.js">
-  <link rel="modulepreload" href="src/navigation.js">
-  <link rel="modulepreload" href="src/niveaux.js">
-  <link rel="modulepreload" href="src/ondam-vote.js">
-  <link rel="modulepreload" href="src/organismes.js">
-  <link rel="modulepreload" href="src/parcours.js">
-  <link rel="modulepreload" href="src/pathologies-vue.js">
-  <link rel="modulepreload" href="src/pathologies.js">
-  <link rel="modulepreload" href="src/perspective.js">
-  <link rel="modulepreload" href="src/pile-navigation.js">
-  <link rel="modulepreload" href="src/professions-vue.js">
-  <link rel="modulepreload" href="src/professions.js">
-  <link rel="modulepreload" href="src/etablissements-flux.js">
-  <link rel="modulepreload" href="src/etablissements-vue.js">
-  <link rel="modulepreload" href="src/etablissements.js">
-  <link rel="modulepreload" href="src/familles-offreurs.js">
-  <link rel="modulepreload" href="src/carte.js">
-  <link rel="modulepreload" href="src/interface/carte.js">
-  <link rel="modulepreload" href="src/interface/schema-statuts.js">
-  <link rel="modulepreload" href="src/interface/page-cartes.js">
-  <link rel="modulepreload" href="src/questions-noeud.js">
-  <link rel="modulepreload" href="src/questions.js">
-  <link rel="modulepreload" href="src/remunerations.js">
-  <link rel="modulepreload" href="src/revalorisations.js">
-  <link rel="modulepreload" href="src/secteurs.js">
-  <link rel="modulepreload" href="src/sources-methodes.js">
-  <link rel="modulepreload" href="src/statut.js">
-  <link rel="modulepreload" href="src/volume-prix.js">
-  <link rel="modulepreload" href="src/vue.js">
-  <link rel="modulepreload" href="src/niveaux-colonnes.js">
-  <link rel="modulepreload" href="vendor/htm/htm.module.js">
-  <link rel="modulepreload" href="vendor/preact/preact.module.js">
-  <link rel="modulepreload" href="src/export-tableau.js">
-  <link rel="modulepreload" href="src/interface/export-fichiers.js">
-  <link rel="modulepreload" href="src/interface/exporter.js">
-  <script type="module" src="src/main.js"></script>
+  <link rel="modulepreload" href="src/arborescences.js?v=0.99.3">
+  <link rel="modulepreload" href="src/cadrage-image.js?v=0.99.3">
+  <link rel="modulepreload" href="src/comparaison.js?v=0.99.3">
+  <link rel="modulepreload" href="src/contact.js?v=0.99.3">
+  <link rel="modulepreload" href="src/contexte.js?v=0.99.3">
+  <link rel="modulepreload" href="src/differentiel.js?v=0.99.3">
+  <link rel="modulepreload" href="src/documentation/citation.js?v=0.99.3">
+  <link rel="modulepreload" href="src/documentation/pages.js?v=0.99.3">
+  <link rel="modulepreload" href="src/documentation/crayon.js?v=0.99.3">
+  <link rel="modulepreload" href="src/donnees.js?v=0.99.3">
+  <link rel="modulepreload" href="src/ecarts.js?v=0.99.3">
+  <link rel="modulepreload" href="src/effectifs.js?v=0.99.3">
+  <link rel="modulepreload" href="src/champs.js?v=0.99.3">
+  <link rel="modulepreload" href="src/encarts.js?v=0.99.3">
+  <link rel="modulepreload" href="src/reperes.js?v=0.99.3">
+  <link rel="modulepreload" href="src/structure-financement.js?v=0.99.3">
+  <link rel="modulepreload" href="src/branche-maladie.js?v=0.99.3">
+  <link rel="modulepreload" href="src/interface/branche-maladie.js?v=0.99.3">
+  <link rel="modulepreload" href="src/reperes-financeurs.js?v=0.99.3">
+  <link rel="modulepreload" href="src/interface/reperes-financeurs.js?v=0.99.3">
+  <link rel="modulepreload" href="src/situation-financiere.js?v=0.99.3">
+  <link rel="modulepreload" href="src/international.js?v=0.99.3">
+  <link rel="modulepreload" href="src/interface/comparaisons-internationales.js?v=0.99.3">
+  <link rel="modulepreload" href="src/activite-hospitaliere.js?v=0.99.3">
+  <link rel="modulepreload" href="src/activite.js?v=0.99.3">
+  <link rel="modulepreload" href="src/interface/activite-hospitaliere.js?v=0.99.3">
+  <link rel="modulepreload" href="src/interface/situation-financiere.js?v=0.99.3">
+  <link rel="modulepreload" href="src/etat.js?v=0.99.3">
+  <link rel="modulepreload" href="src/rubriques-info.js?v=0.99.3">
+  <link rel="modulepreload" href="src/evolution.js?v=0.99.3">
+  <link rel="modulepreload" href="src/inflation.js?v=0.99.3">
+  <link rel="modulepreload" href="src/video.js?v=0.99.3">
+  <link rel="modulepreload" href="src/exercice-coordonne.js?v=0.99.3">
+  <link rel="modulepreload" href="src/export-csv.js?v=0.99.3">
+  <link rel="modulepreload" href="src/export-donnees.js?v=0.99.3">
+  <link rel="modulepreload" href="src/fiches.js?v=0.99.3">
+  <link rel="modulepreload" href="src/filtre-montant.js?v=0.99.3">
+  <link rel="modulepreload" href="src/filtres.js?v=0.99.3">
+  <link rel="modulepreload" href="src/filtres-vues.js?v=0.99.3">
+  <link rel="modulepreload" href="src/fiabilite.js?v=0.99.3">
+  <link rel="modulepreload" href="src/gestion-prevention.js?v=0.99.3">
+  <link rel="modulepreload" href="src/texte-public.js?v=0.99.3">
+  <link rel="modulepreload" href="src/annee-structure.js?v=0.99.3">
+  <link rel="modulepreload" href="src/ruptures.js?v=0.99.3">
+  <link rel="modulepreload" href="src/interface/fiabilite.js?v=0.99.3">
+  <link rel="modulepreload" href="src/interface/gestion-prevention.js?v=0.99.3">
+  <link rel="modulepreload" href="src/financeurs.js?v=0.99.3">
+  <link rel="modulepreload" href="src/format.js?v=0.99.3">
+  <link rel="modulepreload" href="src/glossaire-sigles.js?v=0.99.3">
+  <link rel="modulepreload" href="src/index-entites.js?v=0.99.3">
+  <link rel="modulepreload" href="src/interface/adresse.js?v=0.99.3">
+  <link rel="modulepreload" href="src/interface/aide.js?v=0.99.3">
+  <link rel="modulepreload" href="src/interface/app.js?v=0.99.3">
+  <link rel="modulepreload" href="src/interface/arborescence.js?v=0.99.3">
+  <link rel="modulepreload" href="src/interface/contraste.js?v=0.99.3">
+  <link rel="modulepreload" href="src/interface/couleurs.js?v=0.99.3">
+  <link rel="modulepreload" href="src/interface/courbe.js?v=0.99.3">
+  <link rel="modulepreload" href="src/interface/diagramme.js?v=0.99.3">
+  <link rel="modulepreload" href="src/interface/entete.js?v=0.99.3">
+  <link rel="modulepreload" href="src/interface/evolution.js?v=0.99.3">
+  <link rel="modulepreload" href="src/interface/video.js?v=0.99.3">
+  <link rel="modulepreload" href="src/interface/explorer.js?v=0.99.3">
+  <link rel="modulepreload" href="src/interface/export-classeur.js?v=0.99.3">
+  <link rel="modulepreload" href="src/interface/export-image.js?v=0.99.3">
+  <link rel="modulepreload" href="src/interface/fenetre.js?v=0.99.3">
+  <link rel="modulepreload" href="src/interface/encart-champ.js?v=0.99.3">
+  <link rel="modulepreload" href="src/interface/fiche.js?v=0.99.3">
+  <link rel="modulepreload" href="src/interface/graphiques-activite.js?v=0.99.3">
+  <link rel="modulepreload" href="src/interface/graphiques-contexte.js?v=0.99.3">
+  <link rel="modulepreload" href="src/interface/html.js?v=0.99.3">
+  <link rel="modulepreload" href="src/interface/indicateur.js?v=0.99.3">
+  <link rel="modulepreload" href="src/interface/limites.js?v=0.99.3">
+  <link rel="modulepreload" href="src/interface/ondam-vote.js?v=0.99.3">
+  <link rel="modulepreload" href="src/interface/organismes.js?v=0.99.3">
+  <link rel="modulepreload" href="src/interface/revalorisations.js?v=0.99.3">
+  <link rel="modulepreload" href="src/interface/outils.js?v=0.99.3">
+  <link rel="modulepreload" href="src/interface/filtres-barre.js?v=0.99.3">
+  <link rel="modulepreload" href="src/interface/reglages-dessin.js?v=0.99.3">
+  <link rel="modulepreload" href="src/interface/sigles.js?v=0.99.3">
+  <link rel="modulepreload" href="src/interface/signaler.js?v=0.99.3">
+  <link rel="modulepreload" href="src/interface/styles-dessin.js?v=0.99.3">
+  <link rel="modulepreload" href="src/interface/panneau.js?v=0.99.3">
+  <link rel="modulepreload" href="src/interface/parcours.js?v=0.99.3">
+  <link rel="modulepreload" href="src/interface/partager.js?v=0.99.3">
+  <link rel="modulepreload" href="src/interface/pictos.js?v=0.99.3">
+  <link rel="modulepreload" href="src/demographie.js?v=0.99.3">
+  <link rel="modulepreload" href="src/interface/pyramide.js?v=0.99.3">
+  <link rel="modulepreload" href="src/interface/pied.js?v=0.99.3">
+  <link rel="modulepreload" href="src/interface/pile.js?v=0.99.3">
+  <link rel="modulepreload" href="src/interface/reperes.js?v=0.99.3">
+  <link rel="modulepreload" href="src/interface/tableau.js?v=0.99.3">
+  <link rel="modulepreload" href="src/interface/transitions.js?v=0.99.3">
+  <link rel="modulepreload" href="src/interface/volets.js?v=0.99.3">
+  <link rel="modulepreload" href="src/interface/zone-diagramme.js?v=0.99.3">
+  <link rel="modulepreload" href="src/legende.js?v=0.99.3">
+  <link rel="modulepreload" href="src/limites-chapitres.js?v=0.99.3">
+  <link rel="modulepreload" href="src/mise-en-page.js?v=0.99.3">
+  <link rel="modulepreload" href="src/modele.js?v=0.99.3">
+  <link rel="modulepreload" href="src/navigation.js?v=0.99.3">
+  <link rel="modulepreload" href="src/niveaux.js?v=0.99.3">
+  <link rel="modulepreload" href="src/ondam-vote.js?v=0.99.3">
+  <link rel="modulepreload" href="src/organismes.js?v=0.99.3">
+  <link rel="modulepreload" href="src/parcours.js?v=0.99.3">
+  <link rel="modulepreload" href="src/pathologies-vue.js?v=0.99.3">
+  <link rel="modulepreload" href="src/pathologies.js?v=0.99.3">
+  <link rel="modulepreload" href="src/perspective.js?v=0.99.3">
+  <link rel="modulepreload" href="src/pile-navigation.js?v=0.99.3">
+  <link rel="modulepreload" href="src/professions-vue.js?v=0.99.3">
+  <link rel="modulepreload" href="src/professions.js?v=0.99.3">
+  <link rel="modulepreload" href="src/etablissements-flux.js?v=0.99.3">
+  <link rel="modulepreload" href="src/etablissements-vue.js?v=0.99.3">
+  <link rel="modulepreload" href="src/etablissements.js?v=0.99.3">
+  <link rel="modulepreload" href="src/familles-offreurs.js?v=0.99.3">
+  <link rel="modulepreload" href="src/carte.js?v=0.99.3">
+  <link rel="modulepreload" href="src/interface/carte.js?v=0.99.3">
+  <link rel="modulepreload" href="src/interface/schema-statuts.js?v=0.99.3">
+  <link rel="modulepreload" href="src/interface/page-cartes.js?v=0.99.3">
+  <link rel="modulepreload" href="src/questions-noeud.js?v=0.99.3">
+  <link rel="modulepreload" href="src/questions.js?v=0.99.3">
+  <link rel="modulepreload" href="src/remunerations.js?v=0.99.3">
+  <link rel="modulepreload" href="src/revalorisations.js?v=0.99.3">
+  <link rel="modulepreload" href="src/secteurs.js?v=0.99.3">
+  <link rel="modulepreload" href="src/sources-methodes.js?v=0.99.3">
+  <link rel="modulepreload" href="src/statut.js?v=0.99.3">
+  <link rel="modulepreload" href="src/volume-prix.js?v=0.99.3">
+  <link rel="modulepreload" href="src/vue.js?v=0.99.3">
+  <link rel="modulepreload" href="src/niveaux-colonnes.js?v=0.99.3">
+  <link rel="modulepreload" href="vendor/htm/htm.module.js?v=0.99.3">
+  <link rel="modulepreload" href="vendor/preact/preact.module.js?v=0.99.3">
+  <link rel="modulepreload" href="src/export-tableau.js?v=0.99.3">
+  <link rel="modulepreload" href="src/interface/export-fichiers.js?v=0.99.3">
+  <link rel="modulepreload" href="src/interface/exporter.js?v=0.99.3">
+  <link rel="modulepreload" href="src/fraicheur.js?v=0.99.3">
+  <script type="module" src="src/main.js?v=0.99.3"></script>
 </head>
 <body>
   <div id="app">

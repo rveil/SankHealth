@@ -41,9 +41,13 @@ export function appliquerLexique(donnees) {
 
 // Lecture par HTTP, relative à l'emplacement de ce module : fonctionne sous
 // n'importe quel sous-chemin (GitHub Pages sert le site sous /SankHealth/).
+// Les données sont demandées sous la version de ce module (« ?v=… », version 0.99.3) : jamais celles d'une autre version.
 export function lireParHttp(base = new URL('../data/', import.meta.url)) {
+  const { search } = new URL(import.meta.url);
   return async nom => {
-    const reponse = await fetch(new URL(nom, base));
+    const adresse = new URL(nom, base);
+    adresse.search = search;
+    const reponse = await fetch(adresse);
     if (!reponse.ok) throw new Error(`Lecture impossible de data/${nom} (${reponse.status})`);
     return reponse.json();
   };

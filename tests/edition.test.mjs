@@ -15,7 +15,7 @@ import { RUBRIQUES } from '../src/rubriques-info.js';
 // mot de passe d'essai : les tests remplacent l'empreinte publiée, dont ils ignorent le mot de passe
 const MOT = 'mot de passe d’essai', SEL = '00112233445566778899aabbccddeeff';
 const EMPREINTE_ESSAI = `${SEL}.1000.${pbkdf2Sync(MOT.normalize('NFC'), Buffer.from(SEL, 'hex'), 1000, 32, 'sha256').toString('hex')}`;
-const empreinteDEssai = contexte => contexte.route('**/src/edition/empreinte.js', r => r.fulfill({ contentType: 'text/javascript', body: `export const EMPREINTE = '${EMPREINTE_ESSAI}';` }));
+const empreinteDEssai = contexte => contexte.route(/\/src\/edition\/empreinte\.js(\?|$)/, r => r.fulfill({ contentType: 'text/javascript', body: `export const EMPREINTE = '${EMPREINTE_ESSAI}';` }));
 async function entrer(page) {
   await page.locator('#edition-mot').fill(MOT);
   await page.locator('#edition-acces [type="submit"]').click();
