@@ -66,16 +66,16 @@ if (sons) {
 const vtt = path.join(sortie, 'presentation.fr.vtt');
 fs.writeFileSync(vtt, webVTT(D, debuts, voix));
 
-// 3. encodages : images recadrées sur le début du premier plan, débit calculé pour rester sous 15 Mo
-const images = path.join(travail, 'images.webm');
+// 3. encodages : images recadrées sur le début du premier plan ; qualité constante (version 0.99.4 : un débit constant
+// brouillait les premières images de chaque vue), ou débit calculé si le fichier dépassait 15 Mo
+const images = path.join(travail, 'images.mp4');
 // sous-titres incrustés (version 0.71.1) : style discret, commun à la maquette et à la vidéo finale
 const incruste = incrustation ? ['-vf', `subtitles=${vtt.replace(/([:\\'])/g, '\\$1')}:force_style='${STYLE_SOUS_TITRES}'`] : [];
-// maquette (--incruster) : MP4 seul, sous 8 Mo
+// maquette (--incruster) : MP4 seul
 if (maquette) {
-  const kbpsM = debitVideo(total, { tailleMo: 8 });
   const fichier = path.join(sortie, 'maquette.mp4');
   ff(['-ss', debut0.toFixed(3), '-i', images, '-i', son, '-t', total.toFixed(3), '-map', '0:v', '-map', '1:a', '-r', '25', ...incruste,
-    '-c:v', 'libx264', '-preset', 'medium', '-b:v', `${kbpsM}k`, '-maxrate', `${kbpsM * 2}k`, '-bufsize', `${kbpsM * 2}k`, '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '64k', '-movflags', '+faststart', fichier]);
+    '-c:v', 'libx264', '-preset', 'medium', '-tune', 'animation', '-crf', '21', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '64k', '-movflags', '+faststart', fichier]);
   console.log(`Maquette : ${fichier} (${(fs.statSync(fichier).size / 1048576).toFixed(1)} Mo, ${total.toFixed(1)} s, sous-titres incrustés).`);
   process.exit(0);
 }
@@ -84,19 +84,24 @@ const commun = ['-ss', debut0.toFixed(3), '-i', images, '-i', son, '-t', total.t
 const webm = path.join(sortie, 'presentation.webm'), mp4 = path.join(sortie, 'presentation.mp4');
 const nul = process.platform === 'win32' ? 'NUL' : '/dev/null';
 const log = path.join(travail, 'passe');
-const vp9 = ['-c:v', 'libvpx-vp9', '-b:v', `${kbps}k`, '-row-mt', '1', '-deadline', 'good', '-cpu-used', '2', '-passlogfile', log];
-ff([...commun, ...vp9, '-pass', '1', '-an', '-f', 'webm', nul]);
-ff([...commun, ...vp9, '-pass', '2', '-c:a', 'libopus', '-b:a', '64k', webm]);
-const x264 = ['-c:v', 'libx264', '-preset', 'slow', '-b:v', `${kbps}k`, '-pix_fmt', 'yuv420p', '-passlogfile', log];
-ff([...commun, ...x264, '-pass', '1', '-an', '-f', 'mp4', nul]);
-ff([...commun, ...x264, '-pass', '2', '-c:a', 'aac', '-b:a', '64k', '-movflags', '+faststart', mp4]);
+const vp9 = ['-c:v', 'libvpx-vp9', '-row-mt', '1', '-tile-columns', '2', '-deadline', 'good', '-cpu-used', '2', '-pix_fmt', 'yuv420p'], opus = ['-c:a', 'libopus', '-b:a', '64k'];
+const x264 = ['-c:v', 'libx264', '-preset', 'slow', '-tune', 'animation', '-pix_fmt', 'yuv420p'], aac = ['-c:a', 'aac', '-b:a', '64k', '-movflags', '+faststart'];
+const encoder = (fichier, format, codec, qualite, sonCodec) => {
+  ff([...commun, ...codec, ...qualite, ...sonCodec, fichier]);
+  if (fs.statSync(fichier).size <= 15 * 1048576) return;
+  const deux = [...codec, '-b:v', `${kbps}k`, '-passlogfile', log];
+  ff([...commun, ...deux, '-pass', '1', '-an', '-f', format, nul]);
+  ff([...commun, ...deux, '-pass', '2', ...sonCodec, fichier]);
+};
+encoder(webm, 'webm', vp9, ['-crf', '30', '-b:v', '0'], opus);
+encoder(mp4, 'mp4', x264, ['-crf', '20'], aac);
 
 // 4. affiche : une image du premier plan (le diagramme), après l'arrivée des flux
 const affiche = path.join(sortie, 'presentation.jpg');
 ff(['-ss', Math.min(4, durees[0] - 0.5).toFixed(2), '-i', mp4, '-frames:v', '1', '-q:v', '4', affiche]);
 
 const Mo = f => (fs.statSync(f).size / 1048576).toFixed(1);
-console.log(`Durée ${total.toFixed(1)} s ; WebM ${Mo(webm)} Mo ; MP4 ${Mo(mp4)} Mo ; débit vidéo ${kbps} kbit/s.`);
+console.log(`Durée ${total.toFixed(1)} s ; WebM ${Mo(webm)} Mo ; MP4 ${Mo(mp4)} Mo ; plafond ${kbps} kbit/s.`);
 for (const f of [webm, mp4]) if (fs.statSync(f).size > 15 * 1048576) console.warn(`${path.basename(f)} dépasse 15 Mo.`);
 if (essai) console.log(`Essai : fichiers dans ${sortie} (non publiés).`);
 else {
