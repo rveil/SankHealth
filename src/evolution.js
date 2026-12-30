@@ -91,7 +91,7 @@ export function limitesEvolution(donnees, c, serie = null, traitement = false, a
     // structure d'emploi estimée chaque année ; année qui reprend celle d'une autre (version 0.93)
     const T = donnees.textes.evolution_aval, A = donnees.emploi.annees_structure, reprises = Object.entries(A).filter(([y, a]) => y !== a && (!c || (+y >= c.de && +y <= c.a)));
     l.splice(1, 0, T.fiche, ...reprises.map(([annee, structure]) => gabarit(T.reprise, { annee, structure })));
-  } else if (c && c.prov.statut === 'estime') l.push('Une partie des montants de ce nœud est estimée : son évolution reprend ces hypothèses.');
+  } else if (c && c.prov.statut === 'estime') l.push('Une partie des montants de ce bloc est estimée : son évolution reprend ces hypothèses.');
   if (c && c.crise.length) l.push(`La période contient ${c.crise.length > 1 ? 'les années' : 'l’année'} ${c.crise.join(' et ')}, marquée${c.crise.length > 1 ? 's' : ''} par la crise sanitaire : un taux calculé à partir de ${c.crise.length > 1 ? 'ces années' : 'cette année'} peut en refléter les effets.`);
   l.push('Un taux annuel moyen lisse la période : il ne dit rien de l’évolution de chaque année.');
   return l;

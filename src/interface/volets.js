@@ -9,8 +9,8 @@ import { encreSur } from './contraste.js';
 
 const MODES_COULEUR = [
   { id: 'neutre', label: 'Neutre', desc: 'Flux de couleur neutre' },
-  { id: 'amont', label: 'Amont', desc: "La couleur du flux = celle du nœud d'origine" },
-  { id: 'aval', label: 'Aval', desc: 'La couleur du flux = celle du nœud de destination' },
+  { id: 'amont', label: 'Amont', desc: "La couleur du flux = celle du bloc d'origine" },
+  { id: 'aval', label: 'Aval', desc: 'La couleur du flux = celle du bloc de destination' },
 ];
 // Vue « Pathologies » (version 0.46.0, décision de l'auteur) : par défaut, la
 // couleur d'un flux est celle de son grand poste (soins de ville,

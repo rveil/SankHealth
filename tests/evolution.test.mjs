@@ -538,7 +538,7 @@ test('fiche dans le navigateur : décomposition prix et volume égale à la sour
     assert.ok(await bloc.locator('a[href*="comptes_de_la_sante_partage_volume_prix"]').count());
     // champ différent : mention des deux montants
     await fiche(page, env, '?entite=mg');
-    assert.match(await page.locator('.hf-prix-volume .hf-ecart-champ').textContent(), /Champ du poste.*centres de santé.*pour le poste.*pour ce nœud/s);
+    assert.match(await page.locator('.hf-prix-volume .hf-ecart-champ').textContent(), /Champ du poste.*centres de santé.*pour le poste.*pour ce bloc/s);
     // pas de poste publié : croissance sans décomposition
     for (const id of ['ms', 'secu', 'agg_paramed']) {
       await fiche(page, env, '?entite=' + id);

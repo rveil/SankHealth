@@ -1258,7 +1258,7 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
       mesures: [...AMELI.annees_parts.map(a => enr({
         objet: 'honoraires_liberaux_assurance_maladie',
         valeurs: { honoraires_sans_depassement: r6(AMELI[t.cle][a][0] / 1e9), depassements: r6(AMELI[t.cle][a][1] / 1e9) }, unite: 'Md€', annee: a, statut: 'officiel', source: AMELI.source, reference: refA(a), date_controle: DATE_FICHES,
-        note: 'Honoraires des médecins généralistes libéraux (dépassements compris) publiés par l’Assurance Maladie : champ différent de celui du nœud (soins courants en ville de la DREES, avec contrats et prise en charge des cotisations, centres de santé compris). Les comptes de la santé ne publient la décomposition par type de médecin généraliste qu’à partir de 2024.',
+        note: 'Honoraires des médecins généralistes libéraux (dépassements compris) publiés par l’Assurance Maladie : champ différent de celui du bloc (soins courants en ville de la DREES, avec contrats et prise en charge des cotisations, centres de santé compris). Les comptes de la santé ne publient la décomposition par type de médecin généraliste qu’à partir de 2024.',
       })), ...anneesG.map(a => enr({
         valeurs: { soins_courants: md(GENERALISTES[a][t.cle]) }, unite: 'Md€', annee: a, statut: 'officiel', source: GENERALISTES[a].source, reference: refG(a), date_controle: DATE_FICHES,
         ...(a === 2024 ? { note: 'Édition 2025 des comptes de la santé : le total en ville y est de 11 283 M€, contre 11 391 M€ pour 2024 dans l’édition 2026 qui sert de base au diagramme (révision).' } : {}),
@@ -1268,7 +1268,7 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
         return enr({
           valeur: r6(p), unite: 'part', annee: a, statut: 'calcule', source: AMELI.source, reference: refAT(a), date_controle: DATE_FICHES,
           meme_champ: false, champ_court: 'honoraires des généralistes libéraux, dépassements compris (Assurance Maladie)',
-          methode: `Honoraires du type de médecin (sans dépassement + dépassements) ÷ honoraires de l’ensemble des médecins généralistes libéraux (hors MEP + MEP), ${a}, Assurance Maladie : ${pct1(p)}. Champ différent de celui du nœud : la part est appliquée aux soins de médecins généralistes de la CSBM (hypothèse : la répartition des honoraires des libéraux vaut pour les soins courants en ville, contrats, cotisations et centres de santé compris). Rupture en 2024 : à partir de cette année, la part vient des comptes de la santé (MEP : ${pct1(GENERALISTES[2024].mep / GENERALISTES[2024].total)} des soins en 2024, contre ${pct1(honorairesAmeli('mep', 2024) / totalAmeliMg(2024))} des honoraires dans le jeu de l’Assurance Maladie la même année).`,
+          methode: `Honoraires du type de médecin (sans dépassement + dépassements) ÷ honoraires de l’ensemble des médecins généralistes libéraux (hors MEP + MEP), ${a}, Assurance Maladie : ${pct1(p)}. Champ différent de celui du bloc : la part est appliquée aux soins de médecins généralistes de la CSBM (hypothèse : la répartition des honoraires des libéraux vaut pour les soins courants en ville, contrats, cotisations et centres de santé compris). Rupture en 2024 : à partir de cette année, la part vient des comptes de la santé (MEP : ${pct1(GENERALISTES[2024].mep / GENERALISTES[2024].total)} des soins en 2024, contre ${pct1(honorairesAmeli('mep', 2024) / totalAmeliMg(2024))} des honoraires dans le jeu de l’Assurance Maladie la même année).`,
         });
       }), ...anneesG.map(a => enr({
         valeur: r6(GENERALISTES[a][t.cle] / GENERALISTES[a].total), unite: 'part', annee: a, statut: 'calcule', source: GENERALISTES[a].source, reference: refG(a), date_controle: DATE_FICHES,
@@ -1323,7 +1323,7 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
 
   const complementaires = {
     id: 'complementaires', libelle: 'Organismes complémentaires', noeuds: ['amc'], membres: FAMILLES_AMC.map(f => f.id),
-    champ: 'Prestations des organismes complémentaires (f200) sur la CSBM, comptes de la santé de la DREES : même champ que le nœud « Organismes complémentaires » du diagramme.',
+    champ: 'Prestations des organismes complémentaires (f200) sur la CSBM, comptes de la santé de la DREES : même champ que le bloc « Organismes complémentaires » du diagramme.',
     total_source: enr({
       par_annee: Object.fromEntries(ANNEES.map(a => [a, { total: csbm(a, 'p00000', 'f200') }])),
       unite: 'Md€', annee: null, statut: 'officiel', source: 'drees_cns', reference: REF_DREES('p00000', 'f200'), date_controle: DATE,
@@ -1336,7 +1336,7 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
         ecart: 0,
       }])),
       unite: 'Md€', annee: null, statut: 'calcule', source: 'drees_cns', reference: REF_DREES('p00000', 'f200, f210, f220, f230'), date_controle: DATE,
-      methode: 'Même source et même champ que le nœud : pas d’écart de champ. La somme des trois familles est comparée au total des organismes complémentaires publié (écart nul à l’arrondi près).',
+      methode: 'Même source et même champ que le bloc : pas d’écart de champ. La somme des trois familles est comparée au total des organismes complémentaires publié (écart nul à l’arrondi près).',
     }),
     comptes_oc: enr({
       par_annee: Object.fromEntries(ANNEES_OC.map(a => [a, Object.fromEntries(Object.entries(POSTES_OC).map(([cle, code]) => [cle, md(oc[a].Ensemble.Ensemble[code])]))])),
@@ -1404,11 +1404,11 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
   const refT1 = refFiche('drees_cns2026_f12', 'tableau 1 « Consommation de soins courants de médecins spécialistes en ville (hors médecins généralistes) », ligne « Soins des médecins spécialistes (en millions d’euros) »', PAGES_F12.tableau1);
   const medecinsSpecialistes = {
     id: 'medecins_specialistes', libelle: 'Médecins spécialistes (dont imagerie)', noeuds: ['ms'], membres: [...SPECIALITES_2025.map(x => x.id), 'imagerie'],
-    champ: 'Soins courants de médecins spécialistes en ville hors imagerie (fiche 12 de la DREES, tableau 1) et imagerie du poste p22200 de la CSBM : même source que le nœud (comptes de la santé, édition 2026), tous financeurs.',
+    champ: 'Soins courants de médecins spécialistes en ville hors imagerie (fiche 12 de la DREES, tableau 1) et imagerie du poste p22200 de la CSBM : même source que le bloc (comptes de la santé, édition 2026), tous financeurs.',
     total_source: Object.keys(SPECIALISTES_TOTAL).map(a => enr({
       valeurs: { soins_specialistes_hors_imagerie: md(SPECIALISTES_TOTAL[a]) }, unite: 'Md€', annee: +a, statut: 'officiel', source: 'drees_cns2026_f12', reference: refT1, date_controle: DATE_FICHES,
       verifications: [
-        verif('drees_cns', 'Avec l’imagerie (p22200), égal au montant du nœud à l’arrondi près.'),
+        verif('drees_cns', 'Avec l’imagerie (p22200), égal au montant du bloc à l’arrondi près.'),
         verif('ameli_honoraires', 'Honoraires des spécialistes libéraux : écart de champ affiché ; rapprochement d’ordre de grandeur en 2025.'),
       ],
     })),
@@ -1416,8 +1416,8 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
       const totalSource = r6(md(SPECIALISTES_TOTAL[a]) + totalPostes(a, ['p22200'])), noeud = msTotal(a);
       return enr({
         valeurs: { total_source: totalSource, montant_noeud: noeud, ecart: r6(totalSource - noeud) }, unite: 'Md€', annee: a, statut: 'calcule', source: 'drees_cns2026_f12',
-        reference: `${refT1} Imagerie et nœud : ${REF_DREES('p21120_p21412 et p22200', 'f110, f120, f200, f300', String(a))}`, date_controle: DATE_FICHES,
-        methode: 'Soins de médecins spécialistes hors imagerie (fiche 12, tableau 1, arrondis au million d’euros) + imagerie (CSBM, p22200) moins montant du nœud (somme des postes p21120_p21412 et p22200 de la CSBM). Même source et même champ : l’écart est un écart d’arrondi.',
+        reference: `${refT1} Imagerie et bloc : ${REF_DREES('p21120_p21412 et p22200', 'f110, f120, f200, f300', String(a))}`, date_controle: DATE_FICHES,
+        methode: 'Soins de médecins spécialistes hors imagerie (fiche 12, tableau 1, arrondis au million d’euros) + imagerie (CSBM, p22200) moins montant du bloc (somme des postes p21120_p21412 et p22200 de la CSBM). Même source et même champ : l’écart est un écart d’arrondi.',
       });
     }),
     // éditions 2024 et 2025 de la fiche : total du tableau par spécialité, lignes hors du champ de l'édition 2026, total comparable
@@ -1438,7 +1438,7 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
       return enr({
         valeurs: { total_source: total, montant_noeud: noeud, ecart: r6(total - noeud) }, unite: 'Md€', annee: a, statut: 'calcule', source: AMELI.source,
         reference: `${refAmeli(a, `ligne « ${AMELI.specialistes.libelle} »`)} Nœud : ${REF_DREES('p21120_p21412 et p22200', 'f110, f120, f200, f300', String(a))}`, date_controle: DATE_FICHES,
-        methode: 'Honoraires (sans dépassement + dépassements) de l’ensemble des médecins spécialistes libéraux publiés par l’Assurance Maladie, moins le montant du nœud. Champs différents : les honoraires comprennent l’activité en clinique (comptée dans « Cliniques et autres privés aux tarifs privés » par la CSBM), les radiologues, médecins nucléaires, pathologistes et stomatologues ; ils excluent les centres de santé, les contrats non versés comme honoraires et la prise en charge des cotisations. Non repris dans les parts : voir le rapprochement de 2025.',
+        methode: 'Honoraires (sans dépassement + dépassements) de l’ensemble des médecins spécialistes libéraux publiés par l’Assurance Maladie, moins le montant du bloc. Champs différents : les honoraires comprennent l’activité en clinique (comptée dans « Cliniques et autres privés aux tarifs privés » par la CSBM), les radiologues, médecins nucléaires, pathologistes et stomatologues ; ils excluent les centres de santé, les contrats non versés comme honoraires et la prise en charge des cotisations. Non repris dans les parts : voir le rapprochement de 2025.',
       });
     }),
     rapprochement_assurance_maladie: (() => {
@@ -1463,7 +1463,7 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
     id: 'medecins_generalistes', libelle: 'Médecins généralistes', noeuds: ['mg'], membres: ['mg_hors_mep', 'mg_mep'], champ: CHAMP_MG_FICHE,
     total_source: Object.keys(GENERALISTES).map(Number).map(a => enr({
       valeurs: { total_en_ville: md(GENERALISTES[a].total) }, unite: 'Md€', annee: a, statut: 'officiel', source: GENERALISTES[a].source, reference: refT4(a), date_controle: DATE_FICHES,
-      verifications: [verif('drees_cns', a === 2024 ? 'Rapproché du montant du nœud (édition 2026)\u00a0: révision entre éditions, non analysée (voir «\u00a0Écarts et incohérences\u00a0»).' : 'Égal au montant du nœud à l’arrondi près.')],
+      verifications: [verif('drees_cns', a === 2024 ? 'Rapproché du montant du bloc (édition 2026)\u00a0: révision entre éditions, non analysée (voir «\u00a0Écarts et incohérences\u00a0»).' : 'Égal au montant du bloc à l’arrondi près.')],
     })),
     ecart_champ: Object.keys(GENERALISTES).map(Number).map(a => {
       const totalSource = md(GENERALISTES[a].total), noeud = totalPostes(a, ['p21110_p21411']);
@@ -1471,15 +1471,15 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
         valeurs: { total_source: totalSource, montant_noeud: noeud, ecart: r6(totalSource - noeud) }, unite: 'Md€', annee: a, statut: 'calcule', source: GENERALISTES[a].source,
         reference: `${refT4(a)} Nœud : ${REF_DREES('p21110_p21411', 'f110, f120, f200, f300', String(a))}`, date_controle: DATE_FICHES,
         methode: a === 2024
-          ? 'Total de la source (édition 2025 des comptes de la santé) moins montant du nœud (édition 2026). La différence est une révision du total de 2024 entre les deux éditions, non analysée plus avant.'
-          : 'Total de la source moins montant du nœud, de la même édition (2026) : écart d’arrondi.',
+          ? 'Total de la source (édition 2025 des comptes de la santé) moins montant du bloc (édition 2026). La différence est une révision du total de 2024 entre les deux éditions, non analysée plus avant.'
+          : 'Total de la source moins montant du bloc, de la même édition (2026) : écart d’arrondi.',
       });
     }),
     // honoraires de l'Assurance Maladie (parts hors MEP / MEP de 2021 à 2023) : total de la source et écart de champ
     total_source_assurance_maladie: ANNEES.map(a => enr({
       valeurs: { hors_mep: r6(honorairesAmeli('hors_mep', a) / 1e9), mep: r6(honorairesAmeli('mep', a) / 1e9), total: r6(totalAmeliMg(a) / 1e9) }, unite: 'Md€', annee: a, statut: 'calcule', source: AMELI.source,
       verifications: [
-        verif('drees_cns', 'Rapproché du montant du nœud : écart de champ affiché.'),
+        verif('drees_cns', 'Rapproché du montant du bloc : écart de champ affiché.'),
         ...(a === 2025 ? [verif('drees_cns2026_f11', 'Soins des généralistes en cabinet libéral moins la prise en charge des cotisations (tableaux 1 et 4), comparés aux honoraires : voir la méthode de l’écart de champ.')] : []),
       ],
       reference: refAmeli(a, `lignes « ${AMELI.hors_mep.libelle} » et « ${AMELI.mep.libelle} »`), date_controle: DATE_FICHES,
@@ -1490,7 +1490,7 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
       return enr({
         valeurs: { total_source: total, montant_noeud: noeud, ecart: r6(total - noeud) }, unite: 'Md€', annee: a, statut: 'calcule', source: AMELI.source,
         reference: `${refAmeli(a, `lignes « ${AMELI.hors_mep.libelle} » et « ${AMELI.mep.libelle} »`)} Nœud : ${REF_DREES('p21110_p21411', 'f110, f120, f200, f300', String(a))}`, date_controle: DATE_FICHES,
-        methode: 'Honoraires des médecins généralistes libéraux publiés par l’Assurance Maladie (hors MEP + MEP, dépassements compris) moins le montant du nœud. Champs différents : le nœud comprend les contrats et rémunérations forfaitaires, la prise en charge des cotisations et les centres de santé ; les honoraires comprennent une partie des forfaits. En 2025, les soins des généralistes en cabinet libéral de la DREES (11 445 M€, fiche 11, tableau 4) moins la prise en charge des cotisations (722 M€, tableau 1) donnent 10 723 M€, contre 10 558 M€ d’honoraires dans le jeu de l’Assurance Maladie (calcul : écart de 165 M€, 1,5 %). La part de chaque type de médecin n’est tirée de ce jeu que pour 2021 à 2023.',
+        methode: 'Honoraires des médecins généralistes libéraux publiés par l’Assurance Maladie (hors MEP + MEP, dépassements compris) moins le montant du bloc. Champs différents : le bloc comprend les contrats et rémunérations forfaitaires, la prise en charge des cotisations et les centres de santé ; les honoraires comprennent une partie des forfaits. En 2025, les soins des généralistes en cabinet libéral de la DREES (11 445 M€, fiche 11, tableau 4) moins la prise en charge des cotisations (722 M€, tableau 1) donnent 10 723 M€, contre 10 558 M€ d’honoraires dans le jeu de l’Assurance Maladie (calcul : écart de 165 M€, 1,5 %). La part de chaque type de médecin n’est tirée de ce jeu que pour 2021 à 2023.',
       });
     }),
   };
@@ -1511,7 +1511,7 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
       return enr({
         valeurs: { total_source: total, montant_noeud: noeud, ecart: r6(total - noeud) }, unite: 'Md€', annee: a, statut: 'calcule', source: CLINIQUES_DREES.source,
         reference: `${refCliniquesDrees(a)} Nœud : ${REF_DREES('p12000 « Soins hospitaliers privés »', 'f110, f120, f200, f300', String(a))}`, date_controle: DATE_FICHES,
-        methode: 'Chiffre d’affaires des cliniques privées à but lucratif (DREES, comptes des entreprises) moins le montant du nœud (soins hospitaliers privés de la CSBM, tous financeurs). Champs différents : la CSBM compte la consommation de soins en clinique, rémunérations des praticiens comprises (7,1 Md€ en 2025, fiche 9 des comptes de la santé, édition 2026, tableau 2, ligne « Ensemble ») ; le chiffre d’affaires des cliniques comprend des recettes hors soins (hébergement, redevances versées par les praticiens) et n’inclut pas ces rémunérations. L’écart n’est pas réparti entre les groupes.',
+        methode: 'Chiffre d’affaires des cliniques privées à but lucratif (DREES, comptes des entreprises) moins le montant du bloc (soins hospitaliers privés de la CSBM, tous financeurs). Champs différents : la CSBM compte la consommation de soins en clinique, rémunérations des praticiens comprises (7,1 Md€ en 2025, fiche 9 des comptes de la santé, édition 2026, tableau 2, ligne « Ensemble ») ; le chiffre d’affaires des cliniques comprend des recettes hors soins (hébergement, redevances versées par les praticiens) et n’inclut pas ces rémunérations. L’écart n’est pas réparti entre les groupes.',
       });
     }),
   };
@@ -1556,7 +1556,7 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
   }
 
   return {
-    description: "Lecture par organisme (lot 5). Montants des régimes d'assurance maladie obligatoire, des caisses, des familles d'organismes complémentaires, des catégories d'établissements, des spécialités médicales et des modes d'exercice des généralistes, chacun dans son champ d'origine nommé. Aucun de ces montants n'est la part « Sécurité sociale » ou « organismes complémentaires » de la CSBM : pour se rattacher à un nœud du diagramme, on en tire une part (clé de répartition, statut « calcule ») et l'écart de champ entre le total de la source et le montant du nœud est donné, jamais absorbé (champs ecart_champ). Fichier produit par outils/importer-organismes.mjs ; schéma décrit dans docs/architecture.md § 3.1 et § 3.4.",
+    description: "Lecture par organisme (lot 5). Montants des régimes d'assurance maladie obligatoire, des caisses, des familles d'organismes complémentaires, des catégories d'établissements, des spécialités médicales et des modes d'exercice des généralistes, chacun dans son champ d'origine nommé. Aucun de ces montants n'est la part « Sécurité sociale » ou « organismes complémentaires » de la CSBM : pour se rattacher à un bloc du diagramme, on en tire une part (clé de répartition, statut « calcule ») et l'écart de champ entre le total de la source et le montant du bloc est donné, jamais absorbé (champs ecart_champ). Fichier produit par outils/importer-organismes.mjs ; schéma décrit dans docs/architecture.md § 3.1 et § 3.4.",
     organismes,
     ensembles: [regimesMaladie, complementaires, hopitaux, medecinsSpecialistes, medecinsGeneralistes, groupesCliniques],
     lacunes: [

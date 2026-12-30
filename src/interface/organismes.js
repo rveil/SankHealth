@@ -31,7 +31,7 @@ const LIBELLES_OBJET = {
   comptes_oc_par_contrat: 'Comptes par type de contrat (DREES)', produits_assurance_maladie: 'Produits versés par l’assurance maladie (ATIH)',
   csbm_soins_hospitaliers_prives: 'Soins hospitaliers privés (CSBM)',
   soins_courants_ville: 'Soins courants en ville (comptes de la santé)',
-  produits_totaux_compte_financier: 'Produits totaux du compte financier (toutes activités)', honoraires_liberaux_assurance_maladie: 'Honoraires des libéraux (Assurance Maladie), autre champ que le nœud', chiffre_affaires_france: 'Chiffre d’affaires France publié par le groupe', chiffre_affaires_groupe: 'Chiffre d’affaires du groupe (Canada compris)', recettes_plaquette_chiffres_cles: 'Recettes de la plaquette « chiffres clés » (somme des catégories)',
+  produits_totaux_compte_financier: 'Produits totaux du compte financier (toutes activités)', honoraires_liberaux_assurance_maladie: 'Honoraires des libéraux (Assurance Maladie), autre champ que le bloc', chiffre_affaires_france: 'Chiffre d’affaires France publié par le groupe', chiffre_affaires_groupe: 'Chiffre d’affaires du groupe (Canada compris)', recettes_plaquette_chiffres_cles: 'Recettes de la plaquette « chiffres clés » (somme des catégories)',
 };
 const LIBELLES_CLES = {
   puma: 'Charges de droit commun (PUMa)', specifique: 'Prestations spécifiques', gestion: 'dont charges de gestion', ij_hors_csbm: 'dont indemnités journalières (IJ Amexa), hors CSBM', dotation: 'Dotation d’équilibrage reçue du régime général', cle: 'Clé de financement', prestations_cnam: 'Prestations sociales nettes de la Cnam (tous régimes intégrés)', dotations_prestations: 'Dotations d’équilibrage versées, part des prestations', total: 'Total', charges_cnam: 'Charges nettes de la Cnam',
@@ -69,7 +69,7 @@ const couleurNoeud = (modele, id) => {
 function Ecart({ e, groupe }) {
   const titre = LIBELLES_ECART[e.nom] || (groupe.ensemble ? groupe.ensemble.libelle : 'Total de la source');
   return html`<div class="ecart hf-ecart-champ" data-ecart=${e.nom}>
-    <strong>Écart de champ.</strong> ${titre} : ${md(e.total_source)} contre ${md(e.montant_noeud)} pour ${(groupe.ensemble && groupe.ensemble.comparaison) || 'le nœud'}, soit ${fmtEcart(e.ecart)}
+    <strong>Écart de champ.</strong> ${titre} : ${md(e.total_source)} contre ${md(e.montant_noeud)} pour ${(groupe.ensemble && groupe.ensemble.comparaison) || 'le bloc'}, soit ${fmtEcart(e.ecart)}
     ${pastille(e.statut)}. Cet écart n’est réparti entre aucun organisme.
     ${e.methode ? html`<details><summary>Méthode</summary><p class="hf-perspective-note">${e.methode}</p></details>` : null}
   </div>`;
@@ -84,12 +84,12 @@ function LigneOrganisme({ l, ouvrir, rang = 0 }) {
       ${l.recouvre ? html`<span class="champ-court">Recouvre des lignes déjà comptées : non ajouté à la somme.</span>` : null}
       ${l.detailDe ? html`<span class="champ-court">Détaille une ligne déjà comptée (« ${l.detailDe} ») : non ajouté à la somme.</span>` : null}
       ${l.absence ? html`<span class="champ-court absence">${l.absence[0].toUpperCase() + l.absence.slice(1)}.</span>` : null}
-      ${l.ecartChamp ? html`<span class="champ-court">Écart de champ : ${md(l.ecartChamp.total_source)} contre ${md(l.ecartChamp.montant_noeud)} pour le nœud (${fmtEcart(l.ecartChamp.ecart)}).</span>` : null}
+      ${l.ecartChamp ? html`<span class="champ-court">Écart de champ : ${md(l.ecartChamp.total_source)} contre ${md(l.ecartChamp.montant_noeud)} pour le bloc (${fmtEcart(l.ecartChamp.ecart)}).</span>` : null}
       ${l.note ? html`<details class="champ-court"><summary>Ce que contient ce montant</summary>${l.note}</details>` : null}
     </th>
     <td data-label="Montant dans son champ" class="hf-num">${l.montantChamp ? md(l.montantChamp.valeur) : '—'}</td>
     <td data-label="Part" class="hf-num">${l.part ? pct(l.part.valeur, 1) + (l.part.reportee ? ` (part ${l.part.annee})` : '') : '—'}</td>
-    <td data-label="Rapporté au nœud" class="hf-num">${l.montantRapporte ? md(l.montantRapporte.valeur) : '—'}</td>
+    <td data-label="Rapporté au bloc" class="hf-num">${l.montantRapporte ? md(l.montantRapporte.valeur) : '—'}</td>
     <td data-label="Statut">${l.statut ? pastille(l.statut) : '—'}</td>
   </tr>`;
 }
@@ -102,12 +102,12 @@ function Groupe({ g, dec, ouvrir, plusieurs }) {
     ${g.ensemble && g.ensemble.note ? html`<p class="hf-ensemble-note">${g.ensemble.note}</p>` : null}
     <table class="hf-organismes-table">
       <caption class="hf-invisible">Décomposition par organisme, ${dec.annee}${titre ? ' : ' + titre : ''}</caption>
-      <thead><tr><th scope="col">Organisme et champ de la mesure</th><th scope="col">Montant dans son champ</th><th scope="col">Part</th><th scope="col">Rapporté au nœud</th><th scope="col">Statut</th></tr></thead>
+      <thead><tr><th scope="col">Organisme et champ de la mesure</th><th scope="col">Montant dans son champ</th><th scope="col">Part</th><th scope="col">Rapporté au bloc</th><th scope="col">Statut</th></tr></thead>
       <tbody>${g.lignes.map((l, i) => html`<${LigneOrganisme} l=${l} ouvrir=${ouvrir} rang=${i} />`)}</tbody>
       <tfoot>
         ${sommeRapportee !== null ? html`<tr><th scope="row">Somme des montants rapportés</th><td></td><td></td><td class="hf-num">${md(sommeRapportee)}</td><td></td></tr>` : null}
-        <tr><th scope="row">Montant du nœud (CSBM ${dec.annee})</th><td></td><td></td><td class="hf-num">${nm ? md(nm.valeur) : '—'}</td><td>${nm ? pastille(nm.statut) : null}</td></tr>
-        ${g.ecartRepartition !== null && Math.abs(g.ecartRepartition) >= 0.0005 ? html`<tr class="ecart-repartition"><th scope="row">Écart de répartition (parts d’une autre année que le nœud)</th><td></td><td></td><td class="hf-num">${fmtEcart(g.ecartRepartition)}</td><td></td></tr>` : null}
+        <tr><th scope="row">Montant du bloc (CSBM ${dec.annee})</th><td></td><td></td><td class="hf-num">${nm ? md(nm.valeur) : '—'}</td><td>${nm ? pastille(nm.statut) : null}</td></tr>
+        ${g.ecartRepartition !== null && Math.abs(g.ecartRepartition) >= 0.0005 ? html`<tr class="ecart-repartition"><th scope="row">Écart de répartition (parts d’une autre année que le bloc)</th><td></td><td></td><td class="hf-num">${fmtEcart(g.ecartRepartition)}</td><td></td></tr>` : null}
       </tfoot>
     </table>
     ${g.ecartsChamp.map(e => html`<${Ecart} e=${e} groupe=${g} />`)}
@@ -119,7 +119,7 @@ export function ParOrganisme({ dec, app }) {
   const ouvrir = id => app.ouvrirEntite(PREFIXE_ORGANISME + id, { perimetre: 'csbm' });
   return html`<div class="hf-organismes">
     <div class="rubrique">Par organisme · ${dec.annee}</div>
-    <p class="hf-perspective-note hf-impression-masque">Décomposition établie sur le champ de la CSBM. Chaque montant est dans le champ de sa source, nommé sous le nom de l’organisme : ce n’est pas la part du nœud. La part (clé de répartition) le rapporte au montant du nœud ; sauf mention contraire, le montant rapporté est une estimation. Les champs ne coïncident pas : l’écart est affiché, jamais réparti.</p>
+    <p class="hf-perspective-note hf-impression-masque">Décomposition établie sur le champ de la CSBM. Chaque montant est dans le champ de sa source, nommé sous le nom de l’organisme : ce n’est pas la part du bloc. La part (clé de répartition) le rapporte au montant du bloc ; sauf mention contraire, le montant rapporté est une estimation. Les champs ne coïncident pas : l’écart est affiché, jamais réparti.</p>
     ${dec.groupes.map(g => html`<${Groupe} g=${g} dec=${dec} ouvrir=${ouvrir} plusieurs=${dec.groupes.length > 1} />`)}
   </div>`;
 }
@@ -142,19 +142,19 @@ export function BlocOrganisme({ o, app }) {
   const annees = o.annees;
   return html`<div class="hf-organisme">
     <div class="rubrique">Rattachement au diagramme</div>
-    <p class="texte">${o.noeuds.length > 1 ? 'Se rattache aux nœuds' : 'Se rattache au nœud'} ${o.noeuds.map((n, i) => html`${i ? ', ' : ''}<button type="button" class="hf-lien-organisme" onClick=${() => app.ouvrirEntite(n.entite, { perimetre: 'csbm' })}>« ${n.libelle} »</button>`)}${o.detail ? ` (${LIBELLES_DETAIL[o.detail] || o.detail})` : ''}. La lecture par organisme passe par les fiches : l’organisme n’est pas un nœud du diagramme${o.bloc ? '' : '.'}${o.bloc ? html`, mais sa part de la CSBM forme le bloc <button type="button" class="hf-lien-organisme" onClick=${() => app.ouvrirEntite(o.bloc.id)}>« ${o.bloc.libelle} »</button> de la colonne des financeurs.` : null}</p>
-    ${o.sansPart && !o.absence ? html`<p class="hf-perspective-note">Aucune part n’est calculée pour cet organisme : son montant reste dans son champ d’origine et ne se rapporte pas au nœud (il recouvre le champ de plusieurs lignes ou le dépasse).</p>` : null}
+    <p class="texte">${o.noeuds.length > 1 ? 'Se rattache aux blocs' : 'Se rattache au bloc'} ${o.noeuds.map((n, i) => html`${i ? ', ' : ''}<button type="button" class="hf-lien-organisme" onClick=${() => app.ouvrirEntite(n.entite, { perimetre: 'csbm' })}>« ${n.libelle} »</button>`)}${o.detail ? ` (${LIBELLES_DETAIL[o.detail] || o.detail})` : ''}. La lecture par organisme passe par les fiches : l’organisme n’est pas un bloc du diagramme${o.bloc ? '' : '.'}${o.bloc ? html`, mais sa part de la CSBM forme le bloc <button type="button" class="hf-lien-organisme" onClick=${() => app.ouvrirEntite(o.bloc.id)}>« ${o.bloc.libelle} »</button> de la colonne des financeurs.` : null}</p>
+    ${o.sansPart && !o.absence ? html`<p class="hf-perspective-note">Aucune part n’est calculée pour cet organisme : son montant reste dans son champ d’origine et ne se rapporte pas au bloc (il recouvre le champ de plusieurs lignes ou le dépasse).</p>` : null}
     ${o.absence ? html`<p class="ecart"><strong>${o.absence[0].toUpperCase() + o.absence.slice(1)}.</strong> Aucun montant n’est inventé : ce que les sources lues ne donnent pas reste sans chiffre.</p>` : null}
     ${!o.absence && !o.mesures.length && !annees.some(a => a.montantChamp) && annees.some(a => a.part) ? html`<p class="hf-perspective-note">La source ne publie que le poids de l’organisme dans le champ nommé ci-dessus : aucun montant en milliards d’euros n’est donné par elle, et aucun n’est inventé.</p>` : null}
     ${annees.some(a => a.montantChamp || a.part) ? html`<div class="rubrique">Par année</div>
     <table class="hf-organismes-table hf-organisme-annees">
       <caption class="hf-invisible">Montants et parts par année</caption>
-      <thead><tr><th scope="col">Année</th><th scope="col">Montant dans son champ</th><th scope="col">Part</th><th scope="col">Rapporté au nœud</th><th scope="col">Statut</th></tr></thead>
+      <thead><tr><th scope="col">Année</th><th scope="col">Montant dans son champ</th><th scope="col">Part</th><th scope="col">Rapporté au bloc</th><th scope="col">Statut</th></tr></thead>
       <tbody>${annees.map(a => html`<tr class=${a.annee === o.anneeCourante ? 'courante' : ''}>
         <th scope="row">${a.annee}</th>
         <td data-label="Montant dans son champ" class="hf-num">${a.montantChamp ? md(a.montantChamp.valeur) : '—'}</td>
         <td data-label="Part" class="hf-num">${a.part ? pct(a.part.valeur, 1) + (a.part.reportee ? ` (part ${a.part.annee})` : '') : '—'}</td>
-        <td data-label="Rapporté au nœud" class="hf-num">${a.rapportes.length ? a.rapportes.map(r => html`<span class="rapporte">${o.noeuds.length > 1 ? r.libelle + ' : ' : ''}${md(r.valeur)}</span>`) : '—'}</td>
+        <td data-label="Rapporté au bloc" class="hf-num">${a.rapportes.length ? a.rapportes.map(r => html`<span class="rapporte">${o.noeuds.length > 1 ? r.libelle + ' : ' : ''}${md(r.valeur)}</span>`) : '—'}</td>
         <td data-label="Statut">${a.statut ? pastille(a.statut) : '—'}</td>
       </tr>`)}</tbody>
     </table>
@@ -163,7 +163,7 @@ export function BlocOrganisme({ o, app }) {
         <span class="hf-num">${fmtEcart(o.evolution.md)}${o.evolution.pct != null ? ' (' + pctEcart(o.evolution.pct) + ')' : ''}</span>, dans son champ, en euros courants ${pastille('calcule')}</dd></div></dl>
     </div>` : null}` : null}
     ${o.mesures.length ? html`<div class="rubrique">Détail · ${o.anneeCourante}</div>${o.mesures.map(m => html`<${Valeurs} m=${m} />`)}` : null}
-    ${o.ecartChamp ? html`<div class="ecart hf-ecart-champ" data-ecart="organisme"><strong>Écart de champ.</strong> ${md(o.ecartChamp.total_source)} dans le champ de l’organisme contre ${md(o.ecartChamp.montant_noeud)} pour le nœud, soit ${fmtEcart(o.ecartChamp.ecart)} ${pastille(o.ecartChamp.statut)}. Cet écart n’est pas réparti.
+    ${o.ecartChamp ? html`<div class="ecart hf-ecart-champ" data-ecart="organisme"><strong>Écart de champ.</strong> ${md(o.ecartChamp.total_source)} dans le champ de l’organisme contre ${md(o.ecartChamp.montant_noeud)} pour le bloc, soit ${fmtEcart(o.ecartChamp.ecart)} ${pastille(o.ecartChamp.statut)}. Cet écart n’est pas réparti.
       ${o.ecartChamp.methode ? html`<details><summary>Méthode</summary><p class="hf-perspective-note">${o.ecartChamp.methode}</p></details>` : null}</div>` : null}
   </div>`;
 }
@@ -205,7 +205,7 @@ export function contenuFicheOrganisme(app, idEntite) {
     statut: l0.statut, controle: l0.controle,
     montant: l0.montantChamp ? md(l0.montantChamp.valeur) : '—',
     montantLibelle: `Montant · ${org.champ_court} · ${anneeCourante}`,
-    fourchette: null, part, partLibelle: org.type === 'organisme_complementaire' && org.detail_de ? `Part de la famille « ${(donnees.organismes.organismes.find(x => x.id === org.detail_de) || {}).libelle || org.detail_de} »` : `Part du nœud « ${noeuds[0].libelle} »`,
+    fourchette: null, part, partLibelle: org.type === 'organisme_complementaire' && org.detail_de ? `Part de la famille « ${(donnees.organismes.organismes.find(x => x.id === org.detail_de) || {}).libelle || org.detail_de} »` : `Part du bloc « ${noeuds[0].libelle} »`,
     ecarts: null, flux: [], fluxTitre: '', perspective: null, effectifs,
     couleur: couleurNoeud(modele, org.noeud_detail || org.noeuds[0]) || 'var(--accent)',
     sources: sources.map(s => ({ id: s, ...donnees.sources.sources[s] })).filter(s => s.libelle),

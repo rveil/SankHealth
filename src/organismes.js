@@ -160,8 +160,8 @@ function ligne(donnees, organisme, noeud, annee, detail, nm, bloc) {
     rapporte = {
       valeur: arrondi(part.valeur * base * fraction), unite: 'Md€', statut: prov.statut, controle: prov.controle,
       methode: memeChamp
-        ? 'Part de l’organisme dans le champ de la CSBM × montant du nœud : même champ que le nœud.'
-        : 'Part (clé de répartition) × montant du nœud : hypothèse que la structure observée dans le champ de la source vaut pour le champ du nœud.',
+        ? 'Part de l’organisme dans le champ de la CSBM × montant du bloc : même champ que le bloc.'
+        : 'Part (clé de répartition) × montant du bloc : hypothèse que la structure observée dans le champ de la source vaut pour le champ du bloc.',
       ...(fraction !== 1 ? { fraction } : {}),
     };
   }

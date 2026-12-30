@@ -154,7 +154,7 @@ export function creerNiveaux(donnees, M) {
       // règles « postes » et « montants » : le reste se lit financeur par financeur
       financement: direct(g) ? Object.fromEntries(Object.keys(fp).map(f => [f, Math.max(0, fp[f] - gardes.reduce((s, m) => s + (m.financement[f] || 0), 0))])) : null,
       prov: combiner(...liste.map(m => m.prov)),
-      methode: `Reste de l’offreur : son montant moins celui des membres détaillés${regroupes.length ? ` (dont ${regroupes.length} membre${regroupes.length > 1 ? 's' : ''} regroupé${regroupes.length > 1 ? 's' : ''} ici, au-delà de ${MAX_NOEUDS} nœuds)` : ''}.`,
+      methode: `Reste de l’offreur : son montant moins celui des membres détaillés${regroupes.length ? ` (dont ${regroupes.length} membre${regroupes.length > 1 ? 's' : ''} regroupé${regroupes.length > 1 ? 's' : ''} ici, au-delà de ${MAX_NOEUDS} blocs)` : ''}.`,
     } : null;
     // financement propre des membres (version 0.57.0, médecins : src/secteurs.js) :
     // { id: { financement, methode } } par financeur détaillé, dont la somme

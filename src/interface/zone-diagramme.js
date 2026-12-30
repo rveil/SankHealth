@@ -129,7 +129,7 @@ export function BandeauComparaison({ app }) {
     <strong>Comparaison ${app.comparaison.annee} → ${app.anneeVue()}</strong> : ${fmt(app.graph.total)} contre ${fmt(app.comparaison.total.ref)}${app.comparaison.total.pct != null ? html` (<span class="hf-num">${fmtEcart(app.comparaison.total.ecart)}, ${pctEcart(app.comparaison.total.pct)}</span>)` : null}
     <button type="button" class="hf-lien hf-limites-bouton" aria-expanded=${S.limitesComparaison ? 'true' : 'false'} aria-controls="hf-comparaison-limites"
       onClick=${() => app.setState({ limitesComparaison: !S.limitesComparaison })}>Limites <span aria-hidden="true">${S.limitesComparaison ? '▾' : '▸'}</span></button>
-    <span class=${'hf-comparaison-limites' + (S.limitesComparaison ? ' ouvert' : '')} id="hf-comparaison-limites">${k ? html` entre constats\u00a0; <span data-ondam-constant="">à périmètre constant (taux officiels de la Commission des comptes)\u00a0: <span class="hf-num">${pctEcart(k.pct)}</span> <span class=${'hf-statut ' + k.prov.statut}>${LIBELLES_STATUT[k.prov.statut]}</span></span>` : null} ; écart de chaque nœud entre parenthèses, dans le tableau des flux, la fiche et l’export CSV.
+    <span class=${'hf-comparaison-limites' + (S.limitesComparaison ? ' ouvert' : '')} id="hf-comparaison-limites">${k ? html` entre constats\u00a0; <span data-ondam-constant="">à périmètre constant (taux officiels de la Commission des comptes)\u00a0: <span class="hf-num">${pctEcart(k.pct)}</span> <span class=${'hf-statut ' + k.prov.statut}>${LIBELLES_STATUT[k.prov.statut]}</span></span>` : null} ; écart de chaque bloc entre parenthèses, dans le tableau des flux, la fiche et l’export CSV.
     <span class="hf-statut calcule">Calculé</span> ${pathos ? `Écarts en euros courants (sans correction de l’inflation) entre ${app.comparaison.annee} et ${app.anneeVue()}, série d’une même version de la cartographie des pathologies.` : S.perimetre === 'etablissements' ? `Écarts en euros courants entre ${app.comparaison.annee} et ${app.anneeVue()}, série des comptes de la santé (DREES). La structure du secteur ex-DG est estimée d’après des sources qui changent d’une année à l’autre (celle de 2022 est la moyenne de 2021 et de 2023) : une petite variation d’une activité ou d’un mode peut en venir.` : limitesComparaison(M, D, app.comparaison, S.year)}</span>
     <div class="hf-legende-ecart" role="group" aria-label=${`Couleur des flux : écart de croissance annuelle avec ${app.comparaison.reference.nom.le}, depuis ${app.comparaison.annee}`}>
       <${EchelleEcart} app=${app} />
@@ -333,7 +333,7 @@ function ContenuLegende({ app }) {
       <span class="elements">
         <span class="element"><span class="hf-statut officiel">${LIBELLES_STATUT.officiel}</span><span class="hf-legende-expl"> ${STATUTS_DEF.officiel}</span></span>
         <span class="element"><span class="hf-statut calcule">${LIBELLES_STATUT.calcule}</span><span class="hf-legende-expl"> ${STATUTS_DEF.calcule}</span></span>
-        <span class="element"><span class="hachures"></span><span class="hf-statut estime">${LIBELLES_STATUT.estime}</span><span class="hf-legende-expl"> ${STATUTS_DEF.estime} (nœud hachuré)</span></span>
+        <span class="element"><span class="hachures"></span><span class="hf-statut estime">${LIBELLES_STATUT.estime}</span><span class="hf-legende-expl"> ${STATUTS_DEF.estime} (bloc hachuré)</span></span>
         <span class="element"><span class="hf-statut controle">Non contrôlé</span><span class="hf-legende-expl"> pas encore confronté à sa source</span></span>
       </span>
     </div>
@@ -346,7 +346,7 @@ function ContenuLegende({ app }) {
       <span class="elements">${c ? html`
         <span class="element">croissance annuelle moyenne de chaque flux depuis ${c.annee}, comparée ${type === 'inflation' ? `à l’inflation (${pctEcart(c.reference.pct)} sur la période)` : `à celle ${c.reference.nom.de}${c.reference.nom.filtres ? ' (' + c.reference.nom.filtres + ')' : ''} (${pctEcart(c.reference.pct)} sur la période)`}</span>
         <span class="element hf-element-echelle"><${EchelleEcart} app=${app} /></span>`
-        : html`<span class="element">${mode ? avecSigles(mode.desc) : 'couleur des nœuds'}</span>`}</span>
+        : html`<span class="element">${mode ? avecSigles(mode.desc) : 'couleur des blocs'}</span>`}</span>
     </div>
     ${legende.sections.map(sec => html`<div class="section" key=${sec.id}>
       <span class="section-titre">${sec.titre}${NB}:</span>

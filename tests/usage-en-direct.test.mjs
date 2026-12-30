@@ -347,7 +347,7 @@ test('clavier, tableau des flux, exports, présentation, légende', { skip: SAUT
         return t.getBoundingClientRect().height;
       });
       const avant = await taillePolice();
-      assert.match(await page.locator('.hf-aide').textContent(), /P\s:\smode présentation/);
+      assert.match(await page.locator('.hf-aide').textContent(), /P\s:\splein écran/);
       await page.keyboard.press('p');
       await page.waitForFunction(() => document.querySelector('.hf-root').classList.contains('presentation'));
       assert.ok(!(await page.locator('.hf-entete').isVisible()), 'en-tête masqué');
@@ -717,7 +717,7 @@ test('page d’arrivée : un seul écran, volet replié, étiquettes, menu, lég
       await page.getByRole('button', { name: /^Aide/ }).click();
       const fenetre = page.getByRole('dialog');
       await fenetre.waitFor();
-      assert.match(await fenetre.textContent(), /Molette ou deux doigts.*mode présentation/s);
+      assert.match(await fenetre.textContent(), /Molette ou deux doigts.*plein écran/s);
       await page.keyboard.press('Escape');
       await fenetre.waitFor({ state: 'detached' });
     });

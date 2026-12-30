@@ -23,7 +23,7 @@ import { rechercherQuestions } from '../questions.js';
 import { lireSeuil, fluxAuDessus } from '../filtre-montant.js';
 
 // Aide au survol du champ « Lister les flux d'au moins … Md€ » (version 0.58.0).
-const AIDE_SEUIL = 'Liste les flux qui atteignent ce montant : le diagramme et les montants des nœuds ne changent pas.';
+const AIDE_SEUIL = 'Liste les flux qui atteignent ce montant : le diagramme et les montants des blocs ne changent pas.';
 
 // Arbres de l'onglet « Arborescences » (version 0.59.0), dans l'ordre des
 // puces : colonnes du diagramme (colonne: true), puis arbres de l'index.
@@ -314,7 +314,7 @@ export class Explorer extends Component {
             aria-label="Lister les flux d’au moins (Md€)" title=${AIDE_SEUIL} aria-describedby="hf-seuil-aide" aria-invalid=${this.state.seuil && seuil == null ? 'true' : 'false'}
             onInput=${ev => { clearTimeout(this.minuterie); this.setState({ seuil: ev.target.value }); }} />
           <span id="hf-seuil-unite" class="hf-seuil-unite" title=${AIDE_SEUIL}>Md€</span>
-          <span id="hf-seuil-aide" class="hf-perspective-note">${this.state.seuil && seuil == null ? 'Saisissez un nombre, par exemple 10 ou 2,5.' : `Année ${S.year}, périmètre ${M.PERIMETRES[S.perimetre].libelle} ; le diagramme et les montants des nœuds ne changent pas.`}</span>
+          <span id="hf-seuil-aide" class="hf-perspective-note">${this.state.seuil && seuil == null ? 'Saisissez un nombre, par exemple 10 ou 2,5.' : `Année ${S.year}, périmètre ${M.PERIMETRES[S.perimetre].libelle} ; le diagramme et les montants des blocs ne changent pas.`}</span>
         </div>` : null}
       </div>
       <div class="corps" id="hf-explorer-panneau" role="tabpanel" aria-labelledby=${'hf-onglet-' + onglet} tabindex="-1"

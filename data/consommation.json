@@ -859,7 +859,7 @@
             "membres": ["msp"],
             "libelle": "ACI des maisons de santé, rémunération au titre de l’exercice",
             "champ": "Montant de l’accord conventionnel interprofessionnel dû à l’ensemble des maisons de santé sous contrat (SISA) au titre de l’exercice, versé en partie l’année même (avance) et pour le solde l’année suivante ; toutes professions des structures, tous régimes. L’exercice 2025, versé en 2026, n’est pas publié : il est estimé par la dernière croissance annuelle publiée.",
-            "ecart": "Depuis la version 0.35.0 (version prudente), le nœud « Maisons de santé » ne porte que la part de l’accord comptée dans la consommation de soins : sa part de la ligne que la DREES rattache aux médecins, plus au plus l’écart inexpliqué de leur ligne « ROSP et contrats ». Le reste de l’accord dû au titre de l’exercice est vraisemblablement hors des soins de la CSBM (coordination, projets de santé) ; où la DREES le compte est une question posée (page « Écarts et incohérences »).",
+            "ecart": "Depuis la version 0.35.0 (version prudente), le bloc « Maisons de santé » ne porte que la part de l’accord comptée dans la consommation de soins : sa part de la ligne que la DREES rattache aux médecins, plus au plus l’écart inexpliqué de leur ligne « ROSP et contrats ». Le reste de l’accord dû au titre de l’exercice est vraisemblablement hors des soins de la CSBM (coordination, projets de santé) ; où la DREES le compte est une question posée (page « Écarts et incohérences »).",
             "valeurs": [
               {
                 "valeur": 0.046635,
@@ -941,8 +941,8 @@
             "id": "fir_msp",
             "membres": ["msp"],
             "libelle": "Maisons de santé : FIR (ARS), hors ACI",
-            "champ": "Crédits du fonds d’intervention régional accordés aux maisons de santé par les agences régionales de santé (déclaration du ministre en réponse à une question parlementaire). Le FIR est un sous-objectif de l’ONDAM, financé pour l’essentiel par l’Assurance Maladie ; ces crédits s’ajoutent à l’accord conventionnel interprofessionnel (ACI), hors du nœud.",
-            "ecart": "Hors du nœud et hors du diagramme : repère seulement.",
+            "champ": "Crédits du fonds d’intervention régional accordés aux maisons de santé par les agences régionales de santé (déclaration du ministre en réponse à une question parlementaire). Le FIR est un sous-objectif de l’ONDAM, financé pour l’essentiel par l’Assurance Maladie ; ces crédits s’ajoutent à l’accord conventionnel interprofessionnel (ACI), hors du bloc.",
+            "ecart": "Hors du bloc et hors du diagramme : repère seulement.",
             "valeurs": [
               {
                 "valeur": 0.027,
@@ -960,7 +960,7 @@
             "membres": ["cpts"],
             "libelle": "ACI des CPTS, rémunération au titre de l’exercice",
             "champ": "Montant de l’accord conventionnel interprofessionnel des CPTS (fonctionnement et missions, parts fixe et variable) rattaché à l’exercice : Open DAMIR, nature 1927, par année de soins, tous régimes. Les paiements d’un exercice s’étalent sur plusieurs années (avance, puis soldes) : l’exercice 2024 manque encore des soldes traités en 2026 (minorant), l’exercice 2025 est estimé. La Cour des comptes (2022) et le Sénat (2023) donnent des montants de contrôle.",
-            "ecart": "Depuis la version 0.35.0 (version prudente), le nœud « CPTS » ne porte que la part de l’accord comptée dans la consommation de soins (voir la méthode du montant). Les CPTS financent des projets à destination des professionnels (coordination, formation, structuration du territoire), non des soins ; l’IGAS relève en outre qu’elles accumulent une trésorerie importante (en moyenne 223 k€ de disponibilités et 52 k€ de placements par CPTS répondante en 2025 ; rapport n° 2026-037R, p. 34). Le reste de l’accord dû au titre de l’exercice est donc vraisemblablement hors des soins de la CSBM ; où la DREES le compte est une question posée (page « Écarts et incohérences »).",
+            "ecart": "Depuis la version 0.35.0 (version prudente), le bloc « CPTS » ne porte que la part de l’accord comptée dans la consommation de soins (voir la méthode du montant). Les CPTS financent des projets à destination des professionnels (coordination, formation, structuration du territoire), non des soins ; l’IGAS relève en outre qu’elles accumulent une trésorerie importante (en moyenne 223 k€ de disponibilités et 52 k€ de placements par CPTS répondante en 2025 ; rapport n° 2026-037R, p. 34). Le reste de l’accord dû au titre de l’exercice est donc vraisemblablement hors des soins de la CSBM ; où la DREES le compte est une question posée (page « Écarts et incohérences »).",
             "valeurs": [
               {
                 "valeur": 0.1058,
@@ -1091,8 +1091,8 @@
             "id": "fir_cpts",
             "membres": ["cpts"],
             "libelle": "CPTS : FIR (ARS), hors ACI",
-            "champ": "Crédits du fonds d’intervention régional attribués par les agences régionales de santé aux CPTS : amorçage des projets avant (ou après) la signature de l’accord et financements thématiques (accès aux soins, prévention). Le FIR est un sous-objectif de l’ONDAM, financé pour l’essentiel par l’Assurance Maladie ; ces crédits s’ajoutent à l’accord conventionnel interprofessionnel (ACI), hors du nœud. Les financements des structures d’appui aux CPTS (inter-CPTS, fédérations régionales) n’y sont pas.",
-            "ecart": "Hors du nœud et hors du diagramme : repère seulement.",
+            "champ": "Crédits du fonds d’intervention régional attribués par les agences régionales de santé aux CPTS : amorçage des projets avant (ou après) la signature de l’accord et financements thématiques (accès aux soins, prévention). Le FIR est un sous-objectif de l’ONDAM, financé pour l’essentiel par l’Assurance Maladie ; ces crédits s’ajoutent à l’accord conventionnel interprofessionnel (ACI), hors du bloc. Les financements des structures d’appui aux CPTS (inter-CPTS, fédérations régionales) n’y sont pas.",
+            "ecart": "Hors du bloc et hors du diagramme : repère seulement.",
             "valeurs": [
               {
                 "valeur": 0.0141,
@@ -1256,7 +1256,7 @@
             "membres": ["cds_medicaux"],
             "libelle": "Rémunération forfaitaire des centres médicaux et polyvalents",
             "champ": "Part des centres médicaux et polyvalents dans la rémunération de l’accord national (rapport « Charges et produits » : au titre de 2023) ou « rémunérations forfaitaires collectives » de ces centres (Cour des comptes).",
-            "ecart": "Comprise dans le montant du nœud, qui ajoute les actes des praticiens et les autres forfaits. Les deux sources ne coïncident pas (voir les montants ci-dessus) : exercice et champ diffèrent ; la fourchette du nœud en tient compte.",
+            "ecart": "Comprise dans le montant du bloc, qui ajoute les actes des praticiens et les autres forfaits. Les deux sources ne coïncident pas (voir les montants ci-dessus) : exercice et champ diffèrent ; la fourchette du bloc en tient compte.",
             "valeurs": [
               {
                 "valeur": 0.057,
@@ -1293,7 +1293,7 @@
             "membres": ["cds_dentaires"],
             "libelle": "Rémunération forfaitaire des centres dentaires",
             "champ": "Part des centres dentaires dans la rémunération de l’accord national, au titre de 2023.",
-            "ecart": "Comprise dans le montant du nœud, qui ajoute les actes des chirurgiens-dentistes salariés.",
+            "ecart": "Comprise dans le montant du bloc, qui ajoute les actes des chirurgiens-dentistes salariés.",
             "valeurs": [
               {
                 "valeur": 0.025,
@@ -1311,7 +1311,7 @@
             "membres": ["cds_infirmiers"],
             "libelle": "Rémunération forfaitaire des centres infirmiers",
             "champ": "Part des centres infirmiers dans la rémunération de l’accord national, au titre de 2023.",
-            "ecart": "Comprise dans le montant du nœud, qui ajoute les actes des infirmiers salariés.",
+            "ecart": "Comprise dans le montant du bloc, qui ajoute les actes des infirmiers salariés.",
             "valeurs": [
               {
                 "valeur": 0.011,
@@ -5846,7 +5846,7 @@
     ]
   },
   "volume_prix": {
-    "description": "Partage volume/prix de la DREES (édition 2026) : taux de croissance annuels de la valeur, du volume et du prix, et indices chaînés, pour les postes qui correspondent à un nœud du diagramme. « correspondances » relie chaque poste à ses nœuds ; « champ » vaut « identique » quand le montant du nœud est celui du poste, sinon dit en quoi le nœud n’en est qu’une part.",
+    "description": "Partage volume/prix de la DREES (édition 2026) : taux de croissance annuels de la valeur, du volume et du prix, et indices chaînés, pour les postes qui correspondent à un bloc du diagramme. « correspondances » relie chaque poste à ses blocs ; « champ » vaut « identique » quand le montant du bloc est celui du poste, sinon dit en quoi le bloc n’en est qu’une part.",
     "correspondances": [
       {
         "poste": "p00000",
@@ -5886,32 +5886,32 @@
       {
         "poste": "p11000",
         "noeuds": ["agg_es_pub", "chu_chr", "ch", "agg_espic", "espic"],
-        "champ": "Le poste de la DREES réunit les soins des hôpitaux publics et ceux des ESPIC ; ce nœud n’en est qu’une part, dont le partage est estimé (voir « Poids des hôpitaux publics »)."
+        "champ": "Le poste de la DREES réunit les soins des hôpitaux publics et ceux des ESPIC ; ce bloc n’en est qu’une part, dont le partage est estimé (voir « Poids des hôpitaux publics »)."
       },
       {
         "poste": "p21411_p21110",
         "noeuds": ["mg"],
-        "champ": "Le poste de la DREES réunit l’exercice libéral et les centres de santé ; depuis la version 0.31.0, la part des centres de santé et des structures d’exercice coordonné est retirée de ce nœud."
+        "champ": "Le poste de la DREES réunit l’exercice libéral et les centres de santé ; depuis la version 0.31.0, la part des centres de santé et des structures d’exercice coordonné est retirée de ce bloc."
       },
       {
         "poste": "p21431_p21210",
         "noeuds": ["ide"],
-        "champ": "Le poste de la DREES réunit l’exercice libéral et les centres de santé ; depuis la version 0.31.0, la part des centres de santé et des structures d’exercice coordonné est retirée de ce nœud."
+        "champ": "Le poste de la DREES réunit l’exercice libéral et les centres de santé ; depuis la version 0.31.0, la part des centres de santé et des structures d’exercice coordonné est retirée de ce bloc."
       },
       {
         "poste": "p21432_p21220",
         "noeuds": ["mk"],
-        "champ": "Le poste de la DREES réunit l’exercice libéral et les centres de santé ; depuis la version 0.31.0, la part des centres de santé et des structures d’exercice coordonné est retirée de ce nœud."
+        "champ": "Le poste de la DREES réunit l’exercice libéral et les centres de santé ; depuis la version 0.31.0, la part des centres de santé et des structures d’exercice coordonné est retirée de ce bloc."
       },
       {
         "poste": "p21413_p21130",
         "noeuds": ["sage_femmes"],
-        "champ": "Le poste de la DREES réunit l’exercice libéral et les centres de santé ; depuis la version 0.31.0, la part des centres de santé et des structures d’exercice coordonné est retirée de ce nœud."
+        "champ": "Le poste de la DREES réunit l’exercice libéral et les centres de santé ; depuis la version 0.31.0, la part des centres de santé et des structures d’exercice coordonné est retirée de ce bloc."
       },
       {
         "poste": "p22100",
         "noeuds": ["labos", "agg_biologie"],
-        "champ": "Le poste de la DREES comprend les analyses des centres de santé ; depuis la version 0.31.0, la part des centres de santé est retirée de ce nœud."
+        "champ": "Le poste de la DREES comprend les analyses des centres de santé ; depuis la version 0.31.0, la part des centres de santé est retirée de ce bloc."
       }
     ],
     "postes": [

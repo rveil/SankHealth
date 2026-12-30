@@ -15,6 +15,9 @@ La documentation destinée aux lecteurs est dans le site lui-même, et non rép�
 - [`sources-et-methodes.html`](sources-et-methodes.html) : registre des sources (source initiale de chaque chiffre et sources qui le vérifient), méthodes, valeurs estimées et non contrôlées, construite à partir des données ;
 - [`limites.html`](limites.html) : limites connues de la version (choix de méthode, limites structurelles), lues dans `data/textes.json` ;
 - [`ecarts.html`](ecarts.html) : écarts inexpliqués, écarts à vérifier et données non disponibles en ligne, lus dans `data/ecarts.json` ;
+- [`cartographie.html`](cartographie.html) : pour chaque source, son producteur et les emplacements du site où elle sert ;
+- [`glossaire.html`](glossaire.html) : sigles, termes du financement et vocabulaire de l'outil ;
+- [`plan-du-site.html`](plan-du-site.html) : ce que contient le site et où le trouver ;
 - [`versions.html`](versions.html) : journal des versions, lu dans `JOURNAL.md` ;
 - [`a-propos.html`](a-propos.html) : auteur, manière de citer, contact, composants tiers, vie privée.
 
@@ -50,4 +53,4 @@ Les tests dans un navigateur s'exécutent si Playwright est installé ; sinon il
 
 ## Contact
 
-Ouvrir une « issue » sur ce dépôt.
+Page [`retours.html`](retours.html) du site, qui prépare un courriel, ou « issue » sur ce dépôt.

@@ -133,7 +133,7 @@ summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
 /* ---- Impression ---- */
 @media print {
   @page { size: A4; margin: 15mm 16mm; }
-  body { background: #fff; font-size: 10.5pt; line-height: 1.4; color: #000; }
+  body { background: #fff; font-size: 10pt; line-height: 1.35; color: #000; }
   .doc-nav, .doc-retour, .evitement, .essayer, .sommaire { display: none; }
   .doc-entete, .doc-pied { background: none; border: 0; }
   .doc-entete { position: static; }

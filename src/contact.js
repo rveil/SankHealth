@@ -93,7 +93,7 @@ export function decrireVue(recherche) {
   const perimetre = p.get('perimetre');
   morceaux.push(perimetre ? perimetre.toUpperCase() : 'CSBM');
   if (p.get('annee')) morceaux.push(p.get('annee'));
-  if (p.get('entite')) morceaux.push('nœud ' + p.get('entite'));
+  if (p.get('entite')) morceaux.push('bloc ' + p.get('entite'));
   if (p.get('comparer')) morceaux.push('comparé à ' + p.get('comparer'));
   return morceaux.join(' · ');
 }

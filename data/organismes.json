@@ -1,5 +1,5 @@
 {
-  "description": "Lecture par organisme (lot 5). Montants des régimes d'assurance maladie obligatoire, des caisses, des familles d'organismes complémentaires, des catégories d'établissements, des spécialités médicales et des modes d'exercice des généralistes, chacun dans son champ d'origine nommé. Aucun de ces montants n'est la part « Sécurité sociale » ou « organismes complémentaires » de la CSBM : pour se rattacher à un nœud du diagramme, on en tire une part (clé de répartition, statut « calcule ») et l'écart de champ entre le total de la source et le montant du nœud est donné, jamais absorbé (champs ecart_champ). Fichier produit par outils/importer-organismes.mjs ; schéma décrit dans docs/architecture.md § 3.1 et § 3.4.",
+  "description": "Lecture par organisme (lot 5). Montants des régimes d'assurance maladie obligatoire, des caisses, des familles d'organismes complémentaires, des catégories d'établissements, des spécialités médicales et des modes d'exercice des généralistes, chacun dans son champ d'origine nommé. Aucun de ces montants n'est la part « Sécurité sociale » ou « organismes complémentaires » de la CSBM : pour se rattacher à un bloc du diagramme, on en tire une part (clé de répartition, statut « calcule ») et l'écart de champ entre le total de la source et le montant du bloc est donné, jamais absorbé (champs ecart_champ). Fichier produit par outils/importer-organismes.mjs ; schéma décrit dans docs/architecture.md § 3.1 et § 3.4.",
   "organismes": [
     {
       "id": "regime_general",
@@ -7350,7 +7350,7 @@
           "source": "ameli_honoraires",
           "reference": "Assurance Maladie, jeu de données « Professionnels de santé libéraux : montants des honoraires par territoire (département, région) » (data.ameli.fr, identifiant « honoraires »), lignes « France entière » (région 99, département 999), année 2021, ligne « Médecins généralistes (hors médecins à expertise particulière - MEP) », colonnes « hono_sans_depassement_totaux » et « depassements_totaux » (euros, convertis en Md€). Extrait conservé dans sources/assurance-maladie-honoraires/honoraires-france-medecins-extrait.csv.",
           "date_controle": "2026-12-07",
-          "note": "Honoraires des médecins généralistes libéraux (dépassements compris) publiés par l’Assurance Maladie : champ différent de celui du nœud (soins courants en ville de la DREES, avec contrats et prise en charge des cotisations, centres de santé compris). Les comptes de la santé ne publient la décomposition par type de médecin généraliste qu’à partir de 2024."
+          "note": "Honoraires des médecins généralistes libéraux (dépassements compris) publiés par l’Assurance Maladie : champ différent de celui du bloc (soins courants en ville de la DREES, avec contrats et prise en charge des cotisations, centres de santé compris). Les comptes de la santé ne publient la décomposition par type de médecin généraliste qu’à partir de 2024."
         },
         {
           "objet": "honoraires_liberaux_assurance_maladie",
@@ -7361,7 +7361,7 @@
           "source": "ameli_honoraires",
           "reference": "Assurance Maladie, jeu de données « Professionnels de santé libéraux : montants des honoraires par territoire (département, région) » (data.ameli.fr, identifiant « honoraires »), lignes « France entière » (région 99, département 999), année 2022, ligne « Médecins généralistes (hors médecins à expertise particulière - MEP) », colonnes « hono_sans_depassement_totaux » et « depassements_totaux » (euros, convertis en Md€). Extrait conservé dans sources/assurance-maladie-honoraires/honoraires-france-medecins-extrait.csv.",
           "date_controle": "2026-12-07",
-          "note": "Honoraires des médecins généralistes libéraux (dépassements compris) publiés par l’Assurance Maladie : champ différent de celui du nœud (soins courants en ville de la DREES, avec contrats et prise en charge des cotisations, centres de santé compris). Les comptes de la santé ne publient la décomposition par type de médecin généraliste qu’à partir de 2024."
+          "note": "Honoraires des médecins généralistes libéraux (dépassements compris) publiés par l’Assurance Maladie : champ différent de celui du bloc (soins courants en ville de la DREES, avec contrats et prise en charge des cotisations, centres de santé compris). Les comptes de la santé ne publient la décomposition par type de médecin généraliste qu’à partir de 2024."
         },
         {
           "objet": "honoraires_liberaux_assurance_maladie",
@@ -7372,7 +7372,7 @@
           "source": "ameli_honoraires",
           "reference": "Assurance Maladie, jeu de données « Professionnels de santé libéraux : montants des honoraires par territoire (département, région) » (data.ameli.fr, identifiant « honoraires »), lignes « France entière » (région 99, département 999), année 2023, ligne « Médecins généralistes (hors médecins à expertise particulière - MEP) », colonnes « hono_sans_depassement_totaux » et « depassements_totaux » (euros, convertis en Md€). Extrait conservé dans sources/assurance-maladie-honoraires/honoraires-france-medecins-extrait.csv.",
           "date_controle": "2026-12-07",
-          "note": "Honoraires des médecins généralistes libéraux (dépassements compris) publiés par l’Assurance Maladie : champ différent de celui du nœud (soins courants en ville de la DREES, avec contrats et prise en charge des cotisations, centres de santé compris). Les comptes de la santé ne publient la décomposition par type de médecin généraliste qu’à partir de 2024."
+          "note": "Honoraires des médecins généralistes libéraux (dépassements compris) publiés par l’Assurance Maladie : champ différent de celui du bloc (soins courants en ville de la DREES, avec contrats et prise en charge des cotisations, centres de santé compris). Les comptes de la santé ne publient la décomposition par type de médecin généraliste qu’à partir de 2024."
         },
         {
           "objet": "soins_courants_ville",
@@ -7407,7 +7407,7 @@
           "date_controle": "2026-12-07",
           "meme_champ": false,
           "champ_court": "honoraires des généralistes libéraux, dépassements compris (Assurance Maladie)",
-          "methode": "Honoraires du type de médecin (sans dépassement + dépassements) ÷ honoraires de l’ensemble des médecins généralistes libéraux (hors MEP + MEP), 2021, Assurance Maladie : 91,9 %. Champ différent de celui du nœud : la part est appliquée aux soins de médecins généralistes de la CSBM (hypothèse : la répartition des honoraires des libéraux vaut pour les soins courants en ville, contrats, cotisations et centres de santé compris). Rupture en 2024 : à partir de cette année, la part vient des comptes de la santé (MEP : 5,4 % des soins en 2024, contre 6,5 % des honoraires dans le jeu de l’Assurance Maladie la même année)."
+          "methode": "Honoraires du type de médecin (sans dépassement + dépassements) ÷ honoraires de l’ensemble des médecins généralistes libéraux (hors MEP + MEP), 2021, Assurance Maladie : 91,9 %. Champ différent de celui du bloc : la part est appliquée aux soins de médecins généralistes de la CSBM (hypothèse : la répartition des honoraires des libéraux vaut pour les soins courants en ville, contrats, cotisations et centres de santé compris). Rupture en 2024 : à partir de cette année, la part vient des comptes de la santé (MEP : 5,4 % des soins en 2024, contre 6,5 % des honoraires dans le jeu de l’Assurance Maladie la même année)."
         },
         {
           "valeur": 0.924732,
@@ -7419,7 +7419,7 @@
           "date_controle": "2026-12-07",
           "meme_champ": false,
           "champ_court": "honoraires des généralistes libéraux, dépassements compris (Assurance Maladie)",
-          "methode": "Honoraires du type de médecin (sans dépassement + dépassements) ÷ honoraires de l’ensemble des médecins généralistes libéraux (hors MEP + MEP), 2022, Assurance Maladie : 92,5 %. Champ différent de celui du nœud : la part est appliquée aux soins de médecins généralistes de la CSBM (hypothèse : la répartition des honoraires des libéraux vaut pour les soins courants en ville, contrats, cotisations et centres de santé compris). Rupture en 2024 : à partir de cette année, la part vient des comptes de la santé (MEP : 5,4 % des soins en 2024, contre 6,5 % des honoraires dans le jeu de l’Assurance Maladie la même année)."
+          "methode": "Honoraires du type de médecin (sans dépassement + dépassements) ÷ honoraires de l’ensemble des médecins généralistes libéraux (hors MEP + MEP), 2022, Assurance Maladie : 92,5 %. Champ différent de celui du bloc : la part est appliquée aux soins de médecins généralistes de la CSBM (hypothèse : la répartition des honoraires des libéraux vaut pour les soins courants en ville, contrats, cotisations et centres de santé compris). Rupture en 2024 : à partir de cette année, la part vient des comptes de la santé (MEP : 5,4 % des soins en 2024, contre 6,5 % des honoraires dans le jeu de l’Assurance Maladie la même année)."
         },
         {
           "valeur": 0.930424,
@@ -7431,7 +7431,7 @@
           "date_controle": "2026-12-07",
           "meme_champ": false,
           "champ_court": "honoraires des généralistes libéraux, dépassements compris (Assurance Maladie)",
-          "methode": "Honoraires du type de médecin (sans dépassement + dépassements) ÷ honoraires de l’ensemble des médecins généralistes libéraux (hors MEP + MEP), 2023, Assurance Maladie : 93,0 %. Champ différent de celui du nœud : la part est appliquée aux soins de médecins généralistes de la CSBM (hypothèse : la répartition des honoraires des libéraux vaut pour les soins courants en ville, contrats, cotisations et centres de santé compris). Rupture en 2024 : à partir de cette année, la part vient des comptes de la santé (MEP : 5,4 % des soins en 2024, contre 6,5 % des honoraires dans le jeu de l’Assurance Maladie la même année)."
+          "methode": "Honoraires du type de médecin (sans dépassement + dépassements) ÷ honoraires de l’ensemble des médecins généralistes libéraux (hors MEP + MEP), 2023, Assurance Maladie : 93,0 %. Champ différent de celui du bloc : la part est appliquée aux soins de médecins généralistes de la CSBM (hypothèse : la répartition des honoraires des libéraux vaut pour les soins courants en ville, contrats, cotisations et centres de santé compris). Rupture en 2024 : à partir de cette année, la part vient des comptes de la santé (MEP : 5,4 % des soins en 2024, contre 6,5 % des honoraires dans le jeu de l’Assurance Maladie la même année)."
         },
         {
           "valeur": 0.945848,
@@ -7475,7 +7475,7 @@
           "source": "ameli_honoraires",
           "reference": "Assurance Maladie, jeu de données « Professionnels de santé libéraux : montants des honoraires par territoire (département, région) » (data.ameli.fr, identifiant « honoraires »), lignes « France entière » (région 99, département 999), année 2021, ligne « Médecins généralistes à expertise particulière (MEP) », colonnes « hono_sans_depassement_totaux » et « depassements_totaux » (euros, convertis en Md€). Extrait conservé dans sources/assurance-maladie-honoraires/honoraires-france-medecins-extrait.csv.",
           "date_controle": "2026-12-07",
-          "note": "Honoraires des médecins généralistes libéraux (dépassements compris) publiés par l’Assurance Maladie : champ différent de celui du nœud (soins courants en ville de la DREES, avec contrats et prise en charge des cotisations, centres de santé compris). Les comptes de la santé ne publient la décomposition par type de médecin généraliste qu’à partir de 2024."
+          "note": "Honoraires des médecins généralistes libéraux (dépassements compris) publiés par l’Assurance Maladie : champ différent de celui du bloc (soins courants en ville de la DREES, avec contrats et prise en charge des cotisations, centres de santé compris). Les comptes de la santé ne publient la décomposition par type de médecin généraliste qu’à partir de 2024."
         },
         {
           "objet": "honoraires_liberaux_assurance_maladie",
@@ -7486,7 +7486,7 @@
           "source": "ameli_honoraires",
           "reference": "Assurance Maladie, jeu de données « Professionnels de santé libéraux : montants des honoraires par territoire (département, région) » (data.ameli.fr, identifiant « honoraires »), lignes « France entière » (région 99, département 999), année 2022, ligne « Médecins généralistes à expertise particulière (MEP) », colonnes « hono_sans_depassement_totaux » et « depassements_totaux » (euros, convertis en Md€). Extrait conservé dans sources/assurance-maladie-honoraires/honoraires-france-medecins-extrait.csv.",
           "date_controle": "2026-12-07",
-          "note": "Honoraires des médecins généralistes libéraux (dépassements compris) publiés par l’Assurance Maladie : champ différent de celui du nœud (soins courants en ville de la DREES, avec contrats et prise en charge des cotisations, centres de santé compris). Les comptes de la santé ne publient la décomposition par type de médecin généraliste qu’à partir de 2024."
+          "note": "Honoraires des médecins généralistes libéraux (dépassements compris) publiés par l’Assurance Maladie : champ différent de celui du bloc (soins courants en ville de la DREES, avec contrats et prise en charge des cotisations, centres de santé compris). Les comptes de la santé ne publient la décomposition par type de médecin généraliste qu’à partir de 2024."
         },
         {
           "objet": "honoraires_liberaux_assurance_maladie",
@@ -7497,7 +7497,7 @@
           "source": "ameli_honoraires",
           "reference": "Assurance Maladie, jeu de données « Professionnels de santé libéraux : montants des honoraires par territoire (département, région) » (data.ameli.fr, identifiant « honoraires »), lignes « France entière » (région 99, département 999), année 2023, ligne « Médecins généralistes à expertise particulière (MEP) », colonnes « hono_sans_depassement_totaux » et « depassements_totaux » (euros, convertis en Md€). Extrait conservé dans sources/assurance-maladie-honoraires/honoraires-france-medecins-extrait.csv.",
           "date_controle": "2026-12-07",
-          "note": "Honoraires des médecins généralistes libéraux (dépassements compris) publiés par l’Assurance Maladie : champ différent de celui du nœud (soins courants en ville de la DREES, avec contrats et prise en charge des cotisations, centres de santé compris). Les comptes de la santé ne publient la décomposition par type de médecin généraliste qu’à partir de 2024."
+          "note": "Honoraires des médecins généralistes libéraux (dépassements compris) publiés par l’Assurance Maladie : champ différent de celui du bloc (soins courants en ville de la DREES, avec contrats et prise en charge des cotisations, centres de santé compris). Les comptes de la santé ne publient la décomposition par type de médecin généraliste qu’à partir de 2024."
         },
         {
           "objet": "soins_courants_ville",
@@ -7532,7 +7532,7 @@
           "date_controle": "2026-12-07",
           "meme_champ": false,
           "champ_court": "honoraires des généralistes libéraux, dépassements compris (Assurance Maladie)",
-          "methode": "Honoraires du type de médecin (sans dépassement + dépassements) ÷ honoraires de l’ensemble des médecins généralistes libéraux (hors MEP + MEP), 2021, Assurance Maladie : 8,1 %. Champ différent de celui du nœud : la part est appliquée aux soins de médecins généralistes de la CSBM (hypothèse : la répartition des honoraires des libéraux vaut pour les soins courants en ville, contrats, cotisations et centres de santé compris). Rupture en 2024 : à partir de cette année, la part vient des comptes de la santé (MEP : 5,4 % des soins en 2024, contre 6,5 % des honoraires dans le jeu de l’Assurance Maladie la même année)."
+          "methode": "Honoraires du type de médecin (sans dépassement + dépassements) ÷ honoraires de l’ensemble des médecins généralistes libéraux (hors MEP + MEP), 2021, Assurance Maladie : 8,1 %. Champ différent de celui du bloc : la part est appliquée aux soins de médecins généralistes de la CSBM (hypothèse : la répartition des honoraires des libéraux vaut pour les soins courants en ville, contrats, cotisations et centres de santé compris). Rupture en 2024 : à partir de cette année, la part vient des comptes de la santé (MEP : 5,4 % des soins en 2024, contre 6,5 % des honoraires dans le jeu de l’Assurance Maladie la même année)."
         },
         {
           "valeur": 0.075268,
@@ -7544,7 +7544,7 @@
           "date_controle": "2026-12-07",
           "meme_champ": false,
           "champ_court": "honoraires des généralistes libéraux, dépassements compris (Assurance Maladie)",
-          "methode": "Honoraires du type de médecin (sans dépassement + dépassements) ÷ honoraires de l’ensemble des médecins généralistes libéraux (hors MEP + MEP), 2022, Assurance Maladie : 7,5 %. Champ différent de celui du nœud : la part est appliquée aux soins de médecins généralistes de la CSBM (hypothèse : la répartition des honoraires des libéraux vaut pour les soins courants en ville, contrats, cotisations et centres de santé compris). Rupture en 2024 : à partir de cette année, la part vient des comptes de la santé (MEP : 5,4 % des soins en 2024, contre 6,5 % des honoraires dans le jeu de l’Assurance Maladie la même année)."
+          "methode": "Honoraires du type de médecin (sans dépassement + dépassements) ÷ honoraires de l’ensemble des médecins généralistes libéraux (hors MEP + MEP), 2022, Assurance Maladie : 7,5 %. Champ différent de celui du bloc : la part est appliquée aux soins de médecins généralistes de la CSBM (hypothèse : la répartition des honoraires des libéraux vaut pour les soins courants en ville, contrats, cotisations et centres de santé compris). Rupture en 2024 : à partir de cette année, la part vient des comptes de la santé (MEP : 5,4 % des soins en 2024, contre 6,5 % des honoraires dans le jeu de l’Assurance Maladie la même année)."
         },
         {
           "valeur": 0.069576,
@@ -7556,7 +7556,7 @@
           "date_controle": "2026-12-07",
           "meme_champ": false,
           "champ_court": "honoraires des généralistes libéraux, dépassements compris (Assurance Maladie)",
-          "methode": "Honoraires du type de médecin (sans dépassement + dépassements) ÷ honoraires de l’ensemble des médecins généralistes libéraux (hors MEP + MEP), 2023, Assurance Maladie : 7,0 %. Champ différent de celui du nœud : la part est appliquée aux soins de médecins généralistes de la CSBM (hypothèse : la répartition des honoraires des libéraux vaut pour les soins courants en ville, contrats, cotisations et centres de santé compris). Rupture en 2024 : à partir de cette année, la part vient des comptes de la santé (MEP : 5,4 % des soins en 2024, contre 6,5 % des honoraires dans le jeu de l’Assurance Maladie la même année)."
+          "methode": "Honoraires du type de médecin (sans dépassement + dépassements) ÷ honoraires de l’ensemble des médecins généralistes libéraux (hors MEP + MEP), 2023, Assurance Maladie : 7,0 %. Champ différent de celui du bloc : la part est appliquée aux soins de médecins généralistes de la CSBM (hypothèse : la répartition des honoraires des libéraux vaut pour les soins courants en ville, contrats, cotisations et centres de santé compris). Rupture en 2024 : à partir de cette année, la part vient des comptes de la santé (MEP : 5,4 % des soins en 2024, contre 6,5 % des honoraires dans le jeu de l’Assurance Maladie la même année)."
         },
         {
           "valeur": 0.054152,
@@ -7990,7 +7990,7 @@
       "libelle": "Organismes complémentaires",
       "noeuds": ["amc"],
       "membres": ["mutuelles", "institutions_prevoyance", "entreprises_assurance"],
-      "champ": "Prestations des organismes complémentaires (f200) sur la CSBM, comptes de la santé de la DREES : même champ que le nœud « Organismes complémentaires » du diagramme.",
+      "champ": "Prestations des organismes complémentaires (f200) sur la CSBM, comptes de la santé de la DREES : même champ que le bloc « Organismes complémentaires » du diagramme.",
       "total_source": {
         "par_annee": {
           "2021": {"total": 28.065734},
@@ -8020,7 +8020,7 @@
         "source": "drees_cns",
         "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p00000, financeurs f200, f210, f220, f230 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
         "date_controle": "2026-12-06",
-        "methode": "Même source et même champ que le nœud : pas d’écart de champ. La somme des trois familles est comparée au total des organismes complémentaires publié (écart nul à l’arrondi près)."
+        "methode": "Même source et même champ que le bloc : pas d’écart de champ. La somme des trois familles est comparée au total des organismes complémentaires publié (écart nul à l’arrondi près)."
       },
       "comptes_oc": {
         "par_annee": {
@@ -8276,7 +8276,7 @@
         "spec_anesthesie",
         "imagerie"
       ],
-      "champ": "Soins courants de médecins spécialistes en ville hors imagerie (fiche 12 de la DREES, tableau 1) et imagerie du poste p22200 de la CSBM : même source que le nœud (comptes de la santé, édition 2026), tous financeurs.",
+      "champ": "Soins courants de médecins spécialistes en ville hors imagerie (fiche 12 de la DREES, tableau 1) et imagerie du poste p22200 de la CSBM : même source que le bloc (comptes de la santé, édition 2026), tous financeurs.",
       "total_source": [
         {
           "valeurs": {"soins_specialistes_hors_imagerie": 9.526},
@@ -8289,7 +8289,7 @@
           "verifications": [
             {
               "source": "drees_cns",
-              "controle": "Avec l’imagerie (p22200), égal au montant du nœud à l’arrondi près."
+              "controle": "Avec l’imagerie (p22200), égal au montant du bloc à l’arrondi près."
             },
             {
               "source": "ameli_honoraires",
@@ -8308,7 +8308,7 @@
           "verifications": [
             {
               "source": "drees_cns",
-              "controle": "Avec l’imagerie (p22200), égal au montant du nœud à l’arrondi près."
+              "controle": "Avec l’imagerie (p22200), égal au montant du bloc à l’arrondi près."
             },
             {
               "source": "ameli_honoraires",
@@ -8327,7 +8327,7 @@
           "verifications": [
             {
               "source": "drees_cns",
-              "controle": "Avec l’imagerie (p22200), égal au montant du nœud à l’arrondi près."
+              "controle": "Avec l’imagerie (p22200), égal au montant du bloc à l’arrondi près."
             },
             {
               "source": "ameli_honoraires",
@@ -8346,7 +8346,7 @@
           "verifications": [
             {
               "source": "drees_cns",
-              "controle": "Avec l’imagerie (p22200), égal au montant du nœud à l’arrondi près."
+              "controle": "Avec l’imagerie (p22200), égal au montant du bloc à l’arrondi près."
             },
             {
               "source": "ameli_honoraires",
@@ -8365,7 +8365,7 @@
           "verifications": [
             {
               "source": "drees_cns",
-              "controle": "Avec l’imagerie (p22200), égal au montant du nœud à l’arrondi près."
+              "controle": "Avec l’imagerie (p22200), égal au montant du bloc à l’arrondi près."
             },
             {
               "source": "ameli_honoraires",
@@ -8381,9 +8381,9 @@
           "annee": 2021,
           "statut": "calcule",
           "source": "drees_cns2026_f12",
-          "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes », tableau 1 « Consommation de soins courants de médecins spécialistes en ville (hors médecins généralistes) », ligne « Soins des médecins spécialistes (en millions d’euros) », p. 1 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt. Imagerie et nœud : data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p21120_p21412 et p22200, financeurs f110, f120, f200, f300 ; années 2021. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+          "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes », tableau 1 « Consommation de soins courants de médecins spécialistes en ville (hors médecins généralistes) », ligne « Soins des médecins spécialistes (en millions d’euros) », p. 1 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt. Imagerie et bloc : data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p21120_p21412 et p22200, financeurs f110, f120, f200, f300 ; années 2021. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
           "date_controle": "2026-12-07",
-          "methode": "Soins de médecins spécialistes hors imagerie (fiche 12, tableau 1, arrondis au million d’euros) + imagerie (CSBM, p22200) moins montant du nœud (somme des postes p21120_p21412 et p22200 de la CSBM). Même source et même champ : l’écart est un écart d’arrondi."
+          "methode": "Soins de médecins spécialistes hors imagerie (fiche 12, tableau 1, arrondis au million d’euros) + imagerie (CSBM, p22200) moins montant du bloc (somme des postes p21120_p21412 et p22200 de la CSBM). Même source et même champ : l’écart est un écart d’arrondi."
         },
         {
           "valeurs": {"total_source": 14.86163, "montant_noeud": 14.86196, "ecart": -0.00033},
@@ -8391,9 +8391,9 @@
           "annee": 2022,
           "statut": "calcule",
           "source": "drees_cns2026_f12",
-          "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes », tableau 1 « Consommation de soins courants de médecins spécialistes en ville (hors médecins généralistes) », ligne « Soins des médecins spécialistes (en millions d’euros) », p. 1 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt. Imagerie et nœud : data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p21120_p21412 et p22200, financeurs f110, f120, f200, f300 ; années 2022. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+          "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes », tableau 1 « Consommation de soins courants de médecins spécialistes en ville (hors médecins généralistes) », ligne « Soins des médecins spécialistes (en millions d’euros) », p. 1 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt. Imagerie et bloc : data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p21120_p21412 et p22200, financeurs f110, f120, f200, f300 ; années 2022. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
           "date_controle": "2026-12-07",
-          "methode": "Soins de médecins spécialistes hors imagerie (fiche 12, tableau 1, arrondis au million d’euros) + imagerie (CSBM, p22200) moins montant du nœud (somme des postes p21120_p21412 et p22200 de la CSBM). Même source et même champ : l’écart est un écart d’arrondi."
+          "methode": "Soins de médecins spécialistes hors imagerie (fiche 12, tableau 1, arrondis au million d’euros) + imagerie (CSBM, p22200) moins montant du bloc (somme des postes p21120_p21412 et p22200 de la CSBM). Même source et même champ : l’écart est un écart d’arrondi."
         },
         {
           "valeurs": {"total_source": 15.796141, "montant_noeud": 15.796052, "ecart": 0.000089},
@@ -8401,9 +8401,9 @@
           "annee": 2023,
           "statut": "calcule",
           "source": "drees_cns2026_f12",
-          "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes », tableau 1 « Consommation de soins courants de médecins spécialistes en ville (hors médecins généralistes) », ligne « Soins des médecins spécialistes (en millions d’euros) », p. 1 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt. Imagerie et nœud : data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p21120_p21412 et p22200, financeurs f110, f120, f200, f300 ; années 2023. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+          "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes », tableau 1 « Consommation de soins courants de médecins spécialistes en ville (hors médecins généralistes) », ligne « Soins des médecins spécialistes (en millions d’euros) », p. 1 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt. Imagerie et bloc : data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p21120_p21412 et p22200, financeurs f110, f120, f200, f300 ; années 2023. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
           "date_controle": "2026-12-07",
-          "methode": "Soins de médecins spécialistes hors imagerie (fiche 12, tableau 1, arrondis au million d’euros) + imagerie (CSBM, p22200) moins montant du nœud (somme des postes p21120_p21412 et p22200 de la CSBM). Même source et même champ : l’écart est un écart d’arrondi."
+          "methode": "Soins de médecins spécialistes hors imagerie (fiche 12, tableau 1, arrondis au million d’euros) + imagerie (CSBM, p22200) moins montant du bloc (somme des postes p21120_p21412 et p22200 de la CSBM). Même source et même champ : l’écart est un écart d’arrondi."
         },
         {
           "valeurs": {"total_source": 16.783173, "montant_noeud": 16.783366, "ecart": -0.000193},
@@ -8411,9 +8411,9 @@
           "annee": 2024,
           "statut": "calcule",
           "source": "drees_cns2026_f12",
-          "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes », tableau 1 « Consommation de soins courants de médecins spécialistes en ville (hors médecins généralistes) », ligne « Soins des médecins spécialistes (en millions d’euros) », p. 1 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt. Imagerie et nœud : data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p21120_p21412 et p22200, financeurs f110, f120, f200, f300 ; années 2024. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+          "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes », tableau 1 « Consommation de soins courants de médecins spécialistes en ville (hors médecins généralistes) », ligne « Soins des médecins spécialistes (en millions d’euros) », p. 1 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt. Imagerie et bloc : data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p21120_p21412 et p22200, financeurs f110, f120, f200, f300 ; années 2024. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
           "date_controle": "2026-12-07",
-          "methode": "Soins de médecins spécialistes hors imagerie (fiche 12, tableau 1, arrondis au million d’euros) + imagerie (CSBM, p22200) moins montant du nœud (somme des postes p21120_p21412 et p22200 de la CSBM). Même source et même champ : l’écart est un écart d’arrondi."
+          "methode": "Soins de médecins spécialistes hors imagerie (fiche 12, tableau 1, arrondis au million d’euros) + imagerie (CSBM, p22200) moins montant du bloc (somme des postes p21120_p21412 et p22200 de la CSBM). Même source et même champ : l’écart est un écart d’arrondi."
         },
         {
           "valeurs": {"total_source": 17.545126, "montant_noeud": 17.545163, "ecart": -0.000037},
@@ -8421,9 +8421,9 @@
           "annee": 2025,
           "statut": "calcule",
           "source": "drees_cns2026_f12",
-          "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes », tableau 1 « Consommation de soins courants de médecins spécialistes en ville (hors médecins généralistes) », ligne « Soins des médecins spécialistes (en millions d’euros) », p. 1 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt. Imagerie et nœud : data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p21120_p21412 et p22200, financeurs f110, f120, f200, f300 ; années 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+          "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes », tableau 1 « Consommation de soins courants de médecins spécialistes en ville (hors médecins généralistes) », ligne « Soins des médecins spécialistes (en millions d’euros) », p. 1 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt. Imagerie et bloc : data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p21120_p21412 et p22200, financeurs f110, f120, f200, f300 ; années 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
           "date_controle": "2026-12-07",
-          "methode": "Soins de médecins spécialistes hors imagerie (fiche 12, tableau 1, arrondis au million d’euros) + imagerie (CSBM, p22200) moins montant du nœud (somme des postes p21120_p21412 et p22200 de la CSBM). Même source et même champ : l’écart est un écart d’arrondi."
+          "methode": "Soins de médecins spécialistes hors imagerie (fiche 12, tableau 1, arrondis au million d’euros) + imagerie (CSBM, p22200) moins montant du bloc (somme des postes p21120_p21412 et p22200 de la CSBM). Même source et même champ : l’écart est un écart d’arrondi."
         }
       ],
       "raccord_editions": [
@@ -8525,7 +8525,7 @@
           "source": "ameli_honoraires",
           "reference": "Assurance Maladie, jeu de données « Professionnels de santé libéraux : montants des honoraires par territoire (département, région) » (data.ameli.fr, identifiant « honoraires »), lignes « France entière » (région 99, département 999), année 2021, ligne « Ensemble des médecins spécialistes (hors généralistes) », colonnes « hono_sans_depassement_totaux » et « depassements_totaux » (euros, convertis en Md€). Extrait conservé dans sources/assurance-maladie-honoraires/honoraires-france-medecins-extrait.csv. Nœud : data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p21120_p21412 et p22200, financeurs f110, f120, f200, f300 ; années 2021. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
           "date_controle": "2026-12-07",
-          "methode": "Honoraires (sans dépassement + dépassements) de l’ensemble des médecins spécialistes libéraux publiés par l’Assurance Maladie, moins le montant du nœud. Champs différents : les honoraires comprennent l’activité en clinique (comptée dans « Cliniques et autres privés aux tarifs privés » par la CSBM), les radiologues, médecins nucléaires, pathologistes et stomatologues ; ils excluent les centres de santé, les contrats non versés comme honoraires et la prise en charge des cotisations. Non repris dans les parts : voir le rapprochement de 2025."
+          "methode": "Honoraires (sans dépassement + dépassements) de l’ensemble des médecins spécialistes libéraux publiés par l’Assurance Maladie, moins le montant du bloc. Champs différents : les honoraires comprennent l’activité en clinique (comptée dans « Cliniques et autres privés aux tarifs privés » par la CSBM), les radiologues, médecins nucléaires, pathologistes et stomatologues ; ils excluent les centres de santé, les contrats non versés comme honoraires et la prise en charge des cotisations. Non repris dans les parts : voir le rapprochement de 2025."
         },
         {
           "valeurs": {"total_source": 18.126465, "montant_noeud": 14.86196, "ecart": 3.264505},
@@ -8535,7 +8535,7 @@
           "source": "ameli_honoraires",
           "reference": "Assurance Maladie, jeu de données « Professionnels de santé libéraux : montants des honoraires par territoire (département, région) » (data.ameli.fr, identifiant « honoraires »), lignes « France entière » (région 99, département 999), année 2022, ligne « Ensemble des médecins spécialistes (hors généralistes) », colonnes « hono_sans_depassement_totaux » et « depassements_totaux » (euros, convertis en Md€). Extrait conservé dans sources/assurance-maladie-honoraires/honoraires-france-medecins-extrait.csv. Nœud : data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p21120_p21412 et p22200, financeurs f110, f120, f200, f300 ; années 2022. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
           "date_controle": "2026-12-07",
-          "methode": "Honoraires (sans dépassement + dépassements) de l’ensemble des médecins spécialistes libéraux publiés par l’Assurance Maladie, moins le montant du nœud. Champs différents : les honoraires comprennent l’activité en clinique (comptée dans « Cliniques et autres privés aux tarifs privés » par la CSBM), les radiologues, médecins nucléaires, pathologistes et stomatologues ; ils excluent les centres de santé, les contrats non versés comme honoraires et la prise en charge des cotisations. Non repris dans les parts : voir le rapprochement de 2025."
+          "methode": "Honoraires (sans dépassement + dépassements) de l’ensemble des médecins spécialistes libéraux publiés par l’Assurance Maladie, moins le montant du bloc. Champs différents : les honoraires comprennent l’activité en clinique (comptée dans « Cliniques et autres privés aux tarifs privés » par la CSBM), les radiologues, médecins nucléaires, pathologistes et stomatologues ; ils excluent les centres de santé, les contrats non versés comme honoraires et la prise en charge des cotisations. Non repris dans les parts : voir le rapprochement de 2025."
         },
         {
           "valeurs": {"total_source": 19.398369, "montant_noeud": 15.796052, "ecart": 3.602317},
@@ -8545,7 +8545,7 @@
           "source": "ameli_honoraires",
           "reference": "Assurance Maladie, jeu de données « Professionnels de santé libéraux : montants des honoraires par territoire (département, région) » (data.ameli.fr, identifiant « honoraires »), lignes « France entière » (région 99, département 999), année 2023, ligne « Ensemble des médecins spécialistes (hors généralistes) », colonnes « hono_sans_depassement_totaux » et « depassements_totaux » (euros, convertis en Md€). Extrait conservé dans sources/assurance-maladie-honoraires/honoraires-france-medecins-extrait.csv. Nœud : data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p21120_p21412 et p22200, financeurs f110, f120, f200, f300 ; années 2023. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
           "date_controle": "2026-12-07",
-          "methode": "Honoraires (sans dépassement + dépassements) de l’ensemble des médecins spécialistes libéraux publiés par l’Assurance Maladie, moins le montant du nœud. Champs différents : les honoraires comprennent l’activité en clinique (comptée dans « Cliniques et autres privés aux tarifs privés » par la CSBM), les radiologues, médecins nucléaires, pathologistes et stomatologues ; ils excluent les centres de santé, les contrats non versés comme honoraires et la prise en charge des cotisations. Non repris dans les parts : voir le rapprochement de 2025."
+          "methode": "Honoraires (sans dépassement + dépassements) de l’ensemble des médecins spécialistes libéraux publiés par l’Assurance Maladie, moins le montant du bloc. Champs différents : les honoraires comprennent l’activité en clinique (comptée dans « Cliniques et autres privés aux tarifs privés » par la CSBM), les radiologues, médecins nucléaires, pathologistes et stomatologues ; ils excluent les centres de santé, les contrats non versés comme honoraires et la prise en charge des cotisations. Non repris dans les parts : voir le rapprochement de 2025."
         },
         {
           "valeurs": {"total_source": 20.456141, "montant_noeud": 16.783366, "ecart": 3.672775},
@@ -8555,7 +8555,7 @@
           "source": "ameli_honoraires",
           "reference": "Assurance Maladie, jeu de données « Professionnels de santé libéraux : montants des honoraires par territoire (département, région) » (data.ameli.fr, identifiant « honoraires »), lignes « France entière » (région 99, département 999), année 2024, ligne « Ensemble des médecins spécialistes (hors généralistes) », colonnes « hono_sans_depassement_totaux » et « depassements_totaux » (euros, convertis en Md€). Extrait conservé dans sources/assurance-maladie-honoraires/honoraires-france-medecins-extrait.csv. Nœud : data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p21120_p21412 et p22200, financeurs f110, f120, f200, f300 ; années 2024. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
           "date_controle": "2026-12-07",
-          "methode": "Honoraires (sans dépassement + dépassements) de l’ensemble des médecins spécialistes libéraux publiés par l’Assurance Maladie, moins le montant du nœud. Champs différents : les honoraires comprennent l’activité en clinique (comptée dans « Cliniques et autres privés aux tarifs privés » par la CSBM), les radiologues, médecins nucléaires, pathologistes et stomatologues ; ils excluent les centres de santé, les contrats non versés comme honoraires et la prise en charge des cotisations. Non repris dans les parts : voir le rapprochement de 2025."
+          "methode": "Honoraires (sans dépassement + dépassements) de l’ensemble des médecins spécialistes libéraux publiés par l’Assurance Maladie, moins le montant du bloc. Champs différents : les honoraires comprennent l’activité en clinique (comptée dans « Cliniques et autres privés aux tarifs privés » par la CSBM), les radiologues, médecins nucléaires, pathologistes et stomatologues ; ils excluent les centres de santé, les contrats non versés comme honoraires et la prise en charge des cotisations. Non repris dans les parts : voir le rapprochement de 2025."
         },
         {
           "valeurs": {"total_source": 21.512448, "montant_noeud": 17.545163, "ecart": 3.967285},
@@ -8565,7 +8565,7 @@
           "source": "ameli_honoraires",
           "reference": "Assurance Maladie, jeu de données « Professionnels de santé libéraux : montants des honoraires par territoire (département, région) » (data.ameli.fr, identifiant « honoraires »), lignes « France entière » (région 99, département 999), année 2025, ligne « Ensemble des médecins spécialistes (hors généralistes) », colonnes « hono_sans_depassement_totaux » et « depassements_totaux » (euros, convertis en Md€). Extrait conservé dans sources/assurance-maladie-honoraires/honoraires-france-medecins-extrait.csv. Nœud : data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p21120_p21412 et p22200, financeurs f110, f120, f200, f300 ; années 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
           "date_controle": "2026-12-07",
-          "methode": "Honoraires (sans dépassement + dépassements) de l’ensemble des médecins spécialistes libéraux publiés par l’Assurance Maladie, moins le montant du nœud. Champs différents : les honoraires comprennent l’activité en clinique (comptée dans « Cliniques et autres privés aux tarifs privés » par la CSBM), les radiologues, médecins nucléaires, pathologistes et stomatologues ; ils excluent les centres de santé, les contrats non versés comme honoraires et la prise en charge des cotisations. Non repris dans les parts : voir le rapprochement de 2025."
+          "methode": "Honoraires (sans dépassement + dépassements) de l’ensemble des médecins spécialistes libéraux publiés par l’Assurance Maladie, moins le montant du bloc. Champs différents : les honoraires comprennent l’activité en clinique (comptée dans « Cliniques et autres privés aux tarifs privés » par la CSBM), les radiologues, médecins nucléaires, pathologistes et stomatologues ; ils excluent les centres de santé, les contrats non versés comme honoraires et la prise en charge des cotisations. Non repris dans les parts : voir le rapprochement de 2025."
         }
       ],
       "rapprochement_assurance_maladie": {
@@ -8615,7 +8615,7 @@
           "verifications": [
             {
               "source": "drees_cns",
-              "controle": "Rapproché du montant du nœud (édition 2026) : révision entre éditions, non analysée (voir « Écarts et incohérences »)."
+              "controle": "Rapproché du montant du bloc (édition 2026) : révision entre éditions, non analysée (voir « Écarts et incohérences »)."
             }
           ]
         },
@@ -8628,7 +8628,7 @@
           "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 11 « Les soins des médecins généralistes », tableau 4 « Décomposition des soins courants par type de médecin généraliste en 2025 », colonne « Total en ville », ligne « Médecins généralistes », p. 4 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2026-fiche11-extrait.txt.",
           "date_controle": "2026-12-07",
           "verifications": [
-            {"source": "drees_cns", "controle": "Égal au montant du nœud à l’arrondi près."}
+            {"source": "drees_cns", "controle": "Égal au montant du bloc à l’arrondi près."}
           ]
         }
       ],
@@ -8641,7 +8641,7 @@
           "source": "drees_cns2025_f04",
           "reference": "DREES, Les dépenses de santé en 2024 (édition 2025), fiche 4 « Les soins des médecins généralistes », tableau 4 « Décomposition des soins courants en cabinet libéral par type de médecin généraliste en 2024 », colonne « Total en ville », ligne « Médecins généralistes », p. 5 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2025-fiche04-extrait.txt. Nœud : data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p21110_p21411, financeurs f110, f120, f200, f300 ; années 2024. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
           "date_controle": "2026-12-07",
-          "methode": "Total de la source (édition 2025 des comptes de la santé) moins montant du nœud (édition 2026). La différence est une révision du total de 2024 entre les deux éditions, non analysée plus avant."
+          "methode": "Total de la source (édition 2025 des comptes de la santé) moins montant du bloc (édition 2026). La différence est une révision du total de 2024 entre les deux éditions, non analysée plus avant."
         },
         {
           "valeurs": {"total_source": 12.072, "montant_noeud": 12.072005, "ecart": -0.000005},
@@ -8651,7 +8651,7 @@
           "source": "drees_cns2026_f11",
           "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 11 « Les soins des médecins généralistes », tableau 4 « Décomposition des soins courants par type de médecin généraliste en 2025 », colonne « Total en ville », ligne « Médecins généralistes », p. 4 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2026-fiche11-extrait.txt. Nœud : data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p21110_p21411, financeurs f110, f120, f200, f300 ; années 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
           "date_controle": "2026-12-07",
-          "methode": "Total de la source moins montant du nœud, de la même édition (2026) : écart d’arrondi."
+          "methode": "Total de la source moins montant du bloc, de la même édition (2026) : écart d’arrondi."
         }
       ],
       "total_source_assurance_maladie": [
@@ -8662,7 +8662,7 @@
           "statut": "calcule",
           "source": "ameli_honoraires",
           "verifications": [
-            {"source": "drees_cns", "controle": "Rapproché du montant du nœud : écart de champ affiché."}
+            {"source": "drees_cns", "controle": "Rapproché du montant du bloc : écart de champ affiché."}
           ],
           "reference": "Assurance Maladie, jeu de données « Professionnels de santé libéraux : montants des honoraires par territoire (département, région) » (data.ameli.fr, identifiant « honoraires »), lignes « France entière » (région 99, département 999), année 2021, lignes « Médecins généralistes (hors médecins à expertise particulière - MEP) » et « Médecins généralistes à expertise particulière (MEP) », colonnes « hono_sans_depassement_totaux » et « depassements_totaux » (euros, convertis en Md€). Extrait conservé dans sources/assurance-maladie-honoraires/honoraires-france-medecins-extrait.csv.",
           "date_controle": "2026-12-07",
@@ -8675,7 +8675,7 @@
           "statut": "calcule",
           "source": "ameli_honoraires",
           "verifications": [
-            {"source": "drees_cns", "controle": "Rapproché du montant du nœud : écart de champ affiché."}
+            {"source": "drees_cns", "controle": "Rapproché du montant du bloc : écart de champ affiché."}
           ],
           "reference": "Assurance Maladie, jeu de données « Professionnels de santé libéraux : montants des honoraires par territoire (département, région) » (data.ameli.fr, identifiant « honoraires »), lignes « France entière » (région 99, département 999), année 2022, lignes « Médecins généralistes (hors médecins à expertise particulière - MEP) » et « Médecins généralistes à expertise particulière (MEP) », colonnes « hono_sans_depassement_totaux » et « depassements_totaux » (euros, convertis en Md€). Extrait conservé dans sources/assurance-maladie-honoraires/honoraires-france-medecins-extrait.csv.",
           "date_controle": "2026-12-07",
@@ -8688,7 +8688,7 @@
           "statut": "calcule",
           "source": "ameli_honoraires",
           "verifications": [
-            {"source": "drees_cns", "controle": "Rapproché du montant du nœud : écart de champ affiché."}
+            {"source": "drees_cns", "controle": "Rapproché du montant du bloc : écart de champ affiché."}
           ],
           "reference": "Assurance Maladie, jeu de données « Professionnels de santé libéraux : montants des honoraires par territoire (département, région) » (data.ameli.fr, identifiant « honoraires »), lignes « France entière » (région 99, département 999), année 2023, lignes « Médecins généralistes (hors médecins à expertise particulière - MEP) » et « Médecins généralistes à expertise particulière (MEP) », colonnes « hono_sans_depassement_totaux » et « depassements_totaux » (euros, convertis en Md€). Extrait conservé dans sources/assurance-maladie-honoraires/honoraires-france-medecins-extrait.csv.",
           "date_controle": "2026-12-07",
@@ -8701,7 +8701,7 @@
           "statut": "calcule",
           "source": "ameli_honoraires",
           "verifications": [
-            {"source": "drees_cns", "controle": "Rapproché du montant du nœud : écart de champ affiché."}
+            {"source": "drees_cns", "controle": "Rapproché du montant du bloc : écart de champ affiché."}
           ],
           "reference": "Assurance Maladie, jeu de données « Professionnels de santé libéraux : montants des honoraires par territoire (département, région) » (data.ameli.fr, identifiant « honoraires »), lignes « France entière » (région 99, département 999), année 2024, lignes « Médecins généralistes (hors médecins à expertise particulière - MEP) » et « Médecins généralistes à expertise particulière (MEP) », colonnes « hono_sans_depassement_totaux » et « depassements_totaux » (euros, convertis en Md€). Extrait conservé dans sources/assurance-maladie-honoraires/honoraires-france-medecins-extrait.csv.",
           "date_controle": "2026-12-07",
@@ -8714,7 +8714,7 @@
           "statut": "calcule",
           "source": "ameli_honoraires",
           "verifications": [
-            {"source": "drees_cns", "controle": "Rapproché du montant du nœud : écart de champ affiché."},
+            {"source": "drees_cns", "controle": "Rapproché du montant du bloc : écart de champ affiché."},
             {
               "source": "drees_cns2026_f11",
               "controle": "Soins des généralistes en cabinet libéral moins la prise en charge des cotisations (tableaux 1 et 4), comparés aux honoraires : voir la méthode de l’écart de champ."
@@ -8734,7 +8734,7 @@
           "source": "ameli_honoraires",
           "reference": "Assurance Maladie, jeu de données « Professionnels de santé libéraux : montants des honoraires par territoire (département, région) » (data.ameli.fr, identifiant « honoraires »), lignes « France entière » (région 99, département 999), année 2021, lignes « Médecins généralistes (hors médecins à expertise particulière - MEP) » et « Médecins généralistes à expertise particulière (MEP) », colonnes « hono_sans_depassement_totaux » et « depassements_totaux » (euros, convertis en Md€). Extrait conservé dans sources/assurance-maladie-honoraires/honoraires-france-medecins-extrait.csv. Nœud : data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p21110_p21411, financeurs f110, f120, f200, f300 ; années 2021. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
           "date_controle": "2026-12-07",
-          "methode": "Honoraires des médecins généralistes libéraux publiés par l’Assurance Maladie (hors MEP + MEP, dépassements compris) moins le montant du nœud. Champs différents : le nœud comprend les contrats et rémunérations forfaitaires, la prise en charge des cotisations et les centres de santé ; les honoraires comprennent une partie des forfaits. En 2025, les soins des généralistes en cabinet libéral de la DREES (11 445 M€, fiche 11, tableau 4) moins la prise en charge des cotisations (722 M€, tableau 1) donnent 10 723 M€, contre 10 558 M€ d’honoraires dans le jeu de l’Assurance Maladie (calcul : écart de 165 M€, 1,5 %). La part de chaque type de médecin n’est tirée de ce jeu que pour 2021 à 2023."
+          "methode": "Honoraires des médecins généralistes libéraux publiés par l’Assurance Maladie (hors MEP + MEP, dépassements compris) moins le montant du bloc. Champs différents : le bloc comprend les contrats et rémunérations forfaitaires, la prise en charge des cotisations et les centres de santé ; les honoraires comprennent une partie des forfaits. En 2025, les soins des généralistes en cabinet libéral de la DREES (11 445 M€, fiche 11, tableau 4) moins la prise en charge des cotisations (722 M€, tableau 1) donnent 10 723 M€, contre 10 558 M€ d’honoraires dans le jeu de l’Assurance Maladie (calcul : écart de 165 M€, 1,5 %). La part de chaque type de médecin n’est tirée de ce jeu que pour 2021 à 2023."
         },
         {
           "valeurs": {"total_source": 9.638752, "montant_noeud": 10.778012, "ecart": -1.13926},
@@ -8744,7 +8744,7 @@
           "source": "ameli_honoraires",
           "reference": "Assurance Maladie, jeu de données « Professionnels de santé libéraux : montants des honoraires par territoire (département, région) » (data.ameli.fr, identifiant « honoraires »), lignes « France entière » (région 99, département 999), année 2022, lignes « Médecins généralistes (hors médecins à expertise particulière - MEP) » et « Médecins généralistes à expertise particulière (MEP) », colonnes « hono_sans_depassement_totaux » et « depassements_totaux » (euros, convertis en Md€). Extrait conservé dans sources/assurance-maladie-honoraires/honoraires-france-medecins-extrait.csv. Nœud : data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p21110_p21411, financeurs f110, f120, f200, f300 ; années 2022. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
           "date_controle": "2026-12-07",
-          "methode": "Honoraires des médecins généralistes libéraux publiés par l’Assurance Maladie (hors MEP + MEP, dépassements compris) moins le montant du nœud. Champs différents : le nœud comprend les contrats et rémunérations forfaitaires, la prise en charge des cotisations et les centres de santé ; les honoraires comprennent une partie des forfaits. En 2025, les soins des généralistes en cabinet libéral de la DREES (11 445 M€, fiche 11, tableau 4) moins la prise en charge des cotisations (722 M€, tableau 1) donnent 10 723 M€, contre 10 558 M€ d’honoraires dans le jeu de l’Assurance Maladie (calcul : écart de 165 M€, 1,5 %). La part de chaque type de médecin n’est tirée de ce jeu que pour 2021 à 2023."
+          "methode": "Honoraires des médecins généralistes libéraux publiés par l’Assurance Maladie (hors MEP + MEP, dépassements compris) moins le montant du bloc. Champs différents : le bloc comprend les contrats et rémunérations forfaitaires, la prise en charge des cotisations et les centres de santé ; les honoraires comprennent une partie des forfaits. En 2025, les soins des généralistes en cabinet libéral de la DREES (11 445 M€, fiche 11, tableau 4) moins la prise en charge des cotisations (722 M€, tableau 1) donnent 10 723 M€, contre 10 558 M€ d’honoraires dans le jeu de l’Assurance Maladie (calcul : écart de 165 M€, 1,5 %). La part de chaque type de médecin n’est tirée de ce jeu que pour 2021 à 2023."
         },
         {
           "valeurs": {"total_source": 9.566233, "montant_noeud": 10.845502, "ecart": -1.279269},
@@ -8754,7 +8754,7 @@
           "source": "ameli_honoraires",
           "reference": "Assurance Maladie, jeu de données « Professionnels de santé libéraux : montants des honoraires par territoire (département, région) » (data.ameli.fr, identifiant « honoraires »), lignes « France entière » (région 99, département 999), année 2023, lignes « Médecins généralistes (hors médecins à expertise particulière - MEP) » et « Médecins généralistes à expertise particulière (MEP) », colonnes « hono_sans_depassement_totaux » et « depassements_totaux » (euros, convertis en Md€). Extrait conservé dans sources/assurance-maladie-honoraires/honoraires-france-medecins-extrait.csv. Nœud : data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p21110_p21411, financeurs f110, f120, f200, f300 ; années 2023. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
           "date_controle": "2026-12-07",
-          "methode": "Honoraires des médecins généralistes libéraux publiés par l’Assurance Maladie (hors MEP + MEP, dépassements compris) moins le montant du nœud. Champs différents : le nœud comprend les contrats et rémunérations forfaitaires, la prise en charge des cotisations et les centres de santé ; les honoraires comprennent une partie des forfaits. En 2025, les soins des généralistes en cabinet libéral de la DREES (11 445 M€, fiche 11, tableau 4) moins la prise en charge des cotisations (722 M€, tableau 1) donnent 10 723 M€, contre 10 558 M€ d’honoraires dans le jeu de l’Assurance Maladie (calcul : écart de 165 M€, 1,5 %). La part de chaque type de médecin n’est tirée de ce jeu que pour 2021 à 2023."
+          "methode": "Honoraires des médecins généralistes libéraux publiés par l’Assurance Maladie (hors MEP + MEP, dépassements compris) moins le montant du bloc. Champs différents : le bloc comprend les contrats et rémunérations forfaitaires, la prise en charge des cotisations et les centres de santé ; les honoraires comprennent une partie des forfaits. En 2025, les soins des généralistes en cabinet libéral de la DREES (11 445 M€, fiche 11, tableau 4) moins la prise en charge des cotisations (722 M€, tableau 1) donnent 10 723 M€, contre 10 558 M€ d’honoraires dans le jeu de l’Assurance Maladie (calcul : écart de 165 M€, 1,5 %). La part de chaque type de médecin n’est tirée de ce jeu que pour 2021 à 2023."
         },
         {
           "valeurs": {"total_source": 10.059112, "montant_noeud": 11.391249, "ecart": -1.332137},
@@ -8764,7 +8764,7 @@
           "source": "ameli_honoraires",
           "reference": "Assurance Maladie, jeu de données « Professionnels de santé libéraux : montants des honoraires par territoire (département, région) » (data.ameli.fr, identifiant « honoraires »), lignes « France entière » (région 99, département 999), année 2024, lignes « Médecins généralistes (hors médecins à expertise particulière - MEP) » et « Médecins généralistes à expertise particulière (MEP) », colonnes « hono_sans_depassement_totaux » et « depassements_totaux » (euros, convertis en Md€). Extrait conservé dans sources/assurance-maladie-honoraires/honoraires-france-medecins-extrait.csv. Nœud : data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p21110_p21411, financeurs f110, f120, f200, f300 ; années 2024. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
           "date_controle": "2026-12-07",
-          "methode": "Honoraires des médecins généralistes libéraux publiés par l’Assurance Maladie (hors MEP + MEP, dépassements compris) moins le montant du nœud. Champs différents : le nœud comprend les contrats et rémunérations forfaitaires, la prise en charge des cotisations et les centres de santé ; les honoraires comprennent une partie des forfaits. En 2025, les soins des généralistes en cabinet libéral de la DREES (11 445 M€, fiche 11, tableau 4) moins la prise en charge des cotisations (722 M€, tableau 1) donnent 10 723 M€, contre 10 558 M€ d’honoraires dans le jeu de l’Assurance Maladie (calcul : écart de 165 M€, 1,5 %). La part de chaque type de médecin n’est tirée de ce jeu que pour 2021 à 2023."
+          "methode": "Honoraires des médecins généralistes libéraux publiés par l’Assurance Maladie (hors MEP + MEP, dépassements compris) moins le montant du bloc. Champs différents : le bloc comprend les contrats et rémunérations forfaitaires, la prise en charge des cotisations et les centres de santé ; les honoraires comprennent une partie des forfaits. En 2025, les soins des généralistes en cabinet libéral de la DREES (11 445 M€, fiche 11, tableau 4) moins la prise en charge des cotisations (722 M€, tableau 1) donnent 10 723 M€, contre 10 558 M€ d’honoraires dans le jeu de l’Assurance Maladie (calcul : écart de 165 M€, 1,5 %). La part de chaque type de médecin n’est tirée de ce jeu que pour 2021 à 2023."
         },
         {
           "valeurs": {"total_source": 10.557848, "montant_noeud": 12.072005, "ecart": -1.514157},
@@ -8774,7 +8774,7 @@
           "source": "ameli_honoraires",
           "reference": "Assurance Maladie, jeu de données « Professionnels de santé libéraux : montants des honoraires par territoire (département, région) » (data.ameli.fr, identifiant « honoraires »), lignes « France entière » (région 99, département 999), année 2025, lignes « Médecins généralistes (hors médecins à expertise particulière - MEP) » et « Médecins généralistes à expertise particulière (MEP) », colonnes « hono_sans_depassement_totaux » et « depassements_totaux » (euros, convertis en Md€). Extrait conservé dans sources/assurance-maladie-honoraires/honoraires-france-medecins-extrait.csv. Nœud : data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p21110_p21411, financeurs f110, f120, f200, f300 ; années 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
           "date_controle": "2026-12-07",
-          "methode": "Honoraires des médecins généralistes libéraux publiés par l’Assurance Maladie (hors MEP + MEP, dépassements compris) moins le montant du nœud. Champs différents : le nœud comprend les contrats et rémunérations forfaitaires, la prise en charge des cotisations et les centres de santé ; les honoraires comprennent une partie des forfaits. En 2025, les soins des généralistes en cabinet libéral de la DREES (11 445 M€, fiche 11, tableau 4) moins la prise en charge des cotisations (722 M€, tableau 1) donnent 10 723 M€, contre 10 558 M€ d’honoraires dans le jeu de l’Assurance Maladie (calcul : écart de 165 M€, 1,5 %). La part de chaque type de médecin n’est tirée de ce jeu que pour 2021 à 2023."
+          "methode": "Honoraires des médecins généralistes libéraux publiés par l’Assurance Maladie (hors MEP + MEP, dépassements compris) moins le montant du bloc. Champs différents : le bloc comprend les contrats et rémunérations forfaitaires, la prise en charge des cotisations et les centres de santé ; les honoraires comprennent une partie des forfaits. En 2025, les soins des généralistes en cabinet libéral de la DREES (11 445 M€, fiche 11, tableau 4) moins la prise en charge des cotisations (722 M€, tableau 1) donnent 10 723 M€, contre 10 558 M€ d’honoraires dans le jeu de l’Assurance Maladie (calcul : écart de 165 M€, 1,5 %). La part de chaque type de médecin n’est tirée de ce jeu que pour 2021 à 2023."
         }
       ]
     },
@@ -8859,7 +8859,7 @@
           "source": "drees_es2026_f26",
           "reference": "DREES, Les établissements de santé en 2024 (édition 2026), fiche 26 « La situation économique et financière des cliniques privées à but lucratif », tableau 1 « Compte de résultat des cliniques privées depuis 2019 », lignes « Recettes (en millions d’euros) » et « Chiffre d’affaires (en % des recettes) », colonne « 2021 », p. 2 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/es-2026-fiche26-extrait.txt. Nœud : data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p12000 « Soins hospitaliers privés », financeurs f110, f120, f200, f300 ; années 2021. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
           "date_controle": "2026-12-07",
-          "methode": "Chiffre d’affaires des cliniques privées à but lucratif (DREES, comptes des entreprises) moins le montant du nœud (soins hospitaliers privés de la CSBM, tous financeurs). Champs différents : la CSBM compte la consommation de soins en clinique, rémunérations des praticiens comprises (7,1 Md€ en 2025, fiche 9 des comptes de la santé, édition 2026, tableau 2, ligne « Ensemble ») ; le chiffre d’affaires des cliniques comprend des recettes hors soins (hébergement, redevances versées par les praticiens) et n’inclut pas ces rémunérations. L’écart n’est pas réparti entre les groupes."
+          "methode": "Chiffre d’affaires des cliniques privées à but lucratif (DREES, comptes des entreprises) moins le montant du bloc (soins hospitaliers privés de la CSBM, tous financeurs). Champs différents : la CSBM compte la consommation de soins en clinique, rémunérations des praticiens comprises (7,1 Md€ en 2025, fiche 9 des comptes de la santé, édition 2026, tableau 2, ligne « Ensemble ») ; le chiffre d’affaires des cliniques comprend des recettes hors soins (hébergement, redevances versées par les praticiens) et n’inclut pas ces rémunérations. L’écart n’est pas réparti entre les groupes."
         },
         {
           "valeurs": {"total_source": 16.6163, "montant_noeud": 24.977155, "ecart": -8.360855},
@@ -8869,7 +8869,7 @@
           "source": "drees_es2026_f26",
           "reference": "DREES, Les établissements de santé en 2024 (édition 2026), fiche 26 « La situation économique et financière des cliniques privées à but lucratif », tableau 1 « Compte de résultat des cliniques privées depuis 2019 », lignes « Recettes (en millions d’euros) » et « Chiffre d’affaires (en % des recettes) », colonne « 2022 », p. 2 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/es-2026-fiche26-extrait.txt. Nœud : data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p12000 « Soins hospitaliers privés », financeurs f110, f120, f200, f300 ; années 2022. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
           "date_controle": "2026-12-07",
-          "methode": "Chiffre d’affaires des cliniques privées à but lucratif (DREES, comptes des entreprises) moins le montant du nœud (soins hospitaliers privés de la CSBM, tous financeurs). Champs différents : la CSBM compte la consommation de soins en clinique, rémunérations des praticiens comprises (7,1 Md€ en 2025, fiche 9 des comptes de la santé, édition 2026, tableau 2, ligne « Ensemble ») ; le chiffre d’affaires des cliniques comprend des recettes hors soins (hébergement, redevances versées par les praticiens) et n’inclut pas ces rémunérations. L’écart n’est pas réparti entre les groupes."
+          "methode": "Chiffre d’affaires des cliniques privées à but lucratif (DREES, comptes des entreprises) moins le montant du bloc (soins hospitaliers privés de la CSBM, tous financeurs). Champs différents : la CSBM compte la consommation de soins en clinique, rémunérations des praticiens comprises (7,1 Md€ en 2025, fiche 9 des comptes de la santé, édition 2026, tableau 2, ligne « Ensemble ») ; le chiffre d’affaires des cliniques comprend des recettes hors soins (hébergement, redevances versées par les praticiens) et n’inclut pas ces rémunérations. L’écart n’est pas réparti entre les groupes."
         },
         {
           "valeurs": {"total_source": 17.864848, "montant_noeud": 26.480021, "ecart": -8.615173},
@@ -8879,7 +8879,7 @@
           "source": "drees_es2026_f26",
           "reference": "DREES, Les établissements de santé en 2024 (édition 2026), fiche 26 « La situation économique et financière des cliniques privées à but lucratif », tableau 1 « Compte de résultat des cliniques privées depuis 2019 », lignes « Recettes (en millions d’euros) » et « Chiffre d’affaires (en % des recettes) », colonne « 2023 », p. 2 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/es-2026-fiche26-extrait.txt. Nœud : data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p12000 « Soins hospitaliers privés », financeurs f110, f120, f200, f300 ; années 2023. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
           "date_controle": "2026-12-07",
-          "methode": "Chiffre d’affaires des cliniques privées à but lucratif (DREES, comptes des entreprises) moins le montant du nœud (soins hospitaliers privés de la CSBM, tous financeurs). Champs différents : la CSBM compte la consommation de soins en clinique, rémunérations des praticiens comprises (7,1 Md€ en 2025, fiche 9 des comptes de la santé, édition 2026, tableau 2, ligne « Ensemble ») ; le chiffre d’affaires des cliniques comprend des recettes hors soins (hébergement, redevances versées par les praticiens) et n’inclut pas ces rémunérations. L’écart n’est pas réparti entre les groupes."
+          "methode": "Chiffre d’affaires des cliniques privées à but lucratif (DREES, comptes des entreprises) moins le montant du bloc (soins hospitaliers privés de la CSBM, tous financeurs). Champs différents : la CSBM compte la consommation de soins en clinique, rémunérations des praticiens comprises (7,1 Md€ en 2025, fiche 9 des comptes de la santé, édition 2026, tableau 2, ligne « Ensemble ») ; le chiffre d’affaires des cliniques comprend des recettes hors soins (hébergement, redevances versées par les praticiens) et n’inclut pas ces rémunérations. L’écart n’est pas réparti entre les groupes."
         },
         {
           "valeurs": {"total_source": 18.401216, "montant_noeud": 27.184167, "ecart": -8.782951},
@@ -8889,7 +8889,7 @@
           "source": "drees_es2026_f26",
           "reference": "DREES, Les établissements de santé en 2024 (édition 2026), fiche 26 « La situation économique et financière des cliniques privées à but lucratif », tableau 1 « Compte de résultat des cliniques privées depuis 2019 », lignes « Recettes (en millions d’euros) » et « Chiffre d’affaires (en % des recettes) », colonne « 2024 », p. 2 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/es-2026-fiche26-extrait.txt. Nœud : data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p12000 « Soins hospitaliers privés », financeurs f110, f120, f200, f300 ; années 2024. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
           "date_controle": "2026-12-07",
-          "methode": "Chiffre d’affaires des cliniques privées à but lucratif (DREES, comptes des entreprises) moins le montant du nœud (soins hospitaliers privés de la CSBM, tous financeurs). Champs différents : la CSBM compte la consommation de soins en clinique, rémunérations des praticiens comprises (7,1 Md€ en 2025, fiche 9 des comptes de la santé, édition 2026, tableau 2, ligne « Ensemble ») ; le chiffre d’affaires des cliniques comprend des recettes hors soins (hébergement, redevances versées par les praticiens) et n’inclut pas ces rémunérations. L’écart n’est pas réparti entre les groupes."
+          "methode": "Chiffre d’affaires des cliniques privées à but lucratif (DREES, comptes des entreprises) moins le montant du bloc (soins hospitaliers privés de la CSBM, tous financeurs). Champs différents : la CSBM compte la consommation de soins en clinique, rémunérations des praticiens comprises (7,1 Md€ en 2025, fiche 9 des comptes de la santé, édition 2026, tableau 2, ligne « Ensemble ») ; le chiffre d’affaires des cliniques comprend des recettes hors soins (hébergement, redevances versées par les praticiens) et n’inclut pas ces rémunérations. L’écart n’est pas réparti entre les groupes."
         }
       ]
     }

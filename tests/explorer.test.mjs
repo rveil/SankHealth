@@ -226,7 +226,7 @@ test('navigateur : Explorer (filtre par montant, questions trouvées par une phr
       const seuil = page.getByLabel('Lister les flux d’au moins (Md€)');
       // libellé visible et aide au survol (version 0.58.0) : le diagramme ne change pas
       assert.match(await page.locator('label[for="hf-seuil-champ"]').textContent(), /^Lister les flux d’au moins$/);
-      assert.match(await seuil.getAttribute('title'), /le diagramme et les montants des nœuds ne changent pas/);
+      assert.match(await seuil.getAttribute('title'), /le diagramme et les montants des blocs ne changent pas/);
       await seuil.fill('abc');
       assert.equal(await seuil.getAttribute('aria-invalid'), 'true');
       await seuil.fill('10');
